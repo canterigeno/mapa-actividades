@@ -1,4 +1,4 @@
-// Mapa de actividades v1.52 (2026-11-29, E-102): ESTADÍSTICAS DE VISITAS con GoatCounter (goatcounter.com).
+// Mapa de actividades v1.53 (2026-11-29, E-109: código de GoatCounter puesto → cuenta de verdad). Antes v1.52 (2026-11-29, E-102): ESTADÍSTICAS DE VISITAS con GoatCounter (goatcounter.com).
 // Sin cookies, sin localStorage para contar, sin datos personales: GoatCounter no guarda la IP (solo un resumen temporal
 // para no contar dos veces) y saca país/región y móvil/PC del navegador. Así no hace falta aviso de cookies (RGPD).
 // Cuenta: visitas de la página, fichas abiertas (evento «ficha/ID»), búsquedas elegidas (evento «busca/…»: el NOMBRE del
@@ -7,7 +7,7 @@
 // Sin cobertura: no cuenta y no da error (no se intenta si navigator.onLine es falso; todo va en try/catch).
 // Solo cuenta en https://canterigeno.github.io (no en pruebas locales) salvo con ?gc=prueba.
 // ACTIVAR: poner aquí el código del sitio de GoatCounter (el «xxx» de https://xxx.goatcounter.com). Vacío = no hace nada.
-const GC_CODIGO = '';
+const GC_CODIGO = 'mapa-actividades';
 const GC = (() => {
   const q = new URLSearchParams(location.search);
   const activo = !!GC_CODIGO && (location.hostname === 'canterigeno.github.io' || q.get('gc') === 'prueba');
