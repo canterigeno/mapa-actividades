@@ -1,4 +1,4 @@
-// Mapa de actividades v1.54 (2026-11-29, E-110: BIENVENIDA con todo lo que hay ahora —vuelve a salir una vez— y BOTÓN 🌐 DE IDIOMA: traducción automática con el Traductor de Google (solo si el usuario lo elige; la página se abre por translate.goog), aviso en el idioma del navegador dentro de la bienvenida). Antes v1.53 (2026-11-29, E-109: estadísticas ENCENDIDAS —código de GoatCounter «mapa-actividades»—). Antes v1.52 (2026-11-29, E-102: estadísticas de visitas sin cookies con GoatCounter —estadisticas.js—: visitas, fichas abiertas, búsquedas elegidas y Compartir; contador público en «ⓘ»; «Actualizado el … · N puntos»). Antes v1.51 (2026-11-28, E-101: CAPAS CC BY-SA APARTE —⛰ montaña de Camptocamp.org: esquí de travesía, raquetas, alpinismo/crestas/hielo y escalada; 🛖 refugios libres de Refuges.info— en archivos propios cc-by-sa/*.json con su licencia, que se bajan al encenderlas y se guardan con «Guardar zona»; enlace al BOLETÍN DE ALUDES oficial en las fichas de nieve). Antes v1.50 (2026-11-28, E-097: parking DEMASIADO LEJOS de la actividad = descartado —límite en línea recta por tipo: barrancos, cuevas y refugios 15 km, ferratas 6 km— al marcarlo y al enviarlo; BIENVENIDA de una pantalla la primera vez, que luego se abre con «ⓘ» en la franja de arriba). Antes v1.49 (2026-11-28, E-096: buscador en una franja fina arriba —nada flotando sobre el mapa—, botón «Compartir» el mapa siempre visible y «Compartir» en cada ficha con enlace que abre esa ficha (?id=) o ese punto (?ll=)). Antes v1.48 (2026-11-28, E-079: PROPUESTAS de los usuarios sin datos personales —parking de barrancos, cuevas y ferratas (inicio y fin), sitio de pernocta nuevo o corrección de uno a < 100 m con tipo, pago, servicios y descripción—, recuadro de confirmación con resumen y minimapa, envío a un Google Form con campo trampa, límite por dispositivo y cola sin cobertura, «Mis propuestas»; E-073: tabla v44 con gratis/pago de 51 áreas AC de las tandas 1–12).
+// Mapa de actividades v1.55 (2026-11-29, E-112: GUARDAR EL MAPA casi obligatorio —botón grande en la bienvenida, franja naranja de recordatorio hasta que se guarde, hoja con los pasos según el dispositivo: instalar como app, iPhone/iPad, navegadores dentro de otras apps, marcadores—). Antes v1.54 (2026-11-29, E-110: BIENVENIDA con todo lo que hay ahora —vuelve a salir una vez— y BOTÓN 🌐 DE IDIOMA: traducción automática con el Traductor de Google (solo si el usuario lo elige; la página se abre por translate.goog), aviso en el idioma del navegador dentro de la bienvenida). Antes v1.53 (2026-11-29, E-109: estadísticas ENCENDIDAS —código de GoatCounter «mapa-actividades»—). Antes v1.52 (2026-11-29, E-102: estadísticas de visitas sin cookies con GoatCounter —estadisticas.js—: visitas, fichas abiertas, búsquedas elegidas y Compartir; contador público en «ⓘ»; «Actualizado el … · N puntos»). Antes v1.51 (2026-11-28, E-101: CAPAS CC BY-SA APARTE —⛰ montaña de Camptocamp.org: esquí de travesía, raquetas, alpinismo/crestas/hielo y escalada; 🛖 refugios libres de Refuges.info— en archivos propios cc-by-sa/*.json con su licencia, que se bajan al encenderlas y se guardan con «Guardar zona»; enlace al BOLETÍN DE ALUDES oficial en las fichas de nieve). Antes v1.50 (2026-11-28, E-097: parking DEMASIADO LEJOS de la actividad = descartado —límite en línea recta por tipo: barrancos, cuevas y refugios 15 km, ferratas 6 km— al marcarlo y al enviarlo; BIENVENIDA de una pantalla la primera vez, que luego se abre con «ⓘ» en la franja de arriba). Antes v1.49 (2026-11-28, E-096: buscador en una franja fina arriba —nada flotando sobre el mapa—, botón «Compartir» el mapa siempre visible y «Compartir» en cada ficha con enlace que abre esa ficha (?id=) o ese punto (?ll=)). Antes v1.48 (2026-11-28, E-079: PROPUESTAS de los usuarios sin datos personales —parking de barrancos, cuevas y ferratas (inicio y fin), sitio de pernocta nuevo o corrección de uno a < 100 m con tipo, pago, servicios y descripción—, recuadro de confirmación con resumen y minimapa, envío a un Google Form con campo trampa, límite por dispositivo y cola sin cobertura, «Mis propuestas»; E-073: tabla v44 con gratis/pago de 51 áreas AC de las tandas 1–12).
 // Mapa de actividades v1.47 (2026-11-28, E-092: 9 sitios de pernocta de Park4Night aprobados por Rafael en la tabla v43 —solo nombre, coordenadas y enlace; gratis/pago sin dato—; E-094: BUSCADOR GENERAL siempre visible encima del mapa —lupa arriba, también en «solo mapa»—, sin tildes ni mayúsculas y con erratas; sugerencias con icono y color del tipo; elegir = centrar y abrir la ficha; un pueblo = centrar allí y enseñar lo cercano; sin servicios externos).
 // Mapa de actividades v1.46 (2026-11-28, E-093: fallos hallados probando en el realme — 235 barrancos SIN GRADO no se veían nunca (casilla «Sin dato» en Compromiso); el contador ya no pone «0» de una capa apagada; el service worker ya no borra al actualizarse la copia sin cobertura guardada por «Guardar zona» y por las capas de agua/servicios).
 // Mapa de actividades v1.45 (2026-11-28, E-073: capas aparte de AGUA y de SERVICIOS furgo/AC de OpenStreetMap en capas.json —se descargan al encenderlas—; los 46 puntos de servicio salen de la pernocta (tabla v42); E-087: la ficha va en un panel propio y ya no se cierra sola; E-088: tres vistas —mapa y filtros, solo mapa, solo filtros—).
@@ -721,8 +721,7 @@ document.addEventListener('pointerdown', e => { if (!e.target.closest('.busca'))
 
 // ---------- instalación (PWA) ----------
 let promptInst;
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; $('btnInst').hidden = false; });
-$('btnInst').onclick = async () => { if (promptInst) { promptInst.prompt(); promptInst = null; $('btnInst').hidden = true; } };
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; });   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 if ('serviceWorker' in navigator && !/\.translate\.goog$/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(e => console.warn('SW', e));
 addEventListener('offline', () => { estado('Sin conexión: se usa lo guardado.'); eligeBase(); });
 addEventListener('online', () => { estado(''); eligeBase(); });
@@ -844,7 +843,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v1.54', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v1.55', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
@@ -937,6 +936,81 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && !$('langD').hidden)
   const b = $('bienLangB'); b.textContent = '🌐 ' + (AVISO_LANG[cod] || ('View this map in ' + it[1]));
   b.setAttribute('translate', 'no'); b.lang = cod; b.onclick = () => irIdioma(cod); $('bienLang').hidden = false;
 })();
+
+// ---------- E-112 (v1.55): GUARDAR EL MAPA (casi obligatorio, nunca bloquea) ----------
+// Bienvenida: botón grande «Guardar el mapa en el móvil». Franja naranja bajo la barra de arriba en cada visita hasta que se guarde
+// (✕ la quita solo en esa visita; «Ya lo tengo guardado» la quita para siempre). La hoja explica qué hacer en cada dispositivo.
+const GUARD_K = 'e112-guardar';
+const leeG = () => { try { return JSON.parse(localStorage.getItem(GUARD_K) || '{}'); } catch (e) { return {}; } };
+const ponG = o => { try { localStorage.setItem(GUARD_K, JSON.stringify(Object.assign(leeG(), o))); } catch (e) {} };
+const UAg = navigator.userAgent || '';
+const G_IOS = /iPhone|iPad|iPod/.test(UAg) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const G_AND = /Android/.test(UAg);
+const G_APP = /FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Line\/|Telegram|Snapchat|TikTok|musical_ly|; wv\)/.test(UAg);   // navegador dentro de otra app
+const G_SAMSUNG = /SamsungBrowser/.test(UAg), G_IOS_OTRO = G_IOS && /CriOS|FxiOS|EdgiOS/.test(UAg);
+function gInstalada() {
+  try { if (matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: minimal-ui)').matches || navigator.standalone === true) return true; } catch (e) {}
+  return !!leeG().ya;
+}
+function gEvento(q) { try { if (window.GC && GC.activo) GC.guardar(q); } catch (e) {} }
+function gPlataforma() { return EN_TRAD ? 'traducida' : G_APP ? 'dentro-de-app' : G_IOS ? 'iphone' : promptInst ? 'instalable' : G_AND ? 'android' : 'ordenador'; }
+function abreGuardar() {
+  const pl = gPlataforma(), C = $('guardC'); gEvento('abre-' + pl);
+  let h = '';
+  if (pl === 'traducida') h = '<p>Para guardarlo, ábrelo sin traducir (en español) y guárdalo desde ahí; luego puedes usar 🌐 cuando quieras.</p>'
+    + '<button type="button" class="ginst" id="gOrig">Abrir el mapa original</button>';
+  else if (pl === 'instalable') h = '<p>Se guarda como una app: icono en la pantalla de inicio (o en el escritorio), se abre a pantalla completa y funciona sin cobertura.</p>'
+    + '<button type="button" class="ginst" id="gInst">📲 Instalar el mapa</button>';
+  else if (pl === 'iphone') h = '<p>En iPhone o iPad, en ' + (G_IOS_OTRO ? 'este navegador' : 'Safari') + ':</p><ol><li>Toca el botón <b>Compartir</b> <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M7 10H5v11h14V10h-2"/></svg> (el cuadrado con la flecha hacia arriba' + (G_IOS_OTRO ? ', arriba a la derecha' : ', abajo') + ').</li>'
+    + '<li>Baja y elige <b>«Añadir a pantalla de inicio»</b>.</li><li>Pulsa <b>«Añadir»</b>. Ya tienes el icono «Actividades».</li></ol>'
+    + (G_IOS_OTRO ? '<p class="actu">Si no te sale esa opción, abre el enlace en Safari y hazlo allí.</p>' : '');
+  else if (pl === 'dentro-de-app') h = '<p>Lo estás viendo dentro de otra app (WhatsApp, Instagram, Telegram…) y desde ahí no se puede guardar.</p>'
+    + '<ol><li>Toca el menú <b>⋮</b> o <b>···</b> (arriba).</li><li>Elige <b>«Abrir en Chrome»</b>, <b>«Abrir en el navegador»</b> o <b>«Abrir en Safari»</b>.</li><li>Allí toca <b>«📲 Guardar el mapa»</b>.</li></ol>'
+    + '<p class="actu">O copia el enlace y pégalo en tu navegador.</p>';
+  else if (pl === 'android') h = '<p>En el móvil:</p><ol>' + (G_SAMSUNG
+      ? '<li>Toca el menú <b>≡</b> (abajo).</li><li>Elige <b>«Añadir página a»</b> → <b>«Pantalla de inicio»</b>.</li>'
+      : '<li>Toca el menú <b>⋮</b> (arriba a la derecha).</li><li>Elige <b>«Instalar aplicación»</b> o <b>«Añadir a pantalla de inicio»</b>.</li>')
+    + '<li>Confirma. Ya tienes el icono «Actividades».</li></ol>';
+  else h = '<p>En el ordenador: guárdalo en marcadores con <kbd>Ctrl</kbd>+<kbd>D</kbd> (<kbd>⌘</kbd>+<kbd>D</kbd> en Mac). '
+    + 'En Chrome o Edge también puedes instalarlo como app con el icono de instalar de la barra de direcciones.</p>'
+    + '<p>Y para el móvil, mándate el enlace y guárdalo allí.</p>';
+  C.innerHTML = h;
+  if ($('gInst')) $('gInst').onclick = async () => {
+    const pr = promptInst; if (!pr) { abreGuardar(); return; }
+    promptInst = null; gEvento('pulsa-instalar');
+    try { pr.prompt(); const r = await pr.userChoice; gEvento(r && r.outcome === 'accepted' ? 'acepta' : 'rechaza'); if (r && r.outcome === 'accepted') guardado(); } catch (e) {}
+  };
+  if ($('gOrig')) $('gOrig').onclick = () => { const u = new URL(urlIdioma('es')); u.searchParams.set('guardar', '1'); location.href = u.toString(); };
+  $('guardManda').hidden = !navigator.share;
+  $('guardD').hidden = false; setTimeout(() => $('guardX').focus(), 30);
+}
+const urlMapa = () => 'https://canterigeno.github.io/mapa-actividades/';
+$('guardCopia').onclick = async () => {
+  let ok = false; try { await navigator.clipboard.writeText(urlMapa()); ok = true; } catch (e) {}
+  aviso(ok ? 'Enlace copiado' : 'Copia este enlace: ' + urlMapa(), ok ? 2600 : 9000); gEvento('copia');
+};
+$('guardManda').onclick = async () => { try { await navigator.share({title: 'Mapa de actividades', text: 'Mapa de barrancos, cuevas, ferratas, montaña y pernocta', url: urlMapa()}); gEvento('manda'); } catch (e) {} };
+$('guardYa').onclick = () => { ponG({ya: 1}); gEvento('ya-lo-tengo'); cierraGuardar(); pintaGuardar(); aviso('Perfecto: ya no te lo recordamos'); };
+const cierraGuardar = () => { $('guardD').hidden = true; };
+$('guardX').onclick = cierraGuardar;
+$('guardD').addEventListener('click', e => { if (e.target === $('guardD')) cierraGuardar(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('guardD').hidden) cierraGuardar(); });
+function guardado() { ponG({ya: 1, inst: Date.now()}); pintaGuardar(); aviso('¡Guardado! Ya lo tienes en la pantalla de inicio'); }
+addEventListener('appinstalled', () => { gEvento('instalado'); guardado(); });
+let gCerradaVisita = false;
+if (!G_IOS && !G_AND) { $('bienGuardar').textContent = '⭐ Guardar el mapa'; $('btnInst').textContent = '⭐ Guardar el mapa'; }   // en el ordenador no es «en el móvil»
+function pintaGuardar() {
+  const inst = gInstalada();
+  $('bienGuardar').hidden = $('bienGuardarT').hidden = inst; $('bienOk').classList.toggle('sec', !inst);
+  $('btnInst').hidden = inst;
+  $('guardB').hidden = inst || gCerradaVisita || !$('bienD').hidden;
+}
+$('bienGuardar').onclick = () => { cierraBienvenida(); pintaGuardar(); abreGuardar(); };
+$('btnInst').onclick = abreGuardar; $('guardBb').onclick = abreGuardar;
+$('guardBx').onclick = () => { gCerradaVisita = true; gEvento('franja-ahora-no'); pintaGuardar(); };
+new MutationObserver(pintaGuardar).observe($('bienD'), {attributes: true, attributeFilter: ['hidden']});
+pintaGuardar();
+try { if (new URLSearchParams(location.search).get('guardar') === '1' && !gInstalada()) setTimeout(abreGuardar, 600); } catch (e) {}
 
 // ---------- E-096 (v1.49): COMPARTIR — el mapa (botón de la franja de arriba) y cada ficha ----------
 // Usa el compartir del sistema (Web Share API); si no hay, copia al portapapeles y avisa «Enlace copiado».
