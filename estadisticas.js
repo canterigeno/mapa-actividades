@@ -1,0 +1,44 @@
+// Mapa de actividades v1.52 (2026-11-29, E-102): ESTADÍSTICAS DE VISITAS con GoatCounter (goatcounter.com).
+// Sin cookies, sin localStorage para contar, sin datos personales: GoatCounter no guarda la IP (solo un resumen temporal
+// para no contar dos veces) y saca país/región y móvil/PC del navegador. Así no hace falta aviso de cookies (RGPD).
+// Cuenta: visitas de la página, fichas abiertas (evento «ficha/ID»), búsquedas elegidas (evento «busca/…»: el NOMBRE del
+// resultado elegido, nunca el texto escrito) y «Compartir» (evento «compartir/mapa» o «compartir/ficha»).
+// Contador público discreto en «ⓘ»: total de visitas (necesita «Allow adding visitor counts on your website» en GoatCounter).
+// Sin cobertura: no cuenta y no da error (no se intenta si navigator.onLine es falso; todo va en try/catch).
+// Solo cuenta en https://canterigeno.github.io (no en pruebas locales) salvo con ?gc=prueba.
+// ACTIVAR: poner aquí el código del sitio de GoatCounter (el «xxx» de https://xxx.goatcounter.com). Vacío = no hace nada.
+const GC_CODIGO = '';
+const GC = (() => {
+  const q = new URLSearchParams(location.search);
+  const activo = !!GC_CODIGO && (location.hostname === 'canterigeno.github.io' || q.get('gc') === 'prueba');
+  const base = 'https://' + GC_CODIGO + '.goatcounter.com';
+  const corta = (s, n) => String(s || '').replace(/[\u0000-\u001f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
+  function envia(p, t, ev) {
+    try {
+      if (!activo || navigator.onLine === false) return false;
+      const u = new URLSearchParams({p, t: corta(t, 120), e: ev ? 'true' : 'false', s: String(screen.width || ''), rnd: Math.random().toString(36).slice(2)});
+      if (!ev && document.referrer && !document.referrer.startsWith(location.origin)) u.set('r', corta(document.referrer, 300));
+      const url = base + '/count?' + u.toString();
+      if (navigator.sendBeacon && navigator.sendBeacon(url)) return true;
+      const i = new Image(); i.onerror = i.onload = () => {}; i.src = url; return true;
+    } catch (e) { return false; }
+  }
+  const limpia = s => corta(s, 80).replace(/[/?#]+/g, '-');
+  const api = {
+    activo,
+    visita() { return envia(location.pathname || '/', document.title, false); },
+    ficha(id, nombre) { return envia('ficha/' + limpia(id), nombre, true); },
+    busca(tipo, nombre) { return envia('busca/' + limpia(tipo) + '/' + limpia(nombre), nombre, true); },
+    compartir(que, nombre) { return envia('compartir/' + limpia(que), nombre || que, true); },
+    async total() {   // número total de visitas (contador público); null si no hay o sin cobertura
+      try {
+        if (!activo || navigator.onLine === false) return null;
+        const r = await fetch(base + '/counter/TOTAL.json', {cache: 'no-store'}); if (!r.ok) return null;
+        const j = await r.json(); return j && j.count != null ? String(j.count) : null;
+      } catch (e) { return null; }
+    }
+  };
+  return api;
+})();
+window.GC = GC;   // app.js lo usa como window.GC (un const de nivel superior no es propiedad de window)
+try { if (document.visibilityState === 'prerender') document.addEventListener('visibilitychange', () => GC.visita(), {once: true}); else GC.visita(); } catch (e) {}
