@@ -1,4 +1,7 @@
-// Mapa de actividades v1.57 (2026-11-29, E-111 F1: FUERA DE ESPAÑA — Portugal, Andorra y Francia con datos de OpenStreetMap (cuevas, ferratas, barrancos, refugios guardados y libres, campings, áreas AC, vaciado, agua y esquí de travesía), por celdas que se bajan al acercarse; burbujas con el número de puntos de cada celda desde lejos). Antes v1.56 (2026-11-29, E-113: en Android sin instalación directa, botón «Abrir en Chrome» para cuando no hay menú ⋮ —mapa abierto dentro de otra app—; la hoja se actualiza si Chrome ofrece instalar; contador público también con el contador de la página). Antes v1.55 (2026-11-29, E-112: GUARDAR EL MAPA casi obligatorio —botón grande en la bienvenida, franja naranja de recordatorio hasta que se guarde, hoja con los pasos según el dispositivo: instalar como app, iPhone/iPad, navegadores dentro de otras apps, marcadores—). Antes v1.54 (2026-11-29, E-110: BIENVENIDA con todo lo que hay ahora —vuelve a salir una vez— y BOTÓN 🌐 DE IDIOMA: traducción automática con el Traductor de Google (solo si el usuario lo elige; la página se abre por translate.goog), aviso en el idioma del navegador dentro de la bienvenida). Antes v1.53 (2026-11-29, E-109: estadísticas ENCENDIDAS —código de GoatCounter «mapa-actividades»—). Antes v1.52 (2026-11-29, E-102: estadísticas de visitas sin cookies con GoatCounter —estadisticas.js—: visitas, fichas abiertas, búsquedas elegidas y Compartir; contador público en «ⓘ»; «Actualizado el … · N puntos»). Antes v1.51 (2026-11-28, E-101: CAPAS CC BY-SA APARTE —⛰ montaña de Camptocamp.org: esquí de travesía, raquetas, alpinismo/crestas/hielo y escalada; 🛖 refugios libres de Refuges.info— en archivos propios cc-by-sa/*.json con su licencia, que se bajan al encenderlas y se guardan con «Guardar zona»; enlace al BOLETÍN DE ALUDES oficial en las fichas de nieve). Antes v1.50 (2026-11-28, E-097: parking DEMASIADO LEJOS de la actividad = descartado —límite en línea recta por tipo: barrancos, cuevas y refugios 15 km, ferratas 6 km— al marcarlo y al enviarlo; BIENVENIDA de una pantalla la primera vez, que luego se abre con «ⓘ» en la franja de arriba). Antes v1.49 (2026-11-28, E-096: buscador en una franja fina arriba —nada flotando sobre el mapa—, botón «Compartir» el mapa siempre visible y «Compartir» en cada ficha con enlace que abre esa ficha (?id=) o ese punto (?ll=)). Antes v1.48 (2026-11-28, E-079: PROPUESTAS de los usuarios sin datos personales —parking de barrancos, cuevas y ferratas (inicio y fin), sitio de pernocta nuevo o corrección de uno a < 100 m con tipo, pago, servicios y descripción—, recuadro de confirmación con resumen y minimapa, envío a un Google Form con campo trampa, límite por dispositivo y cola sin cobertura, «Mis propuestas»; E-073: tabla v44 con gratis/pago de 51 áreas AC de las tandas 1–12).
+// Mapa de actividades v1.62 (2026-11-29): v1.61 (E-114b barrancos de Europa de OpenCanyon, E-114a cuevas sin información ocultas) + E-111 F3 de la v1.59 (fuera de España, el resto de Europa: 45 países, sin Rusia ni Turquía). Antes:
+// Mapa de actividades v1.61 (2026-11-29, E-114b: capa APARTE «Barrancos de Europa» de OpenCanyon —CC BY-NC-SA 4.0, mapa siempre no comercial (Rafael)— con los filtros de barrancos). Antes:
+// Mapa de actividades v1.60 (2026-11-29, E-114a: cuevas de España sin topografía ni datos —solo catálogo— OCULTAS POR DEFECTO, casilla «Cuevas sin información»; criterio de Rafael). Antes:
+// Mapa de actividades v1.58 (2026-11-29, E-111 F2: fuera de España también Italia, Suiza, Austria, Eslovenia y Alemania). Antes v1.57 (2026-11-29, E-111 F1: FUERA DE ESPAÑA — Portugal, Andorra y Francia con datos de OpenStreetMap (cuevas, ferratas, barrancos, refugios guardados y libres, campings, áreas AC, vaciado, agua y esquí de travesía), por celdas que se bajan al acercarse; burbujas con el número de puntos de cada celda desde lejos). Antes v1.56 (2026-11-29, E-113: en Android sin instalación directa, botón «Abrir en Chrome» para cuando no hay menú ⋮ —mapa abierto dentro de otra app—; la hoja se actualiza si Chrome ofrece instalar; contador público también con el contador de la página). Antes v1.55 (2026-11-29, E-112: GUARDAR EL MAPA casi obligatorio —botón grande en la bienvenida, franja naranja de recordatorio hasta que se guarde, hoja con los pasos según el dispositivo: instalar como app, iPhone/iPad, navegadores dentro de otras apps, marcadores—). Antes v1.54 (2026-11-29, E-110: BIENVENIDA con todo lo que hay ahora —vuelve a salir una vez— y BOTÓN 🌐 DE IDIOMA: traducción automática con el Traductor de Google (solo si el usuario lo elige; la página se abre por translate.goog), aviso en el idioma del navegador dentro de la bienvenida). Antes v1.53 (2026-11-29, E-109: estadísticas ENCENDIDAS —código de GoatCounter «mapa-actividades»—). Antes v1.52 (2026-11-29, E-102: estadísticas de visitas sin cookies con GoatCounter —estadisticas.js—: visitas, fichas abiertas, búsquedas elegidas y Compartir; contador público en «ⓘ»; «Actualizado el … · N puntos»). Antes v1.51 (2026-11-28, E-101: CAPAS CC BY-SA APARTE —⛰ montaña de Camptocamp.org: esquí de travesía, raquetas, alpinismo/crestas/hielo y escalada; 🛖 refugios libres de Refuges.info— en archivos propios cc-by-sa/*.json con su licencia, que se bajan al encenderlas y se guardan con «Guardar zona»; enlace al BOLETÍN DE ALUDES oficial en las fichas de nieve). Antes v1.50 (2026-11-28, E-097: parking DEMASIADO LEJOS de la actividad = descartado —límite en línea recta por tipo: barrancos, cuevas y refugios 15 km, ferratas 6 km— al marcarlo y al enviarlo; BIENVENIDA de una pantalla la primera vez, que luego se abre con «ⓘ» en la franja de arriba). Antes v1.49 (2026-11-28, E-096: buscador en una franja fina arriba —nada flotando sobre el mapa—, botón «Compartir» el mapa siempre visible y «Compartir» en cada ficha con enlace que abre esa ficha (?id=) o ese punto (?ll=)). Antes v1.48 (2026-11-28, E-079: PROPUESTAS de los usuarios sin datos personales —parking de barrancos, cuevas y ferratas (inicio y fin), sitio de pernocta nuevo o corrección de uno a < 100 m con tipo, pago, servicios y descripción—, recuadro de confirmación con resumen y minimapa, envío a un Google Form con campo trampa, límite por dispositivo y cola sin cobertura, «Mis propuestas»; E-073: tabla v44 con gratis/pago de 51 áreas AC de las tandas 1–12).
 // Mapa de actividades v1.47 (2026-11-28, E-092: 9 sitios de pernocta de Park4Night aprobados por Rafael en la tabla v43 —solo nombre, coordenadas y enlace; gratis/pago sin dato—; E-094: BUSCADOR GENERAL siempre visible encima del mapa —lupa arriba, también en «solo mapa»—, sin tildes ni mayúsculas y con erratas; sugerencias con icono y color del tipo; elegir = centrar y abrir la ficha; un pueblo = centrar allí y enseñar lo cercano; sin servicios externos).
 // Mapa de actividades v1.46 (2026-11-28, E-093: fallos hallados probando en el realme — 235 barrancos SIN GRADO no se veían nunca (casilla «Sin dato» en Compromiso); el contador ya no pone «0» de una capa apagada; el service worker ya no borra al actualizarse la copia sin cobertura guardada por «Guardar zona» y por las capas de agua/servicios).
 // Mapa de actividades v1.45 (2026-11-28, E-073: capas aparte de AGUA y de SERVICIOS furgo/AC de OpenStreetMap en capas.json —se descargan al encenderlas—; los 46 puntos de servicio salen de la pernocta (tabla v42); E-087: la ficha va en un panel propio y ya no se cierra sola; E-088: tres vistas —mapa y filtros, solo mapa, solo filtros—).
@@ -55,6 +58,10 @@ const cl = L.markerClusterGroup({chunkedLoading: true, disableClusteringAtZoom: 
 map.addLayer(cl);
 
 let P = [];  // puntos normalizados
+// E-114a (v1.60, criterio de Rafael 2026-11-29): cueva «sin información» = sin topografía y sin desarrollo, profundidad, desnivel, recorrido
+// ni longitud en la ficha (solo «cueva del catálogo, cota X»). Siguen en la tabla, pero ocultas por defecto: casilla #sinInfo para verlas.
+const SI_RE = /desarrollo|profundidad|desnivel|recorrido|longitud/i; let NSI = 0;
+function sinInfo(o, t) { return t === 'c' && !String(o.topo || '').trim() && !SI_RE.test([o.desc, o.acceso, o.restr, o.nombre].map(x => x || '').join(' ')); }
 function normal(o) {
   const t = ({barranco:'b',ferrata:'f',pernocta:'p',cueva:'c',refugio:'r'})[o.t] || o.t;
   const est = t === 'r' ? String(o.pt || '') : '', ek = !est ? '?' : /cerrad|privad/i.test(est) ? 'x' : /guardad/i.test(est) ? 'g' : /^libre/i.test(est) ? 'l' : '?';
@@ -67,11 +74,12 @@ function normal(o) {
     comb:String(o.comb || '').toLowerCase(), restr:o.restr || '', ep:o.epoca || '', pt, pg, de:o.desc || '', url:o.url || '', cau:o.caudal || '', fu:o.fuente || '', pr:o.prov || '', cc:o.ccaa || '', pn:o.pnota || '', pf:o.pfu || '', est, ek,
     ps: num(o.ps_lat) != null ? {la: num(o.ps_lat), lo: num(o.ps_lon), fu: o.ps_fu || ''} : null,
     pi: num(o.pi_lat) != null ? {la: num(o.pi_lat), lo: num(o.pi_lon), fu: o.pi_fu || ''} : null,
-    topo: enl(o.topo), acc: enl(o.acceso)};
+    topo: enl(o.topo), acc: enl(o.acceso), si: sinInfo(o, t)};
 }
 // E-063: enlaces «fuente|texto|url ‖ …» (topografías y accesos; solo enlaces a la web de origen, en el orden de la tabla: Espeleoclub Viana primero)
 function enl(v) { return String(v || '').split(' ‖ ').map(x => x.split('|')).filter(x => x.length >= 3 && /^https?:/.test(x[2])).map(x => ({fu: x[0], t: x[1], u: x.slice(2).join('|')})); }
 function fichaEnlaces(p) {
+  if (p.si) return '<div class="pks"><small>ℹ️ Sin topografía ni datos espeleológicos en las fuentes (solo catálogo). Sale porque está marcada «Cuevas sin información».</small></div>' + (p.acc.length ? fichaEnlaces({...p, si: false, topo: []}) : '');   // E-114a
   if (!p.topo.length && !p.acc.length) return p.t === 'c' ? '<div class="pks"><small>Topografía: sin enlace todavía.</small></div>' : '';
   const li = (l, cab) => l.length ? `<div><b>${cab}</b><br>${l.map(x => `<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a> <small>(${esc(x.fu)})</small>`).join('<br>')}</div>` : '';
   return `<div class="pks">${li(p.topo, p.topo.length > 1 ? `📐 Topografías (${p.topo.length}, por fuente; Viana primero)` : '📐 Topografía (fuente)')}${li(p.acc, '🥾 Acceso / ficha de la fuente')}</div>`;
@@ -94,8 +102,8 @@ async function cargar() {
   if (txt.trim().startsWith('{')) { const j = JSON.parse(txt); info = j; filas = j.rows.map(r => Object.fromEntries(j.cols.map((k, i) => [k, r[i]]))); }
   else filas = parseCSV(txt);
   P = filas.filter(o => !o.oculto).map(normal).filter(p => p.la != null && p.lo != null);   // E-064: los ocultados por la actualización mensual (con motivo) no se pintan
-  const n = {b:0,f:0,c:0,p:0,r:0}; P.forEach(p => n[p.t] = (n[p.t] || 0) + 1);
-  $('fuente').innerHTML = `<small>${n.b} barrancos · ${n.f} ferratas · ${n.c} cuevas · ${n.p} pernocta · ${n.r} refugios${info.version ? ' · datos ' + esc(String(info.version).split(' (')[0]) : ''}${desdeCache ? ' · <b>copia sin conexión</b>' : ''}</small>`;
+  const n = {b:0,f:0,c:0,p:0,r:0}; P.forEach(p => n[p.t] = (n[p.t] || 0) + 1); NSI = P.filter(p => p.si).length;   // E-114a
+  $('fuente').innerHTML = `<small>${n.b} barrancos · ${n.f} ferratas · ${n.c - NSI} cuevas${NSI ? ` (+${NSI} sin información, ocultas)` : ''} · ${n.p} pernocta · ${n.r} refugios${info.version ? ' · datos ' + esc(String(info.version).split(' (')[0]) : ''}${desdeCache ? ' · <b>copia sin conexión</b>' : ''}</small>`;
   $('lic').textContent = info.licencias || '';
   { const fs = (String(info.version || '').split(' · antes')[0] + ' ' + String(info.generado || '')).match(/\d{4}-\d{2}-\d{2}/g) || []; const f1 = fs.sort().pop(); const ft = f1 ? f1.split('-').reverse().map((x, i) => i < 2 ? +x : x).join('-') : '';   // la fecha más reciente de la tabla   // E-102
     const t = (ft ? 'Actualizado el ' + ft + ' · ' : '') + P.length.toLocaleString('es-ES') + ' puntos'; if ($('actu')) $('actu').textContent = t;
@@ -279,7 +287,9 @@ document.querySelectorAll('.cap').forEach(e => e.addEventListener('change', () =
 // ---------- E-101 (v1.51): CAPAS CC BY-SA APARTE — ⛰ Montaña de Camptocamp.org y 🛖 refugios libres de Refuges.info ----------
 // Cada una va en su propio archivo (cc-by-sa/*.json) con su licencia y atribución dentro: NO se mezclan con datos.json ni capas.json,
 // para que la licencia CC BY-SA (compartir igual) no alcance al resto del mapa. Solo se descargan al encender la capa y «Guardar zona» las guarda.
-const YURL = {m: 'cc-by-sa/montana-camptocamp.json', r: 'cc-by-sa/refugios-refuges-info.json'};
+const YURL = {m: 'cc-by-sa/montana-camptocamp.json', r: 'cc-by-sa/refugios-refuges-info.json', b: 'cc-by-nc-sa/barrancos-opencanyon.json'};   // E-114b: b = CC BY-NC-SA (aparte)
+const PAISN = {AD: 'Andorra', AL: 'Albania', AT: 'Austria', BA: 'Bosnia y Herzegovina', BG: 'Bulgaria', CH: 'Suiza', DE: 'Alemania', FR: 'Francia', GB: 'Reino Unido', GE: 'Georgia', GR: 'Grecia', HR: 'Croacia',
+  IT: 'Italia', LI: 'Liechtenstein', MC: 'Mónaco', ME: 'Montenegro', MK: 'Macedonia del Norte', PL: 'Polonia', PT: 'Portugal', RO: 'Rumanía', RS: 'Serbia', RU: 'Rusia', SI: 'Eslovenia', SK: 'Eslovaquia', TR: 'Turquía'};
 const YCOL = ['#2e9e4f', '#2f6fd0', '#d23a2f', '#8a3fc4', '#111', '#8a8f8c'];   // verde, azul, rojo, morado, negro, gris (sin grado)
 const YGN = {e: 'Esquí de travesía', r: 'Raquetas', a: 'Alpinismo / crestas / hielo', s: 'Escalada', f: 'Vía ferrata'};
 const YGI = {e: '⛷', r: '🥾', a: '🏔', s: '🧗', f: '🪜'};
@@ -301,7 +311,10 @@ const YCARGA = {};
 const triIco = c => L.divIcon({className: 'ytri', html: `<svg viewBox="0 0 16 14" width="16" height="14"><path d="M8 1 15 13H1z" fill="${c}" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>`, iconSize: [16, 14], iconAnchor: [8, 9]});
 const YICO = YCOL.map(triIco);
 const casaIco = L.divIcon({className: 'ytri', html: '<svg viewBox="0 0 16 15" width="17" height="16"><path d="M8 1.2 15 7.6h-2.2V14H3.2V7.6H1z" fill="#ad1457" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg>', iconSize: [17, 16], iconAnchor: [8, 9]});
-const clM = clX('clmt'), clR = clX('clri'); map.addLayer(clM); map.addLayer(clR);
+const clM = clX('clmt'), clR = clX('clri'), clB = clX('clbo'); map.addLayer(clM); map.addLayer(clR); map.addLayer(clB);
+// E-114b: se baja al acercarse (zoom ≥ 7) o al mirar fuera de España (centro fuera del recuadro de España y Canarias)
+function ocCerca() { const z = map.getZoom(), c = map.getCenter(); return z >= 7 || !(c.lat > 27 && c.lat < 44 && c.lng > -18.5 && c.lng < 3.4); }   // recuadro de España con Canarias (también el mar entre medias)
+map.on('moveend zoomend', () => { if (!YCARGA.b && $('euOn') && $('euOn').checked && vals('t').has('b') && ocCerca()) cargaY('b').then(ok => { if (ok) aplicar(); }); });
 async function leeY(u) {   // red primero; sin cobertura, la copia guardada (como capas.json)
   try { const r = await fetch(u, {cache: 'no-cache'}); if (!r.ok) throw new Error(r.status); const t = await r.clone().text();
     if ('caches' in window) caches.open('datos-v1').then(c => c.put(u, r)).catch(() => {}); return t; }
@@ -310,16 +323,21 @@ async function leeY(u) {   // red primero; sin cobertura, la copia guardada (com
 function cargaY(k) {
   if (YCARGA[k]) return YCARGA[k];
   YCARGA[k] = (async () => {
-    estado(k === 'm' ? 'Cargando montaña de Camptocamp (≈0,2 MB)…' : 'Cargando refugios de Refuges.info…');
+    estado(k === 'm' ? 'Cargando montaña de Camptocamp (≈0,2 MB)…' : k === 'b' ? 'Cargando barrancos de Europa de OpenCanyon (≈0,2 MB)…' : 'Cargando refugios de Refuges.info…');
     const txt = await leeY(YURL[k]);
     if (!txt) { estado('No se ha podido cargar la capa (sin cobertura y sin copia guardada).'); YCARGA[k] = null; return false; }
-    const j = JSON.parse(txt), pv = j.prov.map(s => s.split('|')), nuevos = [];
-    if (k === 'm') j.rows.forEach(r => nuevos.push({y: 'm', la: r[0], lo: r[1], id: r[2], n: r[3], g: r[4], gr: r[5], c: r[6], dn: r[7], am: r[8], or: r[9], du: r[10], rs: r[11], lg: r[12], pr: pv[r[13]][0], cc: pv[r[13]][1], av: r[14], ma: r[15]}));
+    const j = JSON.parse(txt), pv = (j.prov || []).map(s => s.split('|')), nuevos = [];
+    if (k === 'b') j.rows.forEach(r => nuevos.push({y: 'b', la: r[0], lo: r[1], id: r[2], n: r[3], V: r[4], A: r[5], lv: r[6] || '', ta: r[7], td: r[8], tr: r[9], rm: r[10], val: r[11], ult: r[12], ni: r[13],
+      pa: r[14], cc: PAISN[r[14]] || r[14], pr: r[15] || '', ps: r[16], pi: r[17], ini: r[18], fin: r[19]}));   // E-114b
+    else if (k === 'm') j.rows.forEach(r => nuevos.push({y: 'm', la: r[0], lo: r[1], id: r[2], n: r[3], g: r[4], gr: r[5], c: r[6], dn: r[7], am: r[8], or: r[9], du: r[10], rs: r[11], lg: r[12], pr: pv[r[13]][0], cc: pv[r[13]][1], av: r[14], ma: r[15]}));
     else j.rows.forEach(r => nuevos.push({y: 'r', la: r[0], lo: r[1], id: r[2], n: r[3], pl: r[4], al: r[5], fl: r[6] || '', pc: r[7], pr: pv[r[8]][0], cc: pv[r[8]][1], dup: r[9], u: r[10]}));
     const base = Y.length; Y = Y.concat(nuevos);
-    nuevos.forEach((y, i) => { const m = L.marker([y.la, y.lo], {icon: y.y === 'm' ? YICO[y.c] : casaIco, title: y.n}); m.on('click', () => abreFicha(fichaY(y), [y.la, y.lo], null)); m._y = y; YMK[base + i] = m; });
-    YLIC[k] = j.licencias || ''; $('licY').innerHTML = Object.values(YLIC).map(esc).join('<br>') + ' · <a href="cc-by-sa/LICENCIA.html" target="_blank" rel="noopener">Licencia de estas capas</a>';
-    if (k === 'm') { const n = {}; nuevos.forEach(y => [...y.g].forEach(g => n[g] = (n[g] || 0) + 1));
+    nuevos.forEach((y, i) => { const m = y.y === 'b' ? L.circleMarker([y.la, y.lo], {radius: 7, color: '#fff', weight: 1.6, dashArray: '2 2', fillColor: COL[LVC[y.lv]] || COL.gris, fillOpacity: .95})
+      : L.marker([y.la, y.lo], {icon: y.y === 'm' ? YICO[y.c] : casaIco, title: y.n}); m.on('click', () => abreFicha(fichaY(y), [y.la, y.lo], null)); m._y = y; YMK[base + i] = m; });
+    YLIC[k] = j.licencias || ''; $('licY').innerHTML = Object.values(YLIC).map(esc).join('<br>') + ' · <a href="cc-by-sa/LICENCIA.html" target="_blank" rel="noopener">Licencia de las capas CC BY-SA</a>'
+      + (YLIC.b ? ' · <a href="cc-by-nc-sa/LICENCIA.html" target="_blank" rel="noopener">Licencia de la capa CC BY-NC-SA</a>' : '');
+    if (k === 'b') {}
+    else if (k === 'm') { const n = {}; nuevos.forEach(y => [...y.g].forEach(g => n[g] = (n[g] || 0) + 1));
       document.querySelectorAll('.ym').forEach(e => { const s = e.parentNode.querySelector('.n'); if (s) s.textContent = '(' + (n[e.value] || 0).toLocaleString('es-ES') + ')'; }); }
     else { const s = $('nRI'); if (s) s.textContent = '(' + nuevos.length.toLocaleString('es-ES') + ')'; }
     estado(''); return true;
@@ -329,6 +347,18 @@ function cargaY(k) {
 function fichaY(y) {
   const gm = `<a href="https://www.google.com/maps/dir/?api=1&destination=${y.la},${y.lo}" target="_blank" rel="noopener">Cómo llegar</a> · <a href="#" onclick="alrededor(${y.la},${y.lo},'${esc(y.n).replace(/'/g, '')}');return false">Buscar alrededor</a>`;
   const tabla = R => `<table>${R.filter(Boolean).map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>`;
+  if (y.y === 'b') {   // E-114b: barranco de OpenCanyon (CC BY-NC-SA 4.0)
+    const u = `https://www.opencanyon.org/es/canyon/${y.id}`, mn = v => v == null ? null : v === 0 ? 'inmediato' : v >= 60 ? (Math.floor(v / 60) + ' h' + (v % 60 ? ' ' + v % 60 + ' min' : '')) : v + ' min';
+    const gm2 = p => `<a href="https://www.google.com/maps/dir/?api=1&destination=${p[0]},${p[1]}" target="_blank" rel="noopener">cómo llegar</a>`;
+    const R = [['Tipo', 'Barranco (OpenCanyon)'], ['Graduación', `V${y.V ?? '?'} A${y.A ?? '?'} ${y.lv || ''}`.trim()], y.lv ? ['Compromiso', y.lv] : null,
+      mn(y.ta) ? ['Aproximación', mn(y.ta)] : null, mn(y.td) ? ['Descenso', mn(y.td)] : null, mn(y.tr) ? ['Retorno', mn(y.tr)] : null,
+      y.rm ? ['Rápel más largo', y.rm + ' m'] : null, y.val ? ['Valoración', y.val + ' ⭐ (OpenCanyon)'] : null,
+      y.ni ? ['Informes', y.ni + (y.ult ? ' (último ' + y.ult.split('-').reverse().join('-') + ')' : '')] : null,
+      ['País', y.cc + (y.pr ? ' · ' + y.pr : '')], ['Ojo', 'Datos resumidos de OpenCanyon: lee la reseña completa, los informes recientes y el caudal antes de ir.']];
+    const pk = [y.ps ? `🅿️↑ Parking superior: ${gm2(y.ps)}` : '', y.pi ? `🅿️↓ Parking inferior: ${gm2(y.pi)}` : '', y.ini ? `Inicio del barranco: ${gm2(y.ini)}` : '', y.fin ? `Fin del barranco: ${gm2(y.fin)}` : ''].filter(Boolean);
+    return `<div class="pop"><b>${esc(y.n || 'Barranco')}</b><div class="fts"><a class="ft" href="${u}" target="_blank" rel="noopener">OpenCanyon</a></div>${tabla(R)}${pk.length ? `<div class="pks">${pk.join('<br>')}</div>` : ''}
+    ${gm}<p class="yat"><small>Fuente: <a href="${u}" target="_blank" rel="noopener">OpenCanyon.org</a> · © sus autores · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> (resumen; uso no comercial)</small></p></div>`;
+  }
   if (y.y === 'm') {
     const u = `https://www.camptocamp.org/routes/${y.id}`, hist = `https://www.camptocamp.org/routes/history/${y.id}/${y.lg || 'es'}`;
     const R = [['Tipo', [...y.g].map(g => YGN[g]).join(' · ')], y.gr ? ['Grados', y.gr] : ['Grados', 'sin grado en Camptocamp'],
@@ -351,20 +381,26 @@ function fichaY(y) {
 document.querySelectorAll('.cy').forEach(e => e.addEventListener('change', () => { if (e.checked) cargaY(e.value).then(ok => { if (ok) aplicar(); }); else aplicar(); }));
 // Llamada desde aplicar(): filtra y agrupa las capas CC BY-SA; devuelve los contadores.
 function aplicarY(CC, PR, q, R, cerca) {
-  const YS = vals('cy'), YG = vals('ym'), sinDup = $('ydup') && $('ydup').checked, onM = [], onR = [];
-  if (YS.size && Y.length) Y.forEach((y, j) => {
-    if (!YS.has(y.y)) return;
+  const YS = vals('cy'), YG = vals('ym'), sinDup = $('ydup') && $('ydup').checked, onM = [], onR = [], onB = [];
+  // E-114b: barrancos de Europa de OpenCanyon con «Fuera de España» + tipo Barrancos y los mismos filtros de barrancos
+  const OCB = !!($('euOn') && $('euOn').checked && vals('t').has('b')), LVs = vals('lv'), inc = $('incSin').checked, sinComb = $('sinComb').checked;
+  const bf = ['vmax', 'amax', 'ret', 'apx', 'dsc'].map(k => num($(k).value)), okMax = (v, m) => m == null || (v == null ? inc : v <= m), okRet = (v, m) => m == null || (v == null ? inc : m === 0 ? v === 0 : v < m);
+  const pasaB = y => LVs.has(y.lv || '?') && okMax(y.V, bf[0]) && okMax(y.A, bf[1]) && okRet(y.tr, bf[2]) && okMax(y.ta, bf[3]) && okMax(y.td, bf[4]) && !(sinComb && !inc);
+  if (OCB && !YCARGA.b && ocCerca()) cargaY('b').then(ok => { if (ok) aplicar(); });
+  if ((YS.size || OCB) && Y.length) Y.forEach((y, j) => {
+    if (y.y === 'b') { if (!OCB || !pasaB(y)) return; } else if (!YS.has(y.y)) return;
     if (y.y === 'm' && ![...y.g].some(g => YG.has(g))) return;
     if (y.y === 'r' && sinDup && y.dup) return;
     if (CC && y.cc !== CC) return; if (PR && y.pr !== PR) return;
     if (q && !(y.n + ' ' + y.pr + ' ' + y.cc + ' ' + (y.ma || '') + (y.y === 'm' ? [...y.g].map(g => ' ' + YTL[g]).join('') : ' refugio libre')).toLowerCase().includes(q)) return;
     if (CEN) { const d = distKm(CEN.lat, CEN.lng, y.la, y.lo); if (R != null && d > R) return; cerca.push([d, -1e6 - j]); }
-    (y.y === 'm' ? onM : onR).push(YMK[j]);
+    (y.y === 'm' ? onM : y.y === 'b' ? onB : onR).push(YMK[j]);
   });
-  const sig = [[...YS], [...YG], sinDup, CC, PR, q, CEN ? [CEN.lat, CEN.lng, R] : '', Y.length].join('|');
-  if (sig !== YSIG) { YSIG = sig; clM.clearLayers(); clM.addLayers(onM); clR.clearLayers(); clR.addLayers(onR); }
+  const sig = [[...YS], [...YG], sinDup, CC, PR, q, CEN ? [CEN.lat, CEN.lng, R] : '', Y.length, OCB, [...LVs], bf, inc, sinComb].join('|');
+  if (sig !== YSIG) { YSIG = sig; clM.clearLayers(); clM.addLayers(onM); clR.clearLayers(); clR.addLayers(onR); clB.clearLayers(); clB.addLayers(onB); }
   const t = (YS.has('m') ? (Y.some(y => y.y === 'm') ? ` · ⛰ ${onM.length.toLocaleString('es-ES')} de montaña` : ' · cargando montaña…') : '') +
-    (YS.has('r') ? (Y.some(y => y.y === 'r') ? ` · 🛖 ${onR.length.toLocaleString('es-ES')} refugios libres` : ' · cargando refugios…') : '');
+    (YS.has('r') ? (Y.some(y => y.y === 'r') ? ` · 🛖 ${onR.length.toLocaleString('es-ES')} refugios libres` : ' · cargando refugios…') : '') +
+    (OCB && YCARGA.b ? (Y.some(y => y.y === 'b') ? ` · 🇪🇺 ${onB.length.toLocaleString('es-ES')} barrancos de Europa (OpenCanyon)` : ' · cargando barrancos de Europa…') : '');
   return t;
 }
 
@@ -454,14 +490,15 @@ async function aplicaEU() {
   if (n0) n0.textContent = ks.length ? `🇪🇺 Fuera de España (aquí): ${on.length.toLocaleString('es-ES')} puntos de OpenStreetMap` : '';
 }
 function fichaEU(f) {
-  const [la, lo, t, n, osm, ele, cap, , web] = f;
+  const [la, lo, t, n, osm, ele, cap, , web, wiki, ref, lon, prof, desc, gr] = f;
   const u = `https://www.openstreetmap.org/${({n: 'node', w: 'way', r: 'relation'})[osm[0]]}/${osm.slice(1)}`;
   const pg = {g: 'Gratis (según OSM)', p: 'De pago'}[f[7]] || (t === 'k' || t === 'a' || t === 'v' ? 'Sin dato' : null);
-  const R = [['Tipo', EUT[t]], ele != null ? ['Altitud', ele + ' m'] : null, cap != null ? ['Plazas', cap] : null, pg ? ['Pago', pg] : null,
+  const R = [['Tipo', EUT[t]], gr ? ['Grado', gr] : null, lon ? ['Desarrollo', lon.toLocaleString('es-ES') + ' m'] : null, prof ? ['Profundidad', prof.toLocaleString('es-ES') + ' m'] : null,
+    ele != null ? ['Altitud', ele + ' m'] : null, cap != null ? ['Plazas', cap] : null, pg ? ['Pago', pg] : null, ref ? ['Catálogo', ref] : null,
     ['Ojo', t === 'c' ? 'Dato de OpenStreetMap: mira permisos, protección y seguridad antes de entrar.' : t === 'f' || t === 'b' || t === 'e'
-      ? 'Dato de OpenStreetMap sin reseña ni dificultad: busca la reseña y las condiciones antes de salir.' : t === 'w'
+      ? 'Dato de OpenStreetMap: busca la reseña completa y las condiciones antes de salir.' : t === 'w'
       ? 'Dato de OpenStreetMap: puede estar seco o cortado.' : 'Dato de OpenStreetMap: puede estar cerrado o haber cambiado; mira las señales.']];
-  return `<div class="pop"><b>${esc(n || EUT[t])}</b><div class="fts"><a class="ft" href="${u}" target="_blank" rel="noopener">OpenStreetMap</a>${web ? ` <a class="ft" href="${esc(web)}" target="_blank" rel="noopener">Web</a>` : ''}</div>
+  return `<div class="pop"><b>${esc(n || EUT[t])}</b><div class="fts"><a class="ft" href="${u}" target="_blank" rel="noopener">OpenStreetMap</a>${web ? ` <a class="ft" href="${esc(web)}" target="_blank" rel="noopener">Web</a>` : ''}${wiki ? ` <a class="ft" href="${esc(wiki)}" target="_blank" rel="noopener">${/wikidata/.test(wiki) ? 'Wikidata' : 'Wikipedia'}</a>` : ''}</div>${desc ? `<p class="yrs">${esc(desc)}</p>` : ''}
   <table>${R.filter(Boolean).map(r => `<tr><td>${esc(r[0])}</td><td>${esc(String(r[1]))}</td></tr>`).join('')}</table>
   <a href="https://www.google.com/maps/dir/?api=1&destination=${la},${lo}" target="_blank" rel="noopener">Cómo llegar</a>
   <p class="yat"><small>Fuera de España · Datos © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores de OpenStreetMap</a> (ODbL)</small></p></div>`;
@@ -499,6 +536,7 @@ function aplicar() {
     if (p.t === 'p' && (!PT.has(p.pt) || !PG.has(p.pg))) return;
     if (p.t === 'r' && !vals('re').has(p.ek)) return;
     if (p.t === 'c' && $('soloTopo').checked && !p.topo.length) return;
+    if (p.si && !$('sinInfo').checked) return;   // E-114a: cuevas sin información, ocultas por defecto
     if (q && !(p.n + ' ' + p.z + ' ' + p.pr + ' ' + p.cc).toLowerCase().includes(q)) return;
     if (CEN) { const d = distKm(CEN.lat, CEN.lng, p.la, p.lo); if (R != null && d > R) return; cerca.push([d, i]); }
     on.push(MK[i]);
@@ -755,7 +793,8 @@ function busca(qr, lim = 12) {
   const tip = ts.filter(t => BTIPO[t]), nom = ts.filter(t => !BTIPO[t]).length ? ts.filter(t => !BTIPO[t]) : ts;   // solo «sima»: busca por nombre
   const sinTipo = !tip.length || tip.length === ts.length;   // sin palabras de tipo, o solo de tipo («sima»): todo por nombre
   const out = [];
-  for (const e of BI) { const pt = P[e.i].t; let s = 0, ok = true;
+  for (const e of BI) { if (P[e.i].si && !$('sinInfo').checked) continue;   // E-114a
+    const pt = P[e.i].t; let s = 0, ok = true;
     if (!sinTipo) { if (tip.some(t => BTIPO[t] !== pt)) continue; s += 2 * tip.length; }
     for (const t of nom) { const v = puntoPal(t, e.w); if (!v) { ok = false; break; } s += v; }
     if (!ok) continue; if (e.n === q) s += 20; else if (e.n.startsWith(q)) s += 10; else if (e.n.includes(q)) s += 6;
@@ -768,8 +807,9 @@ function busca(qr, lim = 12) {
     if (!sinTipo && tip.some(t => BTIPO[t] !== (x.k === 'v' ? 'v' : 'a'))) return;
     let s = 0; for (const t of nom) { const v = puntoPal(t, n.split(' ')); if (!v) return; s += v; } out.push({s: s - 1, k: 'x', j}); });
   const YS = vals('cy');   // E-101: montaña y refugios libres, solo si su capa está encendida
-  if (YS.size && Y.length) Y.forEach((y, j) => { if (!y.n || !YS.has(y.y)) return; const n = fold(y.n + ' ' + (y.ma || ''));
-    if (!sinTipo && tip.some(t => !(y.y === 'r' && BTIPO[t] === 'r'))) return;
+  const OCB = $('euOn') && $('euOn').checked && vals('t').has('b');   // E-114b
+  if ((YS.size || OCB) && Y.length) Y.forEach((y, j) => { if (!y.n || (y.y === 'b' ? !OCB : !YS.has(y.y))) return; const n = fold(y.n + ' ' + (y.ma || '') + (y.y === 'b' ? ' ' + y.cc : ''));
+    if (!sinTipo && tip.some(t => !((y.y === 'r' && BTIPO[t] === 'r') || (y.y === 'b' && BTIPO[t] === 'b')))) return;
     let s = 0; for (const t of nom) { const v = puntoPal(t, n.split(' ')); if (!v) return; s += v; } out.push({s: s - 1, k: 'y', j}); });
   // A igual puntuación, primero lo más cercano al centro del mapa (y los lugares antes que las actividades).
   const c = map.getCenter(), ll = r => r.k === 'p' ? [P[r.i].la, P[r.i].lo] : r.k === 'l' ? [r.l.la, r.l.lo] : r.k === 'y' ? [Y[r.j].la, Y[r.j].lo] : [X[r.j].la, X[r.j].lo];
@@ -946,7 +986,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v1.57', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v1.62', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
