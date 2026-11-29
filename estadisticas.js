@@ -1,4 +1,4 @@
-// Mapa de actividades v1.53 (2026-11-29, E-109: código de GoatCounter puesto → cuenta de verdad). Antes v1.52 (2026-11-29, E-102): ESTADÍSTICAS DE VISITAS con GoatCounter (goatcounter.com).
+// Mapa de actividades v1.54 (2026-11-29, E-110: también cuenta en la versión traducida por Google —canterigeno-github-io.translate.goog— y el evento «idioma/xx» al elegir idioma). Antes v1.53 (2026-11-29, E-109: código de GoatCounter puesto → cuenta de verdad). Antes v1.52 (2026-11-29, E-102): ESTADÍSTICAS DE VISITAS con GoatCounter (goatcounter.com).
 // Sin cookies, sin localStorage para contar, sin datos personales: GoatCounter no guarda la IP (solo un resumen temporal
 // para no contar dos veces) y saca país/región y móvil/PC del navegador. Así no hace falta aviso de cookies (RGPD).
 // Cuenta: visitas de la página, fichas abiertas (evento «ficha/ID»), búsquedas elegidas (evento «busca/…»: el NOMBRE del
@@ -10,7 +10,7 @@
 const GC_CODIGO = 'mapa-actividades';
 const GC = (() => {
   const q = new URLSearchParams(location.search);
-  const activo = !!GC_CODIGO && (location.hostname === 'canterigeno.github.io' || q.get('gc') === 'prueba');
+  const activo = !!GC_CODIGO && (location.hostname === 'canterigeno.github.io' || location.hostname === 'canterigeno-github-io.translate.goog' || q.get('gc') === 'prueba');
   const base = 'https://' + GC_CODIGO + '.goatcounter.com';
   const corta = (s, n) => String(s || '').replace(/[\u0000-\u001f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
   function envia(p, t, ev) {
@@ -29,6 +29,7 @@ const GC = (() => {
     visita() { return envia(location.pathname || '/', document.title, false); },
     ficha(id, nombre) { return envia('ficha/' + limpia(id), nombre, true); },
     busca(tipo, nombre) { return envia('busca/' + limpia(tipo) + '/' + limpia(nombre), nombre, true); },
+    idioma(tl) { return envia('idioma/' + limpia(tl), tl, true); },
     compartir(que, nombre) { return envia('compartir/' + limpia(que), nombre || que, true); },
     async total() {   // número total de visitas (contador público); null si no hay o sin cobertura
       try {

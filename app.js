@@ -1,4 +1,4 @@
-// Mapa de actividades v1.53 (2026-11-29, E-109: estadísticas ENCENDIDAS —código de GoatCounter «mapa-actividades»—). Antes v1.52 (2026-11-29, E-102: estadísticas de visitas sin cookies con GoatCounter —estadisticas.js—: visitas, fichas abiertas, búsquedas elegidas y Compartir; contador público en «ⓘ»; «Actualizado el … · N puntos»). Antes v1.51 (2026-11-28, E-101: CAPAS CC BY-SA APARTE —⛰ montaña de Camptocamp.org: esquí de travesía, raquetas, alpinismo/crestas/hielo y escalada; 🛖 refugios libres de Refuges.info— en archivos propios cc-by-sa/*.json con su licencia, que se bajan al encenderlas y se guardan con «Guardar zona»; enlace al BOLETÍN DE ALUDES oficial en las fichas de nieve). Antes v1.50 (2026-11-28, E-097: parking DEMASIADO LEJOS de la actividad = descartado —límite en línea recta por tipo: barrancos, cuevas y refugios 15 km, ferratas 6 km— al marcarlo y al enviarlo; BIENVENIDA de una pantalla la primera vez, que luego se abre con «ⓘ» en la franja de arriba). Antes v1.49 (2026-11-28, E-096: buscador en una franja fina arriba —nada flotando sobre el mapa—, botón «Compartir» el mapa siempre visible y «Compartir» en cada ficha con enlace que abre esa ficha (?id=) o ese punto (?ll=)). Antes v1.48 (2026-11-28, E-079: PROPUESTAS de los usuarios sin datos personales —parking de barrancos, cuevas y ferratas (inicio y fin), sitio de pernocta nuevo o corrección de uno a < 100 m con tipo, pago, servicios y descripción—, recuadro de confirmación con resumen y minimapa, envío a un Google Form con campo trampa, límite por dispositivo y cola sin cobertura, «Mis propuestas»; E-073: tabla v44 con gratis/pago de 51 áreas AC de las tandas 1–12).
+// Mapa de actividades v1.54 (2026-11-29, E-110: BIENVENIDA con todo lo que hay ahora —vuelve a salir una vez— y BOTÓN 🌐 DE IDIOMA: traducción automática con el Traductor de Google (solo si el usuario lo elige; la página se abre por translate.goog), aviso en el idioma del navegador dentro de la bienvenida). Antes v1.53 (2026-11-29, E-109: estadísticas ENCENDIDAS —código de GoatCounter «mapa-actividades»—). Antes v1.52 (2026-11-29, E-102: estadísticas de visitas sin cookies con GoatCounter —estadisticas.js—: visitas, fichas abiertas, búsquedas elegidas y Compartir; contador público en «ⓘ»; «Actualizado el … · N puntos»). Antes v1.51 (2026-11-28, E-101: CAPAS CC BY-SA APARTE —⛰ montaña de Camptocamp.org: esquí de travesía, raquetas, alpinismo/crestas/hielo y escalada; 🛖 refugios libres de Refuges.info— en archivos propios cc-by-sa/*.json con su licencia, que se bajan al encenderlas y se guardan con «Guardar zona»; enlace al BOLETÍN DE ALUDES oficial en las fichas de nieve). Antes v1.50 (2026-11-28, E-097: parking DEMASIADO LEJOS de la actividad = descartado —límite en línea recta por tipo: barrancos, cuevas y refugios 15 km, ferratas 6 km— al marcarlo y al enviarlo; BIENVENIDA de una pantalla la primera vez, que luego se abre con «ⓘ» en la franja de arriba). Antes v1.49 (2026-11-28, E-096: buscador en una franja fina arriba —nada flotando sobre el mapa—, botón «Compartir» el mapa siempre visible y «Compartir» en cada ficha con enlace que abre esa ficha (?id=) o ese punto (?ll=)). Antes v1.48 (2026-11-28, E-079: PROPUESTAS de los usuarios sin datos personales —parking de barrancos, cuevas y ferratas (inicio y fin), sitio de pernocta nuevo o corrección de uno a < 100 m con tipo, pago, servicios y descripción—, recuadro de confirmación con resumen y minimapa, envío a un Google Form con campo trampa, límite por dispositivo y cola sin cobertura, «Mis propuestas»; E-073: tabla v44 con gratis/pago de 51 áreas AC de las tandas 1–12).
 // Mapa de actividades v1.47 (2026-11-28, E-092: 9 sitios de pernocta de Park4Night aprobados por Rafael en la tabla v43 —solo nombre, coordenadas y enlace; gratis/pago sin dato—; E-094: BUSCADOR GENERAL siempre visible encima del mapa —lupa arriba, también en «solo mapa»—, sin tildes ni mayúsculas y con erratas; sugerencias con icono y color del tipo; elegir = centrar y abrir la ficha; un pueblo = centrar allí y enseñar lo cercano; sin servicios externos).
 // Mapa de actividades v1.46 (2026-11-28, E-093: fallos hallados probando en el realme — 235 barrancos SIN GRADO no se veían nunca (casilla «Sin dato» en Compromiso); el contador ya no pone «0» de una capa apagada; el service worker ya no borra al actualizarse la copia sin cobertura guardada por «Guardar zona» y por las capas de agua/servicios).
 // Mapa de actividades v1.45 (2026-11-28, E-073: capas aparte de AGUA y de SERVICIOS furgo/AC de OpenStreetMap en capas.json —se descargan al encenderlas—; los 46 puntos de servicio salen de la pernocta (tabla v42); E-087: la ficha va en un panel propio y ya no se cierra sola; E-088: tres vistas —mapa y filtros, solo mapa, solo filtros—).
@@ -723,7 +723,7 @@ document.addEventListener('pointerdown', e => { if (!e.target.closest('.busca'))
 let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; $('btnInst').hidden = false; });
 $('btnInst').onclick = async () => { if (promptInst) { promptInst.prompt(); promptInst = null; $('btnInst').hidden = true; } };
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(e => console.warn('SW', e));
+if ('serviceWorker' in navigator && !/\.translate\.goog$/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(e => console.warn('SW', e));
 addEventListener('offline', () => { estado('Sin conexión: se usa lo guardado.'); eligeBase(); });
 addEventListener('online', () => { estado(''); eligeBase(); });
 
@@ -844,7 +844,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v1.53', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v1.54', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
@@ -876,7 +876,7 @@ function pintaMisProps() {
 pintaMisProps();
 
 // ---------- E-097 (v1.50): BIENVENIDA la primera vez (una pantalla, «Entendido»; luego desde «ⓘ» arriba) ----------
-const BIEN_KEY = 'e097-bienvenida-v1';
+const BIEN_KEY = 'e110-bienvenida-v2';   // E-110: clave nueva → la bienvenida nueva sale una vez también a quien ya vio la anterior
 function abreBienvenida() { $('bienD').hidden = false; setTimeout(() => $('bienOk').focus(), 30); }
 function cierraBienvenida() { $('bienD').hidden = true; try { localStorage.setItem(BIEN_KEY, '1'); } catch (e) {} }
 $('bienOk').onclick = cierraBienvenida;
@@ -884,6 +884,59 @@ $('bienD').addEventListener('click', e => { if (e.target === $('bienD')) cierraB
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('bienD').hidden) cierraBienvenida(); });
 $('btnInfo').onclick = () => { abreBienvenida(); try { if (window.GC && GC.activo) GC.total().then(n => { if (n && $('visitas')) { $('visitas').textContent = n + ' visitas'; $('visitas').hidden = false; } }); } catch (e) {} };   // E-102: contador público
 (() => { let visto = false; try { visto = localStorage.getItem(BIEN_KEY) === '1'; } catch (e) {} if (!visto) abreBienvenida(); })();
+
+// ---------- E-110 (v1.54): IDIOMA — traducción automática con el Traductor de Google ----------
+// Solo si el usuario lo elige (botón 🌐 o aviso en la bienvenida): la página se abre por el proxy de Google
+// (canterigeno-github-io.translate.goog), que traduce también las fichas y todo lo que se pinta después.
+// Sin cobertura no hay traducción: el mapa original (español) sigue funcionando sin red.
+const TR_HOST = 'canterigeno-github-io.translate.goog', ORIG_HOST = 'canterigeno.github.io';
+const EN_TRAD = /\.translate\.goog$/.test(location.hostname);
+const IDIOMAS = [['en', 'English'], ['fr', 'Français'], ['de', 'Deutsch'], ['it', 'Italiano'], ['pt', 'Português'], ['ca', 'Català'],
+  ['eu', 'Euskara'], ['gl', 'Galego'], ['nl', 'Nederlands'], ['pl', 'Polski'], ['cs', 'Čeština'], ['sk', 'Slovenčina'], ['sl', 'Slovenščina'],
+  ['hr', 'Hrvatski'], ['hu', 'Magyar'], ['ro', 'Română'], ['bg', 'Български'], ['el', 'Ελληνικά'], ['sv', 'Svenska'], ['da', 'Dansk'],
+  ['no', 'Norsk'], ['fi', 'Suomi'], ['et', 'Eesti'], ['lv', 'Latviešu'], ['lt', 'Lietuvių'], ['uk', 'Українська'], ['ru', 'Русский'],
+  ['tr', 'Türkçe'], ['ar', 'العربية'], ['zh-CN', '中文'], ['ja', '日本語'], ['ko', '한국어']];
+const AVISO_LANG = {en: 'View this map in English', fr: 'Voir cette carte en français', de: 'Diese Karte auf Deutsch ansehen',
+  it: 'Vedi questa mappa in italiano', pt: 'Ver este mapa em português', ca: 'Veure aquest mapa en català', eu: 'Ikusi mapa hau euskaraz',
+  gl: 'Ver este mapa en galego', nl: 'Deze kaart in het Nederlands bekijken', pl: 'Zobacz tę mapę po polsku', cs: 'Zobrazit tuto mapu česky',
+  sv: 'Visa kartan på svenska', da: 'Se kortet på dansk', no: 'Se kartet på norsk', fi: 'Näytä kartta suomeksi', hu: 'A térkép magyarul',
+  ro: 'Vezi harta în română', el: 'Δείτε τον χάρτη στα ελληνικά', uk: 'Переглянути карту українською', ru: 'Открыть карту на русском'};
+function idiomaActual() { try { return new URLSearchParams(location.search).get('_x_tr_tl') || (EN_TRAD ? '' : 'es'); } catch (e) { return 'es'; } }
+function urlIdioma(tl) {
+  const u = new URL(location.href);
+  for (const k of [...u.searchParams.keys()]) if (k.startsWith('_x_tr_')) u.searchParams.delete(k);
+  if (tl === 'es') { u.hostname = ORIG_HOST; u.protocol = 'https:'; return u.toString(); }
+  u.hostname = TR_HOST; u.protocol = 'https:';
+  u.searchParams.set('_x_tr_sl', 'es'); u.searchParams.set('_x_tr_tl', tl); u.searchParams.set('_x_tr_hl', tl); u.searchParams.set('_x_tr_pto', 'wapp');
+  return u.toString();
+}
+function irIdioma(tl) {
+  try { if (window.GC && GC.activo) GC.idioma(tl); } catch (e) {}
+  if (navigator.onLine === false && tl !== 'es') { aviso('Sin cobertura no se puede traducir'); return; }
+  setTimeout(() => { location.href = urlIdioma(tl); }, 150);
+}
+function abreIdioma() {
+  const act = idiomaActual(), L = $('langL'); L.textContent = '';
+  for (const [c, n] of [['es', 'Español (original)']].concat(IDIOMAS)) {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.lang = c; b.translate = false;
+    b.setAttribute('translate', 'no'); if (c === act) b.className = 'act'; b.onclick = () => irIdioma(c); L.appendChild(b);
+  }
+  $('langNota').textContent = EN_TRAD ? 'Traducción automática de Google. Sin cobertura, usa el mapa original en español.'
+    : 'Traducción automática con el Traductor de Google (la página se abre a través de Google). Sin cobertura, sigue en español.';
+  $('langD').hidden = false; setTimeout(() => $('langX').focus(), 30);
+}
+const cierraIdioma = () => { $('langD').hidden = true; };
+$('btnLang').onclick = abreIdioma; $('langX').onclick = cierraIdioma;
+$('langD').addEventListener('click', e => { if (e.target === $('langD')) cierraIdioma(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('langD').hidden) cierraIdioma(); });
+(() => {   // aviso dentro de la bienvenida si el navegador está en otro idioma (no en la versión ya traducida)
+  if (EN_TRAD) return;
+  let nav = ''; try { nav = (navigator.languages && navigator.languages[0]) || navigator.language || ''; } catch (e) {}
+  const base = nav.toLowerCase().split('-')[0]; if (!base || base === 'es') return;
+  const cod = base === 'zh' ? 'zh-CN' : base, it = IDIOMAS.find(x => x[0] === cod); if (!it) return;
+  const b = $('bienLangB'); b.textContent = '🌐 ' + (AVISO_LANG[cod] || ('View this map in ' + it[1]));
+  b.setAttribute('translate', 'no'); b.lang = cod; b.onclick = () => irIdioma(cod); $('bienLang').hidden = false;
+})();
 
 // ---------- E-096 (v1.49): COMPARTIR — el mapa (botón de la franja de arriba) y cada ficha ----------
 // Usa el compartir del sistema (Web Share API); si no hay, copia al portapapeles y avisa «Enlace copiado».
