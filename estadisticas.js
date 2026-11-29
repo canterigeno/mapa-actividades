@@ -1,4 +1,4 @@
-// Mapa de actividades v1.55 (2026-11-29, E-112: eventos «guardar/…» —qué dispositivo abre la hoja, instalar, copiar, mandar, ya lo tengo—). Antes v1.54 (2026-11-29, E-110: también cuenta en la versión traducida por Google —canterigeno-github-io.translate.goog— y el evento «idioma/xx» al elegir idioma). Antes v1.53 (2026-11-29, E-109: código de GoatCounter puesto → cuenta de verdad). Antes v1.52 (2026-11-29, E-102): ESTADÍSTICAS DE VISITAS con GoatCounter (goatcounter.com).
+// Mapa de actividades v1.56 (2026-11-29, E-113: el número público usa también el contador de la página, porque TOTAL.json de GoatCounter daba 0). Antes v1.55 (2026-11-29, E-112: eventos «guardar/…» —qué dispositivo abre la hoja, instalar, copiar, mandar, ya lo tengo—). Antes v1.54 (2026-11-29, E-110: también cuenta en la versión traducida por Google —canterigeno-github-io.translate.goog— y el evento «idioma/xx» al elegir idioma). Antes v1.53 (2026-11-29, E-109: código de GoatCounter puesto → cuenta de verdad). Antes v1.52 (2026-11-29, E-102): ESTADÍSTICAS DE VISITAS con GoatCounter (goatcounter.com).
 // Sin cookies, sin localStorage para contar, sin datos personales: GoatCounter no guarda la IP (solo un resumen temporal
 // para no contar dos veces) y saca país/región y móvil/PC del navegador. Así no hace falta aviso de cookies (RGPD).
 // Cuenta: visitas de la página, fichas abiertas (evento «ficha/ID»), búsquedas elegidas (evento «busca/…»: el NOMBRE del
@@ -35,8 +35,10 @@ const GC = (() => {
     async total() {   // número total de visitas (contador público); null si no hay o sin cobertura
       try {
         if (!activo || navigator.onLine === false) return null;
-        const r = await fetch(base + '/counter/TOTAL.json', {cache: 'no-store'}); if (!r.ok) return null;
-        const j = await r.json(); return j && j.count != null ? String(j.count) : null;
+        const lee = async u => { try { const r = await fetch(base + '/counter/' + u + '.json', {cache: 'no-store'}); if (!r.ok) return 0;
+          const j = await r.json(); return parseInt(String((j && j.count) || '0').replace(/\D/g, ''), 10) || 0; } catch (e) { return 0; } };
+        const n = Math.max(...await Promise.all(['TOTAL', encodeURIComponent(location.pathname || '/')].map(lee)));
+        return n > 0 ? n.toLocaleString('es-ES') : null;
       } catch (e) { return null; }
     }
   };

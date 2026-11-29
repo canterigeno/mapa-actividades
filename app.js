@@ -1,4 +1,4 @@
-// Mapa de actividades v1.55 (2026-11-29, E-112: GUARDAR EL MAPA casi obligatorio —botón grande en la bienvenida, franja naranja de recordatorio hasta que se guarde, hoja con los pasos según el dispositivo: instalar como app, iPhone/iPad, navegadores dentro de otras apps, marcadores—). Antes v1.54 (2026-11-29, E-110: BIENVENIDA con todo lo que hay ahora —vuelve a salir una vez— y BOTÓN 🌐 DE IDIOMA: traducción automática con el Traductor de Google (solo si el usuario lo elige; la página se abre por translate.goog), aviso en el idioma del navegador dentro de la bienvenida). Antes v1.53 (2026-11-29, E-109: estadísticas ENCENDIDAS —código de GoatCounter «mapa-actividades»—). Antes v1.52 (2026-11-29, E-102: estadísticas de visitas sin cookies con GoatCounter —estadisticas.js—: visitas, fichas abiertas, búsquedas elegidas y Compartir; contador público en «ⓘ»; «Actualizado el … · N puntos»). Antes v1.51 (2026-11-28, E-101: CAPAS CC BY-SA APARTE —⛰ montaña de Camptocamp.org: esquí de travesía, raquetas, alpinismo/crestas/hielo y escalada; 🛖 refugios libres de Refuges.info— en archivos propios cc-by-sa/*.json con su licencia, que se bajan al encenderlas y se guardan con «Guardar zona»; enlace al BOLETÍN DE ALUDES oficial en las fichas de nieve). Antes v1.50 (2026-11-28, E-097: parking DEMASIADO LEJOS de la actividad = descartado —límite en línea recta por tipo: barrancos, cuevas y refugios 15 km, ferratas 6 km— al marcarlo y al enviarlo; BIENVENIDA de una pantalla la primera vez, que luego se abre con «ⓘ» en la franja de arriba). Antes v1.49 (2026-11-28, E-096: buscador en una franja fina arriba —nada flotando sobre el mapa—, botón «Compartir» el mapa siempre visible y «Compartir» en cada ficha con enlace que abre esa ficha (?id=) o ese punto (?ll=)). Antes v1.48 (2026-11-28, E-079: PROPUESTAS de los usuarios sin datos personales —parking de barrancos, cuevas y ferratas (inicio y fin), sitio de pernocta nuevo o corrección de uno a < 100 m con tipo, pago, servicios y descripción—, recuadro de confirmación con resumen y minimapa, envío a un Google Form con campo trampa, límite por dispositivo y cola sin cobertura, «Mis propuestas»; E-073: tabla v44 con gratis/pago de 51 áreas AC de las tandas 1–12).
+// Mapa de actividades v1.57 (2026-11-29, E-111 F1: FUERA DE ESPAÑA — Portugal, Andorra y Francia con datos de OpenStreetMap (cuevas, ferratas, barrancos, refugios guardados y libres, campings, áreas AC, vaciado, agua y esquí de travesía), por celdas que se bajan al acercarse; burbujas con el número de puntos de cada celda desde lejos). Antes v1.56 (2026-11-29, E-113: en Android sin instalación directa, botón «Abrir en Chrome» para cuando no hay menú ⋮ —mapa abierto dentro de otra app—; la hoja se actualiza si Chrome ofrece instalar; contador público también con el contador de la página). Antes v1.55 (2026-11-29, E-112: GUARDAR EL MAPA casi obligatorio —botón grande en la bienvenida, franja naranja de recordatorio hasta que se guarde, hoja con los pasos según el dispositivo: instalar como app, iPhone/iPad, navegadores dentro de otras apps, marcadores—). Antes v1.54 (2026-11-29, E-110: BIENVENIDA con todo lo que hay ahora —vuelve a salir una vez— y BOTÓN 🌐 DE IDIOMA: traducción automática con el Traductor de Google (solo si el usuario lo elige; la página se abre por translate.goog), aviso en el idioma del navegador dentro de la bienvenida). Antes v1.53 (2026-11-29, E-109: estadísticas ENCENDIDAS —código de GoatCounter «mapa-actividades»—). Antes v1.52 (2026-11-29, E-102: estadísticas de visitas sin cookies con GoatCounter —estadisticas.js—: visitas, fichas abiertas, búsquedas elegidas y Compartir; contador público en «ⓘ»; «Actualizado el … · N puntos»). Antes v1.51 (2026-11-28, E-101: CAPAS CC BY-SA APARTE —⛰ montaña de Camptocamp.org: esquí de travesía, raquetas, alpinismo/crestas/hielo y escalada; 🛖 refugios libres de Refuges.info— en archivos propios cc-by-sa/*.json con su licencia, que se bajan al encenderlas y se guardan con «Guardar zona»; enlace al BOLETÍN DE ALUDES oficial en las fichas de nieve). Antes v1.50 (2026-11-28, E-097: parking DEMASIADO LEJOS de la actividad = descartado —límite en línea recta por tipo: barrancos, cuevas y refugios 15 km, ferratas 6 km— al marcarlo y al enviarlo; BIENVENIDA de una pantalla la primera vez, que luego se abre con «ⓘ» en la franja de arriba). Antes v1.49 (2026-11-28, E-096: buscador en una franja fina arriba —nada flotando sobre el mapa—, botón «Compartir» el mapa siempre visible y «Compartir» en cada ficha con enlace que abre esa ficha (?id=) o ese punto (?ll=)). Antes v1.48 (2026-11-28, E-079: PROPUESTAS de los usuarios sin datos personales —parking de barrancos, cuevas y ferratas (inicio y fin), sitio de pernocta nuevo o corrección de uno a < 100 m con tipo, pago, servicios y descripción—, recuadro de confirmación con resumen y minimapa, envío a un Google Form con campo trampa, límite por dispositivo y cola sin cobertura, «Mis propuestas»; E-073: tabla v44 con gratis/pago de 51 áreas AC de las tandas 1–12).
 // Mapa de actividades v1.47 (2026-11-28, E-092: 9 sitios de pernocta de Park4Night aprobados por Rafael en la tabla v43 —solo nombre, coordenadas y enlace; gratis/pago sin dato—; E-094: BUSCADOR GENERAL siempre visible encima del mapa —lupa arriba, también en «solo mapa»—, sin tildes ni mayúsculas y con erratas; sugerencias con icono y color del tipo; elegir = centrar y abrir la ficha; un pueblo = centrar allí y enseñar lo cercano; sin servicios externos).
 // Mapa de actividades v1.46 (2026-11-28, E-093: fallos hallados probando en el realme — 235 barrancos SIN GRADO no se veían nunca (casilla «Sin dato» en Compromiso); el contador ya no pone «0» de una capa apagada; el service worker ya no borra al actualizarse la copia sin cobertura guardada por «Guardar zona» y por las capas de agua/servicios).
 // Mapa de actividades v1.45 (2026-11-28, E-073: capas aparte de AGUA y de SERVICIOS furgo/AC de OpenStreetMap en capas.json —se descargan al encenderlas—; los 46 puntos de servicio salen de la pernocta (tabla v42); E-087: la ficha va en un panel propio y ya no se cierra sola; E-088: tres vistas —mapa y filtros, solo mapa, solo filtros—).
@@ -368,6 +368,108 @@ function aplicarY(CC, PR, q, R, cerca) {
   return t;
 }
 
+// ---------- E-111 (v1.57): FUERA DE ESPAÑA — OpenStreetMap por celdas de 1°×1° (Portugal, Andorra y Francia) ----------
+// eu/indice.json (recuentos por celda y tipo) y eu/c/<lat>_<lon>.json. Datos ODbL en archivos aparte. Con zoom < 8: una burbuja por celda con
+// el número de puntos de los tipos encendidos (tocarla acerca); con zoom ≥ 8: se bajan las celdas visibles (red primero; sin cobertura, la copia
+// guardada) y se pintan sus puntos. Usa las mismas casillas de «Tipo de actividad» que el resto del mapa.
+const EU_IDX = 'eu/indice.json', EU_Z = 8;
+const EUT = {c: 'Cueva', f: 'Vía ferrata', b: 'Barranco', r: 'Refugio guardado', l: 'Refugio libre / cabaña', k: 'Camping',
+  a: 'Área de autocaravanas', v: 'Vaciado para furgonetas y autocaravanas', w: 'Agua potable', e: 'Esquí de travesía'};
+const EUCOL = {c: CUEVA, f: COL.gris, b: COL.gris, r: REFU, l: '#ad1457', v: '#6d4c41', w: '#1e88e5'};
+let EUI = null, EUCARGA = null, EUSIG = '';
+const EUC = {}, EUCP = {};   // celdas cargadas: filas y marcadores; promesas de carga
+const clEU = clX('cleu'), capaBur = L.layerGroup(); map.addLayer(clEU); map.addLayer(capaBur);
+const euOn = () => $('euOn').checked;
+function euIndice() {
+  if (EUCARGA) return EUCARGA;
+  EUCARGA = (async () => { const t = await leeY(EU_IDX); if (!t) { EUCARGA = null; return false; } EUI = JSON.parse(t); return true; })();
+  return EUCARGA;
+}
+function euCeldas(b) {   // celdas del índice que tocan unos límites
+  const r = []; if (!EUI) return r;
+  for (let la = Math.floor(b.getSouth()); la <= Math.floor(b.getNorth()); la++) for (let lo = Math.floor(b.getWest()); lo <= Math.floor(b.getEast()); lo++) {
+    const k = la + '_' + lo; if (EUI.celdas[k]) r.push(k); }
+  return r;
+}
+function euMarca(f) {
+  const [la, lo, t] = f; let m;
+  if (t === 'k' || t === 'a') m = L.marker([la, lo], {icon: ICOVAN.gris, title: f[3] || EUT[t]});
+  else if (t === 'e') m = L.marker([la, lo], {icon: YICO[5], title: f[3] || EUT[t]});
+  else if (t === 'l') m = L.marker([la, lo], {icon: casaIco, title: f[3] || EUT[t]});
+  else m = L.circleMarker([la, lo], {radius: t === 'w' ? 5 : t === 'v' ? 6 : 7, color: t === 'v' ? '#fff' : '#0007', weight: t === 'v' ? 2 : 1, fillColor: EUCOL[t], fillOpacity: .95});
+  m.on('click', () => { abreFicha(fichaEU(f), [la, lo], null); try { if (window.GC && GC.activo) GC.ficha('eu-' + f[4], f[3] || EUT[t]); } catch (e) {} });
+  return m;
+}
+function euCarga(k) {
+  if (EUCP[k]) return EUCP[k];
+  EUCP[k] = (async () => { const t = await leeY('eu/c/' + k + '.json'); if (!t) { EUCP[k] = null; return false; }
+    const j = JSON.parse(t); EUC[k] = j.rows.map(f => ({f, m: euMarca(f)})); return true; })();
+  return EUCP[k];
+}
+function euTipos() {   // qué tipos de fuera de España se ven, según las casillas de siempre
+  const T = vals('t'), PT = vals('pt'), RE = vals('re'), CAP = vals('cap'), CY = vals('cy'), YG = vals('ym'), s = new Set();
+  if (T.has('b')) s.add('b'); if (T.has('f')) s.add('f'); if (T.has('c') && !$('soloTopo').checked) s.add('c');
+  if (T.has('p') && PT.has('cam')) s.add('k'); if (T.has('p') && PT.has('ac')) s.add('a');
+  if (T.has('r') && RE.has('g')) s.add('r'); if ((T.has('r') && RE.has('l')) || CY.has('r')) s.add('l');
+  if (CAP.has('a')) s.add('w'); if (CAP.has('s')) s.add('v'); if (CY.has('m') && YG.has('e')) s.add('e');
+  return s;
+}
+const euPago = f => f[7] === 'g' ? 'g' : f[7] === 'p' ? 'p' : '?';
+async function aplicaEU() {
+  const n0 = $('countEU');
+  if (!euOn() || $('cc').value || $('pr').value) { capaBur.clearLayers(); clEU.clearLayers(); EUSIG = ''; if (n0) n0.textContent = ''; return; }
+  if (!EUI && !(await euIndice())) { if (n0) n0.textContent = '🇪🇺 Fuera de España: sin cobertura y sin copia guardada.'; return; }
+  const TS = euTipos(), PG = vals('pg'), q = $('q').value.trim().toLowerCase(), z = map.getZoom(), b = map.getBounds();
+  const R = num($('rad').value);
+  if (z < EU_Z) {
+    clEU.clearLayers(); EUSIG = ''; capaBur.clearLayers(); let tot = 0;
+    const s = z >= 7 ? 1 : z === 6 ? 2 : z === 5 ? 4 : 8, G = {};   // bloques de s°×s° para que las burbujas no se pisen
+    for (const [k, c] of Object.entries(EUI.celdas)) {
+      let n = 0; for (const [t, v] of Object.entries(c.n)) if (TS.has(t)) n += v; tot += n; if (!n) continue;
+      const [la, lo] = k.split('_').map(Number), g = Math.floor(la / s) + '_' + Math.floor(lo / s);
+      const o = G[g] || (G[g] = {n: 0, la: 0, lo: 0}); o.n += n; o.la += (la + .5) * n; o.lo += (lo + .5) * n;
+    }
+    for (const o of Object.values(G)) {
+      const n = o.n, la = o.la / n, lo = o.lo / n, txt = n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace('.', ',') + ' mil' : n;
+      const mk = L.marker([la, lo], {icon: L.divIcon({className: '', html: `<div class="eubur">🇪🇺 ${txt}</div>`, iconSize: null, iconAnchor: [30, 13]}),
+        title: 'Fuera de España (OpenStreetMap): ' + n + ' puntos. Toca para acercarte.'});
+      mk.on('click', () => map.setView([la, lo], Math.max(EU_Z, map.getZoom() + 2))); capaBur.addLayer(mk);
+    }
+    if (n0) n0.textContent = TS.size ? `🇪🇺 Fuera de España: ${tot.toLocaleString('es-ES')} puntos (acerca el mapa a una burbuja para verlos)` : '';
+    return;
+  }
+  capaBur.clearLayers();
+  const ks = euCeldas(b.pad(0.3));
+  await Promise.all(ks.map(euCarga));
+  const on = [];
+  for (const k of ks) for (const {f, m} of (EUC[k] || [])) {
+    const t = f[2]; if (!TS.has(t)) continue;
+    if ((t === 'k' || t === 'a' || t === 'v') && !PG.has(euPago(f))) continue;
+    if (q && !((f[3] || '') + ' ' + EUT[t]).toLowerCase().includes(q)) continue;
+    if (CEN && R != null && distKm(CEN.lat, CEN.lng, f[0], f[1]) > R) continue;
+    on.push(m);
+  }
+  const sig = ks.join(',') + '|' + [...TS] + '|' + [...PG] + '|' + q + '|' + (CEN ? [CEN.lat, CEN.lng, R] : '');
+  if (sig !== EUSIG) { EUSIG = sig; clEU.clearLayers(); clEU.addLayers(on); }
+  if (n0) n0.textContent = ks.length ? `🇪🇺 Fuera de España (aquí): ${on.length.toLocaleString('es-ES')} puntos de OpenStreetMap` : '';
+}
+function fichaEU(f) {
+  const [la, lo, t, n, osm, ele, cap, , web] = f;
+  const u = `https://www.openstreetmap.org/${({n: 'node', w: 'way', r: 'relation'})[osm[0]]}/${osm.slice(1)}`;
+  const pg = {g: 'Gratis (según OSM)', p: 'De pago'}[f[7]] || (t === 'k' || t === 'a' || t === 'v' ? 'Sin dato' : null);
+  const R = [['Tipo', EUT[t]], ele != null ? ['Altitud', ele + ' m'] : null, cap != null ? ['Plazas', cap] : null, pg ? ['Pago', pg] : null,
+    ['Ojo', t === 'c' ? 'Dato de OpenStreetMap: mira permisos, protección y seguridad antes de entrar.' : t === 'f' || t === 'b' || t === 'e'
+      ? 'Dato de OpenStreetMap sin reseña ni dificultad: busca la reseña y las condiciones antes de salir.' : t === 'w'
+      ? 'Dato de OpenStreetMap: puede estar seco o cortado.' : 'Dato de OpenStreetMap: puede estar cerrado o haber cambiado; mira las señales.']];
+  return `<div class="pop"><b>${esc(n || EUT[t])}</b><div class="fts"><a class="ft" href="${u}" target="_blank" rel="noopener">OpenStreetMap</a>${web ? ` <a class="ft" href="${esc(web)}" target="_blank" rel="noopener">Web</a>` : ''}</div>
+  <table>${R.filter(Boolean).map(r => `<tr><td>${esc(r[0])}</td><td>${esc(String(r[1]))}</td></tr>`).join('')}</table>
+  <a href="https://www.google.com/maps/dir/?api=1&destination=${la},${lo}" target="_blank" rel="noopener">Cómo llegar</a>
+  <p class="yat"><small>Fuera de España · Datos © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores de OpenStreetMap</a> (ODbL)</small></p></div>`;
+}
+let euT = null; const euPronto = () => { clearTimeout(euT); euT = setTimeout(() => aplicaEU().catch(e => console.warn('EU', e)), 120); };
+map.on('moveend zoomend', euPronto);
+$('euOn').addEventListener('change', euPronto);
+
 // ---------- E-069: «Solo pernocta gratis» de un toque (enciende Pernocta y deja solo «Gratis»; al quitarlo vuelve como estaba) ----------
 let GRATIS_ANT = null;
 function estadoGratis() { const pg = [...document.querySelectorAll('.pg')], tp = document.querySelector('.t[value="p"]'), b = $('btnGratis'); if (!b) return;
@@ -417,7 +519,7 @@ function aplicar() {
   const tY = aplicarY(CC, PR, q, R, cerca);   // E-101
   $('count').textContent = on.length.toLocaleString('es-ES') + ' puntos visibles' + (CEN && R != null ? ` a ≤ ${R} km` : '') +
     (XS.size ? (X.length ? (XS.has('a') ? ` · 💧 ${onA.length.toLocaleString('es-ES')} de agua` : '') + (XS.has('s') ? ` · 🚐 ${onS.length.toLocaleString('es-ES')} vaciados` : '') : ' · cargando agua y servicios…') : '') + tY;   // E-093 (v1.46): solo las capas encendidas
-  pintaCerca(cerca, R); estadoGratis();
+  pintaCerca(cerca, R); estadoGratis(); euPronto();   // E-111: fuera de España
 }
 // ---------- alrededor de mí / de un punto ----------
 let CEN = null, circ = null, cenMk = null, pick = false;
@@ -477,6 +579,7 @@ $('btnZona').onclick = async () => {
   if (X.length) try { const r = await fetch(CAPAS_URL, {cache: 'no-cache'}); if (r.ok) await dc.put(CAPAS_URL, r); } catch (e) {}   // E-073
   for (const k of Object.keys(YCARGA)) if (YCARGA[k]) try { const r = await fetch(YURL[k], {cache: 'no-cache'}); if (r.ok) await dc.put(YURL[k], r); } catch (e) {}   // E-101: capas CC BY-SA encendidas
   try { const r = await fetch(LUG_URL, {cache: 'no-cache'}); if (r.ok) await dc.put(LUG_URL, r); } catch (e) {}   // E-094: pueblos del buscador
+  if (euOn() && EUI) for (const u of [EU_IDX].concat(euCeldas(map.getBounds()).map(k => 'eu/c/' + k + '.json'))) try { const r = await fetch(u, {cache: 'no-cache'}); if (r.ok) await dc.put(u, r); } catch (e) {}   // E-111
   estado(`Zona guardada para usar sin cobertura: ${ok} teselas (zoom ${z0}–${Math.min(15, z0 + 3)}) y los puntos.`);
 };
 
@@ -721,7 +824,7 @@ document.addEventListener('pointerdown', e => { if (!e.target.closest('.busca'))
 
 // ---------- instalación (PWA) ----------
 let promptInst;
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; });   // E-112: el botón y la hoja «Guardar el mapa» lo usan
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 if ('serviceWorker' in navigator && !/\.translate\.goog$/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(e => console.warn('SW', e));
 addEventListener('offline', () => { estado('Sin conexión: se usa lo guardado.'); eligeBase(); });
 addEventListener('online', () => { estado(''); eligeBase(); });
@@ -843,7 +946,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v1.55', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v1.57', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
@@ -954,6 +1057,11 @@ function gInstalada() {
 }
 function gEvento(q) { try { if (window.GC && GC.activo) GC.guardar(q); } catch (e) {} }
 function gPlataforma() { return EN_TRAD ? 'traducida' : G_APP ? 'dentro-de-app' : G_IOS ? 'iphone' : promptInst ? 'instalable' : G_AND ? 'android' : 'ordenador'; }
+function intentChrome() {   // E-113: abre esta misma dirección en Chrome desde el navegador de otra app (Android)
+  const u = new URL(location.href); if (EN_TRAD) { return 'intent://' + ORIG_HOST + '/mapa-actividades/?guardar=1#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(urlMapa()) + ';end'; }
+  u.searchParams.set('guardar', '1');
+  return 'intent://' + u.host + u.pathname + u.search + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(u.toString()) + ';end';
+}
 function abreGuardar() {
   const pl = gPlataforma(), C = $('guardC'); gEvento('abre-' + pl);
   let h = '';
@@ -965,12 +1073,15 @@ function abreGuardar() {
     + '<li>Baja y elige <b>«Añadir a pantalla de inicio»</b>.</li><li>Pulsa <b>«Añadir»</b>. Ya tienes el icono «Actividades».</li></ol>'
     + (G_IOS_OTRO ? '<p class="actu">Si no te sale esa opción, abre el enlace en Safari y hazlo allí.</p>' : '');
   else if (pl === 'dentro-de-app') h = '<p>Lo estás viendo dentro de otra app (WhatsApp, Instagram, Telegram…) y desde ahí no se puede guardar.</p>'
+    + (G_AND ? '<a class="ginst" id="gChrome" href="' + intentChrome() + '">🌐 Abrir en Chrome</a>' : '')
     + '<ol><li>Toca el menú <b>⋮</b> o <b>···</b> (arriba).</li><li>Elige <b>«Abrir en Chrome»</b>, <b>«Abrir en el navegador»</b> o <b>«Abrir en Safari»</b>.</li><li>Allí toca <b>«📲 Guardar el mapa»</b>.</li></ol>'
     + '<p class="actu">O copia el enlace y pégalo en tu navegador.</p>';
-  else if (pl === 'android') h = '<p>En el móvil:</p><ol>' + (G_SAMSUNG
-      ? '<li>Toca el menú <b>≡</b> (abajo).</li><li>Elige <b>«Añadir página a»</b> → <b>«Pantalla de inicio»</b>.</li>'
-      : '<li>Toca el menú <b>⋮</b> (arriba a la derecha).</li><li>Elige <b>«Instalar aplicación»</b> o <b>«Añadir a pantalla de inicio»</b>.</li>')
-    + '<li>Confirma. Ya tienes el icono «Actividades».</li></ol>';
+  else if (pl === 'android') h = (G_SAMSUNG
+      ? '<p>En Samsung Internet:</p><ol><li>Toca el menú <b>≡</b> (abajo).</li><li>Elige <b>«Añadir página a»</b> → <b>«Pantalla de inicio»</b>.</li><li>Confirma. Ya tienes el icono «Actividades».</li></ol>'
+      : '<p><b>Si arriba a la derecha ves los tres puntos ⋮</b> (estás en Chrome): tócalos y elige <b>«Instalar aplicación»</b> o <b>«Añadir a pantalla de inicio»</b>.</p>')
+    + '<p><b>Si no ves los tres puntos</b> (lo has abierto desde Telegram, WhatsApp, el correo u otra app): ábrelo en Chrome con este botón y guárdalo allí.</p>'
+    + '<a class="ginst" id="gChrome" href="' + intentChrome() + '">🌐 Abrir en Chrome</a>'
+    + '<p class="actu">Si el botón no hace nada, copia el enlace y pégalo en Chrome.</p>';
   else h = '<p>En el ordenador: guárdalo en marcadores con <kbd>Ctrl</kbd>+<kbd>D</kbd> (<kbd>⌘</kbd>+<kbd>D</kbd> en Mac). '
     + 'En Chrome o Edge también puedes instalarlo como app con el icono de instalar de la barra de direcciones.</p>'
     + '<p>Y para el móvil, mándate el enlace y guárdalo allí.</p>';
@@ -980,6 +1091,7 @@ function abreGuardar() {
     promptInst = null; gEvento('pulsa-instalar');
     try { pr.prompt(); const r = await pr.userChoice; gEvento(r && r.outcome === 'accepted' ? 'acepta' : 'rechaza'); if (r && r.outcome === 'accepted') guardado(); } catch (e) {}
   };
+  if ($('gChrome')) $('gChrome').onclick = () => gEvento('abrir-en-chrome');
   if ($('gOrig')) $('gOrig').onclick = () => { const u = new URL(urlIdioma('es')); u.searchParams.set('guardar', '1'); location.href = u.toString(); };
   $('guardManda').hidden = !navigator.share;
   $('guardD').hidden = false; setTimeout(() => $('guardX').focus(), 30);
