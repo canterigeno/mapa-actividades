@@ -1,4 +1,4 @@
-// Mapa de actividades v1.63 (2026-11-30, E-124: FUERA DE ESPAÑA IGUAL QUE ESPAÑA — burbujas agrupadas por cercanía que se dividen al acercarse, celdas visibles y vecinas sin pantalla vacía, mismos iconos, colores y filtros que España, sin casilla aparte y en el buscador). Antes v1.62 (2026-11-29): v1.61 (E-114b barrancos de Europa de OpenCanyon, E-114a cuevas sin información ocultas) + E-111 F3 de la v1.59 (fuera de España, el resto de Europa: 45 países, sin Rusia ni Turquía). Antes:
+// Mapa de actividades v1.64 (2026-11-30, E-126: cuevas del MATIENZO CAVES PROJECT con su permiso —solo >100 m de desarrollo o >50 m de profundidad, como pidió Juan Corrin—, en la capa normal de cuevas, con crédito y enlaces; sus poligonales dentro de cada cueva al acercarse o al abrir la ficha, sin capa ni casilla). Antes v1.63 (2026-11-30, E-124: FUERA DE ESPAÑA IGUAL QUE ESPAÑA — burbujas agrupadas por cercanía que se dividen al acercarse, celdas visibles y vecinas sin pantalla vacía, mismos iconos, colores y filtros que España, sin casilla aparte y en el buscador). Antes v1.62 (2026-11-29): v1.61 (E-114b barrancos de Europa de OpenCanyon, E-114a cuevas sin información ocultas) + E-111 F3 de la v1.59 (fuera de España, el resto de Europa: 45 países, sin Rusia ni Turquía). Antes:
 // Mapa de actividades v1.61 (2026-11-29, E-114b: capa APARTE «Barrancos de Europa» de OpenCanyon —CC BY-NC-SA 4.0, mapa siempre no comercial (Rafael)— con los filtros de barrancos). Antes:
 // Mapa de actividades v1.60 (2026-11-29, E-114a: cuevas de España sin topografía ni datos —solo catálogo— OCULTAS POR DEFECTO, casilla «Cuevas sin información»; criterio de Rafael). Antes:
 // Mapa de actividades v1.58 (2026-11-29, E-111 F2: fuera de España también Italia, Suiza, Austria, Eslovenia y Alemania). Antes v1.57 (2026-11-29, E-111 F1: FUERA DE ESPAÑA — Portugal, Andorra y Francia con datos de OpenStreetMap (cuevas, ferratas, barrancos, refugios guardados y libres, campings, áreas AC, vaciado, agua y esquí de travesía), por celdas que se bajan al acercarse; burbujas con el número de puntos de cada celda desde lejos). Antes v1.56 (2026-11-29, E-113: en Android sin instalación directa, botón «Abrir en Chrome» para cuando no hay menú ⋮ —mapa abierto dentro de otra app—; la hoja se actualiza si Chrome ofrece instalar; contador público también con el contador de la página). Antes v1.55 (2026-11-29, E-112: GUARDAR EL MAPA casi obligatorio —botón grande en la bienvenida, franja naranja de recordatorio hasta que se guarde, hoja con los pasos según el dispositivo: instalar como app, iPhone/iPad, navegadores dentro de otras apps, marcadores—). Antes v1.54 (2026-11-29, E-110: BIENVENIDA con todo lo que hay ahora —vuelve a salir una vez— y BOTÓN 🌐 DE IDIOMA: traducción automática con el Traductor de Google (solo si el usuario lo elige; la página se abre por translate.goog), aviso en el idioma del navegador dentro de la bienvenida). Antes v1.53 (2026-11-29, E-109: estadísticas ENCENDIDAS —código de GoatCounter «mapa-actividades»—). Antes v1.52 (2026-11-29, E-102: estadísticas de visitas sin cookies con GoatCounter —estadisticas.js—: visitas, fichas abiertas, búsquedas elegidas y Compartir; contador público en «ⓘ»; «Actualizado el … · N puntos»). Antes v1.51 (2026-11-28, E-101: CAPAS CC BY-SA APARTE —⛰ montaña de Camptocamp.org: esquí de travesía, raquetas, alpinismo/crestas/hielo y escalada; 🛖 refugios libres de Refuges.info— en archivos propios cc-by-sa/*.json con su licencia, que se bajan al encenderlas y se guardan con «Guardar zona»; enlace al BOLETÍN DE ALUDES oficial en las fichas de nieve). Antes v1.50 (2026-11-28, E-097: parking DEMASIADO LEJOS de la actividad = descartado —límite en línea recta por tipo: barrancos, cuevas y refugios 15 km, ferratas 6 km— al marcarlo y al enviarlo; BIENVENIDA de una pantalla la primera vez, que luego se abre con «ⓘ» en la franja de arriba). Antes v1.49 (2026-11-28, E-096: buscador en una franja fina arriba —nada flotando sobre el mapa—, botón «Compartir» el mapa siempre visible y «Compartir» en cada ficha con enlace que abre esa ficha (?id=) o ese punto (?ll=)). Antes v1.48 (2026-11-28, E-079: PROPUESTAS de los usuarios sin datos personales —parking de barrancos, cuevas y ferratas (inicio y fin), sitio de pernocta nuevo o corrección de uno a < 100 m con tipo, pago, servicios y descripción—, recuadro de confirmación con resumen y minimapa, envío a un Google Form con campo trampa, límite por dispositivo y cola sin cobertura, «Mis propuestas»; E-073: tabla v44 con gratis/pago de 51 áreas AC de las tandas 1–12).
@@ -139,7 +139,7 @@ function ficha(p) {
     p.t === 'p' ? ['Calidad', ['0/5 negro', '1/5 morado', '2/5 rojo', '3/5 azul', '4/5 verde', '5/5 verde'][calidad(p)] + ' — servicios + gratis'] : null,
     p.t === 'p' && p.pn ? ['Parking', p.pn.replace(/\s*https?:\/\/\S+$/, '')] : null, p.ep ? ['Época', p.ep] : null, p.de ? ['Nota', p.de] : null].filter(Boolean);
   const urls = '<small>Enlaces de las fuentes: arriba</small>';
-  return `<div class="pop"><b>${esc(p.n || '(sin nombre)')}</b>${fichaFuentes(p)}<table>${R.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>${fichaEnlaces(p)}${p.t === 'b' || p.t === 'f' || p.t === 'r' || p.t === 'c' ? fichaParkings(p) : ''}${urls}
+  return `<div class="pop"><b>${esc(p.n || '(sin nombre)')}</b>${fichaFuentes(p)}<table>${R.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>${fichaEnlaces(p)}${fichaMZ(p)}${p.t === 'b' || p.t === 'f' || p.t === 'r' || p.t === 'c' ? fichaParkings(p) : ''}${urls}
   
   ${p.t === 'b' || p.t === 'f' ? ` · <a href="https://www.google.com/search?q=${encodeURIComponent('site:wikiloc.com ' + (p.n || '') + ' ' + (p.pr || ''))}" target="_blank" rel="noopener">${wikilocs(p).length ? 'Otras rutas en Wikiloc' : 'Buscar en Wikiloc'}</a>` : ''}
   ${p.t === 'b' || p.t === 'f' || p.t === 'r' ? '' : ` · <a href="https://www.google.com/maps/dir/?api=1&destination=${p.la},${p.lo}" target="_blank" rel="noopener">Cómo llegar</a>`}
@@ -204,8 +204,30 @@ function fichaParkings(p) {
   return `<div class="pks">${kinds.map(fila).join('')}<small><a href="${ir(p.la, p.lo)}" target="_blank" rel="noopener">Cómo llegar al punto del mapa</a> (no siempre es el parking)</small></div>`;
 }
 const capaP = L.layerGroup().addTo(map);
+// ---------- E-126 (v1.64): POLIGONALES del Matienzo Caves Project DENTRO de cada cueva ----------
+// Líneas centrales de su caves.kmz (con permiso de Juan Corrin, 2026-11-30), en matienzo/poligonales.json (se baja solo la primera vez que hace falta).
+// Se ven al acercarse (zoom >= 15) sobre las cuevas visibles y siempre en la cueva con la ficha abierta; sin capa ni casilla propia.
+const capaMZ = L.layerGroup().addTo(map); let POLMZ = null, POLMZ_CARGA = null;
+function cargaPoliMZ() { if (!POLMZ_CARGA) POLMZ_CARGA = fetch('matienzo/poligonales.json').then(r => r.ok ? r.json() : {cuevas: {}})
+  .then(j => { POLMZ = j.cuevas || {}; pintaParkings(VIS); }).catch(() => { POLMZ_CARGA = null; }); return POLMZ_CARGA; }
+function pintaPoliMZ(vis) {
+  capaMZ.clearLayers();
+  const z = map.getZoom(), b = map.getBounds().pad(.3), ab = FICHA && /^C-MZ-/.test(FICHA.id || '') ? FICHA : null;
+  const lista = z >= 15 ? vis.filter(p => /^C-MZ-/.test(p.id) && b.contains([p.la, p.lo])) : [];
+  if (ab && !lista.includes(ab)) lista.push(ab);
+  if (!lista.length) return;
+  if (!POLMZ) { cargaPoliMZ(); return; }
+  lista.forEach(p => { const pl = POLMZ[p.id]; if (!pl) return; const s = p === ab;
+    L.polyline(pl, {color: s ? '#ff1744' : '#6d4c41', weight: s ? 3 : 2, opacity: .85}).bindTooltip('Poligonal de «' + p.n + '» · © Matienzo Caves Project', {sticky: true})
+      .on('click', () => fichaDe(p)).addTo(capaMZ); });
+}
+function fichaMZ(p) {
+  if (!/^C-MZ-/.test(p.id)) return '';
+  const pol = POLMZ && !POLMZ[p.id] ? '' : ' 🧭 Su poligonal (línea central) se ve sobre la cueva en el mapa.';
+  return `<div class="pks"><small>Datos: <a href="https://www.matienzocaves.org.uk/" target="_blank" rel="noopener">© Matienzo Caves Project</a>, con su permiso (2026-11-30). Fotos, topografías y vídeos son de sus autores: aquí solo hay enlaces.${pol} · <a href="https://www.matienzocaves.org.uk/Leaflet/Leaflet-latest.html" target="_blank" rel="noopener">Mapa del Matienzo Caves Project</a></small></div>`;
+}
 function pintaParkings(visibles) {
-  capaP.clearLayers(); if (!$('verP').checked) return;
+  pintaPoliMZ(visibles); capaP.clearLayers(); if (!$('verP').checked) return;
   const z = map.getZoom(), b = map.getBounds().pad(.2);
   const lista = z >= 11 ? visibles.filter(p => (p.ps || p.pi) && b.contains([p.la, p.lo])) : (FICHA && (FICHA.ps || FICHA.pi) ? [FICHA] : []);
   lista.slice(0, 400).forEach(p => ['s', 'i'].forEach(k => { const x = p[k === 's' ? 'ps' : 'pi']; if (!x) return;
@@ -1058,7 +1080,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v1.63', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v1.64', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
