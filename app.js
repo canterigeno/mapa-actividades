@@ -1,4 +1,4 @@
-// Mapa de actividades v1.62 (2026-11-29): v1.61 (E-114b barrancos de Europa de OpenCanyon, E-114a cuevas sin información ocultas) + E-111 F3 de la v1.59 (fuera de España, el resto de Europa: 45 países, sin Rusia ni Turquía). Antes:
+// Mapa de actividades v1.63 (2026-11-30, E-124: FUERA DE ESPAÑA IGUAL QUE ESPAÑA — burbujas agrupadas por cercanía que se dividen al acercarse, celdas visibles y vecinas sin pantalla vacía, mismos iconos, colores y filtros que España, sin casilla aparte y en el buscador). Antes v1.62 (2026-11-29): v1.61 (E-114b barrancos de Europa de OpenCanyon, E-114a cuevas sin información ocultas) + E-111 F3 de la v1.59 (fuera de España, el resto de Europa: 45 países, sin Rusia ni Turquía). Antes:
 // Mapa de actividades v1.61 (2026-11-29, E-114b: capa APARTE «Barrancos de Europa» de OpenCanyon —CC BY-NC-SA 4.0, mapa siempre no comercial (Rafael)— con los filtros de barrancos). Antes:
 // Mapa de actividades v1.60 (2026-11-29, E-114a: cuevas de España sin topografía ni datos —solo catálogo— OCULTAS POR DEFECTO, casilla «Cuevas sin información»; criterio de Rafael). Antes:
 // Mapa de actividades v1.58 (2026-11-29, E-111 F2: fuera de España también Italia, Suiza, Austria, Eslovenia y Alemania). Antes v1.57 (2026-11-29, E-111 F1: FUERA DE ESPAÑA — Portugal, Andorra y Francia con datos de OpenStreetMap (cuevas, ferratas, barrancos, refugios guardados y libres, campings, áreas AC, vaciado, agua y esquí de travesía), por celdas que se bajan al acercarse; burbujas con el número de puntos de cada celda desde lejos). Antes v1.56 (2026-11-29, E-113: en Android sin instalación directa, botón «Abrir en Chrome» para cuando no hay menú ⋮ —mapa abierto dentro de otra app—; la hoja se actualiza si Chrome ofrece instalar; contador público también con el contador de la página). Antes v1.55 (2026-11-29, E-112: GUARDAR EL MAPA casi obligatorio —botón grande en la bienvenida, franja naranja de recordatorio hasta que se guarde, hoja con los pasos según el dispositivo: instalar como app, iPhone/iPad, navegadores dentro de otras apps, marcadores—). Antes v1.54 (2026-11-29, E-110: BIENVENIDA con todo lo que hay ahora —vuelve a salir una vez— y BOTÓN 🌐 DE IDIOMA: traducción automática con el Traductor de Google (solo si el usuario lo elige; la página se abre por translate.goog), aviso en el idioma del navegador dentro de la bienvenida). Antes v1.53 (2026-11-29, E-109: estadísticas ENCENDIDAS —código de GoatCounter «mapa-actividades»—). Antes v1.52 (2026-11-29, E-102: estadísticas de visitas sin cookies con GoatCounter —estadisticas.js—: visitas, fichas abiertas, búsquedas elegidas y Compartir; contador público en «ⓘ»; «Actualizado el … · N puntos»). Antes v1.51 (2026-11-28, E-101: CAPAS CC BY-SA APARTE —⛰ montaña de Camptocamp.org: esquí de travesía, raquetas, alpinismo/crestas/hielo y escalada; 🛖 refugios libres de Refuges.info— en archivos propios cc-by-sa/*.json con su licencia, que se bajan al encenderlas y se guardan con «Guardar zona»; enlace al BOLETÍN DE ALUDES oficial en las fichas de nieve). Antes v1.50 (2026-11-28, E-097: parking DEMASIADO LEJOS de la actividad = descartado —límite en línea recta por tipo: barrancos, cuevas y refugios 15 km, ferratas 6 km— al marcarlo y al enviarlo; BIENVENIDA de una pantalla la primera vez, que luego se abre con «ⓘ» en la franja de arriba). Antes v1.49 (2026-11-28, E-096: buscador en una franja fina arriba —nada flotando sobre el mapa—, botón «Compartir» el mapa siempre visible y «Compartir» en cada ficha con enlace que abre esa ficha (?id=) o ese punto (?ll=)). Antes v1.48 (2026-11-28, E-079: PROPUESTAS de los usuarios sin datos personales —parking de barrancos, cuevas y ferratas (inicio y fin), sitio de pernocta nuevo o corrección de uno a < 100 m con tipo, pago, servicios y descripción—, recuadro de confirmación con resumen y minimapa, envío a un Google Form con campo trampa, límite por dispositivo y cola sin cobertura, «Mis propuestas»; E-073: tabla v44 con gratis/pago de 51 áreas AC de las tandas 1–12).
@@ -314,7 +314,7 @@ const casaIco = L.divIcon({className: 'ytri', html: '<svg viewBox="0 0 16 15" wi
 const clM = clX('clmt'), clR = clX('clri'), clB = clX('clbo'); map.addLayer(clM); map.addLayer(clR); map.addLayer(clB);
 // E-114b: se baja al acercarse (zoom ≥ 7) o al mirar fuera de España (centro fuera del recuadro de España y Canarias)
 function ocCerca() { const z = map.getZoom(), c = map.getCenter(); return z >= 7 || !(c.lat > 27 && c.lat < 44 && c.lng > -18.5 && c.lng < 3.4); }   // recuadro de España con Canarias (también el mar entre medias)
-map.on('moveend zoomend', () => { if (!YCARGA.b && $('euOn') && $('euOn').checked && vals('t').has('b') && ocCerca()) cargaY('b').then(ok => { if (ok) aplicar(); }); });
+map.on('moveend zoomend', () => { if (!YCARGA.b && euOn() && vals('t').has('b') && ocCerca()) cargaY('b').then(ok => { if (ok) aplicar(); }); });
 async function leeY(u) {   // red primero; sin cobertura, la copia guardada (como capas.json)
   try { const r = await fetch(u, {cache: 'no-cache'}); if (!r.ok) throw new Error(r.status); const t = await r.clone().text();
     if ('caches' in window) caches.open('datos-v1').then(c => c.put(u, r)).catch(() => {}); return t; }
@@ -383,7 +383,7 @@ document.querySelectorAll('.cy').forEach(e => e.addEventListener('change', () =>
 function aplicarY(CC, PR, q, R, cerca) {
   const YS = vals('cy'), YG = vals('ym'), sinDup = $('ydup') && $('ydup').checked, onM = [], onR = [], onB = [];
   // E-114b: barrancos de Europa de OpenCanyon con «Fuera de España» + tipo Barrancos y los mismos filtros de barrancos
-  const OCB = !!($('euOn') && $('euOn').checked && vals('t').has('b')), LVs = vals('lv'), inc = $('incSin').checked, sinComb = $('sinComb').checked;
+  const OCB = !!(vals('t').has('b')), LVs = vals('lv'), inc = $('incSin').checked, sinComb = $('sinComb').checked;
   const bf = ['vmax', 'amax', 'ret', 'apx', 'dsc'].map(k => num($(k).value)), okMax = (v, m) => m == null || (v == null ? inc : v <= m), okRet = (v, m) => m == null || (v == null ? inc : m === 0 ? v === 0 : v < m);
   const pasaB = y => LVs.has(y.lv || '?') && okMax(y.V, bf[0]) && okMax(y.A, bf[1]) && okRet(y.tr, bf[2]) && okMax(y.ta, bf[3]) && okMax(y.td, bf[4]) && !(sinComb && !inc);
   if (OCB && !YCARGA.b && ocCerca()) cargaY('b').then(ok => { if (ok) aplicar(); });
@@ -404,22 +404,51 @@ function aplicarY(CC, PR, q, R, cerca) {
   return t;
 }
 
-// ---------- E-111 (v1.57): FUERA DE ESPAÑA — OpenStreetMap por celdas de 1°×1° (Portugal, Andorra y Francia) ----------
-// eu/indice.json (recuentos por celda y tipo) y eu/c/<lat>_<lon>.json. Datos ODbL en archivos aparte. Con zoom < 8: una burbuja por celda con
-// el número de puntos de los tipos encendidos (tocarla acerca); con zoom ≥ 8: se bajan las celdas visibles (red primero; sin cobertura, la copia
-// guardada) y se pintan sus puntos. Usa las mismas casillas de «Tipo de actividad» que el resto del mapa.
-const EU_IDX = 'eu/indice.json', EU_Z = 8;
+// ---------- E-124 (v1.63): FUERA DE ESPAÑA IGUAL QUE ESPAÑA — OpenStreetMap por celdas de 1°×1° (45 países) ----------
+// Antes (E-111, v1.57–v1.62): burbujas fijas por celda y puntos grises. Ahora, como en España:
+//  · De lejos (zoom < EU_Z): eu/sub.json, un resumen por subceldas de 0,5° con el CENTRO REAL de los puntos de cada clase; las burbujas se
+//    agrupan POR CERCANÍA (markercluster, mismo estilo que España) y se van dividiendo poco a poco al acercarse.
+//  · De cerca (zoom ≥ EU_Z): se bajan las celdas visibles Y LAS VECINAS (y desde un zoom antes se van bajando solas), y las burbujas no se
+//    quitan hasta que los puntos están pintados: al acercarse nunca se queda la pantalla vacía.
+//  · Mismos iconos y colores que España (ferratas por K, barrancos por compromiso, cuevas, refugios, furgoneta por calidad, agua y vaciado)
+//    y mismas casillas y filtros (tipo, K, compromiso y tiempos, solo con topografía, refugios, tipo y pago de pernocta, agua y vaciado,
+//    texto, alrededor). Sin casilla aparte: lo de fuera de España se ve siempre (si se elige comunidad o provincia, solo España).
+//  · Buscador: eu/nombres.json (83.095 puntos con nombre) se baja la primera vez que se busca algo (≈1,3 MB comprimido).
+const EU_IDX = 'eu/indice.json', EU_SUB = 'eu/sub.json', EU_NOM = 'eu/nombres.json', EU_Z = 8;
 const EUT = {c: 'Cueva', f: 'Vía ferrata', b: 'Barranco', r: 'Refugio guardado', l: 'Refugio libre / cabaña', k: 'Camping',
   a: 'Área de autocaravanas', v: 'Vaciado para furgonetas y autocaravanas', w: 'Agua potable', e: 'Esquí de travesía'};
-const EUCOL = {c: CUEVA, f: COL.gris, b: COL.gris, r: REFU, l: '#ad1457', v: '#6d4c41', w: '#1e88e5'};
-let EUI = null, EUCARGA = null, EUSIG = '';
+const EUB = {c: 'c', f: 'f', b: 'b', r: 'r', l: 'r', k: 'p', a: 'p', v: 'v', w: 'a', e: 'm'};   // tipo del buscador / del icono
+let EUI = null, EUCARGA = null, EUSUB = null, EUSUBC = null, EUSIG = '', EUBSIG = '', EUN = null, EUNC = null, EUSEQ = 0;
 const EUC = {}, EUCP = {};   // celdas cargadas: filas y marcadores; promesas de carga
-const clEU = clX('cleu'), capaBur = L.layerGroup(); map.addLayer(clEU); map.addLayer(capaBur);
-const euOn = () => $('euOn').checked;
+const euOn = () => true;     // E-124: sin casilla aparte
+const HUS = {'A': 'K1', 'A/B': 'K1', 'B': 'K2', 'B/C': 'K2', 'C': 'K3', 'C/D': 'K4', 'D': 'K4', 'D/E': 'K5', 'E': 'K5', 'E/F': 'K6', 'F': 'K6'};
+const euK = g => { g = String(g || '').trim().toUpperCase(); return g && '123456'.includes(g[0]) ? 'K' + g[0] : (HUS[g] || ''); };
+const euPago = f => f[7] === 'g' ? 'g' : f[7] === 'p' ? 'p' : '?';
+const euCal = f => calidad({de: String(f[13] || '') + ' ' + String(f[3] || ''), pn: '', pg: euPago(f)});   // misma calidad que en España
+const euRE = t => t === 'l' ? 'l' : 'g';
+// Grupos como los de España: actividades (mismo estilo que España), agua y vaciado (mismo estilo que sus capas); burbujas de lejos.
+const clEU = L.markerClusterGroup({chunkedLoading: true, disableClusteringAtZoom: 12}), clEUa = clX('clag'), clEUs = clX('clsv');
+const sumaN = c => c.getAllChildMarkers().reduce((s, m) => s + (m.options.n || 1), 0);
+const icoGrupo = (n, cls) => { const t = n >= 10000 ? Math.round(n / 1000) + 'k' : n >= 1000 ? (n / 1000).toFixed(1).replace('.', ',') + 'k' : n;
+  return L.divIcon({html: `<div><span>${t}</span></div>`, className: 'marker-cluster ' + cls, iconSize: L.point(40, 40)}); };
+const clsN = n => n < 10 ? 'marker-cluster-small' : n < 100 ? 'marker-cluster-medium' : 'marker-cluster-large';
+const burX = cls => L.markerClusterGroup({maxClusterRadius: 70, showCoverageOnHover: false, chunkedLoading: true,
+  iconCreateFunction: c => { const n = sumaN(c); return icoGrupo(n, cls || clsN(n)); }});
+const bur = burX(), burA = burX('clag'), burS = burX('clsv');
+[clEU, clEUa, clEUs, bur, burA, burS].forEach(g => map.addLayer(g));
 function euIndice() {
   if (EUCARGA) return EUCARGA;
   EUCARGA = (async () => { const t = await leeY(EU_IDX); if (!t) { EUCARGA = null; return false; } EUI = JSON.parse(t); return true; })();
   return EUCARGA;
+}
+function euSub() {
+  if (EUSUBC) return EUSUBC;
+  EUSUBC = (async () => { const t = await leeY(EU_SUB); if (!t) { EUSUBC = null; return false; }
+    EUSUB = JSON.parse(t).rows.map(r => { const n = r[3], c = r[2], t0 = c[0], a = t0 === 'w', s = t0 === 'v';
+      const m = L.marker([r[0], r[1]], {n, icon: icoGrupo(n, a ? 'clag' : s ? 'clsv' : clsN(n)), title: n + ' · ' + EUT[t0]});
+      m.on('click', () => map.setView(m.getLatLng(), Math.max(EU_Z, map.getZoom() + 2))); m._c = c; return m; });
+    return true; })();
+  return EUSUBC;
 }
 function euCeldas(b) {   // celdas del índice que tocan unos límites
   const r = []; if (!EUI) return r;
@@ -429,83 +458,116 @@ function euCeldas(b) {   // celdas del índice que tocan unos límites
 }
 function euMarca(f) {
   const [la, lo, t] = f; let m;
-  if (t === 'k' || t === 'a') m = L.marker([la, lo], {icon: ICOVAN.gris, title: f[3] || EUT[t]});
+  if (t === 'k' || t === 'a') m = L.marker([la, lo], {icon: ICOVAN[QCOL[euCal(f)]], title: f[3] || EUT[t]});   // furgoneta por calidad, como en España
   else if (t === 'e') m = L.marker([la, lo], {icon: YICO[5], title: f[3] || EUT[t]});
-  else if (t === 'l') m = L.marker([la, lo], {icon: casaIco, title: f[3] || EUT[t]});
-  else m = L.circleMarker([la, lo], {radius: t === 'w' ? 5 : t === 'v' ? 6 : 7, color: t === 'v' ? '#fff' : '#0007', weight: t === 'v' ? 2 : 1, fillColor: EUCOL[t], fillOpacity: .95});
+  else if (t === 'w') m = L.circleMarker([la, lo], {radius: XK.f.r, color: '#fff', weight: 1, fillColor: XK.f.c, fillOpacity: .95});
+  else if (t === 'v') m = L.circleMarker([la, lo], {radius: XK.v.r, color: '#fff', weight: 2, fillColor: XK.v.c, fillOpacity: .95});
+  else m = L.circleMarker([la, lo], {radius: t === 'r' || t === 'l' ? 6 : 7, color: '#0007', weight: 1,
+    fillColor: t === 'c' ? CUEVA : t === 'r' || t === 'l' ? REFU : t === 'f' ? COL[KC[euK(f[14])]] : COL.gris, fillOpacity: .95});
   m.on('click', () => { abreFicha(fichaEU(f), [la, lo], null); try { if (window.GC && GC.activo) GC.ficha('eu-' + f[4], f[3] || EUT[t]); } catch (e) {} });
   return m;
 }
-function euCarga(k) {
-  if (EUCP[k]) return EUCP[k];
-  EUCP[k] = (async () => { const t = await leeY('eu/c/' + k + '.json'); if (!t) { EUCP[k] = null; return false; }
-    const j = JSON.parse(t); EUC[k] = j.rows.map(f => ({f, m: euMarca(f)})); return true; })();
-  return EUCP[k];
+// Cada celda va en dos archivos: eu/c/ (actividades, refugios, pernocta, vaciado y esquí) y eu/a/ (agua potable, solo si «💧 Agua» está encendida).
+// Clave interna: «c:la_lo» o «a:la_lo». euCarga(k) acepta la celda sin prefijo (= c:).
+const euTiene = (k, a) => { const n = EUI && EUI.celdas[k] && EUI.celdas[k].n; return !!n && (a ? !!n.w : Object.keys(n).some(t => t !== 'w')); };
+function euCarga(k, a) {
+  const id = (a ? 'a:' : 'c:') + k; if (EUCP[id]) return EUCP[id];
+  if (!euTiene(k, a)) { EUC[id] = []; return (EUCP[id] = Promise.resolve(true)); }
+  EUCP[id] = (async () => { const t = await leeY('eu/' + (a ? 'a' : 'c') + '/' + k + '.json'); if (!t) { EUCP[id] = null; return false; }
+    const j = JSON.parse(t); EUC[id] = j.rows.map(f => ({f, m: euMarca(f)})); return true; })();
+  return EUCP[id];
 }
-function euTipos() {   // qué tipos de fuera de España se ven, según las casillas de siempre
-  const T = vals('t'), PT = vals('pt'), RE = vals('re'), CAP = vals('cap'), CY = vals('cy'), YG = vals('ym'), s = new Set();
-  if (T.has('b')) s.add('b'); if (T.has('f')) s.add('f'); if (T.has('c') && !$('soloTopo').checked) s.add('c');
-  if (T.has('p') && PT.has('cam')) s.add('k'); if (T.has('p') && PT.has('ac')) s.add('a');
-  if (T.has('r') && RE.has('g')) s.add('r'); if ((T.has('r') && RE.has('l')) || CY.has('r')) s.add('l');
-  if (CAP.has('a')) s.add('w'); if (CAP.has('s')) s.add('v'); if (CY.has('m') && YG.has('e')) s.add('e');
-  return s;
+const euAgua = () => vals('cap').has('a') && vals('xk').has('f');
+// ¿Pasa los filtros de siempre? (mismas casillas que España). c = clase del resumen (tipo + K o pago) o fila completa.
+function euFiltro() {
+  const T = vals('t'), PT = vals('pt'), PG = vals('pg'), RE = vals('re'), CAP = vals('cap'), XKs = vals('xk'), XG = vals('xg'), CY = vals('cy'), YG = vals('ym'), Ks = vals('k'), LVs = vals('lv');
+  const inc = $('incSin').checked, bSin = ['vmax', 'amax', 'ret', 'apx', 'dsc'].every(k => num($(k).value) == null) || inc;   // sin datos de tiempos: solo si se incluyen los «sin dato»
+  const bOk = T.has('b') && LVs.has('?') && bSin && !($('sinComb').checked && !inc);
+  const cls = c => { const t = c[0], x = c.slice(1);
+    switch (t) {
+      case 'b': return bOk; case 'c': return T.has('c') && !$('soloTopo').checked;
+      case 'f': return T.has('f') && Ks.has(x === '?' ? '' : 'K' + x);
+      case 'r': case 'l': return (T.has('r') && RE.has(euRE(t))) || (t === 'l' && CY.has('r'));
+      case 'k': return T.has('p') && PT.has('cam') && PG.has(x); case 'a': return T.has('p') && PT.has('ac') && PG.has(x);
+      case 'v': return CAP.has('s') && XKs.has('v') && XG.has(x); case 'w': return CAP.has('a') && XKs.has('f');
+      case 'e': return CY.has('m') && YG.has('e'); } return false; };
+  const sig = [...T, '|', ...PT, ...PG, ...RE, ...CAP, ...XKs, ...XG, ...CY, ...YG, ...Ks, ...LVs, inc, bSin, $('soloTopo').checked, $('sinComb').checked].join(',');
+  return {cls, sig};
 }
-const euPago = f => f[7] === 'g' ? 'g' : f[7] === 'p' ? 'p' : '?';
+const euClase = f => { const t = f[2]; return t === 'f' ? 'f' + (euK(f[14]).slice(1) || '?') : 'kav'.includes(t) ? t + euPago(f) : t; };
+const grupoDe = t => t === 'w' ? 'a' : t === 'v' ? 's' : '';
 async function aplicaEU() {
-  const n0 = $('countEU');
-  if (!euOn() || $('cc').value || $('pr').value) { capaBur.clearLayers(); clEU.clearLayers(); EUSIG = ''; if (n0) n0.textContent = ''; return; }
+  const seq = ++EUSEQ, n0 = $('countEU'), vacia = () => { [clEU, clEUa, clEUs, bur, burA, burS].forEach(g => g.clearLayers()); EUSIG = EUBSIG = ''; };
+  if ($('cc').value || $('pr').value) { vacia(); if (n0) n0.textContent = ''; return; }   // comunidad o provincia: solo España
   if (!EUI && !(await euIndice())) { if (n0) n0.textContent = '🇪🇺 Fuera de España: sin cobertura y sin copia guardada.'; return; }
-  const TS = euTipos(), PG = vals('pg'), q = $('q').value.trim().toLowerCase(), z = map.getZoom(), b = map.getBounds();
-  const R = num($('rad').value);
+  const F = euFiltro(), q = $('q').value.trim().toLowerCase(), z = map.getZoom(), b = map.getBounds(), R = num($('rad').value);
+  const pasaF = f => { if (!F.cls(euClase(f))) return false; if (q && !((f[3] || '') + ' ' + EUT[f[2]]).toLowerCase().includes(q)) return false;
+    if (CEN && R != null && distKm(CEN.lat, CEN.lng, f[0], f[1]) > R) return false; return true; };
   if (z < EU_Z) {
-    clEU.clearLayers(); EUSIG = ''; capaBur.clearLayers(); let tot = 0;
-    const s = z >= 7 ? 1 : z === 6 ? 2 : z === 5 ? 4 : 8, G = {};   // bloques de s°×s° para que las burbujas no se pisen
-    for (const [k, c] of Object.entries(EUI.celdas)) {
-      let n = 0; for (const [t, v] of Object.entries(c.n)) if (TS.has(t)) n += v; tot += n; if (!n) continue;
-      const [la, lo] = k.split('_').map(Number), g = Math.floor(la / s) + '_' + Math.floor(lo / s);
-      const o = G[g] || (G[g] = {n: 0, la: 0, lo: 0}); o.n += n; o.la += (la + .5) * n; o.lo += (lo + .5) * n;
+    if (z >= EU_Z - 1) euCeldas(b).forEach(k => { euCarga(k); if (euAgua()) euCarga(k, true); });   // un zoom antes: se van bajando las celdas visibles, sin pintarlas
+    if (!EUSUB && !(await euSub())) { if (n0) n0.textContent = '🇪🇺 Fuera de España: sin cobertura y sin copia guardada.'; return; }
+    if (seq !== EUSEQ) return;
+    const sig = F.sig + '|' + q + '|' + (CEN ? [CEN.lat, CEN.lng, R] : '');
+    if (sig !== EUBSIG || EUSIG) {
+      const on = {'': [], a: [], s: []}; let tot = 0;
+      for (const m of EUSUB) { const c = m._c; if (!F.cls(c)) continue;
+        if (CEN && R != null && distKm(CEN.lat, CEN.lng, m.getLatLng().lat, m.getLatLng().lng) > R + 35) continue;
+        if (q && !EUT[c[0]].toLowerCase().includes(q)) continue;   // con texto, de lejos solo cuenta el tipo; de cerca, el nombre
+        on[grupoDe(c[0])].push(m); tot += m.options.n; }
+      clEU.clearLayers(); clEUa.clearLayers(); clEUs.clearLayers(); EUSIG = '';
+      bur.clearLayers(); bur.addLayers(on['']); burA.clearLayers(); burA.addLayers(on.a); burS.clearLayers(); burS.addLayers(on.s); EUBSIG = sig;
+      if (n0) n0.textContent = tot ? `🇪🇺 Fuera de España: ${tot.toLocaleString('es-ES')} puntos con estos filtros (acerca el mapa para verlos uno a uno)` : '';
     }
-    for (const o of Object.values(G)) {
-      const n = o.n, la = o.la / n, lo = o.lo / n, txt = n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace('.', ',') + ' mil' : n;
-      const mk = L.marker([la, lo], {icon: L.divIcon({className: '', html: `<div class="eubur">🇪🇺 ${txt}</div>`, iconSize: null, iconAnchor: [30, 13]}),
-        title: 'Fuera de España (OpenStreetMap): ' + n + ' puntos. Toca para acercarte.'});
-      mk.on('click', () => map.setView([la, lo], Math.max(EU_Z, map.getZoom() + 2))); capaBur.addLayer(mk);
-    }
-    if (n0) n0.textContent = TS.size ? `🇪🇺 Fuera de España: ${tot.toLocaleString('es-ES')} puntos (acerca el mapa a una burbuja para verlos)` : '';
     return;
   }
-  capaBur.clearLayers();
-  const ks = euCeldas(b.pad(0.3));
-  await Promise.all(ks.map(euCarga));
-  const on = [];
-  for (const k of ks) for (const {f, m} of (EUC[k] || [])) {
-    const t = f[2]; if (!TS.has(t)) continue;
-    if ((t === 'k' || t === 'a' || t === 'v') && !PG.has(euPago(f))) continue;
-    if (q && !((f[3] || '') + ' ' + EUT[t]).toLowerCase().includes(q)) continue;
-    if (CEN && R != null && distKm(CEN.lat, CEN.lng, f[0], f[1]) > R) continue;
-    on.push(m);
-  }
-  const sig = ks.join(',') + '|' + [...TS] + '|' + [...PG] + '|' + q + '|' + (CEN ? [CEN.lat, CEN.lng, R] : '');
-  if (sig !== EUSIG) { EUSIG = sig; clEU.clearLayers(); clEU.addLayers(on); }
-  if (n0) n0.textContent = ks.length ? `🇪🇺 Fuera de España (aquí): ${on.length.toLocaleString('es-ES')} puntos de OpenStreetMap` : '';
+  const AG = euAgua(), ids = k => AG ? ['c:' + k, 'a:' + k] : ['c:' + k], carga = id => euCarga(id.slice(2), id[0] === 'a');
+  const ks = euCeldas(b.pad(0.6)).flatMap(ids);   // las visibles Y las vecinas
+  const vis = new Set(euCeldas(b).flatMap(ids));
+  if (n0 && ks.some(k => !EUC[k])) n0.textContent = '🇪🇺 Cargando puntos de fuera de España…';
+  await Promise.all(ks.filter(k => vis.has(k)).map(carga));   // primero las visibles
+  if (seq !== EUSEQ) return;
+  const on = {'': [], a: [], s: []};
+  for (const k of ks) for (const {f, m} of (EUC[k] || [])) if (pasaF(f)) on[grupoDe(f[2])].push(m);
+  const sig = ks.filter(k => EUC[k]).join(',') + '|' + F.sig + '|' + q + '|' + (CEN ? [CEN.lat, CEN.lng, R] : '');
+  if (sig !== EUSIG) { EUSIG = sig; clEU.clearLayers(); clEU.addLayers(on['']); clEUa.clearLayers(); clEUa.addLayers(on.a); clEUs.clearLayers(); clEUs.addLayers(on.s); }
+  if (EUBSIG) { bur.clearLayers(); burA.clearLayers(); burS.clearLayers(); EUBSIG = ''; }   // las burbujas se quitan DESPUÉS de pintar los puntos
+  redibuja();
+  const n = on[''].length + on.a.length + on.s.length;
+  if (n0) n0.textContent = ks.length ? `🇪🇺 Fuera de España (aquí y alrededor): ${n.toLocaleString('es-ES')} puntos de OpenStreetMap` : '';
+  const faltan = ks.filter(k => !EUC[k] && !vis.has(k));   // las vecinas, después; al llegar se repinta
+  if (faltan.length) Promise.all(faltan.map(carga)).then(() => { if (seq === EUSEQ) euPronto(); });
 }
+// Con el lienzo (preferCanvas), los puntos añadidos al terminar un zoom no se veían hasta mover el mapa: se fuerza el repintado.
+function redibuja() { try { const r = map.getRenderer(L.circleMarker([0, 0])); if (r && r._update) { r._update(); r._redraw && r._redraw(); } } catch (e) {} }
 function fichaEU(f) {
   const [la, lo, t, n, osm, ele, cap, , web, wiki, ref, lon, prof, desc, gr] = f;
   const u = `https://www.openstreetmap.org/${({n: 'node', w: 'way', r: 'relation'})[osm[0]]}/${osm.slice(1)}`;
-  const pg = {g: 'Gratis (según OSM)', p: 'De pago'}[f[7]] || (t === 'k' || t === 'a' || t === 'v' ? 'Sin dato' : null);
-  const R = [['Tipo', EUT[t]], gr ? ['Grado', gr] : null, lon ? ['Desarrollo', lon.toLocaleString('es-ES') + ' m'] : null, prof ? ['Profundidad', prof.toLocaleString('es-ES') + ' m'] : null,
+  const pg = {g: 'Gratis (según OSM)', p: 'De pago'}[f[7]] || (t === 'k' || t === 'a' || t === 'v' ? 'Sin dato' : null), K = t === 'f' ? euK(gr) : '';
+  const R = [['Tipo', EUT[t]], t === 'f' ? ['K', K ? K + (gr && gr !== K.slice(1) ? ' (' + gr + ')' : '') : (gr || 'sin dato')] : gr ? ['Grado', gr] : null,
+    lon ? ['Desarrollo', lon.toLocaleString('es-ES') + ' m'] : null, prof ? ['Profundidad', prof.toLocaleString('es-ES') + ' m'] : null,
     ele != null ? ['Altitud', ele + ' m'] : null, cap != null ? ['Plazas', cap] : null, pg ? ['Pago', pg] : null, ref ? ['Catálogo', ref] : null,
     ['Ojo', t === 'c' ? 'Dato de OpenStreetMap: mira permisos, protección y seguridad antes de entrar.' : t === 'f' || t === 'b' || t === 'e'
       ? 'Dato de OpenStreetMap: busca la reseña completa y las condiciones antes de salir.' : t === 'w'
       ? 'Dato de OpenStreetMap: puede estar seco o cortado.' : 'Dato de OpenStreetMap: puede estar cerrado o haber cambiado; mira las señales.']];
   return `<div class="pop"><b>${esc(n || EUT[t])}</b><div class="fts"><a class="ft" href="${u}" target="_blank" rel="noopener">OpenStreetMap</a>${web ? ` <a class="ft" href="${esc(web)}" target="_blank" rel="noopener">Web</a>` : ''}${wiki ? ` <a class="ft" href="${esc(wiki)}" target="_blank" rel="noopener">${/wikidata/.test(wiki) ? 'Wikidata' : 'Wikipedia'}</a>` : ''}</div>${desc ? `<p class="yrs">${esc(desc)}</p>` : ''}
   <table>${R.filter(Boolean).map(r => `<tr><td>${esc(r[0])}</td><td>${esc(String(r[1]))}</td></tr>`).join('')}</table>
-  <a href="https://www.google.com/maps/dir/?api=1&destination=${la},${lo}" target="_blank" rel="noopener">Cómo llegar</a>
+  <a href="https://www.google.com/maps/dir/?api=1&destination=${la},${lo}" target="_blank" rel="noopener">Cómo llegar</a> · <a href="#" onclick="alrededor(${la},${lo},'${esc(n || EUT[t]).replace(/'/g, '')}');return false">Buscar alrededor</a>
   <p class="yat"><small>Fuera de España · Datos © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores de OpenStreetMap</a> (ODbL)</small></p></div>`;
+}
+// Buscador: nombres de fuera de España (se bajan la primera vez que se busca; sin cobertura, la copia guardada).
+function euNombres() {
+  if (EUNC) return EUNC;
+  EUNC = (async () => { const t = await leeY(EU_NOM); if (!t) { EUNC = null; return false; }
+    EUN = JSON.parse(t).rows.map(r => ({r, n: fold(r[0])})); EUN.forEach(e => e.w = e.n.split(' ')); return true; })();
+  return EUNC;
+}
+async function euAbre(r) {   // r = [nombre, lat, lon, tipo, celda, fila]
+  await euCarga(r[4]); const x = (EUC['c:' + r[4]] || [])[r[5]];
+  abreFicha(x ? fichaEU(x.f) : `<div class="pop"><b>${esc(r[0])}</b><p>${esc(EUT[r[3]])}</p></div>`, [r[1], r[2]], null);
 }
 let euT = null; const euPronto = () => { clearTimeout(euT); euT = setTimeout(() => aplicaEU().catch(e => console.warn('EU', e)), 120); };
 map.on('moveend zoomend', euPronto);
-$('euOn').addEventListener('change', euPronto);
+euIndice().then(ok => ok && euSub()).then(ok => { if (ok) euPronto(); });   // E-124: el resumen se baja a la vez que los datos de España, no después
 
 // ---------- E-069: «Solo pernocta gratis» de un toque (enciende Pernocta y deja solo «Gratis»; al quitarlo vuelve como estaba) ----------
 let GRATIS_ANT = null;
@@ -617,7 +679,7 @@ $('btnZona').onclick = async () => {
   if (X.length) try { const r = await fetch(CAPAS_URL, {cache: 'no-cache'}); if (r.ok) await dc.put(CAPAS_URL, r); } catch (e) {}   // E-073
   for (const k of Object.keys(YCARGA)) if (YCARGA[k]) try { const r = await fetch(YURL[k], {cache: 'no-cache'}); if (r.ok) await dc.put(YURL[k], r); } catch (e) {}   // E-101: capas CC BY-SA encendidas
   try { const r = await fetch(LUG_URL, {cache: 'no-cache'}); if (r.ok) await dc.put(LUG_URL, r); } catch (e) {}   // E-094: pueblos del buscador
-  if (euOn() && EUI) for (const u of [EU_IDX].concat(euCeldas(map.getBounds()).map(k => 'eu/c/' + k + '.json'))) try { const r = await fetch(u, {cache: 'no-cache'}); if (r.ok) await dc.put(u, r); } catch (e) {}   // E-111
+  if (euOn() && EUI) for (const u of [EU_IDX, EU_SUB].concat(EUN ? [EU_NOM] : [], euCeldas(map.getBounds()).flatMap(k => (euTiene(k) ? ['eu/c/' + k + '.json'] : []).concat(euAgua() && euTiene(k, true) ? ['eu/a/' + k + '.json'] : [])))) try { const r = await fetch(u, {cache: 'no-cache'}); if (r.ok) await dc.put(u, r); } catch (e) {}   // E-111
   estado(`Zona guardada para usar sin cobertura: ${ok} teselas (zoom ${z0}–${Math.min(15, z0 + 3)}) y los puntos.`);
 };
 
@@ -807,12 +869,18 @@ function busca(qr, lim = 12) {
     if (!sinTipo && tip.some(t => BTIPO[t] !== (x.k === 'v' ? 'v' : 'a'))) return;
     let s = 0; for (const t of nom) { const v = puntoPal(t, n.split(' ')); if (!v) return; s += v; } out.push({s: s - 1, k: 'x', j}); });
   const YS = vals('cy');   // E-101: montaña y refugios libres, solo si su capa está encendida
-  const OCB = $('euOn') && $('euOn').checked && vals('t').has('b');   // E-114b
+  const OCB = euOn() && vals('t').has('b');   // E-114b
   if ((YS.size || OCB) && Y.length) Y.forEach((y, j) => { if (!y.n || (y.y === 'b' ? !OCB : !YS.has(y.y))) return; const n = fold(y.n + ' ' + (y.ma || '') + (y.y === 'b' ? ' ' + y.cc : ''));
     if (!sinTipo && tip.some(t => !((y.y === 'r' && BTIPO[t] === 'r') || (y.y === 'b' && BTIPO[t] === 'b')))) return;
     let s = 0; for (const t of nom) { const v = puntoPal(t, n.split(' ')); if (!v) return; s += v; } out.push({s: s - 1, k: 'y', j}); });
+  if (EUN && !$('cc').value && !$('pr').value) { const F = euFiltro();   // E-124: fuera de España, con los mismos filtros y palabras de tipo
+    for (const e of EUN) { const r = e.r, bt = EUB[r[3]]; if (!sinTipo && tip.some(t => BTIPO[t] !== bt)) continue;
+      let s = 0, ok = true; for (const t of nom) { const v = puntoPal(t, e.w); if (!v) { ok = false; break; } s += v; } if (!ok) continue;
+      if (e.n === q) s += 20; else if (e.n.startsWith(q)) s += 10; else if (e.n.includes(q)) s += 6;
+      const okF = 'fkav'.includes(r[3]) ? true : F.cls(r[3]);   // K y pago no van en nombres.json: se miran al abrir
+      out.push({s: s - (okF === false ? 3 : 0) - .5, k: 'e', r}); } }
   // A igual puntuación, primero lo más cercano al centro del mapa (y los lugares antes que las actividades).
-  const c = map.getCenter(), ll = r => r.k === 'p' ? [P[r.i].la, P[r.i].lo] : r.k === 'l' ? [r.l.la, r.l.lo] : r.k === 'y' ? [Y[r.j].la, Y[r.j].lo] : [X[r.j].la, X[r.j].lo];
+  const c = map.getCenter(), ll = r => r.k === 'p' ? [P[r.i].la, P[r.i].lo] : r.k === 'l' ? [r.l.la, r.l.lo] : r.k === 'y' ? [Y[r.j].la, Y[r.j].lo] : r.k === 'e' ? [r.r[1], r.r[2]] : [X[r.j].la, X[r.j].lo];
   out.forEach(r => { const [la, lo] = ll(r); r.d = distKm(c.lat, c.lng, la, lo); });
   out.sort((a, b) => b.s - a.s || (b.k === 'l') - (a.k === 'l') || a.d - b.d);
   return out.slice(0, lim);
@@ -823,6 +891,8 @@ function filaBusca(r, idx) {
   if (r.k === 'p') { const p = P[r.i]; ico = BICO[p.t]; col = color(p); tit = p.n || '(sin nombre)'; sub = BNOM[p.t] + ' · ' + (p.z || p.pr); }
   else if (r.k === 'l') { ico = BICO.l; col = '#e53935'; tit = r.l.m; sub = ({c: 'Ciudad', t: 'Pueblo', v: 'Pueblo'}[r.l.osm] || 'Lugar') + ' · ' + provCerca(r.l) + ' · ver lo cercano'; }
   else if (r.k === 'y') { const y = Y[r.j]; ico = BICO[y.y === 'm' ? 'm' : 'y']; col = y.y === 'm' ? YCOL[y.c] : '#ad1457'; tit = y.n; sub = (y.y === 'm' ? [...y.g].map(g => YGN[g]).join(' / ') + ' (Camptocamp)' : 'Refugio libre (Refuges.info)') + ' · ' + y.pr; }
+  else if (r.k === 'e') { const t = r.r[3]; ico = BICO[EUB[t] === 'm' ? 'm' : EUB[t]]; col = t === 'c' ? CUEVA : t === 'r' || t === 'l' ? REFU : t === 'v' ? XK.v.c : t === 'k' ? PCOL.cam : t === 'a' ? PCOL.ac : COL.gris;
+    tit = r.r[0]; sub = EUT[t] + ' · ' + 'fuera de España' + ' (OpenStreetMap)'; }
   else { const x = X[r.j]; ico = BICO[x.k === 'v' ? 'v' : 'a']; col = XK[x.k].c; tit = x.n; sub = XK[x.k].n + ' · ' + x.pr; }
   return `<div class="bres${idx === Bsel.act ? ' act' : ''}" role="option" data-n="${idx}"><span class="bico" style="background:${col}">${ico}</span><span class="btx"><b>${esc(tit)}</b><small>${esc(sub)}</small></span></div>`;
 }
@@ -837,18 +907,20 @@ function pintaBusca() {
 new MutationObserver(() => { if ($('bres').hidden) map.getContainer().classList.remove('busca-on'); }).observe(document.body, {subtree: true, attributes: true, attributeFilter: ['hidden']});
 function eligeBusca(n) {
   const r = Bsel.res[n]; if (!r) return;
-  try { if (window.GC) { if (r.k === 'l') GC.busca('lugar', r.l.m); else if (r.k === 'p') GC.busca(BNOM[P[r.i].t] || P[r.i].t, P[r.i].n); else if (r.k === 'y') GC.busca('capa', Y[r.j].n); else GC.busca('agua-servicios', X[r.j].n); } } catch (e) {}   // E-102: lo elegido, no lo escrito
+  try { if (window.GC) { if (r.k === 'l') GC.busca('lugar', r.l.m); else if (r.k === 'p') GC.busca(BNOM[P[r.i].t] || P[r.i].t, P[r.i].n); else if (r.k === 'y') GC.busca('capa', Y[r.j].n); else if (r.k === 'e') GC.busca('europa', r.r[0]); else GC.busca('agua-servicios', X[r.j].n); } } catch (e) {}   // E-102: lo elegido, no lo escrito
   $('bres').hidden = true; $('bq').blur();
   if ($('app').classList.contains('m-filtros')) ponModo('normal', false);
   if (r.k === 'l') { $('bq').value = r.l.m; $('bx').hidden = false; cierraFicha(); setTimeout(() => { map.invalidateSize(); ponCentro([r.l.la, r.l.lo], 'alrededor de ' + r.l.m); }, 60); return; }
   if (r.k === 'p') { const p = P[r.i]; $('bq').value = p.n; fichaDe(p); }
   else if (r.k === 'y') { const y = Y[r.j]; $('bq').value = y.n; abreFicha(fichaY(y), [y.la, y.lo], null); }
+  else if (r.k === 'e') { $('bq').value = r.r[0]; $('bx').hidden = false; euAbre(r.r).then(() => setTimeout(() => { map.invalidateSize(); map.setView(FICHA_LL, Math.max(map.getZoom(), 14)); }, 60)); return; }   // E-124
   else { const x = X[r.j]; $('bq').value = x.n; abreFicha(fichaX(x), [x.la, x.lo], null); }
   $('bx').hidden = false;
   setTimeout(() => { map.invalidateSize(); map.setView(FICHA_LL, Math.max(map.getZoom(), 14)); }, 60);
 }
 // E-096 (v1.49): el buscador ya no es un control encima del mapa; está en la franja #top de index.html.
-{ let tmo = null; $('bq').addEventListener('input', () => { clearTimeout(tmo); Bsel.act = -1; tmo = setTimeout(pintaBusca, 120); }); }
+{ let tmo = null; $('bq').addEventListener('input', () => { clearTimeout(tmo); Bsel.act = -1; tmo = setTimeout(pintaBusca, 120);
+  if (!EUN && fold($('bq').value).length >= 3) euNombres().then(ok => { if (ok && $('bq').value) pintaBusca(); }); }); }   // E-124: nombres de fuera de España
 $('bq').addEventListener('focus', () => { cargaLugares().then(ok => { if (ok && $('bq').value) pintaBusca(); }); if ($('bq').value) pintaBusca(); });
 $('bq').addEventListener('keydown', e => {
   const n = Bsel.res.length;
@@ -986,7 +1058,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v1.62', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v1.63', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
