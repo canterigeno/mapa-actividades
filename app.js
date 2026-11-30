@@ -1,4 +1,5 @@
-// Mapa de actividades v1.64 (2026-11-30, E-126: cuevas del MATIENZO CAVES PROJECT con su permiso —solo >100 m de desarrollo o >50 m de profundidad, como pidió Juan Corrin—, en la capa normal de cuevas, con crédito y enlaces; sus poligonales dentro de cada cueva al acercarse o al abrir la ficha, sin capa ni casilla). Antes v1.63 (2026-11-30, E-124: FUERA DE ESPAÑA IGUAL QUE ESPAÑA — burbujas agrupadas por cercanía que se dividen al acercarse, celdas visibles y vecinas sin pantalla vacía, mismos iconos, colores y filtros que España, sin casilla aparte y en el buscador). Antes v1.62 (2026-11-29): v1.61 (E-114b barrancos de Europa de OpenCanyon, E-114a cuevas sin información ocultas) + E-111 F3 de la v1.59 (fuera de España, el resto de Europa: 45 países, sin Rusia ni Turquía). Antes:
+// Mapa de actividades v1.65 (2026-12-01, E-115 F1b: ⛰ montaña de Camptocamp y 🛖 refugios de Refuges.info también FUERA DE ESPAÑA —46 países de Europa, sin Rusia ni Turquía—, por celdas de 2° que se bajan al acercarse (zoom ≥ 7), en las mismas casillas y capas CC BY-SA aparte).
+// Antes v1.64 (2026-11-30, E-126: cuevas del MATIENZO CAVES PROJECT con su permiso —solo >100 m de desarrollo o >50 m de profundidad, como pidió Juan Corrin—, en la capa normal de cuevas, con crédito y enlaces; sus poligonales dentro de cada cueva al acercarse o al abrir la ficha, sin capa ni casilla). Antes v1.63 (2026-11-30, E-124: FUERA DE ESPAÑA IGUAL QUE ESPAÑA — burbujas agrupadas por cercanía que se dividen al acercarse, celdas visibles y vecinas sin pantalla vacía, mismos iconos, colores y filtros que España, sin casilla aparte y en el buscador). Antes v1.62 (2026-11-29): v1.61 (E-114b barrancos de Europa de OpenCanyon, E-114a cuevas sin información ocultas) + E-111 F3 de la v1.59 (fuera de España, el resto de Europa: 45 países, sin Rusia ni Turquía). Antes:
 // Mapa de actividades v1.61 (2026-11-29, E-114b: capa APARTE «Barrancos de Europa» de OpenCanyon —CC BY-NC-SA 4.0, mapa siempre no comercial (Rafael)— con los filtros de barrancos). Antes:
 // Mapa de actividades v1.60 (2026-11-29, E-114a: cuevas de España sin topografía ni datos —solo catálogo— OCULTAS POR DEFECTO, casilla «Cuevas sin información»; criterio de Rafael). Antes:
 // Mapa de actividades v1.58 (2026-11-29, E-111 F2: fuera de España también Italia, Suiza, Austria, Eslovenia y Alemania). Antes v1.57 (2026-11-29, E-111 F1: FUERA DE ESPAÑA — Portugal, Andorra y Francia con datos de OpenStreetMap (cuevas, ferratas, barrancos, refugios guardados y libres, campings, áreas AC, vaciado, agua y esquí de travesía), por celdas que se bajan al acercarse; burbujas con el número de puntos de cada celda desde lejos). Antes v1.56 (2026-11-29, E-113: en Android sin instalación directa, botón «Abrir en Chrome» para cuando no hay menú ⋮ —mapa abierto dentro de otra app—; la hoja se actualiza si Chrome ofrece instalar; contador público también con el contador de la página). Antes v1.55 (2026-11-29, E-112: GUARDAR EL MAPA casi obligatorio —botón grande en la bienvenida, franja naranja de recordatorio hasta que se guarde, hoja con los pasos según el dispositivo: instalar como app, iPhone/iPad, navegadores dentro de otras apps, marcadores—). Antes v1.54 (2026-11-29, E-110: BIENVENIDA con todo lo que hay ahora —vuelve a salir una vez— y BOTÓN 🌐 DE IDIOMA: traducción automática con el Traductor de Google (solo si el usuario lo elige; la página se abre por translate.goog), aviso en el idioma del navegador dentro de la bienvenida). Antes v1.53 (2026-11-29, E-109: estadísticas ENCENDIDAS —código de GoatCounter «mapa-actividades»—). Antes v1.52 (2026-11-29, E-102: estadísticas de visitas sin cookies con GoatCounter —estadisticas.js—: visitas, fichas abiertas, búsquedas elegidas y Compartir; contador público en «ⓘ»; «Actualizado el … · N puntos»). Antes v1.51 (2026-11-28, E-101: CAPAS CC BY-SA APARTE —⛰ montaña de Camptocamp.org: esquí de travesía, raquetas, alpinismo/crestas/hielo y escalada; 🛖 refugios libres de Refuges.info— en archivos propios cc-by-sa/*.json con su licencia, que se bajan al encenderlas y se guardan con «Guardar zona»; enlace al BOLETÍN DE ALUDES oficial en las fichas de nieve). Antes v1.50 (2026-11-28, E-097: parking DEMASIADO LEJOS de la actividad = descartado —límite en línea recta por tipo: barrancos, cuevas y refugios 15 km, ferratas 6 km— al marcarlo y al enviarlo; BIENVENIDA de una pantalla la primera vez, que luego se abre con «ⓘ» en la franja de arriba). Antes v1.49 (2026-11-28, E-096: buscador en una franja fina arriba —nada flotando sobre el mapa—, botón «Compartir» el mapa siempre visible y «Compartir» en cada ficha con enlace que abre esa ficha (?id=) o ese punto (?ll=)). Antes v1.48 (2026-11-28, E-079: PROPUESTAS de los usuarios sin datos personales —parking de barrancos, cuevas y ferratas (inicio y fin), sitio de pernocta nuevo o corrección de uno a < 100 m con tipo, pago, servicios y descripción—, recuadro de confirmación con resumen y minimapa, envío a un Google Form con campo trampa, límite por dispositivo y cola sin cobertura, «Mis propuestas»; E-073: tabla v44 con gratis/pago de 51 áreas AC de las tandas 1–12).
@@ -325,9 +326,11 @@ const ALUD = {
   3: [['Centre de Lauegi d\'Aran — boletín de aludes de Aran', 'https://lauegi.report/'], ['AEMET — BPA Pirineo catalán', AEMET_DOC + 'BPA_Pirineo_Cat.pdf']],
   4: [['AEMET — BPA P. N. de los Picos de Europa', AEMET_DOC + 'BPA_PN_Picos_Europa.pdf'], ['AEMET — todos los boletines', AEMET_BPA]],
   5: [['AEMET — BPA Sierras del Cordel y Peña Labra', AEMET_DOC + 'BPA_sierra_Cordel_PLabra.pdf'], ['AEMET — todos los boletines', AEMET_BPA]],
-  6: [['AEMET — BPA P. N. de la Sierra de Guadarrama', AEMET_DOC + 'BPA_PN_Guadarrama.pdf'], ['AEMET — todos los boletines', AEMET_BPA]]};
+  6: [['AEMET — BPA P. N. de la Sierra de Guadarrama', AEMET_DOC + 'BPA_PN_Guadarrama.pdf'], ['AEMET — todos los boletines', AEMET_BPA]],
+  7: [['EAWS — boletines de peligro de aludes de Europa (enlaza al servicio de cada país o región)', 'https://www.avalanches.org/']]};   // E-115 F1b: fuera de España
 const RFL = {A: 'agua a < 100 m', C: 'chimenea', E: 'estufa', M: 'mantas', L: 'letrina', B: 'leña / bosque a < 100 m'};
 const RPREC = {t: 'tomadas en el terreno', f: 'sobre foto aérea', m: 'leídas en un mapa', a: 'aproximadas'};
+const RTP = {l: 'Refugio libre / cabaña no guardada', g: 'Refugio guardado', e: 'Gîte d\'étape (albergue de etapa)', a: 'Abrigo'};   // E-115 F1b
 let Y = [], YMK = [], YLIC = {}, YSIG = '';
 const YCARGA = {};
 const triIco = c => L.divIcon({className: 'ytri', html: `<svg viewBox="0 0 16 14" width="16" height="14"><path d="M8 1 15 13H1z" fill="${c}" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>`, iconSize: [16, 14], iconAnchor: [8, 9]});
@@ -385,22 +388,59 @@ function fichaY(y) {
     const u = `https://www.camptocamp.org/routes/${y.id}`, hist = `https://www.camptocamp.org/routes/history/${y.id}/${y.lg || 'es'}`;
     const R = [['Tipo', [...y.g].map(g => YGN[g]).join(' · ')], y.gr ? ['Grados', y.gr] : ['Grados', 'sin grado en Camptocamp'],
       y.dn ? ['Desnivel', '+' + y.dn + ' m'] : null, y.am ? ['Altitud máx.', y.am + ' m'] : null, y.or ? ['Orientación', y.or] : null,
-      y.du ? ['Duración', y.du + (y.du === '1' ? ' día' : ' días')] : null, y.ma ? ['Macizo', y.ma] : null, ['Provincia', y.pr + (y.cc ? ' (' + y.cc + ')' : '')],
+      y.du ? ['Duración', y.du + (y.du === '1' ? ' día' : ' días')] : null, y.ma ? ['Macizo', y.ma] : null, [y.eu ? 'Zona' : 'Provincia', (y.pr ? y.pr + ' ' : '') + (y.cc ? '(' + y.cc + ')' : '')],
       ['Ojo', 'El punto es el que da Camptocamp (a menudo la cumbre o el inicio): mira la reseña, la traza y las condiciones antes de salir.']];
     const av = y.av >= 0 ? `<div class="alud"><b>⚠ Nieve: boletín de peligro de aludes</b><br>${ALUD[y.av].map(a => `<a href="${a[1]}" target="_blank" rel="noopener">${esc(a[0])}</a>`).join('<br>')}<br><small>Solo enlace: el peligro del día se consulta en la web oficial (temporada: diciembre–mayo).</small></div>` : '';
     return `<div class="pop"><b>${esc(y.n || 'Itinerario')}</b><div class="fts"><a class="ft" href="${u}" target="_blank" rel="noopener">Camptocamp</a></div>${y.rs ? `<p class="yrs">${esc(y.rs)}</p>` : ''}${tabla(R)}${av}
     ${gm}<p class="yat"><small>Fuente: <a href="${u}" target="_blank" rel="noopener">Camptocamp.org</a> · © <a href="${hist}" target="_blank" rel="noopener">sus autores</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" target="_blank" rel="noopener">CC BY-SA 3.0</a> (resumen recortado)</small></p></div>`;
   }
   const fl = [...y.fl].map(c => RFL[c]).filter(Boolean);
-  const R = [['Tipo', 'Refugio libre / cabaña no guardada (Refuges.info)'], y.pl != null ? ['Plazas para dormir', y.pl === 0 ? '0 (solo abrigo)' : y.pl] : null, y.al ? ['Altitud', y.al + ' m'] : null,
+  const R = [['Tipo', (RTP[y.tp] || 'Refugio libre / cabaña no guardada') + ' (Refuges.info)'], y.pl != null ? ['Plazas para dormir', y.pl === 0 ? '0 (solo abrigo)' : y.pl] : null, y.al ? ['Altitud', y.al + ' m'] : null,
     fl.length ? ['Tiene', fl.join(', ')] : null, y.fl.includes('X') ? ['Ojo', 'le falta una pared'] : null, y.fl.includes('K') ? ['Llave', 'hay que pedir la llave'] : null,
-    y.pc ? ['Coordenadas', RPREC[y.pc] || ''] : null, ['Provincia', y.pr + (y.cc ? ' (' + y.cc + ')' : '')],
+    y.pc ? ['Coordenadas', RPREC[y.pc] || ''] : null, y.eu ? (y.pr || y.cc ? ['Zona', (y.pr || '') + (y.cc ? ' (' + y.cc + ')' : '')] : null) : ['Provincia', y.pr + (y.cc ? ' (' + y.cc + ')' : '')],
     y.dup ? ['También', 'hay un refugio de OpenStreetMap a menos de 150 m (puede ser el mismo)'] : null,
     ['Ojo', 'Datos de usuarios: puede estar en mal estado, ocupado o cerrado. Lleva saco y esterilla.']];
   return `<div class="pop"><b>${esc(y.n || 'Refugio')}</b><div class="fts"><a class="ft" href="${esc(y.u)}" target="_blank" rel="noopener">Refuges.info</a></div>${tabla(R)}
   ${gm}<p class="yat"><small>Fuente: <a href="${esc(y.u)}" target="_blank" rel="noopener">Refuges.info</a> · ©Les contributeurs de Refuges.info · <a href="https://creativecommons.org/licenses/by-sa/2.0/fr/deed.es" target="_blank" rel="noopener">CC BY-SA 2.0</a> (traducido y resumido)</small></p></div>`;
 }
 document.querySelectorAll('.cy').forEach(e => e.addEventListener('change', () => { if (e.checked) cargaY(e.value).then(ok => { if (ok) aplicar(); }); else aplicar(); }));
+// ---------- E-115 F1b (v1.65): ⛰ Camptocamp y 🛖 Refuges.info FUERA DE ESPAÑA — capas CC BY-SA aparte, celdas de 2° ----------
+// cc-by-sa/eu-indice.json (licencia, zonas y celdas), cc-by-sa/eu-m-<lat>_<lon>.json (itinerarios) y cc-by-sa/eu-refugios-refuges-info.json.
+// Con la casilla encendida y zoom ≥ 7 se bajan las celdas visibles (y un margen); se meten en Y como las de España y usan los mismos filtros.
+const YEU_IDX = 'cc-by-sa/eu-indice.json', YEU_RI = 'cc-by-sa/eu-refugios-refuges-info.json';
+const YEU = {idx: null, pidx: null, celdas: {}, ri: 0};
+function yeuIdx() { if (YEU.idx) return Promise.resolve(YEU.idx);
+  if (!YEU.pidx) YEU.pidx = leeY(YEU_IDX).then(t => { YEU.pidx = null; if (!t) return null; YEU.idx = JSON.parse(t);
+    YLIC.eu = YEU.idx.licencias || ''; return YEU.idx; }).catch(() => (YEU.pidx = null));
+  return YEU.pidx; }
+function yeuMeter(nuevos) { const base = Y.length; Y = Y.concat(nuevos);
+  nuevos.forEach((y, i) => { const m = L.marker([y.la, y.lo], {icon: y.y === 'm' ? YICO[y.c] : casaIco, title: y.n}); m.on('click', () => abreFicha(fichaY(y), [y.la, y.lo], null)); m._y = y; YMK[base + i] = m; }); }
+function yeuZona(ix, i) { const p = (ix.prov[i] || '|').split('|'); return [p[0], p[1]]; }
+function yeuClaves(ix) { const b = map.getBounds().pad(0.25), ks = [];
+  for (let la = Math.floor(b.getSouth() / 2) * 2; la <= b.getNorth(); la += 2) for (let lo = Math.floor(b.getWest() / 2) * 2; lo <= b.getEast(); lo += 2) {
+    const k = la + '_' + lo; if (ix.celdas[k]) ks.push(k); }
+  return ks; }
+async function yeuCarga() {
+  const YS = vals('cy'); if (!YS.size || map.getZoom() < 7) return false;
+  const ix = await yeuIdx(); if (!ix) return false;
+  let hay = false;
+  if (YS.has('r') && !YEU.ri) { YEU.ri = 1; estado('Cargando refugios de Europa (Refuges.info)…'); const t = await leeY(YEU_RI);
+    if (t) { yeuMeter(JSON.parse(t).rows.map(r => { const z = yeuZona(ix, r[8]); return {y: 'r', eu: 1, la: r[0], lo: r[1], id: r[2], n: r[3], pl: r[4], al: r[5], fl: r[6] || '', pc: r[7], pr: z[0], cc: z[1], dup: r[9], u: r[10], tp: r[11]}; })); hay = true; }
+    else YEU.ri = 0; }
+  if (YS.has('m')) { const ks = yeuClaves(ix).filter(k => !YEU.celdas[k]);
+    for (const k of ks) { YEU.celdas[k] = 1; estado('Cargando montaña de Europa (Camptocamp)…'); const t = await leeY('cc-by-sa/eu-m-' + k + '.json');
+      if (!t) { delete YEU.celdas[k]; continue; }
+      yeuMeter(JSON.parse(t).rows.map(r => { const z = yeuZona(ix, r[13]); return {y: 'm', eu: 1, la: r[0], lo: r[1], id: r[2], n: r[3], g: r[4], gr: r[5], c: r[6], dn: r[7], am: r[8], or: r[9], du: r[10], rs: r[11], lg: r[12], pr: z[0], cc: z[1], av: r[14], ma: r[15]}; }));
+      hay = true; } }
+  if (hay) { estado(''); $('licY').innerHTML = Object.values(YLIC).map(esc).join('<br>') + ' · <a href="cc-by-sa/LICENCIA.html" target="_blank" rel="noopener">Licencia de las capas CC BY-SA</a>'
+      + (YLIC.b ? ' · <a href="cc-by-nc-sa/LICENCIA.html" target="_blank" rel="noopener">Licencia de la capa CC BY-NC-SA</a>' : ''); }
+  return hay; }
+let yeuOcu = false, yeuOtra = false;
+function yeuMirar() { if (yeuOcu) { yeuOtra = true; return; } yeuOcu = true;
+  yeuCarga().catch(() => false).then(h => { yeuOcu = false; if (h) aplicar(); if (yeuOtra) { yeuOtra = false; yeuMirar(); } }); }
+map.on('moveend zoomend', yeuMirar);
+document.querySelectorAll('.cy').forEach(e => e.addEventListener('change', () => { if (e.checked) yeuMirar(); }));
+
 // Llamada desde aplicar(): filtra y agrupa las capas CC BY-SA; devuelve los contadores.
 function aplicarY(CC, PR, q, R, cerca) {
   const YS = vals('cy'), YG = vals('ym'), sinDup = $('ydup') && $('ydup').checked, onM = [], onR = [], onB = [];
@@ -701,6 +741,7 @@ $('btnZona').onclick = async () => {
   if (X.length) try { const r = await fetch(CAPAS_URL, {cache: 'no-cache'}); if (r.ok) await dc.put(CAPAS_URL, r); } catch (e) {}   // E-073
   for (const k of Object.keys(YCARGA)) if (YCARGA[k]) try { const r = await fetch(YURL[k], {cache: 'no-cache'}); if (r.ok) await dc.put(YURL[k], r); } catch (e) {}   // E-101: capas CC BY-SA encendidas
   try { const r = await fetch(LUG_URL, {cache: 'no-cache'}); if (r.ok) await dc.put(LUG_URL, r); } catch (e) {}   // E-094: pueblos del buscador
+  if (YEU.idx) for (const u of [YEU_IDX].concat(YEU.ri ? [YEU_RI] : [], yeuClaves(YEU.idx).filter(k => YEU.celdas[k]).map(k => 'cc-by-sa/eu-m-' + k + '.json'))) try { const r = await fetch(u, {cache: 'no-cache'}); if (r.ok) await dc.put(u, r); } catch (e) {}   // E-115 F1b
   if (euOn() && EUI) for (const u of [EU_IDX, EU_SUB].concat(EUN ? [EU_NOM] : [], euCeldas(map.getBounds()).flatMap(k => (euTiene(k) ? ['eu/c/' + k + '.json'] : []).concat(euAgua() && euTiene(k, true) ? ['eu/a/' + k + '.json'] : [])))) try { const r = await fetch(u, {cache: 'no-cache'}); if (r.ok) await dc.put(u, r); } catch (e) {}   // E-111
   estado(`Zona guardada para usar sin cobertura: ${ok} teselas (zoom ${z0}–${Math.min(15, z0 + 3)}) y los puntos.`);
 };
@@ -1080,7 +1121,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v1.64', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v1.65', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
