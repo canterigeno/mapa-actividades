@@ -1,4 +1,5 @@
-// Mapa de actividades v1.65 (2026-12-01, E-115 F1b: ⛰ montaña de Camptocamp y 🛖 refugios de Refuges.info también FUERA DE ESPAÑA —46 países de Europa, sin Rusia ni Turquía—, por celdas de 2° que se bajan al acercarse (zoom ≥ 7), en las mismas casillas y capas CC BY-SA aparte).
+// Mapa de actividades v1.66 (2026-12-01, E-115 F1b-2: el buscador encuentra la montaña y los refugios de fuera de España aunque su celda no esté bajada —cc-by-sa/eu-nombres.json—; al elegir uno se baja su celda y se abre la ficha).
+// Antes v1.65 (2026-12-01, E-115 F1b: ⛰ montaña de Camptocamp y 🛖 refugios de Refuges.info también FUERA DE ESPAÑA —46 países de Europa, sin Rusia ni Turquía—, por celdas de 2° que se bajan al acercarse (zoom ≥ 7), en las mismas casillas y capas CC BY-SA aparte).
 // Antes v1.64 (2026-11-30, E-126: cuevas del MATIENZO CAVES PROJECT con su permiso —solo >100 m de desarrollo o >50 m de profundidad, como pidió Juan Corrin—, en la capa normal de cuevas, con crédito y enlaces; sus poligonales dentro de cada cueva al acercarse o al abrir la ficha, sin capa ni casilla). Antes v1.63 (2026-11-30, E-124: FUERA DE ESPAÑA IGUAL QUE ESPAÑA — burbujas agrupadas por cercanía que se dividen al acercarse, celdas visibles y vecinas sin pantalla vacía, mismos iconos, colores y filtros que España, sin casilla aparte y en el buscador). Antes v1.62 (2026-11-29): v1.61 (E-114b barrancos de Europa de OpenCanyon, E-114a cuevas sin información ocultas) + E-111 F3 de la v1.59 (fuera de España, el resto de Europa: 45 países, sin Rusia ni Turquía). Antes:
 // Mapa de actividades v1.61 (2026-11-29, E-114b: capa APARTE «Barrancos de Europa» de OpenCanyon —CC BY-NC-SA 4.0, mapa siempre no comercial (Rafael)— con los filtros de barrancos). Antes:
 // Mapa de actividades v1.60 (2026-11-29, E-114a: cuevas de España sin topografía ni datos —solo catálogo— OCULTAS POR DEFECTO, casilla «Cuevas sin información»; criterio de Rafael). Antes:
@@ -420,18 +421,35 @@ function yeuClaves(ix) { const b = map.getBounds().pad(0.25), ks = [];
   for (let la = Math.floor(b.getSouth() / 2) * 2; la <= b.getNorth(); la += 2) for (let lo = Math.floor(b.getWest() / 2) * 2; lo <= b.getEast(); lo += 2) {
     const k = la + '_' + lo; if (ix.celdas[k]) ks.push(k); }
   return ks; }
+async function yeuCelda(ix, k) {   // E-115 F1b-2: baja una celda de montaña (si no está) y la mete en Y
+  if (YEU.celdas[k]) return false; YEU.celdas[k] = 1; estado('Cargando montaña de Europa (Camptocamp)…'); const t = await leeY('cc-by-sa/eu-m-' + k + '.json');
+  if (!t) { delete YEU.celdas[k]; return false; }
+  yeuMeter(JSON.parse(t).rows.map(r => { const z = yeuZona(ix, r[13]); return {y: 'm', eu: 1, la: r[0], lo: r[1], id: r[2], n: r[3], g: r[4], gr: r[5], c: r[6], dn: r[7], am: r[8], or: r[9], du: r[10], rs: r[11], lg: r[12], pr: z[0], cc: z[1], av: r[14], ma: r[15]}; }));
+  return true; }
+async function yeuRefugios(ix) {   // E-115 F1b-2: baja los refugios de Europa (una vez)
+  if (YEU.ri) return false; YEU.ri = 1; estado('Cargando refugios de Europa (Refuges.info)…'); const t = await leeY(YEU_RI);
+  if (!t) { YEU.ri = 0; return false; }
+  yeuMeter(JSON.parse(t).rows.map(r => { const z = yeuZona(ix, r[8]); return {y: 'r', eu: 1, la: r[0], lo: r[1], id: r[2], n: r[3], pl: r[4], al: r[5], fl: r[6] || '', pc: r[7], pr: z[0], cc: z[1], dup: r[9], u: r[10], tp: r[11]}; }));
+  return true; }
+// Buscador: nombres de la montaña y refugios de fuera de España (cc-by-sa/eu-nombres.json; se baja al buscar con la capa encendida)
+const YEU_NOM = 'cc-by-sa/eu-nombres.json'; let YEUN = null, YEUNC = null;
+function yeuNombres() { if (YEUNC) return YEUNC;
+  YEUNC = (async () => { const t = await leeY(YEU_NOM); if (!t) { YEUNC = null; return false; }
+    YEUN = JSON.parse(t).rows.map(r => ({r, n: fold(r[0])})); YEUN.forEach(e => e.w = e.n.split(' ')); return true; })();
+  return YEUNC; }
+async function yeuAbre(r) {   // r = fila de eu-nombres.json: baja lo que haga falta y abre la ficha
+  const ix = await yeuIdx(); if (!ix) { estado('No se ha podido cargar la capa (sin cobertura y sin copia guardada).'); return; }
+  const h = r[3] === 'm' ? await yeuCelda(ix, r[4]) : await yeuRefugios(ix); estado('');
+  if (h) aplicar();
+  const y = Y.find(y => y.eu && y.y === r[3] && y.id === r[5]);
+  if (y) abreFicha(fichaY(y), [y.la, y.lo], null); else ponCentro([r[1], r[2]], r[0]); }
 async function yeuCarga() {
   const YS = vals('cy'); if (!YS.size || map.getZoom() < 7) return false;
   const ix = await yeuIdx(); if (!ix) return false;
   let hay = false;
-  if (YS.has('r') && !YEU.ri) { YEU.ri = 1; estado('Cargando refugios de Europa (Refuges.info)…'); const t = await leeY(YEU_RI);
-    if (t) { yeuMeter(JSON.parse(t).rows.map(r => { const z = yeuZona(ix, r[8]); return {y: 'r', eu: 1, la: r[0], lo: r[1], id: r[2], n: r[3], pl: r[4], al: r[5], fl: r[6] || '', pc: r[7], pr: z[0], cc: z[1], dup: r[9], u: r[10], tp: r[11]}; })); hay = true; }
-    else YEU.ri = 0; }
+  if (YS.has('r') && !YEU.ri && await yeuRefugios(ix)) hay = true;
   if (YS.has('m')) { const ks = yeuClaves(ix).filter(k => !YEU.celdas[k]);
-    for (const k of ks) { YEU.celdas[k] = 1; estado('Cargando montaña de Europa (Camptocamp)…'); const t = await leeY('cc-by-sa/eu-m-' + k + '.json');
-      if (!t) { delete YEU.celdas[k]; continue; }
-      yeuMeter(JSON.parse(t).rows.map(r => { const z = yeuZona(ix, r[13]); return {y: 'm', eu: 1, la: r[0], lo: r[1], id: r[2], n: r[3], g: r[4], gr: r[5], c: r[6], dn: r[7], am: r[8], or: r[9], du: r[10], rs: r[11], lg: r[12], pr: z[0], cc: z[1], av: r[14], ma: r[15]}; }));
-      hay = true; } }
+    for (const k of ks) if (await yeuCelda(ix, k)) hay = true; }
   if (hay) { estado(''); $('licY').innerHTML = Object.values(YLIC).map(esc).join('<br>') + ' · <a href="cc-by-sa/LICENCIA.html" target="_blank" rel="noopener">Licencia de las capas CC BY-SA</a>'
       + (YLIC.b ? ' · <a href="cc-by-nc-sa/LICENCIA.html" target="_blank" rel="noopener">Licencia de la capa CC BY-NC-SA</a>' : ''); }
   return hay; }
@@ -741,7 +759,7 @@ $('btnZona').onclick = async () => {
   if (X.length) try { const r = await fetch(CAPAS_URL, {cache: 'no-cache'}); if (r.ok) await dc.put(CAPAS_URL, r); } catch (e) {}   // E-073
   for (const k of Object.keys(YCARGA)) if (YCARGA[k]) try { const r = await fetch(YURL[k], {cache: 'no-cache'}); if (r.ok) await dc.put(YURL[k], r); } catch (e) {}   // E-101: capas CC BY-SA encendidas
   try { const r = await fetch(LUG_URL, {cache: 'no-cache'}); if (r.ok) await dc.put(LUG_URL, r); } catch (e) {}   // E-094: pueblos del buscador
-  if (YEU.idx) for (const u of [YEU_IDX].concat(YEU.ri ? [YEU_RI] : [], yeuClaves(YEU.idx).filter(k => YEU.celdas[k]).map(k => 'cc-by-sa/eu-m-' + k + '.json'))) try { const r = await fetch(u, {cache: 'no-cache'}); if (r.ok) await dc.put(u, r); } catch (e) {}   // E-115 F1b
+  if (YEU.idx) for (const u of [YEU_IDX].concat(YEU.ri ? [YEU_RI] : [], YEUN ? [YEU_NOM] : [], yeuClaves(YEU.idx).filter(k => YEU.celdas[k]).map(k => 'cc-by-sa/eu-m-' + k + '.json'))) try { const r = await fetch(u, {cache: 'no-cache'}); if (r.ok) await dc.put(u, r); } catch (e) {}   // E-115 F1b
   if (euOn() && EUI) for (const u of [EU_IDX, EU_SUB].concat(EUN ? [EU_NOM] : [], euCeldas(map.getBounds()).flatMap(k => (euTiene(k) ? ['eu/c/' + k + '.json'] : []).concat(euAgua() && euTiene(k, true) ? ['eu/a/' + k + '.json'] : [])))) try { const r = await fetch(u, {cache: 'no-cache'}); if (r.ok) await dc.put(u, r); } catch (e) {}   // E-111
   estado(`Zona guardada para usar sin cobertura: ${ok} teselas (zoom ${z0}–${Math.min(15, z0 + 3)}) y los puntos.`);
 };
@@ -936,6 +954,13 @@ function busca(qr, lim = 12) {
   if ((YS.size || OCB) && Y.length) Y.forEach((y, j) => { if (!y.n || (y.y === 'b' ? !OCB : !YS.has(y.y))) return; const n = fold(y.n + ' ' + (y.ma || '') + (y.y === 'b' ? ' ' + y.cc : ''));
     if (!sinTipo && tip.some(t => !((y.y === 'r' && BTIPO[t] === 'r') || (y.y === 'b' && BTIPO[t] === 'b')))) return;
     let s = 0; for (const t of nom) { const v = puntoPal(t, n.split(' ')); if (!v) return; s += v; } out.push({s: s - 1, k: 'y', j}); });
+  if (YEUN && YS.size && !$('cc').value && !$('pr').value) for (const e of YEUN) {   // E-115 F1b-2: montaña y refugios de fuera de España aún sin bajar
+    const r = e.r; if (!YS.has(r[3]) || (r[3] === 'm' ? YEU.celdas[r[4]] : YEU.ri)) continue;   // lo ya bajado sale arriba (en Y)
+    if (r[3] === 'm' && !vals('ym').has(r[6][0]) && ![...r[6]].some(g => vals('ym').has(g))) continue;
+    if (!sinTipo && tip.some(t => !(r[3] === 'r' && BTIPO[t] === 'r'))) continue;
+    let s = 0, ok = true; for (const t of nom) { const v = puntoPal(t, e.w); if (!v) { ok = false; break; } s += v; } if (!ok) continue;
+    if (e.n === q) s += 20; else if (e.n.startsWith(q)) s += 10; else if (e.n.includes(q)) s += 6;
+    out.push({s: s - 1.2, k: 'ye', r}); }
   if (EUN && !$('cc').value && !$('pr').value) { const F = euFiltro();   // E-124: fuera de España, con los mismos filtros y palabras de tipo
     for (const e of EUN) { const r = e.r, bt = EUB[r[3]]; if (!sinTipo && tip.some(t => BTIPO[t] !== bt)) continue;
       let s = 0, ok = true; for (const t of nom) { const v = puntoPal(t, e.w); if (!v) { ok = false; break; } s += v; } if (!ok) continue;
@@ -943,7 +968,7 @@ function busca(qr, lim = 12) {
       const okF = 'fkav'.includes(r[3]) ? true : F.cls(r[3]);   // K y pago no van en nombres.json: se miran al abrir
       out.push({s: s - (okF === false ? 3 : 0) - .5, k: 'e', r}); } }
   // A igual puntuación, primero lo más cercano al centro del mapa (y los lugares antes que las actividades).
-  const c = map.getCenter(), ll = r => r.k === 'p' ? [P[r.i].la, P[r.i].lo] : r.k === 'l' ? [r.l.la, r.l.lo] : r.k === 'y' ? [Y[r.j].la, Y[r.j].lo] : r.k === 'e' ? [r.r[1], r.r[2]] : [X[r.j].la, X[r.j].lo];
+  const c = map.getCenter(), ll = r => r.k === 'p' ? [P[r.i].la, P[r.i].lo] : r.k === 'l' ? [r.l.la, r.l.lo] : r.k === 'y' ? [Y[r.j].la, Y[r.j].lo] : r.k === 'e' || r.k === 'ye' ? [r.r[1], r.r[2]] : [X[r.j].la, X[r.j].lo];
   out.forEach(r => { const [la, lo] = ll(r); r.d = distKm(c.lat, c.lng, la, lo); });
   out.sort((a, b) => b.s - a.s || (b.k === 'l') - (a.k === 'l') || a.d - b.d);
   return out.slice(0, lim);
@@ -956,6 +981,8 @@ function filaBusca(r, idx) {
   else if (r.k === 'y') { const y = Y[r.j]; ico = BICO[y.y === 'm' ? 'm' : 'y']; col = y.y === 'm' ? YCOL[y.c] : '#ad1457'; tit = y.n; sub = (y.y === 'm' ? [...y.g].map(g => YGN[g]).join(' / ') + ' (Camptocamp)' : 'Refugio libre (Refuges.info)') + ' · ' + y.pr; }
   else if (r.k === 'e') { const t = r.r[3]; ico = BICO[EUB[t] === 'm' ? 'm' : EUB[t]]; col = t === 'c' ? CUEVA : t === 'r' || t === 'l' ? REFU : t === 'v' ? XK.v.c : t === 'k' ? PCOL.cam : t === 'a' ? PCOL.ac : COL.gris;
     tit = r.r[0]; sub = EUT[t] + ' · ' + 'fuera de España' + ' (OpenStreetMap)'; }
+  else if (r.k === 'ye') { const m = r.r[3] === 'm'; ico = BICO[m ? 'm' : 'y']; col = m ? YCOL[r.r[7]] : '#ad1457'; tit = r.r[0];
+    sub = (m ? [...r.r[6]].map(g => YGN[g]).join(' / ') + ' (Camptocamp)' : (RTP[r.r[6]] || 'Refugio') + ' (Refuges.info)') + ' · fuera de España'; }   // E-115 F1b-2
   else { const x = X[r.j]; ico = BICO[x.k === 'v' ? 'v' : 'a']; col = XK[x.k].c; tit = x.n; sub = XK[x.k].n + ' · ' + x.pr; }
   return `<div class="bres${idx === Bsel.act ? ' act' : ''}" role="option" data-n="${idx}"><span class="bico" style="background:${col}">${ico}</span><span class="btx"><b>${esc(tit)}</b><small>${esc(sub)}</small></span></div>`;
 }
@@ -970,12 +997,13 @@ function pintaBusca() {
 new MutationObserver(() => { if ($('bres').hidden) map.getContainer().classList.remove('busca-on'); }).observe(document.body, {subtree: true, attributes: true, attributeFilter: ['hidden']});
 function eligeBusca(n) {
   const r = Bsel.res[n]; if (!r) return;
-  try { if (window.GC) { if (r.k === 'l') GC.busca('lugar', r.l.m); else if (r.k === 'p') GC.busca(BNOM[P[r.i].t] || P[r.i].t, P[r.i].n); else if (r.k === 'y') GC.busca('capa', Y[r.j].n); else if (r.k === 'e') GC.busca('europa', r.r[0]); else GC.busca('agua-servicios', X[r.j].n); } } catch (e) {}   // E-102: lo elegido, no lo escrito
+  try { if (window.GC) { if (r.k === 'l') GC.busca('lugar', r.l.m); else if (r.k === 'p') GC.busca(BNOM[P[r.i].t] || P[r.i].t, P[r.i].n); else if (r.k === 'y') GC.busca('capa', Y[r.j].n); else if (r.k === 'e') GC.busca('europa', r.r[0]); else if (r.k === 'ye') GC.busca('capa', r.r[0]); else GC.busca('agua-servicios', X[r.j].n); } } catch (e) {}   // E-102: lo elegido, no lo escrito
   $('bres').hidden = true; $('bq').blur();
   if ($('app').classList.contains('m-filtros')) ponModo('normal', false);
   if (r.k === 'l') { $('bq').value = r.l.m; $('bx').hidden = false; cierraFicha(); setTimeout(() => { map.invalidateSize(); ponCentro([r.l.la, r.l.lo], 'alrededor de ' + r.l.m); }, 60); return; }
   if (r.k === 'p') { const p = P[r.i]; $('bq').value = p.n; fichaDe(p); }
   else if (r.k === 'y') { const y = Y[r.j]; $('bq').value = y.n; abreFicha(fichaY(y), [y.la, y.lo], null); }
+  else if (r.k === 'ye') { $('bq').value = r.r[0]; $('bx').hidden = false; yeuAbre(r.r).then(() => setTimeout(() => { map.invalidateSize(); map.setView(FICHA_LL || [r.r[1], r.r[2]], Math.max(map.getZoom(), 14)); }, 60)); return; }   // E-115 F1b-2
   else if (r.k === 'e') { $('bq').value = r.r[0]; $('bx').hidden = false; euAbre(r.r).then(() => setTimeout(() => { map.invalidateSize(); map.setView(FICHA_LL, Math.max(map.getZoom(), 14)); }, 60)); return; }   // E-124
   else { const x = X[r.j]; $('bq').value = x.n; abreFicha(fichaX(x), [x.la, x.lo], null); }
   $('bx').hidden = false;
@@ -983,7 +1011,8 @@ function eligeBusca(n) {
 }
 // E-096 (v1.49): el buscador ya no es un control encima del mapa; está en la franja #top de index.html.
 { let tmo = null; $('bq').addEventListener('input', () => { clearTimeout(tmo); Bsel.act = -1; tmo = setTimeout(pintaBusca, 120);
-  if (!EUN && fold($('bq').value).length >= 3) euNombres().then(ok => { if (ok && $('bq').value) pintaBusca(); }); }); }   // E-124: nombres de fuera de España
+  if (!EUN && fold($('bq').value).length >= 3) euNombres().then(ok => { if (ok && $('bq').value) pintaBusca(); });
+  if (!YEUN && vals('cy').size && fold($('bq').value).length >= 3) yeuNombres().then(ok => { if (ok && $('bq').value) pintaBusca(); }); }); }   // E-115 F1b-2   // E-124: nombres de fuera de España
 $('bq').addEventListener('focus', () => { cargaLugares().then(ok => { if (ok && $('bq').value) pintaBusca(); }); if ($('bq').value) pintaBusca(); });
 $('bq').addEventListener('keydown', e => {
   const n = Bsel.res.length;
@@ -1121,7 +1150,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v1.65', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v1.66', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
