@@ -1,4 +1,5 @@
-// Mapa de actividades v1.66 (2026-12-01, E-115 F1b-2: el buscador encuentra la montaña y los refugios de fuera de España aunque su celda no esté bajada —cc-by-sa/eu-nombres.json—; al elegir uno se baja su celda y se abre la ficha).
+// Mapa de actividades v1.67 (2026-12-01, E-114: 704 cuevas del CATASTO SPELEOLOGICO REGIONALE del Friuli Venezia Giulia —IODL 2.0, solo > 100 m de desarrollo o > 50 m de desnivel— en la capa normal de cuevas de fuera de España, con su ficha oficial; las de OSM repetidas a < 150 m, quitadas).
+// Antes v1.66 (2026-12-01, E-115 F1b-2: el buscador encuentra la montaña y los refugios de fuera de España aunque su celda no esté bajada —cc-by-sa/eu-nombres.json—; al elegir uno se baja su celda y se abre la ficha).
 // Antes v1.65 (2026-12-01, E-115 F1b: ⛰ montaña de Camptocamp y 🛖 refugios de Refuges.info también FUERA DE ESPAÑA —46 países de Europa, sin Rusia ni Turquía—, por celdas de 2° que se bajan al acercarse (zoom ≥ 7), en las mismas casillas y capas CC BY-SA aparte).
 // Antes v1.64 (2026-11-30, E-126: cuevas del MATIENZO CAVES PROJECT con su permiso —solo >100 m de desarrollo o >50 m de profundidad, como pidió Juan Corrin—, en la capa normal de cuevas, con crédito y enlaces; sus poligonales dentro de cada cueva al acercarse o al abrir la ficha, sin capa ni casilla). Antes v1.63 (2026-11-30, E-124: FUERA DE ESPAÑA IGUAL QUE ESPAÑA — burbujas agrupadas por cercanía que se dividen al acercarse, celdas visibles y vecinas sin pantalla vacía, mismos iconos, colores y filtros que España, sin casilla aparte y en el buscador). Antes v1.62 (2026-11-29): v1.61 (E-114b barrancos de Europa de OpenCanyon, E-114a cuevas sin información ocultas) + E-111 F3 de la v1.59 (fuera de España, el resto de Europa: 45 países, sin Rusia ni Turquía). Antes:
 // Mapa de actividades v1.61 (2026-11-29, E-114b: capa APARTE «Barrancos de Europa» de OpenCanyon —CC BY-NC-SA 4.0, mapa siempre no comercial (Rafael)— con los filtros de barrancos). Antes:
@@ -621,18 +622,19 @@ async function aplicaEU() {
 function redibuja() { try { const r = map.getRenderer(L.circleMarker([0, 0])); if (r && r._update) { r._update(); r._redraw && r._redraw(); } } catch (e) {} }
 function fichaEU(f) {
   const [la, lo, t, n, osm, ele, cap, , web, wiki, ref, lon, prof, desc, gr] = f;
-  const u = `https://www.openstreetmap.org/${({n: 'node', w: 'way', r: 'relation'})[osm[0]]}/${osm.slice(1)}`;
+  const FVG = f[15] === 'fvg';   // E-114 (v1.67): cueva del Catasto Speleologico Regionale FVG (IODL 2.0)
+  const u = FVG ? web : `https://www.openstreetmap.org/${({n: 'node', w: 'way', r: 'relation'})[osm[0]]}/${osm.slice(1)}`;
   const pg = {g: 'Gratis (según OSM)', p: 'De pago'}[f[7]] || (t === 'k' || t === 'a' || t === 'v' ? 'Sin dato' : null), K = t === 'f' ? euK(gr) : '';
   const R = [['Tipo', EUT[t]], t === 'f' ? ['K', K ? K + (gr && gr !== K.slice(1) ? ' (' + gr + ')' : '') : (gr || 'sin dato')] : gr ? ['Grado', gr] : null,
     lon ? ['Desarrollo', lon.toLocaleString('es-ES') + ' m'] : null, prof ? ['Profundidad', prof.toLocaleString('es-ES') + ' m'] : null,
     ele != null ? ['Altitud', ele + ' m'] : null, cap != null ? ['Plazas', cap] : null, pg ? ['Pago', pg] : null, ref ? ['Catálogo', ref] : null,
-    ['Ojo', t === 'c' ? 'Dato de OpenStreetMap: mira permisos, protección y seguridad antes de entrar.' : t === 'f' || t === 'b' || t === 'e'
+    ['Ojo', FVG ? 'Dato del Catasto Speleologico Regionale FVG: mira su ficha, la topografía, permisos y seguridad antes de entrar.' : t === 'c' ? 'Dato de OpenStreetMap: mira permisos, protección y seguridad antes de entrar.' : t === 'f' || t === 'b' || t === 'e'
       ? 'Dato de OpenStreetMap: busca la reseña completa y las condiciones antes de salir.' : t === 'w'
       ? 'Dato de OpenStreetMap: puede estar seco o cortado.' : 'Dato de OpenStreetMap: puede estar cerrado o haber cambiado; mira las señales.']];
-  return `<div class="pop"><b>${esc(n || EUT[t])}</b><div class="fts"><a class="ft" href="${u}" target="_blank" rel="noopener">OpenStreetMap</a>${web ? ` <a class="ft" href="${esc(web)}" target="_blank" rel="noopener">Web</a>` : ''}${wiki ? ` <a class="ft" href="${esc(wiki)}" target="_blank" rel="noopener">${/wikidata/.test(wiki) ? 'Wikidata' : 'Wikipedia'}</a>` : ''}</div>${desc ? `<p class="yrs">${esc(desc)}</p>` : ''}
+  return `<div class="pop"><b>${esc(n || EUT[t])}</b><div class="fts"><a class="ft" href="${esc(u)}" target="_blank" rel="noopener">${FVG ? 'Catasto FVG' : 'OpenStreetMap'}</a>${web && !FVG ? ` <a class="ft" href="${esc(web)}" target="_blank" rel="noopener">Web</a>` : ''}${wiki ? ` <a class="ft" href="${esc(wiki)}" target="_blank" rel="noopener">${/wikidata/.test(wiki) ? 'Wikidata' : 'Wikipedia'}</a>` : ''}</div>${desc ? `<p class="yrs">${esc(desc)}</p>` : ''}
   <table>${R.filter(Boolean).map(r => `<tr><td>${esc(r[0])}</td><td>${esc(String(r[1]))}</td></tr>`).join('')}</table>
   <a href="https://www.google.com/maps/dir/?api=1&destination=${la},${lo}" target="_blank" rel="noopener">Cómo llegar</a> · <a href="#" onclick="alrededor(${la},${lo},'${esc(n || EUT[t]).replace(/'/g, '')}');return false">Buscar alrededor</a>
-  <p class="yat"><small>Fuera de España · Datos © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores de OpenStreetMap</a> (ODbL)</small></p></div>`;
+  <p class="yat"><small>Fuera de España · ${FVG ? `Datos © sus autores y <a href="${esc(web)}" target="_blank" rel="noopener">Regione Autonoma Friuli Venezia Giulia, Servizio geologico, Catasto Speleologico Regionale</a> (<a href="https://www.dati.gov.it/content/italian-open-data-license-v20" target="_blank" rel="noopener">IODL 2.0</a>)` : `Datos © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores de OpenStreetMap</a> (ODbL)`}</small></p></div>`;
 }
 // Buscador: nombres de fuera de España (se bajan la primera vez que se busca; sin cobertura, la copia guardada).
 function euNombres() {
@@ -1150,7 +1152,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v1.66', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v1.67', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
