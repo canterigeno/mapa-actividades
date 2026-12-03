@@ -1,4 +1,5 @@
-// Mapa de actividades v1.81 (2026-12-03, E-114: cavidades del «Inventario de Cavidades en Espacios Naturales Protegidos» del Principado de Asturias —SITPA-IDEAS, CC BY 4.0, inventario de la FESPA con la Universidad de Oviedo; solo > 100 m de desarrollo o > 50 m de desnivel— en la tabla de España (datos.json v47), con su plano oficial; botón «SITPA-IDEAS» en los enlaces; índices geo/ regenerados).
+// Mapa de actividades v1.82 (2026-12-03, E-114: CONTADOR DE VISITAS visible otra vez —«Visitas: N» en la bienvenida también cuando se abre sola, y el último número leído si goatcounter.com está bloqueado por un filtro de anuncios o no hay cobertura—).
+// Antes v1.81 (2026-12-03, E-114: cavidades del «Inventario de Cavidades en Espacios Naturales Protegidos» del Principado de Asturias —SITPA-IDEAS, CC BY 4.0, inventario de la FESPA con la Universidad de Oviedo; solo > 100 m de desarrollo o > 50 m de desnivel— en la tabla de España (datos.json v47), con su plano oficial; botón «SITPA-IDEAS» en los enlaces; índices geo/ regenerados).
 // Antes v1.80 (2026-12-03, E-114: 13 cuevas de IRLANDA de la base de datos de karst de Geological Survey Ireland —CC BY 4.0; solo las de más de 100 m de desarrollo o 50 m de desnivel según el propio GSI— en la capa normal de cuevas de fuera de España; las de OSM repetidas, quitadas; índices geo/ regenerados).
 // Antes v1.79 (2026-12-03, E-114, orden de Rafael 2026-12-02 17:01: FILTRO POR PAÍS → PROVINCIA / REGIÓN → MUNICIPIO para todas las capas —España y fuera de España—, con búsqueda de municipio y contador; índices geo/ calculados sin conexión con Natural Earth y geoBoundaries; el municipio sale también en la ficha).
 // Antes v1.78 (2026-12-02, E-114: cuevas del catálogo oficial «Cuevas y cavidades de La Rioja» —IDErioja, CC BY 4.0, datos del Grupo Espeleológico Cameros; solo > 100 m de recorrido o > 50 m de desnivel, sin turísticas, minas ni galerías artificiales— en la tabla de España (datos.json v46), con su croquis oficial; botón «IDErioja» en los enlaces).
@@ -1255,7 +1256,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v1.81', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v1.82', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
@@ -1288,12 +1289,18 @@ pintaMisProps();
 
 // ---------- E-097 (v1.50): BIENVENIDA la primera vez (una pantalla, «Entendido»; luego desde «ⓘ» arriba) ----------
 const BIEN_KEY = 'e110-bienvenida-v2';   // E-110: clave nueva → la bienvenida nueva sale una vez también a quien ya vio la anterior
-function abreBienvenida() { $('bienD').hidden = false; setTimeout(() => $('bienOk').focus(), 30); }
+function pintaVisitas() {   // E-114 v1.82: número de visitas (GoatCounter); si no se puede leer, el último leído en este navegador
+  const el = $('visitas'); if (!el) return;
+  const pon = (u, viejo) => { if (!u || !u.n) return; el.textContent = 'Visitas: ' + u.n + (viejo && u.f ? ' (dato del ' + u.f + ')' : ''); el.hidden = false; };
+  try { if (!window.GC || !GC.activo) return; pon(GC.ultimo(), true);
+    GC.total().then(n => { if (n) pon({n}, false); }).catch(() => {}); } catch (e) {}
+}
+function abreBienvenida() { $('bienD').hidden = false; pintaVisitas(); setTimeout(() => $('bienOk').focus(), 30); }
 function cierraBienvenida() { $('bienD').hidden = true; try { localStorage.setItem(BIEN_KEY, '1'); } catch (e) {} }
 $('bienOk').onclick = cierraBienvenida;
 $('bienD').addEventListener('click', e => { if (e.target === $('bienD')) cierraBienvenida(); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('bienD').hidden) cierraBienvenida(); });
-$('btnInfo').onclick = () => { abreBienvenida(); try { if (window.GC && GC.activo) GC.total().then(n => { if (n && $('visitas')) { $('visitas').textContent = n + ' visitas'; $('visitas').hidden = false; } }); } catch (e) {} };   // E-102: contador público
+$('btnInfo').onclick = () => abreBienvenida();   // E-102: contador público
 (() => { let visto = false; try { visto = localStorage.getItem(BIEN_KEY) === '1'; } catch (e) {} if (!visto) abreBienvenida(); })();
 
 // ---------- E-110 (v1.54): IDIOMA — traducción automática con el Traductor de Google ----------
