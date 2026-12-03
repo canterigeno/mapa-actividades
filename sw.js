@@ -1,3 +1,4 @@
+// Service worker — Mapa de actividades v1.92 (cachés app-v89/datos-v45; E-114 orden 21:47: RED PRIMERO para la página y el código —la copia solo sin cobertura o si la red tarda más de 4 s—, instalación sin caché HTTP, aviso de versión nueva a las páginas y recarga única de las ventanas de la v1.91 o anterior; datos iguales que la v1.87).
 // Service worker — Mapa de actividades v1.91 (cachés app-v88/datos-v45; E-114: arreglo del botón de instalar de arriba; datos iguales que la v1.87).
 // Service worker — Mapa de actividades v1.90 (cachés app-v87/datos-v45; E-114: toque fácil, iconos por tipo, Compartir e Instalar redondos; datos iguales que la v1.87).
 // Service worker — Mapa de actividades v1.89 (cachés app-v86/datos-v45; E-114: casillas por actividad e iconos nuevos; datos iguales que la v1.87).
@@ -43,13 +44,30 @@
 // Service worker — Mapa de actividades v1.47 (cachés app-v44/datos-v38; E-094: buscador general y lugares.json —pueblos de OSM— guardado con los datos; E-092: tabla v43).
 // Service worker — Mapa de actividades v1.46 (cachés app-v43/datos-v37; E-093: no borra «datos-v1», donde la app guarda la copia sin cobertura de «Guardar zona» y de agua/servicios).
 // Service worker — Mapa de actividades v1.45 (cachés app-v42/datos-v36; E-073: capas.json de agua y servicios, red primero como datos.json; E-087/E-088). Antes v1.44 (app-v41/datos-v35; E-077: sin LEEME, condiciones de uso, meta noai). Antes v1.43 (app-v40/datos-v35). Antes v1.42 (app-v39/datos-v34). Antes v1.41 (app-v38/datos-v33). Antes v1.40 (app-v37/datos-v32). Antes v1.39 (app-v36/datos-v31). Antes v1.38 (app-v35/datos-v30). Antes v1.37 (app-v34/datos-v29). Antes v1.36 (app-v33/datos-v28). Antes v1.35 (app-v32/datos-v27). Antes v1.34 (app-v31/datos-v26). Antes v1.33 (app-v30/datos-v25). Antes v1.32 (app-v29/datos-v24). Antes v1.31 (app-v28/datos-v23). Antes v1.30 (app-v27/datos-v22). Antes v1.29 (app-v26/datos-v21). Antes v1.28 (app-v25/datos-v20). Antes v1.27 (app-v24/datos-v19). Antes v1.26 (app-v23/datos-v18). Antes v1.25 (app-v22/datos-v17). Antes v1.24 (app-v21/datos-v16). Antes v1.23 (app-v20/datos-v15). Antes v1.22 (app-v19/datos-v14). Antes v1.21 (app-v18/datos-v13). Antes v1.20 (app-v17/datos-v12). Antes v1.19 (app-v16/datos-v11). Antes v1.18 (app-v15/datos-v10). Antes v1.17 (app-v14/datos-v9). Antes v1.16 (app-v13/datos-v8). Antes v1.13 (mapa base PMTiles sin cobertura, con peticiones por rangos). Antes v1.7 (E-056). Funciona sin cobertura con lo ya visto/guardado.
-const SHELL = 'app-v88', DATOS = 'datos-v45', TESELAS = 'teselas-v1', BASE = 'mapabase-v1', MAX_TESELAS = 3000;
+const VERSION = 'v1.92';
+const SHELL = 'app-v89', DATOS = 'datos-v45', TESELAS = 'teselas-v1', BASE = 'mapabase-v1', MAX_TESELAS = 3000;
 const ARCHIVOS = ['./', 'index.html', 'condiciones.html', 'app.js', 'estadisticas.js', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png', 'cc-by-sa/LICENCIA.html', 'cc-by-nc-sa/LICENCIA.html',
   'vendor/leaflet.min.js', 'vendor/protomaps-leaflet.js', 'vendor/leaflet.min.css', 'vendor/leaflet.markercluster.min.js',
   'vendor/MarkerCluster.min.css', 'vendor/MarkerCluster.Default.min.css'];
-self.addEventListener('install', e => e.waitUntil(Promise.all([caches.open(SHELL).then(c => c.addAll(ARCHIVOS)),
+self.addEventListener('install', e => e.waitUntil(Promise.all([caches.open(SHELL).then(c => c.addAll(ARCHIVOS.map(a => new Request(a, {cache: 'reload'})))),
   caches.open(DATOS).then(c => c.addAll(['datos.json', 'lugares.json', 'geo/lugares-admin.json', 'geo/T.json'])).catch(() => {})]).then(() => self.skipWaiting())));
-self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => ![SHELL, DATOS, TESELAS, BASE, 'datos-v1'].includes(k)).map(k => caches.delete(k)))).then(() => self.clients.claim())));
+self.addEventListener('activate', e => e.waitUntil((async () => {
+  const borrar = (await caches.keys()).filter(k => ![SHELL, DATOS, TESELAS, BASE, 'datos-v1'].includes(k));
+  await Promise.all(borrar.map(k => caches.delete(k)));
+  await self.clients.claim();
+  // Las páginas de la v1.91 o anterior (caché app-v88 o menor) no saben mostrar el aviso: se recargan una vez. Las nuevas reciben la versión.
+  const vieja = borrar.some(k => { const m = /^app-v(\d+)$/.exec(k); return m && +m[1] <= 88; });
+  // OJO: sin «await» en navigate: una ventana que está cargando espera a que acabe esta activación (se bloquearían las dos 5 min).
+  const cs = await self.clients.matchAll({type: 'window'});
+  setTimeout(() => cs.forEach(c => { if (vieja) c.navigate(c.url).catch(() => {}); else c.postMessage({t: 'version', v: VERSION}); }), 0);
+})()));
+// E-114 v1.92: página y código, RED PRIMERO (sin la caché HTTP; validación con ETag) y copia si no hay red o tarda > 4 s.
+function redPrimero(req, u) {
+  const red = fetch(u.href, {cache: 'no-cache', credentials: 'same-origin'}).then(r => { if (r.ok) { const k = r.clone(); caches.open(SHELL).then(c => c.put(u.origin + u.pathname, k)); } return r; });
+  const copia = () => caches.match(u.origin + u.pathname, {ignoreSearch: true}).then(m => m || caches.match(req, {ignoreSearch: true}));
+  const tarde = new Promise(ok => setTimeout(ok, 4000)).then(copia).then(m => m || red);
+  return Promise.race([red.catch(() => copia().then(m => m || Response.error())), tarde]);
+}
 async function recorta() { const c = await caches.open(TESELAS); const ks = await c.keys(); for (let i = 0; i < ks.length - MAX_TESELAS; i++) await c.delete(ks[i]); }
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
@@ -66,6 +84,9 @@ self.addEventListener('fetch', e => {
     e.respondWith(fetch(e.request).then(r => { if (r.ok) { const k = r.clone(); caches.open(DATOS).then(c => c.put(e.request.url, k)); } return r; })
       .catch(() => caches.match(e.request.url)));
     return;
+  }
+  if (u.origin === location.origin && (e.request.mode === 'navigate' || /(\/|\.html|\.js|\.webmanifest)$/.test(u.pathname)) && !u.pathname.includes('/vendor/')) {
+    e.respondWith(redPrimero(e.request, u)); return;
   }
   if (u.origin === location.origin) e.respondWith(caches.match(e.request, {ignoreSearch: true}).then(m => m || fetch(e.request)));
 });

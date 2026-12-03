@@ -1,4 +1,5 @@
-// Mapa de actividades v1.91 (2026-12-03, E-114: arreglo del botón redondo de instalar de la v1.90 —repetía el id del botón del panel y salía con texto—; ahora «btnTopInst»).
+// Mapa de actividades v1.92 (2026-12-03, E-114: ARREGLOS de la orden 21:47 —«Dónde estoy» ya no oculta los puntos; la app instalada se actualiza sola y avisa «Hay una versión nueva»—).
+// Antes v1.91 (2026-12-03, E-114: arreglo del botón redondo de instalar de la v1.90 —repetía el id del botón del panel y salía con texto—; ahora «btnTopInst»).
 // Antes v1.90 (2026-12-03, E-114: TOQUE FÁCIL —zona táctil de 44 px en el móvil y, con varios puntos cerca, se abre el más cercano— e ICONOS por tipo —grifo, descensor en ocho, casco con frontal, casa, tienda, vaciado, ducha—, órdenes de Rafael 20:23; «Compartir» redondo y botón de INSTALAR al lado, orden 19:15).
 // Antes v1.89 (2026-12-03, E-114: una casilla por ACTIVIDAD en «Tipo» —🧗 escalada de todas las fuentes, ⛷ esquí de travesía, 🥾 raquetas, 🏔 alpinismo, crestas y hielo—, fuera el bloque «Montaña (Camptocamp)» y ICONOS por actividad —mosquetón, esquiador, raquetas, crampón, crestas, hielo, escalera en ferratas— con el color de dificultad de siempre; orden de Rafael 18:52).
 // Antes v1.88 (2026-12-03, E-114: la SELECCIÓN de capas y filtros del panel se GUARDA en este navegador —recargar, volver, cerrar y abrir, versión nueva— y «↺ Restablecer» vuelve a la de fábrica; orden de Rafael 18:50).
@@ -943,11 +944,12 @@ function aplicar() {
   pintaCerca(cerca, R); estadoGratis(); euPronto(); if (GEO.fit) setTimeout(geoEncuadraFin, 0);   // E-111: fuera de España
 }
 // ---------- alrededor de mí / de un punto ----------
-let CEN = null, circ = null, cenMk = null, pick = false;
+let CEN = null, circ = null, cenMk = null, pick = false, CERCA_N = 0;   // E-114 v1.92: CERCA_N = puntos dentro del radio
 function distKm(a, b, c, d) { const r = Math.PI / 180, x = (d - b) * r * Math.cos((a + c) / 2 * r), y = (c - a) * r; return 6371 * Math.hypot(x, y); }
 const TIPO = {b: 'Barranco', f: 'Ferrata', c: 'Cueva', p: 'Pernocta', r: 'Refugio'};
 function pintaCerca(cerca, R) {
   if (circ) { circ.remove(); circ = null; }
+  CERCA_N = cerca.length;
   if (!CEN) { $('cerca').innerHTML = ''; return; }
   if (R != null) circ = L.circle(CEN, {radius: R * 1000, color: '#1e88e5', weight: 1, fillOpacity: .04, interactive: false}).addTo(map);
   cerca.sort((a, b) => a[0] - b[0]);
@@ -966,20 +968,35 @@ function ponCentro(ll, txt) {
   cenMk = L.circleMarker(CEN, {radius: 9, color: '#e53935', weight: 3, fillColor: '#fff', fillOpacity: .9, interactive: false}).addTo(map);
   $('cenTxt').textContent = '(' + txt + ')'; $('btnCenX').hidden = false;
   if ($('rad').value === '') $('rad').value = '25';
-  aplicar(); const R = num($('rad').value); if (R) map.fitBounds(CEN.toBounds(R * 2000));
+  aplicar(); const R0 = num($('rad').value);
+  // E-114 v1.92: si en el radio no hay NADA, el mapa no se queda vacío: se amplía el radio (50, 100, sin límite) y se dice.
+  if (R0 != null && !CERCA_N) { for (const r of ['50', '100', '']) { if (r && +r <= R0) continue; $('rad').value = r; aplicar(); if (CERCA_N) break; }
+    const R1 = num($('rad').value); estado(`No había nada a menos de ${R0} km: radio ampliado a ${R1 != null ? R1 + ' km' : '«Sin límite»'}.`); }
+  const R = num($('rad').value); if (R) map.fitBounds(CEN.toBounds(R * 2000)); else map.setView(CEN, Math.max(map.getZoom(), 9));
 }
 window.alrededor = (la, lo, n) => { cierraFicha(); ponCentro([la, lo], 'alrededor de ' + n); };
 $('btnPick').onclick = () => { pick = !pick; $('btnPick').classList.toggle('pri', pick); estado(pick ? 'Toca el mapa donde quieras buscar alrededor.' : ''); };
 map.on('click', e => { if (!pick) return; pick = false; $('btnPick').classList.remove('pri'); estado(''); ponCentro(e.latlng, 'punto elegido'); });
-$('btnCenX').onclick = () => { CEN = null; if (cenMk) cenMk.remove(); cenMk = null; $('btnCenX').hidden = true; $('cenTxt').textContent = '(sin centro: pulsa «Dónde estoy» o elige un punto)'; aplicar(); };
+$('btnCenX').onclick = () => { CEN = null; if (cenMk) cenMk.remove(); cenMk = null; $('btnCenX').hidden = true; $('cenTxt').textContent = '(sin centro: pulsa «Alrededor de mí» o elige un punto)'; aplicar(); };
 $('side').addEventListener('input', aplicar);
 $('side').addEventListener('change', aplicar);
 
 // ---------- ubicación ----------
-let yo;
-$('btnLoc').onclick = () => map.locate({setView: false, enableHighAccuracy: true, timeout: 20000});
-map.on('locationfound', e => { if (yo) yo.remove(); yo = L.circleMarker(e.latlng, {radius: 8, color: '#fff', weight: 2, fillColor: '#1e88e5', fillOpacity: 1}).addTo(map); ponCentro(e.latlng, 'donde estás'); });
-map.on('locationerror', () => estado('No se ha podido obtener la ubicación.'));
+// E-114 v1.92 (orden 21:47): «📍 Dónde estoy» SOLO centra el mapa y pone el punto azul; NO filtra (antes ponía «Buscar alrededor» a 25 km y,
+// sin nada en 25 km o con la ubicación aproximada de un PC, desaparecían todos los puntos). Para filtrar: «📍 Alrededor de mí».
+let yo, yoAcc, LOC_MODO = 'ver';
+function localiza(modo) { LOC_MODO = modo; estado('Buscando tu ubicación…'); map.locate({setView: false, enableHighAccuracy: true, timeout: 20000, maximumAge: 60000}); }
+$('btnLoc').onclick = () => localiza('ver');
+$('btnLocAlr').onclick = () => localiza('alr');
+map.on('locationfound', e => { estado(''); if (yo) yo.remove(); if (yoAcc) { yoAcc.remove(); yoAcc = null; }
+  const acc = e.accuracy || 0;
+  if (acc > 150) yoAcc = L.circle(e.latlng, {radius: acc, color: '#1e88e5', weight: 1, fillOpacity: .06, interactive: false}).addTo(map);
+  yo = L.circleMarker(e.latlng, {radius: 8, color: '#fff', weight: 2, fillColor: '#1e88e5', fillOpacity: 1, interactive: false}).addTo(map);
+  if ($('app').classList.contains('m-filtros')) ponModo('normal', false);
+  if (LOC_MODO === 'alr') ponCentro(e.latlng, 'donde estás');
+  else map.setView(e.latlng, Math.max(map.getZoom(), acc > 5000 ? 10 : 13));
+  if (acc > 2000) yo.bindTooltip(`Ubicación aproximada (± ${Math.round(acc / 1000)} km): en un ordenador suele salir por la conexión, no por GPS`, {permanent: true, direction: 'top', offset: [0, -8]}).openTooltip(); });
+map.on('locationerror', () => estado('No se ha podido obtener la ubicación (permiso denegado o sin señal).'));
 
 // ---------- sin cobertura: guardar la zona visible ----------
 // Respeta la política de uso de las teselas de OpenStreetMap: máximo 400 teselas por zona y zoom ≤ 15.
@@ -1276,7 +1293,20 @@ document.addEventListener('pointerdown', e => { if (!e.target.closest('.busca'))
 // ---------- instalación (PWA) ----------
 let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
-if ('serviceWorker' in navigator && !/\.translate\.goog$/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(e => console.warn('SW', e));
+// E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
+// service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
+const APP_V = 'v1.92';
+function avisoVersion(v) { if (v && v !== APP_V) { $('actuV').textContent = v; $('actuB').hidden = false; } }
+$('actuBb').onclick = () => { $('actuB').hidden = true; location.reload(); };
+$('actuBx').onclick = () => { $('actuB').hidden = true; };
+if ('serviceWorker' in navigator && !/\.translate\.goog$/.test(location.hostname)) {
+  navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.t === 'version') avisoVersion(e.data.v); });
+  navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).then(reg => {
+    const mira = () => reg.update().catch(() => {});
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') mira(); });
+    setInterval(mira, 30 * 60000);
+  }).catch(e => console.warn('SW', e));
+}
 addEventListener('offline', () => { estado('Sin conexión: se usa lo guardado.'); eligeBase(); });
 addEventListener('online', () => { estado(''); eligeBase(); });
 
@@ -1399,7 +1429,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v1.91', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v1.92', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
