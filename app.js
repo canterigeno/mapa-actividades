@@ -1,4 +1,5 @@
-// Mapa de actividades v1.87 (2026-12-03, E-114 EUROPA v3: 🧗 ZONAS DE ESCALADA de OpenStreetMap también en 47 países de Europa —escalada-eu/, celdas de 2° que se bajan al acercar el mapa con «🧗 Escalada» encendida—, misma ficha y casillas que en España; índices geo/ regenerados).
+// Mapa de actividades v1.88 (2026-12-03, E-114: la SELECCIÓN de capas y filtros del panel se GUARDA en este navegador —recargar, volver, cerrar y abrir, versión nueva— y «↺ Restablecer» vuelve a la de fábrica; orden de Rafael 18:50).
+// Antes v1.87 (2026-12-03, E-114 EUROPA v3: 🧗 ZONAS DE ESCALADA de OpenStreetMap también en 47 países de Europa —escalada-eu/, celdas de 2° que se bajan al acercar el mapa con «🧗 Escalada» encendida—, misma ficha y casillas que en España; índices geo/ regenerados).
 // Antes v1.86 (2026-12-03, E-114 REPASO GENERAL DE ESPAÑA, 4.ª parte: RUTAS DE INVIERNO de OpenStreetMap —esquí de travesía, raquetas y fondo con nombre— dentro de «⛰ Montaña» y sus casillas, en archivo aparte invierno.json (ODbL); índices geo/ regenerados).
 //   Arreglo: los grupos de la montaña van en y.gg (el índice geo/ de la v1.79 los pisaba en y.g y fallaban su ficha y sus filtros).
 // Antes v1.85 (2026-12-03, E-114 REPASO GENERAL DE ESPAÑA, 3.ª parte: CAMPINGS Y ÁREAS de OpenStreetMap que faltaban en la pernocta («gratis» solo si OSM lo dice; servicios, estrellas, capacidad y horario en la ficha); datos.json v49 e índices geo/ regenerados).
@@ -133,7 +134,7 @@ async function cargar() {
     $('fuente').insertAdjacentHTML('beforeend', `<br><small>${esc(t)}</small>`); }
   const conV = P.filter(p => p.t === 'b' && p.V != null).length, conT = P.filter(p => p.t === 'b' && p.tr != null).length;
   $('notaB').textContent = `Con V/A: ${conV} de ${n.b}; con tiempos: ${conT}. Graduación, compromiso y tiempos de Descente-Canyon (CC BY-NC-SA) donde existen; en el resto, el compromiso es provisional (dificultad de Infobarrancos).`;
-  aplicaMios(); rellenaCC(); construir(); indiceBusca(); aplicar();   // E-094: índice del buscador
+  aplicaMios(); rellenaCC(); construir(); selRestaura(); indiceBusca(); aplicar();   // E-094: índice del buscador; E-114 v1.88: selección guardada
   abreDesdeEnlace();   // E-096: ?id= o ?ll= del enlace compartido
 }
 // ---------- E-114 (v1.79, orden de Rafael 2026-12-02 17:01): FILTRO POR PAÍS → PROVINCIA / REGIÓN → MUNICIPIO ----------
@@ -198,7 +199,7 @@ $('geoX').addEventListener('click', () => { $('cc').value = $('pr').value = $('m
 async function geoInicio() {
   const t = await leeY(GEO_DIR + 'lugares-admin.json');
   if (!t) { $('cc').title = 'Sin cobertura y sin copia guardada: el filtro por país aún no está disponible.'; return; }
-  GEO.L = JSON.parse(t); GEO.regP = GEO.L.regiones.map(r => r[0]); GEO.munR = GEO.L.municipios.map(m => m[0]); geoRellena();
+  GEO.L = JSON.parse(t); GEO.regP = GEO.L.regiones.map(r => r[0]); GEO.munR = GEO.L.municipios.map(m => m[0]); geoRellena(); selGeoIni();
   if (await geoIdx('T')) { geoP(); if (GS) aplicar(); }
 }
 function rellenaCC() { geoP(); }   // los desplegables ya no salen de la tabla: los rellena geoInicio()
@@ -841,6 +842,7 @@ $('btnGratis').addEventListener('click', () => {
 // ---------- filtros ----------
 const vals = c => new Set([...document.querySelectorAll('.' + c + ':checked')].map(e => e.value));
 function aplicar() {
+  selGuarda();   // E-114 v1.88
   const T = vals('t'), LVs = vals('lv'), Ks = vals('k'), PT = vals('pt'), PG = vals('pg'), q = $('q').value.trim().toLowerCase();
   const vmax = num($('vmax').value), amax = num($('amax').value), ret = num($('ret').value), apx = num($('apx').value), dsc = num($('dsc').value);
   const sinComb = $('sinComb').checked, inc = $('incSin').checked, CC = $('cc').value, PR = $('pr').value;
@@ -1334,7 +1336,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v1.87', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v1.88', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
@@ -1572,3 +1574,48 @@ function abreDesdeEnlace() {
   setTimeout(() => { map.invalidateSize(); map.setView(c, 16); }, 120);
   estado('Punto compartido: marcado con un círculo rojo.');
 }
+
+// ---------- E-114 (v1.88, orden de Rafael 2026-12-03 18:50): LA SELECCIÓN DEL PANEL SE GUARDA EN ESTE NAVEGADOR ----------
+// Casillas y desplegables del panel en localStorage «e114-seleccion-v1» (clave «#id» o «clase:valor»); país/provincia/municipio por
+// NOMBRE porque los índices geo/ cambian de una versión a otra. Lo que no esté guardado (casilla nueva) se queda como viene de fábrica.
+// No se guardan el buscador ni los km de «Buscar alrededor». «↺ Restablecer» borra lo guardado y recarga.
+var SEL_LISTO = false, SEL_FUERA = false;
+const SEL_K = 'e114-seleccion-v1';
+function selClave(e) { return e.id ? '#' + e.id : (e.className.split(' ')[0] || '?') + ':' + e.value; }
+function selCampos() { return [...document.querySelectorAll('#side input[type=checkbox], #side select')].filter(e => !['cc', 'pr', 'mu', 'rad'].includes(e.id)); }
+function selLee() { try { return JSON.parse(localStorage.getItem(SEL_K) || 'null'); } catch (e) { return null; } }
+function selGeoNombres() {   // {p: ISO, r: región, m: municipio} o null; sin lugares-admin.json todavía, lo que hubiera guardado
+  const L0 = GEO.L; if (!L0) { const v = selLee(); return (v && v.g) || null; }
+  const a = $('cc').value, b = $('pr').value, c = $('mu').value; if (a === '' && b === '' && c === '') return null;
+  const g = {}; if (a !== '') g.p = L0.paises[+a][0];
+  if (b !== '') { const r = L0.regiones[+b]; g.r = r[1]; g.p = L0.paises[r[0]][0]; }
+  if (c !== '') g.m = L0.municipios[+c][1];
+  return g;
+}
+function selGuarda() {
+  if (!SEL_LISTO || SEL_FUERA) return;
+  const o = {v: 1, c: {}}; selCampos().forEach(e => { o.c[selClave(e)] = e.type === 'checkbox' ? (e.checked ? 1 : 0) : e.value; });
+  const g = selGeoNombres(); if (g) o.g = g;
+  try { localStorage.setItem(SEL_K, JSON.stringify(o)); } catch (e) {}
+}
+function selRestaura() {   // una vez, con los datos ya cargados y antes del primer aplicar()
+  if (SEL_LISTO) return; const v = selLee();
+  if (v && v.c) selCampos().forEach(e => { const k = selClave(e); if (!(k in v.c)) return;
+    if (e.type === 'checkbox') { const on = !!v.c[k]; if (e.checked === on) return; e.checked = on;
+      if (e.classList.contains('cap') || e.classList.contains('cy')) e.dispatchEvent(new Event('change')); }   // sin burbuja: solo baja la capa; aplicar() va después
+    else if ([...e.options].some(o => o.value === v.c[k])) e.value = v.c[k]; });
+  SEL_LISTO = true; try { estadoGratis(); } catch (e) {}
+}
+function selGeoIni() {   // país/provincia/municipio guardados, en cuanto está lugares-admin.json
+  const v = selLee(), g = v && v.g, L0 = GEO.L; if (!g || !L0 || $('cc').value !== '') return;
+  const ip = L0.paises.findIndex(p => p[0] === g.p && p[2]); if (ip < 0) return;
+  $('cc').value = String(ip); geoRellena();
+  if (g.r != null) { const ir = L0.regiones.findIndex(r => r[0] === ip && r[1] === g.r && r[2]);
+    if (ir >= 0) { $('pr').value = String(ir); geoRellena();
+      if (g.m != null) { const im = L0.municipios.findIndex(m => m[0] === ir && m[1] === g.m && m[2]); if (im >= 0) $('mu').value = String(im); } } }
+  geoLee();
+  let enl = false; try { const q = new URLSearchParams(location.search); enl = !!(q.get('id') || q.get('ll')); } catch (e) {}
+  if (!enl) geoEncuadra();
+  if (P.length) aplicar();
+}
+if ($('selReset')) $('selReset').onclick = () => { SEL_FUERA = true; try { localStorage.removeItem(SEL_K); } catch (e) {} location.reload(); };
