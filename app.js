@@ -1,4 +1,5 @@
-// Mapa de actividades v1.82 (2026-12-03, E-114: CONTADOR DE VISITAS visible otra vez —«Visitas: N» en la bienvenida también cuando se abre sola, y el último número leído si goatcounter.com está bloqueado por un filtro de anuncios o no hay cobertura—).
+// Mapa de actividades v1.83 (2026-12-03, E-114 REPASO GENERAL DE ESPAÑA, orden de Rafael 14:57: con OpenStreetMap a 2026-12-03, ferratas y barrancos que faltaban, cuevas de OSM con más de 100 m o 50 m que estaban ocultas ahora visibles y algunas nuevas, 5 abrigos/yacimientos ocultados sin interés deportivo, ducha, precio y horario en las fichas de pernocta; datos.json v48 e índices geo/ regenerados).
+// Antes v1.82 (2026-12-03, E-114: CONTADOR DE VISITAS visible otra vez —«Visitas: N» en la bienvenida también cuando se abre sola, y el último número leído si goatcounter.com está bloqueado por un filtro de anuncios o no hay cobertura—).
 // Antes v1.81 (2026-12-03, E-114: cavidades del «Inventario de Cavidades en Espacios Naturales Protegidos» del Principado de Asturias —SITPA-IDEAS, CC BY 4.0, inventario de la FESPA con la Universidad de Oviedo; solo > 100 m de desarrollo o > 50 m de desnivel— en la tabla de España (datos.json v47), con su plano oficial; botón «SITPA-IDEAS» en los enlaces; índices geo/ regenerados).
 // Antes v1.80 (2026-12-03, E-114: 13 cuevas de IRLANDA de la base de datos de karst de Geological Survey Ireland —CC BY 4.0; solo las de más de 100 m de desarrollo o 50 m de desnivel según el propio GSI— en la capa normal de cuevas de fuera de España; las de OSM repetidas, quitadas; índices geo/ regenerados).
 // Antes v1.79 (2026-12-03, E-114, orden de Rafael 2026-12-02 17:01: FILTRO POR PAÍS → PROVINCIA / REGIÓN → MUNICIPIO para todas las capas —España y fuera de España—, con búsqueda de municipio y contador; índices geo/ calculados sin conexión con Natural Earth y geoBoundaries; el municipio sale también en la ficha).
@@ -1256,7 +1257,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v1.82', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v1.83', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
