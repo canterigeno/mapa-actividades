@@ -1,4 +1,6 @@
-// Mapa de actividades v1.85 (2026-12-03, E-114 REPASO GENERAL DE ESPAÑA, 3.ª parte: CAMPINGS Y ÁREAS de OpenStreetMap que faltaban en la pernocta («gratis» solo si OSM lo dice; servicios, estrellas, capacidad y horario en la ficha); datos.json v49 e índices geo/ regenerados).
+// Mapa de actividades v1.86 (2026-12-03, E-114 REPASO GENERAL DE ESPAÑA, 4.ª parte: RUTAS DE INVIERNO de OpenStreetMap —esquí de travesía, raquetas y fondo con nombre— dentro de «⛰ Montaña» y sus casillas, en archivo aparte invierno.json (ODbL); índices geo/ regenerados).
+//   Arreglo: los grupos de la montaña van en y.gg (el índice geo/ de la v1.79 los pisaba en y.g y fallaban su ficha y sus filtros).
+// Antes v1.85 (2026-12-03, E-114 REPASO GENERAL DE ESPAÑA, 3.ª parte: CAMPINGS Y ÁREAS de OpenStreetMap que faltaban en la pernocta («gratis» solo si OSM lo dice; servicios, estrellas, capacidad y horario en la ficha); datos.json v49 e índices geo/ regenerados).
 // Antes v1.84 (2026-12-03, E-114 REPASO GENERAL DE ESPAÑA, 2.ª parte: CAPAS NUEVAS 🧗 «Escalada (zonas)» —zonas de escalada de OpenStreetMap con sus vías y grados, enlace a OpenClimbing.org; las que no tienen datos, ocultas por defecto con casilla— y 🚿 «Duchas» de OpenStreetMap —gratis o de pago, precio, agua caliente y horario—; escalada.json nuevo, capas.json con duchas e índices geo/ regenerados).
 // Antes v1.83 (2026-12-03, E-114 REPASO GENERAL DE ESPAÑA, orden de Rafael 14:57: con OpenStreetMap a 2026-12-03, ferratas y barrancos que faltaban, cuevas de OSM con más de 100 m o 50 m que estaban ocultas ahora visibles y algunas nuevas, 5 abrigos/yacimientos ocultados sin interés deportivo, ducha, precio y horario en las fichas de pernocta; datos.json v48 e índices geo/ regenerados).
 // Antes v1.82 (2026-12-03, E-114: CONTADOR DE VISITAS visible otra vez —«Visitas: N» en la bienvenida también cuando se abre sola, y el último número leído si goatcounter.com está bloqueado por un filtro de anuncios o no hay cobertura—).
@@ -397,7 +399,7 @@ document.querySelectorAll('.cap').forEach(e => e.addEventListener('change', () =
 // ---------- E-101 (v1.51): CAPAS CC BY-SA APARTE — ⛰ Montaña de Camptocamp.org y 🛖 refugios libres de Refuges.info ----------
 // Cada una va en su propio archivo (cc-by-sa/*.json) con su licencia y atribución dentro: NO se mezclan con datos.json ni capas.json,
 // para que la licencia CC BY-SA (compartir igual) no alcance al resto del mapa. Solo se descargan al encender la capa y «Guardar zona» las guarda.
-const YURL = {m: 'cc-by-sa/montana-camptocamp.json', r: 'cc-by-sa/refugios-refuges-info.json', b: 'cc-by-nc-sa/barrancos-opencanyon.json', z: 'escalada.json'};   // v1.84: z = escalada de OSM (ODbL)   // E-114b: b = CC BY-NC-SA (aparte)
+const YURL = {m: 'cc-by-sa/montana-camptocamp.json', r: 'cc-by-sa/refugios-refuges-info.json', b: 'cc-by-nc-sa/barrancos-opencanyon.json', z: 'escalada.json', n: 'invierno.json'};   // v1.86: n = invierno de OSM (ODbL), va con «⛰ Montaña»   // v1.84: z = escalada de OSM (ODbL)   // E-114b: b = CC BY-NC-SA (aparte)
 const PAISN = {AD: 'Andorra', AL: 'Albania', AT: 'Austria', BA: 'Bosnia y Herzegovina', BG: 'Bulgaria', CH: 'Suiza', DE: 'Alemania', FR: 'Francia', GB: 'Reino Unido', GE: 'Georgia', GR: 'Grecia', HR: 'Croacia',
   IT: 'Italia', LI: 'Liechtenstein', MC: 'Mónaco', ME: 'Montenegro', MK: 'Macedonia del Norte', PL: 'Polonia', PT: 'Portugal', RO: 'Rumanía', RS: 'Serbia', RU: 'Rusia', SI: 'Eslovenia', SK: 'Eslovaquia', TR: 'Turquía'};
 const YCOL = ['#2e9e4f', '#2f6fd0', '#d23a2f', '#8a3fc4', '#111', '#8a8f8c'];   // verde, azul, rojo, morado, negro, gris (sin grado)
@@ -437,8 +439,9 @@ async function leeY(u) {   // red primero; sin cobertura, la copia guardada (com
 }
 function cargaY(k) {
   if (YCARGA[k]) return YCARGA[k];
+  if (k === 'm') cargaY('n').then(ok => { if (ok) aplicar(); });   // v1.86: con la montaña, también el invierno de OSM
   YCARGA[k] = (async () => {
-    estado(k === 'm' ? 'Cargando montaña de Camptocamp (≈0,2 MB)…' : k === 'z' ? 'Cargando zonas de escalada (≈0,2 MB)…' : k === 'b' ? 'Cargando barrancos de Europa de OpenCanyon (≈0,2 MB)…' : 'Cargando refugios de Refuges.info…');
+    estado(k === 'm' ? 'Cargando montaña de Camptocamp (≈0,2 MB)…' : k === 'z' ? 'Cargando zonas de escalada (≈0,2 MB)…' : k === 'n' ? 'Cargando rutas de invierno de OpenStreetMap…' : k === 'b' ? 'Cargando barrancos de Europa de OpenCanyon (≈0,2 MB)…' : 'Cargando refugios de Refuges.info…');
     const txt = await leeY(YURL[k]);
     if (!txt) { estado('No se ha podido cargar la capa (sin cobertura y sin copia guardada).'); YCARGA[k] = null; return false; }
     const j = JSON.parse(txt), pv = (j.prov || []).map(s => s.split('|')), nuevos = [];
@@ -446,18 +449,21 @@ function cargaY(k) {
       pa: r[14], cc: PAISN[r[14]] || r[14], pr: r[15] || '', ps: r[16], pi: r[17], ini: r[18], fin: r[19]}));   // E-114b
     else if (k === 'z') j.rows.forEach((r, gi) => nuevos.push({gi, y: 'z', la: r[0], lo: r[1], osm: r[2], n: r[3], zn: r[4], nv: r[5], gmin: r[6], gmax: r[7], c: r[8], es: r[9], ro: r[10], ori: r[11],
       lm: r[12], web: r[13], wp: r[14], de: r[15], ac: r[16], pr: pv[r[17]][0], cc: pv[r[17]][1], oc: r[18], mo: r[19], vias: r[20] || []}));   // E-114 v1.84
-    else if (k === 'm') j.rows.forEach((r, gi) => nuevos.push({gi, y: 'm', la: r[0], lo: r[1], id: r[2], n: r[3], g: r[4], gr: r[5], c: r[6], dn: r[7], am: r[8], or: r[9], du: r[10], rs: r[11], lg: r[12], pr: pv[r[13]][0], cc: pv[r[13]][1], av: r[14], ma: r[15]}));
+    else if (k === 'n') j.rows.forEach((r, gi) => nuevos.push({gi, y: 'n', la: r[0], lo: r[1], osm: String(r[2]).split(';'), n: r[3], gg: r[4], tp: r[5], dif: r[6], c: r[7], web: r[8],
+      pr: pv[r[9]][0], cc: pv[r[9]][1], av: r[10]}));   // E-114 v1.86
+    else if (k === 'm') j.rows.forEach((r, gi) => nuevos.push({gi, y: 'm', la: r[0], lo: r[1], id: r[2], n: r[3], gg: r[4], gr: r[5], c: r[6], dn: r[7], am: r[8], or: r[9], du: r[10], rs: r[11], lg: r[12], pr: pv[r[13]][0], cc: pv[r[13]][1], av: r[14], ma: r[15]}));
     else j.rows.forEach((r, gi) => nuevos.push({gi, y: 'r', la: r[0], lo: r[1], id: r[2], n: r[3], pl: r[4], al: r[5], fl: r[6] || '', pc: r[7], pr: pv[r[8]][0], cc: pv[r[8]][1], dup: r[9], u: r[10]}));
     const base = Y.length; Y = Y.concat(nuevos); geoAsigna(nuevos, k);   // E-114 v1.79
     nuevos.forEach((y, i) => { const m = y.y === 'z' ? L.marker([y.la, y.lo], {icon: y.oc ? ZICO0 : ZICO[y.c], title: y.n}) : y.y === 'b' ? L.circleMarker([y.la, y.lo], {radius: 7, color: '#fff', weight: 1.6, dashArray: '2 2', fillColor: COL[LVC[y.lv]] || COL.gris, fillOpacity: .95})
-      : L.marker([y.la, y.lo], {icon: y.y === 'm' ? YICO[y.c] : casaIco, title: y.n}); m.on('click', () => abreFicha(fichaY(y), [y.la, y.lo], null)); m._y = y; YMK[base + i] = m; });
+      : L.marker([y.la, y.lo], {icon: y.y === 'm' || y.y === 'n' ? YICO[y.c] : casaIco, title: y.n}); m.on('click', () => abreFicha(fichaY(y), [y.la, y.lo], null)); m._y = y; YMK[base + i] = m; });
+    if (k === 'n') { const s = $('licN'); if (s) s.textContent = '⛷ ' + (j.licencias || ''); estado(''); return true; }   // v1.86: ODbL aparte
     if (k === 'z') { const s = $('licZ'); if (s) s.textContent = '🧗 ' + (j.licencias || ''); const n0 = nuevos.filter(y => !y.oc).length;
       const a = $('nZ'); if (a) a.textContent = '(' + n0.toLocaleString('es-ES') + ' con datos)'; const b2 = $('nZ0'); if (b2) b2.textContent = '(' + (nuevos.length - n0).toLocaleString('es-ES') + ')';
       estado(''); return true; }   // ODbL: su licencia va aparte de las CC BY-SA
     YLIC[k] = j.licencias || ''; $('licY').innerHTML = Object.values(YLIC).map(esc).join('<br>') + ' · <a href="cc-by-sa/LICENCIA.html" target="_blank" rel="noopener">Licencia de las capas CC BY-SA</a>'
       + (YLIC.b ? ' · <a href="cc-by-nc-sa/LICENCIA.html" target="_blank" rel="noopener">Licencia de la capa CC BY-NC-SA</a>' : '');
     if (k === 'b') {}
-    else if (k === 'm') { const n = {}; nuevos.forEach(y => [...y.g].forEach(g => n[g] = (n[g] || 0) + 1));
+    else if (k === 'm') { const n = {}; nuevos.forEach(y => [...y.gg].forEach(g => n[g] = (n[g] || 0) + 1));
       document.querySelectorAll('.ym').forEach(e => { const s = e.parentNode.querySelector('.n'); if (s) s.textContent = '(' + (n[e.value] || 0).toLocaleString('es-ES') + ')'; }); }
     else { const s = $('nRI'); if (s) s.textContent = '(' + nuevos.length.toLocaleString('es-ES') + ')'; }
     estado(''); return true;
@@ -492,9 +498,19 @@ function fichaY(y) {
     return `<div class="pop"><b>${esc(y.n || y.zn || 'Zona de escalada')}</b><div class="fts"><a class="ft" href="${oc}" target="_blank" rel="noopener">OpenClimbing (croquis)</a><a class="ft" href="${u}" target="_blank" rel="noopener">OpenStreetMap</a>${ws}</div>${y.de ? `<p class="yrs">${esc(y.de)}</p>` : ''}${tabla(R)}${V}
     ${gm}<p class="yat"><small>Fuente: © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL) · vías cartografiadas a menudo con <a href="https://openclimbing.org" target="_blank" rel="noopener">OpenClimbing.org</a></small></p></div>`;
   }
+  if (y.y === 'n') {   // E-114 v1.86: ruta de invierno de OpenStreetMap (ODbL)
+    const url = k => `https://www.openstreetmap.org/${({n: 'node', w: 'way', r: 'relation'})[k[0]]}/${k.slice(1)}`;
+    const R = [['Tipo', y.tp[0].toUpperCase() + y.tp.slice(1) + ' (OpenStreetMap)'], ['Dificultad', y.dif ? y.dif + ' (según OSM)' : 'sin dato en OSM'],
+      [y.cc === y.pr ? 'Zona' : 'Provincia', y.pr + (y.cc && y.cc !== y.pr ? ' (' + y.cc + ')' : '')],
+      ['Ojo', 'El punto es el inicio o el centro del trazado de OpenStreetMap: mira el trazado completo, una reseña y las condiciones de nieve antes de salir.']];
+    const av = y.av >= 0 ? `<div class="alud"><b>⚠ Nieve: boletín de peligro de aludes</b><br>${ALUD[y.av].map(a => `<a href="${a[1]}" target="_blank" rel="noopener">${esc(a[0])}</a>`).join('<br>')}<br><small>Solo enlace: el peligro del día se consulta en la web oficial (temporada: diciembre–mayo).</small></div>` : '';
+    const ws = y.osm.slice(0, 3).map((k, i) => `<a class="ft" href="${url(k)}" target="_blank" rel="noopener">OpenStreetMap${y.osm.length > 1 ? ' ' + (i + 1) : ''}</a>`).join('') + (y.web ? `<a class="ft" href="${esc(y.web)}" target="_blank" rel="noopener">Web</a>` : '');
+    return `<div class="pop"><b>${esc(y.n || 'Ruta de invierno')}</b><div class="fts">${ws}</div>${tabla(R)}${av}
+    ${gm}<p class="yat"><small>Fuente: © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL)</small></p></div>`;
+  }
   if (y.y === 'm') {
     const u = `https://www.camptocamp.org/routes/${y.id}`, hist = `https://www.camptocamp.org/routes/history/${y.id}/${y.lg || 'es'}`;
-    const R = [['Tipo', [...y.g].map(g => YGN[g]).join(' · ')], y.gr ? ['Grados', y.gr] : ['Grados', 'sin grado en Camptocamp'],
+    const R = [['Tipo', [...y.gg].map(g => YGN[g]).join(' · ')], y.gr ? ['Grados', y.gr] : ['Grados', 'sin grado en Camptocamp'],
       y.dn ? ['Desnivel', '+' + y.dn + ' m'] : null, y.am ? ['Altitud máx.', y.am + ' m'] : null, y.or ? ['Orientación', y.or] : null,
       y.du ? ['Duración', y.du + (y.du === '1' ? ' día' : ' días')] : null, y.ma ? ['Macizo', y.ma] : null, [y.eu ? 'Zona' : 'Provincia', (y.pr ? y.pr + ' ' : '') + (y.cc ? '(' + y.cc + ')' : '')],
       ['Ojo', 'El punto es el que da Camptocamp (a menudo la cumbre o el inicio): mira la reseña, la traza y las condiciones antes de salir.']];
@@ -531,7 +547,7 @@ function yeuClaves(ix) { const b = map.getBounds().pad(0.25), ks = [];
 async function yeuCelda(ix, k) {   // E-115 F1b-2: baja una celda de montaña (si no está) y la mete en Y
   if (YEU.celdas[k]) return false; YEU.celdas[k] = 1; estado('Cargando montaña de Europa (Camptocamp)…'); const t = await leeY('cc-by-sa/eu-m-' + k + '.json');
   if (!t) { delete YEU.celdas[k]; return false; }
-  const nv = JSON.parse(t).rows.map((r, gi) => { const z = yeuZona(ix, r[13]); return {gi, y: 'm', eu: 1, la: r[0], lo: r[1], id: r[2], n: r[3], g: r[4], gr: r[5], c: r[6], dn: r[7], am: r[8], or: r[9], du: r[10], rs: r[11], lg: r[12], pr: z[0], cc: z[1], av: r[14], ma: r[15]}; }); yeuMeter(nv); geoAsigna(nv, 'em/' + k);
+  const nv = JSON.parse(t).rows.map((r, gi) => { const z = yeuZona(ix, r[13]); return {gi, y: 'm', eu: 1, la: r[0], lo: r[1], id: r[2], n: r[3], gg: r[4], gr: r[5], c: r[6], dn: r[7], am: r[8], or: r[9], du: r[10], rs: r[11], lg: r[12], pr: z[0], cc: z[1], av: r[14], ma: r[15]}; }); yeuMeter(nv); geoAsigna(nv, 'em/' + k);
   return true; }
 async function yeuRefugios(ix) {   // E-115 F1b-2: baja los refugios de Europa (una vez)
   if (YEU.ri) return false; YEU.ri = 1; estado('Cargando refugios de Europa (Refuges.info)…'); const t = await leeY(YEU_RI);
@@ -575,14 +591,14 @@ function aplicarY(CC, PR, q, R, cerca) {
   const pasaB = y => LVs.has(y.lv || '?') && okMax(y.V, bf[0]) && okMax(y.A, bf[1]) && okRet(y.tr, bf[2]) && okMax(y.ta, bf[3]) && okMax(y.td, bf[4]) && !(sinComb && !inc);
   if (OCB && !YCARGA.b && ocCerca()) cargaY('b').then(ok => { if (ok) aplicar(); });
   if ((YS.size || OCB) && Y.length) Y.forEach((y, j) => {
-    if (y.y === 'b') { if (!OCB || !pasaB(y)) return; } else if (!YS.has(y.y)) return;
-    if (y.y === 'm' && ![...y.g].some(g => YG.has(g))) return;
+    if (y.y === 'b') { if (!OCB || !pasaB(y)) return; } else if (!YS.has(y.y === 'n' ? 'm' : y.y)) return;   // v1.86: n va con «⛰ Montaña»
+    if ((y.y === 'm' || y.y === 'n') && ![...y.gg].some(g => YG.has(g))) return;
     if (y.y === 'r' && sinDup && y.dup) return;
     if (y.y === 'z' && y.oc && !zSin) return;   // v1.84: zonas de escalada sin datos, ocultas por defecto
     if (GS && !geoOk(y.g)) return;   // E-114 v1.79
-    if (q && !(y.n + ' ' + y.pr + ' ' + y.cc + ' ' + (y.ma || '') + (y.y === 'm' ? [...y.g].map(g => ' ' + YTL[g]).join('') : y.y === 'z' ? ' escalada ' + (y.zn || '') : ' refugio libre')).toLowerCase().includes(q)) return;
+    if (q && !(y.n + ' ' + y.pr + ' ' + y.cc + ' ' + (y.ma || '') + (y.y === 'm' || y.y === 'n' ? [...y.gg].map(g => ' ' + YTL[g]).join('') : y.y === 'z' ? ' escalada ' + (y.zn || '') : ' refugio libre')).toLowerCase().includes(q)) return;
     if (CEN) { const d = distKm(CEN.lat, CEN.lng, y.la, y.lo); if (R != null && d > R) return; cerca.push([d, -1e6 - j]); }
-    (y.y === 'm' ? onM : y.y === 'b' ? onB : y.y === 'z' ? onZ : onR).push(YMK[j]);
+    (y.y === 'm' || y.y === 'n' ? onM : y.y === 'b' ? onB : y.y === 'z' ? onZ : onR).push(YMK[j]);
   });
   const sig = [[...YS], [...YG], sinDup, geoSig(), q, CEN ? [CEN.lat, CEN.lng, R] : '', Y.length, OCB, [...LVs], bf, inc, sinComb, zSin].join('|');
   if (sig !== YSIG) { YSIG = sig; clM.clearLayers(); clM.addLayers(onM); clR.clearLayers(); clR.addLayers(onR); clB.clearLayers(); clB.addLayers(onB); clZ.clearLayers(); clZ.addLayers(onZ); }
@@ -845,7 +861,7 @@ function pintaCerca(cerca, R) {
   if (R != null) circ = L.circle(CEN, {radius: R * 1000, color: '#1e88e5', weight: 1, fillOpacity: .04, interactive: false}).addTo(map);
   cerca.sort((a, b) => a[0] - b[0]);
   const fila = ([d, i]) => { if (i <= -1e6) { const y = Y[-1e6 - i];   // E-101: capas CC BY-SA
-      return `<div class="cer" data-i="${i}" style="cursor:pointer;padding:2px 0;border-bottom:1px solid var(--line)"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${y.y === 'm' ? YCOL[y.c] : '#ad1457'}"></span> ${d < 10 ? d.toFixed(1) : Math.round(d)} km · ${y.y === 'm' ? esc([...y.g].map(g => YGN[g]).join('/')) : 'Refugio libre'} · ${esc(y.n || '(sin nombre)')}</div>`; }
+      return `<div class="cer" data-i="${i}" style="cursor:pointer;padding:2px 0;border-bottom:1px solid var(--line)"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${y.y === 'm' ? YCOL[y.c] : '#ad1457'}"></span> ${d < 10 ? d.toFixed(1) : Math.round(d)} km · ${y.y === 'm' ? esc([...y.gg].map(g => YGN[g]).join('/')) : 'Refugio libre'} · ${esc(y.n || '(sin nombre)')}</div>`; }
     const x = i < 0 ? X[-1 - i] : null, p = x ? null : P[i];   // i < 0: punto de agua o servicio (E-073)
     return `<div class="cer" data-i="${i}" style="cursor:pointer;padding:2px 0;border-bottom:1px solid var(--line)"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${x ? XK[x.k].c : color(p)}"></span> ${d < 10 ? d.toFixed(1) : Math.round(d)} km · ${esc(x ? XK[x.k].n : TIPO[p.t] || '')}${x ? (x.n ? ' · ' + esc(x.n) : '') : ' · ' + esc(p.n || '(sin nombre)')}</div>`; };
   $('cerca').innerHTML = cerca.length ? cerca.slice(0, 100).map(fila).join('') + (cerca.length > 100 ? `<small>… y ${cerca.length - 100} más (acerca el radio)</small>` : '') : '<small>Nada con estos filtros en ese radio.</small>';
@@ -1089,7 +1105,7 @@ function busca(qr, lim = 12) {
     let s = 0; for (const t of nom) { const v = puntoPal(t, n.split(' ')); if (!v) return; s += v; } out.push({s: s - 1, k: 'x', j}); });
   const YS = vals('cy');   // E-101: montaña y refugios libres, solo si su capa está encendida
   const OCB = euOn() && vals('t').has('b');   // E-114b
-  if ((YS.size || OCB) && Y.length) Y.forEach((y, j) => { if (!y.n || (y.y === 'b' ? !OCB : !YS.has(y.y)) || (y.y === 'z' && y.oc && !($('escSin') && $('escSin').checked))) return; const n = fold(y.n + ' ' + (y.ma || '') + (y.y === 'b' ? ' ' + y.cc : '') + (y.y === 'z' ? ' ' + (y.zn || '') : ''));
+  if ((YS.size || OCB) && Y.length) Y.forEach((y, j) => { if (!y.n || (y.y === 'b' ? !OCB : !YS.has(y.y === 'n' ? 'm' : y.y)) || (y.y === 'z' && y.oc && !($('escSin') && $('escSin').checked))) return; const n = fold(y.n + ' ' + (y.ma || '') + (y.y === 'b' ? ' ' + y.cc : '') + (y.y === 'z' ? ' ' + (y.zn || '') : ''));
     if (!sinTipo && tip.some(t => !((y.y === 'r' && BTIPO[t] === 'r') || (y.y === 'b' && BTIPO[t] === 'b') || (y.y === 'z' && BTIPO[t] === 'z')))) return;
     let s = 0; for (const t of nom) { const v = puntoPal(t, n.split(' ')); if (!v) return; s += v; } out.push({s: s - 1, k: 'y', j}); });
   if (YEUN && YS.size && !GS) for (const e of YEUN) {   // E-115 F1b-2: montaña y refugios de fuera de España aún sin bajar
@@ -1117,7 +1133,8 @@ function filaBusca(r, idx) {
   if (r.k === 'p') { const p = P[r.i]; ico = BICO[p.t]; col = color(p); tit = p.n || '(sin nombre)'; sub = BNOM[p.t] + ' · ' + (p.z || p.pr); }
   else if (r.k === 'l') { ico = BICO.l; col = '#e53935'; tit = r.l.m; sub = ({c: 'Ciudad', t: 'Pueblo', v: 'Pueblo'}[r.l.osm] || 'Lugar') + ' · ' + provCerca(r.l) + ' · ver lo cercano'; }
   else if (r.k === 'y' && Y[r.j].y === 'z') { const y = Y[r.j]; ico = BICO.z; col = y.oc ? '#9e9e9e' : YCOL[y.c]; tit = y.n; sub = 'Zona de escalada (OpenStreetMap)' + (y.zn ? ' · ' + y.zn : '') + ' · ' + y.pr; }   // v1.84
-  else if (r.k === 'y') { const y = Y[r.j]; ico = BICO[y.y === 'm' ? 'm' : 'y']; col = y.y === 'm' ? YCOL[y.c] : '#ad1457'; tit = y.n; sub = (y.y === 'm' ? [...y.g].map(g => YGN[g]).join(' / ') + ' (Camptocamp)' : 'Refugio libre (Refuges.info)') + ' · ' + y.pr; }
+  else if (r.k === 'y' && Y[r.j].y === 'n') { const y = Y[r.j]; ico = BICO.m; col = YCOL[y.c]; tit = y.n; sub = y.tp[0].toUpperCase() + y.tp.slice(1) + ' (OpenStreetMap) · ' + y.pr; }   // v1.86
+  else if (r.k === 'y') { const y = Y[r.j]; ico = BICO[y.y === 'm' ? 'm' : 'y']; col = y.y === 'm' ? YCOL[y.c] : '#ad1457'; tit = y.n; sub = (y.y === 'm' ? [...y.gg].map(g => YGN[g]).join(' / ') + ' (Camptocamp)' : 'Refugio libre (Refuges.info)') + ' · ' + y.pr; }
   else if (r.k === 'e') { const t = r.r[3]; ico = BICO[EUB[t] === 'm' ? 'm' : EUB[t]]; col = t === 'c' ? CUEVA : t === 'r' || t === 'l' ? REFU : t === 'v' ? XK.v.c : t === 'k' ? PCOL.cam : t === 'a' ? PCOL.ac : COL.gris;
     tit = r.r[0]; sub = EUT[t] + ' · ' + 'fuera de España' + ' (OpenStreetMap)'; }
   else if (r.k === 'ye') { const m = r.r[3] === 'm'; ico = BICO[m ? 'm' : 'y']; col = m ? YCOL[r.r[7]] : '#ad1457'; tit = r.r[0];
@@ -1289,7 +1306,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v1.85', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v1.86', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
