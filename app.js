@@ -1,4 +1,5 @@
-// Mapa de actividades v1.89 (2026-12-03, E-114: una casilla por ACTIVIDAD en «Tipo» —🧗 escalada de todas las fuentes, ⛷ esquí de travesía, 🥾 raquetas, 🏔 alpinismo, crestas y hielo—, fuera el bloque «Montaña (Camptocamp)» y ICONOS por actividad —mosquetón, esquiador, raquetas, crampón, crestas, hielo, escalera en ferratas— con el color de dificultad de siempre; orden de Rafael 18:52).
+// Mapa de actividades v1.90 (2026-12-03, E-114: TOQUE FÁCIL —zona táctil de 44 px en el móvil y, con varios puntos cerca, se abre el más cercano— e ICONOS por tipo —grifo, descensor en ocho, casco con frontal, casa, tienda, vaciado, ducha—, órdenes de Rafael 20:23; «Compartir» redondo y botón de INSTALAR al lado, orden 19:15).
+// Antes v1.89 (2026-12-03, E-114: una casilla por ACTIVIDAD en «Tipo» —🧗 escalada de todas las fuentes, ⛷ esquí de travesía, 🥾 raquetas, 🏔 alpinismo, crestas y hielo—, fuera el bloque «Montaña (Camptocamp)» y ICONOS por actividad —mosquetón, esquiador, raquetas, crampón, crestas, hielo, escalera en ferratas— con el color de dificultad de siempre; orden de Rafael 18:52).
 // Antes v1.88 (2026-12-03, E-114: la SELECCIÓN de capas y filtros del panel se GUARDA en este navegador —recargar, volver, cerrar y abrir, versión nueva— y «↺ Restablecer» vuelve a la de fábrica; orden de Rafael 18:50).
 // Antes v1.87 (2026-12-03, E-114 EUROPA v3: 🧗 ZONAS DE ESCALADA de OpenStreetMap también en 47 países de Europa —escalada-eu/, celdas de 2° que se bajan al acercar el mapa con «🧗 Escalada» encendida—, misma ficha y casillas que en España; índices geo/ regenerados).
 // Antes v1.86 (2026-12-03, E-114 REPASO GENERAL DE ESPAÑA, 4.ª parte: RUTAS DE INVIERNO de OpenStreetMap —esquí de travesía, raquetas y fondo con nombre— dentro de «⛰ Montaña» y sus casillas, en archivo aparte invierno.json (ODbL); índices geo/ regenerados).
@@ -350,8 +351,8 @@ function calidad(p) { const d = (p.de + ' ' + p.pn).toLowerCase(); let q = 0;
 const VAN = c => `<svg viewBox="0 0 26 18" width="24" height="17"><path d="M2 4h13l5 4h3a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" fill="${c}" stroke="#fff" stroke-width="1.2"/><rect x="4" y="6" width="5" height="3" fill="#fff" opacity=".85"/><rect x="11" y="6" width="4" height="3" fill="#fff" opacity=".85"/><circle cx="7" cy="15" r="2.2" fill="#222" stroke="#fff"/><circle cx="19" cy="15" r="2.2" fill="#222" stroke="#fff"/></svg>`;
 const ICOVAN = {}; Object.keys(COL).forEach(k => ICOVAN[k] = L.divIcon({className: 'van', html: VAN(COL[k]), iconSize: [24, 17], iconAnchor: [12, 9]}));
 function construir() {
-  MK = P.map(p => { const m = p.t === 'p' ? L.marker([p.la, p.lo], {icon: ICOVAN[QCOL[calidad(p)]], title: p.n}) : p.t === 'f' ? L.marker([p.la, p.lo], {icon: icoAct('f', color(p)), title: p.n}) : L.circleMarker([p.la, p.lo], {radius: p.t === 'r' ? 6 : 7, color: '#0007', weight: 1, fillColor: color(p), fillOpacity: .95});
-    m.on('click', () => fichaDe(p)); m._p = p; return m; });   // E-087: panel propio, no popup de Leaflet
+  MK = P.map(p => { const m = p.t === 'p' ? L.marker([p.la, p.lo], {icon: p.pt === 'cam' ? icoAct('T', COL[QCOL[calidad(p)]]) : ICOVAN[QCOL[calidad(p)]], title: p.n}) : p.t === 'f' ? L.marker([p.la, p.lo], {icon: icoAct('f', color(p)), title: p.n}) : L.marker([p.la, p.lo], {icon: icoTipo(p), title: p.n});
+    tq(m, () => fichaDe(p)); m._p = p; return m; });   // E-087: panel propio, no popup de Leaflet
 }
 
 // ---------- E-073 (v1.45): CAPAS APARTE de AGUA y de SERVICIOS para furgonetas/autocaravanas (OpenStreetMap) ----------
@@ -376,8 +377,8 @@ function cargaCapas() {
       if (!c) { estado('No se han podido cargar el agua y los servicios (sin cobertura y sin copia guardada).'); XCARGA = null; return false; } txt = await c.text(); }
     const j = JSON.parse(txt), pv = j.prov.map(s => s.split('|'));
     X = j.rows.map((r, gi) => ({gi, la: r[0], lo: r[1], k: r[2], n: r[3] || '', osm: r[4], fl: r[5] || '', pg: r[6] || '', pr: pv[r[7]][0], cc: pv[r[7]][1], ex: r[8] || null}));
-    XMK = X.map(x => { const s = XK[x.k], m = L.circleMarker([x.la, x.lo], {radius: s.r, color: '#fff', weight: x.k === 'v' ? 2 : 1, fillColor: s.c, fillOpacity: .95});
-      m.on('click', () => abreFicha(fichaX(x), [x.la, x.lo], null)); m._x = x; return m; });
+    XMK = X.map(x => { const s = XK[x.k], m = L.marker([x.la, x.lo], {icon: icoX(x.k), title: x.n || s.n});
+      tq(m, () => abreFicha(fichaX(x), [x.la, x.lo], null)); m._x = x; return m; });
     const n = {}; X.forEach(x => n[x.k] = (n[x.k] || 0) + 1);
     document.querySelectorAll('.xk').forEach(e => { const s = e.parentNode.querySelector('.n'); if (s) s.textContent = '(' + (n[e.value] || 0).toLocaleString('es-ES') + ')'; });
     $('licX').textContent = j.licencias || ''; geoAsigna(X, 'X'); estado(''); return true;
@@ -443,6 +444,40 @@ const ACT_SVG = {
   c: c => `<path d='M1 17.2 5 8.4l2.5 3.2 3-8.2 2.6 5.8 2-2.4 3.9 10.4z' fill='${c}' stroke='#fff' stroke-width='1.3' stroke-linejoin='round'/>`,
   h: c => `<path d='M2 2.6h16v3.2h-2.4L14.2 15l-1.6-9.2h-1.4L10 18.4 8.8 5.8H7.4L6 13 4.6 5.8H2z' fill='${c}' stroke='#fff' stroke-width='1.2' stroke-linejoin='round'/>`,
   f: c => `<g stroke='#fff' stroke-width='4.4' stroke-linecap='round'><path d='M6 2.4v15.2M14 2.4v15.2M6 5.6h8M6 10h8M6 14.4h8'/></g><g stroke='${c}' stroke-width='2.4' stroke-linecap='round'><path d='M6 2.4v15.2M14 2.4v15.2'/><path d='M6 5.6h8M6 10h8M6 14.4h8' stroke-width='2'/></g>`};
+// E-114 v1.90 (orden de Rafael 20:23): ICONOS POR TIPO, SVG propios, con el color de siempre y borde blanco.
+// G agua = grifo con gota · B barranco = descensor en ocho con la cuerda · K cueva = casco con frontal · Q refugio = casa · T camping = tienda
+// V vaciado = flecha al desagüe · D ducha = alcachofa con gotas
+Object.assign(ACT_SVG, {
+  G: c => `<path d='M2.4 7.4H9V5.9H7V3.6h6v2.3h-2v1.5h3.4a3.2 3.2 0 0 1 3.2 3.2v1.8h-3.2v-1.6H2.4z' fill='${c}' stroke='#fff' stroke-width='1.3' stroke-linejoin='round'/>`
+    + `<path d='M16 13.4c0 0-1.8 2.3-1.8 3.4a1.8 1.8 0 0 0 3.6 0c0-1.1-1.8-3.4-1.8-3.4z' fill='${c}' stroke='#fff' stroke-width='1.1'/>`,
+  B: c => `<g fill='none' stroke='#fff' stroke-width='5'><circle cx='10' cy='12.4' r='4.6'/><circle cx='10' cy='4.3' r='2.3'/></g>`
+    + `<g fill='none' stroke='${c}' stroke-width='2.6'><circle cx='10' cy='12.4' r='4.6'/><circle cx='10' cy='4.3' r='2.3'/></g>`
+    + `<path d='M1.6 18.6C5 16 6.2 9.8 10 9.6s4.8 4 8.4.4' fill='none' stroke='#000a' stroke-width='3.4' stroke-linecap='round'/>`
+    + `<path d='M1.6 18.6C5 16 6.2 9.8 10 9.6s4.8 4 8.4.4' fill='none' stroke='#ffd54f' stroke-width='1.8' stroke-linecap='round'/>`,
+  K: c => `<path d='M3 13.6a7 7 0 0 1 14 0z' fill='${c}' stroke='#fff' stroke-width='1.3' stroke-linejoin='round'/>`
+    + `<path d='M1.4 13.6h17.2V16H1.4z' fill='${c}' stroke='#fff' stroke-width='1.3' stroke-linejoin='round'/>`
+    + `<circle cx='10' cy='9.8' r='2.4' fill='#ffeb3b' stroke='#fff' stroke-width='1'/>`
+    + `<path d='M6.6 5.4 5 3.8M13.4 5.4 15 3.8M10 4.8V2.6' stroke='#f9a825' stroke-width='1.4' stroke-linecap='round'/>`,
+  Q: c => `<path d='M10 1.8 18.4 9.4H16V18H4V9.4H1.6z' fill='${c}' stroke='#fff' stroke-width='1.3' stroke-linejoin='round'/><path d='M8.2 18v-4.6h3.6V18z' fill='#fff' opacity='.85'/>`,
+  T: c => `<path d='M10 2.2 18.8 17.6H1.2z' fill='${c}' stroke='#fff' stroke-width='1.3' stroke-linejoin='round'/><path d='M10 8.4 6.9 17.6h6.2z' fill='#fff' opacity='.85'/>`,
+  V: c => `<circle cx='10' cy='10' r='8.6' fill='${c}' stroke='#fff' stroke-width='1.3'/><path d='M10 4.4v6.4M7.2 8.2 10 11l2.8-2.8' fill='none' stroke='#fff' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/>`
+    + `<path d='M5.6 14.4h8.8' stroke='#fff' stroke-width='1.7' stroke-linecap='round'/>`,
+  D: c => `<circle cx='10' cy='10' r='8.6' fill='${c}' stroke='#fff' stroke-width='1.3'/><path d='M5 5.2h4.4A2.6 2.6 0 0 1 12 7.8v.6' fill='none' stroke='#fff' stroke-width='1.7' stroke-linecap='round'/>`
+    + `<path d='M8.6 8.4h6.8l-1.2 2H9.8z' fill='#fff'/><path d='M10 12.6V14M12 12.6V15M14 12.6V14' stroke='#fff' stroke-width='1.3' stroke-linecap='round'/>`});
+function icoX(k) { return icoAct(k === 'v' ? 'V' : k === 'h' ? 'D' : 'G', XK[k].c); }   // agua, vaciado y duchas (capas aparte)
+function icoTipo(p) { return p.t === 'c' ? icoAct('K', CUEVA) : p.t === 'r' ? icoAct('Q', REFU) : icoAct('B', color(p)); }   // barrancos, cuevas y refugios
+// TOQUE FÁCIL (v1.90): en pantallas táctiles cada icono tiene ~44 px de zona de toque (CSS ::before) y, si caen varios puntos bajo el
+// dedo, se abre el MÁS CERCANO al toque (tq). Si el toque cae en el mapa pero a menos de TQ_R px de un punto, se abre ese punto.
+const TQ_R = (() => { try { return matchMedia('(pointer: coarse)').matches ? 28 : 12; } catch (e) { return 12; } })();
+function cercano(cp, lim) {
+  if (!cp) return null; let o = null, d0 = lim;
+  map.eachLayer(l => { if (!l._latlng || !(l._p || l._x || l._y || l._eu) || !l._icon) return;
+    const d = map.latLngToContainerPoint(l._latlng).distanceTo(cp); if (d <= d0) { d0 = d; o = l; } });
+  return o; }
+function tq(m, H) { m.on('click', e => {
+  if (!e.tq && e.originalEvent) { let cp = null; try { cp = map.mouseEventToContainerPoint(e.originalEvent); } catch (x) {}
+    const o = cercano(cp, TQ_R); if (o && o !== m) { o.fire('click', {tq: 1, latlng: o.getLatLng()}); return; } }
+  H(); }); }
 const actSvg = (k, c, px) => `<svg viewBox='0 0 20 20' width='${px}' height='${px}' aria-hidden='true'>${ACT_SVG[k](c)}</svg>`;
 const ACTI = {};
 function icoAct(k, c, peq) {   // icono de actividad k con color c (peq: zona de escalada sin datos, más pequeña y clara)
@@ -480,8 +515,8 @@ function cargaY(k) {
     else if (k === 'm') j.rows.forEach((r, gi) => nuevos.push({gi, y: 'm', la: r[0], lo: r[1], id: r[2], n: r[3], gg: r[4], gr: r[5], c: r[6], dn: r[7], am: r[8], or: r[9], du: r[10], rs: r[11], lg: r[12], pr: pv[r[13]][0], cc: pv[r[13]][1], av: r[14], ma: r[15]}));
     else j.rows.forEach((r, gi) => nuevos.push({gi, y: 'r', la: r[0], lo: r[1], id: r[2], n: r[3], pl: r[4], al: r[5], fl: r[6] || '', pc: r[7], pr: pv[r[8]][0], cc: pv[r[8]][1], dup: r[9], u: r[10]}));
     const base = Y.length; Y = Y.concat(nuevos); geoAsigna(nuevos, k);   // E-114 v1.79
-    nuevos.forEach((y, i) => { const m = y.y === 'z' ? L.marker([y.la, y.lo], {icon: y.oc ? icoAct('s', '#9e9e9e', 1) : icoAct('s', YCOL[y.c]), title: y.n}) : y.y === 'b' ? L.circleMarker([y.la, y.lo], {radius: 7, color: '#fff', weight: 1.6, dashArray: '2 2', fillColor: COL[LVC[y.lv]] || COL.gris, fillOpacity: .95})
-      : L.marker([y.la, y.lo], {icon: y.y === 'm' || y.y === 'n' ? icoAct(m_k(y), YCOL[y.c]) : casaIco, title: y.n}); if (y.y === 'm' || y.y === 'n') m._k = m_k(y); m.on('click', () => abreFicha(fichaY(y), [y.la, y.lo], null)); m._y = y; YMK[base + i] = m; });
+    nuevos.forEach((y, i) => { const m = y.y === 'z' ? L.marker([y.la, y.lo], {icon: y.oc ? icoAct('s', '#9e9e9e', 1) : icoAct('s', YCOL[y.c]), title: y.n}) : y.y === 'b' ? L.marker([y.la, y.lo], {icon: icoAct('B', COL[LVC[y.lv]] || COL.gris), title: y.n})
+      : L.marker([y.la, y.lo], {icon: y.y === 'm' || y.y === 'n' ? icoAct(m_k(y), YCOL[y.c]) : casaIco, title: y.n}); if (y.y === 'm' || y.y === 'n') m._k = m_k(y); tq(m, () => abreFicha(fichaY(y), [y.la, y.lo], null)); m._y = y; YMK[base + i] = m; });
     if (k === 'n') { const s = $('licN'); if (s) s.textContent = '⛷ ' + (j.licencias || ''); estado(''); return true; }   // v1.86: ODbL aparte
     if (k === 'z') { const s = $('licZ'); if (s) s.textContent = '🧗 ' + (j.licencias || ''); const n0 = nuevos.filter(y => !y.oc).length;
       const a = $('nZ'); if (a) a.textContent = '(' + n0.toLocaleString('es-ES') + ' con datos)'; const b2 = $('nZ0'); if (b2) b2.textContent = '(' + (nuevos.length - n0).toLocaleString('es-ES') + ')';
@@ -564,7 +599,7 @@ function yeuIdx() { if (YEU.idx) return Promise.resolve(YEU.idx);
     YLIC.eu = YEU.idx.licencias || ''; return YEU.idx; }).catch(() => (YEU.pidx = null));
   return YEU.pidx; }
 function yeuMeter(nuevos) { const base = Y.length; Y = Y.concat(nuevos);
-  nuevos.forEach((y, i) => { const m = L.marker([y.la, y.lo], {icon: y.y === 'm' ? icoAct(m_k(y), YCOL[y.c]) : casaIco, title: y.n}); if (y.y === 'm') m._k = m_k(y); m.on('click', () => abreFicha(fichaY(y), [y.la, y.lo], null)); m._y = y; YMK[base + i] = m; }); }
+  nuevos.forEach((y, i) => { const m = L.marker([y.la, y.lo], {icon: y.y === 'm' ? icoAct(m_k(y), YCOL[y.c]) : casaIco, title: y.n}); if (y.y === 'm') m._k = m_k(y); tq(m, () => abreFicha(fichaY(y), [y.la, y.lo], null)); m._y = y; YMK[base + i] = m; }); }
 function yeuZona(ix, i) { const p = (ix.prov[i] || '|').split('|'); return [p[0], p[1]]; }
 function yeuClaves(ix) { const b = map.getBounds().pad(0.25), ks = [];
   for (let la = Math.floor(b.getSouth() / 2) * 2; la <= b.getNorth(); la += 2) for (let lo = Math.floor(b.getWest() / 2) * 2; lo <= b.getEast(); lo += 2) {
@@ -618,7 +653,7 @@ async function zeuCelda(k) {
   const nv = JSON.parse(t).rows.map((r, gi) => ({gi, y: 'z', eu: 1, la: r[0], lo: r[1], osm: r[2], n: r[3], zn: r[4], nv: r[5], gmin: r[6], gmax: r[7], c: r[8], es: r[9], ro: r[10], ori: r[11],
     lm: r[12], web: r[13], wp: r[14], de: r[15], ac: r[16], pr: (ZEU.pv[r[17]] || ['', ''])[0], cc: (ZEU.pv[r[17]] || ['', ''])[1], oc: r[18], mo: r[19], vias: r[20] || []}));
   const base = Y.length; Y = Y.concat(nv);
-  nv.forEach((y, i) => { const m = L.marker([y.la, y.lo], {icon: y.oc ? icoAct('s', '#9e9e9e', 1) : icoAct('s', YCOL[y.c]), title: y.n}); m.on('click', () => abreFicha(fichaY(y), [y.la, y.lo], null)); m._y = y; YMK[base + i] = m; });
+  nv.forEach((y, i) => { const m = L.marker([y.la, y.lo], {icon: y.oc ? icoAct('s', '#9e9e9e', 1) : icoAct('s', YCOL[y.c]), title: y.n}); tq(m, () => abreFicha(fichaY(y), [y.la, y.lo], null)); m._y = y; YMK[base + i] = m; });
   geoAsigna(nv, 'ze/' + k); return true; }
 async function zeuCarga() {
   if (!vals('cy').has('z') || map.getZoom() < 7) return false;
@@ -717,14 +752,13 @@ function euCeldas(b) {   // celdas del índice que tocan unos límites
 }
 function euMarca(f) {
   const [la, lo, t] = f; let m;
-  if (t === 'k' || t === 'a') m = L.marker([la, lo], {icon: ICOVAN[QCOL[euCal(f)]], title: f[3] || EUT[t]});   // furgoneta por calidad, como en España
+  if (t === 'k' || t === 'a') m = L.marker([la, lo], {icon: t === 'k' ? icoAct('T', COL[QCOL[euCal(f)]]) : ICOVAN[QCOL[euCal(f)]], title: f[3] || EUT[t]});   // furgoneta por calidad, como en España
   else if (t === 'e') m = L.marker([la, lo], {icon: icoAct('e', YCOL[5]), title: f[3] || EUT[t]});
   else if (t === 'f') m = L.marker([la, lo], {icon: icoAct('f', COL[KC[euK(f[14])]] || COL.gris), title: f[3] || EUT[t]});   // v1.89: escalera
-  else if (t === 'w') m = L.circleMarker([la, lo], {radius: XK.f.r, color: '#fff', weight: 1, fillColor: XK.f.c, fillOpacity: .95});
-  else if (t === 'v') m = L.circleMarker([la, lo], {radius: XK.v.r, color: '#fff', weight: 2, fillColor: XK.v.c, fillOpacity: .95});
-  else m = L.circleMarker([la, lo], {radius: t === 'r' || t === 'l' ? 6 : 7, color: '#0007', weight: 1,
-    fillColor: t === 'c' ? CUEVA : t === 'r' || t === 'l' ? REFU : t === 'f' ? COL[KC[euK(f[14])]] : COL.gris, fillOpacity: .95});
-  m.on('click', () => { abreFicha(fichaEU(f), [la, lo], null); try { if (window.GC && GC.activo) GC.ficha('eu-' + f[4], f[3] || EUT[t]); } catch (e) {} });
+  else if (t === 'w') m = L.marker([la, lo], {icon: icoX('f'), title: f[3] || EUT[t]});
+  else if (t === 'v') m = L.marker([la, lo], {icon: icoX('v'), title: f[3] || EUT[t]});
+  else m = L.marker([la, lo], {icon: t === 'c' ? icoAct('K', CUEVA) : t === 'r' || t === 'l' ? icoAct('Q', REFU) : icoAct('B', COL.gris), title: f[3] || EUT[t]});
+  m._eu = f; tq(m, () => { abreFicha(fichaEU(f), [la, lo], null); try { if (window.GC && GC.activo) GC.ficha('eu-' + f[4], f[3] || EUT[t]); } catch (e) {} });
   return m;
 }
 // Cada celda va en dos archivos: eu/c/ (actividades, refugios, pernocta, vaciado y esquí) y eu/a/ (agua potable, solo si «💧 Agua» está encendida).
@@ -1307,6 +1341,8 @@ window.sigPernocta = () => { if (!PMK) return; const ll = PMK.getLatLng(); quita
   else d = Math.round(map.distance([cerca.la, cerca.lo], ll));
   formPernocta(ll, cerca, d); };
 map.on('click', e => { if (PMK) PMK.setLatLng(e.latlng); });
+// E-114 v1.90 (orden de Rafael 20:23): si el toque cae en el mapa pero cerca de un punto (≤ 28 px en el móvil), se abre ese punto.
+map.on('click', e => { if (pick || MARCANDO || PMK) return; const o = cercano(e.containerPoint, TQ_R); if (o) o.fire('click', {tq: 1, latlng: o.getLatLng()}); });
 $('marcaX').addEventListener('click', () => { quitaPmk(); PCORR = null; });
 $('btnPropP').onclick = () => iniciaPernocta(null, null);
 window.corrigePernocta = id => { const p = P.find(x => x.id === id); if (p) iniciaPernocta([p.la, p.lo], p); };
@@ -1362,7 +1398,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v1.89', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v1.90', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
@@ -1566,6 +1602,13 @@ async function comparte(titulo, texto, url) {
   const ok = await copia(texto + '\n' + url);
   aviso(ok ? 'Enlace copiado' : 'Copia este enlace: ' + url, ok ? 2600 : 9000);
 }
+// E-114 v1.90 (orden de Rafael 19:14): botón redondo de INSTALAR junto a «Compartir»; usa beforeinstallprompt si existe y, si no,
+// abre la hoja «Guardar el mapa» con los pasos de cada móvil; se oculta cuando el mapa ya se abre como app instalada.
+const enApp = () => { try { return matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: minimal-ui)').matches || navigator.standalone === true; } catch (e) { return false; } };
+function pintaInst() { const b = $('btnInst'); if (b) b.hidden = enApp(); }
+$('btnInst').onclick = async () => { gEvento('boton-instalar'); const pr = promptInst; if (!pr) { abreGuardar(); return; }
+  promptInst = null; try { pr.prompt(); const r = await pr.userChoice; gEvento(r && r.outcome === 'accepted' ? 'acepta' : 'rechaza'); if (r && r.outcome === 'accepted') guardado(); } catch (e) {} pintaInst(); };
+addEventListener('appinstalled', pintaInst); pintaInst();
 $('btnShare').onclick = () => { try { window.GC && GC.compartir('mapa'); } catch (e) {} comparte('Mapa de actividades', INVITA, MAPA_URL); };
 function datosFicha() {
   if (FICHA && FICHA_LL && FICHA.la === FICHA_LL[0] && FICHA.lo === FICHA_LL[1]) {
@@ -1615,6 +1658,9 @@ function actSync() {
   [['z', A.has('s')], ['m', A.size > 0]].forEach(([v, on]) => { const e = document.querySelector('#yInt .cy[value=' + v + ']'); if (e && e.checked !== on) { e.checked = on; e.dispatchEvent(new Event('change')); } });
 }
 document.querySelectorAll('.act').forEach(e => e.addEventListener('change', actSync));
+if ($('leyIco2')) $('leyIco2').innerHTML = [['B', COL.azul, 'barranco (descensor en ocho)'], ['K', CUEVA, 'cueva (casco con frontal)'], ['Q', REFU, 'refugio'],
+  ['T', COL.verde, 'camping'], ['G', XK.f.c, 'agua (grifo)'], ['V', XK.v.c, 'vaciado'], ['D', XK.h.c, 'ducha']]
+  .map(([k, c, t]) => '<span style="white-space:nowrap">' + actSvg(k, c, 16) + ' ' + t + '</span>').join(' · ');   // v1.90
 if ($('leyIco')) $('leyIco').innerHTML = [['s', 'escalada (mosquetón)'], ['e', 'esquí de travesía'], ['r', 'raquetas'], ['a', 'alpinismo (crampón)'], ['c', 'crestas'], ['h', 'hielo y mixto'], ['f', 'vía ferrata (escalera)']]
   .map(([k, t]) => '<span style="white-space:nowrap">' + actSvg(k, '#2f6fd0', 16) + ' ' + t + '</span>').join(' · ');
 function selMigra(c) {   // selección guardada por la v1.88 (casillas internas) → casillas de actividad
