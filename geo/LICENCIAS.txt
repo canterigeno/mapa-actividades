@@ -1,0 +1,53 @@
+Mapa de actividades — índices de país, región y municipio (geo/), v1.79 (2026-12-03)
+Cada punto del mapa lleva el país, la región/provincia y el municipio en el que cae, calculados sin conexión a partir de sus coordenadas.
+Países y regiones: Natural Earth 1:10m Admin 0 y Admin 1 (dominio público, https://www.naturalearthdata.com).
+Provincias de España: las de la tabla del mapa, corregidas con los límites municipales del IGN cuando la comunidad no coincide.
+Municipios (o la unidad local más fina publicada): geoBoundaries gbOpen (https://www.geoboundaries.org, Runfola et al. 2020), con la
+licencia y la fuente de cada país que se listan abajo. Las asignaciones de municipio de Austria, Chequia, Polonia, Ucrania, Croacia,
+Kosovo y Chipre derivan de datos CC BY-SA y se ofrecen con la misma licencia (CC BY-SA). En Alemania, Reino Unido e Irlanda el nivel
+más fino disponible es el distrito.
+
+ALB ADM3 (373 unidades): Open Data Commons Open Database License 1.0 — OpenStreetMap, Wambacher — Open Data Commons Open Database License 1.0 https://www.openstreetmap.org/copyright
+AND ADM1 (7 unidades): Public Domain — geoBoundaries, Wikimedia Commons —  https://commons.wikimedia.org/wiki/File:0_Andorra_parishes_all.svg
+AUT ADM4 (7846 unidades): Creative Commons Attribution-ShareAlike 2.0 — Federal Office for Metrology and Survey, Austria, Bundesministerium Digitaliserung und Wirtschaftsstandort — nan https://twitter.com/WMgeoLab/status/1253487894313959424
+BEL ADM4 (589 unidades): Creative Commons Attribution 4.0 International (CC BY 4.0) — Namur Capitale, Statistics Belgium — Creative Commons Attribution 4.0 International (CC BY 4.0) https://data.namur.be/pages/licence/
+BGR ADM2 (265 unidades): Public Domain — geoBoundaries, Wikimedia —  https://commons.wikimedia.org/wiki/File:Bulgaria_municipalities.svg
+BIH ADM3 (142 unidades): Public Domain — Wikimedia Commons —  https://commons.wikimedia.org/wiki/File:BiH_municipality_location_Mostar.svg
+BLR ADM2 (118 unidades): Creative Commons Attribution 3.0 License — geoBoundaries, CIESIN —  https://creativecommons.org/licenses/by/3.0/
+CHE ADM3 (2286 unidades): Federal Office of Topography swisstopo License — Federal Office of Topography swisstopo —  https://www.swisstopo.admin.ch/en/home/meta/conditions/geodata/ogd.html
+CYP ADM2 (610 unidades): Creative Commons Attribution-ShareAlike 3.0 Unported — Wikipedia, Cyprus Department of Land Registry and Geometry — nan https://commons.wikimedia.org/wiki/File:Population_map_of_Cyprus.jpg
+CZE ADM4 (13090 unidades): Creative Commons Attribution-ShareAlike 2.0 — OpenStreetMap, Wambacher —  https://www.openstreetmap.org/copyright
+DEU ADM3 (428 unidades): Data license Germany - Attribution - Version 2.0 — Federal Agency for Cartography and Geodesy —  https://www.govdata.de/dl-de/by-2-0
+DNK ADM2 (98 unidades): Public Domain — geoBoundaries, Wikimedia Commons —  https://commons.wikimedia.org/wiki/File:Map_DK.svg
+ESP ADM3 (8205 unidades): Creative Commons Attribution 4.0 International (CC BY 4.0) — Open Data ESRI, IGN Central Registry of Cartography Area — Found on the Instituto Geográfico Nacional website from ESRI https://www.ign.es/web/ign/portal/politica-datos
+EST ADM3 (4713 unidades): Open Data Commons Open Database License 1.0 — OpenStreetMap, OSM Boundaries —  https://www.openstreetmap.org/copyright
+FIN ADM3 (312 unidades): Open Data Commons Open Database License 1.0 — OpenStreetMap, Wambacher — Open Data Commons Open Database License 1.0 https://www.openstreetmap.org/copyright
+FRA ADM5 (35010 unidades): Open Data Commons Attribution License 1.0 — Republic of France, Regulatory Authority for Electronic Communications, Posts and Press Distribution (ARCEP) —  https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Licence_Ouverte.pdf
+GBR ADM3 (216 unidades): Open Government Licence v3.0 — Office for National Statistics —  https://www.ons.gov.uk/methodology/geography/licences
+GRC ADM3 (326 unidades): CC0 1.0 Universal (CC0 1.0) Public Domain Dedication — geoBoundaries, Wikimedia Commons — source 2 and 3-Creative Commons Attribution 3.0 License https://commons.wikimedia.org/wiki/File:Kallikratis_dioikisi.png
+HRV ADM2 (560 unidades): Creative Commons Attribution-ShareAlike 2.0 — Open Street Map, geoBoundaries —  https://www.openstreetmap.org/copyright
+HUN ADM3 (3357 unidades): Open Data Commons Open Database License 1.0 — OpenStreetMap, Wambacher — Open Data Commons Open Database License 1.0 https://www.openstreetmap.org/copyright
+IRL ADM4 (166 unidades): Creative Commons Attribution 4.0 International (CC BY 4.0) — Tailte Éireann —  https://data-osi.opendata.arcgis.com/datasets/osi::local-electoral-areas-national-statutory-boundaries-2019/about
+ISL ADM2 (74 unidades): Creative Commons Attribution 4.0 International (CC BY 4.0) — National Land Survey of Iceland —  https://gatt.lmi.is/geonetwork/srv/eng/catalog.search#/metadata/%7B7CF6A33E-2588-42A8-A483-0B6F729B528A%7D
+ITA ADM4 (7901 unidades): Creative Commons Attribution 3.0 License — ISTAT, National Institute of Statistics — nan https://www.istat.it/it/note-legali
+LIE ADM1 (11 unidades): Open Data Commons Open Database License 1.0 — OpenStreetMap, Wambacher — Open Data Commons Open Database License 1.0 https://www.openstreetmap.org/copyright
+LTU ADM3 (543 unidades): Public Domain — digitized from https://commons.wikimedia.org/wiki/File:Vilniaus_seniunijos_numeracija.png, — Photo is public domain; shapefile digitized from photo Vilniaus_seniunijos_numeracija.png https://commons.wikimedia.org/wiki/File:Vilniaus_seniunijos_numeracija.png
+LUX ADM3 (102 unidades): Public Domain — Le Gouvernement du Grande Duche de Luxembourg — Public Domain https://data.public.lu/en/datasets/limites-administratives-du-grand-duche-de-luxembourg/
+LVA ADM2 (589 unidades): Creative Commons Attribution 4.0 International (CC BY 4.0) — Valsts zemes dienests —  https://data.gov.lv/dati/lv/dataset/administrativo-teritoriju-karte/resource/85aab9e3-a65a-42c0-ab8f-be249f96c58d
+MCO ADM2 (9 unidades): Open Data Commons Open Database License 1.0 — OpenStreetMap, Wambacher — Open Data Commons Open Database License 1.0 https://www.openstreetmap.org/copyright
+MDA ADM1 (37 unidades): Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO) — UNHCR, OCHA FISS —  https://data.humdata.org/dataset/moldova-administrative-level-0-1-boundaries
+MKD ADM2 (84 unidades): Creative Commons Attribution 4.0 International (CC BY 4.0) — EuroGeographics, Regional IM Working Group - Europe — Noted in metadata tab https://data.humdata.org/dataset/fyrom-administrative-levels-1-4-from-eurogeographics-and-ntes
+MLT ADM1 (68 unidades): Public Domain — geoBoundaries, d-maps.com — Obtained email clarification for public domain license (see License PNG). https://d-maps.com/conditions.php?lang=en
+MNE ADM1 (23 unidades): Open Data Commons Open Database License 1.0 — OpenStreetMap, Wambacher — Open Data Commons Open Database License 1.0 https://www.openstreetmap.org/copyright
+NLD ADM2 (344 unidades): CC0 1.0 Universal (CC0 1.0) Public Domain Dedication — National Georegister —  https://nationaalgeoregister.nl/geonetwork/srv/dut/catalog.search#/metadata/208bc283-7c66-4ce7-8ad3-1cf3e8933fb5?tab=general
+NOR ADM2 (363 unidades): CC0 1.0 Universal (CC0 1.0) Public Domain Dedication — 2021 —  https://kartkatalog.geonorge.no/metadata/norske-fylker-og-kommuner-illustrasjonsdata-2021-klippet-etter-kyst/f08fca3c-33ee-49b9-be9f-028ebba5e460
+POL ADM3 (2478 unidades): Creative Commons Attribution-ShareAlike 2.0 — OpenStreetMap, Wambacher —  https://www.openstreetmap.org/copyright
+PRT ADM3 (2905 unidades): CC0 1.0 Universal (CC0 1.0) Public Domain Dedication — geoBoundaries, DG Territory —  https://snig.dgterritorio.gov.pt/rndg/srv/por/catalog.search#/metadata/5e3debf1-6cde-4ff2-8301-a86799231909
+ROU ADM2 (3235 unidades): Creative Commons Attribution 4.0 International (CC BY 4.0) — Agentia Nationala de Cadastru si Publicitate Imobiliara — License on source page. Additional information in linked PDF. https://data.gov.ro/pages/licence
+SMR ADM1 (9 unidades): Open Data Commons Open Database License 1.0 — OpenStreetMap, Wambacher — Open Data Commons Open Database License 1.0 https://www.openstreetmap.org/copyright
+SRB ADM2 (145 unidades): Open Data Commons Open Database License 1.0 — OpenStreetMap, Wambacher — Open Data Commons Open Database License 1.0 https://www.openstreetmap.org/copyright
+SVK ADM4 (3577 unidades): Open Data Commons Open Database License 1.0 — OpenStreetMap, Wambacher — Open Data Commons Open Database License 1.0 https://www.openstreetmap.org/copyright
+SVN ADM2 (213 unidades): Open Data Commons Open Database License 1.0 — OpenStreetMap, Wambacher — Open Data Commons Open Database License 1.0 https://www.openstreetmap.org/copyright
+SWE ADM3 (2652 unidades): Public Domain — Lantmateriet, Statistics Sweden — Public Domain https://www.lantmateriet.se/sv/Kartor-och-geografisk-information/oppna-data/?faq=d3f4
+UKR ADM3 (10375 unidades): Creative Commons Attribution-ShareAlike 2.0 — Open Street Map —  https://www.openstreetmap.org/copyright
+XKX ADM2 (38 unidades): Creative Commons Attribution-ShareAlike 2.0 — OpenStreetMap, Wambacher —  https://www.openstreetmap.org/copyright

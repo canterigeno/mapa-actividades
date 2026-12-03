@@ -1,4 +1,5 @@
-// Mapa de actividades v1.78 (2026-12-02, E-114: cuevas del catálogo oficial «Cuevas y cavidades de La Rioja» —IDErioja, CC BY 4.0, datos del Grupo Espeleológico Cameros; solo > 100 m de recorrido o > 50 m de desnivel, sin turísticas, minas ni galerías artificiales— en la tabla de España (datos.json v46), con su croquis oficial; botón «IDErioja» en los enlaces).
+// Mapa de actividades v1.79 (2026-12-03, E-114, orden de Rafael 2026-12-02 17:01: FILTRO POR PAÍS → PROVINCIA / REGIÓN → MUNICIPIO para todas las capas —España y fuera de España—, con búsqueda de municipio y contador; índices geo/ calculados sin conexión con Natural Earth y geoBoundaries; el municipio sale también en la ficha).
+// Antes v1.78 (2026-12-02, E-114: cuevas del catálogo oficial «Cuevas y cavidades de La Rioja» —IDErioja, CC BY 4.0, datos del Grupo Espeleológico Cameros; solo > 100 m de recorrido o > 50 m de desnivel, sin turísticas, minas ni galerías artificiales— en la tabla de España (datos.json v46), con su croquis oficial; botón «IDErioja» en los enlaces).
 // Antes v1.77 (2026-12-02, E-114: cuevas del catastro de la Regione Autonoma della Sardegna —SIRA, CC BY 4.0, datos de la Federazione Speleologica Sarda; solo las de más de 100 m en planta según el dibujo oficial, sin turísticas— en la capa normal de cuevas de fuera de España; las de OSM repetidas a < 150 m, quitadas).
 // Antes v1.76 (2026-12-02, E-114: cuevas del «Catasto cavità naturali» de la Regione Emilia-Romagna —WFS oficial, CC BY 4.0, solo > 100 m de desarrollo o > 50 m de desnivel, sin destruidas, ocluidas ni las turísticas Onferno y Tanaccia; una fila por cueva— en la capa normal de cuevas de fuera de España; las de OSM repetidas a < 150 m, quitadas).
 // Antes v1.75 (2026-12-02, E-114: cuevas del catastro de la Regione del Veneto —«Grotte. PTRC 2020», WFS oficial, IODL 2.0, solo > 100 m de desarrollo o > 50 m de desnivel, sin la turística Cogol dei Siori— en la capa normal de cuevas de fuera de España; las de OSM repetidas a < 150 m, quitadas).
@@ -82,7 +83,7 @@ function normal(o) {
   pt = pt.startsWith('camp') ? 'cam' : pt.startsWith('área') || pt.startsWith('area') || pt === 'ac' ? 'ac' : pt ? 'nat' : '';
   pg = pg.startsWith('no') || pg === 'g' ? 'g' : pg.startsWith('sí') || pg.startsWith('si') || pg === 'p' ? 'p' : '?';
   let lv = String(o.lv || o.dificultad_fuente || '').trim().toUpperCase();
-  return {id:o.id, t, n:o.nombre || '', z:o.zona || '', la:num(o.lat), lo:num(o.lon), pla:num(o.plat), plo:num(o.plon), lv,
+  return {id:o.id, gi:o._gi, t, n:o.nombre || '', z:o.zona || '', la:num(o.lat), lo:num(o.lon), pla:num(o.plat), plo:num(o.plon), lv,
     V:num(o.V), A:num(o.A), C:o.C || '', K:String(o.K || '').toUpperCase(), ta:num(o.ta), td:num(o.td), tr:num(o.tr),
     comb:String(o.comb || '').toLowerCase(), restr:o.restr || '', ep:o.epoca || '', pt, pg, de:o.desc || '', url:o.url || '', cau:o.caudal || '', fu:o.fuente || '', pr:o.prov || '', cc:o.ccaa || '', pn:o.pnota || '', pf:o.pfu || '', est, ek,
     ps: num(o.ps_lat) != null ? {la: num(o.ps_lat), lo: num(o.ps_lon), fu: o.ps_fu || ''} : null,
@@ -112,7 +113,7 @@ async function cargar() {
   try { const r = await fetch(DATOS_URL, {cache: 'no-cache'}); if (!r.ok) throw new Error(r.status); txt = await r.clone().text(); if ('caches' in window) caches.open('datos-v1').then(c => c.put(DATOS_URL, r)).catch(() => {}); }
   catch (e) { const c = await caches.match(DATOS_URL, {ignoreSearch: false}).catch(() => null) || await caches.match(new URL(DATOS_URL, location.href).href).catch(() => null); if (!c) { $('fuente').innerHTML = '<small>No se han podido cargar los datos (sin cobertura y sin copia guardada).</small>'; return; } txt = await c.text(); desdeCache = true; }
   let filas, info = {};
-  if (txt.trim().startsWith('{')) { const j = JSON.parse(txt); info = j; filas = j.rows.map(r => Object.fromEntries(j.cols.map((k, i) => [k, r[i]]))); }
+  if (txt.trim().startsWith('{')) { const j = JSON.parse(txt); info = j; filas = j.rows.map((r, gi) => Object.assign(Object.fromEntries(j.cols.map((k, i) => [k, r[i]])), {_gi: gi})); }
   else filas = parseCSV(txt);
   P = filas.filter(o => !o.oculto).map(normal).filter(p => p.la != null && p.lo != null);   // E-064: los ocultados por la actualización mensual (con motivo) no se pintan
   const n = {b:0,f:0,c:0,p:0,r:0}; P.forEach(p => n[p.t] = (n[p.t] || 0) + 1); NSI = P.filter(p => p.si).length;   // E-114a
@@ -126,21 +127,83 @@ async function cargar() {
   aplicaMios(); rellenaCC(); construir(); indiceBusca(); aplicar();   // E-094: índice del buscador
   abreDesdeEnlace();   // E-096: ?id= o ?ll= del enlace compartido
 }
-// ---------- desplegables de comunidad/país y provincia ----------
+// ---------- E-114 (v1.79, orden de Rafael 2026-12-02 17:01): FILTRO POR PAÍS → PROVINCIA / REGIÓN → MUNICIPIO ----------
+// geo/lugares-admin.json: países [iso, nombre, n], regiones [país, nombre, n, celdas de 1°], municipios [región, nombre, n].
+// geo/<capa>.json (T = tabla de España en el orden de datos.json, X, m, r, b, er) y geo/a|c|em/<celda>.json: {"i": [...]}, un entero por fila
+// en el mismo orden: >= 0 municipio; < 0 región = -(i+1). Calculado sin conexión (Natural Earth, dominio público; geoBoundaries gbOpen, ver
+// geo/LICENCIAS.txt). Se baja al arrancar (≈0,5 MB comprimido) y queda guardado para usar sin cobertura; las capas, con cada capa o celda.
+const GEO_DIR = 'geo/', GEO_MAXC = 60, GEO = {L: null, idx: {}, pidx: {}, regP: [], munR: [], fit: false, celdas: null, csig: ''};
+let GS = null;   // selección: null (todo) o {ip, ir, im} (índices; -1 = cualquiera)
+function geoIdx(n) {   // baja una vez el índice de una capa o celda; null si no hay (sin cobertura y sin copia)
+  if (GEO.idx[n]) return Promise.resolve(GEO.idx[n]);
+  if (!GEO.pidx[n]) GEO.pidx[n] = leeY(GEO_DIR + n + '.json').then(t => { GEO.pidx[n] = null; if (!t) return null; return (GEO.idx[n] = JSON.parse(t).i); }).catch(() => (GEO.pidx[n] = null));
+  return GEO.pidx[n];
+}
+function geoAsigna(lista, n) { geoIdx(n).then(i => { if (!i) return; lista.forEach(o => { o.g = i[o.gi]; }); if (GS) aplicar(); }); }
+const geoReg = g => g == null ? -1 : g >= 0 ? GEO.munR[g] : -g - 1;
+function geoOk(g) { if (!GS) return true; if (g == null) return false;
+  if (GS.im >= 0) return g === GS.im; const r = geoReg(g); if (GS.ir >= 0) return r === GS.ir; return GEO.regP[r] === GS.ip; }
+const geoSig = () => GS ? [GS.ip, GS.ir, GS.im].join(',') : '';
+function geoTexto(g) { if (g == null || !GEO.L) return ''; const R = GEO.L.regiones[geoReg(g)], Pa = R && GEO.L.paises[R[0]];
+  return [g >= 0 ? GEO.L.municipios[g][1] : '', R ? R[1] : '', Pa ? Pa[1] : ''].filter(Boolean).join(', '); }
+function geoCeldas() {   // celdas de 1° de lo elegido (para bajar solo eso fuera de España)
+  const s = geoSig(); if (GEO.csig === s) return GEO.celdas;
+  const ir = GS.im >= 0 ? GEO.munR[GS.im] : GS.ir, c = new Set();
+  GEO.L.regiones.forEach((r, i) => { if (ir >= 0 ? i === ir : r[0] === GS.ip) r[3].forEach(k => c.add(k)); });
+  GEO.csig = s; GEO.celdas = c; return c; }
+function geoP() { const T = GEO.idx.T; if (T) P.forEach(p => { if (p.gi != null) p.g = T[p.gi]; }); }
+const geoN = n => n.toLocaleString('es-ES');
+function geoRellena() {
+  const L0 = GEO.L, ip = $('cc').value, ir = $('pr').value, im = $('mu').value, qm = fold($('muq').value.trim());
+  const ps = L0.paises.map((p, i) => [p, i]).filter(([p]) => p[0] && p[2]).sort((a, b) => (b[0][0] === 'ESP') - (a[0][0] === 'ESP') || ord(a[0][1], b[0][1]));
+  $('cc').innerHTML = '<option value="">Todos</option>' + ps.map(([p, i]) => `<option value="${i}">${esc(p[1])} (${geoN(p[2])})</option>`).join(''); $('cc').value = ip;
+  const rs = L0.regiones.map((r, i) => [r, i]).filter(([r]) => r[2] && r[1] && (ip === '' || r[0] === +ip)).sort((a, b) => ord(a[0][1], b[0][1]));
+  $('pr').innerHTML = '<option value="">Todas</option>' + rs.map(([r, i]) => `<option value="${i}">${esc(r[1])}${ip === '' ? ' · ' + esc(L0.paises[r[0]][1]) : ''} (${geoN(r[2])})</option>`).join(''); $('pr').value = ir;
+  let ms = [];   // municipios: los de la región elegida; sin región, los que coinciden con lo escrito (3 letras o más)
+  if (ir !== '' || qm.length >= 3) { ms = L0.municipios.map((m, i) => [m, i]).filter(([m, i]) => m[2] && (ir !== '' ? m[0] === +ir : (ip === '' || GEO.regP[m[0]] === +ip)) && (!qm || fold(m[1]).includes(qm)) || String(i) === im);
+    ms.sort((a, b) => ord(a[0][1], b[0][1])); }
+  const lim = 400, mas = ms.length > lim; if (mas) ms = ms.slice(0, lim);
+  $('mu').innerHTML = `<option value="">${ir === '' && qm.length < 3 ? 'Elige provincia o escribe 3 letras' : 'Todos'}</option>` +
+    ms.map(([m, i]) => `<option value="${i}">${esc(m[1])}${ir === '' ? ' · ' + esc(L0.regiones[m[0]][1]) : ''} (${geoN(m[2])})</option>`).join('') + (mas ? '<option disabled>… escribe más letras para ver el resto</option>' : '');
+  $('mu').value = im;
+}
+function geoLee() { const a = $('cc').value, b = $('pr').value, c = $('mu').value;
+  GS = a === '' && b === '' && c === '' ? null : {ip: a === '' ? -1 : +a, ir: b === '' ? -1 : +b, im: c === '' ? -1 : +c}; }
+function geoEncuadra() {   // país o región: a sus celdas; municipio: a sus puntos cuando estén pintados
+  if (!GS) return; GEO.fit = false;
+  if (GS.im >= 0) { GEO.fit = true; setTimeout(geoEncuadraFin, 300); return; }
+  const c = [...geoCeldas()].map(k => k.split('_').map(Number)); if (!c.length) return;
+  const la = c.map(x => x[0]), lo = c.map(x => x[1]);
+  map.fitBounds([[Math.min(...la), Math.min(...lo)], [Math.max(...la) + 1, Math.max(...lo) + 1]], {padding: [10, 10], maxZoom: 11});
+}
+function geoEncuadraFin() { if (!GEO.fit) return; let b = null;   // fuera de España solo cuenta si ya se ha pintado lo elegido
+  [cl, clA, clS, clM, clR, clB].concat(EUSIG.startsWith('G' + geoSig() + '|') ? [clEU, clEUa, clEUs] : []).forEach(g => { const x = g.getLayers().length ? g.getBounds() : null; if (x && x.isValid()) b = b ? b.extend(x) : L.latLngBounds(x.getSouthWest(), x.getNorthEast()); });
+  if (b) { GEO.fit = false; map.fitBounds(b, {padding: [30, 30], maxZoom: 13}); } }
+$('cc').addEventListener('change', () => { $('pr').value = ''; $('mu').value = ''; $('muq').value = ''; geoRellena(); geoLee(); geoEncuadra(); });
+$('pr').addEventListener('change', () => { const ir = $('pr').value; if (ir !== '' && $('cc').value === '') $('cc').value = String(GEO.regP[+ir]);
+  $('mu').value = ''; $('muq').value = ''; geoRellena(); geoLee(); geoEncuadra(); });
+$('mu').addEventListener('change', () => { const im = $('mu').value; if (im !== '') { const ir = GEO.munR[+im]; $('cc').value = String(GEO.regP[ir]); geoRellena(); $('pr').value = String(ir); geoRellena(); $('mu').value = im; }
+  geoLee(); geoEncuadra(); });
+$('muq').addEventListener('input', e => { e.stopPropagation(); if (GEO.L) geoRellena(); });
+$('geoX').addEventListener('click', () => { $('cc').value = $('pr').value = $('mu').value = $('muq').value = ''; geoRellena(); geoLee(); aplicar(); });
+async function geoInicio() {
+  const t = await leeY(GEO_DIR + 'lugares-admin.json');
+  if (!t) { $('cc').title = 'Sin cobertura y sin copia guardada: el filtro por país aún no está disponible.'; return; }
+  GEO.L = JSON.parse(t); GEO.regP = GEO.L.regiones.map(r => r[0]); GEO.munR = GEO.L.municipios.map(m => m[0]); geoRellena();
+  if (await geoIdx('T')) { geoP(); if (GS) aplicar(); }
+}
+function rellenaCC() { geoP(); }   // los desplegables ya no salen de la tabla: los rellena geoInicio()
 const ord = (x, y) => x.localeCompare(y, 'es');
-function opciones(el, lista, cuenta) { const v = el.value; el.innerHTML = '<option value="">Todas</option>' + lista.map(x => `<option value="${esc(x)}">${esc(x)} (${cuenta[x]})</option>`).join(''); el.value = lista.includes(v) ? v : ''; }
-function rellenaCC() { const n = {}; P.forEach(p => { if (p.cc) n[p.cc] = (n[p.cc] || 0) + 1; }); opciones($('cc'), Object.keys(n).sort(ord), n); rellenaPR(); }
-function rellenaPR() { const c = $('cc').value, n = {}; P.forEach(p => { if (p.pr && (!c || p.cc === c)) n[p.pr] = (n[p.pr] || 0) + 1; }); opciones($('pr'), Object.keys(n).sort(ord), n); }
-$('cc').addEventListener('change', rellenaPR);
 function encuadra() { setTimeout(() => { const b = cl.getBounds(); if (b.isValid()) map.fitBounds(b, {padding: [20, 20], maxZoom: 12}); }, 0); }
-$('cc').addEventListener('change', encuadra); $('pr').addEventListener('change', encuadra);
+geoInicio().catch(e => console.warn('GEO', e));
+
 
 // ---------- marcadores y ficha ----------
 let MK = [];
 function color(p) { if (p.t === 'r') return REFU; if (p.t === 'p') return PCOL[p.pt] || PCOL.nat; if (p.t === 'c') return CUEVA; if (p.t === 'f') return COL[KC[p.K] || 'gris']; return COL[LVC[p.lv]] || COL.gris; }
 function ficha(p) {
   const min = v => v == null ? null : v === 0 ? 'inmediato' : v + ' min';
-  const R = [['Zona', p.z], p.pr && !String(p.z).includes(p.pr) ? ['Provincia', p.pr + (p.cc ? ' (' + p.cc + ')' : '')] : null,
+  const R = [['Zona', p.z], p.g != null && GEO.L ? ['Municipio', geoTexto(p.g)] : null, p.pr && !String(p.z).includes(p.pr) ? ['Provincia', p.pr + (p.cc ? ' (' + p.cc + ')' : '')] : null,
     p.t === 'b' ? ['Compromiso / dificultad', p.lv] : null,
     p.t === 'b' && (p.V != null || p.A != null) ? ['Graduación', `V${p.V ?? '?'} A${p.A ?? '?'} ${p.C}`] : null,
     p.t === 'f' ? ['K', p.K || 'sin dato'] : null,
@@ -299,12 +362,12 @@ function cargaCapas() {
     catch (e) { const c = await caches.match(CAPAS_URL).catch(() => null) || await caches.match(new URL(CAPAS_URL, location.href).href).catch(() => null);
       if (!c) { estado('No se han podido cargar el agua y los servicios (sin cobertura y sin copia guardada).'); XCARGA = null; return false; } txt = await c.text(); }
     const j = JSON.parse(txt), pv = j.prov.map(s => s.split('|'));
-    X = j.rows.map(r => ({la: r[0], lo: r[1], k: r[2], n: r[3] || '', osm: r[4], fl: r[5] || '', pg: r[6] || '', pr: pv[r[7]][0], cc: pv[r[7]][1]}));
+    X = j.rows.map((r, gi) => ({gi, la: r[0], lo: r[1], k: r[2], n: r[3] || '', osm: r[4], fl: r[5] || '', pg: r[6] || '', pr: pv[r[7]][0], cc: pv[r[7]][1]}));
     XMK = X.map(x => { const s = XK[x.k], m = L.circleMarker([x.la, x.lo], {radius: s.r, color: '#fff', weight: x.k === 'v' ? 2 : 1, fillColor: s.c, fillOpacity: .95});
       m.on('click', () => abreFicha(fichaX(x), [x.la, x.lo], null)); m._x = x; return m; });
     const n = {}; X.forEach(x => n[x.k] = (n[x.k] || 0) + 1);
     document.querySelectorAll('.xk').forEach(e => { const s = e.parentNode.querySelector('.n'); if (s) s.textContent = '(' + (n[e.value] || 0).toLocaleString('es-ES') + ')'; });
-    $('licX').textContent = j.licencias || ''; estado(''); return true;
+    $('licX').textContent = j.licencias || ''; geoAsigna(X, 'X'); estado(''); return true;
   })();
   return XCARGA;
 }
@@ -364,11 +427,11 @@ function cargaY(k) {
     const txt = await leeY(YURL[k]);
     if (!txt) { estado('No se ha podido cargar la capa (sin cobertura y sin copia guardada).'); YCARGA[k] = null; return false; }
     const j = JSON.parse(txt), pv = (j.prov || []).map(s => s.split('|')), nuevos = [];
-    if (k === 'b') j.rows.forEach(r => nuevos.push({y: 'b', la: r[0], lo: r[1], id: r[2], n: r[3], V: r[4], A: r[5], lv: r[6] || '', ta: r[7], td: r[8], tr: r[9], rm: r[10], val: r[11], ult: r[12], ni: r[13],
+    if (k === 'b') j.rows.forEach((r, gi) => nuevos.push({gi, y: 'b', la: r[0], lo: r[1], id: r[2], n: r[3], V: r[4], A: r[5], lv: r[6] || '', ta: r[7], td: r[8], tr: r[9], rm: r[10], val: r[11], ult: r[12], ni: r[13],
       pa: r[14], cc: PAISN[r[14]] || r[14], pr: r[15] || '', ps: r[16], pi: r[17], ini: r[18], fin: r[19]}));   // E-114b
-    else if (k === 'm') j.rows.forEach(r => nuevos.push({y: 'm', la: r[0], lo: r[1], id: r[2], n: r[3], g: r[4], gr: r[5], c: r[6], dn: r[7], am: r[8], or: r[9], du: r[10], rs: r[11], lg: r[12], pr: pv[r[13]][0], cc: pv[r[13]][1], av: r[14], ma: r[15]}));
-    else j.rows.forEach(r => nuevos.push({y: 'r', la: r[0], lo: r[1], id: r[2], n: r[3], pl: r[4], al: r[5], fl: r[6] || '', pc: r[7], pr: pv[r[8]][0], cc: pv[r[8]][1], dup: r[9], u: r[10]}));
-    const base = Y.length; Y = Y.concat(nuevos);
+    else if (k === 'm') j.rows.forEach((r, gi) => nuevos.push({gi, y: 'm', la: r[0], lo: r[1], id: r[2], n: r[3], g: r[4], gr: r[5], c: r[6], dn: r[7], am: r[8], or: r[9], du: r[10], rs: r[11], lg: r[12], pr: pv[r[13]][0], cc: pv[r[13]][1], av: r[14], ma: r[15]}));
+    else j.rows.forEach((r, gi) => nuevos.push({gi, y: 'r', la: r[0], lo: r[1], id: r[2], n: r[3], pl: r[4], al: r[5], fl: r[6] || '', pc: r[7], pr: pv[r[8]][0], cc: pv[r[8]][1], dup: r[9], u: r[10]}));
+    const base = Y.length; Y = Y.concat(nuevos); geoAsigna(nuevos, k);   // E-114 v1.79
     nuevos.forEach((y, i) => { const m = y.y === 'b' ? L.circleMarker([y.la, y.lo], {radius: 7, color: '#fff', weight: 1.6, dashArray: '2 2', fillColor: COL[LVC[y.lv]] || COL.gris, fillOpacity: .95})
       : L.marker([y.la, y.lo], {icon: y.y === 'm' ? YICO[y.c] : casaIco, title: y.n}); m.on('click', () => abreFicha(fichaY(y), [y.la, y.lo], null)); m._y = y; YMK[base + i] = m; });
     YLIC[k] = j.licencias || ''; $('licY').innerHTML = Object.values(YLIC).map(esc).join('<br>') + ' · <a href="cc-by-sa/LICENCIA.html" target="_blank" rel="noopener">Licencia de las capas CC BY-SA</a>'
@@ -435,12 +498,12 @@ function yeuClaves(ix) { const b = map.getBounds().pad(0.25), ks = [];
 async function yeuCelda(ix, k) {   // E-115 F1b-2: baja una celda de montaña (si no está) y la mete en Y
   if (YEU.celdas[k]) return false; YEU.celdas[k] = 1; estado('Cargando montaña de Europa (Camptocamp)…'); const t = await leeY('cc-by-sa/eu-m-' + k + '.json');
   if (!t) { delete YEU.celdas[k]; return false; }
-  yeuMeter(JSON.parse(t).rows.map(r => { const z = yeuZona(ix, r[13]); return {y: 'm', eu: 1, la: r[0], lo: r[1], id: r[2], n: r[3], g: r[4], gr: r[5], c: r[6], dn: r[7], am: r[8], or: r[9], du: r[10], rs: r[11], lg: r[12], pr: z[0], cc: z[1], av: r[14], ma: r[15]}; }));
+  const nv = JSON.parse(t).rows.map((r, gi) => { const z = yeuZona(ix, r[13]); return {gi, y: 'm', eu: 1, la: r[0], lo: r[1], id: r[2], n: r[3], g: r[4], gr: r[5], c: r[6], dn: r[7], am: r[8], or: r[9], du: r[10], rs: r[11], lg: r[12], pr: z[0], cc: z[1], av: r[14], ma: r[15]}; }); yeuMeter(nv); geoAsigna(nv, 'em/' + k);
   return true; }
 async function yeuRefugios(ix) {   // E-115 F1b-2: baja los refugios de Europa (una vez)
   if (YEU.ri) return false; YEU.ri = 1; estado('Cargando refugios de Europa (Refuges.info)…'); const t = await leeY(YEU_RI);
   if (!t) { YEU.ri = 0; return false; }
-  yeuMeter(JSON.parse(t).rows.map(r => { const z = yeuZona(ix, r[8]); return {y: 'r', eu: 1, la: r[0], lo: r[1], id: r[2], n: r[3], pl: r[4], al: r[5], fl: r[6] || '', pc: r[7], pr: z[0], cc: z[1], dup: r[9], u: r[10], tp: r[11]}; }));
+  const nv = JSON.parse(t).rows.map((r, gi) => { const z = yeuZona(ix, r[8]); return {gi, y: 'r', eu: 1, la: r[0], lo: r[1], id: r[2], n: r[3], pl: r[4], al: r[5], fl: r[6] || '', pc: r[7], pr: z[0], cc: z[1], dup: r[9], u: r[10], tp: r[11]}; }); yeuMeter(nv); geoAsigna(nv, 'er');
   return true; }
 // Buscador: nombres de la montaña y refugios de fuera de España (cc-by-sa/eu-nombres.json; se baja al buscar con la capa encendida)
 const YEU_NOM = 'cc-by-sa/eu-nombres.json'; let YEUN = null, YEUNC = null;
@@ -482,12 +545,12 @@ function aplicarY(CC, PR, q, R, cerca) {
     if (y.y === 'b') { if (!OCB || !pasaB(y)) return; } else if (!YS.has(y.y)) return;
     if (y.y === 'm' && ![...y.g].some(g => YG.has(g))) return;
     if (y.y === 'r' && sinDup && y.dup) return;
-    if (CC && y.cc !== CC) return; if (PR && y.pr !== PR) return;
+    if (GS && !geoOk(y.g)) return;   // E-114 v1.79
     if (q && !(y.n + ' ' + y.pr + ' ' + y.cc + ' ' + (y.ma || '') + (y.y === 'm' ? [...y.g].map(g => ' ' + YTL[g]).join('') : ' refugio libre')).toLowerCase().includes(q)) return;
     if (CEN) { const d = distKm(CEN.lat, CEN.lng, y.la, y.lo); if (R != null && d > R) return; cerca.push([d, -1e6 - j]); }
     (y.y === 'm' ? onM : y.y === 'b' ? onB : onR).push(YMK[j]);
   });
-  const sig = [[...YS], [...YG], sinDup, CC, PR, q, CEN ? [CEN.lat, CEN.lng, R] : '', Y.length, OCB, [...LVs], bf, inc, sinComb].join('|');
+  const sig = [[...YS], [...YG], sinDup, geoSig(), q, CEN ? [CEN.lat, CEN.lng, R] : '', Y.length, OCB, [...LVs], bf, inc, sinComb].join('|');
   if (sig !== YSIG) { YSIG = sig; clM.clearLayers(); clM.addLayers(onM); clR.clearLayers(); clR.addLayers(onR); clB.clearLayers(); clB.addLayers(onB); }
   const t = (YS.has('m') ? (Y.some(y => y.y === 'm') ? ` · ⛰ ${onM.length.toLocaleString('es-ES')} de montaña` : ' · cargando montaña…') : '') +
     (YS.has('r') ? (Y.some(y => y.y === 'r') ? ` · 🛖 ${onR.length.toLocaleString('es-ES')} refugios libres` : ' · cargando refugios…') : '') +
@@ -565,7 +628,7 @@ function euCarga(k, a) {
   const id = (a ? 'a:' : 'c:') + k; if (EUCP[id]) return EUCP[id];
   if (!euTiene(k, a)) { EUC[id] = []; return (EUCP[id] = Promise.resolve(true)); }
   EUCP[id] = (async () => { const t = await leeY('eu/' + (a ? 'a' : 'c') + '/' + k + '.json'); if (!t) { EUCP[id] = null; return false; }
-    const j = JSON.parse(t); EUC[id] = j.rows.map(f => ({f, m: euMarca(f)})); return true; })();
+    const j = JSON.parse(t), gi = await geoIdx((a ? 'a/' : 'c/') + k); EUC[id] = j.rows.map((f, i) => ({f, m: euMarca(f), g: gi ? gi[i] : null})); return true; })();
   return EUCP[id];
 }
 const euAgua = () => vals('cap').has('a') && vals('xk').has('f');
@@ -589,19 +652,33 @@ const euClase = f => { const t = f[2]; return t === 'f' ? 'f' + (euK(f[14]).slic
 const grupoDe = t => t === 'w' ? 'a' : t === 'v' ? 's' : '';
 async function aplicaEU() {
   const seq = ++EUSEQ, n0 = $('countEU'), vacia = () => { [clEU, clEUa, clEUs, bur, burA, burS].forEach(g => g.clearLayers()); EUSIG = EUBSIG = ''; };
-  if ($('cc').value || $('pr').value) { vacia(); if (n0) n0.textContent = ''; return; }   // comunidad o provincia: solo España
+  const GC = GS && GEO.L ? geoCeldas() : null;   // E-114 v1.79: con país / región / municipio, solo sus celdas de 1°
   if (!EUI && !(await euIndice())) { if (n0) n0.textContent = '🇪🇺 Fuera de España: sin cobertura y sin copia guardada.'; return; }
   const F = euFiltro(), q = $('q').value.trim().toLowerCase(), z = map.getZoom(), b = map.getBounds(), R = num($('rad').value);
   const pasaF = f => { if (!F.cls(euClase(f))) return false; if (q && !((f[3] || '') + ' ' + EUT[f[2]]).toLowerCase().includes(q)) return false;
     if (CEN && R != null && distKm(CEN.lat, CEN.lng, f[0], f[1]) > R) return false; return true; };
+  if (GC && GC.size <= GEO_MAXC) {   // E-114 v1.79: región, municipio o país pequeño: se bajan sus celdas y se pintan sus puntos a cualquier zoom
+    const AG = euAgua(), ks = [...GC].filter(k => EUI.celdas[k]).flatMap(k => AG ? ['c:' + k, 'a:' + k] : ['c:' + k]);
+    if (n0 && ks.some(k => !EUC[k])) n0.textContent = '🇪🇺 Cargando los puntos de la zona elegida…';
+    await Promise.all(ks.map(id => euCarga(id.slice(2), id[0] === 'a'))); if (seq !== EUSEQ) return;
+    const on = {'': [], a: [], s: []};
+    for (const k of ks) for (const {f, m, g} of (EUC[k] || [])) if (geoOk(g) && pasaF(f)) on[grupoDe(f[2])].push(m);
+    const sig = 'G' + geoSig() + '|' + ks.filter(k => EUC[k]).join(',') + '|' + F.sig + '|' + q + '|' + (CEN ? [CEN.lat, CEN.lng, R] : '');
+    if (sig !== EUSIG) { EUSIG = sig; clEU.clearLayers(); clEU.addLayers(on['']); clEUa.clearLayers(); clEUa.addLayers(on.a); clEUs.clearLayers(); clEUs.addLayers(on.s); }
+    if (EUBSIG) { bur.clearLayers(); burA.clearLayers(); burS.clearLayers(); EUBSIG = ''; }
+    redibuja(); const n = on[''].length + on.a.length + on.s.length;
+    if (n0) n0.textContent = n ? `🇪🇺 Fuera de España en lo elegido: ${n.toLocaleString('es-ES')} puntos` : '';
+    if (GEO.fit) geoEncuadraFin(); return;
+  }
   if (z < EU_Z) {
     if (z >= EU_Z - 1) euCeldas(b).forEach(k => { euCarga(k); if (euAgua()) euCarga(k, true); });   // un zoom antes: se van bajando las celdas visibles, sin pintarlas
     if (!EUSUB && !(await euSub())) { if (n0) n0.textContent = '🇪🇺 Fuera de España: sin cobertura y sin copia guardada.'; return; }
     if (seq !== EUSEQ) return;
-    const sig = F.sig + '|' + q + '|' + (CEN ? [CEN.lat, CEN.lng, R] : '');
+    const sig = F.sig + '|' + q + '|' + (CEN ? [CEN.lat, CEN.lng, R] : '') + '|' + geoSig();
     if (sig !== EUBSIG || EUSIG) {
       const on = {'': [], a: [], s: []}; let tot = 0;
       for (const m of EUSUB) { const c = m._c; if (!F.cls(c)) continue;
+        if (GC) { const ll = m.getLatLng(); if (!GC.has(Math.floor(ll.lat) + '_' + Math.floor(ll.lng))) continue; }   // E-114 v1.79: de lejos, por celdas
         if (CEN && R != null && distKm(CEN.lat, CEN.lng, m.getLatLng().lat, m.getLatLng().lng) > R + 35) continue;
         if (q && !EUT[c[0]].toLowerCase().includes(q)) continue;   // con texto, de lejos solo cuenta el tipo; de cerca, el nombre
         on[grupoDe(c[0])].push(m); tot += m.options.n; }
@@ -612,14 +689,14 @@ async function aplicaEU() {
     return;
   }
   const AG = euAgua(), ids = k => AG ? ['c:' + k, 'a:' + k] : ['c:' + k], carga = id => euCarga(id.slice(2), id[0] === 'a');
-  const ks = euCeldas(b.pad(0.6)).flatMap(ids);   // las visibles Y las vecinas
+  const ks = euCeldas(b.pad(0.6)).filter(k => !GC || GC.has(k)).flatMap(ids);   // las visibles Y las vecinas (con filtro geográfico, solo las suyas)
   const vis = new Set(euCeldas(b).flatMap(ids));
   if (n0 && ks.some(k => !EUC[k])) n0.textContent = '🇪🇺 Cargando puntos de fuera de España…';
   await Promise.all(ks.filter(k => vis.has(k)).map(carga));   // primero las visibles
   if (seq !== EUSEQ) return;
   const on = {'': [], a: [], s: []};
-  for (const k of ks) for (const {f, m} of (EUC[k] || [])) if (pasaF(f)) on[grupoDe(f[2])].push(m);
-  const sig = ks.filter(k => EUC[k]).join(',') + '|' + F.sig + '|' + q + '|' + (CEN ? [CEN.lat, CEN.lng, R] : '');
+  for (const k of ks) for (const {f, m, g} of (EUC[k] || [])) if (geoOk(g) && pasaF(f)) on[grupoDe(f[2])].push(m);
+  const sig = geoSig() + '|' + ks.filter(k => EUC[k]).join(',') + '|' + F.sig + '|' + q + '|' + (CEN ? [CEN.lat, CEN.lng, R] : '');
   if (sig !== EUSIG) { EUSIG = sig; clEU.clearLayers(); clEU.addLayers(on['']); clEUa.clearLayers(); clEUa.addLayers(on.a); clEUs.clearLayers(); clEUs.addLayers(on.s); }
   if (EUBSIG) { bur.clearLayers(); burA.clearLayers(); burS.clearLayers(); EUBSIG = ''; }   // las burbujas se quitan DESPUÉS de pintar los puntos
   redibuja();
@@ -692,7 +769,7 @@ function aplicar() {
   const on = [], cerca = [], R = num($('rad').value);
   P.forEach((p, i) => {
     if (!T.has(p.t)) return;
-    if (CC && p.cc !== CC) return; if (PR && p.pr !== PR) return;
+    if (GS && !geoOk(p.g)) return;   // E-114 v1.79: país / región / municipio
     if (p.t === 'b') { if (!LVs.has(p.lv || '?')) return; if (!okMax(p.V, vmax) || !okMax(p.A, amax) || !okRet(p.tr, ret) || !okMax(p.ta, apx) || !okMax(p.td, dsc)) return;
       if (sinComb && (p.comb ? p.comb.startsWith('s') : !inc)) return; }
     if (p.t === 'f' && !Ks.has(p.K)) return;
@@ -710,17 +787,17 @@ function aplicar() {
   if (XS.size && X.length) X.forEach((x, j) => {
     if (!XS.has(x.k === 'v' ? 's' : 'a') || !XKs.has(x.k)) return;
     if ((x.k === 'v' || x.k === 'd') && !XG.has(x.pg || '?')) return;
-    if (CC && x.cc !== CC) return; if (PR && x.pr !== PR) return;
+    if (GS && !geoOk(x.g)) return;
     if (q && !(x.n + ' ' + x.pr + ' ' + x.cc + ' ' + XK[x.k].n).toLowerCase().includes(q)) return;
     if (CEN) { const d = distKm(CEN.lat, CEN.lng, x.la, x.lo); if (R != null && d > R) return; cerca.push([d, -1 - j]); }
     (x.k === 'v' ? onS : onA).push(XMK[j]);
   });
-  const sig = [[...XS], [...XKs], [...XG], CC, PR, q, CEN ? [CEN.lat, CEN.lng, R] : '', X.length].join('|');
+  const sig = [[...XS], [...XKs], [...XG], geoSig(), q, CEN ? [CEN.lat, CEN.lng, R] : '', X.length].join('|');
   if (sig !== XSIG) { XSIG = sig; clA.clearLayers(); clA.addLayers(onA); clS.clearLayers(); clS.addLayers(onS); }
   const tY = aplicarY(CC, PR, q, R, cerca);   // E-101
   $('count').textContent = on.length.toLocaleString('es-ES') + ' puntos visibles' + (CEN && R != null ? ` a ≤ ${R} km` : '') +
     (XS.size ? (X.length ? (XS.has('a') ? ` · 💧 ${onA.length.toLocaleString('es-ES')} de agua` : '') + (XS.has('s') ? ` · 🚐 ${onS.length.toLocaleString('es-ES')} vaciados` : '') : ' · cargando agua y servicios…') : '') + tY;   // E-093 (v1.46): solo las capas encendidas
-  pintaCerca(cerca, R); estadoGratis(); euPronto();   // E-111: fuera de España
+  pintaCerca(cerca, R); estadoGratis(); euPronto(); if (GEO.fit) setTimeout(geoEncuadraFin, 0);   // E-111: fuera de España
 }
 // ---------- alrededor de mí / de un punto ----------
 let CEN = null, circ = null, cenMk = null, pick = false;
@@ -782,6 +859,10 @@ $('btnZona').onclick = async () => {
   try { const r = await fetch(LUG_URL, {cache: 'no-cache'}); if (r.ok) await dc.put(LUG_URL, r); } catch (e) {}   // E-094: pueblos del buscador
   if (YEU.idx) for (const u of [YEU_IDX].concat(YEU.ri ? [YEU_RI] : [], YEUN ? [YEU_NOM] : [], yeuClaves(YEU.idx).filter(k => YEU.celdas[k]).map(k => 'cc-by-sa/eu-m-' + k + '.json'))) try { const r = await fetch(u, {cache: 'no-cache'}); if (r.ok) await dc.put(u, r); } catch (e) {}   // E-115 F1b
   if (euOn() && EUI) for (const u of [EU_IDX, EU_SUB].concat(EUN ? [EU_NOM] : [], euCeldas(map.getBounds()).flatMap(k => (euTiene(k) ? ['eu/c/' + k + '.json'] : []).concat(euAgua() && euTiene(k, true) ? ['eu/a/' + k + '.json'] : [])))) try { const r = await fetch(u, {cache: 'no-cache'}); if (r.ok) await dc.put(u, r); } catch (e) {}   // E-111
+  if (GEO.L) for (const u of ['lugares-admin', 'T'].concat(X.length ? ['X'] : [], Object.keys(YCARGA).filter(k => YCARGA[k]), YEU.ri ? ['er'] : [],
+      YEU.idx ? yeuClaves(YEU.idx).filter(k => YEU.celdas[k]).map(k => 'em/' + k) : [],
+      EUI ? euCeldas(map.getBounds()).flatMap(k => (euTiene(k) ? ['c/' + k] : []).concat(euAgua() && euTiene(k, true) ? ['a/' + k] : [])) : []).map(n => GEO_DIR + n + '.json'))
+    try { const r = await fetch(u, {cache: 'no-cache'}); if (r.ok) await dc.put(u, r); } catch (e) {}   // E-114 v1.79: índices de país / región / municipio
   estado(`Zona guardada para usar sin cobertura: ${ok} teselas (zoom ${z0}–${Math.min(15, z0 + 3)}) y los puntos.`);
 };
 
@@ -975,14 +1056,14 @@ function busca(qr, lim = 12) {
   if ((YS.size || OCB) && Y.length) Y.forEach((y, j) => { if (!y.n || (y.y === 'b' ? !OCB : !YS.has(y.y))) return; const n = fold(y.n + ' ' + (y.ma || '') + (y.y === 'b' ? ' ' + y.cc : ''));
     if (!sinTipo && tip.some(t => !((y.y === 'r' && BTIPO[t] === 'r') || (y.y === 'b' && BTIPO[t] === 'b')))) return;
     let s = 0; for (const t of nom) { const v = puntoPal(t, n.split(' ')); if (!v) return; s += v; } out.push({s: s - 1, k: 'y', j}); });
-  if (YEUN && YS.size && !$('cc').value && !$('pr').value) for (const e of YEUN) {   // E-115 F1b-2: montaña y refugios de fuera de España aún sin bajar
+  if (YEUN && YS.size && !GS) for (const e of YEUN) {   // E-115 F1b-2: montaña y refugios de fuera de España aún sin bajar
     const r = e.r; if (!YS.has(r[3]) || (r[3] === 'm' ? YEU.celdas[r[4]] : YEU.ri)) continue;   // lo ya bajado sale arriba (en Y)
     if (r[3] === 'm' && !vals('ym').has(r[6][0]) && ![...r[6]].some(g => vals('ym').has(g))) continue;
     if (!sinTipo && tip.some(t => !(r[3] === 'r' && BTIPO[t] === 'r'))) continue;
     let s = 0, ok = true; for (const t of nom) { const v = puntoPal(t, e.w); if (!v) { ok = false; break; } s += v; } if (!ok) continue;
     if (e.n === q) s += 20; else if (e.n.startsWith(q)) s += 10; else if (e.n.includes(q)) s += 6;
     out.push({s: s - 1.2, k: 'ye', r}); }
-  if (EUN && !$('cc').value && !$('pr').value) { const F = euFiltro();   // E-124: fuera de España, con los mismos filtros y palabras de tipo
+  if (EUN && !GS) { const F = euFiltro();   // E-124: fuera de España, con los mismos filtros y palabras de tipo
     for (const e of EUN) { const r = e.r, bt = EUB[r[3]]; if (!sinTipo && tip.some(t => BTIPO[t] !== bt)) continue;
       let s = 0, ok = true; for (const t of nom) { const v = puntoPal(t, e.w); if (!v) { ok = false; break; } s += v; } if (!ok) continue;
       if (e.n === q) s += 20; else if (e.n.startsWith(q)) s += 10; else if (e.n.includes(q)) s += 6;
@@ -1171,7 +1252,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v1.78', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v1.79', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
