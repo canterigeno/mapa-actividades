@@ -1,4 +1,5 @@
-// Mapa de actividades v1.80 (2026-12-03, E-114: 13 cuevas de IRLANDA de la base de datos de karst de Geological Survey Ireland —CC BY 4.0; solo las de más de 100 m de desarrollo o 50 m de desnivel según el propio GSI— en la capa normal de cuevas de fuera de España; las de OSM repetidas, quitadas; índices geo/ regenerados).
+// Mapa de actividades v1.81 (2026-12-03, E-114: cavidades del «Inventario de Cavidades en Espacios Naturales Protegidos» del Principado de Asturias —SITPA-IDEAS, CC BY 4.0, inventario de la FESPA con la Universidad de Oviedo; solo > 100 m de desarrollo o > 50 m de desnivel— en la tabla de España (datos.json v47), con su plano oficial; botón «SITPA-IDEAS» en los enlaces; índices geo/ regenerados).
+// Antes v1.80 (2026-12-03, E-114: 13 cuevas de IRLANDA de la base de datos de karst de Geological Survey Ireland —CC BY 4.0; solo las de más de 100 m de desarrollo o 50 m de desnivel según el propio GSI— en la capa normal de cuevas de fuera de España; las de OSM repetidas, quitadas; índices geo/ regenerados).
 // Antes v1.79 (2026-12-03, E-114, orden de Rafael 2026-12-02 17:01: FILTRO POR PAÍS → PROVINCIA / REGIÓN → MUNICIPIO para todas las capas —España y fuera de España—, con búsqueda de municipio y contador; índices geo/ calculados sin conexión con Natural Earth y geoBoundaries; el municipio sale también en la ficha).
 // Antes v1.78 (2026-12-02, E-114: cuevas del catálogo oficial «Cuevas y cavidades de La Rioja» —IDErioja, CC BY 4.0, datos del Grupo Espeleológico Cameros; solo > 100 m de recorrido o > 50 m de desnivel, sin turísticas, minas ni galerías artificiales— en la tabla de España (datos.json v46), con su croquis oficial; botón «IDErioja» en los enlaces).
 // Antes v1.77 (2026-12-02, E-114: cuevas del catastro de la Regione Autonoma della Sardegna —SIRA, CC BY 4.0, datos de la Federazione Speleologica Sarda; solo las de más de 100 m en planta según el dibujo oficial, sin turísticas— en la capa normal de cuevas de fuera de España; las de OSM repetidas a < 150 m, quitadas).
@@ -227,7 +228,7 @@ function ficha(p) {
 // ---------- E-070: enlaces de TODAS las fuentes, arriba y en primer plano, como botones cortos con nombre ----------
 const FU_NOM = [[/infobarrancos/i, 'Infobarrancos'], [/descente-canyon/i, 'Descente-Canyon'], [/opencanyon/i, 'OpenCanyon'], [/wikiloc/i, 'Wikiloc'],
   [/karsteau/i, 'Karsteau'], [/karstexplo/i, 'Karstexplo'], [/matienzocaves/i, 'Matienzo'], [/clubviana|espeleoclubviana/i, 'Espeleoclub Viana'],
-  [/navarra\.es/i, 'IDENA Navarra'], [/larioja\.org/i, 'IDErioja'], [/rediam|juntadeandalucia/i, 'Junta de Andalucía'], [/wikidata/i, 'Wikidata'], [/wikipedia/i, 'Wikipedia'],
+  [/navarra\.es/i, 'IDENA Navarra'], [/larioja\.org/i, 'IDErioja'], [/asturias\.es/i, 'SITPA-IDEAS'], [/rediam|juntadeandalucia/i, 'Junta de Andalucía'], [/wikidata/i, 'Wikidata'], [/wikipedia/i, 'Wikipedia'],
   [/commons\.wikimedia/i, 'Wikimedia Commons'], [/camptocamp/i, 'Camptocamp'], [/openstreetmap/i, 'OpenStreetMap'], [/google\.com\/maps\/d\//i, 'Mapa de origen (My Maps)'],
   [/drive\.google/i, 'Drive'], [/visor\.gva|dogv\.gva/i, 'Generalitat Valenciana'], [/feec\.cat/i, 'FEEC'], [/tenerifeon|tenerife\.es/i, 'Cabildo de Tenerife'],
   [/saih|chtajo|chebro/i, 'Caudales (SAIH)'], [/xunta|turismo\.gal/i, 'Xunta / Turismo de Galicia'], [/aragon\.es/i, 'Gobierno de Aragón'], [/campaments\.cat|catalunya\.com/i, 'Turisme de Catalunya'], [/park4night/i, 'Park4Night']];
@@ -1254,7 +1255,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v1.80', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v1.81', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
