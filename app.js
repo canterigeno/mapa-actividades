@@ -1,4 +1,5 @@
-// Mapa de actividades v1.84 (2026-12-03, E-114 REPASO GENERAL DE ESPAÑA, 2.ª parte: CAPAS NUEVAS 🧗 «Escalada (zonas)» —zonas de escalada de OpenStreetMap con sus vías y grados, enlace a OpenClimbing.org; las que no tienen datos, ocultas por defecto con casilla— y 🚿 «Duchas» de OpenStreetMap —gratis o de pago, precio, agua caliente y horario—; escalada.json nuevo, capas.json con duchas e índices geo/ regenerados).
+// Mapa de actividades v1.85 (2026-12-03, E-114 REPASO GENERAL DE ESPAÑA, 3.ª parte: CAMPINGS Y ÁREAS de OpenStreetMap que faltaban en la pernocta («gratis» solo si OSM lo dice; servicios, estrellas, capacidad y horario en la ficha); datos.json v49 e índices geo/ regenerados).
+// Antes v1.84 (2026-12-03, E-114 REPASO GENERAL DE ESPAÑA, 2.ª parte: CAPAS NUEVAS 🧗 «Escalada (zonas)» —zonas de escalada de OpenStreetMap con sus vías y grados, enlace a OpenClimbing.org; las que no tienen datos, ocultas por defecto con casilla— y 🚿 «Duchas» de OpenStreetMap —gratis o de pago, precio, agua caliente y horario—; escalada.json nuevo, capas.json con duchas e índices geo/ regenerados).
 // Antes v1.83 (2026-12-03, E-114 REPASO GENERAL DE ESPAÑA, orden de Rafael 14:57: con OpenStreetMap a 2026-12-03, ferratas y barrancos que faltaban, cuevas de OSM con más de 100 m o 50 m que estaban ocultas ahora visibles y algunas nuevas, 5 abrigos/yacimientos ocultados sin interés deportivo, ducha, precio y horario en las fichas de pernocta; datos.json v48 e índices geo/ regenerados).
 // Antes v1.82 (2026-12-03, E-114: CONTADOR DE VISITAS visible otra vez —«Visitas: N» en la bienvenida también cuando se abre sola, y el último número leído si goatcounter.com está bloqueado por un filtro de anuncios o no hay cobertura—).
 // Antes v1.81 (2026-12-03, E-114: cavidades del «Inventario de Cavidades en Espacios Naturales Protegidos» del Principado de Asturias —SITPA-IDEAS, CC BY 4.0, inventario de la FESPA con la Universidad de Oviedo; solo > 100 m de desarrollo o > 50 m de desnivel— en la tabla de España (datos.json v47), con su plano oficial; botón «SITPA-IDEAS» en los enlaces; índices geo/ regenerados).
@@ -1288,7 +1289,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v1.84', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v1.85', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
