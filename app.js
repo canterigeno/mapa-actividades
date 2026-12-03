@@ -1,4 +1,5 @@
-// Mapa de actividades v1.92 (2026-12-03, E-114: ARREGLOS de la orden 21:47 —«Dónde estoy» ya no oculta los puntos; la app instalada se actualiza sola y avisa «Hay una versión nueva»—).
+// Mapa de actividades v1.93 (2026-12-04, E-056: BUZÓN DE SUGERENCIAS / CONTACTO —en «ⓘ», al final del panel y en cada ficha—).
+// Antes v1.92 (2026-12-03, E-114: ARREGLOS de la orden 21:47 —«Dónde estoy» ya no oculta los puntos; la app instalada se actualiza sola y avisa «Hay una versión nueva»—).
 // Antes v1.91 (2026-12-03, E-114: arreglo del botón redondo de instalar de la v1.90 —repetía el id del botón del panel y salía con texto—; ahora «btnTopInst»).
 // Antes v1.90 (2026-12-03, E-114: TOQUE FÁCIL —zona táctil de 44 px en el móvil y, con varios puntos cerca, se abre el más cercano— e ICONOS por tipo —grifo, descensor en ocho, casco con frontal, casa, tienda, vaciado, ducha—, órdenes de Rafael 20:23; «Compartir» redondo y botón de INSTALAR al lado, orden 19:15).
 // Antes v1.89 (2026-12-03, E-114: una casilla por ACTIVIDAD en «Tipo» —🧗 escalada de todas las fuentes, ⛷ esquí de travesía, 🥾 raquetas, 🏔 alpinismo, crestas y hielo—, fuera el bloque «Montaña (Camptocamp)» y ICONOS por actividad —mosquetón, esquiador, raquetas, crampón, crestas, hielo, escalera en ferratas— con el color de dificultad de siempre; orden de Rafael 18:52).
@@ -331,8 +332,8 @@ function pintaParkings(visibles) {
 // con Esc o al abrir otra; se desplaza por dentro si es larga y no mueve el mapa.
 const selMk = L.circleMarker([0, 0], {radius: 13, color: '#ff1744', weight: 3, fill: false, interactive: false});
 let FICHA = null, FICHA_LL = null, VIS = [];   // FICHA: actividad abierta (para pintar sus parkings); FICHA_LL: dónde está lo que se enseña
-function abreFicha(html, ll, p) {
-  $('fichaC0').innerHTML = html; $('ficha').hidden = false; $('ficha').scrollTop = 0;
+function abreFicha(html, ll, p) {   // E-056 v1.93: botón del buzón al final de cada ficha
+  $('fichaC0').innerHTML = html + '<p class="fbuz"><button type="button" id="fichaBuz">✉ Sugerir / informar de un error</button></p>'; $('ficha').hidden = false; $('ficha').scrollTop = 0;
   FICHA_LL = ll; FICHA = p;   // p: la actividad (también al abrir uno de sus parkings) o null (agua/servicios)
   selMk.setLatLng(ll); if (!map.hasLayer(selMk)) selMk.addTo(map);
   pintaParkings(VIS);
@@ -1295,7 +1296,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v1.92';
+const APP_V = 'v1.93';
 function avisoVersion(v) { if (v && v !== APP_V) { $('actuV').textContent = v; $('actuB').hidden = false; } }
 $('actuBb').onclick = () => { $('actuB').hidden = true; location.reload(); };
 $('actuBx').onclick = () => { $('actuB').hidden = true; };
@@ -1332,7 +1333,7 @@ function dispositivo() { let d = ''; try { d = localStorage.getItem(DISP_KEY) ||
 const PKNOM = (p, k) => p.t === 'b' ? PK[k].t : p.t === 'f' ? (k === 's' ? 'Parking de inicio' : 'Parking de fin (si es distinto)') : 'Parking / inicio a pie';
 const hoy = () => new Date().toISOString().slice(0, 10);
 const enviadasHoy = () => PROPS.filter(x => x.enviada && String(x.enviada).slice(0, 10) === hoy()).length;
-const claveProp = x => x.tipo === 'parking' ? `pk|${x.id_actividad}|${x.parking}|${x.la}|${x.lo}` : `pn|${x.la}|${x.lo}|${x.nombre}`;
+const claveProp = x => x.tipo === 'parking' ? `pk|${x.id_actividad}|${x.parking}|${x.la}|${x.lo}` : x.tipo === 'buzon' ? `bz|${x.asunto}|${x.punto_id || ''}|${String(x.mensaje).slice(0, 200)}` : `pn|${x.la}|${x.lo}|${x.nombre}`;
 const yaPropuesto = (id, k) => { const m = MIOS[id] && MIOS[id][k]; return !!m && PROPS.some(x => x.tipo === 'parking' && x.id_actividad === id && x.k === k && x.la === m.la && x.lo === m.lo); };
 
 // --- diálogo propio (no es un popup del mapa) ---
@@ -1376,6 +1377,39 @@ map.on('click', e => { if (PMK) PMK.setLatLng(e.latlng); });
 map.on('click', e => { if (pick || MARCANDO || PMK) return; const o = cercano(e.containerPoint, TQ_R); if (o) o.fire('click', {tq: 1, latlng: o.getLatLng()}); });
 $('marcaX').addEventListener('click', () => { quitaPmk(); PCORR = null; });
 $('btnPropP').onclick = () => iniciaPernocta(null, null);
+// ---------- E-056 v1.93 (orden 2026-12-03 21:50): BUZÓN DE SUGERENCIAS / CONTACTO ----------
+// Mismo antispam y cola sin cobertura que las propuestas (E-079). Destino PROVISIONAL: el formulario de E-079 con «tipo»: «buzon»;
+// cuando exista el formulario propio «E-056 — Buzón mapa», poner aquí su dirección formResponse y su campo entry.
+const BUZ_URL = FORM_URL, BUZ_CAMPO = FORM_CAMPO;
+const BUZ_TIPOS = [['sugerencia', 'Sugerencia'], ['error', 'Error en un punto'], ['falta', 'Falta un sitio'], ['fuentes', 'Contacto o permisos de fuentes de datos'], ['otro', 'Otro']];
+function abreBuzon(pt) {
+  const t0 = pt ? 'error' : 'sugerencia';
+  abreProp('✉ Buzón de sugerencias', `<form id="buzF" novalidate>
+  ${pt ? `<p class="pnota">Sobre: <b>${esc(pt.n || 'punto del mapa')}</b>${pt.id ? ` <small>(${esc(pt.id)})</small>` : ''}</p>` : ''}
+  <label class="pbl">Tipo<select name="asunto" style="display:block;width:100%;margin-top:3px">${BUZ_TIPOS.map(t => `<option value="${t[0]}"${t[0] === t0 ? ' selected' : ''}>${t[1]}</option>`).join('')}</select></label>
+  <label class="pbl">Mensaje<textarea name="mensaje" rows="5" maxlength="2000" required placeholder="Cuéntanos qué has visto, qué falta o qué mejorarías…"></textarea></label>
+  <label class="pbl">Tu correo <small>(opcional, solo si quieres respuesta)</small><input name="correo" type="email" maxlength="120" autocomplete="email" placeholder="nombre@ejemplo.com"></label>
+  <p><small>El correo <b>solo se usa para contestarte</b>: no se publica, no se comparte y se borra al cerrar tu consulta. Déjalo vacío si no necesitas respuesta. Más en las <a href="condiciones.html#buzon" target="_blank" rel="noopener">condiciones de uso</a>.</small></p>
+  <label class="trampa" aria-hidden="true">Web<input name="web" tabindex="-1" autocomplete="off"></label>
+  <p class="pbts"><button type="submit" id="buzEnv" class="pri">📤 Enviar</button> <button type="button" id="buzCan">Cancelar</button></p></form>`);
+  $('buzCan').onclick = cierraProp;
+  $('buzF').onsubmit = ev => { ev.preventDefault(); const f = new FormData(ev.target);
+    if (f.get('web')) { cierraProp(); return estado('✅ Mensaje enviado. ¡Gracias!'); }   // campo trampa: un robot lo rellena; no se manda nada
+    const mensaje = String(f.get('mensaje') || '').trim(), correo = String(f.get('correo') || '').trim();
+    if (mensaje.length < 5) return estado('Escribe el mensaje (al menos unas palabras).');
+    if (correo && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo)) return estado('Ese correo no parece válido (o déjalo vacío).');
+    if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el mensaje un momento antes de enviar.');
+    estado(''); envia({tipo: 'buzon', asunto: f.get('asunto'), mensaje: mensaje.slice(0, 2000), correo: correo || null,
+      punto_id: pt && pt.id || null, punto_nombre: pt && pt.n || null, la: pt ? +(+pt.la).toFixed(6) : null, lo: pt ? +(+pt.lo).toFixed(6) : null,
+      pagina: location.origin + location.pathname}); };
+  setTimeout(() => { const m = document.querySelector('#buzF textarea'); if (m) m.focus(); }, 50);
+}
+window.abreBuzon = abreBuzon;
+$('btnBuz').onclick = () => abreBuzon(null);
+$('bienBuz').onclick = () => { cierraBienvenida(); abreBuzon(null); };
+$('fichaC0').addEventListener('click', e => { if (!e.target.closest('#fichaBuz')) return;
+  const n = ($('fichaC0').querySelector('.pop b') || {}).textContent || (FICHA && FICHA.n) || 'Punto del mapa';
+  abreBuzon({id: FICHA && FICHA.id || null, n, la: FICHA_LL ? FICHA_LL[0] : null, lo: FICHA_LL ? FICHA_LL[1] : null}); });
 window.corrigePernocta = id => { const p = P.find(x => x.id === id); if (p) iniciaPernocta([p.la, p.lo], p); };
 
 function formPernocta(ll, cerca, d, previo) {
@@ -1429,11 +1463,12 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v1.92', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v1.93', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
   const y = PROPS[PROPS.length - 1];
+  if (x.tipo === 'buzon') { estado(y.enviada ? '✅ Mensaje enviado. ¡Gracias!' + (x.correo ? ' Te contestaremos a tu correo.' : '') : '📴 Sin conexión: el mensaje queda guardado y se enviará solo al volver la cobertura.'); pintaMisProps(); return; }
   avisoMarca(y.enviada ? '✅ Propuesta enviada. Queda pendiente de revisión; si se aprueba, saldrá en una versión próxima del mapa.' : '📴 Sin conexión: la propuesta queda guardada y se enviará sola al volver la cobertura.');
   $('marcaX').textContent = 'Cerrar';
   if (x.tipo === 'parking') verFicha(x.id_actividad);
@@ -1444,7 +1479,8 @@ async function mandaPendientes() {
   try { for (const x of PROPS.filter(y => !y.enviada)) {
     if (enviadasHoy() >= PROP_LIM_DIA) break;
     const {enviada, ...datos} = x;
-    try { await fetch(FORM_URL, {method: 'POST', mode: 'no-cors', body: new URLSearchParams({[FORM_CAMPO]: JSON.stringify(datos)})});
+    const [U, C] = x.tipo === 'buzon' ? [BUZ_URL, BUZ_CAMPO] : [FORM_URL, FORM_CAMPO];   // E-056 v1.93
+    try { await fetch(U, {method: 'POST', mode: 'no-cors', body: new URLSearchParams({[C]: JSON.stringify(datos)})});
       x.enviada = new Date().toISOString(); guardaProps(); } catch (e) { break; } } }
   finally { MANDANDO = false; }
 }
@@ -1456,7 +1492,7 @@ function pintaMisProps() {
   const el = $('misProps'); if (!el) return;
   const pend = PROPS.filter(x => !x.enviada).length;
   $('misPropsN').textContent = PROPS.length ? ` (${PROPS.length}${pend ? `, ${pend} sin enviar` : ''})` : '';
-  el.innerHTML = PROPS.length ? PROPS.slice().reverse().slice(0, 50).map(x => `<li>${esc(String(x.fecha).slice(0, 10))} · ${x.tipo === 'parking' ? '🅿 ' + esc(x.parking) + ' — ' + esc(x.nombre_actividad) : '🚐 ' + esc(x.nombre) + (x.correccion_de ? ' (corrección)' : '')} · <a href="#" onclick="map.setView([${x.la},${x.lo}],16);return false">ver</a> · ${x.enviada ? 'enviada' : '<b>pendiente de envío</b>'}</li>`).join('') : '<li>Aún no has enviado ninguna.</li>';
+  el.innerHTML = PROPS.length ? PROPS.slice().reverse().slice(0, 50).map(x => `<li>${esc(String(x.fecha).slice(0, 10))} · ${x.tipo === 'parking' ? '🅿 ' + esc(x.parking) + ' — ' + esc(x.nombre_actividad) : x.tipo === 'buzon' ? '✉ ' + esc((BUZ_TIPOS.find(t => t[0] === x.asunto) || ['', 'Mensaje'])[1]) + ': ' + esc(String(x.mensaje).slice(0, 60)) : '🚐 ' + esc(x.nombre) + (x.correccion_de ? ' (corrección)' : '')}${x.la != null ? ` · <a href="#" onclick="map.setView([${x.la},${x.lo}],16);return false">ver</a>` : ''} · ${x.enviada ? 'enviada' : '<b>pendiente de envío</b>'}</li>`).join('') : '<li>Aún no has enviado ninguna.</li>';
 }
 pintaMisProps();
 
