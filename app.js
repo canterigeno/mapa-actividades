@@ -1,4 +1,5 @@
-// Mapa de actividades v1.88 (2026-12-03, E-114: la SELECCIÓN de capas y filtros del panel se GUARDA en este navegador —recargar, volver, cerrar y abrir, versión nueva— y «↺ Restablecer» vuelve a la de fábrica; orden de Rafael 18:50).
+// Mapa de actividades v1.89 (2026-12-03, E-114: una casilla por ACTIVIDAD en «Tipo» —🧗 escalada de todas las fuentes, ⛷ esquí de travesía, 🥾 raquetas, 🏔 alpinismo, crestas y hielo—, fuera el bloque «Montaña (Camptocamp)» y ICONOS por actividad —mosquetón, esquiador, raquetas, crampón, crestas, hielo, escalera en ferratas— con el color de dificultad de siempre; orden de Rafael 18:52).
+// Antes v1.88 (2026-12-03, E-114: la SELECCIÓN de capas y filtros del panel se GUARDA en este navegador —recargar, volver, cerrar y abrir, versión nueva— y «↺ Restablecer» vuelve a la de fábrica; orden de Rafael 18:50).
 // Antes v1.87 (2026-12-03, E-114 EUROPA v3: 🧗 ZONAS DE ESCALADA de OpenStreetMap también en 47 países de Europa —escalada-eu/, celdas de 2° que se bajan al acercar el mapa con «🧗 Escalada» encendida—, misma ficha y casillas que en España; índices geo/ regenerados).
 // Antes v1.86 (2026-12-03, E-114 REPASO GENERAL DE ESPAÑA, 4.ª parte: RUTAS DE INVIERNO de OpenStreetMap —esquí de travesía, raquetas y fondo con nombre— dentro de «⛰ Montaña» y sus casillas, en archivo aparte invierno.json (ODbL); índices geo/ regenerados).
 //   Arreglo: los grupos de la montaña van en y.gg (el índice geo/ de la v1.79 los pisaba en y.g y fallaban su ficha y sus filtros).
@@ -349,7 +350,7 @@ function calidad(p) { const d = (p.de + ' ' + p.pn).toLowerCase(); let q = 0;
 const VAN = c => `<svg viewBox="0 0 26 18" width="24" height="17"><path d="M2 4h13l5 4h3a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" fill="${c}" stroke="#fff" stroke-width="1.2"/><rect x="4" y="6" width="5" height="3" fill="#fff" opacity=".85"/><rect x="11" y="6" width="4" height="3" fill="#fff" opacity=".85"/><circle cx="7" cy="15" r="2.2" fill="#222" stroke="#fff"/><circle cx="19" cy="15" r="2.2" fill="#222" stroke="#fff"/></svg>`;
 const ICOVAN = {}; Object.keys(COL).forEach(k => ICOVAN[k] = L.divIcon({className: 'van', html: VAN(COL[k]), iconSize: [24, 17], iconAnchor: [12, 9]}));
 function construir() {
-  MK = P.map(p => { const m = p.t === 'p' ? L.marker([p.la, p.lo], {icon: ICOVAN[QCOL[calidad(p)]], title: p.n}) : L.circleMarker([p.la, p.lo], {radius: p.t === 'r' ? 6 : 7, color: '#0007', weight: 1, fillColor: color(p), fillOpacity: .95});
+  MK = P.map(p => { const m = p.t === 'p' ? L.marker([p.la, p.lo], {icon: ICOVAN[QCOL[calidad(p)]], title: p.n}) : p.t === 'f' ? L.marker([p.la, p.lo], {icon: icoAct('f', color(p)), title: p.n}) : L.circleMarker([p.la, p.lo], {radius: p.t === 'r' ? 6 : 7, color: '#0007', weight: 1, fillColor: color(p), fillOpacity: .95});
     m.on('click', () => fichaDe(p)); m._p = p; return m; });   // E-087: panel propio, no popup de Leaflet
 }
 
@@ -430,6 +431,29 @@ const casaIco = L.divIcon({className: 'ytri', html: '<svg viewBox="0 0 16 15" wi
 const clM = clX('clmt'), clR = clX('clri'), clB = clX('clbo'), clZ = clX('clzs'); map.addLayer(clM); map.addLayer(clR); map.addLayer(clB); map.addLayer(clZ);
 // E-114 v1.84: 🧗 zonas de escalada (OpenStreetMap): rombo con el color del grado máximo; las ocultas (sin datos), más pequeñas y claras.
 const romboIco = (c, o) => L.divIcon({className: 'ytri', html: `<svg viewBox="0 0 16 16" width="${o ? 12 : 16}" height="${o ? 12 : 16}"><path d="M8 1 15 8 8 15 1 8z" fill="${c}" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"${o ? ' opacity=".75"' : ''}/></svg>`, iconSize: o ? [12, 12] : [16, 16], iconAnchor: o ? [6, 6] : [8, 8]});
+// E-114 v1.89 (orden de Rafael 18:52): ICONOS POR ACTIVIDAD, con el color de dificultad de siempre (verde…negro, gris sin grado) y borde blanco.
+// s escalada = mosquetón abierto · e esquí de travesía = esquiador · r raquetas = par cruzado · a alpinismo = crampón · c crestas · h hielo = carámbanos · f ferrata = escalera
+const ACT_SVG = {
+  s: c => `<path d='M7.2 3.2h4.6a4 4 0 0 1 4 4v5.6a4 4 0 0 1-4 4H8.2a4 4 0 0 1-4-4V9.4' fill='none' stroke='#fff' stroke-width='5' stroke-linecap='round'/><path d='M4.4 12.6 8.4 6.6' stroke='#fff' stroke-width='4.6' stroke-linecap='round'/>`
+    + `<path d='M7.2 3.2h4.6a4 4 0 0 1 4 4v5.6a4 4 0 0 1-4 4H8.2a4 4 0 0 1-4-4V9.4' fill='none' stroke='${c}' stroke-width='2.8' stroke-linecap='round'/><path d='M4.4 12.6 8.4 6.6' stroke='${c}' stroke-width='2.4' stroke-linecap='round'/>`,
+  e: c => `<g stroke='#fff' stroke-width='4.4' stroke-linecap='round' stroke-linejoin='round' fill='none'><path d='M11.6 6.8 9.2 10.6l3 2-2 3.8M11.4 7.4l3.8 2.2M2.6 15.2l15 3.2'/></g><circle cx='13' cy='3.8' r='2.6' fill='#fff'/>`
+    + `<g stroke='${c}' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' fill='none'><path d='M11.6 6.8 9.2 10.6l3 2-2 3.8M11.4 7.4l3.8 2.2M2.6 15.2l15 3.2'/></g><circle cx='13' cy='3.8' r='1.8' fill='${c}'/>`,
+  r: c => [-27, 27].map(a => `<g transform='rotate(${a} 10 10)'><ellipse cx='10' cy='10' rx='4.3' ry='8.9' fill='${c}' stroke='#fff' stroke-width='1.4'/><path d='M7 7.4h6M6.6 10h6.8M7 12.6h6' stroke='#fff' stroke-width='1'/></g>`).join(''),
+  a: c => `<path d='M2.4 5.6h15.2v3.2L16.2 15l-1.5-5.6-1.5 5.6-1.5-5.6-1.5 5.6-1.5-5.6-1.5 5.6-1.5-5.6-1.5 5.6-1.5-5.6-1.4 5.6L2.4 8.8z' fill='${c}' stroke='#fff' stroke-width='1.2' stroke-linejoin='round'/>`,
+  c: c => `<path d='M1 17.2 5 8.4l2.5 3.2 3-8.2 2.6 5.8 2-2.4 3.9 10.4z' fill='${c}' stroke='#fff' stroke-width='1.3' stroke-linejoin='round'/>`,
+  h: c => `<path d='M2 2.6h16v3.2h-2.4L14.2 15l-1.6-9.2h-1.4L10 18.4 8.8 5.8H7.4L6 13 4.6 5.8H2z' fill='${c}' stroke='#fff' stroke-width='1.2' stroke-linejoin='round'/>`,
+  f: c => `<g stroke='#fff' stroke-width='4.4' stroke-linecap='round'><path d='M6 2.4v15.2M14 2.4v15.2M6 5.6h8M6 10h8M6 14.4h8'/></g><g stroke='${c}' stroke-width='2.4' stroke-linecap='round'><path d='M6 2.4v15.2M14 2.4v15.2'/><path d='M6 5.6h8M6 10h8M6 14.4h8' stroke-width='2'/></g>`};
+const actSvg = (k, c, px) => `<svg viewBox='0 0 20 20' width='${px}' height='${px}' aria-hidden='true'>${ACT_SVG[k](c)}</svg>`;
+const ACTI = {};
+function icoAct(k, c, peq) {   // icono de actividad k con color c (peq: zona de escalada sin datos, más pequeña y clara)
+  const key = k + c + (peq ? 'p' : ''); if (ACTI[key]) return ACTI[key]; const px = peq ? 14 : k === 'f' ? 18 : 20;
+  return (ACTI[key] = L.divIcon({className: 'ytri' + (peq ? ' ypeq' : ''), html: actSvg(k, c, px), iconSize: [px, px], iconAnchor: [px / 2, px / 2]})); }
+const ACT_RE_H = /hielo|mixto/i, ACT_RE_C = /cresta|arista|arête|arete|ridge|grat\b|cresta|aresta/i;
+function yKind(y, YG) {   // icono de un itinerario de montaña: su primera actividad encendida (alpinismo: hielo o crestas si lo dice)
+  const gg = [...(y.gg || '')], g = (YG && gg.find(x => YG.has(x))) || gg[0] || 'a';
+  if (g !== 'a') return g;
+  if (y.ak == null) y.ak = ACT_RE_H.test(y.gr || '') ? 'h' : ACT_RE_C.test(y.n || '') ? 'c' : 'a';
+  return y.ak; }
 const ZICO = YCOL.map(c => romboIco(c, 0)), ZICO0 = romboIco('#9e9e9e', 1), ZEST = {d: 'deportiva', c: 'clásica / autoprotección', b: 'bloque', t: 'top-rope', l: 'varios largos', x: 'mixta', h: 'hielo', w: 'psicobloc'};
 // E-114b: se baja al acercarse (zoom ≥ 7) o al mirar fuera de España (centro fuera del recuadro de España y Canarias)
 function ocCerca() { const z = map.getZoom(), c = map.getCenter(); return z >= 7 || !(c.lat > 27 && c.lat < 44 && c.lng > -18.5 && c.lng < 3.4); }   // recuadro de España con Canarias (también el mar entre medias)
@@ -456,8 +480,8 @@ function cargaY(k) {
     else if (k === 'm') j.rows.forEach((r, gi) => nuevos.push({gi, y: 'm', la: r[0], lo: r[1], id: r[2], n: r[3], gg: r[4], gr: r[5], c: r[6], dn: r[7], am: r[8], or: r[9], du: r[10], rs: r[11], lg: r[12], pr: pv[r[13]][0], cc: pv[r[13]][1], av: r[14], ma: r[15]}));
     else j.rows.forEach((r, gi) => nuevos.push({gi, y: 'r', la: r[0], lo: r[1], id: r[2], n: r[3], pl: r[4], al: r[5], fl: r[6] || '', pc: r[7], pr: pv[r[8]][0], cc: pv[r[8]][1], dup: r[9], u: r[10]}));
     const base = Y.length; Y = Y.concat(nuevos); geoAsigna(nuevos, k);   // E-114 v1.79
-    nuevos.forEach((y, i) => { const m = y.y === 'z' ? L.marker([y.la, y.lo], {icon: y.oc ? ZICO0 : ZICO[y.c], title: y.n}) : y.y === 'b' ? L.circleMarker([y.la, y.lo], {radius: 7, color: '#fff', weight: 1.6, dashArray: '2 2', fillColor: COL[LVC[y.lv]] || COL.gris, fillOpacity: .95})
-      : L.marker([y.la, y.lo], {icon: y.y === 'm' || y.y === 'n' ? YICO[y.c] : casaIco, title: y.n}); m.on('click', () => abreFicha(fichaY(y), [y.la, y.lo], null)); m._y = y; YMK[base + i] = m; });
+    nuevos.forEach((y, i) => { const m = y.y === 'z' ? L.marker([y.la, y.lo], {icon: y.oc ? icoAct('s', '#9e9e9e', 1) : icoAct('s', YCOL[y.c]), title: y.n}) : y.y === 'b' ? L.circleMarker([y.la, y.lo], {radius: 7, color: '#fff', weight: 1.6, dashArray: '2 2', fillColor: COL[LVC[y.lv]] || COL.gris, fillOpacity: .95})
+      : L.marker([y.la, y.lo], {icon: y.y === 'm' || y.y === 'n' ? icoAct(m_k(y), YCOL[y.c]) : casaIco, title: y.n}); if (y.y === 'm' || y.y === 'n') m._k = m_k(y); m.on('click', () => abreFicha(fichaY(y), [y.la, y.lo], null)); m._y = y; YMK[base + i] = m; });
     if (k === 'n') { const s = $('licN'); if (s) s.textContent = '⛷ ' + (j.licencias || ''); estado(''); return true; }   // v1.86: ODbL aparte
     if (k === 'z') { const s = $('licZ'); if (s) s.textContent = '🧗 ' + (j.licencias || ''); const n0 = nuevos.filter(y => !y.oc).length;
       const a = $('nZ'); if (a) a.textContent = '(' + n0.toLocaleString('es-ES') + ' con datos)'; const b2 = $('nZ0'); if (b2) b2.textContent = '(' + (nuevos.length - n0).toLocaleString('es-ES') + ')';
@@ -540,7 +564,7 @@ function yeuIdx() { if (YEU.idx) return Promise.resolve(YEU.idx);
     YLIC.eu = YEU.idx.licencias || ''; return YEU.idx; }).catch(() => (YEU.pidx = null));
   return YEU.pidx; }
 function yeuMeter(nuevos) { const base = Y.length; Y = Y.concat(nuevos);
-  nuevos.forEach((y, i) => { const m = L.marker([y.la, y.lo], {icon: y.y === 'm' ? YICO[y.c] : casaIco, title: y.n}); m.on('click', () => abreFicha(fichaY(y), [y.la, y.lo], null)); m._y = y; YMK[base + i] = m; }); }
+  nuevos.forEach((y, i) => { const m = L.marker([y.la, y.lo], {icon: y.y === 'm' ? icoAct(m_k(y), YCOL[y.c]) : casaIco, title: y.n}); if (y.y === 'm') m._k = m_k(y); m.on('click', () => abreFicha(fichaY(y), [y.la, y.lo], null)); m._y = y; YMK[base + i] = m; }); }
 function yeuZona(ix, i) { const p = (ix.prov[i] || '|').split('|'); return [p[0], p[1]]; }
 function yeuClaves(ix) { const b = map.getBounds().pad(0.25), ks = [];
   for (let la = Math.floor(b.getSouth() / 2) * 2; la <= b.getNorth(); la += 2) for (let lo = Math.floor(b.getWest() / 2) * 2; lo <= b.getEast(); lo += 2) {
@@ -594,7 +618,7 @@ async function zeuCelda(k) {
   const nv = JSON.parse(t).rows.map((r, gi) => ({gi, y: 'z', eu: 1, la: r[0], lo: r[1], osm: r[2], n: r[3], zn: r[4], nv: r[5], gmin: r[6], gmax: r[7], c: r[8], es: r[9], ro: r[10], ori: r[11],
     lm: r[12], web: r[13], wp: r[14], de: r[15], ac: r[16], pr: (ZEU.pv[r[17]] || ['', ''])[0], cc: (ZEU.pv[r[17]] || ['', ''])[1], oc: r[18], mo: r[19], vias: r[20] || []}));
   const base = Y.length; Y = Y.concat(nv);
-  nv.forEach((y, i) => { const m = L.marker([y.la, y.lo], {icon: y.oc ? ZICO0 : ZICO[y.c], title: y.n}); m.on('click', () => abreFicha(fichaY(y), [y.la, y.lo], null)); m._y = y; YMK[base + i] = m; });
+  nv.forEach((y, i) => { const m = L.marker([y.la, y.lo], {icon: y.oc ? icoAct('s', '#9e9e9e', 1) : icoAct('s', YCOL[y.c]), title: y.n}); m.on('click', () => abreFicha(fichaY(y), [y.la, y.lo], null)); m._y = y; YMK[base + i] = m; });
   geoAsigna(nv, 'ze/' + k); return true; }
 async function zeuCarga() {
   if (!vals('cy').has('z') || map.getZoom() < 7) return false;
@@ -627,6 +651,7 @@ function aplicarY(CC, PR, q, R, cerca) {
     if (GS && !geoOk(y.g)) return;   // E-114 v1.79
     if (q && !(y.n + ' ' + y.pr + ' ' + y.cc + ' ' + (y.ma || '') + (y.y === 'm' || y.y === 'n' ? [...y.gg].map(g => ' ' + YTL[g]).join('') : y.y === 'z' ? ' escalada ' + (y.zn || '') : ' refugio libre')).toLowerCase().includes(q)) return;
     if (CEN) { const d = distKm(CEN.lat, CEN.lng, y.la, y.lo); if (R != null && d > R) return; cerca.push([d, -1e6 - j]); }
+    if ((y.y === 'm' || y.y === 'n') && y.gg && y.gg.length > 1) { const k = yKind(y, YG), mk = YMK[j]; if (mk && mk._k !== k) { mk._k = k; mk.setIcon(icoAct(k, YCOL[y.c])); } }   // v1.89
     (y.y === 'm' || y.y === 'n' ? onM : y.y === 'b' ? onB : y.y === 'z' ? onZ : onR).push(YMK[j]);
   });
   const sig = [[...YS], [...YG], sinDup, geoSig(), q, CEN ? [CEN.lat, CEN.lng, R] : '', Y.length, OCB, [...LVs], bf, inc, sinComb, zSin].join('|');
@@ -693,7 +718,8 @@ function euCeldas(b) {   // celdas del índice que tocan unos límites
 function euMarca(f) {
   const [la, lo, t] = f; let m;
   if (t === 'k' || t === 'a') m = L.marker([la, lo], {icon: ICOVAN[QCOL[euCal(f)]], title: f[3] || EUT[t]});   // furgoneta por calidad, como en España
-  else if (t === 'e') m = L.marker([la, lo], {icon: YICO[5], title: f[3] || EUT[t]});
+  else if (t === 'e') m = L.marker([la, lo], {icon: icoAct('e', YCOL[5]), title: f[3] || EUT[t]});
+  else if (t === 'f') m = L.marker([la, lo], {icon: icoAct('f', COL[KC[euK(f[14])]] || COL.gris), title: f[3] || EUT[t]});   // v1.89: escalera
   else if (t === 'w') m = L.circleMarker([la, lo], {radius: XK.f.r, color: '#fff', weight: 1, fillColor: XK.f.c, fillOpacity: .95});
   else if (t === 'v') m = L.circleMarker([la, lo], {radius: XK.v.r, color: '#fff', weight: 2, fillColor: XK.v.c, fillOpacity: .95});
   else m = L.circleMarker([la, lo], {radius: t === 'r' || t === 'l' ? 6 : 7, color: '#0007', weight: 1,
@@ -1164,7 +1190,7 @@ function filaBusca(r, idx) {
   else if (r.k === 'l') { ico = BICO.l; col = '#e53935'; tit = r.l.m; sub = ({c: 'Ciudad', t: 'Pueblo', v: 'Pueblo'}[r.l.osm] || 'Lugar') + ' · ' + provCerca(r.l) + ' · ver lo cercano'; }
   else if (r.k === 'y' && Y[r.j].y === 'z') { const y = Y[r.j]; ico = BICO.z; col = y.oc ? '#9e9e9e' : YCOL[y.c]; tit = y.n; sub = 'Zona de escalada (OpenStreetMap)' + (y.zn ? ' · ' + y.zn : '') + ' · ' + y.pr; }   // v1.84
   else if (r.k === 'y' && Y[r.j].y === 'n') { const y = Y[r.j]; ico = BICO.m; col = YCOL[y.c]; tit = y.n; sub = y.tp[0].toUpperCase() + y.tp.slice(1) + ' (OpenStreetMap) · ' + y.pr; }   // v1.86
-  else if (r.k === 'y') { const y = Y[r.j]; ico = BICO[y.y === 'm' ? 'm' : 'y']; col = y.y === 'm' ? YCOL[y.c] : '#ad1457'; tit = y.n; sub = (y.y === 'm' ? [...y.gg].map(g => YGN[g]).join(' / ') + ' (Camptocamp)' : 'Refugio libre (Refuges.info)') + ' · ' + y.pr; }
+  else if (r.k === 'y') { const y = Y[r.j]; ico = BICO[y.y === 'm' ? 'm' : 'y']; col = y.y === 'm' ? YCOL[y.c] : '#ad1457'; tit = y.n; sub = (y.y === 'm' ? [...y.gg].map(g => YGN[g]).join(' / ') : 'Refugio libre') + ' · ' + y.pr; }
   else if (r.k === 'e') { const t = r.r[3]; ico = BICO[EUB[t] === 'm' ? 'm' : EUB[t]]; col = t === 'c' ? CUEVA : t === 'r' || t === 'l' ? REFU : t === 'v' ? XK.v.c : t === 'k' ? PCOL.cam : t === 'a' ? PCOL.ac : COL.gris;
     tit = r.r[0]; sub = EUT[t] + ' · ' + 'fuera de España' + ' (OpenStreetMap)'; }
   else if (r.k === 'ye') { const m = r.r[3] === 'm'; ico = BICO[m ? 'm' : 'y']; col = m ? YCOL[r.r[7]] : '#ad1457'; tit = r.r[0];
@@ -1336,7 +1362,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v1.88', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v1.89', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
@@ -1579,10 +1605,27 @@ function abreDesdeEnlace() {
 // Casillas y desplegables del panel en localStorage «e114-seleccion-v1» (clave «#id» o «clase:valor»); país/provincia/municipio por
 // NOMBRE porque los índices geo/ cambian de una versión a otra. Lo que no esté guardado (casilla nueva) se queda como viene de fábrica.
 // No se guardan el buscador ni los km de «Buscar alrededor». «↺ Restablecer» borra lo guardado y recarga.
+// ---------- E-114 (v1.89, orden de Rafael 2026-12-03 18:52): UNA CASILLA POR ACTIVIDAD en «Tipo de actividad» ----------
+// 🧗 escalada (zonas de OpenStreetMap de España y Europa + vías de Camptocamp), ⛷ esquí de travesía, 🥾 raquetas, 🏔 alpinismo, crestas y hielo
+// (Camptocamp + rutas de invierno de OpenStreetMap). Mueven las casillas internas ocultas (#yInt): .cy[z], .cy[m] y .ym.
+function m_k(y) { return yKind(y, vals('ym')); }
+function actSync() {
+  const A = vals('act');
+  document.querySelectorAll('#yInt .ym').forEach(e => { e.checked = A.has(e.value); });
+  [['z', A.has('s')], ['m', A.size > 0]].forEach(([v, on]) => { const e = document.querySelector('#yInt .cy[value=' + v + ']'); if (e && e.checked !== on) { e.checked = on; e.dispatchEvent(new Event('change')); } });
+}
+document.querySelectorAll('.act').forEach(e => e.addEventListener('change', actSync));
+if ($('leyIco')) $('leyIco').innerHTML = [['s', 'escalada (mosquetón)'], ['e', 'esquí de travesía'], ['r', 'raquetas'], ['a', 'alpinismo (crampón)'], ['c', 'crestas'], ['h', 'hielo y mixto'], ['f', 'vía ferrata (escalera)']]
+  .map(([k, t]) => '<span style="white-space:nowrap">' + actSvg(k, '#2f6fd0', 16) + ' ' + t + '</span>').join(' · ');
+function selMigra(c) {   // selección guardada por la v1.88 (casillas internas) → casillas de actividad
+  if (!c || 'act:s' in c || !('cy:m' in c || 'cy:z' in c)) return;
+  const m = !!c['cy:m']; c['act:s'] = c['cy:z'] || (m && c['ym:s'] !== 0) ? 1 : 0;
+  ['e', 'r', 'a'].forEach(g => { c['act:' + g] = m && c['ym:' + g] !== 0 ? 1 : 0; });
+}
 var SEL_LISTO = false, SEL_FUERA = false;
 const SEL_K = 'e114-seleccion-v1';
 function selClave(e) { return e.id ? '#' + e.id : (e.className.split(' ')[0] || '?') + ':' + e.value; }
-function selCampos() { return [...document.querySelectorAll('#side input[type=checkbox], #side select')].filter(e => !['cc', 'pr', 'mu', 'rad'].includes(e.id)); }
+function selCampos() { return [...document.querySelectorAll('#side input[type=checkbox], #side select')].filter(e => !['cc', 'pr', 'mu', 'rad'].includes(e.id) && !e.closest('#yInt')); }
 function selLee() { try { return JSON.parse(localStorage.getItem(SEL_K) || 'null'); } catch (e) { return null; } }
 function selGeoNombres() {   // {p: ISO, r: región, m: municipio} o null; sin lugares-admin.json todavía, lo que hubiera guardado
   const L0 = GEO.L; if (!L0) { const v = selLee(); return (v && v.g) || null; }
@@ -1599,10 +1642,10 @@ function selGuarda() {
   try { localStorage.setItem(SEL_K, JSON.stringify(o)); } catch (e) {}
 }
 function selRestaura() {   // una vez, con los datos ya cargados y antes del primer aplicar()
-  if (SEL_LISTO) return; const v = selLee();
+  if (SEL_LISTO) return; const v = selLee(); selMigra(v && v.c);
   if (v && v.c) selCampos().forEach(e => { const k = selClave(e); if (!(k in v.c)) return;
     if (e.type === 'checkbox') { const on = !!v.c[k]; if (e.checked === on) return; e.checked = on;
-      if (e.classList.contains('cap') || e.classList.contains('cy')) e.dispatchEvent(new Event('change')); }   // sin burbuja: solo baja la capa; aplicar() va después
+      if (e.classList.contains('cap') || e.classList.contains('cy') || e.classList.contains('act')) e.dispatchEvent(new Event('change')); }   // sin burbuja: solo baja la capa; aplicar() va después
     else if ([...e.options].some(o => o.value === v.c[k])) e.value = v.c[k]; });
   SEL_LISTO = true; try { estadoGratis(); } catch (e) {}
 }
