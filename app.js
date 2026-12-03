@@ -1,4 +1,5 @@
-// Mapa de actividades v1.86 (2026-12-03, E-114 REPASO GENERAL DE ESPAÑA, 4.ª parte: RUTAS DE INVIERNO de OpenStreetMap —esquí de travesía, raquetas y fondo con nombre— dentro de «⛰ Montaña» y sus casillas, en archivo aparte invierno.json (ODbL); índices geo/ regenerados).
+// Mapa de actividades v1.87 (2026-12-03, E-114 EUROPA v3: 🧗 ZONAS DE ESCALADA de OpenStreetMap también en 47 países de Europa —escalada-eu/, celdas de 2° que se bajan al acercar el mapa con «🧗 Escalada» encendida—, misma ficha y casillas que en España; índices geo/ regenerados).
+// Antes v1.86 (2026-12-03, E-114 REPASO GENERAL DE ESPAÑA, 4.ª parte: RUTAS DE INVIERNO de OpenStreetMap —esquí de travesía, raquetas y fondo con nombre— dentro de «⛰ Montaña» y sus casillas, en archivo aparte invierno.json (ODbL); índices geo/ regenerados).
 //   Arreglo: los grupos de la montaña van en y.gg (el índice geo/ de la v1.79 los pisaba en y.g y fallaban su ficha y sus filtros).
 // Antes v1.85 (2026-12-03, E-114 REPASO GENERAL DE ESPAÑA, 3.ª parte: CAMPINGS Y ÁREAS de OpenStreetMap que faltaban en la pernocta («gratis» solo si OSM lo dice; servicios, estrellas, capacidad y horario en la ficha); datos.json v49 e índices geo/ regenerados).
 // Antes v1.84 (2026-12-03, E-114 REPASO GENERAL DE ESPAÑA, 2.ª parte: CAPAS NUEVAS 🧗 «Escalada (zonas)» —zonas de escalada de OpenStreetMap con sus vías y grados, enlace a OpenClimbing.org; las que no tienen datos, ocultas por defecto con casilla— y 🚿 «Duchas» de OpenStreetMap —gratis o de pago, precio, agua caliente y horario—; escalada.json nuevo, capas.json con duchas e índices geo/ regenerados).
@@ -490,7 +491,7 @@ function fichaY(y) {
     const gr = y.gmin && y.gmax ? (y.gmin === y.gmax ? y.gmin : y.gmin + ' a ' + y.gmax) : (y.gmax || y.gmin || '');
     const R = [['Tipo', 'Zona de escalada (OpenStreetMap)'], y.zn ? ['Zona / escuela', y.zn] : null, y.nv ? ['Vías en OSM', y.nv] : ['Vías en OSM', 'ninguna cartografiada'],
       gr ? ['Grados', gr] : null, y.es ? ['Estilo', [...y.es].map(c => ZEST[c] || c).join(', ')] : null, y.ro ? ['Roca', y.ro] : null, y.ori ? ['Orientación', y.ori] : null,
-      y.lm ? ['Vía más larga', y.lm + (/m$/.test(y.lm) ? '' : ' m')] : null, y.ac ? ['Acceso', y.ac] : null, ['Provincia', y.pr + (y.cc ? ' (' + y.cc + ')' : '')],
+      y.lm ? ['Vía más larga', y.lm + (/m$/.test(y.lm) ? '' : ' m')] : null, y.ac ? ['Acceso', y.ac] : null, y.eu ? ['País', y.pr] : ['Provincia', y.pr + (y.cc ? ' (' + y.cc + ')' : '')],
       y.oc ? ['Ojo', 'Zona con pocos datos en OpenStreetMap (' + (y.mo || 'sin datos') + ')'] : null,
       ['Ojo', 'Datos de OpenStreetMap: comprueba la reseña, el estado del equipamiento y las restricciones (aves, propiedad) antes de ir.']];
     const V = y.vias.length ? `<details class="zvias"><summary>${y.vias.length} vías (OpenStreetMap)</summary><table>${y.vias.map(v => `<tr><td>${esc(v[0] || '(sin nombre)')}</td><td>${esc([v[1], v[2] ? v[2] + (/m$/.test(v[2]) ? '' : ' m') : '', v[3] ? v[3] + ' chapas' : '', v[4] ? v[4] + ' largos' : ''].filter(Boolean).join(' · '))}</td></tr>`).join('')}</table></details>` : '';
@@ -580,6 +581,33 @@ let yeuOcu = false, yeuOtra = false;
 function yeuMirar() { if (yeuOcu) { yeuOtra = true; return; } yeuOcu = true;
   yeuCarga().catch(() => false).then(h => { yeuOcu = false; if (h) aplicar(); if (yeuOtra) { yeuOtra = false; yeuMirar(); } }); }
 map.on('moveend zoomend', yeuMirar);
+// ---------- E-114 v1.87: 🧗 ESCALADA DE EUROPA (OpenStreetMap, ODbL) — escalada-eu/indice.json + escalada-eu/<lat>_<lon>.json (celdas de 2°) ----------
+// Con «🧗 Escalada» encendida y zoom >= 7 se bajan las celdas visibles (y un margen) y se meten en Y como las de España (y: 'z', eu: 1).
+const ZEU = {idx: null, p: null, pv: [], celdas: {}};
+function zeuIdx() { if (ZEU.idx) return Promise.resolve(ZEU.idx);
+  if (!ZEU.p) ZEU.p = leeY('escalada-eu/indice.json').then(t => { ZEU.p = null; if (!t) return null; ZEU.idx = JSON.parse(t); ZEU.pv = ZEU.idx.prov.map(s => s.split('|')); return ZEU.idx; }).catch(() => (ZEU.p = null));
+  return ZEU.p; }
+async function zeuCelda(k) {
+  if (ZEU.celdas[k]) return false; ZEU.celdas[k] = 1; estado('Cargando escalada de Europa…'); const t = await leeY('escalada-eu/' + k + '.json');
+  if (!t) { delete ZEU.celdas[k]; return false; }
+  const nv = JSON.parse(t).rows.map((r, gi) => ({gi, y: 'z', eu: 1, la: r[0], lo: r[1], osm: r[2], n: r[3], zn: r[4], nv: r[5], gmin: r[6], gmax: r[7], c: r[8], es: r[9], ro: r[10], ori: r[11],
+    lm: r[12], web: r[13], wp: r[14], de: r[15], ac: r[16], pr: (ZEU.pv[r[17]] || ['', ''])[0], cc: (ZEU.pv[r[17]] || ['', ''])[1], oc: r[18], mo: r[19], vias: r[20] || []}));
+  const base = Y.length; Y = Y.concat(nv);
+  nv.forEach((y, i) => { const m = L.marker([y.la, y.lo], {icon: y.oc ? ZICO0 : ZICO[y.c], title: y.n}); m.on('click', () => abreFicha(fichaY(y), [y.la, y.lo], null)); m._y = y; YMK[base + i] = m; });
+  geoAsigna(nv, 'ze/' + k); return true; }
+async function zeuCarga() {
+  if (!vals('cy').has('z') || map.getZoom() < 7) return false;
+  const ix = await zeuIdx(); if (!ix) return false;
+  const b = map.getBounds().pad(0.25); let hay = false;
+  for (let la = Math.floor(b.getSouth() / 2) * 2; la <= b.getNorth(); la += 2) for (let lo = Math.floor(b.getWest() / 2) * 2; lo <= b.getEast(); lo += 2) {
+    const k = la + '_' + lo; if (ix.celdas[k] && !ZEU.celdas[k] && await zeuCelda(k)) hay = true; }
+  if (hay) { estado(''); const s = $('licZ'); if (s && !s.dataset.eu) { s.dataset.eu = '1'; s.textContent = (s.textContent ? s.textContent + ' · ' : '🧗 ') + ix.licencias; } }
+  return hay; }
+let zeuOcu = false, zeuOtra = false;
+function zeuMirar() { if (zeuOcu) { zeuOtra = true; return; } zeuOcu = true;
+  zeuCarga().catch(() => false).then(h => { zeuOcu = false; if (h) aplicar(); if (zeuOtra) { zeuOtra = false; zeuMirar(); } }); }
+map.on('moveend zoomend', zeuMirar);
+document.querySelectorAll('.cy').forEach(e => e.addEventListener('change', () => { if (e.checked && e.value === 'z') zeuMirar(); }));
 document.querySelectorAll('.cy').forEach(e => e.addEventListener('change', () => { if (e.checked) yeuMirar(); }));
 
 // Llamada desde aplicar(): filtra y agrupa las capas CC BY-SA; devuelve los contadores.
@@ -1306,7 +1334,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v1.86', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v1.87', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
