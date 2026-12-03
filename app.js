@@ -1,4 +1,5 @@
-// Mapa de actividades v1.90 (2026-12-03, E-114: TOQUE FÁCIL —zona táctil de 44 px en el móvil y, con varios puntos cerca, se abre el más cercano— e ICONOS por tipo —grifo, descensor en ocho, casco con frontal, casa, tienda, vaciado, ducha—, órdenes de Rafael 20:23; «Compartir» redondo y botón de INSTALAR al lado, orden 19:15).
+// Mapa de actividades v1.91 (2026-12-03, E-114: arreglo del botón redondo de instalar de la v1.90 —repetía el id del botón del panel y salía con texto—; ahora «btnTopInst»).
+// Antes v1.90 (2026-12-03, E-114: TOQUE FÁCIL —zona táctil de 44 px en el móvil y, con varios puntos cerca, se abre el más cercano— e ICONOS por tipo —grifo, descensor en ocho, casco con frontal, casa, tienda, vaciado, ducha—, órdenes de Rafael 20:23; «Compartir» redondo y botón de INSTALAR al lado, orden 19:15).
 // Antes v1.89 (2026-12-03, E-114: una casilla por ACTIVIDAD en «Tipo» —🧗 escalada de todas las fuentes, ⛷ esquí de travesía, 🥾 raquetas, 🏔 alpinismo, crestas y hielo—, fuera el bloque «Montaña (Camptocamp)» y ICONOS por actividad —mosquetón, esquiador, raquetas, crampón, crestas, hielo, escalera en ferratas— con el color de dificultad de siempre; orden de Rafael 18:52).
 // Antes v1.88 (2026-12-03, E-114: la SELECCIÓN de capas y filtros del panel se GUARDA en este navegador —recargar, volver, cerrar y abrir, versión nueva— y «↺ Restablecer» vuelve a la de fábrica; orden de Rafael 18:50).
 // Antes v1.87 (2026-12-03, E-114 EUROPA v3: 🧗 ZONAS DE ESCALADA de OpenStreetMap también en 47 países de Europa —escalada-eu/, celdas de 2° que se bajan al acercar el mapa con «🧗 Escalada» encendida—, misma ficha y casillas que en España; índices geo/ regenerados).
@@ -1398,7 +1399,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v1.90', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v1.91', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
@@ -1605,8 +1606,8 @@ async function comparte(titulo, texto, url) {
 // E-114 v1.90 (orden de Rafael 19:14): botón redondo de INSTALAR junto a «Compartir»; usa beforeinstallprompt si existe y, si no,
 // abre la hoja «Guardar el mapa» con los pasos de cada móvil; se oculta cuando el mapa ya se abre como app instalada.
 const enApp = () => { try { return matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: minimal-ui)').matches || navigator.standalone === true; } catch (e) { return false; } };
-function pintaInst() { const b = $('btnInst'); if (b) b.hidden = enApp(); }
-$('btnInst').onclick = async () => { gEvento('boton-instalar'); const pr = promptInst; if (!pr) { abreGuardar(); return; }
+function pintaInst() { const b = $('btnTopInst'); if (b) b.hidden = enApp(); }
+$('btnTopInst').onclick = async () => { gEvento('boton-instalar'); const pr = promptInst; if (!pr) { abreGuardar(); return; }
   promptInst = null; try { pr.prompt(); const r = await pr.userChoice; gEvento(r && r.outcome === 'accepted' ? 'acepta' : 'rechaza'); if (r && r.outcome === 'accepted') guardado(); } catch (e) {} pintaInst(); };
 addEventListener('appinstalled', pintaInst); pintaInst();
 $('btnShare').onclick = () => { try { window.GC && GC.compartir('mapa'); } catch (e) {} comparte('Mapa de actividades', INVITA, MAPA_URL); };
