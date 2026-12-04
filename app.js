@@ -1,3 +1,4 @@
+// CanterMaps v2.01 (2026-12-04, E-056: órdenes de Rafael 2026-12-03 16:15 y 20:27 y 2026-12-04 09:05 y 09:57 — NOMBRE «CanterMaps» (título, cabecera, icono al instalar) y MUDANZA a https://cantermaps.com/: la dirección antigua sigue funcionando y avisa de la mudanza con un botón que abre la nueva llevando tus datos (parkings marcados, propuestas, selección); idioma, compartir y estadísticas también en el dominio nuevo; datos iguales que la v2.00).
 // Mapa de actividades v2.00 (2026-12-04, E-114: ORDEN de Rafael 2026-12-03 17:57 punto 3 — ESCUELAS DE ESCALADA DE CAMPTOCAMP DEL MUNDO (5.341) en cc-by-sa/escuelas-camptocamp.json; las que son la misma zona que una de OpenStreetMap ya publicada siguen sin duplicarse; país según los índices geo/).
 // Antes v1.99 (2026-12-04, E-114: ORDEN de Rafael 2026-12-03 17:57 — ESCUELAS DE ESCALADA DE CAMPTOCAMP de España, Portugal, Andorra y Marruecos en cc-by-sa/escuelas-camptocamp.json (CC BY-SA, aparte): se bajan con «🧗 Escalada»; las que son la misma zona que una de OpenStreetMap no se duplican: sus vías, grados y enlace salen en la ficha de esa zona como segunda fuente; descripción redactada por el mapa; índices geo/).
 // Antes v1.98 (2026-12-04, E-114: NOTA de Rafael 18:26 — las cuevas pequeñas o sin interés deportivo de las demás fuentes (OSM, Wikidata, Karsteau, Karstexplo, Catálogo Andaluz) también salen al desmarcar «Solo interés deportivo», salvo Matienzo y duplicados; tabla v51 e índices geo/).
@@ -1344,7 +1345,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v2.00';
+const APP_V = 'v2.01';
 function avisoVersion(v) { if (v && v !== APP_V) { $('actuV').textContent = v; $('actuB').hidden = false; } }
 $('actuBb').onclick = () => { $('actuB').hidden = true; location.reload(); };
 $('actuBx').onclick = () => { $('actuB').hidden = true; };
@@ -1511,7 +1512,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v2.00', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v2.01', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
@@ -1564,7 +1565,10 @@ $('btnInfo').onclick = () => abreBienvenida();   // E-102: contador público
 // Solo si el usuario lo elige (botón 🌐 o aviso en la bienvenida): la página se abre por el proxy de Google
 // (canterigeno-github-io.translate.goog), que traduce también las fichas y todo lo que se pinta después.
 // Sin cobertura no hay traducción: el mapa original (español) sigue funcionando sin red.
-const TR_HOST = 'canterigeno-github-io.translate.goog', ORIG_HOST = 'canterigeno.github.io';
+// v2.01: el host original depende de dónde se abra (cantermaps.com o la dirección antigua de github.io).
+const HOSTS_MAPA = ['cantermaps.com', 'www.cantermaps.com', 'canterigeno.github.io'];
+const ORIG_HOST = (() => { const h = location.hostname; if (/\.translate\.goog$/.test(h)) { const o = h.replace(/\.translate\.goog$/, '').replace(/-/g, '.'); return HOSTS_MAPA.includes(o) ? o : 'cantermaps.com'; } return HOSTS_MAPA.includes(h) ? h : 'cantermaps.com'; })();
+const TR_HOST = ORIG_HOST.replace(/\./g, '-') + '.translate.goog';
 const EN_TRAD = /\.translate\.goog$/.test(location.hostname);
 const IDIOMAS = [['en', 'English'], ['fr', 'Français'], ['de', 'Deutsch'], ['it', 'Italiano'], ['pt', 'Português'], ['ca', 'Català'],
   ['eu', 'Euskara'], ['gl', 'Galego'], ['nl', 'Nederlands'], ['pl', 'Polski'], ['cs', 'Čeština'], ['sk', 'Slovenčina'], ['sl', 'Slovenščina'],
@@ -1580,8 +1584,8 @@ function idiomaActual() { try { return new URLSearchParams(location.search).get(
 function urlIdioma(tl) {
   const u = new URL(location.href);
   for (const k of [...u.searchParams.keys()]) if (k.startsWith('_x_tr_')) u.searchParams.delete(k);
-  if (tl === 'es') { u.hostname = ORIG_HOST; u.protocol = 'https:'; return u.toString(); }
-  u.hostname = TR_HOST; u.protocol = 'https:';
+  if (tl === 'es') { u.hostname = ORIG_HOST; u.protocol = 'https:'; u.port = ''; return u.toString(); }
+  u.hostname = TR_HOST; u.protocol = 'https:'; u.port = '';
   u.searchParams.set('_x_tr_sl', 'es'); u.searchParams.set('_x_tr_tl', tl); u.searchParams.set('_x_tr_hl', tl); u.searchParams.set('_x_tr_pto', 'wapp');
   return u.toString();
 }
@@ -1631,7 +1635,7 @@ function gInstalada() {
 function gEvento(q) { try { if (window.GC && GC.activo) GC.guardar(q); } catch (e) {} }
 function gPlataforma() { return EN_TRAD ? 'traducida' : G_APP ? 'dentro-de-app' : G_IOS ? 'iphone' : promptInst ? 'instalable' : G_AND ? 'android' : 'ordenador'; }
 function intentChrome() {   // E-113: abre esta misma dirección en Chrome desde el navegador de otra app (Android)
-  const u = new URL(location.href); if (EN_TRAD) { return 'intent://' + ORIG_HOST + '/mapa-actividades/?guardar=1#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(urlMapa()) + ';end'; }
+  const u = new URL(location.href); if (EN_TRAD) { return 'intent://' + ORIG_HOST + (ORIG_HOST === 'canterigeno.github.io' ? '/mapa-actividades/' : '/') + '?guardar=1#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(urlMapa()) + ';end'; }
   u.searchParams.set('guardar', '1');
   return 'intent://' + u.host + u.pathname + u.search + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(u.toString()) + ';end';
 }
@@ -1669,12 +1673,12 @@ function abreGuardar() {
   $('guardManda').hidden = !navigator.share;
   $('guardD').hidden = false; setTimeout(() => $('guardX').focus(), 30);
 }
-const urlMapa = () => 'https://canterigeno.github.io/mapa-actividades/';
+const urlMapa = () => 'https://cantermaps.com/';
 $('guardCopia').onclick = async () => {
   let ok = false; try { await navigator.clipboard.writeText(urlMapa()); ok = true; } catch (e) {}
   aviso(ok ? 'Enlace copiado' : 'Copia este enlace: ' + urlMapa(), ok ? 2600 : 9000); gEvento('copia');
 };
-$('guardManda').onclick = async () => { try { await navigator.share({title: 'Mapa de actividades', text: 'Mapa de barrancos, cuevas, ferratas, montaña y pernocta', url: urlMapa()}); gEvento('manda'); } catch (e) {} };
+$('guardManda').onclick = async () => { try { await navigator.share({title: 'CanterMaps', text: 'CanterMaps: mapa de barrancos, cuevas, ferratas, montaña y pernocta', url: urlMapa()}); gEvento('manda'); } catch (e) {} };
 $('guardYa').onclick = () => { ponG({ya: 1}); gEvento('ya-lo-tengo'); cierraGuardar(); pintaGuardar(); aviso('Perfecto: ya no te lo recordamos'); };
 const cierraGuardar = () => { $('guardD').hidden = true; };
 $('guardX').onclick = cierraGuardar;
@@ -1700,7 +1704,7 @@ try { if (new URLSearchParams(location.search).get('guardar') === '1' && !gInsta
 // ---------- E-096 (v1.49): COMPARTIR — el mapa (botón de la franja de arriba) y cada ficha ----------
 // Usa el compartir del sistema (Web Share API); si no hay, copia al portapapeles y avisa «Enlace copiado».
 // El enlace de una ficha abre el mapa con esa ficha (?id=ID de la tabla); los puntos de agua/vaciado van por coordenadas (?ll=lat,lon).
-const MAPA_URL = location.hostname === 'canterigeno.github.io' ? 'https://canterigeno.github.io/mapa-actividades/' : location.origin + location.pathname.replace(/index\.html$/, '');
+const MAPA_URL = HOSTS_MAPA.includes(location.hostname) || EN_TRAD ? 'https://cantermaps.com/' : location.origin + location.pathname.replace(/index\.html$/, '');
 const INVITA = 'Mapa gratis de barrancos, vías ferratas, cuevas y sitios para dormir en furgo en toda España, con filtros y sin cobertura:';
 let avisoT = null;
 function aviso(t, ms = 2600) { const a = $('aviso'); a.textContent = t; a.hidden = false; clearTimeout(avisoT); avisoT = setTimeout(() => { a.hidden = true; }, ms); }
@@ -1823,3 +1827,62 @@ function selGeoIni() {   // país/provincia/municipio guardados, en cuanto está
   if (P.length) aplicar();
 }
 if ($('selReset')) $('selReset').onclick = () => { SEL_FUERA = true; try { localStorage.removeItem(SEL_K); } catch (e) {} location.reload(); };
+
+
+// ---------- E-056 v2.01 (orden de Rafael 2026-12-03 20:27): MUDANZA a cantermaps.com sin romper a nadie ----------
+// En la dirección ANTIGUA (canterigeno.github.io/mapa-actividades/ y su traducción) el mapa sigue funcionando entero y sale
+// arriba un aviso «CanterMaps se ha mudado» con un botón que abre https://cantermaps.com/ llevando tus datos de este
+// navegador en el «#» del enlace (no se manda a ningún servidor). En cantermaps.com, si llega «#importar=…», se pregunta
+// antes de copiarlos y nunca se pisa lo que ya hubiera allí (parkings y propuestas se juntan).
+const MUD_CLAVES = [MIOS_KEY, PROP_KEY, DISP_KEY, VISTA_KEY, SEL_K, BIEN_KEY], MUD_LUEGO = 'e056-mudanza-luego', MUD_DEST = 'https://cantermaps.com/';
+const MUD_VIEJO = location.hostname === 'canterigeno.github.io' || location.hostname === 'canterigeno-github-io.translate.goog'
+  || new URLSearchParams(location.search).get('mudanza') === 'prueba';
+function mudB64(s) { const b = new TextEncoder().encode(s); let t = ''; for (let i = 0; i < b.length; i += 0x8000) t += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(t).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+function mudDeB64(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; const t = atob(s), b = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) b[i] = t.charCodeAt(i); return new TextDecoder().decode(b); }
+function mudEnlace() {
+  const d = {}; for (const k of MUD_CLAVES) { try { const v = localStorage.getItem(k); if (v !== null) d[k] = v; } catch (e) {} }
+  const destino = (new URLSearchParams(location.search).get('mudanza_destino')) || MUD_DEST;   // solo para las pruebas
+  return Object.keys(d).length ? destino + '#importar=' + mudB64(JSON.stringify({v: 1, de: location.hostname, d})) : destino;
+}
+function mudAviso() {
+  if (!MUD_VIEJO) return;
+  try { if (Date.now() - (+localStorage.getItem(MUD_LUEGO) || 0) < 3 * 864e5) return; } catch (e) {}
+  const inst = (() => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } })();
+  const n = (() => { try { return Object.keys(JSON.parse(localStorage.getItem(MIOS_KEY) || '{}') || {}).length; } catch (e) { return 0; } })();
+  const np = (() => { try { return (JSON.parse(localStorage.getItem(PROP_KEY) || '[]') || []).length; } catch (e) { return 0; } })();
+  const div = document.createElement('div'); div.id = 'mudanza'; div.setAttribute('role', 'alert'); div.translate = true;
+  div.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:4000;background:#1f3b2d;color:#fff;padding:10px 12px;font:15px/1.35 system-ui,sans-serif;box-shadow:0 2px 8px #0006;display:flex;flex-wrap:wrap;gap:8px;align-items:center';
+  const datos = n || np ? ` Tus datos de aquí (${n ? n + ' parking(s) marcado(s)' : ''}${n && np ? ' y ' : ''}${np ? np + ' propuesta(s)' : ''}, y tu selección) se llevan con el botón.` : '';
+  div.innerHTML = '<span style="flex:1 1 260px"><b>CanterMaps se ha mudado a cantermaps.com</b>. ' +
+    (inst ? 'Ábrela con el botón e instálala desde allí («Guardar el mapa»); después puedes quitar esta app.' : 'Esta dirección sigue funcionando, pero la buena es la nueva.') + datos + '</span>' +
+    '<a id="mudIr" href="#" style="background:#fff;color:#1f3b2d;font-weight:700;padding:8px 12px;border-radius:20px;text-decoration:none">Abrir cantermaps.com</a>' +
+    '<button id="mudLuego" type="button" style="background:transparent;color:#fff;border:1px solid #fff9;padding:7px 10px;border-radius:20px">Más tarde</button>';
+  document.body.appendChild(div);
+  const ir = div.querySelector('#mudIr');
+  ir.href = mudEnlace();
+  ir.onclick = () => { ir.href = mudEnlace(); try { if (window.GC && GC.activo) GC.guardar('mudanza-abrir'); } catch (e) {} if (inst) { ir.target = '_blank'; ir.rel = 'noopener'; } };
+  div.querySelector('#mudLuego').onclick = () => { try { localStorage.setItem(MUD_LUEGO, String(Date.now())); } catch (e) {} div.remove(); };
+}
+function mudImportar() {
+  const hs = location.hash || ''; if (!hs.startsWith('#importar=')) return;
+  let p = null; try { p = JSON.parse(mudDeB64(hs.slice(10))); } catch (e) { p = null; }
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  if (!p || !p.d || typeof p.d !== 'object') { aviso('El enlace de traspaso no se ha podido leer'); return; }
+  let n = 0, np = 0; try { n = Object.keys(JSON.parse(p.d[MIOS_KEY] || '{}') || {}).length; np = (JSON.parse(p.d[PROP_KEY] || '[]') || []).length; } catch (e) {}
+  if (!confirm('¿Traer tus datos del mapa antiguo a CanterMaps?\n\n' + (n ? '· ' + n + ' parking(s) marcado(s)\n' : '') + (np ? '· ' + np + ' propuesta(s) enviadas\n' : '') + '· tu selección de capas y filtros\n\nLo que ya tengas aquí no se borra.')) return;
+  let hechos = 0;
+  for (const k of MUD_CLAVES) {
+    if (!(k in p.d) || typeof p.d[k] !== 'string') continue;
+    let actual = null; try { actual = localStorage.getItem(k); } catch (e) {}
+    try {
+      if (actual === null) { localStorage.setItem(k, p.d[k]); hechos++; }
+      else if (k === MIOS_KEY) { const o = Object.assign({}, JSON.parse(p.d[k]) || {}, JSON.parse(actual) || {}); localStorage.setItem(k, JSON.stringify(o)); hechos++; }
+      else if (k === PROP_KEY) { const ya = JSON.parse(actual) || [], vis = new Set(ya.map(x => JSON.stringify(x))); for (const x of JSON.parse(p.d[k]) || []) if (!vis.has(JSON.stringify(x))) ya.push(x); localStorage.setItem(k, JSON.stringify(ya.slice(-300))); hechos++; }
+    } catch (e) {}
+  }
+  try { if (window.GC && GC.activo) GC.guardar('mudanza-importa'); } catch (e) {}
+  try { sessionStorage.setItem('e056-mudanza-hecha', String(hechos)); } catch (e) {}
+  location.reload();
+}
+(() => { try { const h = sessionStorage.getItem('e056-mudanza-hecha'); if (h !== null) { sessionStorage.removeItem('e056-mudanza-hecha'); setTimeout(() => aviso('Datos del mapa antiguo traídos', 4000), 800); } } catch (e) {} })();
+if (MUD_VIEJO) setTimeout(mudAviso, 400); else { mudImportar(); window.addEventListener('hashchange', mudImportar); }

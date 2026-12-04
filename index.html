@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Mapa de actividades</title>
+<title>CanterMaps — mapa de actividades</title>
 <meta name="description" content="Barrancos, vías ferratas, cuevas y pernocta en furgo, con filtros y uso sin cobertura.">
 <meta name="theme-color" content="#1f3b2d">
 <meta name="robots" content="noai, noimageai">
 <meta name="googlebot" content="noai, noimageai">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="icono-192.png">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Actividades"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="CanterMaps"><meta name="application-name" content="CanterMaps"><link rel="canonical" href="https://cantermaps.com/"><meta name="mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="vendor/leaflet.min.css">
 <link rel="stylesheet" href="vendor/MarkerCluster.min.css">
 <link rel="stylesheet" href="vendor/MarkerCluster.Default.min.css">
@@ -90,7 +90,7 @@ button.share:active{transform:scale(.97)}button.share.sm{height:auto;padding:5px
 <div id="guardB" hidden role="region" aria-label="Guardar el mapa"><span>📲 <b>Guarda el mapa</b> para tenerlo siempre a mano</span><button id="guardBb" type="button">Guardar</button><button id="guardBx" type="button" aria-label="Ahora no" title="Ahora no">✕</button></div>
 <div id="aviso" role="status" aria-live="polite" hidden></div>
 <div id="app"><div id="side">
-<h1>Mapa de actividades <small>v2.00</small></h1>
+<h1>CanterMaps <small>v2.01</small></h1>
 <div id="fuente"><small>Cargando datos…</small></div>
 <div id="estado"></div>
 <input id="q" type="search" placeholder="Buscar nombre o zona…" style="margin-top:8px">
@@ -180,7 +180,7 @@ button.share:active{transform:scale(.97)}button.share.sm{height:auto;padding:5px
 </div><div id="map"></div>
 <div id="ficha" hidden role="dialog" aria-label="Ficha del punto"><div class="fcab"><button id="fichaSh" type="button" class="share sm" title="Compartir esta ficha" aria-label="Compartir esta ficha"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Compartir</span></button><button id="fichaCen" type="button" title="Centrar el mapa en este punto" aria-label="Centrar">◎</button><button id="fichaX" type="button" title="Cerrar (Esc)" aria-label="Cerrar">✕</button></div><div id="fichaC0"></div></div></div>
 <div id="propD" hidden role="dialog" aria-modal="true" aria-labelledby="propT"><div class="pcaja"><div class="fcab"><b id="propT"></b><button id="propX" type="button" aria-label="Cerrar">✕</button></div><div id="propC"></div></div></div>
-<div id="bienD" hidden role="dialog" aria-modal="true" aria-labelledby="bienT"><div class="bcj"><h2 id="bienT">Mapa de actividades</h2><p id="bienLang" hidden><button id="bienLangB" type="button" class="blang"></button></p><p>Para encontrar <b>barrancos, cuevas, vías ferratas y refugios</b>; <b>montaña</b>: esquí de travesía, raquetas, alpinismo y crestas, y escalada; <b>refugios libres</b>; <b>sitios de pernocta</b> en furgo o autocaravana (áreas, campings y sitios naturales, gratis o de pago) y <b>puntos de agua y de vaciado</b>. Y seguimos añadiendo más.</p><ul><li>🔍 Arriba, busca un sitio o un pueblo.</li><li>En el panel, en «Tipo de actividad», elige qué ver: al abrir salen barrancos, ferratas y cuevas; ahí se encienden montaña, refugios, pernocta, agua y vaciado.</li><li>Toca un punto para ver su ficha, el parking y cómo llegar (en la nieve, también el boletín de aludes).</li><li>🌐 Arriba, el mapa en otro idioma.</li><li>Sin cobertura: guarda antes la zona.</li></ul><p id="actu" class="actu"></p><p id="visitas" class="actu" hidden></p><button id="bienGuardar" type="button" class="bguardar" hidden>📲 Guardar el mapa en el móvil</button><p id="bienGuardarT" class="actu" hidden>Así lo tienes siempre a mano, en la pantalla de inicio, y funciona sin cobertura.</p><p class="actu"><button id="bienBuz" type="button">✉ Sugerencias o contacto</button></p><button id="bienOk" type="button">Entendido</button></div></div>
+<div id="bienD" hidden role="dialog" aria-modal="true" aria-labelledby="bienT"><div class="bcj"><h2 id="bienT">CanterMaps</h2><p class="actu">Mapa de actividades</p><p id="bienLang" hidden><button id="bienLangB" type="button" class="blang"></button></p><p>Para encontrar <b>barrancos, cuevas, vías ferratas y refugios</b>; <b>montaña</b>: esquí de travesía, raquetas, alpinismo y crestas, y escalada; <b>refugios libres</b>; <b>sitios de pernocta</b> en furgo o autocaravana (áreas, campings y sitios naturales, gratis o de pago) y <b>puntos de agua y de vaciado</b>. Y seguimos añadiendo más.</p><ul><li>🔍 Arriba, busca un sitio o un pueblo.</li><li>En el panel, en «Tipo de actividad», elige qué ver: al abrir salen barrancos, ferratas y cuevas; ahí se encienden montaña, refugios, pernocta, agua y vaciado.</li><li>Toca un punto para ver su ficha, el parking y cómo llegar (en la nieve, también el boletín de aludes).</li><li>🌐 Arriba, el mapa en otro idioma.</li><li>Sin cobertura: guarda antes la zona.</li></ul><p id="actu" class="actu"></p><p id="visitas" class="actu" hidden></p><button id="bienGuardar" type="button" class="bguardar" hidden>📲 Guardar el mapa en el móvil</button><p id="bienGuardarT" class="actu" hidden>Así lo tienes siempre a mano, en la pantalla de inicio, y funciona sin cobertura.</p><p class="actu"><button id="bienBuz" type="button">✉ Sugerencias o contacto</button></p><button id="bienOk" type="button">Entendido</button></div></div>
 <script src="vendor/leaflet.min.js"></script>
 <script src="vendor/leaflet.markercluster.min.js"></script>
 <script src="vendor/protomaps-leaflet.js"></script>

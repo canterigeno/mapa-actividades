@@ -1,3 +1,4 @@
+// CanterMaps v2.01 (2026-12-04, E-056: cuenta también en cantermaps.com y su traducción).
 // Mapa de actividades v1.82 (2026-12-03, E-114: guarda el ÚLTIMO número de visitas leído —solo ese número y la fecha, en este navegador; no sirve para contar ni identifica a nadie— para enseñarlo si goatcounter.com está bloqueado o sin cobertura). Antes v1.56 (2026-11-29, E-113: el número público usa también el contador de la página, porque TOTAL.json de GoatCounter daba 0). Antes v1.55 (2026-11-29, E-112: eventos «guardar/…» —qué dispositivo abre la hoja, instalar, copiar, mandar, ya lo tengo—). Antes v1.54 (2026-11-29, E-110: también cuenta en la versión traducida por Google —canterigeno-github-io.translate.goog— y el evento «idioma/xx» al elegir idioma). Antes v1.53 (2026-11-29, E-109: código de GoatCounter puesto → cuenta de verdad). Antes v1.52 (2026-11-29, E-102): ESTADÍSTICAS DE VISITAS con GoatCounter (goatcounter.com).
 // Sin cookies, sin localStorage para contar, sin datos personales: GoatCounter no guarda la IP (solo un resumen temporal
 // para no contar dos veces) y saca país/región y móvil/PC del navegador. Así no hace falta aviso de cookies (RGPD).
@@ -10,7 +11,7 @@
 const GC_CODIGO = 'mapa-actividades';
 const GC = (() => {
   const q = new URLSearchParams(location.search);
-  const activo = !!GC_CODIGO && (location.hostname === 'canterigeno.github.io' || location.hostname === 'canterigeno-github-io.translate.goog' || q.get('gc') === 'prueba');
+  const activo = !!GC_CODIGO && (['canterigeno.github.io', 'canterigeno-github-io.translate.goog', 'cantermaps.com', 'www.cantermaps.com', 'cantermaps-com.translate.goog'].includes(location.hostname) || q.get('gc') === 'prueba');
   const base = 'https://' + GC_CODIGO + '.goatcounter.com';
   const corta = (s, n) => String(s || '').replace(/[\u0000-\u001f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
   function envia(p, t, ev) {
