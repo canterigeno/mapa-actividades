@@ -90,7 +90,7 @@ button.share:active{transform:scale(.97)}button.share.sm{height:auto;padding:5px
 <div id="guardB" hidden role="region" aria-label="Guardar el mapa"><span>📲 <b>Guarda el mapa</b> para tenerlo siempre a mano</span><button id="guardBb" type="button">Guardar</button><button id="guardBx" type="button" aria-label="Ahora no" title="Ahora no">✕</button></div>
 <div id="aviso" role="status" aria-live="polite" hidden></div>
 <div id="app"><div id="side">
-<h1><img src="logo-cantermaps-simple.svg" alt="" class="logoh" width="26" height="26">CanterMaps <small>v2.08</small></h1>
+<h1><img src="logo-cantermaps-simple.svg" alt="" class="logoh" width="26" height="26">CanterMaps <small>v2.09</small></h1>
 <div id="novP" class="nov" role="status" hidden></div>
 <div id="fuente"><small>Cargando datos…</small></div><div id="novF" class="actu" hidden></div>
 <div id="estado"></div>
@@ -163,7 +163,8 @@ button.share:active{transform:scale(.97)}button.share.sm{height:auto;padding:5px
 <label><input type="checkbox" class="xk" value="x"><span class="dot" style="background:#80cbc4"></span>Manantiales sin confirmar <small class="n"></small></label>
 <div style="margin-top:4px"><b>Servicios furgo/AC</b></div>
 <label><input type="checkbox" class="xk" value="v" checked><span class="dot" style="background:#6d4c41"></span>Vaciado (grises / WC químico) <small class="n"></small></label>
-<label><input type="checkbox" class="xk" value="h" checked><span class="dot" style="background:#8e24aa"></span>Duchas <small class="n"></small></label><br>
+<label><input type="checkbox" class="xk" value="h" checked><span class="dot" style="background:#8e24aa"></span>Duchas <small class="n"></small></label>
+<label><input type="checkbox" id="duPlaya">Duchas de playa <small>(agua fría)</small> <small id="nDuY"></small></label><br>
 <label><input type="checkbox" class="xg" value="g" checked>Gratis</label><label><input type="checkbox" class="xg" value="p" checked>De pago</label><label><input type="checkbox" class="xg" value="?" checked>Sin dato</label>
 <br><small>Se descargan al encender «💧 Agua», «🚐 Vaciado» o «🚿 Duchas» en Tipo (≈1,2 MB). Gratis / de pago vale para vaciado, llenado de depósito y duchas (muchas duchas son de playa). No son sitios para dormir: no cuentan en «Solo pernocta gratis». «Potable» solo si OpenStreetMap lo dice.</small></fieldset>
 <fieldset><legend>🧗 Escalada</legend>
