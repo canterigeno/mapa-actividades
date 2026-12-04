@@ -1,4 +1,5 @@
-// Mapa de actividades v1.98 (2026-12-04, E-114: NOTA de Rafael 18:26 — las cuevas pequeñas o sin interés deportivo de las demás fuentes (OSM, Wikidata, Karsteau, Karstexplo, Catálogo Andaluz) también salen al desmarcar «Solo interés deportivo», salvo Matienzo y duplicados; tabla v51 e índices geo/).
+// Mapa de actividades v1.99 (2026-12-04, E-114: ORDEN de Rafael 2026-12-03 17:57 — ESCUELAS DE ESCALADA DE CAMPTOCAMP de España, Portugal, Andorra y Marruecos en cc-by-sa/escuelas-camptocamp.json (CC BY-SA, aparte): se bajan con «🧗 Escalada»; las que son la misma zona que una de OpenStreetMap no se duplican: sus vías, grados y enlace salen en la ficha de esa zona como segunda fuente; descripción redactada por el mapa; índices geo/).
+// Antes v1.98 (2026-12-04, E-114: NOTA de Rafael 18:26 — las cuevas pequeñas o sin interés deportivo de las demás fuentes (OSM, Wikidata, Karsteau, Karstexplo, Catálogo Andaluz) también salen al desmarcar «Solo interés deportivo», salvo Matienzo y duplicados; tabla v51 e índices geo/).
 // Antes v1.97 (2026-12-04, E-114: 4.664 cavidades de Cataluña de Espeleoíndex —datos técnicos CC BY-NC 4.0, enlace a su ficha— y casilla general «Solo interés deportivo», marcada de fábrica: las cuevas que no llegan a 100 m de desarrollo ni 50 m de desnivel salen solo al desmarcarla, atenuadas y con aviso en la ficha; tabla v50 e índices geo/ regenerados).
 // Antes v1.96 (2026-12-04, E-114 EUROPA: vías ferratas y barrancos con nombre de OpenStreetMap que faltaban; índices geo/ regenerados).
 // Antes v1.95 (2026-12-04, E-114 EUROPA: duchas de OpenStreetMap en 45 países con «🚿 Duchas», y ducha, precio, aseos, agua, luz, vaciado y horario en las fichas de campings y áreas de Europa; índices geo/ regenerados).
@@ -411,7 +412,7 @@ document.querySelectorAll('.cap').forEach(e => e.addEventListener('change', () =
 // ---------- E-101 (v1.51): CAPAS CC BY-SA APARTE — ⛰ Montaña de Camptocamp.org y 🛖 refugios libres de Refuges.info ----------
 // Cada una va en su propio archivo (cc-by-sa/*.json) con su licencia y atribución dentro: NO se mezclan con datos.json ni capas.json,
 // para que la licencia CC BY-SA (compartir igual) no alcance al resto del mapa. Solo se descargan al encender la capa y «Guardar zona» las guarda.
-const YURL = {m: 'cc-by-sa/montana-camptocamp.json', r: 'cc-by-sa/refugios-refuges-info.json', b: 'cc-by-nc-sa/barrancos-opencanyon.json', z: 'escalada.json', n: 'invierno.json'};   // v1.86: n = invierno de OSM (ODbL), va con «⛰ Montaña»   // v1.84: z = escalada de OSM (ODbL)   // E-114b: b = CC BY-NC-SA (aparte)
+const YURL = {m: 'cc-by-sa/montana-camptocamp.json', r: 'cc-by-sa/refugios-refuges-info.json', b: 'cc-by-nc-sa/barrancos-opencanyon.json', z: 'escalada.json', n: 'invierno.json', k: 'cc-by-sa/escuelas-camptocamp.json'};   // v1.99: k = escuelas de escalada de Camptocamp (CC BY-SA), va con «🧗 Escalada»   // v1.86: n = invierno de OSM (ODbL), va con «⛰ Montaña»   // v1.84: z = escalada de OSM (ODbL)   // E-114b: b = CC BY-NC-SA (aparte)
 const PAISN = {AD: 'Andorra', AL: 'Albania', AT: 'Austria', BA: 'Bosnia y Herzegovina', BG: 'Bulgaria', CH: 'Suiza', DE: 'Alemania', FR: 'Francia', GB: 'Reino Unido', GE: 'Georgia', GR: 'Grecia', HR: 'Croacia',
   IT: 'Italia', LI: 'Liechtenstein', MC: 'Mónaco', ME: 'Montenegro', MK: 'Macedonia del Norte', PL: 'Polonia', PT: 'Portugal', RO: 'Rumanía', RS: 'Serbia', RU: 'Rusia', SI: 'Eslovenia', SK: 'Eslovaquia', TR: 'Turquía'};
 const YCOL = ['#2e9e4f', '#2f6fd0', '#d23a2f', '#8a3fc4', '#111', '#8a8f8c'];   // verde, azul, rojo, morado, negro, gris (sin grado)
@@ -509,8 +510,9 @@ async function leeY(u) {   // red primero; sin cobertura, la copia guardada (com
 function cargaY(k) {
   if (YCARGA[k]) return YCARGA[k];
   if (k === 'm') cargaY('n').then(ok => { if (ok) aplicar(); });   // v1.86: con la montaña, también el invierno de OSM
+  if (k === 'z') cargaY('k').then(ok => { if (ok) aplicar(); });   // v1.99: con la escalada, también las escuelas de Camptocamp
   YCARGA[k] = (async () => {
-    estado(k === 'm' ? 'Cargando montaña de Camptocamp (≈0,2 MB)…' : k === 'z' ? 'Cargando zonas de escalada (≈0,2 MB)…' : k === 'n' ? 'Cargando rutas de invierno de OpenStreetMap…' : k === 'b' ? 'Cargando barrancos de Europa de OpenCanyon (≈0,2 MB)…' : 'Cargando refugios de Refuges.info…');
+    estado(k === 'm' ? 'Cargando montaña de Camptocamp (≈0,2 MB)…' : k === 'z' ? 'Cargando zonas de escalada (≈0,2 MB)…' : k === 'n' ? 'Cargando rutas de invierno de OpenStreetMap…' : k === 'b' ? 'Cargando barrancos de Europa de OpenCanyon (≈0,2 MB)…' : k === 'k' ? 'Cargando escuelas de escalada de Camptocamp…' : 'Cargando refugios de Refuges.info…');
     const txt = await leeY(YURL[k]);
     if (!txt) { estado('No se ha podido cargar la capa (sin cobertura y sin copia guardada).'); YCARGA[k] = null; return false; }
     const j = JSON.parse(txt), pv = (j.prov || []).map(s => s.split('|')), nuevos = [];
@@ -518,6 +520,8 @@ function cargaY(k) {
       pa: r[14], cc: PAISN[r[14]] || r[14], pr: r[15] || '', ps: r[16], pi: r[17], ini: r[18], fin: r[19]}));   // E-114b
     else if (k === 'z') j.rows.forEach((r, gi) => nuevos.push({gi, y: 'z', la: r[0], lo: r[1], osm: r[2], n: r[3], zn: r[4], nv: r[5], gmin: r[6], gmax: r[7], c: r[8], es: r[9], ro: r[10], ori: r[11],
       lm: r[12], web: r[13], wp: r[14], de: r[15], ac: r[16], pr: pv[r[17]][0], cc: pv[r[17]][1], oc: r[18], mo: r[19], vias: r[20] || []}));   // E-114 v1.84
+    else if (k === 'k') { C2U = j.unir || {}; j.rows.forEach((r, gi) => nuevos.push({gi, y: 'z', c2c: 1, la: r[0], lo: r[1], osm: r[2], n: r[3], zn: r[4], ma: r[4], nv: r[5], gmin: r[6], gmax: r[7], c: r[8], es: r[9],
+      ro: r[10], ori: r[11], lm: r[12], web: r[13], wp: r[14], de: r[15], ac: r[16], pr: pv[r[17]][0], cc: pv[r[17]][1], oc: r[18], mo: r[19], vias: [], x: r[21] || {}})); }   // v1.99
     else if (k === 'n') j.rows.forEach((r, gi) => nuevos.push({gi, y: 'n', la: r[0], lo: r[1], osm: String(r[2]).split(';'), n: r[3], gg: r[4], tp: r[5], dif: r[6], c: r[7], web: r[8],
       pr: pv[r[9]][0], cc: pv[r[9]][1], av: r[10]}));   // E-114 v1.86
     else if (k === 'm') j.rows.forEach((r, gi) => nuevos.push({gi, y: 'm', la: r[0], lo: r[1], id: r[2], n: r[3], gg: r[4], gr: r[5], c: r[6], dn: r[7], am: r[8], or: r[9], du: r[10], rs: r[11], lg: r[12], pr: pv[r[13]][0], cc: pv[r[13]][1], av: r[14], ma: r[15]}));
@@ -525,13 +529,14 @@ function cargaY(k) {
     const base = Y.length; Y = Y.concat(nuevos); geoAsigna(nuevos, k);   // E-114 v1.79
     nuevos.forEach((y, i) => { const m = y.y === 'z' ? L.marker([y.la, y.lo], {icon: y.oc ? icoAct('s', '#9e9e9e', 1) : icoAct('s', YCOL[y.c]), title: y.n}) : y.y === 'b' ? L.marker([y.la, y.lo], {icon: icoAct('B', COL[LVC[y.lv]] || COL.gris), title: y.n})
       : L.marker([y.la, y.lo], {icon: y.y === 'm' || y.y === 'n' ? icoAct(m_k(y), YCOL[y.c]) : casaIco, title: y.n}); if (y.y === 'm' || y.y === 'n') m._k = m_k(y); tq(m, () => abreFicha(fichaY(y), [y.la, y.lo], null)); m._y = y; YMK[base + i] = m; });
+    if (k === 'z' || k === 'k') c2Une();   // v1.99
     if (k === 'n') { const s = $('licN'); if (s) s.textContent = '⛷ ' + (j.licencias || ''); estado(''); return true; }   // v1.86: ODbL aparte
     if (k === 'z') { const s = $('licZ'); if (s) s.textContent = '🧗 ' + (j.licencias || ''); const n0 = nuevos.filter(y => !y.oc).length;
       const a = $('nZ'); if (a) a.textContent = '(' + n0.toLocaleString('es-ES') + ' con datos)'; const b2 = $('nZ0'); if (b2) b2.textContent = '(' + (nuevos.length - n0).toLocaleString('es-ES') + ')';
       estado(''); return true; }   // ODbL: su licencia va aparte de las CC BY-SA
     YLIC[k] = j.licencias || ''; $('licY').innerHTML = Object.values(YLIC).map(esc).join('<br>') + ' · <a href="cc-by-sa/LICENCIA.html" target="_blank" rel="noopener">Licencia de las capas CC BY-SA</a>'
       + (YLIC.b ? ' · <a href="cc-by-nc-sa/LICENCIA.html" target="_blank" rel="noopener">Licencia de la capa CC BY-NC-SA</a>' : '');
-    if (k === 'b') {}
+    if (k === 'b' || k === 'k') {}
     else if (k === 'm') { const n = {}; nuevos.forEach(y => [...y.gg].forEach(g => n[g] = (n[g] || 0) + 1));
       document.querySelectorAll('.ym').forEach(e => { const s = e.parentNode.querySelector('.n'); if (s) s.textContent = '(' + (n[e.value] || 0).toLocaleString('es-ES') + ')'; }); }
     else { const s = $('nRI'); if (s) s.textContent = '(' + nuevos.length.toLocaleString('es-ES') + ')'; }
@@ -554,6 +559,18 @@ function fichaY(y) {
     return `<div class="pop"><b>${esc(y.n || 'Barranco')}</b><div class="fts"><a class="ft" href="${u}" target="_blank" rel="noopener">OpenCanyon</a></div>${tabla(R)}${pk.length ? `<div class="pks">${pk.join('<br>')}</div>` : ''}
     ${gm}<p class="yat"><small>Fuente: <a href="${u}" target="_blank" rel="noopener">OpenCanyon.org</a> · © sus autores · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> (resumen; uso no comercial)</small></p></div>`;
   }
+  if (y.y === 'z' && y.c2c) {   // v1.99: escuela de escalada de Camptocamp (CC BY-SA 3.0)
+    const u = `https://www.camptocamp.org/waypoints/${y.osm.slice(1)}`, x = y.x || {};
+    const gr = y.gmin && y.gmax ? (y.gmin === y.gmax ? y.gmin : y.gmin + ' a ' + y.gmax) : (y.gmax || y.gmin || '');
+    const R = [['Tipo', 'Escuela de escalada (Camptocamp)'], y.zn ? ['Macizo', y.zn] : null, ['Vías', y.nv ? y.nv + ' (según Camptocamp)' : 'sin número en Camptocamp'], gr ? ['Grados', gr] : null,
+      x.tp ? ['Tipo de vías', x.tp] : null, x.pf ? ['Perfil', x.pf] : null, y.ro ? ['Roca', y.ro] : null, y.ori ? ['Orientación', y.ori] : null,
+      y.lm ? ['Altura máxima', y.lm + ' m'] : null, x.am ? ['Altura media', x.am + ' m'] : null, x.eq ? ['Equipamiento', x.eq] : null, y.ac ? ['Aproximación', y.ac] : null,
+      x.alt ? ['Altitud', x.alt + ' m'] : null, x.me ? ['Mejores meses', x.me] : null, x.ni ? ['Con niños', x.ni] : null, x.ll ? ['Lluvia', x.ll] : null, ['País', y.pr],
+      y.oc ? ['Ojo', 'Ficha de Camptocamp sin vías, grados ni descripción'] : null,
+      ['Ojo', 'Datos resumidos de Camptocamp: mira su ficha (sectores, croquis, accesos y restricciones de aves o propiedad) antes de ir.']];
+    return `<div class="pop"><b>${esc(y.n || 'Escuela de escalada')}</b><div class="fts"><a class="ft" href="${u}" target="_blank" rel="noopener">Camptocamp</a></div>${y.de ? `<p class="yrs">${esc(y.de)}</p>` : ''}${tabla(R)}
+    ${gm}<p class="yat"><small>Fuente: <a href="${u}" target="_blank" rel="noopener">Camptocamp.org</a> · © sus colaboradores (autores en el historial de la ficha) · <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" target="_blank" rel="noopener">CC BY-SA 3.0</a> · descripción redactada por el mapa con sus datos</small></p></div>`;
+  }
   if (y.y === 'z') {   // E-114 v1.84: zona de escalada de OpenStreetMap (ODbL)
     const t = ({n: 'node', w: 'way', r: 'relation'})[y.osm[0]], u = `https://www.openstreetmap.org/${t}/${y.osm.slice(1)}`, oc = `https://openclimbing.org/${t}/${y.osm.slice(1)}`;
     const gr = y.gmin && y.gmax ? (y.gmin === y.gmax ? y.gmin : y.gmin + ' a ' + y.gmax) : (y.gmax || y.gmin || '');
@@ -564,7 +581,7 @@ function fichaY(y) {
       ['Ojo', 'Datos de OpenStreetMap: comprueba la reseña, el estado del equipamiento y las restricciones (aves, propiedad) antes de ir.']];
     const V = y.vias.length ? `<details class="zvias"><summary>${y.vias.length} vías (OpenStreetMap)</summary><table>${y.vias.map(v => `<tr><td>${esc(v[0] || '(sin nombre)')}</td><td>${esc([v[1], v[2] ? v[2] + (/m$/.test(v[2]) ? '' : ' m') : '', v[3] ? v[3] + ' chapas' : '', v[4] ? v[4] + ' largos' : ''].filter(Boolean).join(' · '))}</td></tr>`).join('')}</table></details>` : '';
     const ws = [y.web ? `<a class="ft" href="${esc(y.web)}" target="_blank" rel="noopener">Web</a>` : '', y.wp ? `<a class="ft" href="https://es.wikipedia.org/wiki/${encodeURIComponent(y.wp.replace(/^[a-z]{2}:/, ''))}" target="_blank" rel="noopener">Wikipedia</a>` : ''].join('');
-    return `<div class="pop"><b>${esc(y.n || y.zn || 'Zona de escalada')}</b><div class="fts"><a class="ft" href="${oc}" target="_blank" rel="noopener">OpenClimbing (croquis)</a><a class="ft" href="${u}" target="_blank" rel="noopener">OpenStreetMap</a>${ws}</div>${y.de ? `<p class="yrs">${esc(y.de)}</p>` : ''}${tabla(R)}${V}
+    return `<div class="pop"><b>${esc(y.n || y.zn || 'Zona de escalada')}</b><div class="fts"><a class="ft" href="${oc}" target="_blank" rel="noopener">OpenClimbing (croquis)</a><a class="ft" href="${u}" target="_blank" rel="noopener">OpenStreetMap</a>${ws}</div>${y.de ? `<p class="yrs">${esc(y.de)}</p>` : ''}${tabla(R)}${V}${c2Html(y)}
     ${gm}<p class="yat"><small>Fuente: © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL) · vías cartografiadas a menudo con <a href="https://openclimbing.org" target="_blank" rel="noopener">OpenClimbing.org</a></small></p></div>`;
   }
   if (y.y === 'n') {   // E-114 v1.86: ruta de invierno de OpenStreetMap (ODbL)
@@ -651,6 +668,21 @@ function yeuMirar() { if (yeuOcu) { yeuOtra = true; return; } yeuOcu = true;
 map.on('moveend zoomend', yeuMirar);
 // ---------- E-114 v1.87: 🧗 ESCALADA DE EUROPA (OpenStreetMap, ODbL) — escalada-eu/indice.json + escalada-eu/<lat>_<lon>.json (celdas de 2°) ----------
 // Con «🧗 Escalada» encendida y zoom >= 7 se bajan las celdas visibles (y un margen) y se meten en Y como las de España (y: 'z', eu: 1).
+// v1.99: escuelas de Camptocamp que son la misma zona que una de OSM (España o Europa) -> segunda fuente en su ficha; si la de OSM no tenía datos, deja de estar oculta
+let C2U = null;
+function c2Une() {
+  if (!C2U) return;
+  Y.forEach((y, j) => { if (y.y !== 'z' || y.c2c || y.c2 || !C2U[y.osm]) return; const L2 = C2U[y.osm]; y.c2 = L2; y.ma = L2.map(e => e[1]).join(' ');
+    let cambia = false; if (y.oc && L2.some(e => e[2] || e[3] || e[4])) { y.oc = 0; y.mo = ''; cambia = true; }
+    const cc = Math.max(...L2.map(e => e[5] === 5 ? -1 : e[5])); if ((y.c === 5 || y.c == null) && cc >= 0) { y.c = cc; cambia = true; }
+    if (cambia && YMK[j]) YMK[j].setIcon(icoAct('s', YCOL[y.c])); });
+}
+function c2Html(y) {
+  if (!y.c2) return '';
+  return `<div class="zc2"><b>🧗 Camptocamp (segunda fuente)</b>${y.c2.map(e => { const g = e[3] && e[4] ? (e[3] === e[4] ? e[3] : e[3] + ' a ' + e[4]) : (e[4] || e[3] || ''), u = 'https://www.camptocamp.org/waypoints/' + e[0];
+    return `<p><a href="${u}" target="_blank" rel="noopener">${esc(e[1])}</a>: ${e[2] ? e[2] + ' vías' : 'sin número de vías'}${g ? ' · ' + esc(g) : ''}<br><small>${esc(e[6])}</small></p>`; }).join('')}`
+    + `<small>© colaboradores de Camptocamp.org · <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" target="_blank" rel="noopener">CC BY-SA 3.0</a></small></div>`;
+}
 const ZEU = {idx: null, p: null, pv: [], celdas: {}};
 function zeuIdx() { if (ZEU.idx) return Promise.resolve(ZEU.idx);
   if (!ZEU.p) ZEU.p = leeY('escalada-eu/indice.json').then(t => { ZEU.p = null; if (!t) return null; ZEU.idx = JSON.parse(t); ZEU.pv = ZEU.idx.prov.map(s => s.split('|')); return ZEU.idx; }).catch(() => (ZEU.p = null));
@@ -662,7 +694,7 @@ async function zeuCelda(k) {
     lm: r[12], web: r[13], wp: r[14], de: r[15], ac: r[16], pr: (ZEU.pv[r[17]] || ['', ''])[0], cc: (ZEU.pv[r[17]] || ['', ''])[1], oc: r[18], mo: r[19], vias: r[20] || []}));
   const base = Y.length; Y = Y.concat(nv);
   nv.forEach((y, i) => { const m = L.marker([y.la, y.lo], {icon: y.oc ? icoAct('s', '#9e9e9e', 1) : icoAct('s', YCOL[y.c]), title: y.n}); tq(m, () => abreFicha(fichaY(y), [y.la, y.lo], null)); m._y = y; YMK[base + i] = m; });
-  geoAsigna(nv, 'ze/' + k); return true; }
+  geoAsigna(nv, 'ze/' + k); c2Une(); return true; }
 async function zeuCarga() {
   if (!vals('cy').has('z') || map.getZoom() < 7) return false;
   const ix = await zeuIdx(); if (!ix) return false;
@@ -1311,7 +1343,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v1.98';
+const APP_V = 'v1.99';
 function avisoVersion(v) { if (v && v !== APP_V) { $('actuV').textContent = v; $('actuB').hidden = false; } }
 $('actuBb').onclick = () => { $('actuB').hidden = true; location.reload(); };
 $('actuBx').onclick = () => { $('actuB').hidden = true; };
@@ -1478,7 +1510,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v1.98', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v1.99', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
