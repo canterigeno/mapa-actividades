@@ -1,4 +1,4 @@
-// CanterMaps v2.05 (2026-12-04, E-114 orden de Rafael 2026-12-03 16:09/16:23: PERÚ, BOLIVIA, ECUADOR, COLOMBIA y URUGUAY de OpenStreetMap (Overpass API) en las celdas eu/; con ellos Sudamérica queda entera; índices geo/ regenerados).
+// CanterMaps v2.06 (2026-12-04, E-056: icono y logo nuevos —mosaico B—, contador «X puntos nuevos en la última semana» y botón de café preparado y oculto). Antes: CanterMaps v2.05 (2026-12-04, E-114 orden de Rafael 2026-12-03 16:09/16:23: PERÚ, BOLIVIA, ECUADOR, COLOMBIA y URUGUAY de OpenStreetMap (Overpass API) en las celdas eu/; con ellos Sudamérica queda entera; índices geo/ regenerados).
 // Antes: CanterMaps v2.04 (2026-12-04, E-114 órdenes de Rafael 2026-12-03 16:23 y 16:46: BASE DE AMÉRICA de OpenStreetMap —Norteamérica, Centroamérica-Caribe y Sudamérica: campings, áreas, refugios, vaciados, cuevas, ferratas, esquí/raquetas, agua y duchas— en las celdas eu/; índices geo/ regenerados).
 // Antes: CanterMaps v2.03 (2026-12-04, E-114 orden de Rafael 2026-12-03 16:09: BASE DE ÁFRICA de OpenStreetMap —campings, áreas, refugios, vaciados, cuevas, ferratas, agua y duchas de 56 países— en las celdas eu/ de «Fuera de España»; índices geo/ regenerados).
 // Antes: CanterMaps v2.02 (2026-12-04: el aviso de mudanza solo sale si cantermaps.com ya sabe traer los datos). Antes: CanterMaps v2.01 (2026-12-04, E-056: órdenes de Rafael 2026-12-03 16:15 y 20:27 y 2026-12-04 09:05 y 09:57 — NOMBRE «CanterMaps» (título, cabecera, icono al instalar) y MUDANZA a https://cantermaps.com/: la dirección antigua sigue funcionando y avisa de la mudanza con un botón que abre la nueva llevando tus datos (parkings marcados, propuestas, selección); idioma, compartir y estadísticas también en el dominio nuevo; datos iguales que la v2.00).
@@ -146,7 +146,7 @@ async function cargar() {
   $('fuente').innerHTML = `<small>${n.b} barrancos · ${n.f} ferratas · ${n.c - NSI - NND} cuevas${NND ? ` (+${NND} sin interés deportivo)` : ''}${NSI ? ` (+${NSI} sin información, ocultas)` : ''} · ${n.p} pernocta · ${n.r} refugios${info.version ? ' · datos ' + esc(String(info.version).split(' (')[0]) : ''}${desdeCache ? ' · <b>copia sin conexión</b>' : ''}</small>`;
   $('lic').textContent = info.licencias || '';
   { const fs = (String(info.version || '').split(' · antes')[0] + ' ' + String(info.generado || '')).match(/\d{4}-\d{2}-\d{2}/g) || []; const f1 = fs.sort().pop(); const ft = f1 ? f1.split('-').reverse().map((x, i) => i < 2 ? +x : x).join('-') : '';   // la fecha más reciente de la tabla   // E-102
-    const t = (ft ? 'Actualizado el ' + ft + ' · ' : '') + P.length.toLocaleString('es-ES') + ' puntos'; if ($('actu')) $('actu').textContent = t;
+    const t = (ft ? 'Actualizado el ' + ft + ' · ' : '') + novMiles(P.length) + ' puntos en la tabla de España'; if ($('actu')) $('actu').textContent = t;
     $('fuente').insertAdjacentHTML('beforeend', `<br><small>${esc(t)}</small>`); }
   const conV = P.filter(p => p.t === 'b' && p.V != null).length, conT = P.filter(p => p.t === 'b' && p.tr != null).length;
   $('notaB').textContent = `Con V/A: ${conV} de ${n.b}; con tiempos: ${conT}. Graduación, compromiso y tiempos de Descente-Canyon (CC BY-NC-SA) donde existen; en el resto, el compromiso es provisional (dificultad de Infobarrancos).`;
@@ -1348,7 +1348,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v2.05';
+const APP_V = 'v2.06';
 function avisoVersion(v) { if (v && v !== APP_V) { $('actuV').textContent = v; $('actuB').hidden = false; } }
 $('actuBb').onclick = () => { $('actuB').hidden = true; location.reload(); };
 $('actuBx').onclick = () => { $('actuB').hidden = true; };
@@ -1515,7 +1515,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v2.05', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v2.06', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
@@ -1894,3 +1894,31 @@ function mudImportar() {
 }
 (() => { try { const h = sessionStorage.getItem('e056-mudanza-hecha'); if (h !== null) { sessionStorage.removeItem('e056-mudanza-hecha'); setTimeout(() => aviso('Datos del mapa antiguo traídos', 4000), 800); } } catch (e) {} })();
 if (MUD_VIEJO) setTimeout(mudAviso, 400); else { mudImportar(); window.addEventListener('hashchange', mudImportar); }
+
+// ---------- E-056 v2.06: CONTADOR DE NOVEDADES (novedades.json, calculado en cada publicación) ----------
+// Si la última publicación trajo puntos nuevos y es de hace 7 días o menos: «🔥 +N puntos nuevos en la última semana»;
+// si no: «N puntos · actualizado el dd/mm» (nunca «0 nuevos»).
+function novMiles(x) { return String(Math.round(+x || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+function novDM(d) { return String(d).slice(8, 10) + '/' + String(d).slice(5, 7); }
+function novTexto(n, hoy) {
+  if (!n || !n.total) return '';
+  const dias = ((hoy || Date.now()) - new Date(n.fecha + 'T12:00:00')) / 864e5;
+  if (n.nuevos > 0 && dias <= 7.5) return '🔥 +' + novMiles(n.nuevos) + ' puntos nuevos en la última semana · ' + novMiles(n.total) + ' en total';
+  return novMiles(n.total) + ' puntos · actualizado el ' + novDM(n.fecha);
+}
+function novPinta(n) {
+  const t = novTexto(n); if (!t) return;
+  for (const id of ['novP', 'novB']) { const el = $(id); if (!el) continue;
+    el.textContent = t; el.title = 'Comparado con el mapa del ' + novDM(n.desde) + ' (se calcula en cada versión)'; el.hidden = false; }
+}
+fetch('novedades.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(novPinta).catch(() => {});
+
+// ---------- E-056 v2.06: «☕ Invítame a un café» (donación voluntaria) ----------
+// OCULTO mientras CAFE_URL esté vacío: Rafael crea la cuenta (Ko-fi o PayPal.me) y se pone aquí su enlace https://…
+let CAFE_URL = '';
+function cafeIni() {
+  const ok = /^https:\/\/\S+$/.test(CAFE_URL);
+  for (const id of ['cafeA', 'cafeB']) { const el = $(id); if (el && ok) el.href = CAFE_URL; }
+  for (const id of ['cafeP', 'cafeB']) { const el = $(id); if (el) el.hidden = !ok; }
+}
+cafeIni();
