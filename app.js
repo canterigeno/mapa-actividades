@@ -1,4 +1,5 @@
-// Mapa de actividades v1.93 (2026-12-04, E-056: BUZÓN DE SUGERENCIAS / CONTACTO —en «ⓘ», al final del panel y en cada ficha—).
+// Mapa de actividades v1.94 (2026-12-04, E-114 EUROPA: rutas de invierno —esquí de travesía y raquetas con nombre— de OpenStreetMap en 21 países, con «Esquí de travesía» y «Raquetas»; ficha con «País» y boletines de aludes de EAWS; índices geo/ regenerados).
+// Antes v1.93 (2026-12-04, E-056: BUZÓN DE SUGERENCIAS / CONTACTO —en «ⓘ», al final del panel y en cada ficha—).
 // Antes v1.92 (2026-12-03, E-114: ARREGLOS de la orden 21:47 —«Dónde estoy» ya no oculta los puntos; la app instalada se actualiza sola y avisa «Hay una versión nueva»—).
 // Antes v1.91 (2026-12-03, E-114: arreglo del botón redondo de instalar de la v1.90 —repetía el id del botón del panel y salía con texto—; ahora «btnTopInst»).
 // Antes v1.90 (2026-12-03, E-114: TOQUE FÁCIL —zona táctil de 44 px en el móvil y, con varios puntos cerca, se abre el más cercano— e ICONOS por tipo —grifo, descensor en ocho, casco con frontal, casa, tienda, vaciado, ducha—, órdenes de Rafael 20:23; «Compartir» redondo y botón de INSTALAR al lado, orden 19:15).
@@ -565,7 +566,7 @@ function fichaY(y) {
   if (y.y === 'n') {   // E-114 v1.86: ruta de invierno de OpenStreetMap (ODbL)
     const url = k => `https://www.openstreetmap.org/${({n: 'node', w: 'way', r: 'relation'})[k[0]]}/${k.slice(1)}`;
     const R = [['Tipo', y.tp[0].toUpperCase() + y.tp.slice(1) + ' (OpenStreetMap)'], ['Dificultad', y.dif ? y.dif + ' (según OSM)' : 'sin dato en OSM'],
-      [y.cc === y.pr ? 'Zona' : 'Provincia', y.pr + (y.cc && y.cc !== y.pr ? ' (' + y.cc + ')' : '')],
+      /^[A-Z]{2,3}$/.test(y.cc) ? ['País', y.pr] : [y.cc === y.pr ? 'Zona' : 'Provincia', y.pr + (y.cc && y.cc !== y.pr ? ' (' + y.cc + ')' : '')],   // v1.94: Europa
       ['Ojo', 'El punto es el inicio o el centro del trazado de OpenStreetMap: mira el trazado completo, una reseña y las condiciones de nieve antes de salir.']];
     const av = y.av >= 0 ? `<div class="alud"><b>⚠ Nieve: boletín de peligro de aludes</b><br>${ALUD[y.av].map(a => `<a href="${a[1]}" target="_blank" rel="noopener">${esc(a[0])}</a>`).join('<br>')}<br><small>Solo enlace: el peligro del día se consulta en la web oficial (temporada: diciembre–mayo).</small></div>` : '';
     const ws = y.osm.slice(0, 3).map((k, i) => `<a class="ft" href="${url(k)}" target="_blank" rel="noopener">OpenStreetMap${y.osm.length > 1 ? ' ' + (i + 1) : ''}</a>`).join('') + (y.web ? `<a class="ft" href="${esc(y.web)}" target="_blank" rel="noopener">Web</a>` : '');
@@ -1296,7 +1297,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v1.93';
+const APP_V = 'v1.94';
 function avisoVersion(v) { if (v && v !== APP_V) { $('actuV').textContent = v; $('actuB').hidden = false; } }
 $('actuBb').onclick = () => { $('actuB').hidden = true; location.reload(); };
 $('actuBx').onclick = () => { $('actuB').hidden = true; };
@@ -1463,7 +1464,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v1.93', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v1.94', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
