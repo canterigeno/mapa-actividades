@@ -1,4 +1,5 @@
-// Mapa de actividades v1.99 (2026-12-04, E-114: ORDEN de Rafael 2026-12-03 17:57 — ESCUELAS DE ESCALADA DE CAMPTOCAMP de España, Portugal, Andorra y Marruecos en cc-by-sa/escuelas-camptocamp.json (CC BY-SA, aparte): se bajan con «🧗 Escalada»; las que son la misma zona que una de OpenStreetMap no se duplican: sus vías, grados y enlace salen en la ficha de esa zona como segunda fuente; descripción redactada por el mapa; índices geo/).
+// Mapa de actividades v2.00 (2026-12-04, E-114: ORDEN de Rafael 2026-12-03 17:57 punto 3 — ESCUELAS DE ESCALADA DE CAMPTOCAMP DEL MUNDO (5.341) en cc-by-sa/escuelas-camptocamp.json; las que son la misma zona que una de OpenStreetMap ya publicada siguen sin duplicarse; país según los índices geo/).
+// Antes v1.99 (2026-12-04, E-114: ORDEN de Rafael 2026-12-03 17:57 — ESCUELAS DE ESCALADA DE CAMPTOCAMP de España, Portugal, Andorra y Marruecos en cc-by-sa/escuelas-camptocamp.json (CC BY-SA, aparte): se bajan con «🧗 Escalada»; las que son la misma zona que una de OpenStreetMap no se duplican: sus vías, grados y enlace salen en la ficha de esa zona como segunda fuente; descripción redactada por el mapa; índices geo/).
 // Antes v1.98 (2026-12-04, E-114: NOTA de Rafael 18:26 — las cuevas pequeñas o sin interés deportivo de las demás fuentes (OSM, Wikidata, Karsteau, Karstexplo, Catálogo Andaluz) también salen al desmarcar «Solo interés deportivo», salvo Matienzo y duplicados; tabla v51 e índices geo/).
 // Antes v1.97 (2026-12-04, E-114: 4.664 cavidades de Cataluña de Espeleoíndex —datos técnicos CC BY-NC 4.0, enlace a su ficha— y casilla general «Solo interés deportivo», marcada de fábrica: las cuevas que no llegan a 100 m de desarrollo ni 50 m de desnivel salen solo al desmarcarla, atenuadas y con aviso en la ficha; tabla v50 e índices geo/ regenerados).
 // Antes v1.96 (2026-12-04, E-114 EUROPA: vías ferratas y barrancos con nombre de OpenStreetMap que faltaban; índices geo/ regenerados).
@@ -512,7 +513,7 @@ function cargaY(k) {
   if (k === 'm') cargaY('n').then(ok => { if (ok) aplicar(); });   // v1.86: con la montaña, también el invierno de OSM
   if (k === 'z') cargaY('k').then(ok => { if (ok) aplicar(); });   // v1.99: con la escalada, también las escuelas de Camptocamp
   YCARGA[k] = (async () => {
-    estado(k === 'm' ? 'Cargando montaña de Camptocamp (≈0,2 MB)…' : k === 'z' ? 'Cargando zonas de escalada (≈0,2 MB)…' : k === 'n' ? 'Cargando rutas de invierno de OpenStreetMap…' : k === 'b' ? 'Cargando barrancos de Europa de OpenCanyon (≈0,2 MB)…' : k === 'k' ? 'Cargando escuelas de escalada de Camptocamp…' : 'Cargando refugios de Refuges.info…');
+    estado(k === 'm' ? 'Cargando montaña de Camptocamp (≈0,2 MB)…' : k === 'z' ? 'Cargando zonas de escalada (≈0,2 MB)…' : k === 'n' ? 'Cargando rutas de invierno de OpenStreetMap…' : k === 'b' ? 'Cargando barrancos de Europa de OpenCanyon (≈0,2 MB)…' : k === 'k' ? 'Cargando escuelas de escalada de Camptocamp del mundo (≈0,3 MB)…' : 'Cargando refugios de Refuges.info…');
     const txt = await leeY(YURL[k]);
     if (!txt) { estado('No se ha podido cargar la capa (sin cobertura y sin copia guardada).'); YCARGA[k] = null; return false; }
     const j = JSON.parse(txt), pv = (j.prov || []).map(s => s.split('|')), nuevos = [];
@@ -1343,7 +1344,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v1.99';
+const APP_V = 'v2.00';
 function avisoVersion(v) { if (v && v !== APP_V) { $('actuV').textContent = v; $('actuB').hidden = false; } }
 $('actuBb').onclick = () => { $('actuB').hidden = true; location.reload(); };
 $('actuBx').onclick = () => { $('actuB').hidden = true; };
@@ -1510,7 +1511,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v1.99', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v2.00', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
