@@ -1,4 +1,5 @@
-// Mapa de actividades v1.94 (2026-12-04, E-114 EUROPA: rutas de invierno —esquí de travesía y raquetas con nombre— de OpenStreetMap en 21 países, con «Esquí de travesía» y «Raquetas»; ficha con «País» y boletines de aludes de EAWS; índices geo/ regenerados).
+// Mapa de actividades v1.95 (2026-12-04, E-114 EUROPA: duchas de OpenStreetMap en 45 países con «🚿 Duchas», y ducha, precio, aseos, agua, luz, vaciado y horario en las fichas de campings y áreas de Europa; índices geo/ regenerados).
+// Antes v1.94 (2026-12-04, E-114 EUROPA: rutas de invierno —esquí de travesía y raquetas con nombre— de OpenStreetMap en 21 países, con «Esquí de travesía» y «Raquetas»; ficha con «País» y boletines de aludes de EAWS; índices geo/ regenerados).
 // Antes v1.93 (2026-12-04, E-056: BUZÓN DE SUGERENCIAS / CONTACTO —en «ⓘ», al final del panel y en cada ficha—).
 // Antes v1.92 (2026-12-03, E-114: ARREGLOS de la orden 21:47 —«Dónde estoy» ya no oculta los puntos; la app instalada se actualiza sola y avisa «Hay una versión nueva»—).
 // Antes v1.91 (2026-12-03, E-114: arreglo del botón redondo de instalar de la v1.90 —repetía el id del botón del panel y salía con texto—; ahora «btnTopInst»).
@@ -193,7 +194,7 @@ function geoEncuadra() {   // país o región: a sus celdas; municipio: a sus pu
   map.fitBounds([[Math.min(...la), Math.min(...lo)], [Math.max(...la) + 1, Math.max(...lo) + 1]], {padding: [10, 10], maxZoom: 11});
 }
 function geoEncuadraFin() { if (!GEO.fit) return; let b = null;   // fuera de España solo cuenta si ya se ha pintado lo elegido
-  [cl, clA, clS, clM, clR, clB].concat(EUSIG.startsWith('G' + geoSig() + '|') ? [clEU, clEUa, clEUs] : []).forEach(g => { const x = g.getLayers().length ? g.getBounds() : null; if (x && x.isValid()) b = b ? b.extend(x) : L.latLngBounds(x.getSouthWest(), x.getNorthEast()); });
+  [cl, clA, clS, clM, clR, clB].concat(EUSIG.startsWith('G' + geoSig() + '|') ? [clEU, clEUa, clEUs, clEUh] : []).forEach(g => { const x = g.getLayers().length ? g.getBounds() : null; if (x && x.isValid()) b = b ? b.extend(x) : L.latLngBounds(x.getSouthWest(), x.getNorthEast()); });
   if (b) { GEO.fit = false; map.fitBounds(b, {padding: [30, 30], maxZoom: 13}); } }
 $('cc').addEventListener('change', () => { $('pr').value = ''; $('mu').value = ''; $('muq').value = ''; geoRellena(); geoLee(); geoEncuadra(); });
 $('pr').addEventListener('change', () => { const ir = $('pr').value; if (ir !== '' && $('cc').value === '') $('cc').value = String(GEO.regP[+ir]);
@@ -397,7 +398,7 @@ function fichaX(x) {
     x.k === 'h' && ex[1] ? ['Agua caliente', HAC[ex[1]] || ex[1]] : null, x.k === 'h' && ex[2] ? ['Horario', ex[2]] : null,
     x.k === 'h' && ex[3] ? ['Acceso', ex[3]] : null, x.k === 'h' && ex[5] ? ['Gestiona', ex[5]] : null,
     x.k === 'v' || x.k === 'd' ? ['Pago', {g: 'Gratis (según OSM)', p: 'De pago', '?': 'Sin dato'}[x.pg] || 'Sin dato'] : null,
-    fl.length ? ['Tiene', fl.join(', ')] : null, ['Provincia', x.pr + (x.cc ? ' (' + x.cc + ')' : '')],
+    fl.length ? ['Tiene', fl.join(', ')] : null, /^[A-Z]{2,3}$/.test(x.cc || '') ? ['País', x.pr] : ['Provincia', x.pr + (x.cc ? ' (' + x.cc + ')' : '')],   // v1.95: duchas de Europa
     ['Ojo', x.k === 'x' ? 'OpenStreetMap no dice si es potable: no la bebas sin comprobarlo.' : x.k === 'v' ? 'Es un punto de servicio, NO un sitio de pernocta: mira las señales y la ordenanza municipal.' : x.k === 'h' ? 'Dato de OpenStreetMap: muchas son duchas de playa al aire libre; puede estar cerrada fuera de temporada o haber cambiado.' : 'Dato de OpenStreetMap: puede estar seco, cerrado o haber cambiado.']].filter(Boolean);
   return `<div class="pop"><b>${esc(x.n || s.n)}</b><div class="fts"><a class="ft" href="${osm}" target="_blank" rel="noopener">OpenStreetMap</a></div><table>${R.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>
   <a href="https://www.google.com/maps/dir/?api=1&destination=${x.la},${x.lo}" target="_blank" rel="noopener">Cómo llegar</a> · <a href="#" onclick="alrededor(${x.la},${x.lo},'${esc(x.n || s.n).replace(/'/g, '')}');return false">Buscar alrededor</a></div>`;
@@ -714,8 +715,8 @@ function aplicarY(CC, PR, q, R, cerca) {
 //  · Buscador: eu/nombres.json (83.095 puntos con nombre) se baja la primera vez que se busca algo (≈1,3 MB comprimido).
 const EU_IDX = 'eu/indice.json', EU_SUB = 'eu/sub.json', EU_NOM = 'eu/nombres.json', EU_Z = 8;
 const EUT = {c: 'Cueva', f: 'Vía ferrata', b: 'Barranco', r: 'Refugio guardado', l: 'Refugio libre / cabaña', k: 'Camping',
-  a: 'Área de autocaravanas', v: 'Vaciado para furgonetas y autocaravanas', w: 'Agua potable', e: 'Esquí de travesía'};
-const EUB = {c: 'c', f: 'f', b: 'b', r: 'r', l: 'r', k: 'p', a: 'p', v: 'v', w: 'a', e: 'm'};   // tipo del buscador / del icono
+  a: 'Área de autocaravanas', v: 'Vaciado para furgonetas y autocaravanas', w: 'Agua potable', e: 'Esquí de travesía', h: 'Ducha'};   // v1.95: h duchas
+const EUB = {c: 'c', f: 'f', b: 'b', r: 'r', l: 'r', k: 'p', a: 'p', v: 'v', w: 'a', e: 'm', h: 'h'};   // tipo del buscador / del icono
 let EUI = null, EUCARGA = null, EUSUB = null, EUSUBC = null, EUSIG = '', EUBSIG = '', EUN = null, EUNC = null, EUSEQ = 0;
 const EUC = {}, EUCP = {};   // celdas cargadas: filas y marcadores; promesas de carga
 const euOn = () => true;     // E-124: sin casilla aparte
@@ -725,15 +726,15 @@ const euPago = f => f[7] === 'g' ? 'g' : f[7] === 'p' ? 'p' : '?';
 const euCal = f => calidad({de: String(f[13] || '') + ' ' + String(f[3] || ''), pn: '', pg: euPago(f)});   // misma calidad que en España
 const euRE = t => t === 'l' ? 'l' : 'g';
 // Grupos como los de España: actividades (mismo estilo que España), agua y vaciado (mismo estilo que sus capas); burbujas de lejos.
-const clEU = L.markerClusterGroup({chunkedLoading: true, disableClusteringAtZoom: 12}), clEUa = clX('clag'), clEUs = clX('clsv');
+const clEU = L.markerClusterGroup({chunkedLoading: true, disableClusteringAtZoom: 12}), clEUa = clX('clag'), clEUs = clX('clsv'), clEUh = clX('clsh');   // v1.95: clEUh duchas
 const sumaN = c => c.getAllChildMarkers().reduce((s, m) => s + (m.options.n || 1), 0);
 const icoGrupo = (n, cls) => { const t = n >= 10000 ? Math.round(n / 1000) + 'k' : n >= 1000 ? (n / 1000).toFixed(1).replace('.', ',') + 'k' : n;
   return L.divIcon({html: `<div><span>${t}</span></div>`, className: 'marker-cluster ' + cls, iconSize: L.point(40, 40)}); };
 const clsN = n => n < 10 ? 'marker-cluster-small' : n < 100 ? 'marker-cluster-medium' : 'marker-cluster-large';
 const burX = cls => L.markerClusterGroup({maxClusterRadius: 70, showCoverageOnHover: false, chunkedLoading: true,
   iconCreateFunction: c => { const n = sumaN(c); return icoGrupo(n, cls || clsN(n)); }});
-const bur = burX(), burA = burX('clag'), burS = burX('clsv');
-[clEU, clEUa, clEUs, bur, burA, burS].forEach(g => map.addLayer(g));
+const bur = burX(), burA = burX('clag'), burS = burX('clsv'), burH = burX('clsh');
+[clEU, clEUa, clEUs, clEUh, bur, burA, burS, burH].forEach(g => map.addLayer(g));
 function euIndice() {
   if (EUCARGA) return EUCARGA;
   EUCARGA = (async () => { const t = await leeY(EU_IDX); if (!t) { EUCARGA = null; return false; } EUI = JSON.parse(t); return true; })();
@@ -742,8 +743,8 @@ function euIndice() {
 function euSub() {
   if (EUSUBC) return EUSUBC;
   EUSUBC = (async () => { const t = await leeY(EU_SUB); if (!t) { EUSUBC = null; return false; }
-    EUSUB = JSON.parse(t).rows.map(r => { const n = r[3], c = r[2], t0 = c[0], a = t0 === 'w', s = t0 === 'v';
-      const m = L.marker([r[0], r[1]], {n, icon: icoGrupo(n, a ? 'clag' : s ? 'clsv' : clsN(n)), title: n + ' · ' + EUT[t0]});
+    EUSUB = JSON.parse(t).rows.map(r => { const n = r[3], c = r[2], t0 = c[0], a = t0 === 'w', s = t0 === 'v', h = t0 === 'h';
+      const m = L.marker([r[0], r[1]], {n, icon: icoGrupo(n, a ? 'clag' : s ? 'clsv' : h ? 'clsh' : clsN(n)), title: n + ' · ' + EUT[t0]});
       m.on('click', () => map.setView(m.getLatLng(), Math.max(EU_Z, map.getZoom() + 2))); m._c = c; return m; });
     return true; })();
   return EUSUBC;
@@ -761,13 +762,14 @@ function euMarca(f) {
   else if (t === 'f') m = L.marker([la, lo], {icon: icoAct('f', COL[KC[euK(f[14])]] || COL.gris), title: f[3] || EUT[t]});   // v1.89: escalera
   else if (t === 'w') m = L.marker([la, lo], {icon: icoX('f'), title: f[3] || EUT[t]});
   else if (t === 'v') m = L.marker([la, lo], {icon: icoX('v'), title: f[3] || EUT[t]});
+  else if (t === 'h') m = L.marker([la, lo], {icon: icoX('h'), title: f[3] || EUT[t]});   // v1.95
   else m = L.marker([la, lo], {icon: t === 'c' ? icoAct('K', CUEVA) : t === 'r' || t === 'l' ? icoAct('Q', REFU) : icoAct('B', COL.gris), title: f[3] || EUT[t]});
   m._eu = f; tq(m, () => { abreFicha(fichaEU(f), [la, lo], null); try { if (window.GC && GC.activo) GC.ficha('eu-' + f[4], f[3] || EUT[t]); } catch (e) {} });
   return m;
 }
 // Cada celda va en dos archivos: eu/c/ (actividades, refugios, pernocta, vaciado y esquí) y eu/a/ (agua potable, solo si «💧 Agua» está encendida).
 // Clave interna: «c:la_lo» o «a:la_lo». euCarga(k) acepta la celda sin prefijo (= c:).
-const euTiene = (k, a) => { const n = EUI && EUI.celdas[k] && EUI.celdas[k].n; return !!n && (a ? !!n.w : Object.keys(n).some(t => t !== 'w')); };
+const euTiene = (k, a) => { const n = EUI && EUI.celdas[k] && EUI.celdas[k].n; return !!n && (a ? !!(n.w || n.h) : Object.keys(n).some(t => t !== 'w' && t !== 'h')); };   // v1.95: eu/a = agua y duchas
 function euCarga(k, a) {
   const id = (a ? 'a:' : 'c:') + k; if (EUCP[id]) return EUCP[id];
   if (!euTiene(k, a)) { EUC[id] = []; return (EUCP[id] = Promise.resolve(true)); }
@@ -775,7 +777,7 @@ function euCarga(k, a) {
     const j = JSON.parse(t), gi = await geoIdx((a ? 'a/' : 'c/') + k); EUC[id] = j.rows.map((f, i) => ({f, m: euMarca(f), g: gi ? gi[i] : null})); return true; })();
   return EUCP[id];
 }
-const euAgua = () => vals('cap').has('a') && vals('xk').has('f');
+const euAgua = () => (vals('cap').has('a') && vals('xk').has('f')) || (vals('cap').has('h') && vals('xk').has('h'));   // v1.95: también con «🚿 Duchas»
 // ¿Pasa los filtros de siempre? (mismas casillas que España). c = clase del resumen (tipo + K o pago) o fila completa.
 function euFiltro() {
   const T = vals('t'), PT = vals('pt'), PG = vals('pg'), RE = vals('re'), CAP = vals('cap'), XKs = vals('xk'), XG = vals('xg'), CY = vals('cy'), YG = vals('ym'), Ks = vals('k'), LVs = vals('lv');
@@ -788,14 +790,15 @@ function euFiltro() {
       case 'r': case 'l': return (T.has('r') && RE.has(euRE(t))) || (t === 'l' && CY.has('r'));
       case 'k': return T.has('p') && PT.has('cam') && PG.has(x); case 'a': return T.has('p') && PT.has('ac') && PG.has(x);
       case 'v': return CAP.has('s') && XKs.has('v') && XG.has(x); case 'w': return CAP.has('a') && XKs.has('f');
+      case 'h': return CAP.has('h') && XKs.has('h') && XG.has(x);   // v1.95: duchas (mismas casillas que las de España)
       case 'e': return CY.has('m') && YG.has('e'); } return false; };
   const sig = [...T, '|', ...PT, ...PG, ...RE, ...CAP, ...XKs, ...XG, ...CY, ...YG, ...Ks, ...LVs, inc, bSin, $('soloTopo').checked, $('sinComb').checked].join(',');
   return {cls, sig};
 }
-const euClase = f => { const t = f[2]; return t === 'f' ? 'f' + (euK(f[14]).slice(1) || '?') : 'kav'.includes(t) ? t + euPago(f) : t; };
-const grupoDe = t => t === 'w' ? 'a' : t === 'v' ? 's' : '';
+const euClase = f => { const t = f[2]; return t === 'f' ? 'f' + (euK(f[14]).slice(1) || '?') : 'kavh'.includes(t) ? t + euPago(f) : t; };
+const grupoDe = t => t === 'w' ? 'a' : t === 'v' ? 's' : t === 'h' ? 'h' : '';
 async function aplicaEU() {
-  const seq = ++EUSEQ, n0 = $('countEU'), vacia = () => { [clEU, clEUa, clEUs, bur, burA, burS].forEach(g => g.clearLayers()); EUSIG = EUBSIG = ''; };
+  const seq = ++EUSEQ, n0 = $('countEU'), vacia = () => { [clEU, clEUa, clEUs, clEUh, bur, burA, burS, burH].forEach(g => g.clearLayers()); EUSIG = EUBSIG = ''; };
   const GC = GS && GEO.L ? geoCeldas() : null;   // E-114 v1.79: con país / región / municipio, solo sus celdas de 1°
   if (!EUI && !(await euIndice())) { if (n0) n0.textContent = '🇪🇺 Fuera de España: sin cobertura y sin copia guardada.'; return; }
   const F = euFiltro(), q = $('q').value.trim().toLowerCase(), z = map.getZoom(), b = map.getBounds(), R = num($('rad').value);
@@ -805,12 +808,12 @@ async function aplicaEU() {
     const AG = euAgua(), ks = [...GC].filter(k => EUI.celdas[k]).flatMap(k => AG ? ['c:' + k, 'a:' + k] : ['c:' + k]);
     if (n0 && ks.some(k => !EUC[k])) n0.textContent = '🇪🇺 Cargando los puntos de la zona elegida…';
     await Promise.all(ks.map(id => euCarga(id.slice(2), id[0] === 'a'))); if (seq !== EUSEQ) return;
-    const on = {'': [], a: [], s: []};
+    const on = {'': [], a: [], s: [], h: []};
     for (const k of ks) for (const {f, m, g} of (EUC[k] || [])) if (geoOk(g) && pasaF(f)) on[grupoDe(f[2])].push(m);
     const sig = 'G' + geoSig() + '|' + ks.filter(k => EUC[k]).join(',') + '|' + F.sig + '|' + q + '|' + (CEN ? [CEN.lat, CEN.lng, R] : '');
-    if (sig !== EUSIG) { EUSIG = sig; clEU.clearLayers(); clEU.addLayers(on['']); clEUa.clearLayers(); clEUa.addLayers(on.a); clEUs.clearLayers(); clEUs.addLayers(on.s); }
-    if (EUBSIG) { bur.clearLayers(); burA.clearLayers(); burS.clearLayers(); EUBSIG = ''; }
-    redibuja(); const n = on[''].length + on.a.length + on.s.length;
+    if (sig !== EUSIG) { EUSIG = sig; clEU.clearLayers(); clEU.addLayers(on['']); clEUa.clearLayers(); clEUa.addLayers(on.a); clEUs.clearLayers(); clEUs.addLayers(on.s); clEUh.clearLayers(); clEUh.addLayers(on.h); }
+    if (EUBSIG) { bur.clearLayers(); burA.clearLayers(); burS.clearLayers(); burH.clearLayers(); EUBSIG = ''; }
+    redibuja(); const n = on[''].length + on.a.length + on.s.length + on.h.length;
     if (n0) n0.textContent = n ? `🇪🇺 Fuera de España en lo elegido: ${n.toLocaleString('es-ES')} puntos` : '';
     if (GEO.fit) geoEncuadraFin(); return;
   }
@@ -820,14 +823,14 @@ async function aplicaEU() {
     if (seq !== EUSEQ) return;
     const sig = F.sig + '|' + q + '|' + (CEN ? [CEN.lat, CEN.lng, R] : '') + '|' + geoSig();
     if (sig !== EUBSIG || EUSIG) {
-      const on = {'': [], a: [], s: []}; let tot = 0;
+      const on = {'': [], a: [], s: [], h: []}; let tot = 0;
       for (const m of EUSUB) { const c = m._c; if (!F.cls(c)) continue;
         if (GC) { const ll = m.getLatLng(); if (!GC.has(Math.floor(ll.lat) + '_' + Math.floor(ll.lng))) continue; }   // E-114 v1.79: de lejos, por celdas
         if (CEN && R != null && distKm(CEN.lat, CEN.lng, m.getLatLng().lat, m.getLatLng().lng) > R + 35) continue;
         if (q && !EUT[c[0]].toLowerCase().includes(q)) continue;   // con texto, de lejos solo cuenta el tipo; de cerca, el nombre
         on[grupoDe(c[0])].push(m); tot += m.options.n; }
-      clEU.clearLayers(); clEUa.clearLayers(); clEUs.clearLayers(); EUSIG = '';
-      bur.clearLayers(); bur.addLayers(on['']); burA.clearLayers(); burA.addLayers(on.a); burS.clearLayers(); burS.addLayers(on.s); EUBSIG = sig;
+      clEU.clearLayers(); clEUa.clearLayers(); clEUs.clearLayers(); clEUh.clearLayers(); EUSIG = '';
+      bur.clearLayers(); bur.addLayers(on['']); burA.clearLayers(); burA.addLayers(on.a); burS.clearLayers(); burS.addLayers(on.s); burH.clearLayers(); burH.addLayers(on.h); EUBSIG = sig;
       if (n0) n0.textContent = tot ? `🇪🇺 Fuera de España: ${tot.toLocaleString('es-ES')} puntos con estos filtros (acerca el mapa para verlos uno a uno)` : '';
     }
     return;
@@ -838,20 +841,25 @@ async function aplicaEU() {
   if (n0 && ks.some(k => !EUC[k])) n0.textContent = '🇪🇺 Cargando puntos de fuera de España…';
   await Promise.all(ks.filter(k => vis.has(k)).map(carga));   // primero las visibles
   if (seq !== EUSEQ) return;
-  const on = {'': [], a: [], s: []};
+  const on = {'': [], a: [], s: [], h: []};
   for (const k of ks) for (const {f, m, g} of (EUC[k] || [])) if (geoOk(g) && pasaF(f)) on[grupoDe(f[2])].push(m);
   const sig = geoSig() + '|' + ks.filter(k => EUC[k]).join(',') + '|' + F.sig + '|' + q + '|' + (CEN ? [CEN.lat, CEN.lng, R] : '');
-  if (sig !== EUSIG) { EUSIG = sig; clEU.clearLayers(); clEU.addLayers(on['']); clEUa.clearLayers(); clEUa.addLayers(on.a); clEUs.clearLayers(); clEUs.addLayers(on.s); }
-  if (EUBSIG) { bur.clearLayers(); burA.clearLayers(); burS.clearLayers(); EUBSIG = ''; }   // las burbujas se quitan DESPUÉS de pintar los puntos
+  if (sig !== EUSIG) { EUSIG = sig; clEU.clearLayers(); clEU.addLayers(on['']); clEUa.clearLayers(); clEUa.addLayers(on.a); clEUs.clearLayers(); clEUs.addLayers(on.s); clEUh.clearLayers(); clEUh.addLayers(on.h); }
+  if (EUBSIG) { bur.clearLayers(); burA.clearLayers(); burS.clearLayers(); burH.clearLayers(); EUBSIG = ''; }   // las burbujas se quitan DESPUÉS de pintar los puntos
   redibuja();
-  const n = on[''].length + on.a.length + on.s.length;
+  const n = on[''].length + on.a.length + on.s.length + on.h.length;
   if (n0) n0.textContent = ks.length ? `🇪🇺 Fuera de España (aquí y alrededor): ${n.toLocaleString('es-ES')} puntos de OpenStreetMap` : '';
   const faltan = ks.filter(k => !EUC[k] && !vis.has(k));   // las vecinas, después; al llegar se repinta
   if (faltan.length) Promise.all(faltan.map(carga)).then(() => { if (seq === EUSEQ) euPronto(); });
 }
 // Con el lienzo (preferCanvas), los puntos añadidos al terminar un zoom no se veían hasta mover el mapa: se fuerza el repintado.
 function redibuja() { try { const r = map.getRenderer(L.circleMarker([0, 0])); if (r && r._update) { r._update(); r._redraw && r._redraw(); } } catch (e) {} }
+// v1.95: ducha de Europa -> misma ficha que las de España (fichaX), con «País». f = [lat, lon, 'h', nombre, osm, , , pago, ex, 'País|CC']
+const euX = f => { const [pr, cc] = String(f[9] || '|').split('|'); return {la: f[0], lo: f[1], k: 'h', n: f[3] || '', osm: f[4], fl: '', pg: f[7] || '?', pr, cc, ex: f[8] || null}; };
+// v1.95: ducha, precio y servicios de campings y áreas de Europa (objeto en f[16], etiquetas de OpenStreetMap)
+const euPz = f => { const x = f[16]; return x && typeof x === 'object' && x.pz ? x : null; };
 function fichaEU(f) {
+  if (f[2] === 'h') return fichaX(euX(f));
   const [la, lo, t, n, osm, ele, cap, , web, wiki, ref, lon, prof, desc, gr] = f;
   const FVG = f[15] === 'fvg';   // E-114 (v1.67): cueva del Catasto Speleologico Regionale FVG (IODL 2.0)
   const IE = f[15] === 'ie';    // E-114 (v1.80): cueva de la base de karst de Geological Survey Ireland (CC BY 4.0)
@@ -865,10 +873,12 @@ function fichaEU(f) {
   const BE = f[15] === 'be';   // E-114 (v1.70): cueva del Atlas du Karst Wallon (SPW, CC BY 4.0)
   const TN = f[15] === 'tn', CAT = FVG || TN || BE || CZ || LZ || PL || LI || VE || ER || SA || IE;   // E-114 (v1.68): cueva del Catasto delle grotte de Trento (CC BY 4.0)
   const u = CAT ? web : `https://www.openstreetmap.org/${({n: 'node', w: 'way', r: 'relation'})[osm[0]]}/${osm.slice(1)}`;
-  const pg = {g: 'Gratis (según OSM)', p: 'De pago'}[f[7]] || (t === 'k' || t === 'a' || t === 'v' ? 'Sin dato' : null), K = t === 'f' ? euK(gr) : '';
+  const PZ = euPz(f), pg = {g: 'Gratis (según OSM)', p: 'De pago'}[f[7]] || (PZ && {g: 'Gratis (según OSM)', p: 'De pago'}[PZ.f]) || (t === 'k' || t === 'a' || t === 'v' ? 'Sin dato' : null), K = t === 'f' ? euK(gr) : '';
   const R = [['Tipo', EUT[t]], t === 'f' ? ['K', K ? K + (gr && gr !== K.slice(1) ? ' (' + gr + ')' : '') : (gr || 'sin dato')] : gr ? ['Grado', gr] : null,
     lon ? ['Desarrollo', lon.toLocaleString('es-ES') + ' m'] : null, prof ? ['Profundidad', prof.toLocaleString('es-ES') + ' m'] : null,
     ele != null ? ['Altitud', ele + ' m'] : null, cap != null ? ['Plazas', cap] : null, pg ? ['Pago', pg] : null, ref ? ['Catálogo', ref] : null,
+    PZ && PZ.p ? ['Precio', PZ.p] : null, PZ && PZ.d ? ['Ducha', PZ.d] : null, PZ && PZ.t ? ['Aseos', PZ.t] : null, PZ && PZ.w ? ['Agua potable', PZ.w] : null,
+    PZ && PZ.e ? ['Electricidad', PZ.e] : null, PZ && PZ.v ? ['Vaciado', PZ.v] : null, PZ && PZ.h ? ['Horario', PZ.h] : null,   // v1.95
     ['Ojo', IE ? 'Dato de la base de karst del GSI (Irlanda): muchas son cuevas con río que se inundan con lluvia (Burren, Clare) y la mayoría están en fincas privadas: pide permiso, mira la topografía (Mullan, Caves of County Clare) y el tiempo, y ve con un club de espeleología irlandés.' : SA ? 'Dato del catastro de cuevas de Cerdeña: no trae desarrollo ni desnivel (solo el tamaño del dibujo); muchas son simas o cuevas con río (Supramonte, Codula Ilune): mira la ficha oficial, la topografía, el tiempo y los permisos antes de ir.' : ER ? 'Dato del catastro de cuevas de Emilia-Romagna: muchas están en parques (Gessi Bolognesi, Vena del Gesso) con acceso cerrado o solo con grupo espeleológico; mira la ficha oficial, la topografía y los permisos antes de ir.' : VE ? 'Dato del catastro de cuevas del Véneto: mira la topografía, el material que pide (cuerdas, barca, buceo), los permisos y la seguridad antes de entrar; busca la boca con el grupo espeleológico de la zona.' : LI ? 'Dato del catastro de cuevas de Liguria: la posición es a escala 1:25.000 (puede desviarse decenas de metros) — busca la boca con la topografía o el grupo espeleológico de la zona; mira permisos (algunas están cerradas) y seguridad antes de entrar.' : PL ? 'Dato de Jaskinie Polski (Polish Geological Institute – NRI): mira la topografía, los permisos (muchas están en parques nacionales y cerradas) y la seguridad antes de entrar.' : LZ ? 'Dato del catastro de cuevas de Lazio: la posición puede ser aproximada (celda de 250 m) — busca la boca con la topografía o el grupo espeleológico de la zona; mira permisos (parques) y seguridad antes de entrar.' : CZ ? 'Dato de la JESO (AOPK ČR): en Chequia las cuevas están protegidas por ley y para entrar en las no turísticas hace falta permiso de la autoridad de protección de la naturaleza; mira su ficha, la topografía y la seguridad.' : BE ? 'Dato del Atlas du Karst Wallon (SPW): mira su ficha, la topografía, permisos (muchas están cerradas o en terreno privado) y seguridad antes de entrar.' : TN ? 'Dato del Catasto delle grotte de Trento: mira el acceso, la topografía, permisos y seguridad antes de entrar.' : FVG ? 'Dato del Catasto Speleologico Regionale FVG: mira su ficha, la topografía, permisos y seguridad antes de entrar.' : t === 'c' ? 'Dato de OpenStreetMap: mira permisos, protección y seguridad antes de entrar.' : t === 'f' || t === 'b' || t === 'e'
       ? 'Dato de OpenStreetMap: busca la reseña completa y las condiciones antes de salir.' : t === 'w'
       ? 'Dato de OpenStreetMap: puede estar seco o cortado.' : 'Dato de OpenStreetMap: puede estar cerrado o haber cambiado; mira las señales.']];
@@ -1297,7 +1307,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v1.94';
+const APP_V = 'v1.95';
 function avisoVersion(v) { if (v && v !== APP_V) { $('actuV').textContent = v; $('actuB').hidden = false; } }
 $('actuBb').onclick = () => { $('actuB').hidden = true; location.reload(); };
 $('actuBx').onclick = () => { $('actuB').hidden = true; };
@@ -1464,7 +1474,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v1.94', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v1.95', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
