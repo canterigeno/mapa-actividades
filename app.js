@@ -1,4 +1,4 @@
-// CanterMaps v2.01 (2026-12-04, E-056: órdenes de Rafael 2026-12-03 16:15 y 20:27 y 2026-12-04 09:05 y 09:57 — NOMBRE «CanterMaps» (título, cabecera, icono al instalar) y MUDANZA a https://cantermaps.com/: la dirección antigua sigue funcionando y avisa de la mudanza con un botón que abre la nueva llevando tus datos (parkings marcados, propuestas, selección); idioma, compartir y estadísticas también en el dominio nuevo; datos iguales que la v2.00).
+// CanterMaps v2.02 (2026-12-04: el aviso de mudanza solo sale si cantermaps.com ya sabe traer los datos). Antes: CanterMaps v2.01 (2026-12-04, E-056: órdenes de Rafael 2026-12-03 16:15 y 20:27 y 2026-12-04 09:05 y 09:57 — NOMBRE «CanterMaps» (título, cabecera, icono al instalar) y MUDANZA a https://cantermaps.com/: la dirección antigua sigue funcionando y avisa de la mudanza con un botón que abre la nueva llevando tus datos (parkings marcados, propuestas, selección); idioma, compartir y estadísticas también en el dominio nuevo; datos iguales que la v2.00).
 // Mapa de actividades v2.00 (2026-12-04, E-114: ORDEN de Rafael 2026-12-03 17:57 punto 3 — ESCUELAS DE ESCALADA DE CAMPTOCAMP DEL MUNDO (5.341) en cc-by-sa/escuelas-camptocamp.json; las que son la misma zona que una de OpenStreetMap ya publicada siguen sin duplicarse; país según los índices geo/).
 // Antes v1.99 (2026-12-04, E-114: ORDEN de Rafael 2026-12-03 17:57 — ESCUELAS DE ESCALADA DE CAMPTOCAMP de España, Portugal, Andorra y Marruecos en cc-by-sa/escuelas-camptocamp.json (CC BY-SA, aparte): se bajan con «🧗 Escalada»; las que son la misma zona que una de OpenStreetMap no se duplican: sus vías, grados y enlace salen en la ficha de esa zona como segunda fuente; descripción redactada por el mapa; índices geo/).
 // Antes v1.98 (2026-12-04, E-114: NOTA de Rafael 18:26 — las cuevas pequeñas o sin interés deportivo de las demás fuentes (OSM, Wikidata, Karsteau, Karstexplo, Catálogo Andaluz) también salen al desmarcar «Solo interés deportivo», salvo Matienzo y duplicados; tabla v51 e índices geo/).
@@ -1345,7 +1345,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v2.01';
+const APP_V = 'v2.02';
 function avisoVersion(v) { if (v && v !== APP_V) { $('actuV').textContent = v; $('actuB').hidden = false; } }
 $('actuBb').onclick = () => { $('actuB').hidden = true; location.reload(); };
 $('actuBx').onclick = () => { $('actuB').hidden = true; };
@@ -1512,7 +1512,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v2.01', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v2.02', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
@@ -1844,9 +1844,14 @@ function mudEnlace() {
   const destino = (new URLSearchParams(location.search).get('mudanza_destino')) || MUD_DEST;   // solo para las pruebas
   return Object.keys(d).length ? destino + '#importar=' + mudB64(JSON.stringify({v: 1, de: location.hostname, d})) : destino;
 }
+// v2.02: antes de avisar se mira que la dirección nueva ya tenga el importador (si no, se callaría y los datos se quedarían aquí).
 function mudAviso() {
   if (!MUD_VIEJO) return;
   try { if (Date.now() - (+localStorage.getItem(MUD_LUEGO) || 0) < 3 * 864e5) return; } catch (e) {}
+  const destino = (new URLSearchParams(location.search).get('mudanza_destino')) || MUD_DEST;
+  fetch(destino + 'app.js', {cache: 'no-store'}).then(r => r.ok ? r.text() : '').then(t => { if (t.includes('function mudImportar')) mudMostrar(); }).catch(() => {});
+}
+function mudMostrar() {
   const inst = (() => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } })();
   const n = (() => { try { return Object.keys(JSON.parse(localStorage.getItem(MIOS_KEY) || '{}') || {}).length; } catch (e) { return 0; } })();
   const np = (() => { try { return (JSON.parse(localStorage.getItem(PROP_KEY) || '[]') || []).length; } catch (e) { return 0; } })();
