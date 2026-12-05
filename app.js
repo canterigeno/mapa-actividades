@@ -1,4 +1,5 @@
-// CanterMaps v2.19 (2026-12-05, E-114 encargos 16:20/16:30/17:01: más estadísticas sin datos personales —gcEv— y robots.txt/ai.txt).
+// CanterMaps v2.20 (2026-12-05, E-114 seguridad 17:01: sin código JS en línea —onclick → data-on/data-a + manejador delegado con lista blanca— para la CSP de csp.js).
+// Antes: CanterMaps v2.19 (2026-12-05, E-114 encargos 16:20/16:30/17:01: más estadísticas sin datos personales —gcEv— y robots.txt/ai.txt).
 // Antes: CanterMaps v2.18 (2026-12-05, E-114: polideportivos públicos con piscina cubierta de Aragón (censo del Gobierno de Aragón) y Navarra/Pamplona; solo datos).
 // Antes: CanterMaps v2.17 (2026-12-05, E-114: polideportivos públicos con piscina cubierta de Cataluña (censo CEEC de la Generalitat) y piscinas municipales de Vigo; solo datos).
 // Antes: CanterMaps v2.16 (2026-12-05, E-114 ORDEN 09:46: la primera vez y cada FIL_DIAS días se vuelven a mostrar todas las capas, con aviso y «Volver a mis filtros»).
@@ -78,6 +79,7 @@ const KS = ['K1','K2','K3','K4','K5','K6',''], KC = {K1:'verde',K2:'verde',K3:'a
 const CSVMAP = {tipo:'t',zona_provincia:'zona',parking_lat:'plat',parking_lon:'plon',compromiso_I_VI:'lv',t_aprox_min:'ta',t_actividad_min:'td',t_retorno_min:'tr',combinacion_coches:'comb',restricciones:'restr',pernocta_tipo:'pt',pago:'pg',descripcion:'desc',provincia:'prov',comunidad:'ccaa',parking_nota:'pnota',parking_fuente:'pfu',enlace_fuente:'url',enlace_caudales:'caudal'};
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const encA = (...a) => esc(JSON.stringify(a));   // v2.20: argumentos de data-a (JSON escapado para atributo)
 const num = v => { if (v == null || v === '') return null; const n = parseFloat(String(v).replace(',', '.')); return isNaN(n) ? null : n; };
 
 // ---------- interfaz de filtros ----------
@@ -255,8 +257,8 @@ function ficha(p) {
   
   ${p.t === 'b' || p.t === 'f' ? ` · <a href="https://www.google.com/search?q=${encodeURIComponent('site:wikiloc.com ' + (p.n || '') + ' ' + (p.pr || ''))}" target="_blank" rel="noopener">${wikilocs(p).length ? 'Otras rutas en Wikiloc' : 'Buscar en Wikiloc'}</a>` : ''}
   ${p.t === 'b' || p.t === 'f' || p.t === 'r' ? '' : ` · <a href="https://www.google.com/maps/dir/?api=1&destination=${p.la},${p.lo}" target="_blank" rel="noopener">Cómo llegar</a>`}
-  ${p.t === 'p' ? ` · <a href="#" onclick="corrigePernocta('${esc(p.id)}');return false">✏ Proponer corrección de este sitio</a>` : ''}
-  · <a href="#" onclick="alrededor(${p.la},${p.lo},'${esc(p.n || 'este punto').replace(/'/g, '')}');return false">Buscar alrededor</a></div>`;
+  ${p.t === 'p' ? ` · <a href="#" data-on="corrigePernocta" data-a="${encA(p.id)}">✏ Proponer corrección de este sitio</a>` : ''}
+  · <a href="#" data-on="alrededor" data-a="${encA(p.la, p.lo, String(p.n || 'este punto').replace(/'/g, ''))}">Buscar alrededor</a></div>`;
 }
 
 // ---------- E-070: enlaces de TODAS las fuentes, arriba y en primer plano, como botones cortos con nombre ----------
@@ -308,7 +310,7 @@ function origen(fu) { const u = (String(fu).match(/https?:\/\/\S+/) || [''])[0];
 function fichaParkings(p) {
   const comb = p.comb.startsWith('s'), kinds = p.t === 'b' || p.t === 'f' ? ['s', 'i'] : ['s'];   // E-079 (v1.48): ferratas con parking de inicio y de fin
   const fila = k => { const x = p[k === 's' ? 'ps' : 'pi'], nom = p.t === 'b' ? PK[k].t : (p.t === 'r' || p.t === 'c') ? 'Parking / inicio a pie' : p.t === 'f' ? (k === 's' ? 'Parking de inicio' : 'Parking de fin') : 'Parking';
-    const marca = `<br><span class="pkbt"><button type="button" onclick="marcaParking('${esc(p.id)}','${k}')">📍 ${x ? 'Corregir' : 'Marcar'} ${nomPk(p, k)}</button></span>` + (MIOS[p.id] && MIOS[p.id][k] ? (yaPropuesto(p.id, k) ? ' <small>📤 propuesto</small>' : ` <button type="button" onclick="proponParking('${esc(p.id)}','${k}')">📤 Enviar propuesta</button>`) + ` <a href="#" onclick="quitaParking('${esc(p.id)}','${k}');return false">Quitar el mío</a>` : '');
+    const marca = `<br><span class="pkbt"><button type="button" data-on="marcaParking" data-a="${encA(p.id, k)}">📍 ${x ? 'Corregir' : 'Marcar'} ${nomPk(p, k)}</button></span>` + (MIOS[p.id] && MIOS[p.id][k] ? (yaPropuesto(p.id, k) ? ' <small>📤 propuesto</small>' : ` <button type="button" data-on="proponParking" data-a="${encA(p.id, k)}">📤 Enviar propuesta</button>`) + ` <a href="#" data-on="quitaParking" data-a="${encA(p.id, k)}">Quitar el mío</a>` : '');
     if (!x && k === 'i' && p.t === 'f') return `<div class="pkr"><span class="pkb" style="background:${PK[k].col}">${PK[k].ic}</span> <b>${nom}</b> <small>(solo si es distinto del de inicio)</small> · ${marca}</div>`;
     if (!x) return (k === 'i' && !comb && p.t === 'b' && !p.pi) ? `<div class="pkr"><span class="pkb" style="background:${PK[k].col}">${PK[k].ic}</span> <b>${nom}</b>: ${p.comb ? 'no hace falta (sin combinación)' : 'sin dato'} · ${marca}</div>`
       : `<div class="pkr"><span class="pkb" style="background:${PK[k].col}">${PK[k].ic}</span> <b>${nom}</b> <small>(${PK[k].sub})</small>: sin verificar — mira la reseña o Wikiloc · ${marca}</div>`;
@@ -344,7 +346,7 @@ function pintaParkings(visibles) {
   const lista = z >= 11 ? visibles.filter(p => (p.ps || p.pi) && b.contains([p.la, p.lo])) : (FICHA && (FICHA.ps || FICHA.pi) ? [FICHA] : []);
   lista.slice(0, 400).forEach(p => ['s', 'i'].forEach(k => { const x = p[k === 's' ? 'ps' : 'pi']; if (!x) return;
     L.polyline([[p.la, p.lo], [x.la, x.lo]], {color: PK[k].col, weight: 2, dashArray: '4 6', opacity: .8, interactive: false}).addTo(capaP);
-    L.marker([x.la, x.lo], {icon: icoP(k), title: PK[k].t + ' — ' + p.n}).on('click', () => abreFicha(`<div class="pop"><b>${PK[k].t}</b> <small>(${PK[k].sub})</small><br>${esc(p.n)}<br><a href="${ir(x.la, x.lo)}" target="_blank" rel="noopener">🚗 Cómo llegar</a><br><small>Origen: ${origen(x.fu)}</small><br><a href="#" onclick="verFicha('${esc(p.id)}');return false">← Ficha de «${esc(p.n)}»</a></div>`, [x.la, x.lo], p)).addTo(capaP); }));
+    L.marker([x.la, x.lo], {icon: icoP(k), title: PK[k].t + ' — ' + p.n}).on('click', () => abreFicha(`<div class="pop"><b>${PK[k].t}</b> <small>(${PK[k].sub})</small><br>${esc(p.n)}<br><a href="${ir(x.la, x.lo)}" target="_blank" rel="noopener">🚗 Cómo llegar</a><br><small>Origen: ${origen(x.fu)}</small><br><a href="#" data-on="verFicha" data-a="${encA(p.id)}">← Ficha de «${esc(p.n)}»</a></div>`, [x.la, x.lo], p)).addTo(capaP); }));
 }
 // ---------- E-087 (v1.45): la FICHA va en un PANEL PROPIO, fuera del mapa ----------
 // Antes era un popup de Leaflet y se cerraba sola: al abrirla, el mapa se desplazaba para enseñarla y el agrupador (clúster) quitaba
@@ -440,7 +442,7 @@ function fichaX(x) {
     fl.length ? ['Tiene', fl.join(', ')] : null, /^[A-Z]{2,3}$/.test(x.cc || '') ? ['País', x.pr] : ['Provincia', x.pr + (x.cc ? ' (' + x.cc + ')' : '')],   // v1.95: duchas de Europa
     ['Ojo', x.k === 'x' ? 'OpenStreetMap no dice si es potable: no la bebas sin comprobarlo.' : x.k === 'v' ? 'Es un punto de servicio, NO un sitio de pernocta: mira las señales y la ordenanza municipal.' : x.k === 'h' ? (ex.length > 11 ? 'Polideportivo: con la entrada de un día se usan el vestuario y la ducha. Llama antes para confirmar el horario y que te dejen entrar solo a ducharte.' : duN && /Repsol/.test(ex[8]) ? 'Dato del buscador de Repsol (servicio «Duchas»): pregunta precio y horario en la tienda; puede haber cambiado.' : duN && ex[6] === 'y' ? 'Ducha de playa al aire libre (agua fría): sirve para quitarse la arena, no para asearse; suele cerrarse fuera de temporada.' : 'Dato de OpenStreetMap: puede estar cerrada fuera de temporada o haber cambiado.') + (duN && ex[7] && ex[7][0] === '≈' ? ' El precio con «≈» es una ESTIMACIÓN por tipo de sitio, no un dato del sitio.' : '') : 'Dato de OpenStreetMap: puede estar seco, cerrado o haber cambiado.']].filter(Boolean);
   return `<div class="pop"><b>${esc(x.n || s.n)}</b><div class="fts">${osm ? `<a class="ft" href="${osm}" target="_blank" rel="noopener">OpenStreetMap</a>` : ''}${ex9 ? `<a class="ft" href="${esc(ex9)}" target="_blank" rel="noopener">${esc(ex[12] || 'Repsol')}</a>` : ''}</div><table>${R.map(r => `<tr><td>${esc(r[0])}</td><td>${r[0] === 'Teléfono' && ex[11] ? `<a class="tel" href="tel:${esc(ex[11].replace(/[^\d+]/g, ''))}">📞 ${esc(ex[11])}</a>` : esc(r[1])}</td></tr>`).join('')}</table>
-  <a href="https://www.google.com/maps/dir/?api=1&destination=${x.la},${x.lo}" target="_blank" rel="noopener">Cómo llegar</a> · <a href="#" onclick="alrededor(${x.la},${x.lo},'${esc(x.n || s.n).replace(/'/g, '')}');return false">Buscar alrededor</a></div>`;
+  <a href="https://www.google.com/maps/dir/?api=1&destination=${x.la},${x.lo}" target="_blank" rel="noopener">Cómo llegar</a> · <a href="#" data-on="alrededor" data-a="${encA(x.la, x.lo, String(x.n || s.n).replace(/'/g, ''))}">Buscar alrededor</a></div>`;
 }
 document.querySelectorAll('.cap').forEach(e => e.addEventListener('change', () => { if (e.checked) cargaCapas().then(ok => { if (ok) aplicar(); }); }));
 
@@ -580,7 +582,7 @@ function cargaY(k) {
   return YCARGA[k];
 }
 function fichaY(y) {
-  const gm = `<a href="https://www.google.com/maps/dir/?api=1&destination=${y.la},${y.lo}" target="_blank" rel="noopener">Cómo llegar</a> · <a href="#" onclick="alrededor(${y.la},${y.lo},'${esc(y.n).replace(/'/g, '')}');return false">Buscar alrededor</a>`;
+  const gm = `<a href="https://www.google.com/maps/dir/?api=1&destination=${y.la},${y.lo}" target="_blank" rel="noopener">Cómo llegar</a> · <a href="#" data-on="alrededor" data-a="${encA(y.la, y.lo, String(y.n ?? '').replace(/'/g, ''))}">Buscar alrededor</a>`;
   const tabla = R => `<table>${R.filter(Boolean).map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>`;
   if (y.y === 'b') {   // E-114b: barranco de OpenCanyon (CC BY-NC-SA 4.0)
     const u = `https://www.opencanyon.org/es/canyon/${y.id}`, mn = v => v == null ? null : v === 0 ? 'inmediato' : v >= 60 ? (Math.floor(v / 60) + ' h' + (v % 60 ? ' ' + v % 60 + ' min' : '')) : v + ' min';
@@ -956,7 +958,7 @@ function fichaEU(f) {
       ? 'Dato de OpenStreetMap: puede estar seco o cortado.' : 'Dato de OpenStreetMap: puede estar cerrado o haber cambiado; mira las señales.']];
   return `<div class="pop"><b>${esc(n || EUT[t])}</b><div class="fts"><a class="ft" href="${esc(u)}" target="_blank" rel="noopener">${IE ? 'GSI Karst (Irlanda)' : SA ? 'Catasto Sardegna (SIRA)' : ER ? 'Catasto Emilia-Romagna' : VE ? 'Catasto Veneto' : LI ? 'Catasto Liguria' : PL ? 'Jaskinie Polski' : LZ ? 'Catasto Lazio' : CZ ? 'JESO (AOPK ČR)' : BE ? 'Atlas du Karst Wallon' : TN ? 'Catasto Trento' : FVG ? 'Catasto FVG' : 'OpenStreetMap'}</a>${web && !CAT ? ` <a class="ft" href="${esc(web)}" target="_blank" rel="noopener">Web</a>` : ''}${wiki ? ` <a class="ft" href="${esc(wiki)}" target="_blank" rel="noopener">${/wikidata/.test(wiki) ? 'Wikidata' : 'Wikipedia'}</a>` : ''}</div>${desc ? `<p class="yrs">${esc(desc)}</p>` : ''}
   <table>${R.filter(Boolean).map(r => `<tr><td>${esc(r[0])}</td><td>${esc(String(r[1]))}</td></tr>`).join('')}</table>
-  <a href="https://www.google.com/maps/dir/?api=1&destination=${la},${lo}" target="_blank" rel="noopener">Cómo llegar</a> · <a href="#" onclick="alrededor(${la},${lo},'${esc(n || EUT[t]).replace(/'/g, '')}');return false">Buscar alrededor</a>
+  <a href="https://www.google.com/maps/dir/?api=1&destination=${la},${lo}" target="_blank" rel="noopener">Cómo llegar</a> · <a href="#" data-on="alrededor" data-a="${encA(la, lo, String(n || EUT[t]).replace(/'/g, ''))}">Buscar alrededor</a>
   <p class="yat"><small>Fuera de España · ${IE ? `Datos: <a href="https://www.gsi.ie/en-ie/programmes-and-projects/groundwater/activities/understanding-irish-karst/Pages/default.aspx" target="_blank" rel="noopener">Geological Survey Ireland, base de datos de karst</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>; datos resumidos y traducidos)` : SA ? `Datos: <a href="https://portal.sardegnasira.it" target="_blank" rel="noopener">Regione Autonoma della Sardegna (SIRA), catastro de cuevas y planimetrías</a> (datos de la Federazione Speleologica Sarda; <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>; datos resumidos y traducidos)` : ER ? `Datos: <a href="https://ambiente.regione.emilia-romagna.it/it/geologia" target="_blank" rel="noopener">Regione Emilia-Romagna, «Catasto cavità naturali»</a> (censo de la Federazione Speleologica Regionale dell'Emilia-Romagna; <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>; datos resumidos y traducidos)` : VE ? `Datos: <a href="https://idt2.regione.veneto.it" target="_blank" rel="noopener">Regione del Veneto, catastro de cuevas «Grotte. PTRC 2020»</a> (<a href="https://www.dati.gov.it/content/italian-open-data-license-v20" target="_blank" rel="noopener">IODL 2.0</a>; datos resumidos y traducidos)` : LI ? `Datos: <a href="https://geoportal.regione.liguria.it" target="_blank" rel="noopener">Regione Liguria, Catasto Speleologico</a> (L.R. 39/09; Delegazione Speleologica Ligure; capa «Grotte sc. 1:25000»; <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>; datos resumidos y traducidos)` : PL ? `Datos: <a href="https://jaskinie.pgi.gov.pl" target="_blank" rel="noopener">Polish Geological Institute – NRI (Państwowy Instytut Geologiczny – PIB), Jaskinie Polski</a> — https://jaskinie.pgi.gov.pl (inventario de PTPNoZ; datos procesados)` : LZ ? `Datos: <a href="${esc(web)}" target="_blank" rel="noopener">Regione Lazio, Catasto delle cavità naturali del Lazio</a> (catastro de la Federazione Speleologica del Lazio; <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>; datos resumidos y traducidos)` : CZ ? `Datos: <a href="${esc(web)}" target="_blank" rel="noopener">© AOPK ČR, Jednotná evidence speleologických objektů (JESO)</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>; datos resumidos y traducidos)` : BE ? `Datos: <a href="${esc(web)}" target="_blank" rel="noopener">Service public de Wallonie, Atlas du Karst Wallon</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>; datos resumidos y traducidos)` : TN ? `Datos: <a href="${esc(web)}" target="_blank" rel="noopener">Provincia autonoma di Trento, Servizio Geologico, Catasto delle grotte</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>)` : FVG ? `Datos © sus autores y <a href="${esc(web)}" target="_blank" rel="noopener">Regione Autonoma Friuli Venezia Giulia, Servizio geologico, Catasto Speleologico Regionale</a> (<a href="https://www.dati.gov.it/content/italian-open-data-license-v20" target="_blank" rel="noopener">IODL 2.0</a>)` : `Datos © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores de OpenStreetMap</a> (ODbL)`}</small></p></div>`;
 }
 // Buscador: nombres de fuera de España (se bajan la primera vez que se busca; sin cobertura, la copia guardada).
@@ -1158,7 +1160,7 @@ window.marcaParking = (id, k) => {
   const x = p[k === 's' ? 'ps' : 'pi'], ini = x ? [x.la, x.lo] : [p.la, p.lo];
   MKPK = L.marker(ini, {draggable: true, autoPan: true, icon: L.divIcon({className: 'pk', html: `<span style="background:${PK[k].col};font-size:15px;padding:4px 7px">${PK[k].ic}</span>`, iconSize: [36, 26], iconAnchor: [18, 13]}), zIndexOffset: 2000}).addTo(map);
   map.setView(ini, Math.max(map.getZoom(), 15));
-  const txt = (g) => `${g} Arrastra el marcador <b>${PK[k].ic}</b> con el dedo (o toca el mapa) hasta donde se aparca: <b>${nomPk(p, k)}</b> de «${esc(p.n)}». <button type="button" onclick="confirmaPk()">✔ Confirmar</button>`;
+  const txt = (g) => `${g} Arrastra el marcador <b>${PK[k].ic}</b> con el dedo (o toca el mapa) hasta donde se aparca: <b>${nomPk(p, k)}</b> de «${esc(p.n)}». <button type="button" data-on="confirmaPk">✔ Confirmar</button>`;
   $('marcaX').textContent = 'Cancelar'; avisoMarca(txt('📡 Buscando tu GPS…'));
   if (navigator.geolocation) navigator.geolocation.getCurrentPosition(pos => {
     if (!MARCANDO || MARCANDO.id !== id || MKPK.movido) return;
@@ -1178,7 +1180,7 @@ const pkLejos = (p, la, lo) => map.distance([la, lo], [p.la, p.lo]) > pkMax(p) *
 const NOMT = {b: 'barrancos', c: 'cuevas', r: 'refugios', f: 'ferratas'};
 const txtLejos = (p, la, lo) => `⛔ Demasiado lejos: ese parking está a ${(map.distance([la, lo], [p.la, p.lo]) / 1000).toFixed(1).replace('.', ',')} km de «${esc(p.n)}» y el máximo en ${NOMT[p.t] || 'esta actividad'} es ${pkMax(p)} km. Acércalo al sitio real.`;
 window.confirmaPk = () => { if (!MARCANDO || !MKPK) return; const {id, k} = MARCANDO, ll = MKPK.getLatLng(), p = P.find(x => x.id === id);
-  if (p && pkLejos(p, ll.lat, ll.lng)) { estado(txtLejos(p, ll.lat, ll.lng).replace(/<[^>]+>/g, '')); avisoMarca(txtLejos(p, ll.lat, ll.lng) + ' <button type="button" onclick="confirmaPk()">✔ Confirmar</button>'); return; }   // no se guarda: el marcador sigue para moverlo
+  if (p && pkLejos(p, ll.lat, ll.lng)) { estado(txtLejos(p, ll.lat, ll.lng).replace(/<[^>]+>/g, '')); avisoMarca(txtLejos(p, ll.lat, ll.lng) + ' <button type="button" data-on="confirmaPk">✔ Confirmar</button>'); return; }   // no se guarda: el marcador sigue para moverlo
   MARCANDO = null; quitaMk(); guardaPk(id, k, ll.lat, ll.lng, ''); };
 $('marcaX').onclick = () => { MARCANDO = null; quitaMk(); DESHACER = null; avisoMarca(''); $('marcaX').textContent = 'Cancelar'; };
 // v1.25 (E-067): guardar con «↩ Deshacer».
@@ -1189,7 +1191,7 @@ function guardaPk(id, k, la, lo, como) {
   DESHACER = {id, k, antes: MIOS[id] && MIOS[id][k] ? {...MIOS[id][k]} : null};
   MIOS[id] = MIOS[id] || {n: p.n}; MIOS[id][k] = {la: +(+la).toFixed(6), lo: +(+lo).toFixed(6), f: new Date().toISOString()};
   guardaMios(); rehaz();
-  avisoMarca(`✅ Guardado el <b>${nomPk(p, k)}</b> de «${esc(p.n)}» (en este móvil). <button type="button" onclick="proponParking('${esc(id)}','${k}')">📤 Enviar propuesta</button> <button type="button" onclick="deshacerPk()">↩ Deshacer</button>`);
+  avisoMarca(`✅ Guardado el <b>${nomPk(p, k)}</b> de «${esc(p.n)}» (en este móvil). <button type="button" data-on="proponParking" data-a="${encA(id, k)}">📤 Enviar propuesta</button> <button type="button" data-on="deshacerPk">↩ Deshacer</button>`);
   $('marcaX').textContent = 'Cerrar';
   estado('Para que llegue a todos: «📤 Enviar propuesta» (se revisa antes de publicarse).');
   fichaDe(p);   // E-087: vuelve a abrir su ficha (panel propio)
@@ -1387,7 +1389,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v2.19';
+const APP_V = 'v2.20';
 function avisoVersion(v) { if (v && v !== APP_V) { $('actuV').textContent = v; $('actuB').hidden = false; } }
 $('actuBb').onclick = () => { $('actuB').hidden = true; location.reload(); };
 $('actuBx').onclick = () => { $('actuB').hidden = true; };
@@ -1440,7 +1442,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && !$('propD').hidden)
 // --- 1) PARKING: tras marcarlo («📍 Marcar/Corregir», flujo de la v1.25), «📤 Enviar propuesta» ---
 window.proponParking = (id, k) => {
   const p = P.find(x => x.id === id), m = MIOS[id] && MIOS[id][k]; if (!p || !m) return estado('Primero marca el parking.');
-  if (pkLejos(p, m.la, m.lo)) { avisoMarca(txtLejos(p, m.la, m.lo) + ` <button type="button" onclick="marcaParking('${esc(id)}','${k}')">📍 Corregir</button>`); return; }   // E-097: tampoco se envía
+  if (pkLejos(p, m.la, m.lo)) { avisoMarca(txtLejos(p, m.la, m.lo) + ` <button type="button" data-on="marcaParking" data-a="${encA(id, k)}">📍 Corregir</button>`); return; }   // E-097: tampoco se envía
   const antes = ORIG[id] && ORIG[id][k === 's' ? 'ps' : 'pi'];
   confirma({tipo: 'parking', id_actividad: id, tipo_actividad: ({b: 'barranco', f: 'ferrata', c: 'cueva', r: 'refugio'})[p.t] || p.t,
     nombre_actividad: p.n, k, parking: PKNOM(p, k), la: m.la, lo: m.lo, antes: antes ? {la: antes.la, lo: antes.lo, fuente: String(antes.fu || '').slice(0, 200)} : null,
@@ -1455,7 +1457,7 @@ function iniciaPernocta(ini, corr) {
   PCORR = corr || null; ini = ini || map.getCenter();
   PMK = L.marker(ini, {draggable: true, autoPan: true, zIndexOffset: 2000, icon: L.divIcon({className: 'pk', html: '<span style="background:#e08a00;font-size:15px;padding:4px 7px">🚐＋</span>', iconSize: [44, 26], iconAnchor: [22, 13]})}).addTo(map);
   map.setView(ini, Math.max(map.getZoom(), corr ? 16 : 14));
-  avisoMarca(`🚐 ${corr ? `Corrección de «${esc(corr.n)}»: deja el marcador donde está el sitio (o muévelo)` : 'Arrastra el marcador (o toca el mapa) hasta el sitio de pernocta'}. <button type="button" onclick="sigPernocta()">✔ Siguiente</button>`);
+  avisoMarca(`🚐 ${corr ? `Corrección de «${esc(corr.n)}»: deja el marcador donde está el sitio (o muévelo)` : 'Arrastra el marcador (o toca el mapa) hasta el sitio de pernocta'}. <button type="button" data-on="sigPernocta">✔ Siguiente</button>`);
   $('marcaX').textContent = 'Cancelar';
 }
 window.sigPernocta = () => { if (!PMK) return; const ll = PMK.getLatLng(); quitaPmk(); avisoMarca('');
@@ -1554,7 +1556,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v2.19', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v2.20', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
@@ -1584,7 +1586,7 @@ function pintaMisProps() {
   const el = $('misProps'); if (!el) return;
   const pend = PROPS.filter(x => !x.enviada).length;
   $('misPropsN').textContent = PROPS.length ? ` (${PROPS.length}${pend ? `, ${pend} sin enviar` : ''})` : '';
-  el.innerHTML = PROPS.length ? PROPS.slice().reverse().slice(0, 50).map(x => `<li>${esc(String(x.fecha).slice(0, 10))} · ${x.tipo === 'parking' ? '🅿 ' + esc(x.parking) + ' — ' + esc(x.nombre_actividad) : x.tipo === 'buzon' ? '✉ ' + esc((BUZ_TIPOS.find(t => t[0] === x.asunto) || ['', 'Mensaje'])[1]) + ': ' + esc(String(x.mensaje).slice(0, 60)) : '🚐 ' + esc(x.nombre) + (x.correccion_de ? ' (corrección)' : '')}${x.la != null ? ` · <a href="#" onclick="map.setView([${x.la},${x.lo}],16);return false">ver</a>` : ''} · ${x.enviada ? 'enviada' : '<b>pendiente de envío</b>'}</li>`).join('') : '<li>Aún no has enviado ninguna.</li>';
+  el.innerHTML = PROPS.length ? PROPS.slice().reverse().slice(0, 50).map(x => `<li>${esc(String(x.fecha).slice(0, 10))} · ${x.tipo === 'parking' ? '🅿 ' + esc(x.parking) + ' — ' + esc(x.nombre_actividad) : x.tipo === 'buzon' ? '✉ ' + esc((BUZ_TIPOS.find(t => t[0] === x.asunto) || ['', 'Mensaje'])[1]) + ': ' + esc(String(x.mensaje).slice(0, 60)) : '🚐 ' + esc(x.nombre) + (x.correccion_de ? ' (corrección)' : '')}${x.la != null ? ` · <a href="#" data-on="verEn" data-a="${encA(x.la, x.lo)}">ver</a>` : ''} · ${x.enviada ? 'enviada' : '<b>pendiente de envío</b>'}</li>`).join('') : '<li>Aún no has enviado ninguna.</li>';
 }
 pintaMisProps();
 
@@ -2121,3 +2123,12 @@ if ($('cafeD')) {
     const otro = [...document.querySelectorAll('[role=dialog]')].some(el => el.id !== 'cafeD' && !el.hidden && getComputedStyle(el).display !== 'none');
     if (!visto && !otro && !navigator.webdriver && !/importar=/.test(location.hash) && !filHoy() && !valToca()) abreCafe(); }, 1200);   // v2.16: un aviso por visita
 }
+
+// CanterMaps v2.20 (E-114 seguridad): manejador delegado para los enlaces/botones con data-on (antes onclick en línea, que la CSP bloquea).
+// Fase de captura: Leaflet para la propagación de clics dentro de sus paneles. Solo funciones de la lista blanca.
+window.verEn = (la, lo) => map.setView([la, lo], 16);
+{ const ACC = new Set(['corrigePernocta', 'alrededor', 'marcaParking', 'proponParking', 'quitaParking', 'verFicha', 'confirmaPk', 'deshacerPk', 'sigPernocta', 'verEn']);
+  document.addEventListener('click', e => { const el = e.target && e.target.closest ? e.target.closest('[data-on]') : null; if (!el) return;
+    const f = el.dataset.on; if (!ACC.has(f) || typeof window[f] !== 'function') return; e.preventDefault();
+    let args = []; try { args = JSON.parse(el.dataset.a || '[]'); } catch (er) { return; }
+    window[f](...(Array.isArray(args) ? args : [])); }, true); }
