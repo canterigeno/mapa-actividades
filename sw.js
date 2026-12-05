@@ -1,3 +1,4 @@
+// Service worker — CanterMaps v2.15 (cachés app-v112/datos-v62; E-114: polideportivos públicos de Euskadi con teléfono, del censo del Gobierno Vasco —capas.json—).
 // Service worker — CanterMaps v2.14 (cachés app-v111/datos-v61; E-114: polideportivos de Málaga con datos abiertos y teléfono —capas.json—).
 // Service worker — CanterMaps v2.13 (cachés app-v110/datos-v60; E-114: polideportivos de Zaragoza, Barcelona y Valencia con datos abiertos —capas.json—).
 // Service worker — CanterMaps v2.12 (cachés app-v109/datos-v59; E-114: polideportivos como ducha con entrada de un día, con teléfono —capas.json—).
@@ -65,8 +66,8 @@
 // Service worker — Mapa de actividades v1.47 (cachés app-v44/datos-v38; E-094: buscador general y lugares.json —pueblos de OSM— guardado con los datos; E-092: tabla v43).
 // Service worker — Mapa de actividades v1.46 (cachés app-v43/datos-v37; E-093: no borra «datos-v1», donde la app guarda la copia sin cobertura de «Guardar zona» y de agua/servicios).
 // Service worker — Mapa de actividades v1.45 (cachés app-v42/datos-v36; E-073: capas.json de agua y servicios, red primero como datos.json; E-087/E-088). Antes v1.44 (app-v41/datos-v35; E-077: sin LEEME, condiciones de uso, meta noai). Antes v1.43 (app-v40/datos-v35). Antes v1.42 (app-v39/datos-v34). Antes v1.41 (app-v38/datos-v33). Antes v1.40 (app-v37/datos-v32). Antes v1.39 (app-v36/datos-v31). Antes v1.38 (app-v35/datos-v30). Antes v1.37 (app-v34/datos-v29). Antes v1.36 (app-v33/datos-v28). Antes v1.35 (app-v32/datos-v27). Antes v1.34 (app-v31/datos-v26). Antes v1.33 (app-v30/datos-v25). Antes v1.32 (app-v29/datos-v24). Antes v1.31 (app-v28/datos-v23). Antes v1.30 (app-v27/datos-v22). Antes v1.29 (app-v26/datos-v21). Antes v1.28 (app-v25/datos-v20). Antes v1.27 (app-v24/datos-v19). Antes v1.26 (app-v23/datos-v18). Antes v1.25 (app-v22/datos-v17). Antes v1.24 (app-v21/datos-v16). Antes v1.23 (app-v20/datos-v15). Antes v1.22 (app-v19/datos-v14). Antes v1.21 (app-v18/datos-v13). Antes v1.20 (app-v17/datos-v12). Antes v1.19 (app-v16/datos-v11). Antes v1.18 (app-v15/datos-v10). Antes v1.17 (app-v14/datos-v9). Antes v1.16 (app-v13/datos-v8). Antes v1.13 (mapa base PMTiles sin cobertura, con peticiones por rangos). Antes v1.7 (E-056). Funciona sin cobertura con lo ya visto/guardado.
-const VERSION = 'v2.14';
-const SHELL = 'app-v111', DATOS = 'datos-v61', TESELAS = 'teselas-v1', BASE = 'mapabase-v1', MAX_TESELAS = 3000;
+const VERSION = 'v2.15';
+const SHELL = 'app-v112', DATOS = 'datos-v62', TESELAS = 'teselas-v1', BASE = 'mapabase-v1', MAX_TESELAS = 3000;
 const ARCHIVOS = ['./', 'index.html', 'condiciones.html', 'app.js', 'estadisticas.js', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png', 'icono-maskable-192.png', 'icono-maskable-512.png', 'apple-touch-icon.png',
   'favicon.svg', 'favicon-32.png', 'favicon-48.png', 'favicon.ico', 'logo-cantermaps.svg', 'logo-cantermaps-simple.svg', 'cc-by-sa/LICENCIA.html', 'cc-by-nc-sa/LICENCIA.html',
   'vendor/leaflet.min.js', 'vendor/protomaps-leaflet.js', 'vendor/leaflet.min.css', 'vendor/leaflet.markercluster.min.js',
