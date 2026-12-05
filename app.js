@@ -1,4 +1,5 @@
-// CanterMaps v2.15 (2026-12-05, E-114: polideportivos públicos con piscina cubierta de Euskadi, con teléfono y tarifas oficiales; solo datos).
+// CanterMaps v2.16 (2026-12-05, E-114 ORDEN 09:46: la primera vez y cada FIL_DIAS días se vuelven a mostrar todas las capas, con aviso y «Volver a mis filtros»).
+// Antes: CanterMaps v2.15 (2026-12-05, E-114: polideportivos públicos con piscina cubierta de Euskadi, con teléfono y tarifas oficiales; solo datos).
 // Antes: CanterMaps v2.14 (2026-12-05, E-114: polideportivos de Málaga con datos abiertos, teléfono y pase de día de la web oficial; solo datos).
 // Antes: CanterMaps v2.13 (2026-12-05, E-114: polideportivos con datos abiertos municipales —Zaragoza con tarifas 2026, Barcelona y Valencia con teléfono—; solo datos).
 // Antes: CanterMaps v2.12 (2026-12-05, E-114 ORDEN 2026-12-05 01:39: POLIDEPORTIVOS como ducha con entrada de un día —Madrid con precios públicos 2026, resto de España de OSM—, con TELÉFONO pulsable en la ficha).
@@ -1376,7 +1377,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v2.15';
+const APP_V = 'v2.16';
 function avisoVersion(v) { if (v && v !== APP_V) { $('actuV').textContent = v; $('actuB').hidden = false; } }
 $('actuBb').onclick = () => { $('actuB').hidden = true; location.reload(); };
 $('actuBx').onclick = () => { $('actuB').hidden = true; };
@@ -1543,7 +1544,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v2.15', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v2.16', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
@@ -1843,7 +1844,9 @@ function selRestaura() {   // una vez, con los datos ya cargados y antes del pri
     if (e.type === 'checkbox') { const on = !!v.c[k]; if (e.checked === on) return; e.checked = on;
       if (e.classList.contains('cap') || e.classList.contains('cy') || e.classList.contains('act')) e.dispatchEvent(new Event('change')); }   // sin burbuja: solo baja la capa; aplicar() va después
     else if ([...e.options].some(o => o.value === v.c[k])) e.value = v.c[k]; });
+  if (FIL_TOCA) filActiva();   // v2.16
   SEL_LISTO = true; try { estadoGratis(); } catch (e) {}
+  if (FIL_TOCA) { selGuarda(); if (FIL_TOCA === 2) setTimeout(filAbre, 600); }
 }
 function selGeoIni() {   // país/provincia/municipio guardados, en cuanto está lugares-admin.json
   const v = selLee(), g = v && v.g, L0 = GEO.L; if (!g || !L0 || $('cc').value !== '') return;
@@ -1858,6 +1861,54 @@ function selGeoIni() {   // país/provincia/municipio guardados, en cuanto está
   if (P.length) aplicar();
 }
 if ($('selReset')) $('selReset').onclick = () => { SEL_FUERA = true; try { localStorage.removeItem(SEL_K); } catch (e) {} location.reload(); };
+
+// ---------- E-114 v2.16 (ORDEN de Rafael 2026-12-05 09:46): CADA FIL_DIAS DÍAS SE VUELVEN A MOSTRAR TODAS LAS CAPAS ----------
+// Para que nadie se olvide de las duchas, el agua, la pernocta… La primera vez (sin selección guardada) se encienden todas sin aviso.
+// Después, cuando pasan FIL_DIAS días desde el último reinicio: se guarda la selección anterior (e114-filtros-anteriores), se vuelve a la de
+// fábrica con todas las capas encendidas (sin tocar país/provincia) y sale un aviso con «Volver a mis filtros». Un solo aviso por visita:
+// filtros > servicios (¿Fuiste a estos sitios?) > café; el día del reinicio no salen ni la validación ni el café. No se hace a robots (pruebas).
+const FIL_DIAS = 30;   // cada cuántos días (Rafael dudó entre 15 y 30)
+const FIL_K = 'e114-filtros-reinicio', FIL_ANT = 'e114-filtros-anteriores', FIL_AVISO = 'e114-filtros-aviso-dia', FIL_CAPAS = '.t, .cap, .act, .cy';
+let FIL_TOCA = 0;   // 0 nada · 1 primera vez (sin aviso) · 2 reinicio con aviso
+(() => {
+  if (navigator.webdriver || /importar=/.test(location.hash)) return;
+  let t = null, sel = null; try { t = localStorage.getItem(FIL_K); sel = localStorage.getItem(SEL_K); } catch (e) { return; }
+  const ahora = Date.now();
+  if (t === null && sel === null) FIL_TOCA = 1;
+  else if (t === null || !(ahora - (+t) < FIL_DIAS * 864e5)) FIL_TOCA = 2;
+  if (!FIL_TOCA) return;
+  try {
+    localStorage.setItem(FIL_K, String(ahora));
+    if (FIL_TOCA === 2) {
+      let o = null; try { o = JSON.parse(sel); } catch (e) {}
+      if (sel !== null) localStorage.setItem(FIL_ANT, sel);
+      localStorage.setItem(SEL_K, JSON.stringify(o && o.g ? {v: 1, c: {}, g: o.g} : {v: 1, c: {}}));
+      localStorage.setItem(FIL_AVISO, valDia(ahora));
+    }
+  } catch (e) { FIL_TOCA = 0; }
+})();
+function filHoy() { try { return localStorage.getItem(FIL_AVISO) === valDia(Date.now()); } catch (e) { return false; } }
+function filActiva() {   // dentro de selRestaura, antes del primer aplicar()
+  selCampos().filter(e => e.type === 'checkbox' && e.matches(FIL_CAPAS) && !e.checked).forEach(e => {
+    e.checked = true; if (!e.classList.contains('t')) e.dispatchEvent(new Event('change')); });
+}
+function filAbre() {
+  const d = $('filD'); if (!d) return; let ant = null; try { ant = localStorage.getItem(FIL_ANT); } catch (e) {}
+  $('filVolver').hidden = !ant; $('filN').textContent = String(FIL_DIAS);
+  d.hidden = false; setTimeout(() => { try { $('filOk').focus(); } catch (e) {} }, 30);
+}
+function filCierra() { if ($('filD')) $('filD').hidden = true; }
+if ($('filD')) {
+  $('filOk').onclick = filCierra; $('filX').onclick = filCierra;
+  $('filD').addEventListener('click', e => { if (e.target === $('filD')) filCierra(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !$('filD').hidden) filCierra(); });
+  $('filVolver').onclick = () => { let ant = null; try { ant = localStorage.getItem(FIL_ANT); } catch (e) {}
+    if (!ant) return filCierra(); SEL_FUERA = true; try { localStorage.setItem(SEL_K, ant); } catch (e) {} location.reload(); };
+}
+function valToca() {   // ¿va a salir hoy «¿Fuiste a estos sitios?»? (entonces no sale el café en esta visita)
+  if (!$('validD')) return false; let dia = ''; try { dia = localStorage.getItem(VAL_DIA) || ''; } catch (e) {}
+  return dia !== valDia(Date.now()) && !filHoy() && valPendientes().length > 0;
+}
 
 
 // ---------- E-056 v2.01 (orden de Rafael 2026-12-03 20:27): MUDANZA a cantermaps.com sin romper a nadie ----------
@@ -2034,6 +2085,7 @@ if ($('validD')) {
   setTimeout(valManda, 5000);
   let intentos = 0;
   const valMira0 = () => {
+    if (filHoy()) return;   // v2.16: el día del reinicio de filtros no se pregunta
     let dia = ''; try { dia = localStorage.getItem(VAL_DIA) || ''; } catch (e) {}
     if (dia === valDia(Date.now())) return;
     const L = valPendientes(); if (!L.length) return;
@@ -2055,5 +2107,5 @@ if ($('cafeD')) {
   addEventListener('keydown', e => { if (e.key === 'Escape' && !$('cafeD').hidden) cierraCafe(); });
   setTimeout(() => { let visto = false; try { visto = sessionStorage.getItem(CAFE_KEY) === '1'; } catch (e) {}
     const otro = [...document.querySelectorAll('[role=dialog]')].some(el => el.id !== 'cafeD' && !el.hidden && getComputedStyle(el).display !== 'none');
-    if (!visto && !otro && !navigator.webdriver && !/importar=/.test(location.hash)) abreCafe(); }, 1200);
+    if (!visto && !otro && !navigator.webdriver && !/importar=/.test(location.hash) && !filHoy() && !valToca()) abreCafe(); }, 1200);   // v2.16: un aviso por visita
 }
