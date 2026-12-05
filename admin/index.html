@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.tile.openstreetmap.org https://drive.google.com https://*.googleusercontent.com; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<title>CanterMaps — panel privado</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../favicon.svg">
+<meta name="theme-color" content="#1b2a35">
+<link rel="stylesheet" href="../vendor/leaflet.min.css">
+<style>
+:root{--bg:#0f1a22;--panel:#1b2a35;--fg:#e8eef2;--mut:#9fb2bf;--line:#2e4352;--ok:#2e7d32;--mal:#c62828;--ac:#e65100;--az:#1e88e5}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+header{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header h1{font-size:17px;margin:0;flex:1}header button{background:none;border:1px solid var(--line);color:var(--mut);border-radius:8px;padding:5px 10px}
+nav{display:flex;overflow-x:auto;gap:4px;padding:8px 10px;background:var(--panel);border-bottom:1px solid var(--line)}
+nav button{flex:none;border:0;border-radius:18px;padding:8px 13px;background:#24394a;color:var(--fg);font-size:14px}
+nav button.on{background:var(--ac);font-weight:700}nav .n{background:#fff3;border-radius:9px;padding:0 6px;margin-left:5px;font-size:12px}
+main{padding:12px;max-width:980px;margin:0 auto}section[hidden]{display:none}
+.tar{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.tar h2{font-size:16px;margin:0 0 8px}.mut{color:var(--mut);font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:12px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.kpi b{display:block;font-size:26px}.kpi span{color:var(--mut);font-size:13px}
+.barra{display:grid;grid-template-columns:minmax(90px,38%) 1fr 54px;gap:8px;align-items:center;margin:4px 0;font-size:14px}
+.barra i{display:block;height:14px;border-radius:7px;background:var(--az);min-width:2px}.barra em{font-style:normal;text-align:right;color:var(--mut)}
+svg.dias{width:100%;height:150px}
+#login{max-width:360px;margin:12vh auto;padding:20px}#login input{width:100%;padding:11px;margin:6px 0 10px;border-radius:9px;border:1px solid var(--line);background:#0b141b;color:var(--fg);font-size:16px}
+.btn{border:0;border-radius:10px;padding:11px 14px;font-size:15px;font-weight:700;color:#fff;background:var(--ac)}.btn.ok{background:var(--ok)}.btn.mal{background:var(--mal)}.btn.gris{background:#455a64}
+.ed{border-left:4px solid var(--ac)}.ed .cab{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.ed table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
+.ed td,.ed th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}.ed td.nuevo{color:#a5d6a7;font-weight:600}.ed td.viejo{color:var(--mut);text-decoration:line-through}
+.mini{height:190px;border-radius:10px;margin:6px 0}.acc{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.acc .btn{flex:1;min-width:110px}
+.ed img{max-width:100%;border-radius:8px;margin-top:6px}.edit label{display:block;font-size:13px;color:var(--mut);margin-top:6px}
+.edit select,.edit input,.edit textarea{width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);background:#0b141b;color:var(--fg);font-size:15px}
+.chips label{display:inline-flex;gap:4px;align-items:center;margin:3px 8px 3px 0;color:var(--fg)}.chips input{width:auto}
+.err{color:#ef9a9a;font-weight:600}.vacio{text-align:center;color:var(--mut);padding:30px 0}
+pre{white-space:pre-wrap;word-break:break-word;font-size:12px;background:#0b141b;padding:8px;border-radius:8px;max-height:220px;overflow:auto}
+</style>
+</head>
+<body>
+<div id="login" class="tar" hidden>
+  <h2>🔒 Panel privado de CanterMaps</h2>
+  <p class="mut">Solo para el administrador. La comprobación se hace en el servidor.</p>
+  <label>Usuario<input id="lu" autocomplete="username" value="Canterigeno"></label>
+  <label>Contraseña<input id="lc" type="password" autocomplete="current-password"></label>
+  <button id="lb" class="btn" type="button" style="width:100%">Entrar</button>
+  <p id="le" class="err" role="alert"></p>
+</div>
+<div id="app" hidden>
+<header><h1>CanterMaps · panel</h1><button id="recargar" type="button">↻</button><button id="salir" type="button">Salir</button></header>
+<nav id="tabs">
+  <button data-t="res" class="on">📊 Resumen</button><button data-t="pai">🌍 Países e idiomas</button><button data-t="mir">👀 Qué miran</button>
+  <button data-t="int">☕ Interacción</button><button data-t="edi">✏️ Ediciones<span class="n" id="nPend">0</span></button><button data-t="his">🕘 Historial</button><button data-t="buz">📬 Buzón</button>
+</nav>
+<main>
+  <section id="t-res"><div class="kpis" id="kpis"></div><div class="tar"><h2>Visitas por día (30 días)</h2><div id="graf"></div></div><p id="resErr" class="mut"></p></section>
+  <section id="t-pai" hidden><div class="tar"><h2>Países</h2><div id="paises"></div></div><div class="tar"><h2>Idiomas (navegador y elegido en el mapa)</h2><div id="idiomas"></div></div>
+    <div class="tar"><h2>Dispositivos</h2><div id="sistemas"></div></div><div class="tar"><h2>De dónde llegan</h2><div id="refs"></div></div></section>
+  <section id="t-mir" hidden><div class="tar"><h2>Tipos de ficha abiertos</h2><div id="tipos"></div></div><div class="tar"><h2>Zonas más miradas (celdas de 5°)</h2><div id="zonasMapa" class="mini" style="height:260px"></div><div id="zonas"></div></div>
+    <div class="tar"><h2>Filtros más usados</h2><div id="filtros"></div></div><div class="tar"><h2>Búsquedas</h2><div id="busquedas"></div></div></section>
+  <section id="t-int" hidden><div class="tar"><h2>Interacción</h2><div id="inter"></div></div></section>
+  <section id="t-edi" hidden><div id="ediciones"></div></section>
+  <section id="t-his" hidden><div class="tar"><h2>Cambios aprobados, rechazados y deshechos</h2><div id="historial"></div></div></section>
+  <section id="t-buz" hidden><div id="buzon"></div></section>
+</main>
+</div>
+<script src="../vendor/leaflet.min.js"></script>
+<script src="panel.js"></script>
+</body>
+</html>

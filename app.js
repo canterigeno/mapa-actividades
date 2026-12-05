@@ -1,4 +1,6 @@
-// CanterMaps v2.23 (2026-12-05, E-114 ERROR GRAVE de Rafael 21:12/21:15: «Compartir» manda SOLO el enlace de CanterMaps con el nombre —sin
+// CanterMaps v2.24 (2026-12-05, E-114 PANEL + EDICIONES (Rafael 16:36–16:59 y 21:55): «✏️ Editar ficha» y «➕ Añadir» con aprobación en el panel
+// privado (cantermaps.com/admin/), conectados al Apps Script de Rafael; edicion.js + esquema-edicion.json; FICHA_X para agua/servicios).
+// Antes: CanterMaps v2.23 (2026-12-05, E-114 ERROR GRAVE de Rafael 21:12/21:15: «Compartir» manda SOLO el enlace de CanterMaps con el nombre —sin
 // coordenadas ni Google Maps— y el enlace abre la ficha de cualquier punto: España, agua/servicios, capas y fuera de España; vista previa con el logo).
 // Antes: CanterMaps v2.22 (2026-12-05, E-114: 25.000 CAVIDADES DE BRASIL del CANIE —ICMBio/CECAV, uso permitido citando la fuente—; sin desarrollo ni desnivel,
 // así que todas van tras «Solo interés deportivo», que desde ahora vale también fuera de España (f[16].nd, clase 'cn' del resumen)).
@@ -359,10 +361,10 @@ function pintaParkings(visibles) {
 // las fichas de los parkings se cerraban también al mover el mapa porque esa capa se rehace. Ahora la ficha solo se cierra con ✕,
 // con Esc o al abrir otra; se desplaza por dentro si es larga y no mueve el mapa.
 const selMk = L.circleMarker([0, 0], {radius: 13, color: '#ff1744', weight: 3, fill: false, interactive: false});
-let FICHA = null, FICHA_LL = null, VIS = [];   // FICHA: actividad abierta (para pintar sus parkings); FICHA_LL: dónde está lo que se enseña
+let FICHA = null, FICHA_LL = null, VIS = [], FICHA_X = null;   // FICHA_X: agua/vaciado/ducha abierta (edición)   // FICHA: actividad abierta (para pintar sus parkings); FICHA_LL: dónde está lo que se enseña
 function abreFicha(html, ll, p) {   // E-056 v1.93: botón del buzón al final de cada ficha
   $('fichaC0').innerHTML = html + '<p class="fbuz"><button type="button" id="fichaBuz">✉ Sugerir / informar de un error</button></p>'; $('ficha').hidden = false; $('ficha').scrollTop = 0;
-  FICHA_LL = ll; FICHA = p;   // p: la actividad (también al abrir uno de sus parkings) o null (agua/servicios)
+  FICHA_LL = ll; FICHA = p; FICHA_X = null;   // p: la actividad (también al abrir uno de sus parkings) o null (agua/servicios)
   selMk.setLatLng(ll); if (!map.hasLayer(selMk)) selMk.addTo(map);
   pintaParkings(VIS);
 }
@@ -411,7 +413,7 @@ function cargaCapas() {
     const j = JSON.parse(txt), pv = j.prov.map(s => s.split('|'));
     X = j.rows.map((r, gi) => ({gi, la: r[0], lo: r[1], k: r[2], n: r[3] || '', osm: r[4], fl: r[5] || '', pg: r[6] || '', pr: pv[r[7]][0], cc: pv[r[7]][1], ex: r[8] || null}));
     XMK = X.map(x => { const s = XK[x.k], m = L.marker([x.la, x.lo], {icon: x.k === 'h' ? icoDu(x) : icoX(x.k), title: x.n || s.n, opacity: valMal(valIdX(x)) ? .45 : 1});
-      tq(m, () => abreFicha(fichaX(x), [x.la, x.lo], null)); m._x = x; return m; });
+      tq(m, () => { abreFicha(fichaX(x), [x.la, x.lo], null); FICHA_X = x; }); m._x = x; return m; });
     const n = {}; X.forEach(x => n[x.k] = (n[x.k] || 0) + 1);
     const nDY = X.filter(x => x.k === 'h' && x.ex && x.ex[6] === 'y').length; if (n.h) n.h -= nDY;   // v2.09: «Duchas» sin las de playa
     if ($('nDuY')) $('nDuY').textContent = '(' + nDY.toLocaleString('es-ES') + ')';
@@ -1398,7 +1400,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v2.23';
+const APP_V = 'v2.24';
 function avisoVersion(v) { if (v && v !== APP_V) { $('actuV').textContent = v; $('actuB').hidden = false; } }
 $('actuBb').onclick = () => { $('actuB').hidden = true; location.reload(); };
 $('actuBx').onclick = () => { $('actuB').hidden = true; };
@@ -1565,7 +1567,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v2.23', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v2.24', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();

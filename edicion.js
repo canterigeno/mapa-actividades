@@ -1,0 +1,214 @@
+// CanterMaps — EDITAR Y AÑADIR CON APROBACIÓN (E-114, piloto 1 Claude Code E-119, 2026-12-05; encargos de Rafael 16:36, 16:44, 16:50, 16:52,
+// 16:54, 16:57 y 16:59). Se carga DESPUÉS de app.js y usa sus globales (map, P, X, $, esc, dispositivo, fichaDe, abreFicha, FICHA, estado).
+// - «✏️ Editar ficha» en cada ficha y «➕ Añadir» (actividades y pernocta). Formulario con parte común + campos del tipo, TODO lo cerrado en
+//   desplegables/botones/casillas (esquema-edicion.json, igual que el servidor). Ubicación: «📍 Estoy aquí» (GPS con precisión) o «✋ Elegir en el
+//   mapa», y afinar arrastrando. Aviso de DUPLICADOS al añadir. Foto opcional (se reduce a 1280 px JPEG en el móvil).
+// - El cambio se queda YA en este navegador con «Tu cambio — pendiente de revisión» y Deshacer; se envía al servidor (Apps Script); sin cobertura
+//   queda «pendiente de enviar» y se manda solo al volver la red. Lo rechazado se quita con un aviso; lo aprobado lo ven todos al abrir el mapa.
+// Sin datos personales: solo el número al azar del dispositivo (el mismo de las propuestas E-079).
+'use strict';
+(() => {
+const SRV = 'https://script.google.com/macros/s/AKfycbzKEltiFqBZ60kk1MdQVbBKVBOhJsHX_cXuf0GC-DbXZCMBag7_Yn4fQSq-IttKFRyTrQ/exec';   // URL /exec del Apps Script de Rafael (desplegado 2026-12-05 21:5x). Vacío = el botón no sale.
+const SRV_URL = (() => { try { const q = new URLSearchParams(location.search).get('srv'); if (q && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return q; } catch (e) {} return SRV; })();
+if (!SRV_URL) return;
+const KEY = 'cm-ediciones-v1', CAPA_P = {b: 'barranco', f: 'ferrata', c: 'cueva', p: 'pernocta', r: 'refugio'}, CAPA_X = {a: 'agua', v: 'vaciado', h: 'ducha'};
+const DUP_M = {pernocta: 150, agua: 150, vaciado: 150, ducha: 150};   // el resto (actividades) 300 m
+let ESQ = null, MIAS = [], APROB = [], ED = null;
+try { MIAS = JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch (e) { MIAS = []; }
+const guarda = () => { try { localStorage.setItem(KEY, JSON.stringify(MIAS.slice(-200))); } catch (e) {} };
+const ev = (r, t) => { try { window.GC && window.GC.activo && window.GC.evento && window.GC.evento(r, t); } catch (e) {} };
+async function esquema() { if (!ESQ) ESQ = await (await fetch('esquema-edicion.json', {cache: 'no-cache'})).json(); return ESQ; }
+const camposDe = capa => ESQ.comun.concat((ESQ.capas[capa] || {c: []}).c);
+async function post(o) { const r = await fetch(SRV_URL, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(o)}); return r.json(); }
+const dist = (a, b, c, d) => map.distance([a, b], [c, d]);
+
+// ---------- valores actuales de un punto (para rellenar el formulario) ----------
+function actuales(capa, p, x) {
+  const o = {};
+  if (p) { o.nombre = p.n || '';
+    if (p.t === 'f' && /^K[1-6]$/.test(p.K || '')) o.grado = p.K;
+    if (p.t === 'b') { if (p.V != null) o.v = 'v' + p.V; if (p.A != null) o.a = 'a' + p.A; if (/^(I|II|III|IV|V|VI)$/.test(p.C || '')) o.compromiso = p.C; if (p.ta) o.aproximacion_min = p.ta; }
+    if (p.t === 'p') { const tp = {ac: 'area_ac', cam: 'camping', nat: 'naturaleza'}[p.pt]; if (tp) o.tipo_sitio = tp; if (p.pg === 'g') o.pago = 'gratis'; if (p.pg === 'p') o.pago = 'pago'; }
+  } else if (x) o.nombre = x.n || '';
+  const a = APROB.filter(c => c.punto_id === idDe(p, x)).pop(); if (a) Object.assign(o, a.campos);   // lo ya aprobado manda
+  return o;
+}
+const idDe = (p, x) => p ? p.id : x ? 'x:' + (x.osm || x.gi) : '';
+
+// ---------- formulario ----------
+function html(capa, v, titulo, conUbic) {
+  const campo = d => {
+    const val = v[d.k], id = 'ed_' + d.k;
+    if (d.t === 'uno' && d.v.length <= 3) return `<div class="edc"><span>${esc(d.l)}</span><div class="edb" data-k="${d.k}">${d.v.map(o => `<button type="button" data-v="${esc(o[0])}" class="${o[0] === val ? 'on' : ''}">${esc(o[1])}</button>`).join('')}</div></div>`;
+    if (d.t === 'uno') return `<label class="edc">${esc(d.l)}<select id="${id}"><option value="">—</option>${d.v.map(o => `<option value="${esc(o[0])}"${o[0] === val ? ' selected' : ''}>${esc(o[1])}</option>`).join('')}</select></label>`;
+    if (d.t === 'varios') return `<div class="edc"><span>${esc(d.l)}</span><div class="edv" id="${id}">${d.v.map(o => `<label><input type="checkbox" value="${esc(o[0])}"${(val || []).indexOf(o[0]) >= 0 ? ' checked' : ''}> ${esc(o[1])}</label>`).join('')}</div></div>`;
+    if (d.t === 'num') return `<label class="edc">${esc(d.l)}${d.u ? ' (' + esc(d.u) + ')' : ''}<input id="${id}" type="number" inputmode="decimal" min="${d.min}" max="${d.max}" step="any" value="${val == null ? '' : esc(val)}"></label>`;
+    if (d.t === 'fecha') return `<label class="edc">${esc(d.l)}<input id="${id}" type="date" max="${new Date().toISOString().slice(0, 10)}" value="${esc(val || '')}"></label>`;
+    if (d.largo) return `<label class="edc">${esc(d.l)}<textarea id="${id}" maxlength="${d.max}" rows="3">${esc(val || '')}</textarea></label>`;
+    return `<label class="edc">${esc(d.l)}<input id="${id}" type="${d.t === 'url' ? 'url' : 'text'}" maxlength="${d.max || 300}" value="${esc(val || '')}"></label>`;
+  };
+  return `<div class="edf"><h3>${esc(titulo)}</h3>${conUbic ? `<div class="edc"><span>Ubicación</span><div class="edb edu"><button type="button" id="edAqui">📍 Estoy aquí</button><button type="button" id="edMapa">✋ Elegir en el mapa</button></div><small id="edUbi" class="actu"></small></div>` : ''}
+    ${camposDe(capa).map(campo).join('')}
+    <label class="edc">Foto (opcional)<input id="ed_foto" type="file" accept="image/*"></label>
+    <input id="ed_web" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-5000px">
+    <p class="actu">Lo verás ya en tu móvil como «pendiente de revisión». Lo revisa una persona antes de que lo vean los demás. No se guarda ningún dato tuyo.</p>
+    <div class="edacc"><button type="button" id="edOk" class="edok">Guardar y enviar</button><button type="button" id="edNo">Cancelar</button></div><p id="edErr" class="ederr"></p></div>`;
+}
+function lee(capa) {
+  const out = {}, malos = [];
+  for (const d of camposDe(capa)) {
+    if (d.t === 'uno' && d.v.length <= 3) { const b = document.querySelector(`.edb[data-k="${d.k}"] .on`); if (b) out[d.k] = b.dataset.v; continue; }
+    const el = $('ed_' + d.k); if (!el) continue;
+    if (d.t === 'varios') { const v = [...el.querySelectorAll('input:checked')].map(i => i.value); if (v.length) out[d.k] = v; continue; }
+    const v = el.value.trim(); if (v === '') continue;
+    if (d.t === 'num') { const n = Number(v); if (!isFinite(n) || n < d.min || n > d.max) malos.push(d.l); else out[d.k] = n; }
+    else if (d.t === 'url' && (!/^https:\/\/\S+$/.test(v) || (d.dominio && !new RegExp('(^|\\.)' + d.dominio.replace('.', '\\.') + '$').test((v.split('/')[2] || '').toLowerCase())))) malos.push(d.l);
+    else out[d.k] = v;
+  }
+  return {out, malos};
+}
+async function foto() {
+  const f = $('ed_foto') && $('ed_foto').files[0]; if (!f) return null;
+  const img = await createImageBitmap(f), m = Math.min(1, 1280 / Math.max(img.width, img.height));
+  const c = document.createElement('canvas'); c.width = Math.round(img.width * m); c.height = Math.round(img.height * m);
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', 0.8);
+}
+
+// ---------- abrir el editor ----------
+let UB = null, UBMK = null;
+function ponUbic(la, lo, prec) {
+  UB = {la: Math.round(la * 1e6) / 1e6, lo: Math.round(lo * 1e6) / 1e6};
+  if (!UBMK) { UBMK = L.marker([la, lo], {draggable: true, zIndexOffset: 2000}).addTo(map); UBMK.on('dragend', () => { const ll = UBMK.getLatLng(); UB = {la: +ll.lat.toFixed(6), lo: +ll.lng.toFixed(6)}; pinta(); }); }
+  else UBMK.setLatLng([la, lo]);
+  const pinta = () => { const t = $('edUbi'); if (t) t.textContent = `${UB.la.toFixed(5)}, ${UB.lo.toFixed(5)}` + (prec ? ` · precisión ±${Math.round(prec)} m` + (prec > 50 ? ' ⚠️ mala: afina arrastrando el punto' : '') : '') + ' · puedes arrastrar el punto'; };
+  pinta();
+}
+function quitaUbic() { if (UBMK) { map.removeLayer(UBMK); UBMK = null; } UB = null; }
+async function abre(capa, p, x, nuevo) {
+  await esquema(); ED = {capa, p, x, nuevo, t0: Date.now()};
+  const v = nuevo ? {} : actuales(capa, p, x), tit = (nuevo ? '➕ Añadir: ' : '✏️ Editar: ') + ESQ.capas[capa].l;
+  $('edD').hidden = false; $('edC').innerHTML = html(capa, v, tit, true); ED.antes = v;
+  if (!nuevo) { const la = p ? p.la : x.la, lo = p ? p.lo : x.lo; ponUbic(la, lo); ED.orig = {la, lo}; }
+  $('edC').querySelectorAll('.edb:not(.edu)').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const on = b.classList.contains('on'); g.querySelectorAll('button').forEach(x => x.classList.remove('on')); if (!on) b.classList.add('on'); }));
+  $('edAqui').onclick = () => { if (!navigator.geolocation) return ($('edUbi').textContent = 'Este navegador no da la posición.');
+    $('edUbi').textContent = 'Buscando tu posición…';
+    navigator.geolocation.getCurrentPosition(g => { ponUbic(g.coords.latitude, g.coords.longitude, g.coords.accuracy); map.setView([UB.la, UB.lo], Math.max(map.getZoom(), 16)); },
+      () => { $('edUbi').textContent = 'No se pudo saber tu posición: usa «Elegir en el mapa».'; }, {enableHighAccuracy: true, timeout: 15000, maximumAge: 0}); };
+  $('edMapa').onclick = () => { $('edD').hidden = true; estado('Toca en el mapa dónde está (luego puedes arrastrar el punto).');
+    map.once('click', e => { ponUbic(e.latlng.lat, e.latlng.lng); $('edD').hidden = false; estado(''); }); };
+  $('edNo').onclick = cierra; $('edOk').onclick = enviar;
+}
+function cierra() { $('edD').hidden = true; $('edC').innerHTML = ''; quitaUbic(); ED = null; }
+
+// ---------- duplicados (16:59): al AÑADIR, ¿hay otro del mismo tipo muy cerca? ----------
+function cercanos(capa, la, lo) {
+  const m = DUP_M[capa] || 300, out = [];
+  const tP = Object.keys(CAPA_P).find(k => CAPA_P[k] === capa), tX = Object.keys(CAPA_X).find(k => CAPA_X[k] === capa);
+  if (tP) for (const p of P) if (p.t === tP && Math.abs(p.la - la) < 0.01 && dist(p.la, p.lo, la, lo) < m) out.push({p, d: dist(p.la, p.lo, la, lo)});
+  if (tX) for (const x of X) if (x.k === tX && Math.abs(x.la - la) < 0.01 && dist(x.la, x.lo, la, lo) < m) out.push({x, d: dist(x.la, x.lo, la, lo)});
+  return out.sort((a, b) => a.d - b.d).slice(0, 4);
+}
+
+// ---------- enviar ----------
+async function enviar() {
+  const {capa, p, x, nuevo} = ED, {out, malos} = lee(capa);
+  if (malos.length) return ($('edErr').textContent = 'Revisa: ' + malos.join(', '));
+  if (nuevo && (!UB || !out.nombre)) return ($('edErr').textContent = 'Falta el nombre o la ubicación.');
+  const cambios = {}; for (const k in out) if (JSON.stringify(out[k]) !== JSON.stringify(ED.antes[k])) cambios[k] = out[k];
+  const movido = UB && (nuevo || dist(UB.la, UB.lo, ED.orig.la, ED.orig.lo) > 3);
+  let fo = null; try { fo = await foto(); } catch (e) {}
+  if (!nuevo && !Object.keys(cambios).length && !movido && !fo) return ($('edErr').textContent = 'No has cambiado nada.');
+  if (nuevo && !ED.dupOk) { const c = cercanos(capa, UB.la, UB.lo);
+    if (c.length) { $('edErr').innerHTML = '¿Es alguno de estos? ' + c.map((o, i) => `<button type="button" data-dup="${i}">${esc((o.p || o.x).n || 'sin nombre')} (${Math.round(o.d)} m)</button>`).join(' ') + ' <button type="button" data-dup="no">No, es otro</button>';
+      $('edErr').onclick = e => { const b = e.target.closest('[data-dup]'); if (!b) return; if (b.dataset.dup === 'no') { ED.dupOk = 1; enviar(); return; } const o = c[+b.dataset.dup]; cierra(); abre(capa, o.p || null, o.x || null, false); };
+      return; } }
+  const prop = {tipo: nuevo ? 'nuevo' : 'correccion', capa, punto_id: nuevo ? '' : idDe(p, x), nombre_actual: nuevo ? '' : ((p || x).n || '').slice(0, 120),
+    campos: nuevo ? out : cambios, antes: nuevo ? null : Object.assign({}, ED.antes, ED.orig)};
+  if (movido) { prop.la = UB.la; prop.lo = UB.lo; }
+  if (fo) prop.foto = fo;
+  const r = {loc: Date.now().toString(36), f: new Date().toISOString(), estado: 'cola', prop, web: $('ed_web').value, ms: Date.now() - ED.t0};
+  MIAS.push(r); guarda(); cierra(); aplicaTodo();
+  await manda(); ev('edicion/' + prop.tipo + '-' + capa, 'Edición');
+  estado(r.estado === 'enviada' ? '✅ Guardado y enviado: lo verás ya en tu móvil como «pendiente de revisión».' : '📴 Sin conexión: queda guardado y se enviará solo al volver la cobertura.');
+}
+let MANDANDO = false;
+async function manda() {
+  if (MANDANDO || navigator.onLine === false) return; MANDANDO = true;
+  try { for (const r of MIAS.filter(r => r.estado === 'cola')) {
+    try { const j = await post({a: 'proponer', disp: dispositivo(), trampa: r.web || '', abierto_ms: Math.max(r.ms, 3000), prop: r.prop});
+      if (j.ok) { r.estado = 'enviada'; r.id = j.id; } else if (j.error === 'limite' || j.error === 'limite_global') break; else { r.estado = 'error'; r.error = j.error; }
+    } catch (e) { break; } }
+  } finally { MANDANDO = false; guarda(); }
+}
+addEventListener('online', manda);
+
+// ---------- al abrir: aprobadas para todos + estado de lo mío ----------
+async function sincroniza() {
+  try { const j = await (await fetch(SRV_URL + '?a=aprobadas', {cache: 'no-cache'})).json(); if (j && j.ok) APROB = j.cambios || []; } catch (e) {}
+  const ids = MIAS.filter(r => r.estado === 'enviada').map(r => r.id);
+  if (ids.length && navigator.onLine !== false) try {
+    const j = await post({a: 'estado', disp: dispositivo(), ids}), quitadas = [];
+    for (const r of MIAS) { const e = j.estados && j.estados[r.id]; if (e === 'rechazada' || e === 'deshecha') { r.estado = 'rechazada'; quitadas.push(r); } else if (e === 'aprobada') r.estado = 'aprobada'; }
+    if (quitadas.length) estado(`Se ha revisado ${quitadas.length === 1 ? 'un cambio tuyo y no se ha aceptado' : quitadas.length + ' cambios tuyos y no se han aceptado'}: ya no se muestra${quitadas.length === 1 ? '' : 'n'}.`);
+    guarda();
+  } catch (e) {}
+  aplicaTodo(); manda();
+}
+// Aplica encima de los datos: primero lo aprobado (todos), después lo mío pendiente (solo aquí). Lo nuevo se pinta en una capa propia.
+const NUEVOS = L.layerGroup().addTo(map);
+function aplicaTodo() {
+  NUEVOS.clearLayers();
+  const lista = APROB.map(c => ({c, mio: false})).concat(MIAS.filter(r => r.estado === 'cola' || r.estado === 'enviada').map(r => ({c: Object.assign({}, r.prop, {campos: r.prop.campos}), mio: r})));
+  for (const {c, mio} of lista) {
+    if (c.tipo === 'nuevo' && c.la != null) {
+      const m = L.marker([c.la, c.lo], {title: c.campos.nombre || ''}).addTo(NUEVOS);
+      m.on('click', () => abreFicha(fichaNuevo(c, mio), [c.la, c.lo], null)); continue;
+    }
+    const p = P.find(q => q.id === c.punto_id);
+    if (p) { if (!p._orig) p._orig = {n: p.n, la: p.la, lo: p.lo, K: p.K, V: p.V, A: p.A, C: p.C};
+      if (c.campos.nombre) p.n = c.campos.nombre; if (c.la != null) { p.la = c.la; p.lo = c.lo; }
+      if (c.campos.grado) p.K = c.campos.grado; if (c.campos.v) p.V = +c.campos.v.slice(1); if (c.campos.a) p.A = +c.campos.a.slice(1); if (c.campos.compromiso) p.C = c.campos.compromiso;
+      p._ed = (p._ed || []).concat([{c, mio}]); }
+  }
+}
+function filasCampos(capa, campos) {
+  if (!ESQ) return '';
+  return camposDe(capa).filter(d => campos[d.k] != null && d.k !== 'comentario').map(d => {
+    const v = campos[d.k], et = x => ((d.v || []).find(o => o[0] === x) || [])[1] || x;
+    return `<tr><td>${esc(d.l)}</td><td>${esc(Array.isArray(v) ? v.map(et).join(', ') : d.v ? et(v) : v + (d.u ? ' ' + d.u : ''))}</td></tr>`; }).join('');
+}
+function fichaNuevo(c, mio) {
+  return `<div class="pop"><b>${esc(c.campos.nombre || '')}</b> <small>${esc((ESQ && ESQ.capas[c.capa] || {}).l || c.capa)}</small>${mio ? '<div class="edpend">✏️ Tu cambio — pendiente de revisión</div>' : '<div class="actu">Añadido por usuarios y revisado' + (c.f ? ' (' + esc(c.f) + ')' : '') + '</div>'}
+    <table>${filasCampos(c.capa, c.campos)}</table>${c.foto ? `<img src="${esc(c.foto)}" alt="" style="max-width:100%;border-radius:8px">` : ''}
+    ${mio ? `<p><button type="button" data-edx="${esc(mio.loc)}">↩ Deshacer mi cambio</button></p>` : ''}</div>`;
+}
+// Bloque que se añade a la ficha de un punto con cambios (lo llama abreFicha a través del observador de abajo)
+function bloqueFicha(p) {
+  if (!p || !p._ed || !p._ed.length) return '';
+  return p._ed.map(({c, mio}) => `<div class="${mio ? 'edpend' : 'edapr'}">${mio ? '✏️ Tu cambio — pendiente de revisión' : '✏️ Corregido por usuarios' + (c.f ? ' (' + esc(c.f) + ')' : '')}<table>${filasCampos(c.capa, c.campos)}</table>${mio ? `<button type="button" data-edx="${esc(mio.loc)}">↩ Deshacer mi cambio</button>` : ''}</div>`).join('');
+}
+function deshaz(loc) {
+  const r = MIAS.find(x => x.loc === loc); if (!r) return; r.estado = 'deshecha-por-mi'; guarda();
+  for (const p of P) if (p._orig) { Object.assign(p, p._orig); delete p._orig; p._ed = null; }
+  aplicaTodo(); $('ficha').hidden = true; estado('Cambio deshecho en este móvil.');
+}
+
+// ---------- botones ----------
+const btnF = '<p class="fbuz"><button type="button" id="fichaEd">✏️ Editar ficha</button></p>';
+new MutationObserver(() => {
+  const c = $('fichaC0'); if (!c || !c.firstChild || c.querySelector('#fichaEd')) return;
+  const p = (typeof FICHA !== "undefined" && FICHA) || null, x = (typeof FICHA_X !== "undefined" && FICHA_X) || null;
+  const capa = p ? CAPA_P[p.t] : x ? CAPA_X[x.k] : null; if (!capa) return;
+  c.insertAdjacentHTML('beforeend', bloqueFicha(p) + btnF);
+}).observe($('fichaC0'), {childList: true});
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('#fichaEd,[data-edx],#btnAnadir,[data-anadir]'); if (!b) return;
+  if (b.id === 'fichaEd') { const p = (typeof FICHA !== "undefined" && FICHA) || null, x = (typeof FICHA_X !== "undefined" && FICHA_X) || null; abre(p ? CAPA_P[p.t] : CAPA_X[x.k], p, x, false); }
+  else if (b.dataset.edx) deshaz(b.dataset.edx);
+  else if (b.id === 'btnAnadir') { esquema().then(() => { $('edD').hidden = false; $('edC').innerHTML = '<div class="edf"><h3>➕ ¿Qué quieres añadir?</h3><div class="edb edtipos">' +
+    Object.keys(ESQ.capas).filter(k => k !== 'otro').map(k => `<button type="button" data-anadir="${k}">${esc(ESQ.capas[k].l)}</button>`).join('') + '</div><div class="edacc"><button type="button" id="edNo">Cancelar</button></div></div>'; $('edNo').onclick = cierra; }); }
+  else if (b.dataset.anadir) abre(b.dataset.anadir, null, null, true);
+});
+window.CM_EDICION = {sincroniza, aplicaTodo, cercanos, manda, MIAS: () => MIAS, APROB: () => APROB};
+if (document.readyState === 'complete') setTimeout(sincroniza, 1500); else addEventListener('load', () => setTimeout(sincroniza, 1500));
+})();

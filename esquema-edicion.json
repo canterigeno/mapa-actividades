@@ -1,0 +1,61 @@
+{"v": 1,
+ "nota": "Campos de EDITAR/AÑADIR (encargos de Rafael 2026-12-05 16:50/16:52/16:57). Debe coincidir con ESQUEMA de backend/Codigo.gs. Opciones cerradas = solo esos valores.",
+ "comun": [
+  {"k": "nombre", "l": "Nombre", "t": "texto", "max": 120},
+  {"k": "estado", "l": "Estado", "t": "uno", "v": [["activo", "Activo"], ["cerrado", "Cerrado"], ["no_existe", "Ya no existe"]]},
+  {"k": "fecha_visita", "l": "Fecha de tu visita", "t": "fecha"},
+  {"k": "enlace", "l": "Enlace o fuente (opcional)", "t": "url"},
+  {"k": "comentario", "l": "Comentario", "t": "texto", "max": 1000, "largo": true}
+ ],
+ "capas": {
+  "barranco": {"l": "Barranco", "c": [
+   {"k": "v", "l": "Verticalidad", "t": "uno", "v": [["v1", "v1"], ["v2", "v2"], ["v3", "v3"], ["v4", "v4"], ["v5", "v5"], ["v6", "v6"], ["v7", "v7"]]},
+   {"k": "a", "l": "Acuático", "t": "uno", "v": [["a1", "a1"], ["a2", "a2"], ["a3", "a3"], ["a4", "a4"], ["a5", "a5"], ["a6", "a6"], ["a7", "a7"]]},
+   {"k": "compromiso", "l": "Compromiso", "t": "uno", "v": [["I", "I"], ["II", "II"], ["III", "III"], ["IV", "IV"], ["V", "V"], ["VI", "VI"]]},
+   {"k": "rapel_max_m", "l": "Rápel más largo", "t": "num", "min": 0, "max": 300, "u": "m"},
+   {"k": "aproximacion_min", "l": "Aproximación", "t": "num", "min": 0, "max": 600, "u": "min"},
+   {"k": "epoca", "l": "Época buena", "t": "varios", "v": [["primavera", "Primavera"], ["verano", "Verano"], ["otono", "Otoño"], ["invierno", "Invierno"], ["todo_el_ano", "Todo el año"]]},
+   {"k": "caudal", "l": "Caudal que encontraste", "t": "uno", "v": [["seco", "Seco"], ["bajo", "Bajo"], ["medio", "Medio"], ["alto", "Alto"]]}]},
+  "ferrata": {"l": "Vía ferrata", "c": [
+   {"k": "grado", "l": "Grado", "t": "uno", "v": [["K1", "K1"], ["K2", "K2"], ["K3", "K3"], ["K4", "K4"], ["K5", "K5"], ["K6", "K6"]]},
+   {"k": "duracion_min", "l": "Duración total", "t": "num", "min": 0, "max": 1440, "u": "min"},
+   {"k": "material", "l": "Material", "t": "varios", "v": [["arnes", "Arnés"], ["disipador", "Disipador"], ["casco", "Casco"], ["cuerda", "Cuerda"], ["guantes", "Guantes"]]}]},
+  "cueva": {"l": "Cueva", "c": [
+   {"k": "dificultad", "l": "Dificultad", "t": "uno", "v": [["facil", "Fácil"], ["media", "Media"], ["dificil", "Difícil"], ["vertical", "Técnica / vertical"]]},
+   {"k": "acceso", "l": "Acceso", "t": "uno", "v": [["libre", "Libre"], ["con_permiso", "Con permiso"], ["cerrada", "Cerrada"]]},
+   {"k": "material", "l": "Material", "t": "varios", "v": [["frontal", "Frontal"], ["casco", "Casco"], ["neopreno", "Neopreno"], ["cuerda", "Cuerda"], ["equipo_vertical", "Equipo de vertical"]]}]},
+  "ducha": {"l": "Ducha", "c": [
+   {"k": "precio_eur", "l": "Precio", "t": "num", "min": 0, "max": 50, "u": "€"},
+   {"k": "horario", "l": "Horario", "t": "uno", "v": [["24h", "24 h"], ["comercial", "Horario comercial"], ["temporada", "Solo en temporada"], ["no_se", "No lo sé"]]},
+   {"k": "agua_caliente", "l": "Agua caliente", "t": "uno", "v": [["si", "Sí"], ["no", "No"]]},
+   {"k": "pago", "l": "Forma de pago", "t": "varios", "v": [["gratis", "Gratis"], ["efectivo", "Efectivo"], ["tarjeta", "Tarjeta"], ["ficha", "Ficha"]]}]},
+  "agua": {"l": "Agua", "c": [
+   {"k": "potable", "l": "Potable", "t": "uno", "v": [["si", "Sí"], ["no", "No"]]},
+   {"k": "de_pago", "l": "De pago", "t": "uno", "v": [["si", "Sí"], ["no", "No"]]},
+   {"k": "acceso_ac", "l": "Acceso para autocaravana", "t": "uno", "v": [["si", "Sí"], ["no", "No"]]}]},
+  "vaciado": {"l": "Vaciado de grises", "c": [
+   {"k": "potable", "l": "Agua potable", "t": "uno", "v": [["si", "Sí"], ["no", "No"]]},
+   {"k": "de_pago", "l": "De pago", "t": "uno", "v": [["si", "Sí"], ["no", "No"]]},
+   {"k": "acceso_ac", "l": "Acceso para autocaravana", "t": "uno", "v": [["si", "Sí"], ["no", "No"]]}]},
+  "pernocta": {"l": "Sitio de pernocta", "c": [
+   {"k": "tipo_sitio", "l": "Tipo de sitio", "t": "uno", "v": [["parking", "Parking"], ["area_ac", "Área de autocaravanas"], ["camping", "Camping"], ["area_servicio", "Área de servicio"], ["naturaleza", "Naturaleza"]]},
+   {"k": "legalidad", "l": "Legalidad", "t": "uno", "v": [["legal", "Legal"], ["tolerado", "Tolerado"], ["prohibido", "Prohibido"]]},
+   {"k": "pago", "l": "Precio", "t": "uno", "v": [["gratis", "Gratis"], ["pago", "De pago"]]},
+   {"k": "precio_eur", "l": "Precio por noche", "t": "num", "min": 0, "max": 200, "u": "€", "si": ["pago", "pago"]},
+   {"k": "plano", "l": "Suelo", "t": "uno", "v": [["plano", "Plano"], ["algo_inclinado", "Algo inclinado"], ["muy_inclinado", "Muy inclinado"]]},
+   {"k": "acceso", "l": "Acceso", "t": "uno", "v": [["asfalto", "Asfalto"], ["pista_buena", "Pista buena"], ["pista_mala", "Pista mala"]]},
+   {"k": "vehiculo_max", "l": "Vehículo máximo", "t": "uno", "v": [["furgo", "Furgo"], ["autocaravana", "Autocaravana"], ["cualquiera", "Cualquiera"]]},
+   {"k": "red_movil", "l": "Red móvil", "t": "uno", "v": [["buena", "Buena"], ["regular", "Regular"], ["sin", "Sin cobertura"]]},
+   {"k": "punto_agua", "l": "Punto de agua", "t": "uno", "v": [["no", "No"], ["no_potable", "Sí, no potable"], ["potable", "Sí, potable"]]},
+   {"k": "viento", "l": "Viento", "t": "uno", "v": [["resguardado", "Resguardado"], ["expuesto", "Expuesto"]]},
+   {"k": "sombra", "l": "Sombra", "t": "uno", "v": [["si", "Sí"], ["parcial", "Parcial"], ["no", "No"]]},
+   {"k": "ruido", "l": "Ruido", "t": "uno", "v": [["tranquilo", "Tranquilo"], ["ruidoso", "Ruidoso"]]},
+   {"k": "mesas", "l": "Mesas", "t": "uno", "v": [["si", "Sí"], ["no", "No"]]},
+   {"k": "servicios", "l": "Servicios", "t": "varios", "v": [["grises", "Vaciado de grises"], ["negras", "Vaciado de negras"], ["electricidad", "Electricidad"], ["wc", "WC"], ["ducha", "Ducha"]]},
+   {"k": "park4night", "l": "Enlace de Park4Night (opcional)", "t": "url", "dominio": "park4night.com"}]},
+  "refugio": {"l": "Refugio", "c": [
+   {"k": "tipo_refugio", "l": "Tipo", "t": "uno", "v": [["libre", "Libre"], ["guardado", "Guardado"], ["cerrado", "Cerrado"]]},
+   {"k": "plazas", "l": "Plazas", "t": "num", "min": 0, "max": 300}]},
+  "otro": {"l": "Otro", "c": []}
+ }
+}

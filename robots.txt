@@ -106,3 +106,4 @@ Disallow: /
 
 User-agent: *
 Allow: /
+Disallow: /admin/
