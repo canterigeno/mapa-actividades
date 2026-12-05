@@ -1,4 +1,5 @@
-// CanterMaps v2.09 (2026-12-05, E-114 ORDEN 2026-12-04 20:10 DUCHAS: depuradas —sin repetidas ni privadas; las de playa juntas y ocultas por defecto con «Incluir duchas de playa»—, ficha con tipo de sitio, agua caliente, horario y PRECIO real o ESTIMADO, + 253 gasolineras Repsol con duchas). Antes: CanterMaps v2.08 (2026-12-04, E-114 ORDEN 20:16 My Maps: barrancos de Castilla-La Mancha del My Maps público de la FCME —nuevos, avisos de prohibido y parkings—, tabla v52). Antes: CanterMaps v2.07 (2026-12-04, E-056: botón «☕ Invítame a un café» con el PayPal.me de Rafael y la cabecera dice «España:» y «Fuera de España: …»). Antes: CanterMaps v2.06 (2026-12-04, E-056: icono y logo nuevos —mosaico B—, contador «X puntos nuevos en la última semana» y botón de café preparado y oculto). Antes: CanterMaps v2.05 (2026-12-04, E-114 orden de Rafael 2026-12-03 16:09/16:23: PERÚ, BOLIVIA, ECUADOR, COLOMBIA y URUGUAY de OpenStreetMap (Overpass API) en las celdas eu/; con ellos Sudamérica queda entera; índices geo/ regenerados).
+// CanterMaps v2.10 (2026-12-05, E-056 ORDEN 2026-12-04 23:52: «☕ Invítame a un café» muy visible —aviso al abrir, una vez por visita, y botón grande junto al título—; E-114 ORDEN 2026-12-05 01:41: duchas AZULES si consta que se pueden usar y MORADAS si no consta, en todo el mundo, con el motivo en la ficha).
+// Antes: CanterMaps v2.09 (2026-12-05, E-114 ORDEN 2026-12-04 20:10 DUCHAS: depuradas —sin repetidas ni privadas; las de playa juntas y ocultas por defecto con «Incluir duchas de playa»—, ficha con tipo de sitio, agua caliente, horario y PRECIO real o ESTIMADO, + 253 gasolineras Repsol con duchas). Antes: CanterMaps v2.08 (2026-12-04, E-114 ORDEN 20:16 My Maps: barrancos de Castilla-La Mancha del My Maps público de la FCME —nuevos, avisos de prohibido y parkings—, tabla v52). Antes: CanterMaps v2.07 (2026-12-04, E-056: botón «☕ Invítame a un café» con el PayPal.me de Rafael y la cabecera dice «España:» y «Fuera de España: …»). Antes: CanterMaps v2.06 (2026-12-04, E-056: icono y logo nuevos —mosaico B—, contador «X puntos nuevos en la última semana» y botón de café preparado y oculto). Antes: CanterMaps v2.05 (2026-12-04, E-114 orden de Rafael 2026-12-03 16:09/16:23: PERÚ, BOLIVIA, ECUADOR, COLOMBIA y URUGUAY de OpenStreetMap (Overpass API) en las celdas eu/; con ellos Sudamérica queda entera; índices geo/ regenerados).
 // Antes: CanterMaps v2.04 (2026-12-04, E-114 órdenes de Rafael 2026-12-03 16:23 y 16:46: BASE DE AMÉRICA de OpenStreetMap —Norteamérica, Centroamérica-Caribe y Sudamérica: campings, áreas, refugios, vaciados, cuevas, ferratas, esquí/raquetas, agua y duchas— en las celdas eu/; índices geo/ regenerados).
 // Antes: CanterMaps v2.03 (2026-12-04, E-114 orden de Rafael 2026-12-03 16:09: BASE DE ÁFRICA de OpenStreetMap —campings, áreas, refugios, vaciados, cuevas, ferratas, agua y duchas de 56 países— en las celdas eu/ de «Fuera de España»; índices geo/ regenerados).
 // Antes: CanterMaps v2.02 (2026-12-04: el aviso de mudanza solo sale si cantermaps.com ya sabe traer los datos). Antes: CanterMaps v2.01 (2026-12-04, E-056: órdenes de Rafael 2026-12-03 16:15 y 20:27 y 2026-12-04 09:05 y 09:57 — NOMBRE «CanterMaps» (título, cabecera, icono al instalar) y MUDANZA a https://cantermaps.com/: la dirección antigua sigue funcionando y avisa de la mudanza con un botón que abre la nueva llevando tus datos (parkings marcados, propuestas, selección); idioma, compartir y estadísticas también en el dominio nuevo; datos iguales que la v2.00).
@@ -375,6 +376,7 @@ const CAPAS_URL = 'capas.json';
 const XK = {f: {n: 'Fuente de agua potable', c: '#1e88e5', r: 5}, g: {n: 'Grifo', c: '#29b6f6', r: 5}, d: {n: 'Llenado de depósito (punto de agua)', c: '#0d47a1', r: 6},
   m: {n: 'Manantial potable', c: '#00897b', r: 5}, x: {n: 'Manantial (potabilidad sin confirmar)', c: '#80cbc4', r: 4.5}, v: {n: 'Vaciado para furgonetas y autocaravanas', c: '#6d4c41', r: 7},
   h: {n: 'Ducha', c: '#8e24aa', r: 5}};   // E-114 v1.84: duchas de OpenStreetMap
+const DU_AZ = '#1565c0';   // v2.10: ducha AZUL = consta que se puede usar (la morada XK.h.c = sin constancia)
 const FLN = {A: 'agua', G: 'aguas grises', N: 'WC químico / aguas negras', E: 'electricidad', C: 'solo clientes', T: 'de temporada', P: 'potable según OSM'};
 let X = [], XMK = [], XCARGA = null, XSIG = '';
 const clX = cls => L.markerClusterGroup({chunkedLoading: true, disableClusteringAtZoom: 15, maxClusterRadius: 50, showCoverageOnHover: false,
@@ -391,7 +393,7 @@ function cargaCapas() {
       if (!c) { estado('No se han podido cargar el agua y los servicios (sin cobertura y sin copia guardada).'); XCARGA = null; return false; } txt = await c.text(); }
     const j = JSON.parse(txt), pv = j.prov.map(s => s.split('|'));
     X = j.rows.map((r, gi) => ({gi, la: r[0], lo: r[1], k: r[2], n: r[3] || '', osm: r[4], fl: r[5] || '', pg: r[6] || '', pr: pv[r[7]][0], cc: pv[r[7]][1], ex: r[8] || null}));
-    XMK = X.map(x => { const s = XK[x.k], m = L.marker([x.la, x.lo], {icon: icoX(x.k), title: x.n || s.n});
+    XMK = X.map(x => { const s = XK[x.k], m = L.marker([x.la, x.lo], {icon: x.k === 'h' ? icoDu(x) : icoX(x.k), title: x.n || s.n});
       tq(m, () => abreFicha(fichaX(x), [x.la, x.lo], null)); m._x = x; return m; });
     const n = {}; X.forEach(x => n[x.k] = (n[x.k] || 0) + 1);
     const nDY = X.filter(x => x.k === 'h' && x.ex && x.ex[6] === 'y').length; if (n.h) n.h -= nDY;   // v2.09: «Duchas» sin las de playa
@@ -401,12 +403,23 @@ function cargaCapas() {
   })();
   return XCARGA;
 }
+// v2.10 (ORDEN 2026-12-05 01:41): ¿consta que la ducha se puede usar? -> [azul, motivo]. Vale para España (ex de 11) y fuera (ex de 6 o null).
+function duAzul(x) {
+  const ex = x.ex || [], ac = ex[3] || '', duN = ex.length > 7;
+  if (duN && /Repsol/.test(ex[8] || '')) return [true, 'Sí: Repsol la anuncia en su buscador como servicio de la estación (para viajeros y transportistas).'];
+  const lim = ac && ac !== 'público' && ac !== 'permitido';   // solo clientes, socios, con permiso, con llave…: no consta para cualquiera
+  if (!lim && duN && ex[6] === 'y') return [true, 'Sí: ducha de playa de uso público.'];
+  if (ac === 'público' || ac === 'permitido') return [true, 'Sí: OpenStreetMap la marca de acceso público.'];
+  if (ex[0] && !ac) return [true, 'Sí: de pago, con precio publicado en OpenStreetMap (' + ex[0] + ') y sin restricción de acceso.'];
+  return [false, 'Sin constancia de que se pueda usar sin más' + (ac ? ' (OpenStreetMap: «' + ac + '»)' : '') + ', pero lo normal es que sí' + (/client|huésped|campista|guest/.test(ac) ? ', pagando o consumiendo' : '') + '. Mejor preguntar en el sitio.'];
+}
+function icoDu(x) { return icoAct('D', duAzul(x)[0] ? DU_AZ : XK.h.c); }
 function fichaX(x) {
   const s = XK[x.k], fl = [...x.fl].map(c => FLN[c]).filter(Boolean);
   const osm = x.osm ? `https://www.openstreetmap.org/${({n: 'node', w: 'way', r: 'relation'})[x.osm[0]]}/${x.osm.slice(1)}` : '';
   const ex9 = (x.ex || [])[9] || '', duN = x.k === 'h' && (x.ex || []).length > 7;   // v2.09: duchas depuradas [.., tipo, precio, fuente, url, nota]
   const ex = x.ex || [], HAC = {s: 'Sí', n: 'No (fría)'};   // E-114 v1.84: duchas [precio, caliente, horario, acceso, dónde, operador]
-  const R = [['Tipo', duN && ex[4] ? ex[4][0].toUpperCase() + ex[4].slice(1) : s.n + (x.k === 'h' && ex[4] ? ' (' + ex[4] + ')' : '')], duN && ex[7] ? ['Precio', ex[7]] : null, duN && ex[10] ? ['Cerca', ex[10]] : null,
+  const R = [['Tipo', duN && ex[4] ? ex[4][0].toUpperCase() + ex[4].slice(1) : s.n + (x.k === 'h' && ex[4] ? ' (' + ex[4] + ')' : '')], duN && ex[7] ? ['Precio', ex[7]] : null, duN && ex[10] ? ['Cerca', ex[10]] : null, x.k === 'h' ? ['¿Se puede usar?', duAzul(x)[1]] : null,
     x.k === 'h' && !(duN && ex[7]) ? ['Pago', ({g: 'Gratis (según OSM)', p: 'De pago', '?': 'Sin dato'}[x.pg] || 'Sin dato') + (ex[0] ? ' · ' + ex[0] : '')] : null,
     x.k === 'h' && ex[1] ? ['Agua caliente', HAC[ex[1]] || ex[1]] : null, x.k === 'h' && ex[2] ? ['Horario', ex[2]] : null,
     x.k === 'h' && ex[3] ? ['Acceso', ex[3]] : null, x.k === 'h' && ex[5] ? ['Gestiona', ex[5]] : null,
@@ -806,7 +819,7 @@ function euMarca(f) {
   else if (t === 'f') m = L.marker([la, lo], {icon: icoAct('f', COL[KC[euK(f[14])]] || COL.gris), title: f[3] || EUT[t]});   // v1.89: escalera
   else if (t === 'w') m = L.marker([la, lo], {icon: icoX('f'), title: f[3] || EUT[t]});
   else if (t === 'v') m = L.marker([la, lo], {icon: icoX('v'), title: f[3] || EUT[t]});
-  else if (t === 'h') m = L.marker([la, lo], {icon: icoX('h'), title: f[3] || EUT[t]});   // v1.95
+  else if (t === 'h') m = L.marker([la, lo], {icon: icoDu(euX(f)), title: f[3] || EUT[t]});   // v2.10: azul/morada   // v1.95
   else m = L.marker([la, lo], {icon: t === 'c' ? icoAct('K', CUEVA) : t === 'r' || t === 'l' ? icoAct('Q', REFU) : icoAct('B', COL.gris), title: f[3] || EUT[t]});
   m._eu = f; tq(m, () => { abreFicha(fichaEU(f), [la, lo], null); try { if (window.GC && GC.activo) GC.ficha('eu-' + f[4], f[3] || EUT[t]); } catch (e) {} });
   return m;
@@ -1353,7 +1366,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v2.09';
+const APP_V = 'v2.10';
 function avisoVersion(v) { if (v && v !== APP_V) { $('actuV').textContent = v; $('actuB').hidden = false; } }
 $('actuBb').onclick = () => { $('actuB').hidden = true; location.reload(); };
 $('actuBx').onclick = () => { $('actuB').hidden = true; };
@@ -1520,7 +1533,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v2.09', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v2.10', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
@@ -1786,7 +1799,7 @@ function actSync() {
 }
 document.querySelectorAll('.act').forEach(e => e.addEventListener('change', actSync));
 if ($('leyIco2')) $('leyIco2').innerHTML = [['B', COL.azul, 'barranco (descensor en ocho)'], ['K', CUEVA, 'cueva (casco con frontal)'], ['Q', REFU, 'refugio'],
-  ['T', COL.verde, 'camping'], ['G', XK.f.c, 'agua (grifo)'], ['V', XK.v.c, 'vaciado'], ['D', XK.h.c, 'ducha']]
+  ['T', COL.verde, 'camping'], ['G', XK.f.c, 'agua (grifo)'], ['V', XK.v.c, 'vaciado'], ['D', DU_AZ, 'ducha (consta que se puede usar)'], ['D', XK.h.c, 'ducha (sin constancia; lo normal es que sí)']]
   .map(([k, c, t]) => '<span style="white-space:nowrap">' + actSvg(k, c, 16) + ' ' + t + '</span>').join(' · ');   // v1.90
 if ($('leyIco')) $('leyIco').innerHTML = [['s', 'escalada (mosquetón)'], ['e', 'esquí de travesía'], ['r', 'raquetas'], ['a', 'alpinismo (crampón)'], ['c', 'crestas'], ['h', 'hielo y mixto'], ['f', 'vía ferrata (escalera)']]
   .map(([k, t]) => '<span style="white-space:nowrap">' + actSvg(k, '#2f6fd0', 16) + ' ' + t + '</span>').join(' · ');
@@ -1930,7 +1943,21 @@ fetch('novedades.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).t
 let CAFE_URL = 'https://www.paypal.me/canterigeno';   // v2.07: PayPal.me de Rafael (ORDEN 2026-12-04 19:28)
 function cafeIni() {
   const ok = /^https:\/\/\S+$/.test(CAFE_URL);
-  for (const id of ['cafeA', 'cafeB']) { const el = $(id); if (el && ok) el.href = CAFE_URL; }
-  for (const id of ['cafeP', 'cafeB']) { const el = $(id); if (el) el.hidden = !ok; }
+  for (const id of ['cafeA', 'cafeB', 'cafeH', 'cafeDA']) { const el = $(id); if (el && ok) el.href = CAFE_URL; }
+  for (const id of ['cafeP', 'cafeB', 'cafeH']) { const el = $(id); if (el) el.hidden = !ok; }
 }
 cafeIni();
+// v2.10 (ORDEN 2026-12-04 23:52): AVISO DEL CAFÉ al abrir la web, una vez por visita (sessionStorage). No sale si se abre la bienvenida
+// (que ya lleva el botón), encima de otra ventana, al traer datos de la dirección vieja ni a navegadores automáticos (pruebas, robots).
+const CAFE_KEY = 'e056-cafe-visto';
+function abreCafe() { const d = $('cafeD'); if (!d || !/^https:\/\/\S+$/.test(CAFE_URL)) return; d.hidden = false; try { sessionStorage.setItem(CAFE_KEY, '1'); } catch (e) {} setTimeout(() => { try { $('cafeX').focus(); } catch (e) {} }, 30); }
+function cierraCafe() { if ($('cafeD')) $('cafeD').hidden = true; }
+if ($('cafeD')) {
+  $('cafeX').onclick = cierraCafe;
+  $('cafeD').addEventListener('click', e => { if (e.target === $('cafeD')) cierraCafe(); });
+  $('cafeDA').addEventListener('click', () => setTimeout(cierraCafe, 300));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !$('cafeD').hidden) cierraCafe(); });
+  setTimeout(() => { let visto = false; try { visto = sessionStorage.getItem(CAFE_KEY) === '1'; } catch (e) {}
+    const otro = [...document.querySelectorAll('[role=dialog]')].some(el => el.id !== 'cafeD' && !el.hidden && getComputedStyle(el).display !== 'none');
+    if (!visto && !otro && !navigator.webdriver && !/importar=/.test(location.hash)) abreCafe(); }, 1200);
+}
