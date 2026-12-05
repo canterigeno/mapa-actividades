@@ -1,4 +1,7 @@
-// CanterMaps v2.20 (2026-12-05, E-114 seguridad, encargo de Rafael 17:01 con criterio 17:03: invisible para el usuario).
+// CanterMaps v2.21 (2026-12-05): con Cloudflare delante, su detección de bots llega como script EN LÍNEA al final del HTML y la CSP lo
+// bloquea; aquí se repite lo mismo que hace ese script (iframe oculto + /cdn-cgi/challenge-platform/scripts/jsd/main.js del propio sitio)
+// leyendo sus datos (r, t, ray) del script bloqueado. Si Cloudflare cambia el formato, simplemente no se carga (nada visible).
+// Antes: CanterMaps v2.20 (2026-12-05, E-114 seguridad, encargo de Rafael 17:01 con criterio 17:03: invisible para el usuario).
 // Política de seguridad de contenidos (CSP): solo se ejecuta código de este sitio, sin código en línea, y la página solo puede
 // hablar con el propio sitio, las teselas de OpenStreetMap, GoatCounter (estadísticas) y Google (formulario y servidor de propuestas).
 // Va por <meta> creado aquí y no fijo en index.html para NO romper la traducción de Google (*.translate.goog mete sus scripts).
@@ -10,5 +13,21 @@
     m.httpEquiv = 'Content-Security-Policy';
     m.content = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://tile.openstreetmap.org https://*.goatcounter.com https://docs.google.com https://script.google.com https://script.googleusercontent.com https://cantermaps.com https://www.cantermaps.com https://canterigeno.github.io; worker-src 'self'; manifest-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com; frame-src 'none'";
     document.head.appendChild(m);
+    document.addEventListener('DOMContentLoaded', cfDeteccion);
   } catch (e) {}
+  function cfDeteccion() {
+    try {
+      var ss = document.querySelectorAll('script:not([src])'), t = '';
+      for (var i = ss.length - 1; i >= 0; i--) if (ss[i].textContent.indexOf('__CF$cv$params') >= 0) { t = ss[i].textContent; break; }
+      var r = /r:'([0-9a-f]{8,40})'/.exec(t), k = /t:'([A-Za-z0-9+\/=]{4,200})'/.exec(t), ray = /main\.js\?ray=([0-9a-f]{8,40})/.exec(t);
+      if (!r || !k || !ray || !document.body) return;
+      var f = document.createElement('iframe'); f.height = 1; f.width = 1; f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
+      f.style.cssText = 'position:absolute;top:0;left:0;border:none;visibility:hidden';
+      document.body.appendChild(f);
+      var w = f.contentWindow, d = f.contentDocument || (w && w.document); if (!w || !d) return;
+      w.__CF$cv$params = {r: r[1], t: k[1]};
+      var s = d.createElement('script'); s.src = location.origin + '/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=' + ray[1];
+      (d.head || d.documentElement).appendChild(s);
+    } catch (e) {}
+  }
 })();
