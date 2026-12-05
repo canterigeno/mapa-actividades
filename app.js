@@ -1,4 +1,5 @@
-// CanterMaps v2.10 (2026-12-05, E-056 ORDEN 2026-12-04 23:52: «☕ Invítame a un café» muy visible —aviso al abrir, una vez por visita, y botón grande junto al título—; E-114 ORDEN 2026-12-05 01:41: duchas AZULES si consta que se pueden usar y MORADAS si no consta, en todo el mundo, con el motivo en la ficha).
+// CanterMaps v2.11 (2026-12-05, E-114 ORDEN 2026-12-05 02:14–02:17: VALIDACIÓN DE SERVICIOS por los usuarios —«¿Fuiste a estos sitios?» como mucho una vez al día, otro día que el de la consulta; respuestas al Google Form de propuestas; validaciones.json con la última confirmación en la ficha—).
+// Antes: CanterMaps v2.10 (2026-12-05, E-056 ORDEN 2026-12-04 23:52: «☕ Invítame a un café» muy visible —aviso al abrir, una vez por visita, y botón grande junto al título—; E-114 ORDEN 2026-12-05 01:41: duchas AZULES si consta que se pueden usar y MORADAS si no consta, en todo el mundo, con el motivo en la ficha).
 // Antes: CanterMaps v2.09 (2026-12-05, E-114 ORDEN 2026-12-04 20:10 DUCHAS: depuradas —sin repetidas ni privadas; las de playa juntas y ocultas por defecto con «Incluir duchas de playa»—, ficha con tipo de sitio, agua caliente, horario y PRECIO real o ESTIMADO, + 253 gasolineras Repsol con duchas). Antes: CanterMaps v2.08 (2026-12-04, E-114 ORDEN 20:16 My Maps: barrancos de Castilla-La Mancha del My Maps público de la FCME —nuevos, avisos de prohibido y parkings—, tabla v52). Antes: CanterMaps v2.07 (2026-12-04, E-056: botón «☕ Invítame a un café» con el PayPal.me de Rafael y la cabecera dice «España:» y «Fuera de España: …»). Antes: CanterMaps v2.06 (2026-12-04, E-056: icono y logo nuevos —mosaico B—, contador «X puntos nuevos en la última semana» y botón de café preparado y oculto). Antes: CanterMaps v2.05 (2026-12-04, E-114 orden de Rafael 2026-12-03 16:09/16:23: PERÚ, BOLIVIA, ECUADOR, COLOMBIA y URUGUAY de OpenStreetMap (Overpass API) en las celdas eu/; con ellos Sudamérica queda entera; índices geo/ regenerados).
 // Antes: CanterMaps v2.04 (2026-12-04, E-114 órdenes de Rafael 2026-12-03 16:23 y 16:46: BASE DE AMÉRICA de OpenStreetMap —Norteamérica, Centroamérica-Caribe y Sudamérica: campings, áreas, refugios, vaciados, cuevas, ferratas, esquí/raquetas, agua y duchas— en las celdas eu/; índices geo/ regenerados).
 // Antes: CanterMaps v2.03 (2026-12-04, E-114 orden de Rafael 2026-12-03 16:09: BASE DE ÁFRICA de OpenStreetMap —campings, áreas, refugios, vaciados, cuevas, ferratas, agua y duchas de 56 países— en las celdas eu/ de «Fuera de España»; índices geo/ regenerados).
@@ -393,7 +394,7 @@ function cargaCapas() {
       if (!c) { estado('No se han podido cargar el agua y los servicios (sin cobertura y sin copia guardada).'); XCARGA = null; return false; } txt = await c.text(); }
     const j = JSON.parse(txt), pv = j.prov.map(s => s.split('|'));
     X = j.rows.map((r, gi) => ({gi, la: r[0], lo: r[1], k: r[2], n: r[3] || '', osm: r[4], fl: r[5] || '', pg: r[6] || '', pr: pv[r[7]][0], cc: pv[r[7]][1], ex: r[8] || null}));
-    XMK = X.map(x => { const s = XK[x.k], m = L.marker([x.la, x.lo], {icon: x.k === 'h' ? icoDu(x) : icoX(x.k), title: x.n || s.n});
+    XMK = X.map(x => { const s = XK[x.k], m = L.marker([x.la, x.lo], {icon: x.k === 'h' ? icoDu(x) : icoX(x.k), title: x.n || s.n, opacity: valMal(valIdX(x)) ? .45 : 1});
       tq(m, () => abreFicha(fichaX(x), [x.la, x.lo], null)); m._x = x; return m; });
     const n = {}; X.forEach(x => n[x.k] = (n[x.k] || 0) + 1);
     const nDY = X.filter(x => x.k === 'h' && x.ex && x.ex[6] === 'y').length; if (n.h) n.h -= nDY;   // v2.09: «Duchas» sin las de playa
@@ -415,11 +416,12 @@ function duAzul(x) {
 }
 function icoDu(x) { return icoAct('D', duAzul(x)[0] ? DU_AZ : XK.h.c); }
 function fichaX(x) {
+  valMira(valIdX(x), x.k, x.n, XK[x.k] ? XK[x.k].n : '', x.la, x.lo);   // v2.11
   const s = XK[x.k], fl = [...x.fl].map(c => FLN[c]).filter(Boolean);
   const osm = x.osm ? `https://www.openstreetmap.org/${({n: 'node', w: 'way', r: 'relation'})[x.osm[0]]}/${x.osm.slice(1)}` : '';
   const ex9 = (x.ex || [])[9] || '', duN = x.k === 'h' && (x.ex || []).length > 7;   // v2.09: duchas depuradas [.., tipo, precio, fuente, url, nota]
   const ex = x.ex || [], HAC = {s: 'Sí', n: 'No (fría)'};   // E-114 v1.84: duchas [precio, caliente, horario, acceso, dónde, operador]
-  const R = [['Tipo', duN && ex[4] ? ex[4][0].toUpperCase() + ex[4].slice(1) : s.n + (x.k === 'h' && ex[4] ? ' (' + ex[4] + ')' : '')], duN && ex[7] ? ['Precio', ex[7]] : null, duN && ex[10] ? ['Cerca', ex[10]] : null, x.k === 'h' ? ['¿Se puede usar?', duAzul(x)[1]] : null,
+  const R = [['Tipo', duN && ex[4] ? ex[4][0].toUpperCase() + ex[4].slice(1) : s.n + (x.k === 'h' && ex[4] ? ' (' + ex[4] + ')' : '')], duN && ex[7] ? ['Precio', ex[7]] : null, duN && ex[10] ? ['Cerca', ex[10]] : null, x.k === 'h' ? ['¿Se puede usar?', duAzul(x)[1]] : null, valFila(valIdX(x)),
     x.k === 'h' && !(duN && ex[7]) ? ['Pago', ({g: 'Gratis (según OSM)', p: 'De pago', '?': 'Sin dato'}[x.pg] || 'Sin dato') + (ex[0] ? ' · ' + ex[0] : '')] : null,
     x.k === 'h' && ex[1] ? ['Agua caliente', HAC[ex[1]] || ex[1]] : null, x.k === 'h' && ex[2] ? ['Horario', ex[2]] : null,
     x.k === 'h' && ex[3] ? ['Acceso', ex[3]] : null, x.k === 'h' && ex[5] ? ['Gestiona', ex[5]] : null,
@@ -821,6 +823,7 @@ function euMarca(f) {
   else if (t === 'v') m = L.marker([la, lo], {icon: icoX('v'), title: f[3] || EUT[t]});
   else if (t === 'h') m = L.marker([la, lo], {icon: icoDu(euX(f)), title: f[3] || EUT[t]});   // v2.10: azul/morada   // v1.95
   else m = L.marker([la, lo], {icon: t === 'c' ? icoAct('K', CUEVA) : t === 'r' || t === 'l' ? icoAct('Q', REFU) : icoAct('B', COL.gris), title: f[3] || EUT[t]});
+  if ((t === 'w' || t === 'v' || t === 'h') && valMal(valIdEU(f))) m.setOpacity(.45);   // v2.11: dicen que está cerrado
   m._eu = f; tq(m, () => { abreFicha(fichaEU(f), [la, lo], null); try { if (window.GC && GC.activo) GC.ficha('eu-' + f[4], f[3] || EUT[t]); } catch (e) {} });
   return m;
 }
@@ -917,6 +920,7 @@ const euX = f => { const [pr, cc] = String(f[9] || '|').split('|'); return {la: 
 const euPz = f => { const x = f[16]; return x && typeof x === 'object' && x.pz ? x : null; };
 function fichaEU(f) {
   if (f[2] === 'h') return fichaX(euX(f));
+  if (f[2] === 'w' || f[2] === 'v') valMira(valIdEU(f), f[2], f[3] || '', EUT[f[2]], f[0], f[1]);   // v2.11
   const [la, lo, t, n, osm, ele, cap, , web, wiki, ref, lon, prof, desc, gr] = f;
   const FVG = f[15] === 'fvg';   // E-114 (v1.67): cueva del Catasto Speleologico Regionale FVG (IODL 2.0)
   const IE = f[15] === 'ie';    // E-114 (v1.80): cueva de la base de karst de Geological Survey Ireland (CC BY 4.0)
@@ -935,7 +939,7 @@ function fichaEU(f) {
     lon ? ['Desarrollo', lon.toLocaleString('es-ES') + ' m'] : null, prof ? ['Profundidad', prof.toLocaleString('es-ES') + ' m'] : null,
     ele != null ? ['Altitud', ele + ' m'] : null, cap != null ? ['Plazas', cap] : null, pg ? ['Pago', pg] : null, ref ? ['Catálogo', ref] : null,
     PZ && PZ.p ? ['Precio', PZ.p] : null, PZ && PZ.d ? ['Ducha', PZ.d] : null, PZ && PZ.t ? ['Aseos', PZ.t] : null, PZ && PZ.w ? ['Agua potable', PZ.w] : null,
-    PZ && PZ.e ? ['Electricidad', PZ.e] : null, PZ && PZ.v ? ['Vaciado', PZ.v] : null, PZ && PZ.h ? ['Horario', PZ.h] : null,   // v1.95
+    PZ && PZ.e ? ['Electricidad', PZ.e] : null, PZ && PZ.v ? ['Vaciado', PZ.v] : null, PZ && PZ.h ? ['Horario', PZ.h] : null, (t === 'w' || t === 'v') ? valFila(valIdEU(f)) : null,   // v1.95
     ['Ojo', IE ? 'Dato de la base de karst del GSI (Irlanda): muchas son cuevas con río que se inundan con lluvia (Burren, Clare) y la mayoría están en fincas privadas: pide permiso, mira la topografía (Mullan, Caves of County Clare) y el tiempo, y ve con un club de espeleología irlandés.' : SA ? 'Dato del catastro de cuevas de Cerdeña: no trae desarrollo ni desnivel (solo el tamaño del dibujo); muchas son simas o cuevas con río (Supramonte, Codula Ilune): mira la ficha oficial, la topografía, el tiempo y los permisos antes de ir.' : ER ? 'Dato del catastro de cuevas de Emilia-Romagna: muchas están en parques (Gessi Bolognesi, Vena del Gesso) con acceso cerrado o solo con grupo espeleológico; mira la ficha oficial, la topografía y los permisos antes de ir.' : VE ? 'Dato del catastro de cuevas del Véneto: mira la topografía, el material que pide (cuerdas, barca, buceo), los permisos y la seguridad antes de entrar; busca la boca con el grupo espeleológico de la zona.' : LI ? 'Dato del catastro de cuevas de Liguria: la posición es a escala 1:25.000 (puede desviarse decenas de metros) — busca la boca con la topografía o el grupo espeleológico de la zona; mira permisos (algunas están cerradas) y seguridad antes de entrar.' : PL ? 'Dato de Jaskinie Polski (Polish Geological Institute – NRI): mira la topografía, los permisos (muchas están en parques nacionales y cerradas) y la seguridad antes de entrar.' : LZ ? 'Dato del catastro de cuevas de Lazio: la posición puede ser aproximada (celda de 250 m) — busca la boca con la topografía o el grupo espeleológico de la zona; mira permisos (parques) y seguridad antes de entrar.' : CZ ? 'Dato de la JESO (AOPK ČR): en Chequia las cuevas están protegidas por ley y para entrar en las no turísticas hace falta permiso de la autoridad de protección de la naturaleza; mira su ficha, la topografía y la seguridad.' : BE ? 'Dato del Atlas du Karst Wallon (SPW): mira su ficha, la topografía, permisos (muchas están cerradas o en terreno privado) y seguridad antes de entrar.' : TN ? 'Dato del Catasto delle grotte de Trento: mira el acceso, la topografía, permisos y seguridad antes de entrar.' : FVG ? 'Dato del Catasto Speleologico Regionale FVG: mira su ficha, la topografía, permisos y seguridad antes de entrar.' : t === 'c' ? 'Dato de OpenStreetMap: mira permisos, protección y seguridad antes de entrar.' : t === 'f' || t === 'b' || t === 'e'
       ? 'Dato de OpenStreetMap: busca la reseña completa y las condiciones antes de salir.' : t === 'w'
       ? 'Dato de OpenStreetMap: puede estar seco o cortado.' : 'Dato de OpenStreetMap: puede estar cerrado o haber cambiado; mira las señales.']];
@@ -1366,7 +1370,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v2.10';
+const APP_V = 'v2.11';
 function avisoVersion(v) { if (v && v !== APP_V) { $('actuV').textContent = v; $('actuB').hidden = false; } }
 $('actuBb').onclick = () => { $('actuB').hidden = true; location.reload(); };
 $('actuBx').onclick = () => { $('actuB').hidden = true; };
@@ -1533,7 +1537,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v2.10', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v2.11', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
@@ -1947,6 +1951,92 @@ function cafeIni() {
   for (const id of ['cafeP', 'cafeB', 'cafeH']) { const el = $(id); if (el) el.hidden = !ok; }
 }
 cafeIni();
+// ---------- E-114 v2.11 (ORDEN 2026-12-05 02:14, ajustes 02:15, 02:16 y 02:17): VALIDACIÓN DE SERVICIOS POR LOS USUARIOS ----------
+// Lo mirado se guarda SOLO en este dispositivo (e056-vistos-v1). Otro día —nunca el mismo—, como mucho una vez al día, un aviso-resumen con los
+// 3 últimos (< 30 días) que ese usuario no haya contestado sobre esa visita. Las respuestas van al Google Form de propuestas (JSON tipo «validacion»).
+const VAL_VISTOS = 'e056-vistos-v1', VAL_DIA = 'e056-valid-dia', VAL_COLA = 'e056-valid-cola', VAL_MAX = 3, VAL_DIAS = 30;
+let VAL = {};   // validaciones.json → {id: {u: último aviso AAAA-MM-DD, e: último estado, n: confirmaciones bien/regular, c: avisos de cerrado, p: precio distinto, ub: última vez bien}}
+fetch('validaciones.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(j => { if (j && j.s) VAL = j.s; }).catch(() => {});
+function valDia(t) { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function valFecha(s) { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(s || ''); return m ? m[3] + '/' + m[2] + '/' + m[1] : ''; }
+function valIdX(x) { return x.osm || (x.k + '@' + x.la + ',' + x.lo); }
+function valIdEU(f) { return f[4] || (f[2] + '@' + f[0] + ',' + f[1]); }
+function valLee() { try { return JSON.parse(localStorage.getItem(VAL_VISTOS) || '{}') || {}; } catch (e) { return {}; } }
+function valGuarda(V) { try { localStorage.setItem(VAL_VISTOS, JSON.stringify(V)); } catch (e) {} }
+function valMira(id, k, n, tp, la, lo) {
+  if (!id) return; const V = valLee(), ahora = Date.now();
+  for (const [i, v] of Object.entries(V)) if (!v.t || ahora - v.t > VAL_DIAS * 864e5) delete V[i];   // se olvida lo viejo
+  V[id] = Object.assign(V[id] || {}, {k, n: n || '', tp: tp || '', la, lo, t: ahora});
+  const ks = Object.keys(V); if (ks.length > 200) ks.sort((a, b) => V[a].t - V[b].t).slice(0, ks.length - 200).forEach(i => delete V[i]);
+  valGuarda(V);
+}
+function valMal(id) { const v = VAL[id]; return !!(v && v.e === 'cerrado'); }
+function valFila(id) {
+  const v = VAL[id]; if (!v) return null;
+  const ET = {bien: 'bien', regular: 'regular', cerrado: 'cerrado o no existe', precio: 'precio distinto'};
+  if (v.e === 'cerrado') return ['Usuarios', '⚠ ' + v.c + (v.c === 1 ? ' persona dice' : ' personas dicen') + ' que está cerrado o no existe (último aviso: ' + valFecha(v.u) + ')' + (v.ub ? '; la última vez que alguien lo vio funcionando: ' + valFecha(v.ub) : '') + '.'];
+  return ['Usuarios', '✅ Última confirmación: ' + valFecha(v.u) + ' (' + (ET[v.e] || v.e) + ')' + (v.n > 1 ? ' · ' + v.n + ' confirmaciones' : '') + (v.c ? ' · ' + v.c + ' aviso' + (v.c === 1 ? '' : 's') + ' de cerrado' : '') + (v.p ? ' · ' + v.p + ' dice' + (v.p === 1 ? '' : 'n') + ' que el precio ha cambiado' : '')];
+}
+function valPendientes() {
+  const V = valLee(), hoy = valDia(Date.now()), ahora = Date.now();
+  return Object.entries(V).filter(([, v]) => v.t && v.rt !== v.t && valDia(v.t) < hoy && ahora - v.t < VAL_DIAS * 864e5)
+    .sort((a, b) => b[1].t - a[1].t).slice(0, VAL_MAX);
+}
+function valColaLee() { try { return JSON.parse(localStorage.getItem(VAL_COLA) || '[]') || []; } catch (e) { return []; } }
+async function valManda() {
+  let c = valColaLee(); if (!c.length || !navigator.onLine) return;
+  const quedan = [];
+  for (const x of c) { try { await fetch(FORM_URL, {method: 'POST', mode: 'no-cors', body: new URLSearchParams({[FORM_CAMPO]: JSON.stringify(x)})}); } catch (e) { quedan.push(x); } }
+  try { localStorage.setItem(VAL_COLA, JSON.stringify(quedan)); } catch (e) {}
+}
+addEventListener('online', valManda);
+function valAbre(L) {
+  const d = $('validD'); if (!d || !L.length) return false;
+  $('validL').innerHTML = L.map(([id, v]) => `<div class="vit" data-id="${esc(id)}"><b>${esc(v.n || v.tp || 'Servicio')}</b><small>${esc(v.tp || '')} · lo miraste el ${esc(valFecha(valDia(v.t)))}</small>
+    <div class="vbt" data-q="fue"><button type="button" data-v="si">Sí</button><button type="button" data-v="no">No</button><button type="button" data-v="nr">No me acuerdo</button></div>
+    <div class="vest" hidden><small>¿Cómo estaba?</small><div class="vbt" data-q="est"><button type="button" data-v="bien">Bien</button><button type="button" data-v="regular">Regular</button><button type="button" data-v="cerrado">Cerrado o no existe</button><button type="button" data-v="precio">Precio distinto</button></div>
+    <input class="vcom" type="text" maxlength="200" placeholder="Comentario (opcional): precio, horario, estado…" aria-label="Comentario"></div></div>`).join('');
+  $('validL').querySelectorAll('.vbt button').forEach(b => b.onclick = () => {
+    const g = b.parentNode; g.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    if (g.dataset.q === 'fue') g.parentNode.querySelector('.vest').hidden = b.dataset.v !== 'si';
+  });
+  d.hidden = false; try { localStorage.setItem(VAL_DIA, valDia(Date.now())); } catch (e) {}   // una vez al día, aunque se cierre sin contestar
+  return true;
+}
+function valCierra() { if ($('validD')) $('validD').hidden = true; }
+function valEnvia() {
+  const V = valLee(), items = [];
+  $('validL').querySelectorAll('.vit').forEach(el => {
+    const id = el.dataset.id, v = V[id]; if (!v) return;
+    const fue = (el.querySelector('[data-q=fue] .on') || {}).dataset?.v, est = (el.querySelector('[data-q=est] .on') || {}).dataset?.v;
+    if (!fue || (fue === 'si' && !est)) return;   // sin contestar: se puede volver a preguntar otro día
+    v.rt = v.t;   // contestado: no se repite esta visita
+    if (fue === 'si') items.push({id, k: v.k, n: v.n, la: v.la, lo: v.lo, visto: valDia(v.t), est, com: (el.querySelector('.vcom').value || '').trim().slice(0, 200)});
+  });
+  valGuarda(V);
+  if (items.length) {
+    const c = valColaLee(); c.push({v: 1, app: APP_V, fecha: new Date().toISOString(), disp: dispositivo(), tipo: 'validacion', items});
+    try { localStorage.setItem(VAL_COLA, JSON.stringify(c.slice(-20))); } catch (e) {}
+    valManda(); aviso(navigator.onLine ? '✅ ¡Gracias! Tu respuesta ayuda a mantener el mapa al día.' : '📴 Sin conexión: se enviará sola al volver la cobertura.', 3500);
+  }
+  valCierra();
+}
+if ($('validD')) {
+  $('validOk').onclick = valEnvia; $('validX').onclick = valCierra; $('validNo').onclick = valCierra;
+  $('validD').addEventListener('click', e => { if (e.target === $('validD')) valCierra(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !$('validD').hidden) valCierra(); });
+  setTimeout(valManda, 5000);
+  let intentos = 0;
+  const valMira0 = () => {
+    let dia = ''; try { dia = localStorage.getItem(VAL_DIA) || ''; } catch (e) {}
+    if (dia === valDia(Date.now())) return;
+    const L = valPendientes(); if (!L.length) return;
+    const otro = [...document.querySelectorAll('[role=dialog]')].some(el => !el.hidden && getComputedStyle(el).display !== 'none');
+    if (otro || /importar=/.test(location.hash)) { if (++intentos < 60) setTimeout(valMira0, 2000); return; }   // espera a que se cierre el café o la bienvenida
+    valAbre(L);
+  };
+  setTimeout(valMira0, 2500);
+}
 // v2.10 (ORDEN 2026-12-04 23:52): AVISO DEL CAFÉ al abrir la web, una vez por visita (sessionStorage). No sale si se abre la bienvenida
 // (que ya lleva el botón), encima de otra ventana, al traer datos de la dirección vieja ni a navegadores automáticos (pruebas, robots).
 const CAFE_KEY = 'e056-cafe-visto';
