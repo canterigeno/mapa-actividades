@@ -1,4 +1,5 @@
-// CanterMaps v2.11 (2026-12-05, E-114 ORDEN 2026-12-05 02:14–02:17: VALIDACIÓN DE SERVICIOS por los usuarios —«¿Fuiste a estos sitios?» como mucho una vez al día, otro día que el de la consulta; respuestas al Google Form de propuestas; validaciones.json con la última confirmación en la ficha—).
+// CanterMaps v2.12 (2026-12-05, E-114 ORDEN 2026-12-05 01:39: POLIDEPORTIVOS como ducha con entrada de un día —Madrid con precios públicos 2026, resto de España de OSM—, con TELÉFONO pulsable en la ficha).
+// Antes: CanterMaps v2.11 (2026-12-05, E-114 ORDEN 2026-12-05 02:14–02:17: VALIDACIÓN DE SERVICIOS por los usuarios —«¿Fuiste a estos sitios?» como mucho una vez al día, otro día que el de la consulta; respuestas al Google Form de propuestas; validaciones.json con la última confirmación en la ficha—).
 // Antes: CanterMaps v2.10 (2026-12-05, E-056 ORDEN 2026-12-04 23:52: «☕ Invítame a un café» muy visible —aviso al abrir, una vez por visita, y botón grande junto al título—; E-114 ORDEN 2026-12-05 01:41: duchas AZULES si consta que se pueden usar y MORADAS si no consta, en todo el mundo, con el motivo en la ficha).
 // Antes: CanterMaps v2.09 (2026-12-05, E-114 ORDEN 2026-12-04 20:10 DUCHAS: depuradas —sin repetidas ni privadas; las de playa juntas y ocultas por defecto con «Incluir duchas de playa»—, ficha con tipo de sitio, agua caliente, horario y PRECIO real o ESTIMADO, + 253 gasolineras Repsol con duchas). Antes: CanterMaps v2.08 (2026-12-04, E-114 ORDEN 20:16 My Maps: barrancos de Castilla-La Mancha del My Maps público de la FCME —nuevos, avisos de prohibido y parkings—, tabla v52). Antes: CanterMaps v2.07 (2026-12-04, E-056: botón «☕ Invítame a un café» con el PayPal.me de Rafael y la cabecera dice «España:» y «Fuera de España: …»). Antes: CanterMaps v2.06 (2026-12-04, E-056: icono y logo nuevos —mosaico B—, contador «X puntos nuevos en la última semana» y botón de café preparado y oculto). Antes: CanterMaps v2.05 (2026-12-04, E-114 orden de Rafael 2026-12-03 16:09/16:23: PERÚ, BOLIVIA, ECUADOR, COLOMBIA y URUGUAY de OpenStreetMap (Overpass API) en las celdas eu/; con ellos Sudamérica queda entera; índices geo/ regenerados).
 // Antes: CanterMaps v2.04 (2026-12-04, E-114 órdenes de Rafael 2026-12-03 16:23 y 16:46: BASE DE AMÉRICA de OpenStreetMap —Norteamérica, Centroamérica-Caribe y Sudamérica: campings, áreas, refugios, vaciados, cuevas, ferratas, esquí/raquetas, agua y duchas— en las celdas eu/; índices geo/ regenerados).
@@ -407,6 +408,7 @@ function cargaCapas() {
 // v2.10 (ORDEN 2026-12-05 01:41): ¿consta que la ducha se puede usar? -> [azul, motivo]. Vale para España (ex de 11) y fuera (ex de 6 o null).
 function duAzul(x) {
   const ex = x.ex || [], ac = ex[3] || '', duN = ex.length > 7;
+  if (ex.length > 11) return ex[13] ? [true, ex[13]] : [false, 'Sin constancia de que vendan entrada de un día a cualquiera, pero lo normal en un polideportivo municipal es que sí. Llama antes (teléfono en la ficha).'];   // v2.12: polideportivos
   if (duN && /Repsol/.test(ex[8] || '')) return [true, 'Sí: Repsol la anuncia en su buscador como servicio de la estación (para viajeros y transportistas).'];
   const lim = ac && ac !== 'público' && ac !== 'permitido';   // solo clientes, socios, con permiso, con llave…: no consta para cualquiera
   if (!lim && duN && ex[6] === 'y') return [true, 'Sí: ducha de playa de uso público.'];
@@ -422,13 +424,14 @@ function fichaX(x) {
   const ex9 = (x.ex || [])[9] || '', duN = x.k === 'h' && (x.ex || []).length > 7;   // v2.09: duchas depuradas [.., tipo, precio, fuente, url, nota]
   const ex = x.ex || [], HAC = {s: 'Sí', n: 'No (fría)'};   // E-114 v1.84: duchas [precio, caliente, horario, acceso, dónde, operador]
   const R = [['Tipo', duN && ex[4] ? ex[4][0].toUpperCase() + ex[4].slice(1) : s.n + (x.k === 'h' && ex[4] ? ' (' + ex[4] + ')' : '')], duN && ex[7] ? ['Precio', ex[7]] : null, duN && ex[10] ? ['Cerca', ex[10]] : null, x.k === 'h' ? ['¿Se puede usar?', duAzul(x)[1]] : null, valFila(valIdX(x)),
+    x.k === 'h' && ex.length > 11 ? ['Teléfono', ex[11] || 'No consta (ni en la fuente ni en OpenStreetMap): búscalo en la web del ayuntamiento'] : null,   // v2.12
     x.k === 'h' && !(duN && ex[7]) ? ['Pago', ({g: 'Gratis (según OSM)', p: 'De pago', '?': 'Sin dato'}[x.pg] || 'Sin dato') + (ex[0] ? ' · ' + ex[0] : '')] : null,
     x.k === 'h' && ex[1] ? ['Agua caliente', HAC[ex[1]] || ex[1]] : null, x.k === 'h' && ex[2] ? ['Horario', ex[2]] : null,
     x.k === 'h' && ex[3] ? ['Acceso', ex[3]] : null, x.k === 'h' && ex[5] ? ['Gestiona', ex[5]] : null,
     x.k === 'v' || x.k === 'd' ? ['Pago', {g: 'Gratis (según OSM)', p: 'De pago', '?': 'Sin dato'}[x.pg] || 'Sin dato'] : null,
     fl.length ? ['Tiene', fl.join(', ')] : null, /^[A-Z]{2,3}$/.test(x.cc || '') ? ['País', x.pr] : ['Provincia', x.pr + (x.cc ? ' (' + x.cc + ')' : '')],   // v1.95: duchas de Europa
-    ['Ojo', x.k === 'x' ? 'OpenStreetMap no dice si es potable: no la bebas sin comprobarlo.' : x.k === 'v' ? 'Es un punto de servicio, NO un sitio de pernocta: mira las señales y la ordenanza municipal.' : x.k === 'h' ? (duN && /Repsol/.test(ex[8]) ? 'Dato del buscador de Repsol (servicio «Duchas»): pregunta precio y horario en la tienda; puede haber cambiado.' : duN && ex[6] === 'y' ? 'Ducha de playa al aire libre (agua fría): sirve para quitarse la arena, no para asearse; suele cerrarse fuera de temporada.' : 'Dato de OpenStreetMap: puede estar cerrada fuera de temporada o haber cambiado.') + (duN && ex[7] && ex[7][0] === '≈' ? ' El precio con «≈» es una ESTIMACIÓN por tipo de sitio, no un dato del sitio.' : '') : 'Dato de OpenStreetMap: puede estar seco, cerrado o haber cambiado.']].filter(Boolean);
-  return `<div class="pop"><b>${esc(x.n || s.n)}</b><div class="fts">${osm ? `<a class="ft" href="${osm}" target="_blank" rel="noopener">OpenStreetMap</a>` : ''}${ex9 ? `<a class="ft" href="${esc(ex9)}" target="_blank" rel="noopener">Repsol</a>` : ''}</div><table>${R.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>
+    ['Ojo', x.k === 'x' ? 'OpenStreetMap no dice si es potable: no la bebas sin comprobarlo.' : x.k === 'v' ? 'Es un punto de servicio, NO un sitio de pernocta: mira las señales y la ordenanza municipal.' : x.k === 'h' ? (ex.length > 11 ? 'Polideportivo: con la entrada de un día se usan el vestuario y la ducha. Llama antes para confirmar el horario y que te dejen entrar solo a ducharte.' : duN && /Repsol/.test(ex[8]) ? 'Dato del buscador de Repsol (servicio «Duchas»): pregunta precio y horario en la tienda; puede haber cambiado.' : duN && ex[6] === 'y' ? 'Ducha de playa al aire libre (agua fría): sirve para quitarse la arena, no para asearse; suele cerrarse fuera de temporada.' : 'Dato de OpenStreetMap: puede estar cerrada fuera de temporada o haber cambiado.') + (duN && ex[7] && ex[7][0] === '≈' ? ' El precio con «≈» es una ESTIMACIÓN por tipo de sitio, no un dato del sitio.' : '') : 'Dato de OpenStreetMap: puede estar seco, cerrado o haber cambiado.']].filter(Boolean);
+  return `<div class="pop"><b>${esc(x.n || s.n)}</b><div class="fts">${osm ? `<a class="ft" href="${osm}" target="_blank" rel="noopener">OpenStreetMap</a>` : ''}${ex9 ? `<a class="ft" href="${esc(ex9)}" target="_blank" rel="noopener">${esc(ex[12] || 'Repsol')}</a>` : ''}</div><table>${R.map(r => `<tr><td>${esc(r[0])}</td><td>${r[0] === 'Teléfono' && ex[11] ? `<a class="tel" href="tel:${esc(ex[11].replace(/[^\d+]/g, ''))}">📞 ${esc(ex[11])}</a>` : esc(r[1])}</td></tr>`).join('')}</table>
   <a href="https://www.google.com/maps/dir/?api=1&destination=${x.la},${x.lo}" target="_blank" rel="noopener">Cómo llegar</a> · <a href="#" onclick="alrededor(${x.la},${x.lo},'${esc(x.n || s.n).replace(/'/g, '')}');return false">Buscar alrededor</a></div>`;
 }
 document.querySelectorAll('.cap').forEach(e => e.addEventListener('change', () => { if (e.checked) cargaCapas().then(ok => { if (ok) aplicar(); }); }));
@@ -1370,7 +1373,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v2.11';
+const APP_V = 'v2.12';
 function avisoVersion(v) { if (v && v !== APP_V) { $('actuV').textContent = v; $('actuB').hidden = false; } }
 $('actuBb').onclick = () => { $('actuB').hidden = true; location.reload(); };
 $('actuBx').onclick = () => { $('actuB').hidden = true; };
@@ -1537,7 +1540,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v2.11', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v2.12', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
