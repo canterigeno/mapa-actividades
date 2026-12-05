@@ -1,4 +1,6 @@
-// CanterMaps v2.22 (2026-12-05, E-114: 25.000 CAVIDADES DE BRASIL del CANIE —ICMBio/CECAV, uso permitido citando la fuente—; sin desarrollo ni desnivel,
+// CanterMaps v2.23 (2026-12-05, E-114 ERROR GRAVE de Rafael 21:12/21:15: «Compartir» manda SOLO el enlace de CanterMaps con el nombre —sin
+// coordenadas ni Google Maps— y el enlace abre la ficha de cualquier punto: España, agua/servicios, capas y fuera de España; vista previa con el logo).
+// Antes: CanterMaps v2.22 (2026-12-05, E-114: 25.000 CAVIDADES DE BRASIL del CANIE —ICMBio/CECAV, uso permitido citando la fuente—; sin desarrollo ni desnivel,
 // así que todas van tras «Solo interés deportivo», que desde ahora vale también fuera de España (f[16].nd, clase 'cn' del resumen)).
 // Antes: CanterMaps v2.21 (2026-12-05, E-114: solo versión; el cambio está en csp.js —detección de bots de Cloudflare compatible con la CSP—).
 // Antes: CanterMaps v2.20 (2026-12-05, E-114 seguridad 17:01: sin código JS en línea —onclick → data-on/data-a + manejador delegado con lista blanca— para la CSP de csp.js).
@@ -1396,7 +1398,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v2.22';
+const APP_V = 'v2.23';
 function avisoVersion(v) { if (v && v !== APP_V) { $('actuV').textContent = v; $('actuB').hidden = false; } }
 $('actuBb').onclick = () => { $('actuB').hidden = true; location.reload(); };
 $('actuBx').onclick = () => { $('actuB').hidden = true; };
@@ -1563,7 +1565,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v2.22', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v2.23', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
@@ -1781,20 +1783,27 @@ $('btnTopInst').onclick = async () => { gEvento('boton-instalar'); const pr = pr
   promptInst = null; try { pr.prompt(); const r = await pr.userChoice; gEvento(r && r.outcome === 'accepted' ? 'acepta' : 'rechaza'); if (r && r.outcome === 'accepted') guardado(); } catch (e) {} pintaInst(); };
 addEventListener('appinstalled', pintaInst); pintaInst();
 $('btnShare').onclick = () => { try { window.GC && GC.compartir('mapa'); } catch (e) {} comparte('Mapa de actividades', INVITA, MAPA_URL); };
+// v2.23: origen de un punto que no es de la tabla de España: x = agua/servicios/duchas, y<capa> = capas (escalada, montaña…), eu = fuera de España
+function origenLL(la, lo) {
+  if (X.some(x => x.la === la && x.lo === lo)) return 'x';
+  const y = Y.find(y => y.la === la && y.lo === lo); if (y && y.y) return 'y' + y.y;
+  for (const k in EUC) if ((EUC[k] || []).some(e => e.f[0] === la && e.f[1] === lo)) return 'eu';
+  return '';
+}
 function datosFicha() {
   if (FICHA && FICHA_LL && FICHA.la === FICHA_LL[0] && FICHA.lo === FICHA_LL[1]) {
     const p = FICHA; return {n: p.n || '(sin nombre)', tipo: BNOM[p.t] || '', zona: p.z || p.pr || '', la: p.la, lo: p.lo, url: MAPA_URL + '?id=' + encodeURIComponent(p.id)};
   }
   if (!FICHA_LL) return null;
   const tit = ($('fichaC0').querySelector('.pop b') || {}).textContent || 'Punto del mapa', la = +(+FICHA_LL[0]).toFixed(6), lo = +(+FICHA_LL[1]).toFixed(6);
-  return {n: tit, tipo: FICHA ? 'Parking de ' + (FICHA.n || BNOM[FICHA.t] || '') : '', zona: '', la, lo, url: MAPA_URL + '?ll=' + la + ',' + lo};
+  const k = FICHA ? '' : origenLL(FICHA_LL[0], FICHA_LL[1]);   // v2.23: de qué capa sale, para abrir su ficha al recibir el enlace
+  return {n: tit, tipo: FICHA ? 'Parking de ' + (FICHA.n || BNOM[FICHA.t] || '') : '', zona: '', la, lo, url: MAPA_URL + '?ll=' + la + ',' + lo + (k ? '&k=' + k : '')};
 }
 $('fichaSh').onclick = () => {
   const d = datosFicha(); if (!d) return;
-  const gm = `https://www.google.com/maps/search/?api=1&query=${d.la},${d.lo}`;
-  const txt = `${d.n}${d.tipo ? ' (' + d.tipo + ')' : ''}${d.zona ? ' — ' + d.zona : ''}\nCoordenadas: ${(+d.la).toFixed(5)}, ${(+d.lo).toFixed(5)}\nGoogle Maps: ${gm}\nEn el mapa:`;
+  const txt = `${d.n}${d.tipo ? ' (' + d.tipo + ')' : ''} — en CanterMaps`;   // v2.23 (Rafael 21:12/21:15): solo el enlace de CanterMaps, sin coordenadas ni Google Maps
   try { window.GC && GC.compartir('ficha', d.n); } catch (e) {}   // E-102
-  comparte(d.n, txt, d.url);
+  comparte(d.n + ' — en CanterMaps', txt, d.url);
 };
 let ENLACE_HECHO = false;
 function abreDesdeEnlace() {
@@ -1810,9 +1819,24 @@ function abreDesdeEnlace() {
   }
   const m = /^(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)$/.exec(ll.trim());
   if (!m) return;
-  const c = [+m[1], +m[2]]; FICHA_LL = c; selMk.setLatLng(c); if (!map.hasLayer(selMk)) selMk.addTo(map);
-  setTimeout(() => { map.invalidateSize(); map.setView(c, 16); }, 120);
-  estado('Punto compartido: marcado con un círculo rojo.');
+  const c = [+m[1], +m[2]];
+  abreLL(c, String(q.get('k') || '')).then(ok => { if (ok) return;
+    FICHA_LL = c; selMk.setLatLng(c); if (!map.hasLayer(selMk)) selMk.addTo(map);
+    setTimeout(() => { map.invalidateSize(); map.setView(c, 16); }, 120);
+    estado('Punto compartido: marcado con un círculo rojo.'); }).catch(() => {});
+}
+// v2.23: abre la ficha del punto de un enlace ?ll= (el más cercano a < 15 m): tabla de España, agua/servicios (k=x), capas (k=y<capa>) o fuera de España
+// (k=eu o sin k: se baja la celda de 1° del punto aunque esté lejos). Devuelve false si no lo encuentra (entonces, círculo rojo como antes).
+async function abreLL(c, k) {
+  const cerca = (la, lo) => distKm(c[0], c[1], la, lo) < 0.015, mejor = (arr, f) => { let b = null, bd = 1e9; for (const e of arr) { const [la, lo] = f(e); const d = distKm(c[0], c[1], la, lo); if (d < bd) { bd = d; b = e; } } return bd < 0.015 ? b : null; };
+  const ir = (ll, html) => { abreFicha(html, ll, null); setTimeout(() => { map.invalidateSize(); map.setView(ll, Math.max(map.getZoom(), 15)); }, 120); return true; };
+  if (!k) { const p = mejor(P.filter(p => p.la != null && cerca(p.la, p.lo)), p => [p.la, p.lo]); if (p) { fichaDe(p); setTimeout(() => { map.invalidateSize(); map.setView([p.la, p.lo], Math.max(map.getZoom(), 14)); }, 120); return true; } }
+  if (k === 'x') { if (await cargaCapas()) { const x = mejor(X, x => [x.la, x.lo]); if (x) return ir([x.la, x.lo], fichaX(x)); } return false; }
+  if (k[0] === 'y' && k.length > 1) { if ((await Promise.all((k === 'yz' ? ['z', 'k'] : [k.slice(1)]).map(cargaY))).some(Boolean)) { const y = mejor(Y.filter(y => y.y === k.slice(1)), y => [y.la, y.lo]); if (y) return ir([y.la, y.lo], fichaY(y)); } return false; }
+  if (!EUI && !(await euIndice())) return false;
+  const ck = Math.floor(c[0]) + '_' + Math.floor(c[1]);
+  for (const a of [false, true]) { if (!euTiene(ck, a)) continue; await euCarga(ck, a); const e = mejor(EUC[(a ? 'a:' : 'c:') + ck] || [], e => [e.f[0], e.f[1]]); if (e) return ir([e.f[0], e.f[1]], fichaEU(e.f)); }
+  return false;
 }
 
 // ---------- E-114 (v1.88, orden de Rafael 2026-12-03 18:50): LA SELECCIÓN DEL PANEL SE GUARDA EN ESTE NAVEGADOR ----------
