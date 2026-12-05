@@ -1,0 +1,5 @@
+# CanterMaps — ai.txt (https://site.spawning.ai/spawning-ai-txt). No se autoriza el uso de este sitio ni de sus datos,
+# textos o imágenes para entrenar modelos de IA sin permiso escrito. Ver condiciones.html.
+User-Agent: *
+Disallow: /
+Disallow: *

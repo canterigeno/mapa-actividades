@@ -1,4 +1,5 @@
-// CanterMaps v2.18 (2026-12-05, E-114: polideportivos públicos con piscina cubierta de Aragón (censo del Gobierno de Aragón) y Navarra/Pamplona; solo datos).
+// CanterMaps v2.19 (2026-12-05, E-114 encargos 16:20/16:30/17:01: más estadísticas sin datos personales —gcEv— y robots.txt/ai.txt).
+// Antes: CanterMaps v2.18 (2026-12-05, E-114: polideportivos públicos con piscina cubierta de Aragón (censo del Gobierno de Aragón) y Navarra/Pamplona; solo datos).
 // Antes: CanterMaps v2.17 (2026-12-05, E-114: polideportivos públicos con piscina cubierta de Cataluña (censo CEEC de la Generalitat) y piscinas municipales de Vigo; solo datos).
 // Antes: CanterMaps v2.16 (2026-12-05, E-114 ORDEN 09:46: la primera vez y cada FIL_DIAS días se vuelven a mostrar todas las capas, con aviso y «Volver a mis filtros»).
 // Antes: CanterMaps v2.15 (2026-12-05, E-114: polideportivos públicos con piscina cubierta de Euskadi, con teléfono y tarifas oficiales; solo datos).
@@ -358,7 +359,8 @@ function abreFicha(html, ll, p) {   // E-056 v1.93: botón del buzón al final d
   selMk.setLatLng(ll); if (!map.hasLayer(selMk)) selMk.addTo(map);
   pintaParkings(VIS);
 }
-function fichaDe(p) { abreFicha(ficha(p), [p.la, p.lo], p); try { window.GC && GC.ficha(p.id, p.n); } catch (e) {} }   // E-102: cuenta la ficha abierta
+function gcEv(r, t, u) { try { if (window.GC && window.GC.activo && window.GC.evento) window.GC.evento(r, t, u); } catch (e) {} }   // v2.19: estadísticas sin datos personales
+function fichaDe(p) { abreFicha(ficha(p), [p.la, p.lo], p); try { window.GC && GC.ficha(p.id, p.n); } catch (e) {} gcEv('tipo/' + (BNOM[p.t] || p.t), 'Ficha de ' + (BNOM[p.t] || p.t)); }   // E-102: cuenta la ficha abierta; v2.19: y su tipo
 window.verFicha = id => { const p = P.find(x => x.id === id); if (p) fichaDe(p); };
 function cierraFicha() { $('ficha').hidden = true; $('fichaC0').innerHTML = ''; FICHA = null; FICHA_LL = null; selMk.remove(); pintaParkings(VIS); }
 $('fichaX').onclick = cierraFicha;
@@ -833,7 +835,7 @@ function euMarca(f) {
   else if (t === 'h') m = L.marker([la, lo], {icon: icoDu(euX(f)), title: f[3] || EUT[t]});   // v2.10: azul/morada   // v1.95
   else m = L.marker([la, lo], {icon: t === 'c' ? icoAct('K', CUEVA) : t === 'r' || t === 'l' ? icoAct('Q', REFU) : icoAct('B', COL.gris), title: f[3] || EUT[t]});
   if ((t === 'w' || t === 'v' || t === 'h') && valMal(valIdEU(f))) m.setOpacity(.45);   // v2.11: dicen que está cerrado
-  m._eu = f; tq(m, () => { abreFicha(fichaEU(f), [la, lo], null); try { if (window.GC && GC.activo) GC.ficha('eu-' + f[4], f[3] || EUT[t]); } catch (e) {} });
+  m._eu = f; tq(m, () => { abreFicha(fichaEU(f), [la, lo], null); try { if (window.GC && GC.activo) GC.ficha('eu-' + f[4], f[3] || EUT[t]); } catch (e) {} gcEv('tipo/' + (EUT[t] || t), 'Ficha de ' + (EUT[t] || t)); });
   return m;
 }
 // Cada celda va en dos archivos: eu/c/ (actividades, refugios, pernocta, vaciado y esquí) y eu/a/ (agua potable, solo si «💧 Agua» está encendida).
@@ -1064,6 +1066,11 @@ map.on('click', e => { if (!pick) return; pick = false; $('btnPick').classList.r
 $('btnCenX').onclick = () => { CEN = null; if (cenMk) cenMk.remove(); cenMk = null; $('btnCenX').hidden = true; $('cenTxt').textContent = '(sin centro: pulsa «Alrededor de mí» o elige un punto)'; aplicar(); };
 $('side').addEventListener('input', aplicar);
 $('side').addEventListener('change', aplicar);
+$('side').addEventListener('change', ev => { const el = ev.target; if (!el || el.tagName !== 'INPUT' && el.tagName !== 'SELECT') return;   // v2.19: qué filtros se tocan (una vez por visita)
+  const k = el.id || ((el.className || 'f').split(' ')[0] + '-' + el.value); gcEv('filtro/' + k + (el.type === 'checkbox' ? (el.checked ? '-on' : '-off') : ''), 'Filtro', true); });
+map.on('moveend', () => { if (map.getZoom() < 7) return; const c = map.getCenter();   // v2.19: zona mirada en celdas de 5° (no la posición de nadie)
+  gcEv('zona/' + (Math.floor(c.lat / 5) * 5) + '_' + (Math.floor(c.lng / 5) * 5), 'Zona del mapa', true); });
+document.addEventListener('click', ev => { const el = ev.target && ev.target.closest && ev.target.closest('#cafeA,#cafeB,#cafeH,#cafeDA'); if (el) gcEv('cafe/' + el.id, 'Café'); }, true);   // v2.19
 
 // ---------- ubicación ----------
 // E-114 v1.92 (orden 21:47): «📍 Dónde estoy» SOLO centra el mapa y pone el punto azul; NO filtra (antes ponía «Buscar alrededor» a 25 km y,
@@ -1346,6 +1353,7 @@ new MutationObserver(() => { if ($('bres').hidden) map.getContainer().classList.
 function eligeBusca(n) {
   const r = Bsel.res[n]; if (!r) return;
   try { if (window.GC) { if (r.k === 'l') GC.busca('lugar', r.l.m); else if (r.k === 'p') GC.busca(BNOM[P[r.i].t] || P[r.i].t, P[r.i].n); else if (r.k === 'y') GC.busca('capa', Y[r.j].n); else if (r.k === 'e') GC.busca('europa', r.r[0]); else if (r.k === 'ye') GC.busca('capa', r.r[0]); else GC.busca('agua-servicios', X[r.j].n); } } catch (e) {}   // E-102: lo elegido, no lo escrito
+  try { const qb = fold($('bq').value || '').replace(/[^a-z0-9 ]+/g, ' ').trim().slice(0, 40); if (qb) gcEv('buscado/' + qb, 'Texto buscado'); } catch (e) {}   // v2.19: el texto escrito, recortado
   $('bres').hidden = true; $('bq').blur();
   if ($('app').classList.contains('m-filtros')) ponModo('normal', false);
   if (r.k === 'l') { $('bq').value = r.l.m; $('bx').hidden = false; cierraFicha(); setTimeout(() => { map.invalidateSize(); ponCentro([r.l.la, r.l.lo], 'alrededor de ' + r.l.m); }, 60); return; }
@@ -1379,7 +1387,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v2.18';
+const APP_V = 'v2.19';
 function avisoVersion(v) { if (v && v !== APP_V) { $('actuV').textContent = v; $('actuB').hidden = false; } }
 $('actuBb').onclick = () => { $('actuB').hidden = true; location.reload(); };
 $('actuBx').onclick = () => { $('actuB').hidden = true; };
@@ -1546,12 +1554,13 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v2.18', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v2.19', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
   const y = PROPS[PROPS.length - 1];
   if (x.tipo === 'buzon') { estado(y.enviada ? '✅ Mensaje enviado. ¡Gracias!' + (x.correo ? ' Te contestaremos a tu correo.' : '') : '📴 Sin conexión: el mensaje queda guardado y se enviará solo al volver la cobertura.'); pintaMisProps(); return; }
+  gcEv('propuesta/' + x.tipo + (y.enviada ? '' : '-en-cola'), 'Propuesta ' + x.tipo);   // v2.19
   avisoMarca(y.enviada ? '✅ Propuesta enviada. Queda pendiente de revisión; si se aprueba, saldrá en una versión próxima del mapa.' : '📴 Sin conexión: la propuesta queda guardada y se enviará sola al volver la cobertura.');
   $('marcaX').textContent = 'Cerrar';
   if (x.tipo === 'parking') verFicha(x.id_actividad);
@@ -2070,6 +2079,7 @@ function valEnvia() {
     const fue = (el.querySelector('[data-q=fue] .on') || {}).dataset?.v, est = (el.querySelector('[data-q=est] .on') || {}).dataset?.v;
     if (!fue || (fue === 'si' && !est)) return;   // sin contestar: se puede volver a preguntar otro día
     v.rt = v.t;   // contestado: no se repite esta visita
+    gcEv('fuiste/' + fue + (est ? '-' + est : ''), '¿Fuiste? ' + fue);   // v2.19
     if (fue === 'si') items.push({id, k: v.k, n: v.n, la: v.la, lo: v.lo, visto: valDia(v.t), est, com: (el.querySelector('.vcom').value || '').trim().slice(0, 200)});
   });
   valGuarda(V);
@@ -2100,7 +2110,7 @@ if ($('validD')) {
 // v2.10 (ORDEN 2026-12-04 23:52): AVISO DEL CAFÉ al abrir la web, una vez por visita (sessionStorage). No sale si se abre la bienvenida
 // (que ya lleva el botón), encima de otra ventana, al traer datos de la dirección vieja ni a navegadores automáticos (pruebas, robots).
 const CAFE_KEY = 'e056-cafe-visto';
-function abreCafe() { const d = $('cafeD'); if (!d || !/^https:\/\/\S+$/.test(CAFE_URL)) return; d.hidden = false; try { sessionStorage.setItem(CAFE_KEY, '1'); } catch (e) {} setTimeout(() => { try { $('cafeX').focus(); } catch (e) {} }, 30); }
+function abreCafe() { const d = $('cafeD'); if (!d || !/^https:\/\/\S+$/.test(CAFE_URL)) return; d.hidden = false; gcEv('cafe/aviso', 'Aviso del café'); try { sessionStorage.setItem(CAFE_KEY, '1'); } catch (e) {} setTimeout(() => { try { $('cafeX').focus(); } catch (e) {} }, 30); }
 function cierraCafe() { if ($('cafeD')) $('cafeD').hidden = true; }
 if ($('cafeD')) {
   $('cafeX').onclick = cierraCafe;

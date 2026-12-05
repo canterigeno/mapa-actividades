@@ -1,4 +1,6 @@
-// CanterMaps v2.01 (2026-12-04, E-056: cuenta también en cantermaps.com y su traducción).
+// CanterMaps v2.19 (2026-12-05, E-114 encargos de Rafael 16:20/16:30: evento genérico GC.evento(ruta, título, unaVez) para tipo de ficha,
+// filtros, texto buscado (recortado), café, «¿fuiste?», propuestas y zona del mapa en celdas de 5°; «idioma-nav/xx» = idioma del navegador al abrir).
+// Sin datos personales: nada de IP, cuentas ni coordenadas exactas. Antes: CanterMaps v2.01 (2026-12-04, E-056: cuenta también en cantermaps.com y su traducción).
 // Mapa de actividades v1.82 (2026-12-03, E-114: guarda el ÚLTIMO número de visitas leído —solo ese número y la fecha, en este navegador; no sirve para contar ni identifica a nadie— para enseñarlo si goatcounter.com está bloqueado o sin cobertura). Antes v1.56 (2026-11-29, E-113: el número público usa también el contador de la página, porque TOTAL.json de GoatCounter daba 0). Antes v1.55 (2026-11-29, E-112: eventos «guardar/…» —qué dispositivo abre la hoja, instalar, copiar, mandar, ya lo tengo—). Antes v1.54 (2026-11-29, E-110: también cuenta en la versión traducida por Google —canterigeno-github-io.translate.goog— y el evento «idioma/xx» al elegir idioma). Antes v1.53 (2026-11-29, E-109: código de GoatCounter puesto → cuenta de verdad). Antes v1.52 (2026-11-29, E-102): ESTADÍSTICAS DE VISITAS con GoatCounter (goatcounter.com).
 // Sin cookies, sin localStorage para contar, sin datos personales: GoatCounter no guarda la IP (solo un resumen temporal
 // para no contar dos veces) y saca país/región y móvil/PC del navegador. Así no hace falta aviso de cookies (RGPD).
@@ -33,6 +35,11 @@ const GC = (() => {
     guardar(q) { return envia('guardar/' + limpia(q), 'Guardar el mapa: ' + q, true); },
     idioma(tl) { return envia('idioma/' + limpia(tl), tl, true); },
     compartir(que, nombre) { return envia('compartir/' + limpia(que), nombre || que, true); },
+    evento(ruta, titulo, unaVez) {   // v2.19: ruta «grupo/valor»; unaVez = solo la primera vez en esta visita
+      try { const r = String(ruta || '').split('/').map(limpia).filter(Boolean).slice(0, 3).join('/'); if (!r) return false;
+        if (unaVez) { const k = 'gc1_' + r; if (sessionStorage.getItem(k)) return false; sessionStorage.setItem(k, '1'); }
+        return envia(r, titulo || r, true); } catch (e) { return false; }
+    },
     ultimo() { try { const u = JSON.parse(localStorage.getItem('gc_visitas') || 'null'); return u && u.n ? u : null; } catch (e) { return null; } },
     async total() {   // número total de visitas (contador público); null si no hay o sin cobertura
       try {
@@ -51,3 +58,4 @@ const GC = (() => {
 })();
 window.GC = GC;   // app.js lo usa como window.GC (un const de nivel superior no es propiedad de window)
 try { if (document.visibilityState === 'prerender') document.addEventListener('visibilitychange', () => GC.visita(), {once: true}); else GC.visita(); } catch (e) {}
+try { const l = String(navigator.language || '').toLowerCase().slice(0, 5); if (l) GC.evento('idioma-nav/' + l, 'Idioma del navegador: ' + l, true); } catch (e) {}   // v2.19
