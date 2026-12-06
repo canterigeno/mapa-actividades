@@ -1,3 +1,5 @@
+// CanterMaps v2.35 (2026-12-06, E-114 orden de Rafael 08:26 punto B: ESTRELLAS 1–5 en el «¿Fuiste?» al contestar «Sí»; la ficha muestra
+// ★ media (votos) desde 3 votos; un voto por dispositivo y punto, contado al publicar). Antes:
 // CanterMaps v2.34 (2026-12-06, E-114 orden de Rafael 08:43: FILTROS DE CUEVAS —desnivel, desarrollo y pozo más largo desde/hasta; cuerda, agua o
 // sifones, permiso, topografía y travesía sí/no; las «sin dato» salen salvo «Ocultar…»— y esos datos en la ficha). Antes:
 // CanterMaps v2.33 (2026-12-06, E-114 orden de Rafael 08:26: «¿Fuiste?» a las 48 h de mirar el punto, respuestas Sí / No fui / Todavía no,
@@ -1483,7 +1485,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v2.34';
+const APP_V = 'v2.35';
 function avisoVersion(v) { if (v && v !== APP_V) { $('actuV').textContent = v; $('actuB').hidden = false; } }
 $('actuBb').onclick = () => { $('actuB').hidden = true; location.reload(); };
 $('actuBx').onclick = () => { $('actuB').hidden = true; };
@@ -1650,7 +1652,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v2.34', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v2.35', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
@@ -2187,12 +2189,14 @@ function valMira(id, k, n, tp, la, lo) {
   const ks = Object.keys(V); if (ks.length > 200) ks.sort((a, b) => V[a].t - V[b].t).slice(0, ks.length - 200).forEach(i => delete V[i]);
   valGuarda(V);
 }
+const VAL_MINV = 3;   // v2.35: estrellas visibles desde 3 votos
+function valEstr(v) { return v && Array.isArray(v.st) && v.st[1] >= VAL_MINV ? ' · ★ ' + String(v.st[0]).replace('.', ',') + ' (' + v.st[1] + ')' : ''; }
 function valMal(id) { const v = VAL[id]; return !!(v && v.e === 'cerrado'); }
 function valFila(id) {
   const v = VAL[id]; if (!v) return null;
   const ET = {bien: 'bien', regular: 'regular', cerrado: 'cerrado o no existe', precio: 'precio distinto'};
-  if (v.e === 'cerrado') return ['Usuarios', '⚠ ' + v.c + (v.c === 1 ? ' persona dice' : ' personas dicen') + ' que está cerrado o no existe (último aviso: ' + valFecha(v.u) + ')' + (v.ub ? '; la última vez que alguien lo vio funcionando: ' + valFecha(v.ub) : '') + '.'];
-  return ['Usuarios', '✅ Última confirmación: ' + valFecha(v.u) + ' (' + (ET[v.e] || v.e) + ')' + (v.n > 1 ? ' · ' + v.n + ' confirmaciones' : '') + (v.c ? ' · ' + v.c + ' aviso' + (v.c === 1 ? '' : 's') + ' de cerrado' : '') + (v.p ? ' · ' + v.p + ' dice' + (v.p === 1 ? '' : 'n') + ' que el precio ha cambiado' : '')];
+  if (v.e === 'cerrado') return ['Usuarios', '⚠ ' + v.c + (v.c === 1 ? ' persona dice' : ' personas dicen') + ' que está cerrado o no existe (último aviso: ' + valFecha(v.u) + ')' + (v.ub ? '; la última vez que alguien lo vio funcionando: ' + valFecha(v.ub) : '') + '.' + valEstr(v)];
+  return ['Usuarios', '✅ Última confirmación: ' + valFecha(v.u) + ' (' + (ET[v.e] || v.e) + ')' + (v.n > 1 ? ' · ' + v.n + ' confirmaciones' : '') + (v.c ? ' · ' + v.c + ' aviso' + (v.c === 1 ? '' : 's') + ' de cerrado' : '') + (v.p ? ' · ' + v.p + ' dice' + (v.p === 1 ? '' : 'n') + ' que el precio ha cambiado' : '') + valEstr(v)];
 }
 function valPendientes() {
   const V = valLee(), ahora = Date.now(), N = valNunca();
@@ -2214,6 +2218,7 @@ function valAbre(L) {
   $('validL').innerHTML = L.map(([id, v]) => `<div class="vit" data-id="${esc(id)}"><b>${esc(v.n || v.tp || 'Servicio')}</b><small>${esc(v.tp || '')} · lo miraste el ${esc(valFecha(valDia(v.t)))}${v.ra ? ' · te lo preguntamos otra vez (la última)' : ''}</small>
     <div class="vbt" data-q="fue"><button type="button" data-v="si">Sí</button><button type="button" data-v="no">No fui</button><button type="button" data-v="td">Todavía no</button></div>
     <div class="vest" hidden><small>¿Cómo estaba?</small><div class="vbt" data-q="est"><button type="button" data-v="bien">Bien</button><button type="button" data-v="regular">Regular</button><button type="button" data-v="cerrado">Cerrado o no existe</button><button type="button" data-v="precio">Precio distinto</button></div>
+    <small>¿Qué nota le das? (opcional)</small><div class="vbt vnota" data-q="nota">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-v="${n}" aria-label="${n} de 5">${'★'.repeat(n)}</button>`).join('')}</div>
     <input class="vcom" type="text" maxlength="200" placeholder="Comentario (opcional): precio, horario, estado…" aria-label="Comentario"></div></div>`).join('');
   $('validL').querySelectorAll('.vbt button').forEach(b => b.onclick = () => {
     const g = b.parentNode; g.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
@@ -2234,7 +2239,8 @@ function valEnvia() {
     else if (v.ra) { delete V[id]; valNuncaPon(id); }   // v2.33: ya se repreguntó una vez → nunca más por este punto
     else v.ra = Date.now();   // v2.33: «No fui» / «Todavía no» → una repregunta a los 15 días
     gcEv('fuiste/' + fue + (est ? '-' + est : ''), '¿Fuiste? ' + fue);   // v2.19
-    if (fue === 'si') items.push({id, k: v.k, n: v.n, la: v.la, lo: v.lo, visto: valDia(v.t), est, com: (el.querySelector('.vcom').value || '').trim().slice(0, 200)});
+    const nota = +((el.querySelector('[data-q=nota] .on') || {}).dataset?.v || 0);   // v2.35: estrellas 1–5 (opcional)
+    if (fue === 'si') items.push(Object.assign({id, k: v.k, n: v.n, la: v.la, lo: v.lo, visto: valDia(v.t), est, com: (el.querySelector('.vcom').value || '').trim().slice(0, 200)}, nota >= 1 && nota <= 5 ? {nota} : {}));
   });
   valGuarda(V);
   if (items.length) {
