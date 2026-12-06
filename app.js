@@ -1,3 +1,5 @@
+// CanterMaps v2.34 (2026-12-06, E-114 orden de Rafael 08:43: FILTROS DE CUEVAS —desnivel, desarrollo y pozo más largo desde/hasta; cuerda, agua o
+// sifones, permiso, topografía y travesía sí/no; las «sin dato» salen salvo «Ocultar…»— y esos datos en la ficha). Antes:
 // CanterMaps v2.33 (2026-12-06, E-114 orden de Rafael 08:26: «¿Fuiste?» a las 48 h de mirar el punto, respuestas Sí / No fui / Todavía no,
 // y con «No fui» o «Todavía no» UNA repregunta a los 15 días; después nunca más por ese punto). Antes:
 // CanterMaps v2.32 (2026-12-06, E-114 órdenes de Rafael 08:33/08:34/08:42: burbujas que se separan en cada zoom —radio 40–50 px—,
@@ -114,6 +116,59 @@ $('amax').innerHTML = $('vmax').innerHTML;
 function rapRango() { let d = num($('rdesde').value), h = num($('rhasta').value); if (d != null && d < 0) d = null; if (h != null && h < 0) h = null;
   const mal = d != null && h != null && d > h; const av = $('rAviso'); if (av) av.hidden = !mal; return mal ? [null, null] : [d, h]; }
 function rapOk() { const [d, h] = rapRango(), s = $('rSin').checked; return v => v == null ? !s : (d == null || v >= d) && (h == null || v <= h); }
+
+// ---------- E-114 v2.34 (Rafael 2026-12-06 08:43): FILTROS DE CUEVAS ----------
+// Los datos se sacan de los textos que ya publica cada fuente (catálogos con «Desarrollo 513 m. Profundidad 203 m.», «28 m de recorrido y 3 m
+// de desnivel», «hace falta: cuerdas», «Sifones: 1», «Topografía: …», campo de topografía, restricciones…). Lo que no dice el texto = sin dato.
+// La cuerda se ESTIMA si no lo dice: sima de ≥ 10 m de desnivel → sí; cueva (no sima) de ≤ 5 m de desnivel → no (y la ficha lo avisa).
+const CVN = '(\\d{1,3}(?:\\.\\d{3})+(?!\\d)|\\d+(?:,\\d+)?)';
+const CV_DE = [new RegExp('[Dd]esarrollo\\s*:?\\s*' + CVN + '\\s*m\\b'), new RegExp(CVN + '\\s*m de recorrido')];
+const CV_PR = [new RegExp('(?:[Pp]rofundidad|[Dd]esnivel)\\s*:?\\s*' + CVN + '\\s*m\\b'), new RegExp(CVN + '\\s*m de desnivel')];
+const CV_MIX = /Desnivel:\s*\+(\d+)\s*\/\s*[−-]\s*(\d+)\s*m/, CV_PZ = /\b(?:pozos?|puits|shaft|pitch|pozzo)\s(?:de\s|of\s|di\s)?(\d{1,3})\s?m\b/gi;
+const CV_CU = /hace falta: [^.]*cuerda|técnica vertical|\bSRT\b|con cuerda|\bcuerdas?\b/i, CV_AG = /sif[oó]n|sifones|\blagos?\b|\bsump|siphon|inundable|se inunda|neopreno|río subterráneo/i;
+const CV_PE = /permiso|autorizaci|cerrad[ao]|\breja\b|cancela|prohibid|restringid|CUEVA CATALOGADA|espacio protegido/i, CV_TV = /traves[ií]a|travers[eé]e|through[- ]trip|travessa|traversata/i;
+const CV_TO = /Topografía: (?:sí|[A-ZÁÉÍÓÚ])|con topografía/, CV_TON = /[Ss]in topografía/, CV_BOIL = /comprobar acceso y si está protegida(?: o cerrada)?/gi;
+const CV_SIMA = /^(?:Sima|Avenc|Torca|Gouffre|Aven|Abisso|Pozzo|Pozo|Jaskinia|Propast|Schacht)\b/i;
+function cvNum(s) { return s == null ? null : +String(s).replace(/\.(?=\d{3}(?!\d))/g, '').replace(',', '.'); }
+function cvSaca(txt, nom, topo, restr, de0, pr0) {
+  txt = String(txt || '').replace(CV_BOIL, ''); const o = {}; let m;
+  for (const r of CV_DE) if ((m = r.exec(txt))) { o.de = cvNum(m[1]); break; }
+  if ((m = CV_MIX.exec(txt))) o.pr = +m[1] + +m[2]; else for (const r of CV_PR) if ((m = r.exec(txt))) { o.pr = cvNum(m[1]); break; }
+  if (o.de == null && de0 > 0) o.de = +de0; if (o.pr == null && pr0 > 0) o.pr = +pr0;
+  const pz = [...txt.matchAll(CV_PZ)].map(x => +x[1]).filter(x => x >= 3 && x <= 700); if (pz.length) o.pz = Math.max(...pz);
+  const sima = CV_SIMA.test(nom || '') || /^Sima\b/.test(txt);
+  if (CV_CU.test(txt) || (o.pz || 0) >= 4) o.cu = 1;
+  else if (sima && (o.pr || 0) >= 10) { o.cu = 1; o.ce = 1; }
+  else if (o.pr != null && o.pr <= 5 && !sima) { o.cu = 0; o.ce = 1; }
+  if (CV_AG.test(txt)) o.ag = 1;
+  if (restr || CV_PE.test(txt)) o.pe = 1;
+  if (topo || CV_TO.test(txt)) o.to = 1; else if (CV_TON.test(txt)) o.to = 0;
+  if (CV_TV.test(txt + ' ' + (nom || ''))) o.tv = 1;
+  return o;
+}
+function cvP(p) { return p.cv || (p.cv = cvSaca([p.de, p.nd, ...p.acc.map(x => x.t)].join(' '), p.n, p.topo.length, p.restr)); }
+const CVW = new WeakMap();
+function cvF(f) { let c = CVW.get(f); if (!c) { c = cvSaca(f[13], f[3], 0, '', f[11], f[12]); CVW.set(f, c); } return c; }
+function cvRango(a, b) { let d = num($(a).value), h = num($(b).value); if (d != null && d < 0) d = null; if (h != null && h < 0) h = null; return d != null && h != null && d > h ? null : [d, h]; }
+function cvFiltro() {
+  let mal = false;
+  const R = [['de', 'cde'], ['pr', 'cpr'], ['pz', 'cpz']].map(([k, id]) => { const r = cvRango(id + 'D', id + 'H'); if (!r) mal = true;
+    return {k, d: r ? r[0] : null, h: r ? r[1] : null, s: $(id + 'S').checked}; }).filter(x => x.d != null || x.h != null || x.s);
+  const B = [['cu', 'ccu'], ['ag', 'cag'], ['pe', 'cpe'], ['to', 'cto'], ['tv', 'ctv']].map(([k, id]) => ({k, v: $(id).value, s: $(id + 'S').checked})).filter(x => x.v || x.s);
+  if ($('cvAviso')) $('cvAviso').hidden = !mal;
+  const ok = c => { for (const x of R) { const v = c[x.k]; if (v == null) { if (x.s) return false; continue; } if ((x.d != null && v < x.d) || (x.h != null && v > x.h)) return false; }
+    for (const x of B) { const v = c[x.k]; if (v == null) { if (x.s) return false; continue; } if (x.v && (x.v === 's') !== (v === 1)) return false; } return true; };
+  return {activo: R.length + B.length > 0, ok, sig: R.map(x => [x.k, x.d, x.h, x.s]).concat(B.map(x => [x.k, x.v, x.s])).join(';')};
+}
+function cvTexto(c, conMedidas) {
+  const m = v => v.toLocaleString('es-ES') + ' m', t = [];
+  if (conMedidas && c.de != null) t.push('desarrollo ' + m(c.de)); if (conMedidas && c.pr != null) t.push('desnivel ' + m(c.pr));
+  if (c.pz != null) t.push('pozo más largo ' + m(c.pz));
+  if (c.cu != null) t.push((c.cu ? 'necesita cuerda' : 'sin cuerda (horizontal)') + (c.ce ? ' (estimado por el desnivel)' : ''));
+  if (c.ag) t.push('agua o sifones'); if (c.pe) t.push('permiso o restricciones de acceso: mira la ficha de la fuente');
+  if (c.to === 1) t.push('con topografía'); else if (c.to === 0) t.push('sin topografía en la fuente'); if (c.tv) t.push('travesía');
+  return t.length ? t.join(' · ') : '';
+}
 
 // ---------- mapa ----------
 const map = L.map('map', {preferCanvas: true}).setView([40.6, -2.5], 6);
@@ -275,6 +330,7 @@ function ficha(p) {
     p.t === 'b' ? ['Compromiso / dificultad', p.lv] : null,
     p.t === 'b' && (p.V != null || p.A != null) ? ['Graduación', `V${p.V ?? '?'} A${p.A ?? '?'} ${p.C}`] : null,
     p.t === 'b' ? ['Rápel máx.', p.rm != null ? p.rm + ' m' : 'sin dato'] : null,   // v2.26 (Rafael 23:05)
+    p.t === 'c' && cvTexto(cvP(p), true) ? ['Datos de la cueva', cvTexto(cvP(p), true) + ' (según ' + (p.fu || 'la fuente').split(/[(·,]/)[0].trim() + ')'] : null,   // v2.34
     p.t === 'f' ? ['K', p.K || 'sin dato'] : null,
     min(p.ta) ? ['Aproximación', min(p.ta)] : null, min(p.td) ? [p.t === 'b' ? 'Descenso' : 'Actividad', min(p.td)] : null, min(p.tr) ? ['Retorno', min(p.tr)] : null,
     p.comb ? ['Combinación de coches', p.comb] : null, p.restr ? ['Restricciones', p.restr] : null,
@@ -897,8 +953,9 @@ function euFiltro() {
       case 'v': return CAP.has('s') && XKs.has('v') && XG.has(x); case 'w': return CAP.has('a') && XKs.has('f');
       case 'h': return CAP.has('h') && XKs.has('h') && XG.has(x);   // v1.95: duchas (mismas casillas que las de España)
       case 'e': return CY.has('m') && YG.has('e'); } return false; };
-  const sig = [...T, '|', ...PT, ...PG, ...RE, ...CAP, ...XKs, ...XG, ...CY, ...YG, ...Ks, ...LVs, inc, bSin, $('soloTopo').checked, $('sinComb').checked, $('soloDep').checked, $('rSin').checked].join(',');   // v2.26
-  return {cls, sig};
+  const cv = cvFiltro();   // v2.34: filtros de cuevas (fila a fila, al acercar)
+  const sig = [...T, '|', ...PT, ...PG, ...RE, ...CAP, ...XKs, ...XG, ...CY, ...YG, ...Ks, ...LVs, inc, bSin, $('soloTopo').checked, $('sinComb').checked, $('soloDep').checked, $('rSin').checked, cv.sig].join(',');   // v2.26 / v2.34
+  return {cls, sig, cv};
 }
 const euClase = f => { const t = f[2]; if (t === 'c' && euND(f)) return 'cn';   // v2.22: cueva sin interés deportivo conocido
   return t === 'f' ? 'f' + (euK(f[14]).slice(1) || '?') : 'kavh'.includes(t) ? t + euPago(f) : t; };
@@ -908,7 +965,7 @@ async function aplicaEU() {
   const GC = GS && GEO.L ? geoCeldas() : null;   // E-114 v1.79: con país / región / municipio, solo sus celdas de 1°
   if (!EUI && !(await euIndice())) { if (n0) n0.textContent = '🇪🇺 Fuera de España: sin cobertura y sin copia guardada.'; return; }
   const F = euFiltro(), q = $('q').value.trim().toLowerCase(), z = map.getZoom(), b = map.getBounds(), R = num($('rad').value);
-  const pasaF = f => { if (!F.cls(euClase(f))) return false; if (q && !((f[3] || '') + ' ' + EUT[f[2]]).toLowerCase().includes(q)) return false;
+  const pasaF = f => { if (!F.cls(euClase(f))) return false; if (f[2] === 'c' && F.cv.activo && !F.cv.ok(cvF(f))) return false; if (q && !((f[3] || '') + ' ' + EUT[f[2]]).toLowerCase().includes(q)) return false;
     if (CEN && R != null && distKm(CEN.lat, CEN.lng, f[0], f[1]) > R) return false; return true; };
   if (GC && GC.size <= GEO_MAXC) {   // E-114 v1.79: región, municipio o país pequeño: se bajan sus celdas y se pintan sus puntos a cualquier zoom
     const AG = euAgua(), ks = [...GC].filter(k => EUI.celdas[k]).flatMap(k => AG ? ['c:' + k, 'a:' + k] : ['c:' + k]);
@@ -985,6 +1042,7 @@ function fichaEU(f) {
   const PZ = euPz(f), pg = {g: 'Gratis (según OSM)', p: 'De pago'}[f[7]] || (PZ && {g: 'Gratis (según OSM)', p: 'De pago'}[PZ.f]) || (t === 'k' || t === 'a' || t === 'v' ? 'Sin dato' : null), K = t === 'f' ? euK(gr) : '';
   const R = [['Tipo', EUT[t]], t === 'f' ? ['K', K ? K + (gr && gr !== K.slice(1) ? ' (' + gr + ')' : '') : (gr || 'sin dato')] : gr ? ['Grado', gr] : null,
     lon ? ['Desarrollo', lon.toLocaleString('es-ES') + ' m'] : null, prof ? ['Profundidad', prof.toLocaleString('es-ES') + ' m'] : null,
+    t === 'c' && cvTexto(cvF(f), !lon && !prof) ? ['Datos de la cueva', cvTexto(cvF(f), !lon && !prof) + ' (según el texto de la fuente)'] : null,   // v2.34
     ele != null ? ['Altitud', ele + ' m'] : null, cap != null ? ['Plazas', cap] : null, pg ? ['Pago', pg] : null, ref ? ['Catálogo', ref] : null,
     PZ && PZ.p ? ['Precio', PZ.p] : null, PZ && PZ.d ? ['Ducha', PZ.d] : null, PZ && PZ.t ? ['Aseos', PZ.t] : null, PZ && PZ.w ? ['Agua potable', PZ.w] : null,
     PZ && PZ.e ? ['Electricidad', PZ.e] : null, PZ && PZ.v ? ['Vaciado', PZ.v] : null, PZ && PZ.h ? ['Horario', PZ.h] : null, (t === 'w' || t === 'v') ? valFila(valIdEU(f)) : null,   // v1.95
@@ -1027,7 +1085,7 @@ const vals = c => new Set([...document.querySelectorAll('.' + c + ':checked')].m
 function aplicar() {
   selGuarda();   // E-114 v1.88
   const T = vals('t'), LVs = vals('lv'), Ks = vals('k'), PT = vals('pt'), PG = vals('pg'), q = $('q').value.trim().toLowerCase();
-  const vmax = num($('vmax').value), amax = num($('amax').value), ret = num($('ret').value), apx = num($('apx').value), dsc = num($('dsc').value), okR = rapOk();
+  const vmax = num($('vmax').value), amax = num($('amax').value), ret = num($('ret').value), apx = num($('apx').value), dsc = num($('dsc').value), okR = rapOk(), CVF = cvFiltro();
   const sinComb = $('sinComb').checked, inc = $('incSin').checked, CC = $('cc').value, PR = $('pr').value;
   const okMax = (v, m) => m == null || (v == null ? inc : v <= m);
   const okRet = (v, m) => m == null || (v == null ? inc : m === 0 ? v === 0 : v < m);
@@ -1041,6 +1099,7 @@ function aplicar() {
     if (p.t === 'p' && (!PT.has(p.pt) || !PG.has(p.pg))) return;
     if (p.t === 'r' && !vals('re').has(p.ek)) return;
     if (p.t === 'c' && $('soloTopo').checked && !p.topo.length) return;
+    if (p.t === 'c' && CVF.activo && !CVF.ok(cvP(p))) return;   // v2.34: filtros de cuevas
     if (p.si && !$('sinInfo').checked) return;
     if (p.nd && $('soloDep').checked) return;   // v1.97: «Solo interés deportivo»   // E-114a: cuevas sin información, ocultas por defecto
     if (q && !(p.n + ' ' + p.z + ' ' + p.pr + ' ' + p.cc).toLowerCase().includes(q)) return;
@@ -1424,7 +1483,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v2.33';
+const APP_V = 'v2.34';
 function avisoVersion(v) { if (v && v !== APP_V) { $('actuV').textContent = v; $('actuB').hidden = false; } }
 $('actuBb').onclick = () => { $('actuB').hidden = true; location.reload(); };
 $('actuBx').onclick = () => { $('actuB').hidden = true; };
@@ -1591,7 +1650,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v2.33', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v2.34', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
