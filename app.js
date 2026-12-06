@@ -1,3 +1,5 @@
+// CanterMaps v2.32 (2026-12-06, E-114 órdenes de Rafael 08:33/08:34/08:42: burbujas que se separan en cada zoom —radio 40–50 px—,
+// primera visita y cada 30 días el mapa abre con el MUNDO entero —si no, la última vista—, y rápel máximo «desde/hasta» a mano). Antes:
 // CanterMaps v2.31 (2026-12-06, E-114 revisión del panel por Rafael 08:54/08:55: panel /admin arreglado —CSP, buzón aprobable, aviso de estadísticas,
 // usuario vacío— y el mapa aplica los parkings aprobados). Antes:
 // CanterMaps v2.30 (2026-12-06, E-114: piscinas públicas de la provincia de Badajoz (Diputación); solo datos).
@@ -105,8 +107,11 @@ $('lv').innerHTML = LV.map(l => `<label><input type="checkbox" class="lv" value=
 $('kk').innerHTML = KS.map(k => `<label><input type="checkbox" class="k" value="${k}" checked><span class="dot" style="background:${COL[KC[k]]}"></span>${k || 'sin K'}</label>`).join('');
 $('vmax').innerHTML = '<option value="">Cualquiera</option>' + [1,2,3,4,5,6,7].map(v => `<option>${v}</option>`).join('');
 $('amax').innerHTML = $('vmax').innerHTML;
-$('rmax').innerHTML = '<option value="">Sin límite</option>' + Array.from({length: 20}, (_, i) => `<option value="${(i + 1) * 10}">${(i + 1) * 10} m</option>`).join('');   // v2.26
-function rapOk() { const m = num($('rmax').value), s = $('rSin').checked; return v => v == null ? !s : m == null || v <= m; }   // v2.26: sin dato = se ve salvo «Ocultar…»
+// v2.32 (Rafael 2026-12-06 08:40–08:41): rápel máximo como RANGO escrito a mano «desde __ m» «hasta __ m» (sustituye al desplegable de la v2.26).
+// Vacías = sin límite; si «desde» > «hasta» se avisa y no se filtra por rápel; los barrancos sin dato salen salvo «Ocultar…».
+function rapRango() { let d = num($('rdesde').value), h = num($('rhasta').value); if (d != null && d < 0) d = null; if (h != null && h < 0) h = null;
+  const mal = d != null && h != null && d > h; const av = $('rAviso'); if (av) av.hidden = !mal; return mal ? [null, null] : [d, h]; }
+function rapOk() { const [d, h] = rapRango(), s = $('rSin').checked; return v => v == null ? !s : (d == null || v >= d) && (h == null || v <= h); }
 
 // ---------- mapa ----------
 const map = L.map('map', {preferCanvas: true}).setView([40.6, -2.5], 6);
@@ -126,7 +131,10 @@ async function eligeBase() {
   else if (!sinRed && map.hasLayer(base) && !base._elegidaAMano) { map.removeLayer(base); map.addLayer(osm); }
 }
 map.on('baselayerchange', e => { if (base) base._elegidaAMano = (e.layer === base); });
-const cl = L.markerClusterGroup({chunkedLoading: true, disableClusteringAtZoom: 12});
+// v2.32 (Rafael 2026-12-06 08:32): burbujas por distancia EN PANTALLA con radio pequeño, recalculado en cada zoom (markercluster lo hace por
+// nivel): se van partiendo en cada paso; en zoom alto (≥ 12 actividades, ≥ 14 servicios) nunca hay burbujas. Igual en España y fuera.
+const RADIO_BUR = z => z <= 4 ? 50 : z <= 8 ? 45 : 40;
+const cl = L.markerClusterGroup({chunkedLoading: true, disableClusteringAtZoom: 12, maxClusterRadius: RADIO_BUR});
 map.addLayer(cl);
 
 let P = [];  // puntos normalizados
@@ -412,7 +420,7 @@ const XK = {f: {n: 'Fuente de agua potable', c: '#1e88e5', r: 5}, g: {n: 'Grifo'
 const DU_AZ = '#1565c0';   // v2.10: ducha AZUL = consta que se puede usar (la morada XK.h.c = sin constancia)
 const FLN = {A: 'agua', G: 'aguas grises', N: 'WC químico / aguas negras', E: 'electricidad', C: 'solo clientes', T: 'de temporada', P: 'potable según OSM'};
 let X = [], XMK = [], XCARGA = null, XSIG = '';
-const clX = cls => L.markerClusterGroup({chunkedLoading: true, disableClusteringAtZoom: 15, maxClusterRadius: 50, showCoverageOnHover: false,
+const clX = cls => L.markerClusterGroup({chunkedLoading: true, disableClusteringAtZoom: 14, maxClusterRadius: RADIO_BUR, showCoverageOnHover: false,
   iconCreateFunction: c => { const n = c.getChildCount(); return L.divIcon({html: `<div><span>${n >= 10000 ? Math.round(n / 1000) + 'k' : n}</span></div>`, className: 'marker-cluster ' + cls, iconSize: L.point(36, 36)}); }});
 const clA = clX('clag'), clS = clX('clsv'), clH = clX('clsh'); map.addLayer(clA); map.addLayer(clS); map.addLayer(clH);   // E-114 v1.84: clH duchas
 const xCap = k => k === 'v' ? 's' : k === 'h' ? 'h' : 'a';   // casilla de Tipo que enciende cada clase (v1.84)
@@ -787,7 +795,7 @@ function aplicarY(CC, PR, q, R, cerca) {
     if ((y.y === 'm' || y.y === 'n') && y.gg && y.gg.length > 1) { const k = yKind(y, YG), mk = YMK[j]; if (mk && mk._k !== k) { mk._k = k; mk.setIcon(icoAct(k, YCOL[y.c])); } }   // v1.89
     (y.y === 'm' || y.y === 'n' ? onM : y.y === 'b' ? onB : y.y === 'z' ? onZ : onR).push(YMK[j]);
   });
-  const sig = [[...YS], [...YG], sinDup, geoSig(), q, CEN ? [CEN.lat, CEN.lng, R] : '', Y.length, OCB, [...LVs], bf, inc, sinComb, zSin, $('rmax').value, $('rSin').checked].join('|');   // v2.26
+  const sig = [[...YS], [...YG], sinDup, geoSig(), q, CEN ? [CEN.lat, CEN.lng, R] : '', Y.length, OCB, [...LVs], bf, inc, sinComb, zSin, $('rdesde').value, $('rhasta').value, $('rSin').checked].join('|');   // v2.26 / v2.32 rango
   if (sig !== YSIG) { YSIG = sig; clM.clearLayers(); clM.addLayers(onM); clR.clearLayers(); clR.addLayers(onR); clB.clearLayers(); clB.addLayers(onB); clZ.clearLayers(); clZ.addLayers(onZ); }
   const t = (YS.has('m') ? (Y.some(y => y.y === 'm') ? ` · ⛰ ${onM.length.toLocaleString('es-ES')} de montaña` : ' · cargando montaña…') : '') +
     (YS.has('r') ? (Y.some(y => y.y === 'r') ? ` · 🛖 ${onR.length.toLocaleString('es-ES')} refugios libres` : ' · cargando refugios…') : '') +
@@ -819,12 +827,12 @@ const euPago = f => f[7] === 'g' ? 'g' : f[7] === 'p' ? 'p' : '?';
 const euCal = f => calidad({de: String(f[13] || '') + ' ' + String(f[3] || ''), pn: '', pg: euPago(f)});   // misma calidad que en España
 const euRE = t => t === 'l' ? 'l' : 'g';
 // Grupos como los de España: actividades (mismo estilo que España), agua y vaciado (mismo estilo que sus capas); burbujas de lejos.
-const clEU = L.markerClusterGroup({chunkedLoading: true, disableClusteringAtZoom: 12}), clEUa = clX('clag'), clEUs = clX('clsv'), clEUh = clX('clsh');   // v1.95: clEUh duchas
+const clEU = L.markerClusterGroup({chunkedLoading: true, disableClusteringAtZoom: 12, maxClusterRadius: RADIO_BUR}), clEUa = clX('clag'), clEUs = clX('clsv'), clEUh = clX('clsh');   // v1.95: clEUh duchas
 const sumaN = c => c.getAllChildMarkers().reduce((s, m) => s + (m.options.n || 1), 0);
 const icoGrupo = (n, cls) => { const t = n >= 10000 ? Math.round(n / 1000) + 'k' : n >= 1000 ? (n / 1000).toFixed(1).replace('.', ',') + 'k' : n;
   return L.divIcon({html: `<div><span>${t}</span></div>`, className: 'marker-cluster ' + cls, iconSize: L.point(40, 40)}); };
 const clsN = n => n < 10 ? 'marker-cluster-small' : n < 100 ? 'marker-cluster-medium' : 'marker-cluster-large';
-const burX = cls => L.markerClusterGroup({maxClusterRadius: 70, showCoverageOnHover: false, chunkedLoading: true,
+const burX = cls => L.markerClusterGroup({maxClusterRadius: RADIO_BUR, showCoverageOnHover: false, chunkedLoading: true,
   iconCreateFunction: c => { const n = sumaN(c); return icoGrupo(n, cls || clsN(n)); }});
 const bur = burX(), burA = burX('clag'), burS = burX('clsv'), burH = burX('clsh');
 [clEU, clEUa, clEUs, clEUh, bur, burA, burS, burH].forEach(g => map.addLayer(g));
@@ -1414,7 +1422,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v2.31';
+const APP_V = 'v2.32';
 function avisoVersion(v) { if (v && v !== APP_V) { $('actuV').textContent = v; $('actuB').hidden = false; } }
 $('actuBb').onclick = () => { $('actuB').hidden = true; location.reload(); };
 $('actuBx').onclick = () => { $('actuB').hidden = true; };
@@ -1581,7 +1589,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v2.31', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v2.32', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
@@ -1877,6 +1885,7 @@ if ($('leyIco2')) $('leyIco2').innerHTML = [['B', COL.azul, 'barranco (descensor
 if ($('leyIco')) $('leyIco').innerHTML = [['s', 'escalada (mosquetón)'], ['e', 'esquí de travesía'], ['r', 'raquetas'], ['a', 'alpinismo (crampón)'], ['c', 'crestas'], ['h', 'hielo y mixto'], ['f', 'vía ferrata (escalera)']]
   .map(([k, t]) => '<span style="white-space:nowrap">' + actSvg(k, '#2f6fd0', 16) + ' ' + t + '</span>').join(' · ');
 function selMigra(c) {   // selección guardada por la v1.88 (casillas internas) → casillas de actividad
+  if (c && '#rmax' in c && !('#rhasta' in c)) { c['#rhasta'] = c['#rmax'] || ''; delete c['#rmax']; }   // v2.32: «Rápel máx. hasta» de la v2.26 → «hasta»
   if (!c || 'act:s' in c || !('cy:m' in c || 'cy:z' in c)) return;
   const m = !!c['cy:m']; c['act:s'] = c['cy:z'] || (m && c['ym:s'] !== 0) ? 1 : 0;
   ['e', 'r', 'a'].forEach(g => { c['act:' + g] = m && c['ym:' + g] !== 0 ? 1 : 0; });
@@ -1884,7 +1893,7 @@ function selMigra(c) {   // selección guardada por la v1.88 (casillas internas)
 var SEL_LISTO = false, SEL_FUERA = false;
 const SEL_K = 'e114-seleccion-v1';
 function selClave(e) { return e.id ? '#' + e.id : (e.className.split(' ')[0] || '?') + ':' + e.value; }
-function selCampos() { return [...document.querySelectorAll('#side input[type=checkbox], #side select')].filter(e => !['cc', 'pr', 'mu', 'rad'].includes(e.id) && !e.closest('#yInt')); }
+function selCampos() { return [...document.querySelectorAll('#side input[type=checkbox], #side select, #side input.rnum')].filter(e => !['cc', 'pr', 'mu', 'rad'].includes(e.id) && !e.closest('#yInt')); }
 function selLee() { try { return JSON.parse(localStorage.getItem(SEL_K) || 'null'); } catch (e) { return null; } }
 function selGeoNombres() {   // {p: ISO, r: región, m: municipio} o null; sin lugares-admin.json todavía, lo que hubiera guardado
   const L0 = GEO.L; if (!L0) { const v = selLee(); return (v && v.g) || null; }
@@ -1905,6 +1914,7 @@ function selRestaura() {   // una vez, con los datos ya cargados y antes del pri
   if (v && v.c) selCampos().forEach(e => { const k = selClave(e); if (!(k in v.c)) return;
     if (e.type === 'checkbox') { const on = !!v.c[k]; if (e.checked === on) return; e.checked = on;
       if (e.classList.contains('cap') || e.classList.contains('cy') || e.classList.contains('act')) e.dispatchEvent(new Event('change')); }   // sin burbuja: solo baja la capa; aplicar() va después
+    else if (!e.options) { if (typeof v.c[k] === 'string' && /^\d{0,3}$/.test(v.c[k])) e.value = v.c[k]; }   // v2.32: rápel desde/hasta
     else if ([...e.options].some(o => o.value === v.c[k])) e.value = v.c[k]; });
   if (FIL_TOCA) filActiva();   // v2.16
   SEL_LISTO = true; try { estadoGratis(); } catch (e) {}
@@ -1919,7 +1929,7 @@ function selGeoIni() {   // país/provincia/municipio guardados, en cuanto está
       if (g.m != null) { const im = L0.municipios.findIndex(m => m[0] === ir && m[1] === g.m && m[2]); if (im >= 0) $('mu').value = String(im); } } }
   geoLee();
   let enl = false; try { const q = new URLSearchParams(location.search); enl = !!(q.get('id') || q.get('ll')); } catch (e) {}
-  if (!enl) geoEncuadra();
+  if (!enl && VMAP_INI !== 'mundo' && VMAP_INI !== 'ultima') geoEncuadra();   // v2.32
   if (P.length) aplicar();
 }
 if ($('selReset')) $('selReset').onclick = () => { SEL_FUERA = true; try { localStorage.removeItem(SEL_K); } catch (e) {} location.reload(); };
@@ -1949,6 +1959,26 @@ let FIL_TOCA = 0;   // 0 nada · 1 primera vez (sin aviso) · 2 reinicio con avi
     }
   } catch (e) { FIL_TOCA = 0; }
 })();
+// ---------- E-114 v2.32 (ORDEN de Rafael 2026-12-06 08:32): VISTA AL ABRIR ----------
+// Primera visita y cada vez que se reactivan todos los filtros (FIL_TOCA): el MUNDO entero, para ver todo lo registrado en burbujas.
+// Las demás visitas: la última vista de este dispositivo (e114-vista-mapa). Con enlace compartido (?id / ?ll) manda el enlace.
+// Las pruebas pueden forzarlo con ?vista=mundo (los robots no tienen FIL_TOCA).
+const VMAP_K = 'e114-vista-mapa';
+let VMAP_INI = '';   // 'mundo' | 'ultima' | 'enlace' | '' (la de fábrica: España)
+function vistaMundo() { map.fitBounds([[-50, -165], [70, 165]], {animate: false}); }
+(() => {
+  let q = null; try { q = new URLSearchParams(location.search); } catch (e) {}
+  if (q && (q.get('id') || q.get('ll'))) { VMAP_INI = 'enlace'; return; }
+  if (FIL_TOCA || (q && q.get('vista') === 'mundo')) { VMAP_INI = 'mundo'; vistaMundo(); return; }
+  let v = null; try { v = JSON.parse(localStorage.getItem(VMAP_K) || 'null'); } catch (e) {}
+  if (v && isFinite(v.la) && isFinite(v.lo) && isFinite(v.z) && Math.abs(v.la) <= 85) { VMAP_INI = 'ultima'; map.setView([v.la, Math.max(-180, Math.min(180, v.lo))], Math.max(1, Math.min(18, v.z)), {animate: false}); }
+})();
+// Lo que encuadra un enlace compartido NO se guarda como «última vista» hasta que la persona mueva el mapa ella misma (orden v2.25:
+// al recargar no se vuelve al punto del enlace).
+let VMAP_MIA = VMAP_INI !== 'enlace';
+['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(ev => map.getContainer().addEventListener(ev, () => { VMAP_MIA = true; }, {passive: true}));
+{ let tv = null; map.on('moveend', () => { if (!VMAP_MIA) return; clearTimeout(tv); tv = setTimeout(() => { const c = map.getCenter();
+    try { localStorage.setItem(VMAP_K, JSON.stringify({la: +c.lat.toFixed(5), lo: +c.lng.toFixed(5), z: map.getZoom()})); } catch (e) {} }, 400); }); }
 function filHoy() { try { return localStorage.getItem(FIL_AVISO) === valDia(Date.now()); } catch (e) { return false; } }
 function filActiva() {   // dentro de selRestaura, antes del primer aplicar()
   selCampos().filter(e => e.type === 'checkbox' && e.matches(FIL_CAPAS) && !e.checked).forEach(e => {
