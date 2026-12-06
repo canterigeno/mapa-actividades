@@ -1,0 +1,75 @@
+// CanterMaps — «AVISAR DE UN FALLO» (E-114, encargo de Rafael 2026-12-05 23:55; piloto 1 Claude Code E-119, v2.27).
+// Se carga en <head>, justo después de csp.js, para apuntar desde el principio los últimos errores internos (solo el mensaje y dónde; nada personal).
+// Botón en el aviso del café y siempre en el menú. Formulario: «¿Qué ha pasado?» (obligatorio), captura opcional, correo opcional (solo si quieren
+// respuesta). Se adjuntan solos: versión, dispositivo/navegador (userAgent y pantalla), lo que había abierto (ficha o pantalla) y los últimos errores.
+// Va al MISMO Apps Script de las ediciones (acción «fallo», con la misma protección: trampa, tiempo mínimo, límite por dispositivo y día) y se ve
+// en el panel privado, pestaña «Fallos». Si el servidor aún no sabe recibir fallos (ping v < 2), el botón NO sale. Sin Telegram.
+(() => {
+const ERRS = [];
+const apunta = (m, d) => { try { ERRS.push({t: new Date().toTimeString().slice(0, 8), m: String(m || '').slice(0, 200), d: String(d || '').replace(/^https?:\/\/[^/]+/, '').slice(0, 120)}); if (ERRS.length > 8) ERRS.shift(); } catch (e) {} };
+addEventListener('error', e => apunta(e.message || (e.target && e.target.tagName ? 'no carga ' + e.target.tagName.toLowerCase() : 'error'), (e.filename ? e.filename + ':' + e.lineno : (e.target && (e.target.src || e.target.href)) || '')), true);
+addEventListener('unhandledrejection', e => apunta('promesa: ' + ((e.reason && (e.reason.message || e.reason)) || ''), ''));
+const $f = id => document.getElementById(id);
+let LISTO = false, ABIERTO = 0, ENVIANDO = false;
+function srv() { try { return (window.CM_EDICION && CM_EDICION.srv) || ''; } catch (e) { return ''; } }
+function disp() { try { return typeof dispositivo === 'function' ? dispositivo() : ''; } catch (e) { return ''; } }
+function queHay() {   // qué tenía abierto: la ficha (id y nombre) o la pantalla/diálogo visible
+  const o = {};
+  try { if (typeof FICHA !== 'undefined' && FICHA && !$f('ficha').hidden) { o.punto_id = String(FICHA.id || '').slice(0, 80); o.punto = String(FICHA.n || '').slice(0, 120); }
+    else if (typeof FICHA_LL !== 'undefined' && FICHA_LL && $f('ficha') && !$f('ficha').hidden) { const b = document.querySelector('#fichaC0 .pop b'); o.punto = b ? b.textContent.slice(0, 120) : ''; o.ll = FICHA_LL.map(x => +(+x).toFixed(5)).join(','); }
+    const d = [...document.querySelectorAll('[role=dialog]')].filter(x => !x.hidden && x.id !== 'falloD').map(x => x.id); if (d.length) o.dialogo = d.join(',');
+    o.vista = document.body.className || ''; if (typeof map !== 'undefined') { const c = map.getCenter(); o.mapa = [+c.lat.toFixed(3), +c.lng.toFixed(3), map.getZoom()].join(','); }
+  } catch (e) {}
+  return o;
+}
+function datos() {
+  return {version: (typeof APP_V !== 'undefined' ? APP_V : ''), navegador: navigator.userAgent.slice(0, 300), idioma: (navigator.language || '').slice(0, 12),
+    pantalla: screen.width + 'x' + screen.height + ' @' + (devicePixelRatio || 1) + ' ventana ' + innerWidth + 'x' + innerHeight,
+    instalada: !!(matchMedia && matchMedia('(display-mode: standalone)').matches), en_linea: navigator.onLine !== false,
+    abierto: queHay(), errores: ERRS.slice()};
+}
+async function captura() {
+  const f = $f('fa_foto') && $f('fa_foto').files[0]; if (!f) return null;
+  const img = await createImageBitmap(f), m = Math.min(1, 1280 / Math.max(img.width, img.height));
+  const c = document.createElement('canvas'); c.width = Math.round(img.width * m); c.height = Math.round(img.height * m);
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', 0.75);
+}
+function abre() {
+  const d = $f('falloD'); if (!d) return; try { if (typeof cierraCafe === 'function') cierraCafe(); } catch (e) {}
+  const x = datos();
+  $f('falloC').innerHTML = `<div class="edf"><h3>🐞 Avisar de un fallo</h3>
+    <label>¿Qué ha pasado? <textarea id="fa_txt" rows="4" maxlength="1000" placeholder="Qué hacías, qué esperabas y qué salió"></textarea></label>
+    <label>Captura de pantalla (opcional) <input id="fa_foto" type="file" accept="image/*"></label>
+    <label>Tu correo (opcional, solo si quieres respuesta) <input id="fa_mail" type="email" maxlength="120" autocomplete="email"></label>
+    <input id="fa_web" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-5000px;height:1px;width:1px">
+    <details><summary><small>Se adjunta solo (nada personal)</small></summary><small>Versión ${x.version} · ${x.pantalla} · ${x.instalada ? 'app instalada' : 'navegador'}${x.abierto.punto ? ' · ficha «' + x.abierto.punto.replace(/[<>&"]/g, '') + '»' : ''} · ${x.errores.length} error(es) interno(s) recientes · navegador y sistema</small></details>
+    <p id="fa_est" class="actu"></p>
+    <div class="edacc"><button type="button" id="fa_no">Cancelar</button> <button type="button" id="fa_si" class="pri">Enviar aviso</button></div></div>`;
+  d.hidden = false; ABIERTO = Date.now(); setTimeout(() => { try { $f('fa_txt').focus(); } catch (e) {} }, 30);
+  $f('fa_no').addEventListener('click', cierra); $f('fa_si').addEventListener('click', envia);
+  try { window.GC && GC.evento && GC.evento('fallo/abre', 'Avisar de un fallo'); } catch (e) {}
+}
+function cierra() { const d = $f('falloD'); if (d) d.hidden = true; }
+async function envia() {
+  if (ENVIANDO) return; const est = $f('fa_est'), txt = ($f('fa_txt').value || '').trim(), mail = ($f('fa_mail').value || '').trim();
+  if (txt.length < 5) { est.textContent = 'Cuéntanos en unas palabras qué ha pasado.'; return; }
+  if (mail && !/^[^\s@<>]{1,64}@[^\s@<>]{1,100}\.[a-z]{2,}$/i.test(mail)) { est.textContent = 'Ese correo no parece válido (o déjalo vacío).'; return; }
+  ENVIANDO = true; $f('fa_si').disabled = true; est.textContent = 'Enviando…';
+  try {
+    let img = null; try { img = await captura(); } catch (e) { img = null; }
+    const r = await (await fetch(srv(), {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'},
+      body: JSON.stringify({a: 'fallo', disp: disp(), abierto_ms: Date.now() - ABIERTO, trampa: $f('fa_web').value || '', texto: txt, correo: mail, datos: datos(), foto: img})})).json();
+    if (r && r.ok) { est.textContent = '✅ ¡Gracias! Aviso enviado.' + (mail ? ' Te contestaremos a tu correo.' : ''); setTimeout(cierra, 1800); }
+    else est.textContent = ({rapido: 'Espera unos segundos y vuelve a enviarlo.', limite: 'Has enviado muchos avisos hoy; prueba mañana.', grande: 'La captura es demasiado grande.'})[r && r.error] || 'No se ha podido enviar. Prueba más tarde.';
+  } catch (e) { est.textContent = '📴 Sin conexión: no se ha podido enviar. Prueba cuando tengas cobertura.'; }
+  finally { ENVIANDO = false; const b = $f('fa_si'); if (b) b.disabled = false; }
+}
+async function activa() {   // solo si el servidor ya sabe recibir fallos (ping v ≥ 2)
+  if (LISTO) return; const u = srv(); if (!u) return;
+  try { const j = await (await fetch(u + '?a=ping', {cache: 'no-cache'})).json(); if (!j || !j.ok || !(j.v >= 2)) return; } catch (e) { return; }
+  LISTO = true; document.querySelectorAll('.fallob').forEach(b => { b.hidden = false; });
+}
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('button.fallob, .fallob button'); if (b) { e.preventDefault(); abre(); } });
+if (document.readyState === 'complete') setTimeout(activa, 2500); else addEventListener('load', () => setTimeout(activa, 2500));
+window.CM_FALLO = {abre, datos, errores: () => ERRS.slice(), activa};
+})();

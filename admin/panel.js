@@ -37,7 +37,7 @@ document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => abreTab
 function abreTab(t) {
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
   document.querySelectorAll('main section').forEach(s => s.hidden = s.id !== 't-' + t);
-  if (!CARGA[t]) { CARGA[t] = 1; ({res: resumen, pai: paises, mir: miran, int: interaccion, edi: ediciones, his: historial, buz: buzon})[t]().catch(e => avisa(t, e)); }
+  if (!CARGA[t]) { CARGA[t] = 1; ({res: resumen, pai: paises, mir: miran, int: interaccion, edi: ediciones, his: historial, buz: buzon, fal: fallos})[t]().catch(e => avisa(t, e)); }
   if (t === 'mir' && ZMAP) setTimeout(() => ZMAP.invalidateSize(), 50);
 }
 function avisa(t, e) { const s = $('t-' + t); s.insertAdjacentHTML('afterbegin', `<p class="err">${esc(e.message || e)}</p>`); }
@@ -193,9 +193,27 @@ async function buzon() {
       ${o.mensaje ? `<p>${esc(o.mensaje)}</p>` : ''}<details><summary class="mut">Datos</summary><pre>${esc(x.json)}</pre></details></div>`; }).join('') : '<p class="vacio">Buzón vacío.</p>';
 }
 
+// ---------- v2.27: avisos de fallo (Codigo.gs v2) ----------
+let FALLOS = [];
+const FA_EST = {nuevo: '🆕 nuevo', visto: '👀 visto', resuelto: '✅ resuelto', descartado: '🗑 descartado'};
+async function fallos() {
+  const j = await api('fallos');
+  if (!j.ok) { $('fallos').innerHTML = j.error === 'accion' ? '<p class="err">El servidor aún no sabe recibir avisos de fallo: pega Codigo.gs v2 en el Apps Script y publica una versión nueva del MISMO despliegue (la URL no cambia).</p>' : `<p class="err">${esc(j.error || 'error')}</p>`; return; }
+  FALLOS = j.fallos || [];
+  $('fallos').innerHTML = FALLOS.length ? FALLOS.map((f, i) => { let ab = {}, er = []; try { ab = JSON.parse(f.abierto_json || '{}'); } catch (e) {} try { er = JSON.parse(f.errores_json || '[]'); } catch (e) {}
+    return `<div class="tar"><div class="cab"><b>🐞 ${esc(f.fecha)} · ${esc(f.version)}</b> <span class="mut">${esc(FA_EST[f.estado] || f.estado)}</span></div><p>${esc(f.texto)}</p>
+      ${f.correo ? `<p>✉ <a href="mailto:${esc(f.correo)}">${esc(f.correo)}</a> (quiere respuesta)</p>` : ''}
+      <p class="mut">${esc(f.pantalla)}${ab.punto ? ' · ficha «' + esc(ab.punto) + '»' + (ab.punto_id ? ' (' + esc(ab.punto_id) + ')' : '') : ''}${ab.dialogo ? ' · ' + esc(ab.dialogo) : ''}${ab.mapa ? ' · mapa ' + esc(ab.mapa) : ''}</p>
+      ${er.length ? `<details><summary class="mut">${er.length} error(es) interno(s)</summary><pre>${esc(er.map(x => x.t + ' ' + x.m + (x.d ? ' @ ' + x.d : '')).join('\n'))}</pre></details>` : ''}
+      <details><summary class="mut">Navegador</summary><pre>${esc(f.navegador)}</pre></details>
+      <p>${f.foto_id ? `<button data-a="faFoto" data-i="${i}">🖼 Ver captura</button> ` : ''}${['visto', 'resuelto', 'descartado'].filter(e => e !== f.estado).map(e => `<button data-a="faEst" data-i="${i}" data-e="${e}">${FA_EST[e]}</button>`).join(' ')}</p><div class="fafoto"></div></div>`; }).join('') : '<p class="vacio">Ningún aviso de fallo.</p>';
+}
+async function faFoto(i, b) { const j = await api('fallo_foto', {id: FALLOS[i].id}); const d = b.closest('.tar').querySelector('.fafoto'); d.innerHTML = j.ok ? `<img src="${j.data}" alt="captura" style="max-width:100%">` : '<p class="err">Sin captura.</p>'; }
+async function faEst(i, b) { const j = await api('fallo_estado', {id: FALLOS[i].id, estado: b.dataset.e}); if (j.ok) { FALLOS[i].estado = b.dataset.e; delete CARGA.fal; abreTab('fal'); } else b.insertAdjacentHTML('afterend', `<span class="err">${esc(j.error)}</span>`); }
+
 document.addEventListener('click', ev => { const b = ev.target.closest && ev.target.closest('[data-a]'); if (!b) return; const i = +b.dataset.i;
   ({foto: () => verFoto(i), aprobar: () => decide(i, 'aprobar'), rechazar: () => decide(i, 'rechazar'), editar: () => editaAntes(i), hist: () => verHist(i),
-    aprobarEd: () => apruebaEditado(i), deshacer: () => deshaz(b.dataset.id, b)})[b.dataset.a]();
+    aprobarEd: () => apruebaEditado(i), deshacer: () => deshaz(b.dataset.id, b), faFoto: () => faFoto(i, b), faEst: () => faEst(i, b)})[b.dataset.a]();
 });
 // ---------- arranque ----------
 function arranca() { $('login').hidden = true; $('app').hidden = false; contarPend(); abreTab('res'); }

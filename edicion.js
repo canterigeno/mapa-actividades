@@ -209,6 +209,6 @@ document.addEventListener('click', e => {
     Object.keys(ESQ.capas).filter(k => k !== 'otro').map(k => `<button type="button" data-anadir="${k}">${esc(ESQ.capas[k].l)}</button>`).join('') + '</div><div class="edacc"><button type="button" id="edNo">Cancelar</button></div></div>'; $('edNo').onclick = cierra; }); }
   else if (b.dataset.anadir) abre(b.dataset.anadir, null, null, true);
 });
-window.CM_EDICION = {sincroniza, aplicaTodo, cercanos, manda, MIAS: () => MIAS, APROB: () => APROB};
+window.CM_EDICION = {srv: SRV_URL, sincroniza, aplicaTodo, cercanos, manda, MIAS: () => MIAS, APROB: () => APROB};
 if (document.readyState === 'complete') setTimeout(sincroniza, 1500); else addEventListener('load', () => setTimeout(sincroniza, 1500));
 })();

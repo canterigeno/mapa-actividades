@@ -52,7 +52,7 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:12px;background:#0b141b
 <header><h1>CanterMaps · panel</h1><button id="recargar" type="button">↻</button><button id="salir" type="button">Salir</button></header>
 <nav id="tabs">
   <button data-t="res" class="on">📊 Resumen</button><button data-t="pai">🌍 Países e idiomas</button><button data-t="mir">👀 Qué miran</button>
-  <button data-t="int">☕ Interacción</button><button data-t="edi">✏️ Ediciones<span class="n" id="nPend">0</span></button><button data-t="his">🕘 Historial</button><button data-t="buz">📬 Buzón</button>
+  <button data-t="int">☕ Interacción</button><button data-t="edi">✏️ Ediciones<span class="n" id="nPend">0</span></button><button data-t="his">🕘 Historial</button><button data-t="buz">📬 Buzón</button><button data-t="fal">🐞 Fallos</button>
 </nav>
 <main>
   <section id="t-res"><div class="kpis" id="kpis"></div><div class="tar"><h2>Visitas por día (30 días)</h2><div id="graf"></div></div><p id="resErr" class="mut"></p></section>
@@ -64,6 +64,7 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:12px;background:#0b141b
   <section id="t-edi" hidden><div id="ediciones"></div></section>
   <section id="t-his" hidden><div class="tar"><h2>Cambios aprobados, rechazados y deshechos</h2><div id="historial"></div></div></section>
   <section id="t-buz" hidden><div id="buzon"></div></section>
+  <section id="t-fal" hidden><div id="fallos"></div></section>
 </main>
 </div>
 <script src="../vendor/leaflet.min.js"></script>
