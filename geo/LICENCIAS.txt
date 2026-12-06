@@ -1,4 +1,4 @@
-Mapa de actividades — índices de país, región y municipio (geo/), v2.28 (2026-12-06)
+Mapa de actividades — índices de país, región y municipio (geo/), v2.29 (2026-12-06)
 Cada punto del mapa lleva el país, la región/provincia y el municipio en el que cae, calculados sin conexión a partir de sus coordenadas.
 Países y regiones: Natural Earth 1:10m Admin 0 y Admin 1 (dominio público, https://www.naturalearthdata.com).
 Provincias de España: las de la tabla del mapa, corregidas con los límites municipales del IGN cuando la comunidad no coincide.
