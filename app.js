@@ -1,3 +1,5 @@
+// CanterMaps v2.26 (2026-12-06, E-114 ORDEN de Rafael 2026-12-05 23:05: RÁPEL MÁXIMO de los barrancos en la ficha y filtro «Rápel máx. hasta»;
+// dato de OpenCanyon —World.kmz, CC BY-NC-SA 4.0— en la tabla de España, columna rm). Antes:
 // CanterMaps v2.25 (2026-12-06, E-114 FALLO de Rafael 2026-12-05 23:51: al recargar ya no vuelve al último punto abierto por enlace;
 // abreDesdeEnlace() quita ?id/?ll/?k de la barra de direcciones en cuanto abre la ficha). Antes:
 // CanterMaps v2.24 (2026-12-05, E-114 PANEL + EDICIONES (Rafael 16:36–16:59 y 21:55): «✏️ Editar ficha» y «➕ Añadir» con aprobación en el panel
@@ -96,6 +98,8 @@ $('lv').innerHTML = LV.map(l => `<label><input type="checkbox" class="lv" value=
 $('kk').innerHTML = KS.map(k => `<label><input type="checkbox" class="k" value="${k}" checked><span class="dot" style="background:${COL[KC[k]]}"></span>${k || 'sin K'}</label>`).join('');
 $('vmax').innerHTML = '<option value="">Cualquiera</option>' + [1,2,3,4,5,6,7].map(v => `<option>${v}</option>`).join('');
 $('amax').innerHTML = $('vmax').innerHTML;
+$('rmax').innerHTML = '<option value="">Sin límite</option>' + Array.from({length: 20}, (_, i) => `<option value="${(i + 1) * 10}">${(i + 1) * 10} m</option>`).join('');   // v2.26
+function rapOk() { const m = num($('rmax').value), s = $('rSin').checked; return v => v == null ? !s : m == null || v <= m; }   // v2.26: sin dato = se ve salvo «Ocultar…»
 
 // ---------- mapa ----------
 const map = L.map('map', {preferCanvas: true}).setView([40.6, -2.5], 6);
@@ -135,7 +139,7 @@ function normal(o) {
     comb:String(o.comb || '').toLowerCase(), restr:o.restr || '', ep:o.epoca || '', pt, pg, de:o.desc || '', url:o.url || '', cau:o.caudal || '', fu:o.fuente || '', pr:o.prov || '', cc:o.ccaa || '', pn:o.pnota || '', pf:o.pfu || '', est, ek,
     ps: num(o.ps_lat) != null ? {la: num(o.ps_lat), lo: num(o.ps_lon), fu: o.ps_fu || ''} : null,
     pi: num(o.pi_lat) != null ? {la: num(o.pi_lat), lo: num(o.pi_lon), fu: o.pi_fu || ''} : null,
-    topo: enl(o.topo), acc: enl(o.acceso), si: sinInfo(o, t), nd: t === 'c' ? String(o.nd || '') : ''};   // v1.97: nd = motivo de «sin interés deportivo»
+    topo: enl(o.topo), acc: enl(o.acceso), si: sinInfo(o, t), nd: t === 'c' ? String(o.nd || '') : '', rm: t === 'b' ? num(o.rm) : null};   // v2.26: rm = rápel máximo (m)   // v1.97: nd = motivo de «sin interés deportivo»
 }
 // E-063: enlaces «fuente|texto|url ‖ …» (topografías y accesos; solo enlaces a la web de origen, en el orden de la tabla: Espeleoclub Viana primero)
 function enl(v) { return String(v || '').split(' ‖ ').map(x => x.split('|')).filter(x => x.length >= 3 && /^https?:/.test(x[2])).map(x => ({fu: x[0], t: x[1], u: x.slice(2).join('|')})); }
@@ -169,8 +173,8 @@ async function cargar() {
   { const fs = (String(info.version || '').split(' · antes')[0] + ' ' + String(info.generado || '')).match(/\d{4}-\d{2}-\d{2}/g) || []; const f1 = fs.sort().pop(); const ft = f1 ? f1.split('-').reverse().map((x, i) => i < 2 ? +x : x).join('-') : '';   // la fecha más reciente de la tabla   // E-102
     const t = (ft ? 'Actualizado el ' + ft + ' · ' : '') + novMiles(P.length) + ' puntos en la tabla de España'; if ($('actu')) $('actu').textContent = t;
     $('fuente').insertAdjacentHTML('beforeend', `<br><small>${esc(t)}</small>`); }
-  const conV = P.filter(p => p.t === 'b' && p.V != null).length, conT = P.filter(p => p.t === 'b' && p.tr != null).length;
-  $('notaB').textContent = `Con V/A: ${conV} de ${n.b}; con tiempos: ${conT}. Graduación, compromiso y tiempos de Descente-Canyon (CC BY-NC-SA) donde existen; en el resto, el compromiso es provisional (dificultad de Infobarrancos).`;
+  const conR = P.filter(p => p.t === 'b' && p.rm != null).length, conV = P.filter(p => p.t === 'b' && p.V != null).length, conT = P.filter(p => p.t === 'b' && p.tr != null).length;
+  $('notaB').textContent = `Con V/A: ${conV} de ${n.b}; con tiempos: ${conT}. Graduación, compromiso y tiempos de Descente-Canyon (CC BY-NC-SA) donde existen; en el resto, el compromiso es provisional (dificultad de Infobarrancos). Rápel máximo: ${conR} de ${n.b}, de OpenCanyon (CC BY-NC-SA).`;
   aplicaMios(); rellenaCC(); construir(); selRestaura(); indiceBusca(); aplicar();   // E-094: índice del buscador; E-114 v1.88: selección guardada
   abreDesdeEnlace();   // E-096: ?id= o ?ll= del enlace compartido
 }
@@ -253,6 +257,7 @@ function ficha(p) {
   const R = [['Zona', p.z], p.g != null && GEO.L ? ['Municipio', geoTexto(p.g)] : null, p.pr && !String(p.z).includes(p.pr) ? ['Provincia', p.pr + (p.cc ? ' (' + p.cc + ')' : '')] : null,
     p.t === 'b' ? ['Compromiso / dificultad', p.lv] : null,
     p.t === 'b' && (p.V != null || p.A != null) ? ['Graduación', `V${p.V ?? '?'} A${p.A ?? '?'} ${p.C}`] : null,
+    p.t === 'b' ? ['Rápel máx.', p.rm != null ? p.rm + ' m' : 'sin dato'] : null,   // v2.26 (Rafael 23:05)
     p.t === 'f' ? ['K', p.K || 'sin dato'] : null,
     min(p.ta) ? ['Aproximación', min(p.ta)] : null, min(p.td) ? [p.t === 'b' ? 'Descenso' : 'Actividad', min(p.td)] : null, min(p.tr) ? ['Retorno', min(p.tr)] : null,
     p.comb ? ['Combinación de coches', p.comb] : null, p.restr ? ['Restricciones', p.restr] : null,
@@ -598,7 +603,7 @@ function fichaY(y) {
     const gm2 = p => `<a href="https://www.google.com/maps/dir/?api=1&destination=${p[0]},${p[1]}" target="_blank" rel="noopener">cómo llegar</a>`;
     const R = [['Tipo', 'Barranco (OpenCanyon)'], ['Graduación', `V${y.V ?? '?'} A${y.A ?? '?'} ${y.lv || ''}`.trim()], y.lv ? ['Compromiso', y.lv] : null,
       mn(y.ta) ? ['Aproximación', mn(y.ta)] : null, mn(y.td) ? ['Descenso', mn(y.td)] : null, mn(y.tr) ? ['Retorno', mn(y.tr)] : null,
-      y.rm ? ['Rápel más largo', y.rm + ' m'] : null, y.val ? ['Valoración', y.val + ' ⭐ (OpenCanyon)'] : null,
+      y.rm ? ['Rápel máx.', y.rm + ' m'] : null, y.val ? ['Valoración', y.val + ' ⭐ (OpenCanyon)'] : null,
       y.ni ? ['Informes', y.ni + (y.ult ? ' (último ' + y.ult.split('-').reverse().join('-') + ')' : '')] : null,
       ['País', y.cc + (y.pr ? ' · ' + y.pr : '')], ['Ojo', 'Datos resumidos de OpenCanyon: lee la reseña completa, los informes recientes y el caudal antes de ir.']];
     const pk = [y.ps ? `🅿️↑ Parking superior: ${gm2(y.ps)}` : '', y.pi ? `🅿️↓ Parking inferior: ${gm2(y.pi)}` : '', y.ini ? `Inicio del barranco: ${gm2(y.ini)}` : '', y.fin ? `Fin del barranco: ${gm2(y.fin)}` : ''].filter(Boolean);
@@ -762,7 +767,7 @@ function aplicarY(CC, PR, q, R, cerca) {
   // E-114b: barrancos de Europa de OpenCanyon con «Fuera de España» + tipo Barrancos y los mismos filtros de barrancos
   const OCB = !!(vals('t').has('b')), LVs = vals('lv'), inc = $('incSin').checked, sinComb = $('sinComb').checked;
   const bf = ['vmax', 'amax', 'ret', 'apx', 'dsc'].map(k => num($(k).value)), okMax = (v, m) => m == null || (v == null ? inc : v <= m), okRet = (v, m) => m == null || (v == null ? inc : m === 0 ? v === 0 : v < m);
-  const pasaB = y => LVs.has(y.lv || '?') && okMax(y.V, bf[0]) && okMax(y.A, bf[1]) && okRet(y.tr, bf[2]) && okMax(y.ta, bf[3]) && okMax(y.td, bf[4]) && !(sinComb && !inc);
+  const okR = rapOk(), pasaB = y => okR(y.rm) && LVs.has(y.lv || '?') && okMax(y.V, bf[0]) && okMax(y.A, bf[1]) && okRet(y.tr, bf[2]) && okMax(y.ta, bf[3]) && okMax(y.td, bf[4]) && !(sinComb && !inc);
   if (OCB && !YCARGA.b && ocCerca()) cargaY('b').then(ok => { if (ok) aplicar(); });
   if ((YS.size || OCB) && Y.length) Y.forEach((y, j) => {
     if (y.y === 'b') { if (!OCB || !pasaB(y)) return; } else if (!YS.has(y.y === 'n' ? 'm' : y.y)) return;   // v1.86: n va con «⛰ Montaña»
@@ -775,7 +780,7 @@ function aplicarY(CC, PR, q, R, cerca) {
     if ((y.y === 'm' || y.y === 'n') && y.gg && y.gg.length > 1) { const k = yKind(y, YG), mk = YMK[j]; if (mk && mk._k !== k) { mk._k = k; mk.setIcon(icoAct(k, YCOL[y.c])); } }   // v1.89
     (y.y === 'm' || y.y === 'n' ? onM : y.y === 'b' ? onB : y.y === 'z' ? onZ : onR).push(YMK[j]);
   });
-  const sig = [[...YS], [...YG], sinDup, geoSig(), q, CEN ? [CEN.lat, CEN.lng, R] : '', Y.length, OCB, [...LVs], bf, inc, sinComb, zSin].join('|');
+  const sig = [[...YS], [...YG], sinDup, geoSig(), q, CEN ? [CEN.lat, CEN.lng, R] : '', Y.length, OCB, [...LVs], bf, inc, sinComb, zSin, $('rmax').value, $('rSin').checked].join('|');   // v2.26
   if (sig !== YSIG) { YSIG = sig; clM.clearLayers(); clM.addLayers(onM); clR.clearLayers(); clR.addLayers(onR); clB.clearLayers(); clB.addLayers(onB); clZ.clearLayers(); clZ.addLayers(onZ); }
   const t = (YS.has('m') ? (Y.some(y => y.y === 'm') ? ` · ⛰ ${onM.length.toLocaleString('es-ES')} de montaña` : ' · cargando montaña…') : '') +
     (YS.has('r') ? (Y.some(y => y.y === 'r') ? ` · 🛖 ${onR.length.toLocaleString('es-ES')} refugios libres` : ' · cargando refugios…') : '') +
@@ -865,7 +870,7 @@ const euAgua = () => (vals('cap').has('a') && vals('xk').has('f')) || (vals('cap
 function euFiltro() {
   const T = vals('t'), PT = vals('pt'), PG = vals('pg'), RE = vals('re'), CAP = vals('cap'), XKs = vals('xk'), XG = vals('xg'), CY = vals('cy'), YG = vals('ym'), Ks = vals('k'), LVs = vals('lv');
   const inc = $('incSin').checked, bSin = ['vmax', 'amax', 'ret', 'apx', 'dsc'].every(k => num($(k).value) == null) || inc;   // sin datos de tiempos: solo si se incluyen los «sin dato»
-  const bOk = T.has('b') && LVs.has('?') && bSin && !($('sinComb').checked && !inc);
+  const bOk = T.has('b') && LVs.has('?') && bSin && !($('sinComb').checked && !inc) && !$('rSin').checked;   // v2.26: los de OSM no traen rápel
   const cls = c => { const t = c[0], x = c.slice(1);
     switch (t) {
       case 'b': return bOk; case 'c': return T.has('c') && !$('soloTopo').checked && !(x === 'n' && $('soloDep').checked);   // v2.22
@@ -875,7 +880,7 @@ function euFiltro() {
       case 'v': return CAP.has('s') && XKs.has('v') && XG.has(x); case 'w': return CAP.has('a') && XKs.has('f');
       case 'h': return CAP.has('h') && XKs.has('h') && XG.has(x);   // v1.95: duchas (mismas casillas que las de España)
       case 'e': return CY.has('m') && YG.has('e'); } return false; };
-  const sig = [...T, '|', ...PT, ...PG, ...RE, ...CAP, ...XKs, ...XG, ...CY, ...YG, ...Ks, ...LVs, inc, bSin, $('soloTopo').checked, $('sinComb').checked, $('soloDep').checked].join(',');
+  const sig = [...T, '|', ...PT, ...PG, ...RE, ...CAP, ...XKs, ...XG, ...CY, ...YG, ...Ks, ...LVs, inc, bSin, $('soloTopo').checked, $('sinComb').checked, $('soloDep').checked, $('rSin').checked].join(',');   // v2.26
   return {cls, sig};
 }
 const euClase = f => { const t = f[2]; if (t === 'c' && euND(f)) return 'cn';   // v2.22: cueva sin interés deportivo conocido
@@ -1005,7 +1010,7 @@ const vals = c => new Set([...document.querySelectorAll('.' + c + ':checked')].m
 function aplicar() {
   selGuarda();   // E-114 v1.88
   const T = vals('t'), LVs = vals('lv'), Ks = vals('k'), PT = vals('pt'), PG = vals('pg'), q = $('q').value.trim().toLowerCase();
-  const vmax = num($('vmax').value), amax = num($('amax').value), ret = num($('ret').value), apx = num($('apx').value), dsc = num($('dsc').value);
+  const vmax = num($('vmax').value), amax = num($('amax').value), ret = num($('ret').value), apx = num($('apx').value), dsc = num($('dsc').value), okR = rapOk();
   const sinComb = $('sinComb').checked, inc = $('incSin').checked, CC = $('cc').value, PR = $('pr').value;
   const okMax = (v, m) => m == null || (v == null ? inc : v <= m);
   const okRet = (v, m) => m == null || (v == null ? inc : m === 0 ? v === 0 : v < m);
@@ -1013,7 +1018,7 @@ function aplicar() {
   P.forEach((p, i) => {
     if (!T.has(p.t)) return;
     if (GS && !geoOk(p.g)) return;   // E-114 v1.79: país / región / municipio
-    if (p.t === 'b') { if (!LVs.has(p.lv || '?')) return; if (!okMax(p.V, vmax) || !okMax(p.A, amax) || !okRet(p.tr, ret) || !okMax(p.ta, apx) || !okMax(p.td, dsc)) return;
+    if (p.t === 'b') { if (!LVs.has(p.lv || '?') || !okR(p.rm)) return; if (!okMax(p.V, vmax) || !okMax(p.A, amax) || !okRet(p.tr, ret) || !okMax(p.ta, apx) || !okMax(p.td, dsc)) return;
       if (sinComb && (p.comb ? p.comb.startsWith('s') : !inc)) return; }
     if (p.t === 'f' && !Ks.has(p.K)) return;
     if (p.t === 'p' && (!PT.has(p.pt) || !PG.has(p.pg))) return;
@@ -1402,7 +1407,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v2.25';
+const APP_V = 'v2.26';
 function avisoVersion(v) { if (v && v !== APP_V) { $('actuV').textContent = v; $('actuB').hidden = false; } }
 $('actuBb').onclick = () => { $('actuB').hidden = true; location.reload(); };
 $('actuBx').onclick = () => { $('actuB').hidden = true; };
@@ -1569,7 +1574,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v2.25', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v2.26', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
