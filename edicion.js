@@ -165,9 +165,13 @@ function aplicaTodo() {
       m.on('click', () => abreFicha(fichaNuevo(c, mio), [c.la, c.lo], null)); continue;
     }
     const p = P.find(q => q.id === c.punto_id);
-    if (p) { if (!p._orig) p._orig = {n: p.n, la: p.la, lo: p.lo, K: p.K, V: p.V, A: p.A, C: p.C, rm: p.rm};
+    if (p) { if (!p._orig) p._orig = {n: p.n, la: p.la, lo: p.lo, K: p.K, V: p.V, A: p.A, C: p.C, rm: p.rm, ps: p.ps, pi: p.pi};
       if (c.campos.nombre) p.n = c.campos.nombre; if (c.la != null) { p.la = c.la; p.lo = c.lo; }
       if (c.campos.grado) p.K = c.campos.grado; if (c.campos.v) p.V = +c.campos.v.slice(1); if (c.campos.a) p.A = +c.campos.a.slice(1); if (c.campos.compromiso) p.C = c.campos.compromiso; if (c.campos.rapel_max_m != null && c.campos.rapel_max_m !== '') p.rm = +c.campos.rapel_max_m;   // v2.26
+      if (c.pla != null && c.pla !== '') {   // v2.31: parking aprobado (s = superior/inicio, i = inferior/salida); lo que marcó este usuario a mano sigue mandando en su móvil
+        const k = c.campos.parking === 'i' ? 'pi' : 'ps', v = {la: +c.pla, lo: +c.plo, fu: mio ? 'Tu cambio — pendiente de revisión' : 'Corregido por usuarios y revisado' + (c.f ? ' (' + c.f + ')' : '')};
+        try { if (typeof ORIG !== 'undefined') { if (!ORIG[p.id]) ORIG[p.id] = {ps: p.ps, pi: p.pi}; ORIG[p.id][k] = v; } } catch (er) {}
+        const mm = (typeof MIOS !== 'undefined' && MIOS[p.id]) || {}; if (!mm[k === 'pi' ? 'i' : 's']) p[k] = v; }
       p._ed = (p._ed || []).concat([{c, mio}]); }
   }
 }

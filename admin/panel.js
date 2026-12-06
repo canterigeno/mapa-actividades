@@ -1,4 +1,6 @@
 // CanterMaps — PANEL PRIVADO de Rafael (E-114, piloto 1 Claude Code E-119, 2026-12-05; encargos 16:36/16:38/16:39/16:41/16:44/16:59).
+// v2.31 (2026-12-06, revisión de Rafael 08:55): aviso claro sin la llave de GoatCounter, resumen con datos de la hoja, buzón en lenguaje humano
+// con Aprobar / Rechazar / Editar (Codigo.gs v3) y la CSP del panel deja leer los archivos de la propia web (era el «Failed to fetch» de Ediciones).
 // Todo pasa por el servidor Apps Script (la contraseña se comprueba allí; aquí solo se guarda el token de sesión en este navegador).
 'use strict';
 const SRV_PUBLICO = 'https://script.google.com/macros/s/AKfycbzKEltiFqBZ60kk1MdQVbBKVBOhJsHX_cXuf0GC-DbXZCMBag7_Yn4fQSq-IttKFRyTrQ/exec';   // URL /exec del Apps Script (se pone al publicar, cuando Rafael la dé)
@@ -41,7 +43,7 @@ function abreTab(t) {
   if (t === 'mir' && ZMAP) setTimeout(() => ZMAP.invalidateSize(), 50);
 }
 function avisa(t, e) { const s = $('t-' + t); s.insertAdjacentHTML('afterbegin', `<p class="err">${esc(e.message || e)}</p>`); }
-$('recargar').onclick = () => { for (const k in CARGA) delete CARGA[k]; STATS = {}; const t = document.querySelector('#tabs .on').dataset.t; contarPend(); abreTab(t); };
+$('recargar').onclick = () => { for (const k in CARGA) delete CARGA[k]; STATS = {}; SIN_TOKEN = false; document.querySelectorAll('main .aviso, main .errst, main section > p.err').forEach(x => x.remove()); const t = document.querySelector('#tabs .on').dataset.t; contarPend(); abreTab(t); };
 
 // ---------- gráficos sencillos ----------
 function barras(el, filas, max) {
@@ -59,28 +61,52 @@ function grafDias(el, dias) {   // dias = [[AAAA-MM-DD, n], …]
 }
 
 // ---------- estadísticas (GoatCounter por el servidor) ----------
-let STATS = {};
-async function st(que) { if (!STATS[que]) { const j = await api('stats', {que}); if (!j.ok) throw new Error(j.error === 'sin_token' ? 'Falta el token de GoatCounter (propiedad GOAT_TOKEN del servidor).' : 'GoatCounter: ' + j.error); STATS[que] = j.datos; } return STATS[que]; }
+// v2.31 (revisión de Rafael 2026-12-06 08:55): sin token, un aviso claro de qué falta y cómo ponerlo (no «falta token» ni ceros).
+let STATS = {}, SIN_TOKEN = false;
+const AVISO_TOKEN = `<div class="tar aviso"><h2>📈 Faltan las estadísticas de visitas</h2>
+  <p>El panel aún no puede leer las visitas porque <b>falta la llave de lectura de GoatCounter</b> (el contador de visitas de la web). El resto del panel funciona igual.</p>
+  <p><b>Cómo ponerla (5 minutos):</b></p><ol>
+  <li>Entra en <b>mapa-actividades.goatcounter.com</b> con tu cuenta de GoatCounter.</li>
+  <li>Arriba a la derecha: <b>User → API</b> (o <i>Settings → API</i>) → <b>New token</b>. Nombre: «panel CanterMaps». Marca <b>solo</b> «Read statistics» y guarda. Copia el código que sale.</li>
+  <li>Abre el Apps Script del panel (script.google.com) → ⚙️ <b>Configuración del proyecto</b> → <b>Propiedades del script</b> → <b>Añadir propiedad</b>: nombre <code>GOAT_TOKEN</code>, valor = el código copiado → Guardar.</li>
+  <li>Vuelve aquí y pulsa <b>↻</b>. No hace falta volver a publicar el Apps Script.</li></ol>
+  <p class="mut">La llave solo permite leer estadísticas; no da acceso a nada más. Guárdala también en tu documento de credenciales.</p></div>`;
+async function st(que) {
+  if (!STATS[que]) { const j = await api('stats', {que});
+    if (!j.ok) { if (j.error === 'sin_token') { SIN_TOKEN = true; const e = new Error('sin_token'); e.sinToken = true; throw e; } throw new Error('No se pudieron leer las estadísticas (GoatCounter: ' + j.error + ').'); }
+    STATS[que] = j.datos; }
+  return STATS[que];
+}
+function avisaStats(sec, e) {   // en la pestaña de estadísticas: el aviso del token o el error, arriba
+  const s = $('t-' + sec); if (s.querySelector('.aviso,.errst')) return;
+  s.insertAdjacentHTML('afterbegin', e && e.sinToken ? AVISO_TOKEN : `<p class="err errst">${esc(e && e.message || e)}</p>`);
+}
 async function hits() { const d = await st('hits'); return (d && d.hits) || []; }
 const sumaDias = h => (h.stats || []).reduce((a, s) => a + (s.daily || 0), 0);
 async function resumen() {
-  const hs = await hits().catch(e => { $('resErr').textContent = e.message; return []; });
-  const pags = hs.filter(h => !h.event), porDia = {};
-  for (const h of pags) for (const s of h.stats || []) porDia[s.day] = (porDia[s.day] || 0) + (s.daily || 0);
+  let hs = null; try { hs = await hits(); } catch (e) { avisaStats('res', e); }
+  const porDia = {};
+  for (const h of (hs || []).filter(h => !h.event)) for (const s of h.stats || []) porDia[s.day] = (porDia[s.day] || 0) + (s.daily || 0);
   const dias = Object.keys(porDia).sort().map(d => [d, porDia[d]]), hoy = new Date().toISOString().slice(0, 10);
   const ult = n => dias.slice(-n).reduce((a, d) => a + d[1], 0);
-  let ver = '?', puntos = '?';
+  let ver = '?', puntos = '?', buz = '…', fal = '…';
   try { const sw = await (await fetch('../sw.js', {cache: 'no-store'})).text(); ver = (/const VERSION = '([^']+)'/.exec(sw) || [])[1] || '?'; } catch (e) {}
   try { const n = await (await fetch('../novedades.json', {cache: 'no-store'})).json(); puntos = (n.total || 0).toLocaleString('es-ES'); } catch (e) {}
-  const k = [['Hoy', porDia[hoy] || 0], ['7 días', ult(7)], ['30 días', ult(30)], ['Ediciones pendientes', PEND.length], ['Versión publicada', ver], ['Puntos del mapa', puntos]];
+  // datos que NO dependen de GoatCounter (vienen de la hoja del servidor)
+  try { const b = await api('buzon'); BUZ = b.filas || []; BUZ_V = b.v || 2; buz = BUZ.filter(x => !x.estado || x.estado === 'pasada').length; } catch (e) { buz = '?'; }
+  try { const f = await api('fallos'); fal = f.ok ? (f.fallos || []).filter(x => x.estado === 'nuevo').length : '?'; } catch (e) { fal = '?'; }
+  const vis = x => hs ? x : '—';   // sin estadísticas: «—», no un cero que engaña
+  const k = [['Visitas hoy', vis(porDia[hoy] || 0)], ['Visitas 7 días', vis(ult(7))], ['Visitas 30 días', vis(ult(30))], ['Ediciones pendientes', PEND.length],
+    ['Buzón sin revisar', buz], ['Fallos nuevos', fal], ['Versión publicada', ver], ['Puntos del mapa', puntos]];
   $('kpis').innerHTML = k.map(x => `<div class="kpi"><b>${esc(typeof x[1] === 'number' ? x[1].toLocaleString('es-ES') : x[1])}</b><span>${esc(x[0])}</span></div>`).join('');
-  grafDias($('graf'), dias);
+  if (hs) grafDias($('graf'), dias); else $('graf').innerHTML = '<p class="vacio">Sin estadísticas de visitas hasta poner la llave de GoatCounter (ver arriba).</p>';
 }
 const evs = (hs, pre) => { const m = {}; for (const h of hs) if (h.event && h.path.indexOf(pre) === 0) { const k = h.path.slice(pre.length); m[k] = (m[k] || 0) + (h.count || sumaDias(h)); } return Object.entries(m).sort((a, b) => b[1] - a[1]); };
 const lista = d => ((d && d.stats) || []).map(s => [s.name || s.id || '?', s.count || 0]);
 async function paises() {
+  let hs; try { hs = await hits(); } catch (e) { avisaStats('pai', e); for (const id of ['paises', 'idiomas', 'sistemas', 'refs']) $(id).innerHTML = '<p class="vacio">—</p>'; return; }
   barras($('paises'), lista(await st('locations').catch(() => null)), 25);
-  const hs = await hits(); const idi = {};
+  const idi = {};
   for (const [k, n] of evs(hs, 'idioma-nav/')) idi['navegador ' + k] = n;
   for (const [k, n] of evs(hs, 'idioma/')) idi['elegido ' + k] = n;
   barras($('idiomas'), Object.entries(idi).sort((a, b) => b[1] - a[1]), 20);
@@ -89,7 +115,8 @@ async function paises() {
 }
 let ZMAP = null;
 async function miran() {
-  const hs = await hits();
+  let hs; try { hs = await hits(); } catch (e) { avisaStats('mir', e); for (const id of ['tipos', 'filtros', 'busquedas', 'zonas']) $(id).innerHTML = '<p class="vacio">—</p>'; $('zonasMapa').hidden = true; return; }
+  $('zonasMapa').hidden = false;
   barras($('tipos'), evs(hs, 'tipo/'), 15); barras($('filtros'), evs(hs, 'filtro/'), 20); barras($('busquedas'), evs(hs, 'buscado/'), 25);
   const z = evs(hs, 'zona/'); barras($('zonas'), z.map(([k, n]) => [k.replace('_', '°N ') + '°E', n]), 12);
   ZMAP = L.map('zonasMapa', {attributionControl: true}).setView([40, -3], 3);
@@ -98,7 +125,8 @@ async function miran() {
   for (const [k, n] of z) { const [la, lo] = k.split('_').map(Number); if (isFinite(la) && isFinite(lo)) L.rectangle([[la, lo], [la + 5, lo + 5]], {color: '#e65100', weight: 1, fillOpacity: 0.15 + 0.6 * n / m}).bindTooltip(n + ' vistas').addTo(ZMAP); }
 }
 async function interaccion() {
-  const hs = await hits(), f = [];
+  let hs; try { hs = await hits(); } catch (e) { avisaStats('int', e); $('inter').innerHTML = '<p class="vacio">—</p>'; return; }
+  const f = [];
   const grupo = (pre, nom) => { for (const [k, n] of evs(hs, pre)) f.push([nom + ' · ' + k, n]); };
   grupo('cafe/', '☕ Café'); grupo('guardar/', '📲 Guardar / instalar'); grupo('propuesta/', '📤 Propuesta'); grupo('fuiste/', '❓ ¿Fuiste?'); grupo('compartir/', '🔗 Compartir');
   barras($('inter'), f.sort((a, b) => b[1] - a[1]), 40);
@@ -122,7 +150,8 @@ async function ediciones() {
 }
 function tarjeta(e, i) {
   const c = JSON.parse(e.campos_json || '{}'), a = JSON.parse(e.antes_json || '{}'), defs = camposDe(e.capa);
-  const filas = defs.filter(d => d.k in c).map(d => `<tr><th>${esc(d.l)}</th><td class="viejo">${esc(texto(d, a[d.k]))}</td><td class="nuevo">${esc(texto(d, c[d.k]))}</td></tr>`).join('');
+  const filas = defs.filter(d => d.k in c).map(d => `<tr><th>${esc(d.l)}</th><td class="viejo">${esc(texto(d, a[d.k]))}</td><td class="nuevo">${esc(texto(d, c[d.k]))}</td></tr>`).join('')
+    + (e.pla !== '' && e.pla != null ? `<tr><th>${esc(PK_NOM[c.parking] || 'Parking')}</th><td class="viejo">${a.la != null && c.parking ? esc(a.la + ', ' + a.lo) : ''}</td><td class="nuevo">${esc(e.pla + ', ' + e.plo)}</td></tr>` : '');
   const cap = (ESQ.capas[e.capa] || {}).l || e.capa;
   return `<div class="tar ed" id="ed${i}"><div class="cab"><b>${e.tipo === 'nuevo' ? '➕ NUEVO' : '✏️ Corrección'} · ${esc(cap)} · ${esc(e.nombre_actual || c.nombre || '')}</b><span class="mut">${esc(e.fecha)} · ${esc(e.id)}${e.punto_id ? ' · ' + esc(e.punto_id) : ''}</span></div>
     <table><tr><th>Campo</th><th>Antes</th><th>Propuesto</th></tr>${filas || '<tr><td colspan="3" class="mut">Solo cambia la ubicación o la foto.</td></tr>'}</table>
@@ -168,7 +197,8 @@ window.editaAntes = i => {
   $('ex' + i).innerHTML = `<div class="edit">${defs.map(campo).join('')}<div class="acc"><button class="btn ok" type="button" data-a="aprobarEd" data-i="${i}">✅ Aprobar con estos datos</button></div></div>`;
 };
 window.apruebaEditado = i => {
-  const e = PEND[i], out = {};
+  const e = PEND[i], out = {}, c0 = JSON.parse(e.campos_json || '{}');
+  if (c0.parking) out.parking = c0.parking;   // v2.31: qué parking cambia (no sale en el formulario, se conserva)
   for (const d of camposDe(e.capa)) {
     const el = $(`f${i}_${d.k}`); if (!el) continue;
     if (d.t === 'varios') { const v = [...el.querySelectorAll('input:checked')].map(x => x.value); if (v.length) out[d.k] = v; }
@@ -186,11 +216,105 @@ window.deshaz = async (id, b) => {
   if (!confirm('¿Deshacer el cambio ' + id + '? Dejará de verse en el mapa.')) return;
   const j = await api('deshacer', {id}); b.outerHTML = j.ok ? '<span>↩ deshecho</span>' : `<span class="err">${esc(j.error)}</span>`;
 };
+// ---------- BUZÓN (Google Form antiguo) en lenguaje humano, con Aprobar / Rechazar / Editar (v2.31, revisión de Rafael 2026-12-06 08:55) ----------
+let BUZ = [], BUZ_V = 0;
+const PK_NOM = {s: 'Parking superior / de inicio', i: 'Parking inferior / de salida'};
+const BZ_ASUNTO = {sugerencia: 'Sugerencia', error: 'Error en un punto', falta: 'Falta un sitio', fuentes: 'Contacto o permisos de fuentes de datos', otro: 'Otro'};
+const BZ_PTIPO = {nat: 'Natural / acampada', ac: 'Área de autocaravanas', cam: 'Camping', parking: 'Parking'}, BZ_PAGO = {g: 'Gratis', p: 'De pago', '?': 'No lo sé'};
+const BZ_SERV = {agua: 'Agua potable', grises: 'Vaciado de grises', negras: 'Vaciado de negras / WC químico', luz: 'Electricidad', ducha: 'Ducha', wc: 'WC', basura: 'Basura',
+  wifi: 'Wifi', cobertura: 'Cobertura 4G/5G', sombra: 'Sombra', tranquilo: 'Tranquilo de noche', grande: 'Apto furgo / autocaravana grande'};
+const BZ_EST = {pasada: '➡️ Pasada a Ediciones (pendiente)', aprobada: '✅ Aprobada', rechazada: '❌ Rechazada', archivada: '🗄 Archivada', hecha: '✅ Atendida'};
+const BZ_VAL = {bien: 'Bien', regular: 'Regular', cerrado: 'Cerrado o no existe', precio: 'Precio distinto'};
+const metros = (a, b, c, d) => { const R = 6371000, r = Math.PI / 180, x = (d - b) * r * Math.cos((a + c) / 2 * r), y = (c - a) * r; return Math.round(Math.sqrt(x * x + y * y) * R); };
+const distTxt = m => m >= 1000 ? (m / 1000).toLocaleString('es-ES', {maximumFractionDigits: 1}) + ' km' : m + ' m';
+const coordTxt = (la, lo) => `${la}, ${lo} · <a href="https://www.openstreetmap.org/?mlat=${encodeURIComponent(la)}&mlon=${encodeURIComponent(lo)}#map=17/${encodeURIComponent(la)}/${encodeURIComponent(lo)}" target="_blank" rel="noopener">ver en el mapa</a>`;
+// Traduce una propuesta del Form antiguo al formato de Ediciones (lo que entra en el mapa al aprobarla). null = no es un cambio del mapa.
+function aEdicion(o, fecha) {
+  if (o.tipo === 'parking' && o.id_actividad && o.la != null) {
+    const capa = ESQ && ESQ.capas[o.tipo_actividad] ? o.tipo_actividad : 'otro';
+    return {tipo: 'correccion', capa, punto_id: String(o.id_actividad), nombre_actual: String(o.nombre_actividad || '').slice(0, 120), pla: o.la, plo: o.lo,
+      campos: {parking: o.k === 'i' ? 'i' : 's', comentario: `Del buzón antiguo (${fecha}): ${o.parking || 'parking'} marcado en la web.`.slice(0, 1000)},
+      antes: o.antes ? {la: o.antes.la, lo: o.antes.lo, fuente: o.antes.fuente || ''} : null};
+  }
+  if (o.tipo === 'pernocta' && o.la != null && o.nombre) {
+    const serv = (o.servicios || []).map(s => ({grises: 'grises', negras: 'negras', luz: 'electricidad', wc: 'wc', ducha: 'ducha'})[s]).filter(Boolean);
+    const otros = (o.servicios || []).filter(s => !['grises', 'negras', 'luz', 'wc', 'ducha'].includes(s)).map(s => BZ_SERV[s] || s);
+    const campos = {nombre: String(o.nombre).slice(0, 120), comentario: [o.descripcion, otros.length ? 'Además: ' + otros.join(', ') : '', `(buzón antiguo, ${fecha})`].filter(Boolean).join(' · ').slice(0, 1000)};
+    const ts = {nat: 'naturaleza', ac: 'area_ac', cam: 'camping', parking: 'parking'}[o.pernocta_tipo]; if (ts) campos.tipo_sitio = ts;
+    if (o.pago === 'g') campos.pago = 'gratis'; if (o.pago === 'p') campos.pago = 'pago'; if (serv.length) campos.servicios = serv;
+    return o.correccion_de ? {tipo: 'correccion', capa: 'pernocta', punto_id: String(o.correccion_de), nombre_actual: String(o.nombre_existente || '').slice(0, 120), la: o.la, lo: o.lo, campos}
+      : {tipo: 'nuevo', capa: 'pernocta', la: o.la, lo: o.lo, campos};
+  }
+  return null;
+}
+function humano(o, x) {   // [título, html del cuerpo]
+  const t = o.tipo;
+  if (t === 'parking') {
+    const d = o.antes && o.antes.la != null ? metros(+o.antes.la, +o.antes.lo, +o.la, +o.lo) : null;
+    return [`🅿️ ${esc(o.parking || 'Parking')} · ${esc(o.tipo_actividad || '')} «${esc(o.nombre_actividad || '')}»`,
+      `<table><tr><th></th><th>Antes</th><th>Propuesto</th></tr><tr><th>Ubicación</th><td class="viejo">${o.antes ? esc(o.antes.la + ', ' + o.antes.lo) : 'no había parking'}</td><td class="nuevo">${coordTxt(esc(o.la), esc(o.lo))}</td></tr>
+      ${o.antes && o.antes.fuente ? `<tr><th>Fuente anterior</th><td colspan="2" class="mut">${esc(o.antes.fuente)}</td></tr>` : ''}
+      ${d != null ? `<tr><th>Se mueve</th><td colspan="2">${distTxt(d)}</td></tr>` : ''}${o.dist_al_punto_m != null ? `<tr><th>Distancia a la actividad</th><td colspan="2">${distTxt(+o.dist_al_punto_m)}</td></tr>` : ''}
+      <tr><th>Actividad</th><td colspan="2">${esc(o.id_actividad || '')}</td></tr></table>`];
+  }
+  if (t === 'pernocta') return [`🚐 ${o.correccion_de ? 'Corrección de «' + esc(o.nombre_existente || '') + '»' : 'Sitio de pernocta nuevo'} · ${esc(o.nombre || '')}`,
+    `<table>${o.correccion_de && o.nombre_existente !== o.nombre ? `<tr><th>Nombre</th><td class="viejo">${esc(o.nombre_existente || '')}</td><td class="nuevo">${esc(o.nombre)}</td></tr>` : ''}
+    <tr><th>Tipo</th><td colspan="2">${esc(BZ_PTIPO[o.pernocta_tipo] || o.pernocta_tipo || '—')}</td></tr><tr><th>Pago</th><td colspan="2">${esc(BZ_PAGO[o.pago] || 'No lo sé')}</td></tr>
+    <tr><th>Servicios</th><td colspan="2">${esc((o.servicios || []).map(s => BZ_SERV[s] || s).join(', ') || 'ninguno marcado')}</td></tr>
+    ${o.descripcion ? `<tr><th>Descripción</th><td colspan="2">${esc(o.descripcion)}</td></tr>` : ''}<tr><th>Ubicación</th><td colspan="2">${coordTxt(esc(o.la), esc(o.lo))}${o.dist_al_existente_m != null ? ' · a ' + distTxt(+o.dist_al_existente_m) + ' del que había' : ''}</td></tr></table>`];
+  if (t === 'buzon') return [`📬 ${esc(BZ_ASUNTO[o.asunto] || o.asunto || 'Mensaje')}${o.punto_nombre ? ' · «' + esc(o.punto_nombre) + '»' : ''}`,
+    `<p style="white-space:pre-wrap">${esc(o.mensaje || '')}</p>${o.correo ? `<p>✉ <a href="mailto:${esc(o.correo)}">${esc(o.correo)}</a> (quiere respuesta)</p>` : ''}${o.la != null ? `<p class="mut">Punto: ${coordTxt(esc(o.la), esc(o.lo))}${o.punto_id ? ' · ' + esc(o.punto_id) : ''}</p>` : ''}`];
+  if (t === 'validacion') return [`❓ ¿Fuiste? · ${(o.items || []).length} respuesta(s)`,
+    `<ul>${(o.items || []).map(v => `<li><b>${esc(v.n || v.id)}</b>: ${esc(BZ_VAL[v.est] || v.est || 'fue')}${v.com ? ' — «' + esc(v.com) + '»' : ''} <span class="mut">(mirado ${esc(v.visto || '')})</span></li>`).join('')}</ul>`];
+  return [`📍 ${esc(t || 'Propuesta')} · ${esc(o.nombre || '')}`, `<table>${Object.keys(o).filter(k => !['v', 'disp', 'app', 'fecha'].includes(k)).map(k => `<tr><th>${esc(k)}</th><td>${esc(typeof o[k] === 'object' ? JSON.stringify(o[k]) : o[k])}</td></tr>`).join('')}</table>`];
+}
 async function buzon() {
-  const j = await api('buzon'); const f = j.filas || [];
-  $('buzon').innerHTML = f.length ? f.map(x => { let o = {}; try { o = JSON.parse(x.json); } catch (e) {}
-    const t = o.tipo || '?'; return `<div class="tar"><div class="cab"><b>${esc(t === 'buzon' ? '📬 ' + (o.asunto || 'Mensaje') : t === 'parking' ? '🅿️ Parking · ' + (o.nombre_actividad || '') : t === 'validacion' ? '❓ ¿Fuiste? (' + ((o.items || []).length) + ')' : '📍 ' + t + ' · ' + (o.nombre || ''))}</b> <span class="mut">${esc(x.fecha)}</span></div>
-      ${o.mensaje ? `<p>${esc(o.mensaje)}</p>` : ''}<details><summary class="mut">Datos</summary><pre>${esc(x.json)}</pre></details></div>`; }).join('') : '<p class="vacio">Buzón vacío.</p>';
+  await esquema(); const j = await api('buzon'); BUZ = j.filas || []; BUZ_V = j.v || 2;
+  const el = $('buzon');
+  if (!BUZ.length) { el.innerHTML = '<p class="vacio">Buzón vacío.</p>'; return; }
+  const abiertas = BUZ.filter(x => !x.estado), cerradas = BUZ.filter(x => x.estado);
+  const cab = BUZ_V < 3 ? `<p class="err">Para aprobar o rechazar desde aquí falta actualizar el Apps Script a la <b>v3</b> (archivo «E-114 - Codigo.gs v3» preparado en Drive; se pega y se publica como versión nueva del MISMO despliegue, igual que la v2). Mientras tanto se pueden leer.</p>` : '';
+  el.innerHTML = cab + `<p class="mut">${abiertas.length} sin revisar · ${cerradas.length} ya revisadas</p>` + abiertas.concat(cerradas).map(x => tarjetaBz(x)).join('');
+  for (const x of BUZ) miniBz(x);
+}
+function tarjetaBz(x) {
+  let o = {}; try { o = JSON.parse(x.json); } catch (e) {}
+  const i = BUZ.indexOf(x), [tit, cuerpo] = humano(o, x), ed = aEdicion(o, x.fecha), v3 = BUZ_V >= 3, abierta = !x.estado;
+  const acc = !abierta ? '' : ed ? `<div class="acc"><button class="btn ok" type="button" data-a="bzAprobar" data-i="${i}"${v3 ? '' : ' disabled'}>✅ Aprobar</button><button class="btn mal" type="button" data-a="bzRechazar" data-i="${i}"${v3 ? '' : ' disabled'}>❌ Rechazar</button>
+      <button class="btn gris" type="button" data-a="bzEditar" data-i="${i}"${v3 ? '' : ' disabled'}>✏️ Editar antes de aprobar</button></div>`
+    : `<div class="acc"><button class="btn ok" type="button" data-a="bzHecha" data-i="${i}"${v3 ? '' : ' disabled'}>✅ Atendida</button><button class="btn gris" type="button" data-a="bzArchivar" data-i="${i}"${v3 ? '' : ' disabled'}>🗄 Archivar</button></div>`;
+  const tieneMapa = (o.tipo === 'parking' || o.tipo === 'pernocta') && o.la != null;
+  return `<div class="tar ed bz" id="bz${i}"${abierta ? '' : ' style="opacity:.7;border-left-color:#455a64"'}><div class="cab"><b>${tit}</b><span class="mut">${esc(x.fecha)}${o.app ? ' · web ' + esc(o.app) : ''}${x.estado ? ' · ' + esc(BZ_EST[x.estado] || x.estado) + (x.id_edicion ? ' (' + esc(x.id_edicion) + ')' : '') : ''}</span></div>
+    ${cuerpo}${tieneMapa ? `<div class="mini" id="bm${i}"></div><p class="mut">🟠 propuesto${o.tipo === 'parking' ? ' · ⚪ parking que había' : ''}</p>` : ''}${acc}<div id="bx${i}"></div>
+    <details><summary class="mut">Datos técnicos</summary><pre>${esc(x.json)}</pre></details></div>`;
+}
+function miniBz(x) {
+  const i = BUZ.indexOf(x), el = $('bm' + i); if (!el || typeof L === 'undefined') return;
+  let o = {}; try { o = JSON.parse(x.json); } catch (e) { return; }
+  const m = L.map(el, {zoomControl: true, attributionControl: false}); L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19}).addTo(m);
+  const pts = [[+o.la, +o.lo]]; L.circleMarker(pts[0], {radius: 8, color: '#e65100', fillOpacity: 0.8}).addTo(m);
+  if (o.antes && o.antes.la != null) { const p = [+o.antes.la, +o.antes.lo]; L.circleMarker(p, {radius: 7, color: '#fff', fillOpacity: 0.3}).addTo(m); pts.push(p); }
+  if (pts.length > 1) m.fitBounds(pts, {padding: [25, 25], maxZoom: 16}); else m.setView(pts[0], 15);
+}
+async function bzPasar(i, aprobar, b) {
+  const x = BUZ[i]; let o = {}; try { o = JSON.parse(x.json); } catch (e) {}
+  const prop = aEdicion(o, x.fecha); if (!prop) return;
+  b.disabled = true;
+  try {
+    const j = await api('buzon_pasar', {clave: x.clave, fila: x.fila, prop, aprobar: !!aprobar});
+    if (!j.ok) { alert('No se pudo: ' + (j.error === 'accion' ? 'el Apps Script aún no es la v3' : j.error === 'ya_pasada' ? 'ya estaba pasada a Ediciones (' + j.id + ')' : j.error) + (j.malos ? ' (' + j.malos.join(', ') + ')' : '')); b.disabled = false; return; }
+    x.estado = j.estado === 'aprobada' ? 'aprobada' : 'pasada'; x.id_edicion = j.id; delete CARGA.edi; delete CARGA.his; contarPend();
+    if (aprobar) $('bz' + i).innerHTML = `<p><b>✅ Aprobada: ya se ve en el mapa para todos (en 5 min como mucho).</b> ${esc(x.fecha)} · ${esc(j.id)}</p>`;
+    else abreTab('edi');   // «Editar antes de aprobar»: queda pendiente en Ediciones, con el formulario y los puntos arrastrables de siempre
+  } catch (e) { alert(e.message || 'Sin conexión con el servidor.'); b.disabled = false; }
+}
+async function bzEstado(i, estado, b) {
+  const x = BUZ[i]; let nota = '';
+  if (estado === 'rechazada') { nota = prompt('Motivo del rechazo (opcional, solo para ti):', ''); if (nota === null) return; }
+  b.disabled = true;
+  const j = await api('buzon_estado', {clave: x.clave, fila: x.fila, estado, nota}).catch(e => ({ok: false, error: e.message}));
+  if (!j.ok) { alert('No se pudo: ' + (j.error === 'accion' ? 'el Apps Script aún no es la v3' : j.error)); b.disabled = false; return; }
+  x.estado = estado; $('bz' + i).innerHTML = `<p><b>${esc(BZ_EST[estado])}</b> · ${esc(x.fecha)}</p>`;
 }
 
 // ---------- v2.27: avisos de fallo (Codigo.gs v2) ----------
@@ -213,7 +337,8 @@ async function faEst(i, b) { const j = await api('fallo_estado', {id: FALLOS[i].
 
 document.addEventListener('click', ev => { const b = ev.target.closest && ev.target.closest('[data-a]'); if (!b) return; const i = +b.dataset.i;
   ({foto: () => verFoto(i), aprobar: () => decide(i, 'aprobar'), rechazar: () => decide(i, 'rechazar'), editar: () => editaAntes(i), hist: () => verHist(i),
-    aprobarEd: () => apruebaEditado(i), deshacer: () => deshaz(b.dataset.id, b), faFoto: () => faFoto(i, b), faEst: () => faEst(i, b)})[b.dataset.a]();
+    aprobarEd: () => apruebaEditado(i), deshacer: () => deshaz(b.dataset.id, b), faFoto: () => faFoto(i, b), faEst: () => faEst(i, b),
+    bzAprobar: () => bzPasar(i, true, b), bzEditar: () => bzPasar(i, false, b), bzRechazar: () => bzEstado(i, 'rechazada', b), bzHecha: () => bzEstado(i, 'hecha', b), bzArchivar: () => bzEstado(i, 'archivada', b)})[b.dataset.a]();
 });
 // ---------- arranque ----------
 function arranca() { $('login').hidden = true; $('app').hidden = false; contarPend(); abreTab('res'); }
