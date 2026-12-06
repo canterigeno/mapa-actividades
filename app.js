@@ -1,3 +1,5 @@
+// CanterMaps v2.33 (2026-12-06, E-114 orden de Rafael 08:26: «¿Fuiste?» a las 48 h de mirar el punto, respuestas Sí / No fui / Todavía no,
+// y con «No fui» o «Todavía no» UNA repregunta a los 15 días; después nunca más por ese punto). Antes:
 // CanterMaps v2.32 (2026-12-06, E-114 órdenes de Rafael 08:33/08:34/08:42: burbujas que se separan en cada zoom —radio 40–50 px—,
 // primera visita y cada 30 días el mapa abre con el MUNDO entero —si no, la última vista—, y rápel máximo «desde/hasta» a mano). Antes:
 // CanterMaps v2.31 (2026-12-06, E-114 revisión del panel por Rafael 08:54/08:55: panel /admin arreglado —CSP, buzón aprobable, aviso de estadísticas,
@@ -1422,7 +1424,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v2.32';
+const APP_V = 'v2.33';
 function avisoVersion(v) { if (v && v !== APP_V) { $('actuV').textContent = v; $('actuB').hidden = false; } }
 $('actuBb').onclick = () => { $('actuB').hidden = true; location.reload(); };
 $('actuBx').onclick = () => { $('actuB').hidden = true; };
@@ -1589,7 +1591,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v2.32', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v2.33', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
@@ -2104,6 +2106,13 @@ cafeIni();
 // Lo mirado se guarda SOLO en este dispositivo (e056-vistos-v1). Otro día —nunca el mismo—, como mucho una vez al día, un aviso-resumen con los
 // 3 últimos (< 30 días) que ese usuario no haya contestado sobre esa visita. Las respuestas van al Google Form de propuestas (JSON tipo «validacion»).
 const VAL_VISTOS = 'e056-vistos-v1', VAL_DIA = 'e056-valid-dia', VAL_COLA = 'e056-valid-cola', VAL_MAX = 3, VAL_DIAS = 30;
+// v2.33 (Rafael 2026-12-06 08:26): primera pregunta a las VAL_HORAS h de mirarlo; con «No fui»/«Todavía no» (v.ra = cuándo contestó) se
+// repregunta UNA vez a los VAL_REP días; si vuelve a no ir, el punto pasa a VAL_NUNCA y no se pregunta nunca más por él.
+const VAL_HORAS = 48, VAL_REP = 15, VAL_NUNCA = 'e056-valid-nunca';
+function valNunca() { try { return new Set(JSON.parse(localStorage.getItem(VAL_NUNCA) || '[]') || []); } catch (e) { return new Set(); } }
+function valNuncaPon(id) { const s = [...valNunca()].filter(x => x !== id); s.push(id); try { localStorage.setItem(VAL_NUNCA, JSON.stringify(s.slice(-500))); } catch (e) {} }
+function valRepVence(v) { return v.ra ? v.ra + VAL_REP * 864e5 : 0; }   // cuándo toca la repregunta
+function valViva(v, ahora) { return (v.t && ahora - v.t <= VAL_DIAS * 864e5) || (v.ra && ahora - valRepVence(v) < VAL_DIAS * 864e5); }
 let VAL = {};   // validaciones.json → {id: {u: último aviso AAAA-MM-DD, e: último estado, n: confirmaciones bien/regular, c: avisos de cerrado, p: precio distinto, ub: última vez bien}}
 fetch('validaciones.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(j => { if (j && j.s) VAL = j.s; }).catch(() => {});
 function valDia(t) { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
@@ -2113,8 +2122,8 @@ function valIdEU(f) { return f[4] || (f[2] + '@' + f[0] + ',' + f[1]); }
 function valLee() { try { return JSON.parse(localStorage.getItem(VAL_VISTOS) || '{}') || {}; } catch (e) { return {}; } }
 function valGuarda(V) { try { localStorage.setItem(VAL_VISTOS, JSON.stringify(V)); } catch (e) {} }
 function valMira(id, k, n, tp, la, lo) {
-  if (!id) return; const V = valLee(), ahora = Date.now();
-  for (const [i, v] of Object.entries(V)) if (!v.t || ahora - v.t > VAL_DIAS * 864e5) delete V[i];   // se olvida lo viejo
+  if (!id || valNunca().has(id)) return; const V = valLee(), ahora = Date.now();   // v2.33: «nunca más» por ese punto
+  for (const [i, v] of Object.entries(V)) if (!valViva(v, ahora)) delete V[i];   // se olvida lo viejo (salvo repregunta pendiente)
   V[id] = Object.assign(V[id] || {}, {k, n: n || '', tp: tp || '', la, lo, t: ahora});
   const ks = Object.keys(V); if (ks.length > 200) ks.sort((a, b) => V[a].t - V[b].t).slice(0, ks.length - 200).forEach(i => delete V[i]);
   valGuarda(V);
@@ -2127,9 +2136,11 @@ function valFila(id) {
   return ['Usuarios', '✅ Última confirmación: ' + valFecha(v.u) + ' (' + (ET[v.e] || v.e) + ')' + (v.n > 1 ? ' · ' + v.n + ' confirmaciones' : '') + (v.c ? ' · ' + v.c + ' aviso' + (v.c === 1 ? '' : 's') + ' de cerrado' : '') + (v.p ? ' · ' + v.p + ' dice' + (v.p === 1 ? '' : 'n') + ' que el precio ha cambiado' : '')];
 }
 function valPendientes() {
-  const V = valLee(), hoy = valDia(Date.now()), ahora = Date.now();
-  return Object.entries(V).filter(([, v]) => v.t && v.rt !== v.t && valDia(v.t) < hoy && ahora - v.t < VAL_DIAS * 864e5)
-    .sort((a, b) => b[1].t - a[1].t).slice(0, VAL_MAX);
+  const V = valLee(), ahora = Date.now(), N = valNunca();
+  const toca = v => v.ra ? ahora >= valRepVence(v) && ahora - valRepVence(v) < VAL_DIAS * 864e5   // repregunta a los 15 días
+    : v.t && v.rt !== v.t && ahora - v.t >= VAL_HORAS * 36e5 && ahora - v.t < VAL_DIAS * 864e5;   // v2.33: 48 h, no «otro día»
+  const cu = v => v.ra ? valRepVence(v) : v.t;
+  return Object.entries(V).filter(([id, v]) => !N.has(id) && toca(v)).sort((a, b) => cu(b[1]) - cu(a[1])).slice(0, VAL_MAX);
 }
 function valColaLee() { try { return JSON.parse(localStorage.getItem(VAL_COLA) || '[]') || []; } catch (e) { return []; } }
 async function valManda() {
@@ -2141,8 +2152,8 @@ async function valManda() {
 addEventListener('online', valManda);
 function valAbre(L) {
   const d = $('validD'); if (!d || !L.length) return false;
-  $('validL').innerHTML = L.map(([id, v]) => `<div class="vit" data-id="${esc(id)}"><b>${esc(v.n || v.tp || 'Servicio')}</b><small>${esc(v.tp || '')} · lo miraste el ${esc(valFecha(valDia(v.t)))}</small>
-    <div class="vbt" data-q="fue"><button type="button" data-v="si">Sí</button><button type="button" data-v="no">No</button><button type="button" data-v="nr">No me acuerdo</button></div>
+  $('validL').innerHTML = L.map(([id, v]) => `<div class="vit" data-id="${esc(id)}"><b>${esc(v.n || v.tp || 'Servicio')}</b><small>${esc(v.tp || '')} · lo miraste el ${esc(valFecha(valDia(v.t)))}${v.ra ? ' · te lo preguntamos otra vez (la última)' : ''}</small>
+    <div class="vbt" data-q="fue"><button type="button" data-v="si">Sí</button><button type="button" data-v="no">No fui</button><button type="button" data-v="td">Todavía no</button></div>
     <div class="vest" hidden><small>¿Cómo estaba?</small><div class="vbt" data-q="est"><button type="button" data-v="bien">Bien</button><button type="button" data-v="regular">Regular</button><button type="button" data-v="cerrado">Cerrado o no existe</button><button type="button" data-v="precio">Precio distinto</button></div>
     <input class="vcom" type="text" maxlength="200" placeholder="Comentario (opcional): precio, horario, estado…" aria-label="Comentario"></div></div>`).join('');
   $('validL').querySelectorAll('.vbt button').forEach(b => b.onclick = () => {
@@ -2160,6 +2171,9 @@ function valEnvia() {
     const fue = (el.querySelector('[data-q=fue] .on') || {}).dataset?.v, est = (el.querySelector('[data-q=est] .on') || {}).dataset?.v;
     if (!fue || (fue === 'si' && !est)) return;   // sin contestar: se puede volver a preguntar otro día
     v.rt = v.t;   // contestado: no se repite esta visita
+    if (fue === 'si') delete v.ra;
+    else if (v.ra) { delete V[id]; valNuncaPon(id); }   // v2.33: ya se repreguntó una vez → nunca más por este punto
+    else v.ra = Date.now();   // v2.33: «No fui» / «Todavía no» → una repregunta a los 15 días
     gcEv('fuiste/' + fue + (est ? '-' + est : ''), '¿Fuiste? ' + fue);   // v2.19
     if (fue === 'si') items.push({id, k: v.k, n: v.n, la: v.la, lo: v.lo, visto: valDia(v.t), est, com: (el.querySelector('.vcom').value || '').trim().slice(0, 200)});
   });
