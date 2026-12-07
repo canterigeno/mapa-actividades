@@ -173,7 +173,7 @@ async function sincroniza() {
 const NOMCAPA = {pernocta: 'Pernocta', ferrata: 'Vía ferrata', barranco: 'Barranco', cueva: 'Cueva', refugio: 'Refugio', ducha: 'Ducha', agua: 'Agua', vaciado: 'Vaciado'};
 function icoCapa(c) { try { const cs = c.campos || {};
   switch (c.capa) {
-    case 'pernocta': return cs.tipo_sitio === 'camping' ? icoAct('T', COL.verde) : ICOVAN.verde;
+    case 'pernocta': return ICOVAN.verde;   // Rafael 22:26: furgo para todas (el camping sale con el filtro de pago)
     case 'ferrata': return icoAct('f', COL.gris);
     case 'barranco': return icoAct('B', COL.gris);
     case 'cueva': return icoAct('K', CUEVA);
