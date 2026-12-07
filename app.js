@@ -1,3 +1,5 @@
+// CanterMaps v2.37 (2026-12-07, E-114 órdenes de Rafael 2026-12-06 21:37–21:46 y 22:34: INSTALAR EN iPHONE/iPAD —botón «Instalar» y pantalla
+// con los dos pasos de Safari y una animación en bucle (SVG/CSS) con pausa y repetir; iPad, Chrome de iPhone y navegador de otra app—). Antes:
 // CanterMaps v2.36 (2026-12-06, E-114 órdenes de Rafael 21:36 y 22:33: REDISEÑO DE FILTROS —al abrir, solo el mapa; botón naranja «Filtros»
 // arriba que abre una vista de pantalla completa solo con filtros: Lugar, Actividades y Servicios, «Seleccionar todos / Quitar todos» y el
 // detalle de cada tipo al lado; «Ver mapa» o «atrás» vuelven al mapa filtrado—). Antes:
@@ -1505,7 +1507,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v2.36';
+const APP_V = 'v2.37';
 function avisoVersion(v) { if (v && v !== APP_V) { $('actuV').textContent = v; $('actuB').hidden = false; } }
 $('actuBb').onclick = () => { $('actuB').hidden = true; location.reload(); };
 $('actuBx').onclick = () => { $('actuB').hidden = true; };
@@ -1672,7 +1674,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v2.36', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v2.37', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
@@ -1786,6 +1788,7 @@ const leeG = () => { try { return JSON.parse(localStorage.getItem(GUARD_K) || '{
 const ponG = o => { try { localStorage.setItem(GUARD_K, JSON.stringify(Object.assign(leeG(), o))); } catch (e) {} };
 const UAg = navigator.userAgent || '';
 const G_IOS = /iPhone|iPad|iPod/.test(UAg) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+if (G_IOS) document.documentElement.classList.add('ios');   // v2.37: casillas a 16 px solo en iOS (sin zoom al tocarlas)
 const G_AND = /Android/.test(UAg);
 const G_APP = /FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Line\/|Telegram|Snapchat|TikTok|musical_ly|; wv\)/.test(UAg);   // navegador dentro de otra app
 const G_SAMSUNG = /SamsungBrowser/.test(UAg), G_IOS_OTRO = G_IOS && /CriOS|FxiOS|EdgiOS/.test(UAg);
@@ -1801,6 +1804,7 @@ function intentChrome() {   // E-113: abre esta misma dirección en Chrome desde
   return 'intent://' + u.host + u.pathname + u.search + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(u.toString()) + ';end';
 }
 function abreGuardar() {
+  if (G_IOS && !EN_TRAD) { abreIOS(); return; }   // v2.37: iPhone/iPad → pantalla de instalar con animación
   const pl = gPlataforma(), C = $('guardC'); gEvento('abre-' + pl);
   let h = '';
   if (pl === 'traducida') h = '<p>Para guardarlo, ábrelo sin traducir (en español) y guárdalo desde ahí; luego puedes usar 🌐 cuando quieras.</p>'
@@ -1808,14 +1812,14 @@ function abreGuardar() {
   else if (pl === 'instalable') h = '<p>Se guarda como una app: icono en la pantalla de inicio (o en el escritorio), se abre a pantalla completa y funciona sin cobertura.</p>'
     + '<button type="button" class="ginst" id="gInst">📲 Instalar el mapa</button>';
   else if (pl === 'iphone') h = '<p>En iPhone o iPad, en ' + (G_IOS_OTRO ? 'este navegador' : 'Safari') + ':</p><ol><li>Toca el botón <b>Compartir</b> <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M7 10H5v11h14V10h-2"/></svg> (el cuadrado con la flecha hacia arriba' + (G_IOS_OTRO ? ', arriba a la derecha' : ', abajo') + ').</li>'
-    + '<li>Baja y elige <b>«Añadir a pantalla de inicio»</b>.</li><li>Pulsa <b>«Añadir»</b>. Ya tienes el icono «Actividades».</li></ol>'
+    + '<li>Baja y elige <b>«Añadir a pantalla de inicio»</b>.</li><li>Pulsa <b>«Añadir»</b>. Ya tienes el icono «CanterMaps».</li></ol>'
     + (G_IOS_OTRO ? '<p class="actu">Si no te sale esa opción, abre el enlace en Safari y hazlo allí.</p>' : '');
   else if (pl === 'dentro-de-app') h = '<p>Lo estás viendo dentro de otra app (WhatsApp, Instagram, Telegram…) y desde ahí no se puede guardar.</p>'
     + (G_AND ? '<a class="ginst" id="gChrome" href="' + intentChrome() + '">🌐 Abrir en Chrome</a>' : '')
     + '<ol><li>Toca el menú <b>⋮</b> o <b>···</b> (arriba).</li><li>Elige <b>«Abrir en Chrome»</b>, <b>«Abrir en el navegador»</b> o <b>«Abrir en Safari»</b>.</li><li>Allí toca <b>«📲 Guardar el mapa»</b>.</li></ol>'
     + '<p class="actu">O copia el enlace y pégalo en tu navegador.</p>';
   else if (pl === 'android') h = (G_SAMSUNG
-      ? '<p>En Samsung Internet:</p><ol><li>Toca el menú <b>≡</b> (abajo).</li><li>Elige <b>«Añadir página a»</b> → <b>«Pantalla de inicio»</b>.</li><li>Confirma. Ya tienes el icono «Actividades».</li></ol>'
+      ? '<p>En Samsung Internet:</p><ol><li>Toca el menú <b>≡</b> (abajo).</li><li>Elige <b>«Añadir página a»</b> → <b>«Pantalla de inicio»</b>.</li><li>Confirma. Ya tienes el icono «CanterMaps».</li></ol>'
       : '<p><b>Si arriba a la derecha ves los tres puntos ⋮</b> (estás en Chrome): tócalos y elige <b>«Instalar aplicación»</b> o <b>«Añadir a pantalla de inicio»</b>.</p>')
     + '<p><b>Si no ves los tres puntos</b> (lo has abierto desde Telegram, WhatsApp, el correo u otra app): ábrelo en Chrome con este botón y guárdalo allí.</p>'
     + '<a class="ginst" id="gChrome" href="' + intentChrome() + '">🌐 Abrir en Chrome</a>'
@@ -1885,7 +1889,8 @@ async function comparte(titulo, texto, url) {
 // E-114 v1.90 (orden de Rafael 19:14): botón redondo de INSTALAR junto a «Compartir»; usa beforeinstallprompt si existe y, si no,
 // abre la hoja «Guardar el mapa» con los pasos de cada móvil; se oculta cuando el mapa ya se abre como app instalada.
 const enApp = () => { try { return matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: minimal-ui)').matches || navigator.standalone === true; } catch (e) { return false; } };
-function pintaInst() { const b = $('btnTopInst'); if (b) b.hidden = enApp(); }
+function pintaInst() { const b = $('btnTopInst'); if (!b) return; b.hidden = enApp();
+  if (G_IOS && !b.classList.contains('instTxt')) { b.classList.add('instTxt'); b.textContent = 'Instalar'; b.title = 'Instalar CanterMaps en tu pantalla de inicio'; } }   // v2.37
 $('btnTopInst').onclick = async () => { gEvento('boton-instalar'); const pr = promptInst; if (!pr) { abreGuardar(); return; }
   promptInst = null; try { pr.prompt(); const r = await pr.userChoice; gEvento(r && r.outcome === 'accepted' ? 'acepta' : 'rechaza'); if (r && r.outcome === 'accepted') guardado(); } catch (e) {} pintaInst(); };
 addEventListener('appinstalled', pintaInst); pintaInst();
@@ -2351,3 +2356,33 @@ $('side').addEventListener('change', filFlechas);
 new MutationObserver(() => { const m = ($('count').textContent || '').match(/^[\d.]+/); $('filCuenta').textContent = m ? '(' + m[0] + ' puntos)' : ''; })
   .observe($('count'), {childList: true, characterData: true, subtree: true});
 filFlechas(); setTimeout(filFlechas, 1500);
+
+
+// ---------- E-114 v2.37 (Rafael 2026-12-06 21:39–21:46 y 22:34): INSTALAR EN iPHONE / iPAD ----------
+// iOS no tiene botón de instalar: se hace en Safari con Compartir → «Añadir a pantalla de inicio» → «Añadir». Esta pantalla lo explica con dos
+// pasos grandes y una animación en bucle (6 fotogramas de 1,7 s, SVG + CSS, sin vídeo ni red) sincronizada con el paso resaltado.
+const IOS_IPAD = /iPad/.test(UAg) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let IOS_T = null, IOS_F = 1;
+function iosPinta() {
+  const s = $('iosAnim'); if (!s) return; s.setAttribute('data-f', String(IOS_F));
+  $('iosP1').classList.toggle('on', IOS_F <= 2); $('iosP2').classList.toggle('on', IOS_F === 3 || IOS_F === 4); $('iosP3').classList.toggle('on', IOS_F >= 5);
+}
+function iosPara() { if (IOS_T) clearInterval(IOS_T); IOS_T = null; $('iosPausa').textContent = '▶ Seguir'; }
+function iosSigue() { if (IOS_T) clearInterval(IOS_T); IOS_T = setInterval(() => { IOS_F = IOS_F % 6 + 1; iosPinta(); }, 1700); $('iosPausa').textContent = '⏸ Pausa'; }
+function abreIOS() {
+  const otro = /CriOS|FxiOS|EdgiOS/.test(UAg), arriba = IOS_IPAD || otro;
+  $('iosAnim').setAttribute('class', arriba ? 'ipd' : 'iph');
+  $('iosDonde').textContent = otro ? 'arriba a la derecha, junto a la dirección' : IOS_IPAD ? 'arriba, en la barra de Safari' : 'abajo, en la barra de Safari';
+  $('iosApp').hidden = !G_APP;
+  IOS_F = 1; iosPinta(); $('iosD').hidden = false; iosSigue();
+  gEvento('abre-ios' + (G_APP ? '-app' : otro ? '-otro' : IOS_IPAD ? '-ipad' : ''));
+  setTimeout(() => $('iosX').focus(), 30);
+}
+function cierraIOS() { iosPara(); $('iosD').hidden = true; }
+$('iosX').addEventListener('click', cierraIOS);
+$('iosPausa').addEventListener('click', () => { if (IOS_T) iosPara(); else iosSigue(); });
+$('iosRep').addEventListener('click', () => { IOS_F = 1; iosPinta(); iosSigue(); });
+$('iosCopia').addEventListener('click', async () => { let ok = false; try { await navigator.clipboard.writeText(urlMapa()); ok = true; } catch (e) {}
+  aviso(ok ? 'Enlace copiado: pégalo en Safari' : 'Copia este enlace: ' + urlMapa(), ok ? 2600 : 9000); gEvento('copia-ios'); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('iosD').hidden) cierraIOS(); });
+pintaInst();

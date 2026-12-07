@@ -120,7 +120,7 @@ async function miran() {
   barras($('tipos'), evs(hs, 'tipo/'), 15); barras($('filtros'), evs(hs, 'filtro/'), 20); barras($('busquedas'), evs(hs, 'buscado/'), 25);
   const z = evs(hs, 'zona/'); barras($('zonas'), z.map(([k, n]) => [k.replace('_', '°N ') + '°E', n]), 12);
   ZMAP = L.map('zonasMapa', {attributionControl: true}).setView([40, -3], 3);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 8, attribution: '© OpenStreetMap'}).addTo(ZMAP);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 8, referrerPolicy: 'strict-origin', attribution: '© OpenStreetMap'}).addTo(ZMAP);
   const m = Math.max(1, ...z.map(x => x[1]));
   for (const [k, n] of z) { const [la, lo] = k.split('_').map(Number); if (isFinite(la) && isFinite(lo)) L.rectangle([[la, lo], [la + 5, lo + 5]], {color: '#e65100', weight: 1, fillOpacity: 0.15 + 0.6 * n / m}).bindTooltip(n + ' vistas').addTo(ZMAP); }
 }
@@ -155,7 +155,7 @@ function tarjeta(e, i) {
   const cap = (ESQ.capas[e.capa] || {}).l || e.capa;
   return `<div class="tar ed" id="ed${i}"><div class="cab"><b>${e.tipo === 'nuevo' ? '➕ NUEVO' : '✏️ Corrección'} · ${esc(cap)} · ${esc(e.nombre_actual || c.nombre || '')}</b><span class="mut">${esc(e.fecha)} · ${esc(e.id)}${e.punto_id ? ' · ' + esc(e.punto_id) : ''}</span></div>
     <table><tr><th>Campo</th><th>Antes</th><th>Propuesto</th></tr>${filas || '<tr><td colspan="3" class="mut">Solo cambia la ubicación o la foto.</td></tr>'}</table>
-    ${e.la !== '' || e.pla !== '' ? `<div class="mini" id="mm${i}"></div><p class="mut">🟠 propuesto · ⚪ actual (si se conoce) · 🅿️ parking. Puedes arrastrar los puntos antes de aprobar.</p>` : ''}
+    ${e.la !== '' || e.pla !== '' ? `<div class="mini" id="mm${i}"></div><p class="mut">🟠 propuesto · ⚪ actual (si se conoce) · 🅿️ parking. Puedes arrastrar los puntos antes de aprobar.</p>${e.la !== '' ? `<p class="mut">Punto: ${coordTxt(esc(e.la), esc(e.lo))}</p>` : ''}${e.pla !== '' ? `<p class="mut">🅿️ Parking: ${coordTxt(esc(e.pla), esc(e.plo))}</p>` : ''}` : ''}
     ${e.foto_id ? `<button class="btn gris" type="button" data-a="foto" data-i="${i}">📷 Ver foto</button><div id="ft${i}"></div>` : ''}
     <div class="acc"><button class="btn ok" type="button" data-a="aprobar" data-i="${i}">✅ Aprobar</button><button class="btn mal" type="button" data-a="rechazar" data-i="${i}">❌ Rechazar</button>
     <button class="btn gris" type="button" data-a="editar" data-i="${i}">✏️ Editar antes de aprobar</button>${e.punto_id ? `<button class="btn gris" type="button" data-a="hist" data-i="${i}">🕘 Historial</button>` : ''}</div><div id="ex${i}"></div></div>`;
@@ -163,7 +163,7 @@ function tarjeta(e, i) {
 const MM = {};
 function minimapa(e, i) {
   const el = $('mm' + i); if (!el) return;
-  const m = L.map(el, {zoomControl: true, attributionControl: false}); L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19}).addTo(m);
+  const m = L.map(el, {zoomControl: true, attributionControl: false}); L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, referrerPolicy: 'strict-origin'}).addTo(m);
   const pts = [], o = MM[i] = {map: m};
   const a = JSON.parse(e.antes_json || '{}');
   if (a.la != null && a.lo != null) { L.circleMarker([a.la, a.lo], {radius: 7, color: '#fff', fillOpacity: 0.3}).addTo(m); pts.push([a.la, a.lo]); }
@@ -291,7 +291,7 @@ function tarjetaBz(x) {
 function miniBz(x) {
   const i = BUZ.indexOf(x), el = $('bm' + i); if (!el || typeof L === 'undefined') return;
   let o = {}; try { o = JSON.parse(x.json); } catch (e) { return; }
-  const m = L.map(el, {zoomControl: true, attributionControl: false}); L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19}).addTo(m);
+  const m = L.map(el, {zoomControl: true, attributionControl: false}); L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, referrerPolicy: 'strict-origin'}).addTo(m);
   const pts = [[+o.la, +o.lo]]; L.circleMarker(pts[0], {radius: 8, color: '#e65100', fillOpacity: 0.8}).addTo(m);
   if (o.antes && o.antes.la != null) { const p = [+o.antes.la, +o.antes.lo]; L.circleMarker(p, {radius: 7, color: '#fff', fillOpacity: 0.3}).addTo(m); pts.push(p); }
   if (pts.length > 1) m.fitBounds(pts, {padding: [25, 25], maxZoom: 16}); else m.setView(pts[0], 15);
