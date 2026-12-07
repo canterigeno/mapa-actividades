@@ -271,8 +271,7 @@ const osm = L.tileLayer(TILE, {maxZoom: 18, attribution: '© colaboradores de Op
 // Mapa base propio sin cobertura (PMTiles, vectorial, zoom 0–9; más allá se amplía).
 const BASE_URL = new URL('mapa-base/espana.pmtiles', location.href).href, BASE_CACHE = 'mapabase-v1';
 const oscuro = matchMedia('(prefers-color-scheme: dark)').matches;
-const base = (window.protomapsL ? protomapsL.leafletLayer({url: BASE_URL, flavor: oscuro ? 'dark' : 'light', lang: 'es', maxDataZoom: 9, maxZoom: 18,
-  attribution: '© colaboradores de OpenStreetMap · Protomaps'}) : null);
+const base = null;   // v2.53: sin mapa base descargable (descargas de mapa quitadas)
 if (base) L.control.layers({'OpenStreetMap (con cobertura)': osm, 'España sin cobertura (propio)': base}, null, {position: 'topright'}).addTo(map);
 async function baseGuardada() { try { return !!(await (await caches.open(BASE_CACHE)).match(BASE_URL)); } catch (e) { return false; } }
 async function eligeBase() {
@@ -1377,45 +1376,9 @@ function estado(t) { $('estado').textContent = t; }
 function teselas(b, z) { const n = 2 ** z, X = lo => Math.floor((lo + 180) / 360 * n),
   Y = la => { const r = la * Math.PI / 180; return Math.floor((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n); };
   const out = []; for (let x = X(b.getWest()); x <= X(b.getEast()); x++) for (let y = Y(b.getNorth()); y <= Y(b.getSouth()); y++) out.push(TILE.replace('{z}', z).replace('{x}', x).replace('{y}', y)); return out; }
-$('btnZona').onclick = async () => {
-  if (!('caches' in window)) return estado('Este navegador no permite guardar mapas.');
-  const z0 = map.getZoom(); if (z0 < 9) return estado('Acerca más el mapa (zoom 9 o más) a la zona que quieras guardar y vuelve a pulsar.');
-  let lista = []; for (let z = z0; z <= Math.min(15, z0 + 3); z++) { const t = teselas(map.getBounds(), z); if (lista.length + t.length > MAXT) break; lista = lista.concat(t); }
-  const c = await caches.open('teselas-v1'); let ok = 0;
-  for (let i = 0; i < lista.length; i++) { try { if (!(await c.match(lista[i]))) { const r = await fetch(lista[i], {mode: 'cors'}); if (r.ok) await c.put(lista[i], r); } ok++; } catch (e) {}
-    if (i % 20 === 0) estado(`Guardando mapa: ${i}/${lista.length}…`); }
-  const dc = await caches.open('datos-v1'); try { const r = await fetch(DATOS_URL, {cache: 'no-cache'}); if (r.ok) await dc.put(DATOS_URL, r); } catch (e) {}
-  if (X.length) try { const r = await fetch(CAPAS_URL, {cache: 'no-cache'}); if (r.ok) await dc.put(CAPAS_URL, r); } catch (e) {}   // E-073
-  for (const k of Object.keys(YCARGA)) if (YCARGA[k]) try { const r = await fetch(YURL[k], {cache: 'no-cache'}); if (r.ok) await dc.put(YURL[k], r); } catch (e) {}   // E-101: capas CC BY-SA encendidas
-  try { const r = await fetch(LUG_URL, {cache: 'no-cache'}); if (r.ok) await dc.put(LUG_URL, r); } catch (e) {}   // E-094: pueblos del buscador
-  if (YEU.idx) for (const u of [YEU_IDX].concat(YEU.ri ? [YEU_RI] : [], YEUN ? [YEU_NOM] : [], yeuClaves(YEU.idx).filter(k => YEU.celdas[k]).map(k => 'cc-by-sa/eu-m-' + k + '.json'))) try { const r = await fetch(u, {cache: 'no-cache'}); if (r.ok) await dc.put(u, r); } catch (e) {}   // E-115 F1b
-  if (euOn() && EUI) for (const u of [EU_IDX, EU_SUB].concat(EUN ? [EU_NOM] : [], euCeldas(map.getBounds()).flatMap(k => (euTiene(k) ? ['eu/c/' + k + '.json'] : []).concat(euAgua() && euTiene(k, true) ? ['eu/a/' + k + '.json'] : [])))) try { const r = await fetch(u, {cache: 'no-cache'}); if (r.ok) await dc.put(u, r); } catch (e) {}   // E-111
-  if (GEO.L) for (const u of ['lugares-admin', 'T'].concat(X.length ? ['X'] : [], Object.keys(YCARGA).filter(k => YCARGA[k]), YEU.ri ? ['er'] : [],
-      YEU.idx ? yeuClaves(YEU.idx).filter(k => YEU.celdas[k]).map(k => 'em/' + k) : [],
-      EUI ? euCeldas(map.getBounds()).flatMap(k => (euTiene(k) ? ['c/' + k] : []).concat(euAgua() && euTiene(k, true) ? ['a/' + k] : [])) : []).map(n => GEO_DIR + n + '.json'))
-    try { const r = await fetch(u, {cache: 'no-cache'}); if (r.ok) await dc.put(u, r); } catch (e) {}   // E-114 v1.79: índices de país / región / municipio
-  estado(`Zona guardada para usar sin cobertura: ${ok} teselas (zoom ${z0}–${Math.min(15, z0 + 3)}) y los puntos.`);
-};
-
-// v2.52 (Rafael 2026-12-08 00:33): los botones de «sin cobertura» SALEN de Filtros: botón propio «⬇ Sin cobertura» a la vista en el mapa.
-{ const cajaSC = $('scBtns'), bz = $('btnZona'), bb = $('btnBase');
-  bz.textContent = '⬇ Guardar lo que ves en pantalla'; bb.textContent = '🗺 Mapa general de España (30 MB, poco detalle)';
-  cajaSC.append(bz, bb);
-  const est0 = estado; $('btnSinCob').onclick = () => { $('scBox').hidden = !$('scBox').hidden; $('scEst').textContent = ''; };
-  $('scX').onclick = () => { $('scBox').hidden = true; };
-  new MutationObserver(() => { if (!$('scBox').hidden) $('scEst').textContent = $('estado').textContent; }).observe($('estado'), {childList: true, characterData: true, subtree: true}); }
-// ---------- mapa base de España sin cobertura (una sola descarga) ----------
-$('btnBase').onclick = async () => {
-  if (!base || !('caches' in window)) return estado('Este navegador no permite guardar el mapa base.');
-  if (await baseGuardada()) { estado('El mapa base de España ya está guardado: se usa solo cuando no hay cobertura.'); return; }
-  try {
-    estado('Descargando el mapa base de España (unos 30 MB, mejor con wifi)…');
-    const r = await fetch(BASE_URL, {cache: 'no-cache'}); if (!r.ok) throw new Error(r.status);
-    await (await caches.open(BASE_CACHE)).put(BASE_URL, r);
-    estado('Mapa base de España guardado (zoom 0–9, carreteras, pueblos, ríos, zonas verdes y agua). Sin cobertura se usa solo.');
-  } catch (e) { estado('No se ha podido descargar el mapa base: ' + e.message); }
-};
-eligeBase();
+// v2.53 (Rafael 2026-12-08 00:36): DESCARGAS DE MAPA QUITADAS del todo por ahora («Guardar zona», mapa base de España y el botón
+// «⬇ Sin cobertura»). Se borra lo que ya hubiera guardado en el móvil para liberar espacio. Los PUNTOS siguen guardándose solos.
+try { if ('caches' in window) ['teselas-v1', BASE_CACHE].forEach(n => caches.delete(n)); } catch (e) {}
 
 // ---------- parkings marcados a mano (v1.14; v1.15: superior «s» o inferior «i») ----------
 // Se guardan en este navegador; «Exportar mis parkings» da un CSV para pegarlo en la tabla online (Google Sheet) y que llegue a todos.
@@ -1674,7 +1637,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v2.52';
+const APP_V = 'v2.53';
 function avisoVersion(v) { if (v && v !== APP_V) { $('actuV').textContent = v; $('actuB').hidden = false; } }
 $('actuBb').onclick = () => { $('actuB').hidden = true; location.reload(); };
 $('actuBx').onclick = () => { $('actuB').hidden = true; };
@@ -1841,7 +1804,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v2.52', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v2.53', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
