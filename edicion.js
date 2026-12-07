@@ -169,6 +169,20 @@ async function sincroniza() {
   } catch (e) {}
   aplicaTodo(); manda();
 }
+// v2.48e (Rafael 2026-12-07 22:24): los sitios nuevos de usuarios salen con el icono de SU tipo (no la chincheta genérica); los míos pendientes, medio transparentes.
+const NOMCAPA = {pernocta: 'Pernocta', ferrata: 'Vía ferrata', barranco: 'Barranco', cueva: 'Cueva', refugio: 'Refugio', ducha: 'Ducha', agua: 'Agua', vaciado: 'Vaciado'};
+function icoCapa(c) { try { const cs = c.campos || {};
+  switch (c.capa) {
+    case 'pernocta': return cs.tipo_sitio === 'camping' ? icoAct('T', COL.verde) : ICOVAN.verde;
+    case 'ferrata': return icoAct('f', COL.gris);
+    case 'barranco': return icoAct('B', COL.gris);
+    case 'cueva': return icoAct('K', CUEVA);
+    case 'refugio': return icoAct('Q', REFU);
+    case 'ducha': return icoAct('D', XK.h.c);
+    case 'agua': return icoAct('G', XK.a.c);
+    case 'vaciado': return icoAct('V', XK.v.c);
+  } } catch (e) {}
+  return ICO_ED; }
 // Aplica encima de los datos: primero lo aprobado (todos), después lo mío pendiente (solo aquí). Lo nuevo se pinta en una capa propia.
 const NUEVOS = L.layerGroup().addTo(map);
 function aplicaTodo() {
@@ -176,7 +190,7 @@ function aplicaTodo() {
   const lista = APROB.map(c => ({c, mio: false})).concat(MIAS.filter(r => r.estado === 'cola' || r.estado === 'enviada').map(r => ({c: Object.assign({}, r.prop, {campos: r.prop.campos}), mio: r})));
   for (const {c, mio} of lista) {
     if (c.tipo === 'nuevo' && c.la != null) {
-      const m = L.marker([c.la, c.lo], {title: c.campos.nombre || '', icon: ICO_ED}).addTo(NUEVOS);
+      const m = L.marker([c.la, c.lo], {title: (c.campos.nombre || NOMCAPA[c.capa] || '') + (mio ? ' (pendiente de revisar)' : ''), icon: icoCapa(c), opacity: mio ? .55 : 1}).addTo(NUEVOS);
       m.on('click', () => abreFicha(fichaNuevo(c, mio), [c.la, c.lo], null)); continue;
     }
     const p = P.find(q => q.id === c.punto_id);
