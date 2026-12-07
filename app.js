@@ -1230,6 +1230,7 @@ function aplicar() {
   // v2.48g (Rafael 22:34): los sitios NUEVOS de usuarios van en el mismo agrupador (se juntan en burbujas) y siguen los filtros de tipo y radio.
   const onN = []; try { const XSn = vals('cap'), CAPT = {pernocta: 'p', ferrata: 'f', barranco: 'b', cueva: 'c', refugio: 'r'}, CAPX = {agua: 'a', vaciado: 'v', ducha: 'h'};
     for (const m of (window.NUEVOS_MK || [])) { const k = m._capa, tt = CAPT[k], xx = CAPX[k];
+      if (m._mio) { onN.push(m); continue; }   // v2.48h: lo mío pendiente se ve siempre (si no, con Pernocta apagada no lo encontraba)
       if (tt ? !T.has(tt) : xx ? !XSn.has(xCap(xx)) : false) continue;
       if (CEN) { const ll = m.getLatLng(), d = distKm(CEN.lat, CEN.lng, ll.lat, ll.lng); if (R != null && d > R) continue; }
       onN.push(m); } } catch (e) { console.warn('nuevos', e); }

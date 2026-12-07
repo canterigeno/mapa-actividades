@@ -50,7 +50,7 @@ function html(capa, v, titulo, conUbic) {
     if (d.largo) return `<label class="edc">${esc(d.l)}<textarea id="${id}" maxlength="${d.max}" rows="3">${esc(val || '')}</textarea></label>`;
     return `<label class="edc">${esc(d.l)}<input id="${id}" type="${d.t === 'url' ? 'url' : 'text'}" maxlength="${d.max || 300}" value="${esc(val || '')}"></label>`;
   };
-  return `<div class="edf"><h3>${esc(titulo)}</h3>${conUbic ? `<div class="edc"><span>Ubicación</span><div class="edb edu"><button type="button" id="edAqui">📍 Estoy aquí</button><button type="button" id="edMapa">✋ Elegir en el mapa</button></div><small id="edUbi" class="actu"></small></div>` : ''}
+  return `<div class="edf"><h3>${esc(titulo)}</h3>${conUbic ? `<div class="edc"><span>Ubicación</span><div class="edb edu"><button type="button" id="edAqui">📍 Estoy aquí</button><button type="button" id="edMapa">✋ Elegir en el mapa</button></div><small id="edUbi" class="actu"></small><div id="edMini" hidden></div></div>` : ''}
     ${camposDe(capa).map(campo).join('')}
     <div class="edc"><span>Foto (opcional)</span><div class="edb"><button type="button" id="edCam">📷 Hacer foto</button></div><input id="ed_cam" type="file" accept="image/*" capture="environment" hidden><small id="edCamT" class="actu"></small><label class="actu">o elige una de la galería: <input id="ed_foto" type="file" accept="image/*"></label></div>
     <input id="ed_web" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-5000px">
@@ -79,14 +79,27 @@ async function foto() {
 
 // ---------- abrir el editor ----------
 let UB = null, UBMK = null, GPS_W = null, GPS_T = null;
-function ponUbic(la, lo, prec) {
+function ponUbic(la, lo, prec, desdeMini) {
   UB = {la: Math.round(la * 1e6) / 1e6, lo: Math.round(lo * 1e6) / 1e6};
   if (!UBMK) { UBMK = L.marker([la, lo], {draggable: true, zIndexOffset: 2000, icon: ICO_ED}).addTo(map); UBMK.on('dragend', () => { const ll = UBMK.getLatLng(); UB = {la: +ll.lat.toFixed(6), lo: +ll.lng.toFixed(6)}; pinta(); }); }
   else UBMK.setLatLng([la, lo]);
   const pinta = () => { const t = $('edUbi'); if (t) t.textContent = `${UB.la.toFixed(5)}, ${UB.lo.toFixed(5)}` + (prec ? ` · precisión ±${Math.round(prec)} m` + (prec > 50 ? ' ⚠️ mala: afina arrastrando el punto' : '') : '') + ' · puedes arrastrar el punto'; };
-  pinta();
+  pinta(); if (!desdeMini) miniUbic(prec); else if (EDMINI && EDMINI._circ) { EDMINI.removeLayer(EDMINI._circ); EDMINI._circ = null; }
 }
-function quitaUbic() { if (UBMK) { map.removeLayer(UBMK); UBMK = null; } UB = null; }
+// v2.48h (Rafael 22:57): el punto se ve y se arrastra en un MAPA PEQUEÑO dentro del formulario (el grande queda tapado detrás).
+let EDMINI = null, EDMK = null;
+function miniUbic(prec) { const d = $('edMini'); if (!d || !UB) return; d.hidden = false;
+  if (!EDMINI) { EDMINI = L.map(d, {attributionControl: false, zoomControl: true}).setView([UB.la, UB.lo], 17);
+    L.tileLayer(TILE, {maxZoom: 19}).addTo(EDMINI);
+    EDMK = L.marker([UB.la, UB.lo], {draggable: true, icon: ICO_ED}).addTo(EDMINI);
+    EDMK.on('dragend', () => { const ll = EDMK.getLatLng(); ponUbic(ll.lat, ll.lng, null, true); });
+    EDMINI.on('click', ev => { EDMK.setLatLng(ev.latlng); ponUbic(ev.latlng.lat, ev.latlng.lng, null, true); });
+    setTimeout(() => { try { EDMINI.invalidateSize(); EDMINI.setView([UB.la, UB.lo], 17); } catch (e) {} }, 80); }
+  else { EDMK.setLatLng([UB.la, UB.lo]); EDMINI.panTo([UB.la, UB.lo]); }
+  if (EDMINI._circ) { EDMINI.removeLayer(EDMINI._circ); EDMINI._circ = null; }
+  if (prec) EDMINI._circ = L.circle([UB.la, UB.lo], {radius: prec, color: '#1e88e5', weight: 1, fillOpacity: .12, interactive: false}).addTo(EDMINI); }
+function quitaMini() { if (EDMINI) { try { EDMINI.remove(); } catch (e) {} EDMINI = null; EDMK = null; } }
+function quitaUbic() { if (UBMK) { map.removeLayer(UBMK); UBMK = null; } UB = null; quitaMini(); }
 async function abre(capa, p, x, nuevo) {
   await esquema(); ED = {capa, p, x, nuevo, t0: Date.now()};
   const v = nuevo ? {} : actuales(capa, p, x), tit = (nuevo ? '➕ Añadir: ' : '✏️ Editar: ') + ESQ.capas[capa].l;
@@ -143,6 +156,8 @@ async function enviar() {
   if (fo) prop.foto = fo;
   const r = {loc: Date.now().toString(36), f: new Date().toISOString(), estado: 'cola', prop, web: $('ed_web').value, ms: Date.now() - ED.t0};
   MIAS.push(r); guarda(); cierra(); aplicaTodo();
+  if (nuevo && prop.la != null) { try { ponModo('mapa', true); } catch (e) {}   // v2.48h: ver dónde ha quedado
+    setTimeout(() => { try { map.setView([prop.la, prop.lo], Math.max(map.getZoom(), 16)); L.popup({autoPan: true}).setLatLng([prop.la, prop.lo]).setContent('✅ <b>Tu propuesta</b><br>pendiente de revisión').openOn(map); } catch (e) {} }, 250); }
   await manda(); ev('edicion/' + prop.tipo + '-' + capa, 'Edición');
   estado(r.estado === 'enviada' ? '✅ Guardado y enviado: lo verás ya en tu móvil como «pendiente de revisión».' : '📴 Sin conexión: queda guardado y se enviará solo al volver la cobertura.');
 }
@@ -192,7 +207,7 @@ function aplicaTodo() {
   for (const {c, mio} of lista) {
     if (c.tipo === 'nuevo' && c.la != null) {
       const m = L.marker([c.la, c.lo], {title: (c.campos.nombre || NOMCAPA[c.capa] || '') + (mio ? ' (pendiente de revisar)' : ''), icon: icoCapa(c), opacity: mio ? .55 : 1}).addTo(NUEVOS);
-      m.on('click', () => abreFicha(fichaNuevo(c, mio), [c.la, c.lo], null)); m._capa = c.capa; window.NUEVOS_MK.push(m); continue;
+      m.on('click', () => abreFicha(fichaNuevo(c, mio), [c.la, c.lo], null)); m._capa = c.capa; m._mio = !!mio; window.NUEVOS_MK.push(m); continue;
     }
     const p = P.find(q => q.id === c.punto_id);
     if (p) { if (!p._orig) p._orig = {n: p.n, la: p.la, lo: p.lo, K: p.K, V: p.V, A: p.A, C: p.C, rm: p.rm, ps: p.ps, pi: p.pi};
