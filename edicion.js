@@ -217,11 +217,17 @@ function icoCapa(c) { try { const cs = c.campos || {};
 // Aplica encima de los datos: primero lo aprobado (todos), después lo mío pendiente (solo aquí). Lo nuevo se pinta en una capa propia.
 const NUEVOS = L.layerGroup();   // v2.48g: ya no va suelto en el mapa; sus marcadores entran en el agrupador de app.js (window.NUEVOS_MK)
 window.NUEVOS_MK = [];
+const MISMO_M = 40;   // v2.49: metros por debajo de los cuales dos sitios del mismo tipo son el mismo
 function aplicaTodo() {
   NUEVOS.clearLayers(); window.NUEVOS_MK = [];
   const lista = APROB.map(c => ({c, mio: false})).concat(MIAS.filter(r => r.estado === 'cola' || r.estado === 'enviada').map(r => ({c: Object.assign({}, r.prop, {campos: r.prop.campos}), mio: r})));
   for (const {c, mio} of lista) {
     if (c.tipo === 'nuevo' && c.la != null) {
+      // v2.49 (Rafael 2026-12-07 23:37): a menos de 40 m del mismo tipo = el MISMO sitio. Se queda el primero (los aprobados van antes que los míos)
+      // o el que ya está en el mapa; los demás no se pintan otra vez, solo suman un aviso más a ese sitio.
+      const ya = window.NUEVOS_MK.find(q => q._capa === c.capa && dist(q.getLatLng().lat, q.getLatLng().lng, c.la, c.lo) < MISMO_M);
+      if (ya) { ya._veces = (ya._veces || 1) + 1; continue; }
+      if (cercanos(c.capa, c.la, c.lo).some(o => o.d < MISMO_M)) continue;
       const m = L.marker([c.la, c.lo], {title: (c.campos.nombre || NOMCAPA[c.capa] || '') + (mio ? ' (pendiente de revisar)' : ''), icon: icoCapa(c), opacity: mio ? .55 : 1}).addTo(NUEVOS);
       m.on('click', () => abreFicha(fichaNuevo(c, mio), [c.la, c.lo], null)); m._capa = c.capa; m._mio = !!mio; window.NUEVOS_MK.push(m); continue;
     }
