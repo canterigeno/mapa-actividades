@@ -167,8 +167,8 @@ function minimapa(e, i) {
   const pts = [], o = MM[i] = {map: m};
   const a = JSON.parse(e.antes_json || '{}');
   if (a.la != null && a.lo != null) { L.circleMarker([a.la, a.lo], {radius: 7, color: '#fff', fillOpacity: 0.3}).addTo(m); pts.push([a.la, a.lo]); }
-  if (e.la !== '') { o.p = L.marker([e.la, e.lo], {draggable: true}).addTo(m); pts.push([e.la, e.lo]); }
-  if (e.pla !== '') { o.pk = L.marker([e.pla, e.plo], {draggable: true, title: 'Parking'}).bindTooltip('🅿️', {permanent: true}).addTo(m); pts.push([e.pla, e.plo]); }
+  if (e.la !== '') { o.p = L.marker([e.la, e.lo], {draggable: true, icon: L.icon({iconUrl: '../vendor/marker-icon.png', iconRetinaUrl: '../vendor/marker-icon.png', iconSize: [25, 41], iconAnchor: [12, 41], popupAnchor: [1, -34], tooltipAnchor: [16, -28]})}).addTo(m); pts.push([e.la, e.lo]); }
+  if (e.pla !== '') { o.pk = L.marker([e.pla, e.plo], {draggable: true, title: 'Parking', icon: L.icon({iconUrl: '../vendor/marker-icon.png', iconRetinaUrl: '../vendor/marker-icon.png', iconSize: [25, 41], iconAnchor: [12, 41], popupAnchor: [1, -34], tooltipAnchor: [16, -28]})}).bindTooltip('🅿️', {permanent: true}).addTo(m); pts.push([e.pla, e.plo]); }
   if (pts.length > 1) m.fitBounds(pts, {padding: [25, 25], maxZoom: 16}); else m.setView(pts[0], 15);
 }
 window.verFoto = async i => { const j = await api('foto', {id: PEND[i].id}); $('ft' + i).innerHTML = j.ok ? `<img src="${j.data}" alt="Foto de la propuesta">` : '<p class="err">No se pudo cargar la foto.</p>'; };

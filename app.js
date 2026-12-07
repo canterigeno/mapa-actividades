@@ -1,3 +1,6 @@
+// CanterMaps v2.47 (2026-12-07, E-114 cola 15:05–17:11, DEPURACIÓN: contador «Ver mapa» con fuera de España, radio con casilla editable
+// y barra de 1 km, «Ver mapa» encuadra el grueso de puntos sin aislados, icono roto del punto añadido, nombre opcional en pernocta y
+// servicios, foto con cámara, GPS con varias lecturas, 🐞 visible, etiqueta del filtro de lugar, «🧭 Cómo llegar» grande con aviso). Antes:
 // CanterMaps v2.46 (2026-12-07, E-114 cola 11:49-11:53: ferratas dudosas del My Maps «Vías Ferratas en España» resueltas por el agente
 // «ferratista»: las distintas se añaden y el punto genérico «Río Mijares» se oculta; solo datos). Antes:
 // CanterMaps v2.45 (2026-12-07, E-114 cola 09:44: «Alrededor de mí» se queda en la pantalla de filtros con la lista y un «Ver mapa» que
@@ -404,10 +407,12 @@ function geoLee() { const a = $('cc').value, b = $('pr').value, c = $('mu').valu
   GS = a === '' && b === '' && c === '' ? null : {ip: a === '' ? -1 : +a, ir: b === '' ? -1 : +b, im: c === '' ? -1 : +c}; }
 function geoEncuadra() {   // país o región: a sus celdas; municipio: a sus puntos cuando estén pintados
   if (!GS) return; GEO.fit = false;
+  if (typeof alrMapaVisible === 'function' && !alrMapaVisible()) { GEO_PEND = true; return; }   // v2.47: con el mapa oculto Leaflet mide 0 px
   if (GS.im >= 0) { GEO.fit = true; setTimeout(geoEncuadraFin, 300); return; }
   const c = [...geoCeldas()].map(k => k.split('_').map(Number)); if (!c.length) return;
   const la = c.map(x => x[0]), lo = c.map(x => x[1]);
-  map.fitBounds([[Math.min(...la), Math.min(...lo)], [Math.max(...la) + 1, Math.max(...lo) + 1]], {padding: [10, 10], maxZoom: 11});
+  const bg = bbGrueso(c.map(x => [x[0] + .5, x[1] + .5, 1]), .5);   // v2.47: sin ultramar ni islas lejanas (Francia, España + Canarias…)
+  map.fitBounds(bg || [[Math.min(...la), Math.min(...lo)], [Math.max(...la) + 1, Math.max(...lo) + 1]], {padding: [10, 10], maxZoom: 11});
 }
 function geoEncuadraFin() { if (!GEO.fit) return; let b = null;   // fuera de España solo cuenta si ya se ha pintado lo elegido
   [cl, clA, clS, clM, clR, clB].concat(EUSIG.startsWith('G' + geoSig() + '|') ? [clEU, clEUa, clEUs, clEUh] : []).forEach(g => { const x = g.getLayers().length ? g.getBounds() : null; if (x && x.isValid()) b = b ? b.extend(x) : L.latLngBounds(x.getSouthWest(), x.getNorthEast()); });
@@ -511,8 +516,8 @@ function fichaParkings(p) {
     if (!x && k === 'i' && p.t === 'f') return `<div class="pkr"><span class="pkb" style="background:${PK[k].col}">${PK[k].ic}</span> <b>${nom}</b> <small>(solo si es distinto del de inicio)</small> · ${marca}</div>`;
     if (!x) return (k === 'i' && !comb && p.t === 'b' && !p.pi) ? `<div class="pkr"><span class="pkb" style="background:${PK[k].col}">${PK[k].ic}</span> <b>${nom}</b>: ${p.comb ? 'no hace falta (sin combinación)' : 'sin dato'} · ${marca}</div>`
       : `<div class="pkr"><span class="pkb" style="background:${PK[k].col}">${PK[k].ic}</span> <b>${nom}</b> <small>(${PK[k].sub})</small>: sin verificar — mira la reseña o Wikiloc · ${marca}</div>`;
-    return `<div class="pkr"><span class="pkb" style="background:${PK[k].col}">${PK[k].ic}</span> <b>${nom}</b> <small>(${PK[k].sub})</small><br><a href="${ir(x.la, x.lo)}" target="_blank" rel="noopener">🚗 Cómo llegar a este parking</a> · ${marca}<br><small>Origen: ${origen(x.fu)}</small></div>`; };
-  return `<div class="pks">${kinds.map(fila).join('')}<small><a href="${ir(p.la, p.lo)}" target="_blank" rel="noopener">Cómo llegar al punto del mapa</a> (no siempre es el parking)</small></div>`;
+    return `<div class="pkr"><span class="pkb" style="background:${PK[k].col}">${PK[k].ic}</span> <b>${nom}</b> <small>(${PK[k].sub})</small><br><a class="navb" href="${ir(x.la, x.lo)}" target="_blank" rel="noopener">🚗 Cómo llegar a este parking</a> · ${marca}<br><small>Origen: ${origen(x.fu)}</small></div>`; };
+  return `<div class="pks">${kinds.map(fila).join('')}<a class="navb navaviso" href="${ir(p.la, p.lo)}" target="_blank" rel="noopener">🧭 Cómo llegar al punto del mapa</a> <small>(puede que no sea el parking)</small></div>`;
 }
 const capaP = L.layerGroup().addTo(map);
 // ---------- E-126 (v1.64): POLIGONALES del Matienzo Caves Project DENTRO de cada cueva ----------
@@ -966,6 +971,7 @@ function aplicarY(CC, PR, q, R, cerca) {
     (y.y === 'm' || y.y === 'n' ? onM : y.y === 'b' ? onB : y.y === 'z' ? onZ : onR).push(YMK[j]);
   });
   const sig = [[...YS], [...YG], sinDup, geoSig(), q, CEN ? [CEN.lat, CEN.lng, R] : '', Y.length, OCB, [...LVs], bf, inc, sinComb, zSin, $('rdesde').value, $('rhasta').value, $('rSin').checked].join('|');   // v2.26 / v2.32 rango
+  Y_N = onM.length + onR.length + onB.length + onZ.length;   // v2.47: para «Ver mapa (N puntos)»
   if (sig !== YSIG) { YSIG = sig; clM.clearLayers(); clM.addLayers(onM); clR.clearLayers(); clR.addLayers(onR); clB.clearLayers(); clB.addLayers(onB); clZ.clearLayers(); clZ.addLayers(onZ); }
   const t = (YS.has('m') ? (Y.some(y => y.y === 'm') ? ` · ⛰ ${onM.length.toLocaleString('es-ES')} de montaña` : ' · cargando montaña…') : '') +
     (YS.has('r') ? (Y.some(y => y.y === 'r') ? ` · 🛖 ${onR.length.toLocaleString('es-ES')} refugios libres` : ' · cargando refugios…') : '') +
@@ -1076,6 +1082,7 @@ async function aplicaEU() {
   const seq = ++EUSEQ, n0 = $('countEU'), vacia = () => { [clEU, clEUa, clEUs, clEUh, bur, burA, burS, burH].forEach(g => g.clearLayers()); EUSIG = EUBSIG = ''; };
   const GC = GS && GEO.L ? geoCeldas() : null;   // E-114 v1.79: con país / región / municipio, solo sus celdas de 1°
   if (!EUI && !(await euIndice())) { if (n0) n0.textContent = '🇪🇺 Fuera de España: sin cobertura y sin copia guardada.'; return; }
+  try { euResumen(); } catch (e) { console.warn('euResumen', e); }   // v2.47: total de fuera de España para «Ver mapa»
   const F = euFiltro(), q = $('q').value.trim().toLowerCase(), z = map.getZoom(), b = map.getBounds(), R = num($('rad').value);
   const pasaF = f => { if (!F.cls(euClase(f))) return false; if (f[2] === 'c' && F.cv.activo && !F.cv.ok(cvF(f))) return false; if (q && !((f[3] || '') + ' ' + EUT[f[2]]).toLowerCase().includes(q)) return false;
     if (CEN && R != null && distKm(CEN.lat, CEN.lng, f[0], f[1]) > R) return false; return true; };
@@ -1090,6 +1097,7 @@ async function aplicaEU() {
     if (EUBSIG) { bur.clearLayers(); burA.clearLayers(); burS.clearLayers(); burH.clearLayers(); EUBSIG = ''; }
     redibuja(); const n = on[''].length + on.a.length + on.s.length + on.h.length;
     if (n0) n0.textContent = n ? `🇪🇺 Fuera de España en lo elegido: ${n.toLocaleString('es-ES')} puntos` : '';
+    EU_N = n; EU_PTS = []; for (const g of [on[''], on.a, on.s, on.h]) for (const m of g) { const ll = m.getLatLng(); EU_PTS.push([ll.lat, ll.lng, 1]); } pieCuenta();   // v2.47
     if (GEO.fit) geoEncuadraFin(); return;
   }
   if (z < EU_Z) {
@@ -1202,7 +1210,7 @@ function aplicar() {
   const sinComb = $('sinComb').checked, inc = $('incSin').checked, CC = $('cc').value, PR = $('pr').value;
   const okMax = (v, m) => m == null || (v == null ? inc : v <= m);
   const okRet = (v, m) => m == null || (v == null ? inc : m === 0 ? v === 0 : v < m);
-  const on = [], cerca = [], R = num($('rad').value);
+  radSync(); const on = [], cerca = [], R = num($('rad').value);
   P.forEach((p, i) => {
     if (!T.has(p.t)) return;
     if (GS && !geoOk(p.g)) return;   // E-114 v1.79: país / región / municipio
@@ -1234,10 +1242,11 @@ function aplicar() {
   const sig = [[...XS], [...XKs], [...XG], geoSig(), q, CEN ? [CEN.lat, CEN.lng, R] : '', X.length, duY].join('|');
   if (sig !== XSIG) { XSIG = sig; clA.clearLayers(); clA.addLayers(onA); clS.clearLayers(); clS.addLayers(onS); clH.clearLayers(); clH.addLayers(onH); }
   const tY = aplicarY(CC, PR, q, R, cerca);   // E-101
+  ES_N = on.length + (XS.size && X.length ? onA.length + onS.length + onH.length : 0);   // v2.47
   $('count').textContent = on.length.toLocaleString('es-ES') + ' puntos visibles' + (CEN && R != null ? ` a ≤ ${R} km` : '') +
     (XS.size ? (X.length ? (XS.has('a') ? ` · 💧 ${onA.length.toLocaleString('es-ES')} de agua` : '') + (XS.has('s') ? ` · 🚐 ${onS.length.toLocaleString('es-ES')} vaciados` : '') + (XS.has('h') ? ` · 🚿 ${onH.length.toLocaleString('es-ES')} duchas` : '') : ' · cargando agua y servicios…') : '') + tY;   // E-093 (v1.46): solo las capas encendidas
   try { nfPinta(); } catch (e) { console.warn('nfPinta', e); }   // v2.42: barras y lista de los filtros numéricos
-  pintaCerca(cerca, R); estadoGratis(); euPronto(); if (GEO.fit) setTimeout(geoEncuadraFin, 0);   // E-111: fuera de España
+  pintaCerca(cerca, R); try { lugChip(); pieCuenta(); } catch (e) { console.warn('v247', e); } estadoGratis(); euPronto(); if (GEO.fit) setTimeout(geoEncuadraFin, 0);   // E-111: fuera de España
 }
 // ---------- alrededor de mí / de un punto ----------
 let CEN = null, circ = null, cenMk = null, pick = false, CERCA_N = 0;   // E-114 v1.92: CERCA_N = puntos dentro del radio
@@ -1280,8 +1289,8 @@ function alrLista() { const d = $('fgMas'); if (d) d.open = true; const b = $('a
   setTimeout(() => { try { $('alr').scrollIntoView({block: 'start', behavior: 'smooth'}); } catch (e) {} }, 60); }
 $('alrVer').addEventListener('click', () => ponModo('mapa', true));
 $('radMas').addEventListener('click', () => { const s = $('rad'), O = ['5', '10', '25', '50', '100', ''], v = s.value;
-  const j = v === '' ? -1 : O.findIndex(x => x !== '' && +x > +v); if (j < 0) { estado('El radio ya está en «Sin límite».'); return; }
-  s.value = O[j]; if (CEN) ponCentro(CEN, ($('cenTxt').textContent || '').replace(/^\(|\)$/g, '') || 'punto elegido'); else aplicar(); });
+  const j = v === '' ? -1 : O.findIndex(x => x === '' || +x > +v);   // v2.47: más de 100 → «Sin límite» if (j < 0) { estado('El radio ya está en «Sin límite».'); return; }
+  s.value = O[j]; radSync(); radAplica(); });   // v2.47: ponCentro() volvía a poner 25 km al pasar a «Sin límite»
 window.alrededor = (la, lo, n) => { cierraFicha(); ponCentro([la, lo], 'alrededor de ' + n); };
 $('btnPick').onclick = () => { pick = !pick; $('btnPick').classList.toggle('pri', pick); estado(pick ? 'Toca el mapa donde quieras buscar alrededor.' : ''); };
 map.on('click', e => { if (!pick) return; pick = false; $('btnPick').classList.remove('pri'); estado(''); ponCentro(e.latlng, 'punto elegido'); });
@@ -1443,7 +1452,9 @@ function ponModo(m, gesto) {
   document.querySelectorAll('#modos button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === m)));
   try { localStorage.setItem(VISTA_KEY, m); } catch (e) {}
   if (m === 'filtros') { try { filFlechas(); } catch (e) {} }
-  setTimeout(() => { map.invalidateSize(); if (m === 'mapa' && typeof ALR_PEND !== 'undefined' && ALR_PEND) { ALR_PEND = false; alrEncaja(); } }, 80);   // v2.45
+  setTimeout(() => { map.invalidateSize(); if (m === 'mapa' && typeof ALR_PEND !== 'undefined' && ALR_PEND) { ALR_PEND = false; alrEncaja(); }
+    else if (m === 'mapa' && typeof GEO_PEND !== 'undefined' && GEO_PEND) { GEO_PEND = false; FIL_CAMBIO = false; if (GS) geoEncuadra(); }
+    else if (m === 'mapa' && typeof FIL_CAMBIO !== 'undefined' && FIL_CAMBIO) { FIL_CAMBIO = false; if (!CEN && !GS) setTimeout(() => { try { encuadraGrueso(); } catch (e) { console.warn('encuadre', e); } }, 60); } }, 80);   // v2.45 / v2.47
 }
 document.querySelectorAll('#modos button').forEach(b => b.addEventListener('click', () => ponModo(b.dataset.m, true)));
 document.addEventListener('fullscreenchange', () => setTimeout(() => map.invalidateSize(), 80));
@@ -1607,7 +1618,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v2.46';
+const APP_V = 'v2.47';
 function avisoVersion(v) { if (v && v !== APP_V) { $('actuV').textContent = v; $('actuB').hidden = false; } }
 $('actuBb').onclick = () => { $('actuB').hidden = true; location.reload(); };
 $('actuBx').onclick = () => { $('actuB').hidden = true; };
@@ -1774,7 +1785,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v2.46', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v2.47', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
@@ -2081,7 +2092,7 @@ function selMigra(c) {   // selección guardada por la v1.88 (casillas internas)
 var SEL_LISTO = false, SEL_FUERA = false;
 const SEL_K = 'e114-seleccion-v1';
 function selClave(e) { return e.id ? '#' + e.id : (e.className.split(' ')[0] || '?') + ':' + e.value; }
-function selCampos() { return [...document.querySelectorAll('#side input[type=checkbox], #side select, #side input.rnum')].filter(e => !['cc', 'pr', 'mu', 'rad'].includes(e.id) && !e.closest('#yInt')); }
+function selCampos() { return [...document.querySelectorAll('#side input[type=checkbox], #side select, #side input.rnum')].filter(e => !['cc', 'pr', 'mu', 'rad', 'radSin', 'radR'].includes(e.id) && !e.closest('#yInt')); }
 function selLee() { try { return JSON.parse(localStorage.getItem(SEL_K) || 'null'); } catch (e) { return null; } }
 function selGeoNombres() {   // {p: ISO, r: región, m: municipio} o null; sin lugares-admin.json todavía, lo que hubiera guardado
   const L0 = GEO.L; if (!L0) { const v = selLee(); return (v && v.g) || null; }
@@ -2478,10 +2489,78 @@ $('side').addEventListener('click', ev => {
   filFlechas();
 });
 $('side').addEventListener('change', filFlechas);
-new MutationObserver(() => { const m = ($('count').textContent || '').match(/^[\d.]+/); $('filCuenta').textContent = m ? '(' + m[0] + ' puntos)' : ''; })
+new MutationObserver(() => pieCuenta())   // v2.47: España + capas aparte + fuera de España
   .observe($('count'), {childList: true, characterData: true, subtree: true});
 filFlechas(); setTimeout(filFlechas, 1500);
 
+
+// ---------- E-114 v2.47 (cola de Rafael 2026-12-07 15:05–17:11): DEPURACIÓN ----------
+// (1) «Ver mapa (N puntos)»: España + capas aparte + fuera de España (resumen eu/sub.json con los mismos filtros; de cerca o con lugar, exacto).
+var ES_N = 0, Y_N = 0, EU_N = 0, EU_PTS = [], GEO_PEND = false;
+function pieCuenta() { const e = $('filCuenta'); if (!e) return; const t = ES_N + Y_N + EU_N; e.textContent = '(' + t.toLocaleString('es-ES') + ' puntos)'; }
+function euResumen() {
+  if (!EUSUB) { if (euOn()) euSub().then(ok => { if (ok && EUSUB) { euResumen(); } }); EU_N = 0; EU_PTS = []; pieCuenta(); return; }
+  const F = euFiltro(), q = $('q').value.trim().toLowerCase(), R = num($('rad').value), GC = GS && GEO.L ? geoCeldas() : null;
+  let n = 0; const pts = [];
+  for (const m of EUSUB) { const c = m._c; if (!F.cls(c)) continue; const ll = m.getLatLng();
+    if (GC && !GC.has(Math.floor(ll.lat) + '_' + Math.floor(ll.lng))) continue;
+    if (CEN && R != null && distKm(CEN.lat, CEN.lng, ll.lat, ll.lng) > R + 35) continue;
+    if (q && !EUT[c[0]].toLowerCase().includes(q)) continue;
+    n += m.options.n; pts.push([ll.lat, ll.lng, m.options.n]); }
+  EU_N = n; EU_PTS = pts; pieCuenta();
+}
+// (3) «Ver mapa» tras marcar/desmarcar un tipo: encuadra el grueso de los puntos (alrededor de la zona más densa; fuera los que están a más
+// de 2,2 veces la distancia que recoge a la mitad de los puntos), de lado a lado de la pantalla.
+var FIL_CAMBIO = false;
+$('side').addEventListener('change', ev => { const t = ev.target; if (!t || !$('app').classList.contains('m-filtros')) return;
+  if (t.matches('.frow > label > input[type=checkbox]')) FIL_CAMBIO = true; });
+function puntosVis() { const r = [];
+  [cl, clA, clS, clH, clM, clR, clB, clZ].forEach(g => { if (g) g.getLayers().forEach(m => { const ll = m.getLatLng(); r.push([ll.lat, ll.lng, 1]); }); });
+  return r.concat(EU_PTS); }
+function encuadraGrueso() {
+  const b = bbGrueso(puntosVis(), 0); if (!b) return false; map.invalidateSize(); map.fitBounds(b, {padding: [24, 24], maxZoom: 13}); return true;
+}
+// Límites del grueso de unos puntos [lat, lon, peso]; m = medio lado de celda que se añade alrededor de cada punto (0 = puntos).
+function bbGrueso(pts, m) {
+  if (!pts || !pts.length) return null;
+  // centro = media de los puntos del bloque 3×3 de celdas de 5° con más peso (la mediana de lat y lon por separado caía en el Atlántico
+  // con pernocta de Europa + América); desde ahí, la distancia que recoge la mitad de lo que hay a menos de 3.000 km.
+  const C = {}, ce = p => [Math.floor(p[0] / 5), Math.floor(p[1] / 5)];
+  for (const p of pts) { const [a, o] = ce(p), k = a + '_' + o; C[k] = (C[k] || 0) + p[2]; }
+  let best = null, bw = -1;
+  for (const k in C) { const [a, o] = k.split('_').map(Number); let w = 0; for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) w += C[(a + i) + '_' + (o + j)] || 0; if (w > bw) { bw = w; best = [a, o]; } }
+  let sw = 0, sla = 0, slo = 0;
+  for (const p of pts) { const [a, o] = ce(p); if (Math.abs(a - best[0]) <= 1 && Math.abs(o - best[1]) <= 1) { sw += p[2]; sla += p[0] * p[2]; slo += p[1] * p[2]; } }
+  const cla = sla / sw, clo = slo / sw, d = pts.map(p => [distKm(cla, clo, p[0], p[1]), p[2]]).filter(x => x[0] < 3000).sort((x, y) => x[0] - y[0]);
+  const W = d.reduce((s, x) => s + x[1], 0);
+  let s = 0, q50 = d[d.length - 1][0]; for (const x of d) { s += x[1]; if (s >= 0.5 * W) { q50 = x[0]; break; } }
+  const lim = Math.max(q50 * 2.2, 30); let b = null;
+  for (const p of pts) if (distKm(cla, clo, p[0], p[1]) <= lim) { const x = [p[0] - m, p[1] - m], y = [p[0] + m, p[1] + m]; if (b) b.extend(x).extend(y); else b = L.latLngBounds(x, y); }
+  return b;
+}
+// (2) Radio: casilla editable + barra de 1 en 1 km (1–200) + «Sin límite». Los cambios se aplican al soltar o tras una pausa corta.
+function radSync() { const v = $('rad').value, r = $('radR'), s = $('radSin'); if (!r) return;
+  if (v !== '' && num(v) != null) r.value = String(Math.max(1, Math.min(200, Math.round(num(v))))); s.checked = v === ''; r.disabled = v === ''; }
+let RAD_T = null;
+function radAplica() { clearTimeout(RAD_T); RAD_T = setTimeout(() => { aplicar();
+  if (CEN) { if ($('app').classList.contains('m-filtros') && !alrMapaVisible()) { if (!$('alrVer').hidden) { const R = num($('rad').value);
+      $('alrVer').textContent = '🗺 Ver mapa (' + CERCA_N.toLocaleString('es-ES') + (R != null ? ' a ≤ ' + R + ' km' : ' sin límite de distancia') + ')'; } ALR_PEND = true; }
+    else alrEncaja(); } }, 250); }
+$('radR').addEventListener('input', e => { e.stopPropagation(); $('rad').value = $('radR').value; $('radSin').checked = false; radAplica(); });
+$('radR').addEventListener('change', e => e.stopPropagation());
+$('rad').addEventListener('input', e => { e.stopPropagation(); const v = num($('rad').value); if (v != null && v >= 1) { radSync(); radAplica(); } });
+$('rad').addEventListener('change', e => { e.stopPropagation(); let v = num($('rad').value);
+  if ($('rad').value !== '' && (v == null || v < 1)) $('rad').value = '1'; else if (v != null) $('rad').value = String(Math.min(2000, Math.round(v))); radSync(); radAplica(); });
+$('radSin').addEventListener('input', e => e.stopPropagation());   // si no, aplicar() la desmarca antes del «change»
+$('radSin').addEventListener('change', e => { e.stopPropagation(); $('rad').value = $('radSin').checked ? '' : $('radR').value; radSync(); radAplica(); });
+// (9) filtro de LUGAR puesto: etiqueta en el mapa para verlo y quitarlo de un toque.
+function lugChip() { const c = $('lugChip'); if (!c) return; if (!GS) { c.hidden = true; return; }
+  const t = id => { const s = $(id); const o = s && s.value !== '' && s.selectedIndex >= 0 ? s.options[s.selectedIndex] : null; return o ? o.textContent.replace(/\s*\([\d.\s]+\)\s*$/, '').split(' · ')[0] : ''; };
+  $('lugChipT').textContent = '📍 Mostrando solo: ' + (t('mu') || t('pr') || t('cc') || 'el lugar elegido'); c.hidden = false; }
+$('lugChipX').addEventListener('click', () => { $('geoX').click(); lugChip(); estado('Filtro de lugar quitado: se ve todo otra vez.'); });
+// (10) «🧭 Cómo llegar al punto del mapa»: antes de navegar, aviso de que puede no ser el parking.
+document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a.navaviso'); if (!a) return;
+  if (!window.confirm('Ojo: este es el punto del mapa y puede que NO sea el parking exacto.\n\nPulsa «Aceptar» para ir igualmente.')) e.preventDefault(); }, true);
 
 // ---------- E-114 v2.37 (Rafael 2026-12-06 21:39–21:46 y 22:34): INSTALAR EN iPHONE / iPAD ----------
 // iOS no tiene botón de instalar: se hace en Safari con Compartir → «Añadir a pantalla de inicio» → «Añadir». Esta pantalla lo explica con dos

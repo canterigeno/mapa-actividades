@@ -12,7 +12,10 @@ const SRV = 'https://script.google.com/macros/s/AKfycbzKEltiFqBZ60kk1MdQVbBKVBOh
 const SRV_URL = (() => { try { const q = new URLSearchParams(location.search).get('srv'); if (q && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return q; } catch (e) {} return SRV; })();
 if (!SRV_URL) return;
 const KEY = 'cm-ediciones-v1', CAPA_P = {b: 'barranco', f: 'ferrata', c: 'cueva', p: 'pernocta', r: 'refugio'}, CAPA_X = {a: 'agua', v: 'vaciado', h: 'ducha'};
-const DUP_M = {pernocta: 150, agua: 150, vaciado: 150, ducha: 150};   // el resto (actividades) 300 m
+const DUP_M = {pernocta: 150, agua: 150, vaciado: 150, ducha: 150};
+// v2.47: icono explícito (el de Leaflet por defecto pedía vendor/images/marker-icon-2x.png y marker-shadow.png, que no existen: icono roto)
+const ICO_ED = L.icon({iconUrl: 'vendor/marker-icon.png', iconRetinaUrl: 'vendor/marker-icon.png', iconSize: [25, 41], iconAnchor: [12, 41], popupAnchor: [1, -34], tooltipAnchor: [16, -28]});
+const NOM_OPC = new Set(['pernocta', 'agua', 'vaciado', 'ducha']);   // v2.47 (Rafael 15:05): nombre opcional al añadir   // el resto (actividades) 300 m
 let ESQ = null, MIAS = [], APROB = [], ED = null;
 try { MIAS = JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch (e) { MIAS = []; }
 const guarda = () => { try { localStorage.setItem(KEY, JSON.stringify(MIAS.slice(-200))); } catch (e) {} };
@@ -49,7 +52,7 @@ function html(capa, v, titulo, conUbic) {
   };
   return `<div class="edf"><h3>${esc(titulo)}</h3>${conUbic ? `<div class="edc"><span>Ubicación</span><div class="edb edu"><button type="button" id="edAqui">📍 Estoy aquí</button><button type="button" id="edMapa">✋ Elegir en el mapa</button></div><small id="edUbi" class="actu"></small></div>` : ''}
     ${camposDe(capa).map(campo).join('')}
-    <label class="edc">Foto (opcional)<input id="ed_foto" type="file" accept="image/*"></label>
+    <div class="edc"><span>Foto (opcional)</span><div class="edb"><button type="button" id="edCam">📷 Hacer foto</button></div><input id="ed_cam" type="file" accept="image/*" capture="environment" hidden><small id="edCamT" class="actu"></small><label class="actu">o elige una de la galería: <input id="ed_foto" type="file" accept="image/*"></label></div>
     <input id="ed_web" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-5000px">
     <p class="actu">Lo verás ya en tu móvil como «pendiente de revisión». Lo revisa una persona antes de que lo vean los demás. No se guarda ningún dato tuyo.</p>
     <div class="edacc"><button type="button" id="edOk" class="edok">Guardar y enviar</button><button type="button" id="edNo">Cancelar</button></div><p id="edErr" class="ederr"></p></div>`;
@@ -68,17 +71,17 @@ function lee(capa) {
   return {out, malos};
 }
 async function foto() {
-  const f = $('ed_foto') && $('ed_foto').files[0]; if (!f) return null;
+  const f = ($('ed_cam') && $('ed_cam').files[0]) || ($('ed_foto') && $('ed_foto').files[0]); if (!f) return null;   // v2.47: cámara o galería
   const img = await createImageBitmap(f), m = Math.min(1, 1280 / Math.max(img.width, img.height));
   const c = document.createElement('canvas'); c.width = Math.round(img.width * m); c.height = Math.round(img.height * m);
   c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', 0.8);
 }
 
 // ---------- abrir el editor ----------
-let UB = null, UBMK = null;
+let UB = null, UBMK = null, GPS_W = null, GPS_T = null;
 function ponUbic(la, lo, prec) {
   UB = {la: Math.round(la * 1e6) / 1e6, lo: Math.round(lo * 1e6) / 1e6};
-  if (!UBMK) { UBMK = L.marker([la, lo], {draggable: true, zIndexOffset: 2000}).addTo(map); UBMK.on('dragend', () => { const ll = UBMK.getLatLng(); UB = {la: +ll.lat.toFixed(6), lo: +ll.lng.toFixed(6)}; pinta(); }); }
+  if (!UBMK) { UBMK = L.marker([la, lo], {draggable: true, zIndexOffset: 2000, icon: ICO_ED}).addTo(map); UBMK.on('dragend', () => { const ll = UBMK.getLatLng(); UB = {la: +ll.lat.toFixed(6), lo: +ll.lng.toFixed(6)}; pinta(); }); }
   else UBMK.setLatLng([la, lo]);
   const pinta = () => { const t = $('edUbi'); if (t) t.textContent = `${UB.la.toFixed(5)}, ${UB.lo.toFixed(5)}` + (prec ? ` · precisión ±${Math.round(prec)} m` + (prec > 50 ? ' ⚠️ mala: afina arrastrando el punto' : '') : '') + ' · puedes arrastrar el punto'; };
   pinta();
@@ -90,15 +93,26 @@ async function abre(capa, p, x, nuevo) {
   $('edD').hidden = false; $('edC').innerHTML = html(capa, v, tit, true); ED.antes = v;
   if (!nuevo) { const la = p ? p.la : x.la, lo = p ? p.lo : x.lo; ponUbic(la, lo); ED.orig = {la, lo}; }
   $('edC').querySelectorAll('.edb:not(.edu)').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const on = b.classList.contains('on'); g.querySelectorAll('button').forEach(x => x.classList.remove('on')); if (!on) b.classList.add('on'); }));
+  // v2.47 (Rafael 15:08): la primera lectura del GPS suele salir desviada: se escuchan varias durante hasta 12 s y se queda la más precisa
   $('edAqui').onclick = () => { if (!navigator.geolocation) return ($('edUbi').textContent = 'Este navegador no da la posición.');
-    $('edUbi').textContent = 'Buscando tu posición…';
-    navigator.geolocation.getCurrentPosition(g => { ponUbic(g.coords.latitude, g.coords.longitude, g.coords.accuracy); map.setView([UB.la, UB.lo], Math.max(map.getZoom(), 16)); },
-      () => { $('edUbi').textContent = 'No se pudo saber tu posición: usa «Elegir en el mapa».'; }, {enableHighAccuracy: true, timeout: 15000, maximumAge: 0}); };
+    if (GPS_W != null) { navigator.geolocation.clearWatch(GPS_W); GPS_W = null; }
+    $('edUbi').textContent = 'Buscando tu posición (afinando unos segundos)…'; let mejor = null, n = 0; const t0 = Date.now();
+    const fin = () => { if (GPS_W != null) { navigator.geolocation.clearWatch(GPS_W); GPS_W = null; } clearTimeout(GPS_T);
+      if (!mejor) { const t = $('edUbi'); if (t) t.textContent = 'No se pudo saber tu posición: usa «Elegir en el mapa».'; } };
+    GPS_W = navigator.geolocation.watchPosition(g => { n++; const c = g.coords; if (mejor && c.accuracy >= mejor.accuracy) return; mejor = c;
+        if (!$('edUbi')) return fin(); ponUbic(c.latitude, c.longitude, c.accuracy); map.setView([UB.la, UB.lo], Math.max(map.getZoom(), 16));
+        if (c.accuracy <= 12 || (n >= 3 && Date.now() - t0 > 4000 && c.accuracy <= 25)) fin(); },
+      () => { fin(); }, {enableHighAccuracy: true, timeout: 15000, maximumAge: 0});
+    GPS_T = setTimeout(fin, 12000); };
+  $('edCam').onclick = () => $('ed_cam').click();
+  $('ed_cam').onchange = () => { const f = $('ed_cam').files[0]; $('edCamT').textContent = f ? '✔ Foto hecha (' + Math.round(f.size / 1024) + ' KB)' : ''; if (f && $('ed_foto')) $('ed_foto').value = ''; };
+  if (nuevo && NOM_OPC.has(capa) && $('ed_nombre')) { const l = $('ed_nombre').closest('label'); if (l && l.firstChild) l.firstChild.textContent = 'Nombre (opcional)';
+    $('ed_nombre').placeholder = 'Si lo dejas vacío: «' + ESQ.capas[capa].l + '»'; }
   $('edMapa').onclick = () => { $('edD').hidden = true; estado('Toca en el mapa dónde está (luego puedes arrastrar el punto).');
     map.once('click', e => { ponUbic(e.latlng.lat, e.latlng.lng); $('edD').hidden = false; estado(''); }); };
   $('edNo').onclick = cierra; $('edOk').onclick = enviar;
 }
-function cierra() { $('edD').hidden = true; $('edC').innerHTML = ''; quitaUbic(); ED = null; }
+function cierra() { if (GPS_W != null) { navigator.geolocation.clearWatch(GPS_W); GPS_W = null; } $('edD').hidden = true; $('edC').innerHTML = ''; quitaUbic(); ED = null; }
 
 // ---------- duplicados (16:59): al AÑADIR, ¿hay otro del mismo tipo muy cerca? ----------
 function cercanos(capa, la, lo) {
@@ -113,7 +127,8 @@ function cercanos(capa, la, lo) {
 async function enviar() {
   const {capa, p, x, nuevo} = ED, {out, malos} = lee(capa);
   if (malos.length) return ($('edErr').textContent = 'Revisa: ' + malos.join(', '));
-  if (nuevo && (!UB || !out.nombre)) return ($('edErr').textContent = 'Falta el nombre o la ubicación.');
+  if (nuevo && !out.nombre && NOM_OPC.has(capa)) out.nombre = ESQ.capas[capa].l;   // v2.47: sin nombre, el del tipo (el servidor lo pide)
+  if (nuevo && (!UB || !out.nombre)) return ($('edErr').textContent = !UB ? 'Falta la ubicación: «📍 Estoy aquí» o «✋ Elegir en el mapa».' : 'Falta el nombre.');
   const cambios = {}; for (const k in out) if (JSON.stringify(out[k]) !== JSON.stringify(ED.antes[k])) cambios[k] = out[k];
   const movido = UB && (nuevo || dist(UB.la, UB.lo, ED.orig.la, ED.orig.lo) > 3);
   let fo = null; try { fo = await foto(); } catch (e) {}
@@ -161,7 +176,7 @@ function aplicaTodo() {
   const lista = APROB.map(c => ({c, mio: false})).concat(MIAS.filter(r => r.estado === 'cola' || r.estado === 'enviada').map(r => ({c: Object.assign({}, r.prop, {campos: r.prop.campos}), mio: r})));
   for (const {c, mio} of lista) {
     if (c.tipo === 'nuevo' && c.la != null) {
-      const m = L.marker([c.la, c.lo], {title: c.campos.nombre || ''}).addTo(NUEVOS);
+      const m = L.marker([c.la, c.lo], {title: c.campos.nombre || '', icon: ICO_ED}).addTo(NUEVOS);
       m.on('click', () => abreFicha(fichaNuevo(c, mio), [c.la, c.lo], null)); continue;
     }
     const p = P.find(q => q.id === c.punto_id);
