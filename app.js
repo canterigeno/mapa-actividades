@@ -1,3 +1,4 @@
+// CanterMaps v2.38 (2026-12-07, E-114 Deandar: ferratas enlazadas con su «Ficha en deandar.com», solo enlace). Antes:
 // CanterMaps v2.37 (2026-12-07, E-114 órdenes de Rafael 2026-12-06 21:37–21:46 y 22:34: INSTALAR EN iPHONE/iPAD —botón «Instalar» y pantalla
 // con los dos pasos de Safari y una animación en bucle (SVG/CSS) con pausa y repetir; iPad, Chrome de iPhone y navegador de otra app—). Antes:
 // CanterMaps v2.36 (2026-12-06, E-114 órdenes de Rafael 21:36 y 22:33: REDISEÑO DE FILTROS —al abrir, solo el mapa; botón naranja «Filtros»
@@ -375,7 +376,7 @@ function ficha(p) {
 }
 
 // ---------- E-070: enlaces de TODAS las fuentes, arriba y en primer plano, como botones cortos con nombre ----------
-const FU_NOM = [[/infobarrancos/i, 'Infobarrancos'], [/descente-canyon/i, 'Descente-Canyon'], [/opencanyon/i, 'OpenCanyon'], [/wikiloc/i, 'Wikiloc'],
+const FU_NOM = [[/deandar\.com/i, 'Ficha en deandar.com'], [/infobarrancos/i, 'Infobarrancos'], [/descente-canyon/i, 'Descente-Canyon'], [/opencanyon/i, 'OpenCanyon'], [/wikiloc/i, 'Wikiloc'],
   [/karsteau/i, 'Karsteau'], [/karstexplo/i, 'Karstexplo'], [/matienzocaves/i, 'Matienzo'], [/clubviana|espeleoclubviana/i, 'Espeleoclub Viana'],
   [/navarra\.es/i, 'IDENA Navarra'], [/larioja\.org/i, 'IDErioja'], [/asturias\.es/i, 'SITPA-IDEAS'], [/rediam|juntadeandalucia/i, 'Junta de Andalucía'], [/wikidata/i, 'Wikidata'], [/wikipedia/i, 'Wikipedia'],
   [/commons\.wikimedia/i, 'Wikimedia Commons'], [/camptocamp/i, 'Camptocamp'], [/openstreetmap/i, 'OpenStreetMap'], [/google\.com\/maps\/d\//i, 'Mapa de origen (My Maps)'],
@@ -1507,7 +1508,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v2.37';
+const APP_V = 'v2.38';
 function avisoVersion(v) { if (v && v !== APP_V) { $('actuV').textContent = v; $('actuB').hidden = false; } }
 $('actuBb').onclick = () => { $('actuB').hidden = true; location.reload(); };
 $('actuBx').onclick = () => { $('actuB').hidden = true; };
@@ -1674,7 +1675,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v2.37', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v2.38', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
