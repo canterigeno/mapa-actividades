@@ -32,11 +32,12 @@ function actuales(capa, p, x) {
     if (p.t === 'f' && /^K[1-6]$/.test(p.K || '')) o.grado = p.K;
     if (p.t === 'b') { if (p.V != null) o.v = 'v' + p.V; if (p.A != null) o.a = 'a' + p.A; if (/^(I|II|III|IV|V|VI)$/.test(p.C || '')) o.compromiso = p.C; if (p.ta) o.aproximacion_min = p.ta; }
     if (p.t === 'p') { const tp = {ac: 'area_ac', cam: 'camping', nat: 'naturaleza'}[p.pt]; if (tp) o.tipo_sitio = tp; if (p.pg === 'g') o.pago = 'gratis'; if (p.pg === 'p') o.pago = 'pago'; }
-  } else if (x) o.nombre = x.n || '';
+  } else if (x) { o.nombre = x.n || ''; if (x._campos) Object.assign(o, x._campos); }   // v2.51: sitio nuevo aprobado: lo último que se sabe
   const a = APROB.filter(c => c.punto_id === idDe(p, x)).pop(); if (a) Object.assign(o, a.campos);   // lo ya aprobado manda
   return o;
 }
-const idDe = (p, x) => p ? p.id : x ? 'x:' + (x.osm || x.gi) : '';
+const idDe = (p, x) => p ? p.id : x ? (x._nid || 'x:' + (x.osm || x.gi)) : '';
+const nidDe = c => 'n:' + (c.id || (+c.la).toFixed(5) + ',' + (+c.lo).toFixed(5));   // v2.51: id de un sitio nuevo ya aprobado
 
 // ---------- formulario ----------
 function html(capa, v, titulo, conUbic) {
@@ -133,6 +134,7 @@ function cercanos(capa, la, lo) {
   const tP = Object.keys(CAPA_P).find(k => CAPA_P[k] === capa), tX = Object.keys(CAPA_X).find(k => CAPA_X[k] === capa);
   if (tP) for (const p of P) if (p.t === tP && Math.abs(p.la - la) < 0.01 && dist(p.la, p.lo, la, lo) < m) out.push({p, d: dist(p.la, p.lo, la, lo)});
   if (tX) for (const x of X) if (x.k === tX && Math.abs(x.la - la) < 0.01 && dist(x.la, x.lo, la, lo) < m) out.push({x, d: dist(x.la, x.lo, la, lo)});
+  for (const mk of window.NUEVOS_MK || []) if (mk._capa === capa && !mk._mio && mk._x) { const q = mk.getLatLng(), d = dist(q.lat, q.lng, la, lo); if (d < m) out.push({x: mk._x, d}); }   // v2.51
   return out.sort((a, b) => a.d - b.d).slice(0, 4);
 }
 
@@ -145,7 +147,7 @@ async function enviar() {
   const cambios = {}; for (const k in out) if (JSON.stringify(out[k]) !== JSON.stringify(ED.antes[k])) cambios[k] = out[k];
   const movido = UB && (nuevo || dist(UB.la, UB.lo, ED.orig.la, ED.orig.lo) > 3);
   let fo = null; try { fo = await foto(); } catch (e) {}
-  if (!nuevo && !Object.keys(cambios).length && !movido && !fo) return ($('edErr').textContent = 'No has cambiado nada.');
+  if (!nuevo && !Object.keys(cambios).length && !movido && !fo && !(x && x._nid)) return ($('edErr').textContent = 'No has cambiado nada.');
   if (nuevo && !ED.dupOk) { const c = cercanos(capa, UB.la, UB.lo);
     if (c.length) { $('edErr').innerHTML = '¿Es alguno de estos? ' + c.map((o, i) => `<button type="button" data-dup="${i}">${esc((o.p || o.x).n || 'sin nombre')} (${Math.round(o.d)} m)</button>`).join(' ') + ' <button type="button" data-dup="no">No, es otro</button>';
       $('edErr').onclick = e => { const b = e.target.closest('[data-dup]'); if (!b) return; if (b.dataset.dup === 'no') { ED.dupOk = 1; enviar(); return; } const o = c[+b.dataset.dup]; cierra(); abre(capa, o.p || null, o.x || null, false); };
@@ -219,18 +221,21 @@ const NUEVOS = L.layerGroup();   // v2.48g: ya no va suelto en el mapa; sus marc
 window.NUEVOS_MK = [];
 const MISMO_M = 40;   // v2.49: metros por debajo de los cuales dos sitios del mismo tipo son el mismo
 function aplicaTodo() {
-  NUEVOS.clearLayers(); window.NUEVOS_MK = [];
+  NUEVOS.clearLayers(); window.NUEVOS_MK = []; const POSN = [];
   const lista = APROB.map(c => ({c, mio: false})).concat(MIAS.filter(r => r.estado === 'cola' || r.estado === 'enviada').map(r => ({c: Object.assign({}, r.prop, {campos: r.prop.campos}), mio: r})));
   for (const {c, mio} of lista) {
     if (c.tipo === 'nuevo' && c.la != null) {
       // v2.49 (Rafael 2026-12-07 23:37): a menos de 40 m del mismo tipo = el MISMO sitio. Se queda el primero (los aprobados van antes que los míos)
       // o el que ya está en el mapa; los demás no se pintan otra vez, solo suman un aviso más a ese sitio.
       const ya = window.NUEVOS_MK.find(q => q._capa === c.capa && dist(q.getLatLng().lat, q.getLatLng().lng, c.la, c.lo) < MISMO_M);
-      if (ya) { ya._veces = (ya._veces || 1) + 1; continue; }
+      if (ya) { ya._veces = (ya._veces || 1) + 1; ya._hist.push({c, mio}); if (!mio && ya._x) { Object.assign(ya._x._campos, c.campos); if (c.campos.nombre) ya._x.n = c.campos.nombre; } continue; }
       if (cercanos(c.capa, c.la, c.lo).some(o => o.d < MISMO_M)) continue;
       const m = L.marker([c.la, c.lo], {title: (c.campos.nombre || NOMCAPA[c.capa] || '') + (mio ? ' (pendiente de revisar)' : ''), icon: icoCapa(c), opacity: mio ? .55 : 1}).addTo(NUEVOS);
-      m.on('click', () => abreFicha(fichaNuevo(c, mio), [c.la, c.lo], null)); m._capa = c.capa; m._mio = !!mio; window.NUEVOS_MK.push(m); continue;
+      m._c = c; m._hist = [{c, mio}]; m._capa = c.capa; m._mio = !!mio;
+      if (!mio) m._x = {n: c.campos.nombre || '', la: c.la, lo: c.lo, _nid: nidDe(c), _campos: Object.assign({}, c.campos)};
+      m.on('click', () => abreFicha(fichaNuevo(m), [m.getLatLng().lat, m.getLatLng().lng], null)); window.NUEVOS_MK.push(m); continue;
     }
+    if (/^n:/.test(c.punto_id || '')) { POSN.push({c, mio}); continue; }   // v2.51: visita / actualización de un sitio nuevo aprobado
     const p = P.find(q => q.id === c.punto_id);
     if (p) { if (!p._orig) p._orig = {n: p.n, la: p.la, lo: p.lo, K: p.K, V: p.V, A: p.A, C: p.C, rm: p.rm, ps: p.ps, pi: p.pi};
       if (c.campos.nombre) p.n = c.campos.nombre; if (c.la != null) { p.la = c.la; p.lo = c.lo; }
@@ -241,6 +246,8 @@ function aplicaTodo() {
         const mm = (typeof MIOS !== 'undefined' && MIOS[p.id]) || {}; if (!mm[k === 'pi' ? 'i' : 's']) p[k] = v; }
       p._ed = (p._ed || []).concat([{c, mio}]); }
   }
+  for (const {c, mio} of POSN) { const m = window.NUEVOS_MK.find(q => q._x && q._x._nid === c.punto_id); if (!m) continue;
+    m._hist.push({c, mio}); if (!mio) { Object.assign(m._x._campos, c.campos); if (c.campos.nombre) m._x.n = c.campos.nombre; } }
   try { if (typeof aplicar === 'function' && typeof P !== 'undefined' && P.length) aplicar(); } catch (e) {}   // v2.48g: repinta el agrupador con los nuevos
 }
 function filasCampos(capa, campos) {
@@ -249,10 +256,17 @@ function filasCampos(capa, campos) {
     const v = campos[d.k], et = x => ((d.v || []).find(o => o[0] === x) || [])[1] || x;
     return `<tr><td>${esc(d.l)}</td><td>${esc(Array.isArray(v) ? v.map(et).join(', ') : d.v ? et(v) : v + (d.u ? ' ' + d.u : ''))}</td></tr>`; }).join('');
 }
-function fichaNuevo(c, mio) {
-  return `<div class="pop"><b>${esc(c.campos.nombre || '')}</b> <small>${esc((ESQ && ESQ.capas[c.capa] || {}).l || c.capa)}</small>${mio ? '<div class="edpend">✏️ Tu cambio — pendiente de revisión</div>' : '<div class="actu">Añadido por usuarios y revisado' + (c.f ? ' (' + esc(c.f) + ')' : '') + '</div>'}
-    <table>${filasCampos(c.capa, c.campos)}</table>${c.foto ? `<img src="${esc(c.foto)}" alt="" style="max-width:100%;border-radius:8px">` : ''}
-    ${mio ? `<p><button type="button" data-edx="${esc(mio.loc)}">↩ Deshacer mi cambio</button></p>` : ''}</div>`;
+// v2.51 (Rafael 2026-12-08 00:06): un sitio = una ficha. Arriba, lo último que se sabe (cada visita revisada pisa lo anterior); debajo,
+// las VISITAS con su fecha (la del alta, las repetidas a < 40 m y las actualizaciones); las fotos de todas, juntas.
+const fechaC = c => c.f ? String(c.f).slice(0, 10) : '';
+function fichaNuevo(m) {
+  const c = m._c, mio = m._mio, h = m._hist.slice(), ok = h.filter(v => !v.mio), ult = ok.length ? ok[ok.length - 1].c : c;
+  const campos = Object.assign({}, ...ok.map(v => v.c.campos)), fotos = h.map(v => v.c.foto).filter(Boolean);
+  const vis = h.slice().reverse().map(({c: v, mio: mm}) => `<div class="${mm ? 'edpend' : 'edapr'}">${mm ? '✏️ Tu visita — pendiente de revisión' : '📅 Visita' + (fechaC(v) ? ' del ' + esc(fechaC(v)) : '')}<table>${filasCampos(v.capa || c.capa, v.campos || {})}</table>${mm ? `<button type="button" data-edx="${esc(mm.loc)}">↩ Deshacer</button>` : ''}</div>`).join('');
+  return `<div class="pop"><b>${esc(campos.nombre || c.campos.nombre || '')}</b> <small>${esc((ESQ && ESQ.capas[c.capa] || {}).l || c.capa)}</small>${mio ? '<div class="edpend">✏️ Tu propuesta — pendiente de revisión</div>' : `<div class="actu">Añadido por usuarios y revisado${fechaC(ult) ? ' · actualizado el ' + esc(fechaC(ult)) : ''}${h.length > 1 ? ' · ' + h.length + ' visitas' : ''}</div>`}
+    <table>${filasCampos(c.capa, mio ? c.campos : campos)}</table>${fotos.map(u => `<img src="${esc(u)}" alt="" style="max-width:100%;border-radius:8px;margin-top:4px">`).join('')}
+    ${m._x ? `<p><button type="button" data-edvis="${esc(m._x._nid)}">✏️ He estado aquí / actualizar</button></p>` : ''}
+    ${h.length > 1 || mio ? `<details${mio ? ' open' : ''}><summary>Historial de visitas (${h.length})</summary>${vis}</details>` : ''}</div>`;
 }
 // Bloque que se añade a la ficha de un punto con cambios (lo llama abreFicha a través del observador de abajo)
 function bloqueFicha(p) {
@@ -274,7 +288,8 @@ new MutationObserver(() => {
   c.insertAdjacentHTML('beforeend', bloqueFicha(p) + btnF);
 }).observe($('fichaC0'), {childList: true});
 document.addEventListener('click', e => {
-  const b = e.target.closest && e.target.closest('#fichaEd,[data-edx],#btnAnadir,[data-anadir]'); if (!b) return;
+  const b = e.target.closest && e.target.closest('#fichaEd,[data-edx],#btnAnadir,[data-anadir],[data-edvis]'); if (!b) return;
+  if (b.dataset.edvis) { const m = (window.NUEVOS_MK || []).find(q => q._x && q._x._nid === b.dataset.edvis); if (m) abre(m._capa, null, m._x, false); return; }   // v2.51
   if (b.id === 'fichaEd') { const p = (typeof FICHA !== "undefined" && FICHA) || null, x = (typeof FICHA_X !== "undefined" && FICHA_X) || null; abre(p ? CAPA_P[p.t] : CAPA_X[x.k], p, x, false); }
   else if (b.dataset.edx) deshaz(b.dataset.edx);
   else if (b.id === 'btnAnadir') { esquema().then(() => { $('edD').hidden = false; $('edC').innerHTML = '<div class="edf"><h3>➕ ¿Qué quieres añadir?</h3><div class="edb edtipos">' +
