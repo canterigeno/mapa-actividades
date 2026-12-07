@@ -1310,7 +1310,19 @@ $('pickRes').addEventListener('click', ev => { const f = ev.target.closest('.bre
   const [la, lo, n] = pickLL(r); pickCierra(); $('pickQ').value = ''; ponCentro([la, lo], 'alrededor de ' + (n || 'el sitio elegido')); });
 $('pickMapa').onclick = () => { $('pickBox').hidden = true; pickModoMapa(true); ponModo('mapa', true); };
 $('pickNo').onclick = ev => { ev.stopPropagation(); pickModoMapa(false); };
-map.on('click', e => { if (!pick) return; pickModoMapa(false); estado(''); ponCentro(e.latlng, 'chincheta puesta en el mapa'); });
+// v2.48d (Rafael 2026-12-07 22:12): tras poner la chincheta, burbuja con lo que hay alrededor y botón a Filtros › Buscar alrededor (lista y radio).
+function pickBurbuja() { if (!CEN) return; const R = num($('rad').value), n = CERCA_N || 0;
+  const d = document.createElement('div'); d.className = 'pkbur';
+  d.innerHTML = `<b>📌 ${n.toLocaleString('es-ES')} ${n === 1 ? 'sitio' : 'sitios'} ${R != null ? 'a ≤ ' + R + ' km' : 'sin límite de distancia'}</b>`;
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'pkburb'; b.textContent = '☰ Ver la lista y cambiar el radio';
+  b.addEventListener('click', ev => { ev.stopPropagation(); map.closePopup(); ponModo('filtros', true); setTimeout(() => { try { alrLista(); } catch (e) {} }, 120); });
+  d.appendChild(b); L.popup({closeButton: true, autoPan: true, className: 'pkpop'}).setLatLng(CEN).setContent(d).openOn(map); }
+// v2.48d: con la chincheta activa, el toque se coge ANTES que los puntos del lienzo (antes un toque cerca de un punto se lo quedaba el punto y no ponía la chincheta).
+map.getContainer().addEventListener('click', ev => { if (!pick) return;
+  if (ev.target.closest && ev.target.closest('.leaflet-control,.leaflet-popup')) return;
+  if (map.dragging && map.dragging.moved && map.dragging.moved()) return;   // arrastrar el mapa no pone la chincheta
+  ev.stopPropagation(); ev.preventDefault();
+  const ll = map.mouseEventToLatLng(ev); pickModoMapa(false); estado(''); ponCentro(ll, 'chincheta puesta en el mapa'); setTimeout(pickBurbuja, 450); }, true);
 $('btnCenX').onclick = () => { CEN = null; if (cenMk) cenMk.remove(); cenMk = null; $('btnCenX').hidden = true; $('alrVer').hidden = true; ALR_PEND = false; $('cenTxt').textContent = '(sin centro: pulsa «Alrededor de mí» o elige un punto)'; aplicar(); };
 $('side').addEventListener('input', aplicar);
 $('side').addEventListener('change', aplicar);
