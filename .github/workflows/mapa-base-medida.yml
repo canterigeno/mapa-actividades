@@ -1,0 +1,23 @@
+# Mide (sin descargar) cuánto pesa el mapa base propio de Protomaps (OpenStreetMap, ODbL) por zonas y niveles de zoom.
+name: Mapa base — medir
+on: {workflow_dispatch: {}}
+jobs:
+  mide:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Herramienta pmtiles
+        run: |
+          V=$(curl -s https://api.github.com/repos/protomaps/go-pmtiles/releases/latest | python3 -c "import sys,json;print(json.load(sys.stdin)['tag_name'])")
+          curl -sL "https://github.com/protomaps/go-pmtiles/releases/download/$V/go-pmtiles_${V#v}_Linux_x86_64.tar.gz" | tar xz pmtiles; ./pmtiles version
+      - name: Última versión del mapa mundial
+        run: |
+          B=$(curl -s https://build-metadata.protomaps.dev/builds.json | python3 -c "import sys,json;print(sorted(b['key'] for b in json.load(sys.stdin))[-1])")
+          echo "URL=https://build.protomaps.com/$B" >> $GITHUB_ENV; echo "$B"
+      - name: Medir
+        run: |
+          ./pmtiles show "$URL" | head -20
+          for z in 12 13 14 15; do echo "== España+Baleares+Canarias aprox (bbox) z$z"; ./pmtiles extract "$URL" /tmp/x.pmtiles --bbox=-9.6,35.8,4.5,44.0 --maxzoom=$z --dry-run 2>&1 | tail -3; done
+          echo "== Canarias z15"; ./pmtiles extract "$URL" /tmp/x.pmtiles --bbox=-18.3,27.5,-13.3,29.5 --maxzoom=15 --dry-run 2>&1 | tail -3
+          echo "== Europa z12"; ./pmtiles extract "$URL" /tmp/x.pmtiles --bbox=-11,34,32,71 --maxzoom=12 --dry-run 2>&1 | tail -3
+          echo "== Europa z14"; ./pmtiles extract "$URL" /tmp/x.pmtiles --bbox=-11,34,32,71 --maxzoom=14 --dry-run 2>&1 | tail -3
+          echo "== Zona 30x30 km Sierra de Guara z15"; ./pmtiles extract "$URL" /tmp/x.pmtiles --bbox=-0.25,42.15,0.12,42.42 --maxzoom=15 --dry-run 2>&1 | tail -3
