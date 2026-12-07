@@ -1292,8 +1292,25 @@ $('radMas').addEventListener('click', () => { const s = $('rad'), O = ['5', '10'
   const j = v === '' ? -1 : O.findIndex(x => x === '' || +x > +v);   // v2.47: más de 100 → «Sin límite» if (j < 0) { estado('El radio ya está en «Sin límite».'); return; }
   s.value = O[j]; radSync(); radAplica(); });   // v2.47: ponCentro() volvía a poner 25 km al pasar a «Sin límite»
 window.alrededor = (la, lo, n) => { cierraFicha(); ponCentro([la, lo], 'alrededor de ' + n); };
-$('btnPick').onclick = () => { pick = !pick; $('btnPick').classList.toggle('pri', pick); estado(pick ? 'Toca el mapa donde quieras buscar alrededor.' : ''); };
-map.on('click', e => { if (!pick) return; pick = false; $('btnPick').classList.remove('pri'); estado(''); ponCentro(e.latlng, 'punto elegido'); });
+// v2.48 (Rafael 2026-12-07 21:40): «Elegir sitio» = recuadro con autocompletado (pueblos, actividades, fuera de España) o chincheta en el mapa.
+function pickLL(r) { return r.k === 'p' ? [P[r.i].la, P[r.i].lo, P[r.i].n] : r.k === 'l' ? [r.l.la, r.l.lo, r.l.m] : r.k === 'y' ? [Y[r.j].la, Y[r.j].lo, Y[r.j].n] : r.k === 'e' || r.k === 'ye' ? [r.r[1], r.r[2], r.r[0]] : [X[r.j].la, X[r.j].lo, X[r.j].n]; }
+let PICKR = [];
+function pickPinta() { const q = $('pickQ').value.trim(), box = $('pickRes');
+  if (q.length < 2) { box.innerHTML = '<div class="pkvac">Escribe al menos 2 letras…</div>'; PICKR = []; return; }
+  try { PICKR = busca(q, 10); } catch (e) { console.warn('pick', e); PICKR = []; }
+  box.innerHTML = PICKR.length ? PICKR.map((r, i) => filaBusca(r, i).replace('class="bres act"', 'class="bres"')).join('') : '<div class="pkvac">Sin resultados. Prueba con otro nombre o pon la chincheta en el mapa.</div>'; }
+function pickCierra() { $('pickBox').hidden = true; $('btnPick').classList.remove('pri'); }
+function pickModoMapa(on) { pick = on; $('pickAviso').hidden = !on; $('btnPick').classList.toggle('pri', on); }
+$('btnPick').onclick = () => { const b = $('pickBox'), abre = b.hidden; b.hidden = !abre; $('btnPick').classList.toggle('pri', abre);
+  if (abre) { try { cargaLugares().then(() => { if ($('pickQ').value.trim().length >= 2) pickPinta(); }); } catch (e) {} pickPinta(); setTimeout(() => { try { $('pickQ').focus(); } catch (e) {} }, 50); } };
+$('pickQ').addEventListener('input', ev => { ev.stopPropagation(); pickPinta(); });
+$('pickQ').addEventListener('change', ev => ev.stopPropagation());
+$('pickQ').addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); if (PICKR[0]) $('pickRes').querySelector('.bres').click(); } });
+$('pickRes').addEventListener('click', ev => { const f = ev.target.closest('.bres'); if (!f) return; const r = PICKR[+f.dataset.n]; if (!r) return;
+  const [la, lo, n] = pickLL(r); pickCierra(); $('pickQ').value = ''; ponCentro([la, lo], 'alrededor de ' + (n || 'el sitio elegido')); });
+$('pickMapa').onclick = () => { $('pickBox').hidden = true; pickModoMapa(true); ponModo('mapa', true); };
+$('pickNo').onclick = ev => { ev.stopPropagation(); pickModoMapa(false); };
+map.on('click', e => { if (!pick) return; pickModoMapa(false); estado(''); ponCentro(e.latlng, 'chincheta puesta en el mapa'); });
 $('btnCenX').onclick = () => { CEN = null; if (cenMk) cenMk.remove(); cenMk = null; $('btnCenX').hidden = true; $('alrVer').hidden = true; ALR_PEND = false; $('cenTxt').textContent = '(sin centro: pulsa «Alrededor de mí» o elige un punto)'; aplicar(); };
 $('side').addEventListener('input', aplicar);
 $('side').addEventListener('change', aplicar);
