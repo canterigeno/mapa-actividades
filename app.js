@@ -1,3 +1,5 @@
+// CanterMaps v2.42 (2026-12-07, E-114 cola 07:36–07:39: rápel máximo y rangos de cuevas con barras de 1 en 1 junto a las casillas
+// «desde/hasta» y lista de los puntos que cumplen, en caja de alto limitado con «Ampliar»). Antes:
 // CanterMaps v2.41 (2026-12-07, E-114 cola 19:25: áreas y parkings de pernocta de España del My Maps «mapa areas gratis y de pago»
 // (Mapareas): nuevas y gratis/pago/servicios en las que ya estaban; solo datos). Antes:
 // CanterMaps v2.40 (2026-12-07, E-114 cola 21:22: 80 ferratas nuevas del My Maps «Vías Ferratas en España» —53 confirmadas también por Deandar—
@@ -129,6 +131,73 @@ $('amax').innerHTML = $('vmax').innerHTML;
 // Vacías = sin límite; si «desde» > «hasta» se avisa y no se filtra por rápel; los barrancos sin dato salen salvo «Ocultar…».
 function rapRango() { let d = num($('rdesde').value), h = num($('rhasta').value); if (d != null && d < 0) d = null; if (h != null && h < 0) h = null;
   const mal = d != null && h != null && d > h; const av = $('rAviso'); if (av) av.hidden = !mal; return mal ? [null, null] : [d, h]; }
+// ---------- E-114 v2.42 (Rafael 2026-12-07 07:36–07:39): FILTROS NUMÉRICOS MÁS FINOS ----------
+// Cada rango en metros (rápel máximo; desnivel, desarrollo y pozo más largo de las cuevas) lleva, además de las casillas «desde/hasta»,
+// dos BARRAS que se mueven de 1 en 1 (barra «desde» del todo a la izquierda = sin mínimo; «hasta» del todo a la derecha = sin máximo;
+// la casilla admite cualquier número, también por encima del final de la barra). En cuanto hay un número, debajo sale la LISTA de los
+// puntos que cumplen TODOS los filtros y tienen el dato en ese rango: caja de alto limitado con scroll propio y botón «Ampliar / Reducir»;
+// tocar un elemento abre su ficha y centra el mapa. Fuera de España: barrancos de OpenCanyon cargados sí; cuevas, solo en el mapa al acercar.
+var NF_YB = [], NF_MON = false, NF_IT = {}, NF_SIG = {};
+var NF = [
+  {id: 'r', D: 'rdesde', H: 'rhasta', t: 'b', cap: 200, que: 'barrancos', lab: 'Rápel máximo', v: p => p.rm},
+  {id: 'cpr', D: 'cprD', H: 'cprH', t: 'c', cap: 1500, que: 'cuevas', lab: 'Desnivel / profundidad', v: p => cvP(p).pr},
+  {id: 'cde', D: 'cdeD', H: 'cdeH', t: 'c', cap: 5000, que: 'cuevas', lab: 'Desarrollo', v: p => cvP(p).de},
+  {id: 'cpz', D: 'cpzD', H: 'cpzH', t: 'c', cap: 300, que: 'cuevas', lab: 'Pozo más largo', v: p => cvP(p).pz}];
+function nfMonta() {
+  if (NF_MON) return true; if (!$('rdesde') || !$('side')) return false; NF_MON = true;
+  for (const f of NF) {
+    const fila = $(f.D) && $(f.D).closest('.rrango'); if (!fila) continue;
+    const w = document.createElement('div'); w.className = 'nfw';
+    w.innerHTML = `<label class="nfs"><span>desde</span><input type="range" id="${f.id}SlD" min="0" max="${f.cap}" step="1" value="0" aria-label="${esc(f.lab)} desde (barra de 1 en 1 m)"></label>` +
+      `<label class="nfs"><span>hasta</span><input type="range" id="${f.id}SlH" min="0" max="${f.cap}" step="1" value="${f.cap}" aria-label="${esc(f.lab)} hasta (barra de 1 en 1 m)"></label>` +
+      `<div id="${f.id}Lis" class="nfl" hidden></div>`;
+    fila.after(w);
+    const sD = $(f.id + 'SlD'), sH = $(f.id + 'SlH');
+    // La barra escribe en su casilla ANTES de que el «input» llegue a #side (que llama a aplicar()).
+    sD.addEventListener('input', () => { $(f.D).value = +sD.value > 0 ? sD.value : ''; });
+    sH.addEventListener('input', () => { $(f.H).value = +sH.value < +sH.max ? sH.value : ''; });
+  }
+  $('side').addEventListener('click', e => {
+    const b = e.target.closest('.nfamp');
+    if (b) { const L = $(b.dataset.nf + 'Lis'), big = L.dataset.big !== '1'; L.dataset.big = big ? '1' : '';
+      const bx = L.querySelector('.nfbox'); if (bx) bx.classList.toggle('big', big);
+      b.textContent = big ? '⤡ Reducir' : '⤢ Ampliar'; b.setAttribute('aria-expanded', String(big)); return; }
+    const el = e.target.closest('.nfi'); if (el) nfAbre(el); });
+  $('side').addEventListener('keydown', e => { const el = e.target.closest && e.target.closest('.nfi');
+    if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); nfAbre(el); } });
+  return true;
+}
+function nfAbre(el) {
+  const x = (NF_IT[el.dataset.nf] || [])[+el.dataset.k]; if (!x) return;
+  if ($('app').classList.contains('m-filtros')) ponModo('normal', false);   // como la lista de «cerca»
+  if (x.y) abreFicha(fichaY(x.y), [x.y.la, x.y.lo], null); else fichaDe(x.p);
+  setTimeout(() => { map.invalidateSize(); map.setView(FICHA_LL, Math.max(map.getZoom(), 13)); }, 80);
+}
+function nfPinta() {
+  if (!NF || !nfMonta()) return;
+  for (const f of NF) {
+    const sD = $(f.id + 'SlD'), sH = $(f.id + 'SlH'), L = $(f.id + 'Lis'); if (!sD || !sH || !L) continue;
+    if (!f.mx && P.length) { let m = 0; for (const p of P) if (p.t === f.t) { const v = f.v(p); if (v != null && v > m) m = v; }
+      f.mx = Math.max(10, Math.min(f.cap, Math.ceil(m))); sD.max = sH.max = f.mx; }
+    let d = num($(f.D).value), h = num($(f.H).value); if (d != null && d < 0) d = null; if (h != null && h < 0) h = null;
+    const mx = +sH.max; sD.value = d == null ? 0 : Math.min(d, mx); sH.value = h == null ? mx : Math.min(h, mx);
+    if ((d == null && h == null) || (d != null && h != null && d > h)) { if (!L.hidden) { L.hidden = true; L.innerHTML = ''; } NF_SIG[f.id] = ''; NF_IT[f.id] = []; continue; }
+    const it = [], ok = v => v != null && (d == null || v >= d) && (h == null || v <= h);
+    for (const p of VIS) if (p.t === f.t) { const v = f.v(p); if (ok(v)) it.push({v, n: p.n || '', z: p.pr || p.z || '', p}); }
+    if (f.t === 'b') for (const j of NF_YB) { const y = Y[j]; if (y && ok(y.rm)) it.push({v: y.rm, n: y.n || '', z: [y.pr, y.cc].filter(Boolean).join(', '), y}); }
+    it.sort((a, b) => a.v - b.v || a.n.localeCompare(b.n, 'es'));
+    const big = L.dataset.big === '1', sig = [d, h, big, it.length, it.length ? it[0].n + it[it.length - 1].n : ''].join('|');
+    NF_IT[f.id] = it; if (sig === NF_SIG[f.id] && !L.hidden) continue; NF_SIG[f.id] = sig;
+    const M = 300;
+    L.innerHTML = `<div class="nfh"><span><b>${it.length.toLocaleString('es-ES')}</b> ${f.que} en el rango</span><button type="button" class="nfamp" data-nf="${f.id}" aria-expanded="${big}">${big ? '⤡ Reducir' : '⤢ Ampliar'}</button></div>` +
+      `<div class="nfbox${big ? ' big' : ''}" role="list">` + (it.length ? it.slice(0, M).map((x, k) =>
+        `<div class="nfi" role="listitem" tabindex="0" data-nf="${f.id}" data-k="${k}">${esc(x.n || '(sin nombre)')} · <b>${x.v.toLocaleString('es-ES')} m</b>${x.z ? ' · <small>' + esc(x.z) + '</small>' : ''}</div>`).join('') +
+        (it.length > M ? `<small class="nfmas">… y ${(it.length - M).toLocaleString('es-ES')} más: afina el rango</small>` : '')
+        : `<small class="nfmas">Ninguno con estos filtros.</small>`) + '</div>' +
+      (f.t === 'c' ? '<small class="nfmas">Lista de las cuevas de España; fuera de España se filtran en el mapa al acercar.</small>' : '');
+    L.hidden = false;
+  }
+}
 function rapOk() { const [d, h] = rapRango(), s = $('rSin').checked; return v => v == null ? !s : (d == null || v >= d) && (h == null || v <= h); }
 
 // ---------- E-114 v2.34 (Rafael 2026-12-06 08:43): FILTROS DE CUEVAS ----------
@@ -869,6 +938,7 @@ document.querySelectorAll('.cy').forEach(e => e.addEventListener('change', () =>
 
 // Llamada desde aplicar(): filtra y agrupa las capas CC BY-SA; devuelve los contadores.
 function aplicarY(CC, PR, q, R, cerca) {
+  NF_YB = [];   // v2.42: barrancos de Europa que pasan (para la lista del rápel)
   const YS = vals('cy'), YG = vals('ym'), sinDup = $('ydup') && $('ydup').checked, onM = [], onR = [], onB = [], onZ = [], zSin = !!($('escSin') && $('escSin').checked);
   // E-114b: barrancos de Europa de OpenCanyon con «Fuera de España» + tipo Barrancos y los mismos filtros de barrancos
   const OCB = !!(vals('t').has('b')), LVs = vals('lv'), inc = $('incSin').checked, sinComb = $('sinComb').checked;
@@ -884,6 +954,7 @@ function aplicarY(CC, PR, q, R, cerca) {
     if (q && !(y.n + ' ' + y.pr + ' ' + y.cc + ' ' + (y.ma || '') + (y.y === 'm' || y.y === 'n' ? [...y.gg].map(g => ' ' + YTL[g]).join('') : y.y === 'z' ? ' escalada ' + (y.zn || '') : ' refugio libre')).toLowerCase().includes(q)) return;
     if (CEN) { const d = distKm(CEN.lat, CEN.lng, y.la, y.lo); if (R != null && d > R) return; cerca.push([d, -1e6 - j]); }
     if ((y.y === 'm' || y.y === 'n') && y.gg && y.gg.length > 1) { const k = yKind(y, YG), mk = YMK[j]; if (mk && mk._k !== k) { mk._k = k; mk.setIcon(icoAct(k, YCOL[y.c])); } }   // v1.89
+    if (y.y === 'b') NF_YB.push(j);   // v2.42
     (y.y === 'm' || y.y === 'n' ? onM : y.y === 'b' ? onB : y.y === 'z' ? onZ : onR).push(YMK[j]);
   });
   const sig = [[...YS], [...YG], sinDup, geoSig(), q, CEN ? [CEN.lat, CEN.lng, R] : '', Y.length, OCB, [...LVs], bf, inc, sinComb, zSin, $('rdesde').value, $('rhasta').value, $('rSin').checked].join('|');   // v2.26 / v2.32 rango
@@ -1156,6 +1227,7 @@ function aplicar() {
   const tY = aplicarY(CC, PR, q, R, cerca);   // E-101
   $('count').textContent = on.length.toLocaleString('es-ES') + ' puntos visibles' + (CEN && R != null ? ` a ≤ ${R} km` : '') +
     (XS.size ? (X.length ? (XS.has('a') ? ` · 💧 ${onA.length.toLocaleString('es-ES')} de agua` : '') + (XS.has('s') ? ` · 🚐 ${onS.length.toLocaleString('es-ES')} vaciados` : '') + (XS.has('h') ? ` · 🚿 ${onH.length.toLocaleString('es-ES')} duchas` : '') : ' · cargando agua y servicios…') : '') + tY;   // E-093 (v1.46): solo las capas encendidas
+  try { nfPinta(); } catch (e) { console.warn('nfPinta', e); }   // v2.42: barras y lista de los filtros numéricos
   pintaCerca(cerca, R); estadoGratis(); euPronto(); if (GEO.fit) setTimeout(geoEncuadraFin, 0);   // E-111: fuera de España
 }
 // ---------- alrededor de mí / de un punto ----------
@@ -1514,7 +1586,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v2.41';
+const APP_V = 'v2.42';
 function avisoVersion(v) { if (v && v !== APP_V) { $('actuV').textContent = v; $('actuB').hidden = false; } }
 $('actuBb').onclick = () => { $('actuB').hidden = true; location.reload(); };
 $('actuBx').onclick = () => { $('actuB').hidden = true; };
@@ -1681,7 +1753,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v2.41', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v2.42', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
