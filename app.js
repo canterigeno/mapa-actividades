@@ -576,7 +576,7 @@ function abreFicha(html, ll, p) {   // E-056 v1.93: botón del buzón al final d
   pintaParkings(VIS);
 }
 function gcEv(r, t, u) { try { if (window.GC && window.GC.activo && window.GC.evento) window.GC.evento(r, t, u); } catch (e) {} }   // v2.19: estadísticas sin datos personales
-function fichaDe(p) { abreFicha(ficha(p), [p.la, p.lo], p); if (p && p.id && VQ[p.t] && p.la != null) valMira(p.id, 'P' + p.t, p.n, VQ_T[p.t], p.la, p.lo); /* v2.39 */ try { window.GC && GC.ficha(p.id, p.n); } catch (e) {} gcEv('tipo/' + (BNOM[p.t] || p.t), 'Ficha de ' + (BNOM[p.t] || p.t)); }   // E-102: cuenta la ficha abierta; v2.19: y su tipo
+function fichaDe(p) { abreFicha(ficha(p), [p.la, p.lo], p); if (p && p.id && VQ[p.t] && p.la != null) valCand(p.id, 'P' + p.t, p.n, VQ_T[p.t], p.la, p.lo); /* v2.39; v2.53: se apunta al pulsar «Cómo llegar» */ try { window.GC && GC.ficha(p.id, p.n); } catch (e) {} gcEv('tipo/' + (BNOM[p.t] || p.t), 'Ficha de ' + (BNOM[p.t] || p.t)); }   // E-102: cuenta la ficha abierta; v2.19: y su tipo
 window.verFicha = id => { const p = P.find(x => x.id === id); if (p) fichaDe(p); };
 function cierraFicha() { pkSel.remove(); $('ficha').hidden = true; $('fichaC0').innerHTML = ''; FICHA = null; FICHA_LL = null; selMk.remove(); pintaParkings(VIS); }
 $('fichaX').onclick = cierraFicha;
@@ -642,7 +642,7 @@ function duAzul(x) {
 }
 function icoDu(x) { return icoAct('D', duAzul(x)[0] ? DU_AZ : XK.h.c); }
 function fichaX(x) {
-  valMira(valIdX(x), x.k, x.n, XK[x.k] ? XK[x.k].n : '', x.la, x.lo);   // v2.11
+  valCand(valIdX(x), x.k, x.n, XK[x.k] ? XK[x.k].n : '', x.la, x.lo);   // v2.11; v2.53: se apunta al pulsar «Cómo llegar»
   const s = XK[x.k], fl = [...x.fl].map(c => FLN[c]).filter(Boolean);
   const osm = x.osm ? `https://www.openstreetmap.org/${({n: 'node', w: 'way', r: 'relation'})[x.osm[0]]}/${x.osm.slice(1)}` : '';
   const ex9 = (x.ex || [])[9] || '', duN = x.k === 'h' && (x.ex || []).length > 7;   // v2.09: duchas depuradas [.., tipo, precio, fuente, url, nota]
@@ -1156,7 +1156,7 @@ const euND = f => { const x = f[16]; return x && typeof x === 'object' && x.nd ?
 const euPz = f => { const x = f[16]; return x && typeof x === 'object' && x.pz ? x : null; };
 function fichaEU(f) {
   if (f[2] === 'h') return fichaX(euX(f));
-  if (f[2] === 'w' || f[2] === 'v') valMira(valIdEU(f), f[2], f[3] || '', EUT[f[2]], f[0], f[1]);   // v2.11
+  if (f[2] === 'w' || f[2] === 'v') valCand(valIdEU(f), f[2], f[3] || '', EUT[f[2]], f[0], f[1]);   // v2.11; v2.53
   const [la, lo, t, n, osm, ele, cap, , web, wiki, ref, lon, prof, desc, gr] = f;
   const FVG = f[15] === 'fvg';   // E-114 (v1.67): cueva del Catasto Speleologico Regionale FVG (IODL 2.0)
   const IE = f[15] === 'ie';    // E-114 (v1.80): cueva de la base de karst de Geological Survey Ireland (CC BY 4.0)
@@ -1637,7 +1637,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v2.53';
+const APP_V = 'v2.54';
 function avisoVersion(v) { if (v && v !== APP_V) { $('actuV').textContent = v; $('actuB').hidden = false; } }
 $('actuBb').onclick = () => { $('actuB').hidden = true; location.reload(); };
 $('actuBx').onclick = () => { $('actuB').hidden = true; };
@@ -1804,7 +1804,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v2.53', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v2.54', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
@@ -2344,6 +2344,13 @@ function valMira(id, k, n, tp, la, lo) {
   const ks = Object.keys(V); if (ks.length > 200) ks.sort((a, b) => V[a].t - V[b].t).slice(0, ks.length - 200).forEach(i => delete V[i]);
   valGuarda(V);
 }
+// v2.53 (Rafael 2026-12-08 00:40): el «¿Fuiste?» ya NO se arma al abrir la ficha, sino al pulsar «Cómo llegar» (a ese sitio o a uno de sus
+// parkings) dentro de la ficha; sale a las VAL_HORAS (48 h). La ficha abierta deja su candidato; el clic lo confirma si sigue siendo esa ficha.
+let VALCAND = null;
+function valCand(id, k, n, tp, la, lo) { VALCAND = {a: [id, k, n, tp, la, lo], la, lo}; }
+document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href*="google.com/maps/dir"]'); if (!a || !a.closest('#ficha') || !VALCAND) return;
+  const ll = FICHA_LL; if (!ll || Math.abs(ll[0] - VALCAND.la) > 1e-6 || Math.abs(ll[1] - VALCAND.lo) > 1e-6) { if (!FICHA || FICHA.la !== VALCAND.la || FICHA.lo !== VALCAND.lo) return; }
+  valMira(...VALCAND.a); }, true);
 const VAL_MINV = 3;   // v2.35: estrellas visibles desde 3 votos
 // v2.39 preguntas cortas (tabla generada desde E-114-FUI2\preguntas.py): {tipo: [[código, pregunta, [respuestas]]]}
 const VQ = {"b": [["avance", "¿Se avanza bien?", ["Sin problema", "Algo de maleza", "Cuesta mucho", "Zarzal infernal"]], ["agua", "¿Llevaba agua?", ["Seco", "Charcos", "Poca", "Mucha"]], ["equipo", "Equipamiento", ["Bien", "Regular", "Mal"]], ["recom", "¿Lo recomiendas?", ["Sí", "No"]]], "c": [["aguac", "¿Agua dentro?", ["Seco", "Charcos", "Hay que mojarse", "Sifones"]], ["estrechos", "Pasos estrechos", ["Ninguno", "Alguno", "Muchos"]], ["instal", "Instalaciones o equipamiento", ["Bien", "Regular", "Mal", "No hay"]], ["acceso", "¿Acceso abierto?", ["Libre", "Cerrado", "Con permiso"]]], "f": [["cable", "Estado del cable", ["Bien", "Regular", "Mal"]], ["gente", "Gente", ["Tranquilo", "Normal", "Masificado"]], ["recom", "¿Lo recomiendas?", ["Sí", "No"]]], "p": [["cobertura", "Cobertura móvil", ["Buena", "Regular", "Sin cobertura"]], ["servicios", "Bares o servicios cerca", ["Al lado", "A menos de 1 km", "Lejos"]], ["aguap", "Punto de agua", ["Potable", "No potable", "No hay"]], ["grises", "Descarga de grises", ["Sí", "No"]], ["dormir", "¿Se pudo dormir?", ["Sí, tranquilo", "Con ruido", "Nos echaron", "Prohibido"]], ["llano", "Llano", ["Plano", "Algo inclinado", "Muy inclinado"]], ["limpieza", "Limpieza", ["Limpio", "Normal", "Sucio"]], ["gentep", "Gente", ["Solos", "Algunos", "Lleno"]]]};

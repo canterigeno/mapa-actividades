@@ -150,6 +150,40 @@ async function ediciones() {
   if (!PEND.length) { el.innerHTML = '<p class="vacio">No hay ediciones pendientes. 🎉</p>'; return; }
   el.innerHTML = PEND.map((e, i) => tarjeta(e, i)).join('');
   PEND.forEach((e, i) => minimapa(e, i));
+  avisaDuplicados().catch(() => {});
+}
+// v2.53 (Rafael 2026-12-08 00:38): al aprobar un sitio NUEVO, avisar si ya hay uno del mismo tipo a < 40 m (= el mismo sitio, la web los junta)
+// o cerca (< 150 m). Se compara con los datos del mapa, con lo ya aprobado por usuarios y con las otras propuestas pendientes.
+let REF = null;
+const MISMO_M = 40, CERCA_M = 150, TIPO_P = {barranco: 'b', ferrata: 'f', cueva: 'c', pernocta: 'p', refugio: 'r'}, CLASES_X = {agua: 'fgmxd', vaciado: 'v', ducha: 'h'};
+const distM = (a, b, c, d) => { const r = Math.PI / 180, x = (d - b) * r * Math.cos((a + c) / 2 * r), y = (c - a) * r; return 6371000 * Math.hypot(x, y); };
+async function cargaRef() {
+  if (REF) return REF; REF = {};
+  const pon = (capa, n, la, lo, de) => { if (la == null || la === '') return; (REF[capa] = REF[capa] || []).push({n: n || '(sin nombre)', la: +la, lo: +lo, de}); };
+  try { const d = await (await fetch('../datos.json', {cache: 'no-cache'})).json(), I = {}; d.cols.forEach((k, i) => I[k] = i);
+    const inv = Object.fromEntries(Object.entries(TIPO_P).map(([c, t]) => [t, c]));
+    for (const r of d.rows) { const c = inv[r[I.t]]; if (c) pon(c, r[I.nombre], r[I.lat], r[I.lon], 'ya en el mapa'); } } catch (e) {}
+  try { const d = await (await fetch('../capas.json', {cache: 'no-cache'})).json();
+    for (const r of d.rows) for (const [c, ks] of Object.entries(CLASES_X)) if (ks.includes(r[2])) pon(c, r[3], r[0], r[1], 'ya en el mapa'); } catch (e) {}
+  try { const j = await (await fetch(SRV + '?a=aprobadas', {cache: 'no-cache'})).json();
+    for (const c of (j.cambios || [])) if (c.tipo === 'nuevo') pon(c.capa, (c.campos || {}).nombre, c.la, c.lo, 'aprobado por usuarios' + (c.f ? ' el ' + String(c.f).slice(0, 10) : '')); } catch (e) {}
+  return REF;
+}
+async function avisaDuplicados() {
+  const nuevos = PEND.map((e, i) => [e, i]).filter(([e]) => e.tipo === 'nuevo' && e.la !== '' && e.la != null); if (!nuevos.length) return;
+  const R = await cargaRef();
+  for (const [e, i] of nuevos) {
+    const c = JSON.parse(e.campos_json || '{}'), cand = (R[e.capa] || []).slice();
+    PEND.forEach((o, j) => { if (j !== i && o.tipo === 'nuevo' && o.capa === e.capa && o.la !== '') cand.push({n: JSON.parse(o.campos_json || '{}').nombre || '(sin nombre)', la: +o.la, lo: +o.lo, de: 'otra propuesta pendiente (' + o.id + ')'}); });
+    const cerca = cand.map(x => Object.assign({d: distM(+e.la, +e.lo, x.la, x.lo)}, x)).filter(x => x.d < CERCA_M).sort((a, b) => a.d - b.d).slice(0, 4);
+    if (!cerca.length) continue;
+    const mismo = cerca[0].d < MISMO_M, tar = $('ed' + i); if (!tar) continue;
+    const div = document.createElement('div'); div.className = 'dup' + (mismo ? ' mismo' : '');
+    div.innerHTML = (mismo ? '⚠️ <b>Parece el MISMO sitio</b> que ya existe (a menos de ' + MISMO_M + ' m). Si lo apruebas, en el mapa se junta con él como una visita más; si no aporta nada, recházalo.'
+      : 'ℹ️ Hay sitios del mismo tipo cerca (no a menos de ' + MISMO_M + ' m): comprueba que no sea el mismo.')
+      + '<ul>' + cerca.map(x => `<li>«${esc(x.n)}» — a ${Math.round(x.d)} m · ${esc(x.de)}</li>`).join('') + '</ul>';
+    tar.querySelector('.cab').after(div);
+  }
 }
 function tarjeta(e, i) {
   const c = JSON.parse(e.campos_json || '{}'), a = JSON.parse(e.antes_json || '{}'), defs = camposDe(e.capa);
