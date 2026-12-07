@@ -516,8 +516,8 @@ function fichaParkings(p) {
     if (!x && k === 'i' && p.t === 'f') return `<div class="pkr"><span class="pkb" style="background:${PK[k].col}">${PK[k].ic}</span> <b>${nom}</b> <small>(solo si es distinto del de inicio)</small> · ${marca}</div>`;
     if (!x) return (k === 'i' && !comb && p.t === 'b' && !p.pi) ? `<div class="pkr"><span class="pkb" style="background:${PK[k].col}">${PK[k].ic}</span> <b>${nom}</b>: ${p.comb ? 'no hace falta (sin combinación)' : 'sin dato'} · ${marca}</div>`
       : `<div class="pkr"><span class="pkb" style="background:${PK[k].col}">${PK[k].ic}</span> <b>${nom}</b> <small>(${PK[k].sub})</small>: sin verificar — mira la reseña o Wikiloc · ${marca}</div>`;
-    return `<div class="pkr"><span class="pkb" style="background:${PK[k].col}">${PK[k].ic}</span> <b>${nom}</b> <small>(${PK[k].sub})</small><br><a class="navb" href="${ir(x.la, x.lo)}" target="_blank" rel="noopener">🚗 Cómo llegar a este parking</a> · ${marca}<br><small>Origen: ${origen(x.fu)}</small></div>`; };
-  return `<div class="pks">${kinds.map(fila).join('')}<a class="navb navaviso" href="${ir(p.la, p.lo)}" target="_blank" rel="noopener">🧭 Cómo llegar al punto del mapa</a> <small>(puede que no sea el parking)</small></div>`;
+    return `<div class="pkr"><span class="pkb" style="background:${PK[k].col}">${PK[k].ic}</span> <b>${nom}</b> <small>(${PK[k].sub})</small><br><a class="navb" href="${ir(x.la, x.lo)}" target="_blank" rel="noopener">🚗 Cómo llegar a este parking</a> <button type="button" class="pkmap" data-on="verPk" data-a="${encA(p.id, k)}">🗺 Mapa</button> · ${marca}<br><small>Origen: ${origen(x.fu)}</small></div>`; };
+  return `<div class="pks">${kinds.map(fila).join('')}<a class="navb navaviso" href="${ir(p.la, p.lo)}" target="_blank" rel="noopener">🧭 Cómo llegar al punto del mapa</a> <button type="button" class="pkmap" data-on="verPk" data-a="${encA(p.id, 'a')}">🗺 Mapa</button> <small>(puede que no sea el parking)</small></div>`;
 }
 const capaP = L.layerGroup().addTo(map);
 // ---------- E-126 (v1.64): POLIGONALES del Matienzo Caves Project DENTRO de cada cueva ----------
@@ -543,13 +543,26 @@ function fichaMZ(p) {
   return `<div class="pks"><small>Datos: <a href="https://www.matienzocaves.org.uk/" target="_blank" rel="noopener">© Matienzo Caves Project</a>, con su permiso (2026-11-30). Fotos, topografías y vídeos son de sus autores: aquí solo hay enlaces.${pol} · <a href="https://www.matienzocaves.org.uk/Leaflet/Leaflet-latest.html" target="_blank" rel="noopener">Mapa del Matienzo Caves Project</a></small></div>`;
 }
 function pintaParkings(visibles) {
-  pintaPoliMZ(visibles); capaP.clearLayers(); if (!$('verP').checked) return;
+  pintaPoliMZ(visibles); capaP.clearLayers();   // v2.49: los parkings de la ficha abierta se ven siempre
   const z = map.getZoom(), b = map.getBounds().pad(.2);
-  const lista = z >= 11 ? visibles.filter(p => (p.ps || p.pi) && b.contains([p.la, p.lo])) : (FICHA && (FICHA.ps || FICHA.pi) ? [FICHA] : []);
+  const lista = !$('verP').checked ? (FICHA && (FICHA.ps || FICHA.pi) ? [FICHA] : []) : z >= 11 ? visibles.filter(p => (p.ps || p.pi) && b.contains([p.la, p.lo])) : (FICHA && (FICHA.ps || FICHA.pi) ? [FICHA] : []);
   lista.slice(0, 400).forEach(p => ['s', 'i'].forEach(k => { const x = p[k === 's' ? 'ps' : 'pi']; if (!x) return;
     L.polyline([[p.la, p.lo], [x.la, x.lo]], {color: PK[k].col, weight: 2, dashArray: '4 6', opacity: .8, interactive: false}).addTo(capaP);
     L.marker([x.la, x.lo], {icon: icoP(k), title: PK[k].t + ' — ' + p.n}).on('click', () => abreFicha(`<div class="pop"><b>${PK[k].t}</b> <small>(${PK[k].sub})</small><br>${esc(p.n)}<br><a href="${ir(x.la, x.lo)}" target="_blank" rel="noopener">🚗 Cómo llegar</a><br><small>Origen: ${origen(x.fu)}</small><br><a href="#" data-on="verFicha" data-a="${encA(p.id)}">← Ficha de «${esc(p.n)}»</a></div>`, [x.la, x.lo], p)).addTo(capaP); }));
 }
+// ---------- v2.49 (Rafael 2026-12-07 23:29): «🗺 Mapa» junto a cada parking de la ficha ----------
+// Centra el mapa en ESE parking (o en el punto de la actividad) en la parte que deja libre la ficha, con zoom para que se vean
+// también los demás parkings de la ficha y el punto; el elegido va resaltado. La ficha sigue abierta para elegir otro o «Cómo llegar».
+const pkSel = L.circleMarker([0, 0], {radius: 19, color: '#ff6d00', weight: 4, fill: false, interactive: false});
+window.verPk = (id, k) => { const p = P.find(q => q.id === id); if (!p) return;
+  const x = k === 'a' ? {la: p.la, lo: p.lo} : p[k === 's' ? 'ps' : 'pi']; if (!x) return;
+  const pts = [[p.la, p.lo]].concat(['ps', 'pi'].filter(c => p[c]).map(c => [p[c].la, p[c].lo]));
+  const bb = L.latLngBounds([[x.la, x.lo], [x.la, x.lo]]); pts.forEach(q => { bb.extend(q); bb.extend([2 * x.la - q[0], 2 * x.lo - q[1]]); });   // simétrico: el elegido queda en medio
+  const fi = $('ficha'), mov = innerWidth <= 700, fh = !fi.hidden && mov ? fi.offsetHeight : 0, fw = !fi.hidden && !mov ? fi.offsetWidth + 12 : 0;
+  const zz = Math.min(17, map.getBoundsZoom(bb, false, L.point(70 + fw, 70 + fh)));
+  map.setView([x.la, x.lo], zz, {animate: false}); if (fh || fw) map.panBy([fw / 2, fh / 2], {animate: false});
+  pkSel.setLatLng([x.la, x.lo]); if (!map.hasLayer(pkSel)) pkSel.addTo(map); pintaParkings(VIS);
+};
 // ---------- E-087 (v1.45): la FICHA va en un PANEL PROPIO, fuera del mapa ----------
 // Antes era un popup de Leaflet y se cerraba sola: al abrirla, el mapa se desplazaba para enseñarla y el agrupador (clúster) quitaba
 // el marcador del mapa (en el móvil no deja margen fuera de la pantalla), y Leaflet cierra el popup de un marcador que sale del mapa;
@@ -559,14 +572,14 @@ const selMk = L.circleMarker([0, 0], {radius: 13, color: '#ff1744', weight: 3, f
 let FICHA = null, FICHA_LL = null, VIS = [], FICHA_X = null;   // FICHA_X: agua/vaciado/ducha abierta (edición)   // FICHA: actividad abierta (para pintar sus parkings); FICHA_LL: dónde está lo que se enseña
 function abreFicha(html, ll, p) {   // E-056 v1.93: botón del buzón al final de cada ficha
   $('fichaC0').innerHTML = html + '<p class="fbuz"><button type="button" id="fichaBuz">✉ Sugerir / informar de un error</button></p>'; $('ficha').hidden = false; $('ficha').scrollTop = 0;
-  FICHA_LL = ll; FICHA = p; FICHA_X = null;   // p: la actividad (también al abrir uno de sus parkings) o null (agua/servicios)
+  FICHA_LL = ll; if (p !== FICHA) pkSel.remove(); FICHA = p; FICHA_X = null;   // p: la actividad (también al abrir uno de sus parkings) o null (agua/servicios)
   selMk.setLatLng(ll); if (!map.hasLayer(selMk)) selMk.addTo(map);
   pintaParkings(VIS);
 }
 function gcEv(r, t, u) { try { if (window.GC && window.GC.activo && window.GC.evento) window.GC.evento(r, t, u); } catch (e) {} }   // v2.19: estadísticas sin datos personales
 function fichaDe(p) { abreFicha(ficha(p), [p.la, p.lo], p); if (p && p.id && VQ[p.t] && p.la != null) valMira(p.id, 'P' + p.t, p.n, VQ_T[p.t], p.la, p.lo); /* v2.39 */ try { window.GC && GC.ficha(p.id, p.n); } catch (e) {} gcEv('tipo/' + (BNOM[p.t] || p.t), 'Ficha de ' + (BNOM[p.t] || p.t)); }   // E-102: cuenta la ficha abierta; v2.19: y su tipo
 window.verFicha = id => { const p = P.find(x => x.id === id); if (p) fichaDe(p); };
-function cierraFicha() { $('ficha').hidden = true; $('fichaC0').innerHTML = ''; FICHA = null; FICHA_LL = null; selMk.remove(); pintaParkings(VIS); }
+function cierraFicha() { pkSel.remove(); $('ficha').hidden = true; $('fichaC0').innerHTML = ''; FICHA = null; FICHA_LL = null; selMk.remove(); pintaParkings(VIS); }
 $('fichaX').onclick = cierraFicha;
 $('fichaCen').onclick = () => { if (FICHA_LL) map.setView(FICHA_LL, Math.max(map.getZoom(), 13)); };
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('ficha').hidden) cierraFicha(); });
@@ -1654,7 +1667,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v2.48';
+const APP_V = 'v2.49';
 function avisoVersion(v) { if (v && v !== APP_V) { $('actuV').textContent = v; $('actuB').hidden = false; } }
 $('actuBb').onclick = () => { $('actuB').hidden = true; location.reload(); };
 $('actuBx').onclick = () => { $('actuB').hidden = true; };
@@ -1821,7 +1834,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v2.48', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v2.49', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
@@ -2482,7 +2495,7 @@ if ($('cafeD')) {
 // CanterMaps v2.20 (E-114 seguridad): manejador delegado para los enlaces/botones con data-on (antes onclick en línea, que la CSP bloquea).
 // Fase de captura: Leaflet para la propagación de clics dentro de sus paneles. Solo funciones de la lista blanca.
 window.verEn = (la, lo) => map.setView([la, lo], 16);
-{ const ACC = new Set(['corrigePernocta', 'alrededor', 'marcaParking', 'proponParking', 'quitaParking', 'verFicha', 'confirmaPk', 'deshacerPk', 'sigPernocta', 'verEn']);
+{ const ACC = new Set(['corrigePernocta', 'alrededor', 'marcaParking', 'proponParking', 'quitaParking', 'verFicha', 'confirmaPk', 'deshacerPk', 'sigPernocta', 'verEn', 'verPk']);
   document.addEventListener('click', e => { const el = e.target && e.target.closest ? e.target.closest('[data-on]') : null; if (!el) return;
     const f = el.dataset.on; if (!ACC.has(f) || typeof window[f] !== 'function') return; e.preventDefault();
     let args = []; try { args = JSON.parse(el.dataset.a || '[]'); } catch (er) { return; }
