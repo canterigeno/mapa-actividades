@@ -1227,7 +1227,13 @@ function aplicar() {
     if (CEN) { const d = distKm(CEN.lat, CEN.lng, p.la, p.lo); if (R != null && d > R) return; cerca.push([d, i]); }
     on.push(MK[i]);
   });
-  cl.clearLayers(); cl.addLayers(on); VIS = on.map(m => m._p); pintaParkings(VIS);
+  // v2.48g (Rafael 22:34): los sitios NUEVOS de usuarios van en el mismo agrupador (se juntan en burbujas) y siguen los filtros de tipo y radio.
+  const onN = []; try { const XSn = vals('cap'), CAPT = {pernocta: 'p', ferrata: 'f', barranco: 'b', cueva: 'c', refugio: 'r'}, CAPX = {agua: 'a', vaciado: 'v', ducha: 'h'};
+    for (const m of (window.NUEVOS_MK || [])) { const k = m._capa, tt = CAPT[k], xx = CAPX[k];
+      if (tt ? !T.has(tt) : xx ? !XSn.has(xCap(xx)) : false) continue;
+      if (CEN) { const ll = m.getLatLng(), d = distKm(CEN.lat, CEN.lng, ll.lat, ll.lng); if (R != null && d > R) continue; }
+      onN.push(m); } } catch (e) { console.warn('nuevos', e); }
+  cl.clearLayers(); cl.addLayers(on.concat(onN)); VIS = on.map(m => m._p); pintaParkings(VIS);
   // E-073: agua y servicios (capas aparte). Solo se vuelven a agrupar si cambia algo que les afecta (son ~60.000 puntos).
   const XS = vals('cap'), XKs = vals('xk'), XG = vals('xg'), onA = [], onS = [], onH = [], duY = !!($('duPlaya') && $('duPlaya').checked);   // v2.09
   if (XS.size && X.length) X.forEach((x, j) => {

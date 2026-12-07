@@ -184,14 +184,15 @@ function icoCapa(c) { try { const cs = c.campos || {};
   } } catch (e) {}
   return ICO_ED; }
 // Aplica encima de los datos: primero lo aprobado (todos), después lo mío pendiente (solo aquí). Lo nuevo se pinta en una capa propia.
-const NUEVOS = L.layerGroup().addTo(map);
+const NUEVOS = L.layerGroup();   // v2.48g: ya no va suelto en el mapa; sus marcadores entran en el agrupador de app.js (window.NUEVOS_MK)
+window.NUEVOS_MK = [];
 function aplicaTodo() {
-  NUEVOS.clearLayers();
+  NUEVOS.clearLayers(); window.NUEVOS_MK = [];
   const lista = APROB.map(c => ({c, mio: false})).concat(MIAS.filter(r => r.estado === 'cola' || r.estado === 'enviada').map(r => ({c: Object.assign({}, r.prop, {campos: r.prop.campos}), mio: r})));
   for (const {c, mio} of lista) {
     if (c.tipo === 'nuevo' && c.la != null) {
       const m = L.marker([c.la, c.lo], {title: (c.campos.nombre || NOMCAPA[c.capa] || '') + (mio ? ' (pendiente de revisar)' : ''), icon: icoCapa(c), opacity: mio ? .55 : 1}).addTo(NUEVOS);
-      m.on('click', () => abreFicha(fichaNuevo(c, mio), [c.la, c.lo], null)); continue;
+      m.on('click', () => abreFicha(fichaNuevo(c, mio), [c.la, c.lo], null)); m._capa = c.capa; window.NUEVOS_MK.push(m); continue;
     }
     const p = P.find(q => q.id === c.punto_id);
     if (p) { if (!p._orig) p._orig = {n: p.n, la: p.la, lo: p.lo, K: p.K, V: p.V, A: p.A, C: p.C, rm: p.rm, ps: p.ps, pi: p.pi};
@@ -203,6 +204,7 @@ function aplicaTodo() {
         const mm = (typeof MIOS !== 'undefined' && MIOS[p.id]) || {}; if (!mm[k === 'pi' ? 'i' : 's']) p[k] = v; }
       p._ed = (p._ed || []).concat([{c, mio}]); }
   }
+  try { if (typeof aplicar === 'function' && typeof P !== 'undefined' && P.length) aplicar(); } catch (e) {}   // v2.48g: repinta el agrupador con los nuevos
 }
 function filasCampos(capa, campos) {
   if (!ESQ) return '';
