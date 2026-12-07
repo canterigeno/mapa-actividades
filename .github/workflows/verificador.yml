@@ -1,0 +1,30 @@
+# Verificador común de CanterMaps (E-114): cada lunes de madrugada comprueba TODOS los puntos contra sus fuentes.
+# La foto de cada pasada y el informe van a la rama «verificador-estado» (un solo commit que se rehace: no engorda el repositorio).
+# Las webs que bloquean servidores (Deandar, Park4Night, Wikiloc) las comprueba el PC agente con --modo pc.
+name: Verificador de fuentes
+on:
+  schedule: [{cron: '17 2 * * 1'}]
+  workflow_dispatch: {}
+permissions: {contents: write}
+concurrency: {group: verificador, cancel-in-progress: false}
+jobs:
+  verifica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Trae la foto anterior
+        run: |
+          mkdir -p est/estado est/informe
+          if git fetch -q origin verificador-estado 2>/dev/null; then git archive FETCH_HEAD | tar -x -C est; fi
+      - name: Comprueba todas las fuentes
+        run: python3 verificador/verifica.py --modo nube --estado est/estado --salida est/informe
+      - name: Guarda foto e informe
+        if: always()
+        run: |
+          cd est
+          rm -rf .git; git init -q -b nueva
+          git config user.name "verificador-cantermaps"; git config user.email "verificador@cantermaps.com"
+          git add -A estado informe
+          git commit -qm "Verificador $(date -u +%F)" || exit 0
+          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} nueva:verificador-estado
