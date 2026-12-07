@@ -55,7 +55,7 @@ function html(capa, v, titulo, conUbic) {
     <div class="edc"><span>Foto (opcional)</span><div class="edb"><button type="button" id="edCam">📷 Hacer foto</button></div><input id="ed_cam" type="file" accept="image/*" capture="environment" hidden><small id="edCamT" class="actu"></small><label class="actu">o elige una de la galería: <input id="ed_foto" type="file" accept="image/*"></label></div>
     <input id="ed_web" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-5000px">
     <p class="actu">Lo verás ya en tu móvil como «pendiente de revisión». Lo revisa una persona antes de que lo vean los demás. No se guarda ningún dato tuyo.</p>
-    <div class="edacc"><button type="button" id="edOk" class="edok">Guardar y enviar</button><button type="button" id="edNo">Cancelar</button></div><p id="edErr" class="ederr"></p></div>`;
+    <div class="edacc"><button type="button" id="edOk" class="edok">Revisar y enviar</button><button type="button" id="edNo">Cancelar</button></div><p id="edErr" class="ederr"></p></div>`;
 }
 function lee(capa) {
   const out = {}, malos = [];
@@ -125,7 +125,7 @@ async function abre(capa, p, x, nuevo) {
     map.once('click', e => { ponUbic(e.latlng.lat, e.latlng.lng); $('edD').hidden = false; estado(''); }); };
   $('edNo').onclick = cierra; $('edOk').onclick = enviar;
 }
-function cierra() { if (GPS_W != null) { navigator.geolocation.clearWatch(GPS_W); GPS_W = null; } $('edD').hidden = true; $('edC').innerHTML = ''; quitaUbic(); ED = null; }
+function cierra() { quitaPrevia(); if (GPS_W != null) { navigator.geolocation.clearWatch(GPS_W); GPS_W = null; } $('edD').hidden = true; $('edC').innerHTML = ''; quitaUbic(); ED = null; }
 
 // ---------- duplicados (16:59): al AÑADIR, ¿hay otro del mismo tipo muy cerca? ----------
 function cercanos(capa, la, lo) {
@@ -154,6 +154,7 @@ async function enviar() {
     campos: nuevo ? out : cambios, antes: nuevo ? null : Object.assign({}, ED.antes, ED.orig)};
   if (movido) { prop.la = UB.la; prop.lo = UB.lo; }
   if (fo) prop.foto = fo;
+  if (!ED.previa) { muestraPrevia(prop, fo); return; }   // v2.48i (Rafael 23:02): vista previa antes de enviar, con opción de cambiar
   const r = {loc: Date.now().toString(36), f: new Date().toISOString(), estado: 'cola', prop, web: $('ed_web').value, ms: Date.now() - ED.t0};
   MIAS.push(r); guarda(); cierra(); aplicaTodo();
   if (nuevo && prop.la != null) { try { ponModo('mapa', true); } catch (e) {}   // v2.48h: ver dónde ha quedado
@@ -161,6 +162,21 @@ async function enviar() {
   await manda(); ev('edicion/' + prop.tipo + '-' + capa, 'Edición');
   estado(r.estado === 'enviada' ? '✅ Guardado y enviado: lo verás ya en tu móvil como «pendiente de revisión».' : '📴 Sin conexión: queda guardado y se enviará solo al volver la cobertura.');
 }
+// v2.48i: VISTA PREVIA antes de enviar — el punto en un mapa y lo rellenado; «✅ Enviar» o «✏️ Cambiar» (vuelve al formulario tal cual).
+let EDPREV = null;
+function quitaPrevia() { if (EDPREV) { try { EDPREV.remove(); } catch (e) {} EDPREV = null; } const d = $('edPrev'); if (d) d.remove(); }
+function muestraPrevia(prop, fo) { quitaPrevia();
+  const ll = prop.la != null ? [prop.la, prop.lo] : (ED.orig ? [ED.orig.la, ED.orig.lo] : null), cap = (ESQ.capas[prop.capa] || {}).l || prop.capa;
+  const d = document.createElement('div'); d.id = 'edPrev'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Revisa antes de enviar');
+  d.innerHTML = `<div class="edf"><h3>👀 Revisa antes de enviar</h3>${ll ? '<div id="edPrevMap"></div>' : ''}
+    <p><b>${esc(prop.campos.nombre || prop.nombre_actual || cap)}</b> <small>${esc(cap)}${prop.tipo === 'nuevo' ? ' · sitio nuevo' : ' · corrección'}</small></p>
+    <table>${filasCampos(prop.capa, prop.campos)}</table>${fo ? '<p>📷 Con foto</p>' : ''}
+    <div class="edacc"><button type="button" id="edPrevOk" class="edok">✅ Enviar</button><button type="button" id="edPrevNo">✏️ Cambiar</button></div></div>`;
+  $('edD').appendChild(d);
+  $('edPrevNo').onclick = () => { quitaPrevia(); };
+  $('edPrevOk').onclick = () => { quitaPrevia(); ED.previa = 1; enviar(); };
+  if (ll) setTimeout(() => { try { EDPREV = L.map('edPrevMap', {attributionControl: false, zoomControl: true}).setView(ll, 17);
+    L.tileLayer(TILE, {maxZoom: 19}).addTo(EDPREV); L.marker(ll, {icon: ICO_ED, interactive: false}).addTo(EDPREV); EDPREV.invalidateSize(); } catch (e) {} }, 60); }
 let MANDANDO = false;
 async function manda() {
   if (MANDANDO || navigator.onLine === false) return; MANDANDO = true;
