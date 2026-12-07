@@ -1,3 +1,5 @@
+// CanterMaps v2.46 (2026-12-07, E-114 cola 11:49-11:53: ferratas dudosas del My Maps «Vías Ferratas en España» resueltas por el agente
+// «ferratista»: las distintas se añaden y el punto genérico «Río Mijares» se oculta; solo datos). Antes:
 // CanterMaps v2.45 (2026-12-07, E-114 cola 09:44: «Alrededor de mí» se queda en la pantalla de filtros con la lista y un «Ver mapa» que
 // encaja el radio; botón verde «➕ Más km»). Antes:
 // CanterMaps v2.44 (2026-12-07, E-114 colas 09:51 y 10:05: fuera de España, áreas y campings del My Maps de Mapareas y ferratas de
@@ -1605,7 +1607,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v2.45';
+const APP_V = 'v2.46';
 function avisoVersion(v) { if (v && v !== APP_V) { $('actuV').textContent = v; $('actuB').hidden = false; } }
 $('actuBb').onclick = () => { $('actuB').hidden = true; location.reload(); };
 $('actuBx').onclick = () => { $('actuB').hidden = true; };
@@ -1772,7 +1774,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v2.45', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v2.46', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
