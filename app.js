@@ -1379,7 +1379,7 @@ function teselas(b, z) { const n = 2 ** z, X = lo => Math.floor((lo + 180) / 360
   const out = []; for (let x = X(b.getWest()); x <= X(b.getEast()); x++) for (let y = Y(b.getNorth()); y <= Y(b.getSouth()); y++) out.push(TILE.replace('{z}', z).replace('{x}', x).replace('{y}', y)); return out; }
 $('btnZona').onclick = async () => {
   if (!('caches' in window)) return estado('Este navegador no permite guardar mapas.');
-  const z0 = map.getZoom(); if (z0 < 9) return estado('Acerca más el mapa (zoom 9 o más) a la zona que quieras guardar.');
+  const z0 = map.getZoom(); if (z0 < 9) return estado('Acerca más el mapa (zoom 9 o más) a la zona que quieras guardar y vuelve a pulsar.');
   let lista = []; for (let z = z0; z <= Math.min(15, z0 + 3); z++) { const t = teselas(map.getBounds(), z); if (lista.length + t.length > MAXT) break; lista = lista.concat(t); }
   const c = await caches.open('teselas-v1'); let ok = 0;
   for (let i = 0; i < lista.length; i++) { try { if (!(await c.match(lista[i]))) { const r = await fetch(lista[i], {mode: 'cors'}); if (r.ok) await c.put(lista[i], r); } ok++; } catch (e) {}
@@ -1397,6 +1397,13 @@ $('btnZona').onclick = async () => {
   estado(`Zona guardada para usar sin cobertura: ${ok} teselas (zoom ${z0}–${Math.min(15, z0 + 3)}) y los puntos.`);
 };
 
+// v2.52 (Rafael 2026-12-08 00:33): los botones de «sin cobertura» SALEN de Filtros: botón propio «⬇ Sin cobertura» a la vista en el mapa.
+{ const cajaSC = $('scBtns'), bz = $('btnZona'), bb = $('btnBase');
+  bz.textContent = '⬇ Guardar lo que ves en pantalla'; bb.textContent = '🗺 Mapa general de España (30 MB, poco detalle)';
+  cajaSC.append(bz, bb);
+  const est0 = estado; $('btnSinCob').onclick = () => { $('scBox').hidden = !$('scBox').hidden; $('scEst').textContent = ''; };
+  $('scX').onclick = () => { $('scBox').hidden = true; };
+  new MutationObserver(() => { if (!$('scBox').hidden) $('scEst').textContent = $('estado').textContent; }).observe($('estado'), {childList: true, characterData: true, subtree: true}); }
 // ---------- mapa base de España sin cobertura (una sola descarga) ----------
 $('btnBase').onclick = async () => {
   if (!base || !('caches' in window)) return estado('Este navegador no permite guardar el mapa base.');
@@ -1667,7 +1674,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v2.51';
+const APP_V = 'v2.52';
 function avisoVersion(v) { if (v && v !== APP_V) { $('actuV').textContent = v; $('actuB').hidden = false; } }
 $('actuBb').onclick = () => { $('actuB').hidden = true; location.reload(); };
 $('actuBx').onclick = () => { $('actuB').hidden = true; };
@@ -1834,7 +1841,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v2.51', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v2.52', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
