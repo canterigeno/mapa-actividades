@@ -1,3 +1,6 @@
+// CanterMaps v2.36 (2026-12-06, E-114 órdenes de Rafael 21:36 y 22:33: REDISEÑO DE FILTROS —al abrir, solo el mapa; botón naranja «Filtros»
+// arriba que abre una vista de pantalla completa solo con filtros: Lugar, Actividades y Servicios, «Seleccionar todos / Quitar todos» y el
+// detalle de cada tipo al lado; «Ver mapa» o «atrás» vuelven al mapa filtrado—). Antes:
 // CanterMaps v2.35 (2026-12-06, E-114 orden de Rafael 08:26 punto B: ESTRELLAS 1–5 en el «¿Fuiste?» al contestar «Sí»; la ficha muestra
 // ★ media (votos) desde 3 votos; un voto por dispositivo y punto, contado al publicar). Antes:
 // CanterMaps v2.34 (2026-12-06, E-114 orden de Rafael 08:43: FILTROS DE CUEVAS —desnivel, desarrollo y pozo más largo desde/hasta; cuerda, agua o
@@ -193,6 +196,25 @@ map.on('baselayerchange', e => { if (base) base._elegidaAMano = (e.layer === bas
 // v2.32 (Rafael 2026-12-06 08:32): burbujas por distancia EN PANTALLA con radio pequeño, recalculado en cada zoom (markercluster lo hace por
 // nivel): se van partiendo en cada paso; en zoom alto (≥ 12 actividades, ≥ 14 servicios) nunca hay burbujas. Igual en España y fuera.
 const RADIO_BUR = z => z <= 4 ? 50 : z <= 8 ? 45 : 40;
+// ---------- E-114 v2.36 (fallo de iPhone, Rafael 2026-12-06 22:34): CARRERA AL CAMBIAR FILTROS MIENTRAS EL MAPA AÚN PINTA ----------
+// Las capas de puntos cargan por tandas (chunkedLoading). Si se cambiaban los filtros a mitad de una tanda, clearLayers() vaciaba la capa
+// pero la tanda anterior SEGUÍA añadiendo sus puntos: en un móvil lento quedaban miles de puntos que no tocaban (p. ej. cuevas en las
+// burbujas con solo «Ferratas» marcado) y la ferrata buscada quedaba escondida en una burbuja ajena hasta recargar. Ahora, mientras una
+// tanda está en marcha, lo que se pide se pone en cola y se hace al terminar; un clearLayers() en cola descarta lo anterior.
+(function () {
+  const pr = L.MarkerClusterGroup.prototype, add0 = pr.addLayers, clr0 = pr.clearLayers, rem0 = pr.removeLayers;
+  function fin(g) { g._e114run = false; const q = g._e114q; g._e114q = null;
+    if (q) q.forEach(([op, a, s]) => op === 'c' ? g.clearLayers() : op === 'r' ? g.removeLayers(a) : g.addLayers(a, s)); }
+  pr.addLayers = function (a, s) {
+    if (this._e114run) { (this._e114q = this._e114q || []).push(['a', a, s]); return this; }
+    if (!this.options.chunkedLoading || !this._map || !Array.isArray(a) || !a.length) return add0.call(this, a, s);
+    const g = this, p0 = this.options.chunkProgress;
+    this.options.chunkProgress = function (d, t, e) { if (p0) p0(d, t, e); if (d >= t) { g.options.chunkProgress = p0; setTimeout(() => fin(g), 0); } };
+    this._e114run = true; try { return add0.call(this, a, s); } finally { if (this.options.chunkProgress !== p0 && !this._e114run) this.options.chunkProgress = p0; }
+  };
+  pr.clearLayers = function () { if (this._e114run) { this._e114q = [['c']]; return this; } return clr0.call(this); };
+  pr.removeLayers = function (a) { if (this._e114run) { (this._e114q = this._e114q || []).push(['r', a]); return this; } return rem0.call(this, a); };
+})();
 const cl = L.markerClusterGroup({chunkedLoading: true, disableClusteringAtZoom: 12, maxClusterRadius: RADIO_BUR});
 map.addLayer(cl);
 
@@ -1313,19 +1335,17 @@ $('verP').addEventListener('change', () => pintaParkings(VIS));
 // completa del navegador si lo permite (en iPhone no: solo se ocultan los filtros).
 const VISTA_KEY = 'e056-vista';
 function ponModo(m, gesto) {
-  if (!['normal', 'mapa', 'filtros'].includes(m)) m = 'normal';
+  if (m !== 'filtros') m = 'mapa';   // v2.36: solo dos caras, mapa (al abrir) y filtros; «normal» de antes = mapa
   const app = $('app'); app.classList.toggle('m-mapa', m === 'mapa'); app.classList.toggle('m-filtros', m === 'filtros');
   document.body.className = 'v-' + m;
   document.querySelectorAll('#modos button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === m)));
   try { localStorage.setItem(VISTA_KEY, m); } catch (e) {}
-  if (gesto) { const fs = document.fullscreenElement, el = document.documentElement;
-    if (m === 'mapa' && !fs && el.requestFullscreen) el.requestFullscreen().catch(() => {});
-    if (m !== 'mapa' && fs && document.exitFullscreen) document.exitFullscreen().catch(() => {}); }
+  if (m === 'filtros') { try { filFlechas(); } catch (e) {} }
   setTimeout(() => map.invalidateSize(), 80);
 }
 document.querySelectorAll('#modos button').forEach(b => b.addEventListener('click', () => ponModo(b.dataset.m, true)));
 document.addEventListener('fullscreenchange', () => setTimeout(() => map.invalidateSize(), 80));
-{ let v = 'normal'; try { v = localStorage.getItem(VISTA_KEY) || 'normal'; } catch (e) {} ponModo(v, false); }
+ponModo('mapa', false);   // v2.36: al abrir, siempre solo el mapa
 
 // ---------- E-094 (v1.47): BUSCADOR GENERAL siempre visible encima del mapa (también en «solo mapa») ----------
 // Busca en nombre, zona (río, sierra…), municipio, provincia y comunidad; sin tildes ni mayúsculas y con erratas (1 letra en palabras de
@@ -1485,7 +1505,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v2.35';
+const APP_V = 'v2.36';
 function avisoVersion(v) { if (v && v !== APP_V) { $('actuV').textContent = v; $('actuB').hidden = false; } }
 $('actuBb').onclick = () => { $('actuB').hidden = true; location.reload(); };
 $('actuBx').onclick = () => { $('actuB').hidden = true; };
@@ -1652,7 +1672,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v2.35', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v2.36', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
@@ -2290,3 +2310,44 @@ window.verEn = (la, lo) => map.setView([la, lo], 16);
     const f = el.dataset.on; if (!ACC.has(f) || typeof window[f] !== 'function') return; e.preventDefault();
     let args = []; try { args = JSON.parse(el.dataset.a || '[]'); } catch (er) { return; }
     window[f](...(Array.isArray(args) ? args : [])); }, true); }
+
+
+// ---------- E-114 v2.36 (órdenes de Rafael 2026-12-06 21:36 y 22:33): REDISEÑO DE FILTROS ----------
+// Dos caras: MAPA (al abrir, pantalla completa) y FILTROS (pantalla completa). El botón naranja «⚙ Filtros» de arriba abre los filtros y
+// añade una entrada al historial, así el «atrás» del móvil vuelve al mapa; «🗺 Ver mapa» (arriba y abajo) también. Por grupo (Actividades,
+// Servicios): «Seleccionar todos» / «Quitar todos». Al marcar un tipo aparece a su lado «Filtros ▾», que despliega sus filtros en el sitio.
+// Las casillas son las mismas de antes (mismos id y clases), así que lo guardado, «Restablecer» y el aviso de los 30 días siguen igual.
+function filFlechas() {
+  document.querySelectorAll('#side .fdet').forEach(b => {
+    const c = b.parentNode.querySelector('input[type=checkbox]'), on = !!(c && c.checked), d = $(b.dataset.det);
+    b.hidden = !on; if (!on) { b.setAttribute('aria-expanded', 'false'); if (d) d.hidden = true; }
+  });
+}
+function vfAbre() {
+  if ($('app').classList.contains('m-filtros')) return;
+  ponModo('filtros', true); $('side').scrollTop = 0;
+  try { history.pushState({fil: 1}, ''); } catch (e) {}
+  try { gcEv('filtros/abrir', 'Filtros'); } catch (e) {}
+}
+function vfCierra() {
+  if (!$('app').classList.contains('m-filtros')) return;
+  if (history.state && history.state.fil) history.back(); else ponModo('mapa', true);
+}
+$('btnFil').addEventListener('click', vfAbre);
+['filMapa', 'filMapa2'].forEach(id => $(id).addEventListener('click', vfCierra));
+window.addEventListener('popstate', () => { if ($('app').classList.contains('m-filtros')) ponModo('mapa', true); });
+$('btnLocM').addEventListener('click', () => $('btnLoc').click());
+$('side').addEventListener('click', ev => {
+  const d = ev.target.closest('.fdet');
+  if (d) { const c = $(d.dataset.det), ab = d.getAttribute('aria-expanded') !== 'true'; d.setAttribute('aria-expanded', String(ab)); if (c) c.hidden = !ab; return; }
+  const t = ev.target.closest('.ftodos,.fning'); if (!t) return;
+  const on = t.classList.contains('ftodos'), cam = [];
+  t.closest('.fgr').querySelectorAll('.frow > label > input[type=checkbox]').forEach(e => { if (e.checked !== on) { e.checked = on; cam.push(e); } });
+  cam.forEach(e => e.dispatchEvent(new Event('change')));   // escuchas de cada casilla (cargar capas, actividades) sin repintar cada vez
+  if (cam.length) cam[cam.length - 1].dispatchEvent(new Event('change', {bubbles: true}));   // un solo «aplicar» y guardado al final
+  filFlechas();
+});
+$('side').addEventListener('change', filFlechas);
+new MutationObserver(() => { const m = ($('count').textContent || '').match(/^[\d.]+/); $('filCuenta').textContent = m ? '(' + m[0] + ' puntos)' : ''; })
+  .observe($('count'), {childList: true, characterData: true, subtree: true});
+filFlechas(); setTimeout(filFlechas, 1500);
