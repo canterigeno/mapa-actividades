@@ -107,3 +107,5 @@ Disallow: /
 User-agent: *
 Allow: /
 Disallow: /admin/
+
+Sitemap: https://cantermaps.com/sitemap.xml
