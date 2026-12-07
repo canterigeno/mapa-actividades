@@ -1,3 +1,6 @@
+// v2.48j (Rafael 23:12): la dirección antigua canterigeno.github.io/mapa-actividades manda a cantermaps.com (misma ruta, consulta y #).
+try { if (location.hostname === 'canterigeno.github.io' && location.pathname.indexOf('/mapa-actividades') === 0 && !/[?&]noredir\b/.test(location.search))
+  location.replace('https://cantermaps.com' + (location.pathname.slice('/mapa-actividades'.length) || '/') + location.search + location.hash); } catch (e) {}
 // CanterMaps — PANEL PRIVADO de Rafael (E-114, piloto 1 Claude Code E-119, 2026-12-05; encargos 16:36/16:38/16:39/16:41/16:44/16:59).
 // v2.31 (2026-12-06, revisión de Rafael 08:55): aviso claro sin la llave de GoatCounter, resumen con datos de la hoja, buzón en lenguaje humano
 // con Aprobar / Rechazar / Editar (Codigo.gs v3) y la CSP del panel deja leer los archivos de la propia web (era el «Failed to fetch» de Ediciones).

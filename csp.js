@@ -1,3 +1,6 @@
+// v2.48j (Rafael 23:12): la dirección antigua canterigeno.github.io/mapa-actividades manda a cantermaps.com (misma ruta, consulta y #).
+try { if (location.hostname === 'canterigeno.github.io' && location.pathname.indexOf('/mapa-actividades') === 0 && !/[?&]noredir\b/.test(location.search))
+  location.replace('https://cantermaps.com' + (location.pathname.slice('/mapa-actividades'.length) || '/') + location.search + location.hash); } catch (e) {}
 // CanterMaps v2.21 (2026-12-05): con Cloudflare delante, su detección de bots llega como script EN LÍNEA al final del HTML y la CSP lo
 // bloquea; aquí se repite lo mismo que hace ese script (iframe oculto + /cdn-cgi/challenge-platform/scripts/jsd/main.js del propio sitio)
 // leyendo sus datos (r, t, ray) del script bloqueado. Si Cloudflare cambia el formato, simplemente no se carga (nada visible).
