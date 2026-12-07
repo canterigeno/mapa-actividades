@@ -377,14 +377,17 @@ function geoIdx(n) {   // baja una vez el índice de una capa o celda; null si n
 function geoAsigna(lista, n) { geoIdx(n).then(i => { if (!i) return; lista.forEach(o => { o.g = i[o.gi]; }); if (GS) aplicar(); }); }
 const geoReg = g => g == null ? -1 : g >= 0 ? GEO.munR[g] : -g - 1;
 function geoOk(g) { if (!GS) return true; if (g == null) return false;
-  if (GS.im >= 0) return g === GS.im; const r = geoReg(g); if (GS.ir >= 0) return r === GS.ir; return GEO.regP[r] === GS.ip; }
-const geoSig = () => GS ? [GS.ip, GS.ir, GS.im].join(',') : '';
+  if (GS.im >= 0) return g === GS.im; const r = geoReg(g); if (GS.ir >= 0) return r === GS.ir; return GS.ips ? GS.ips.has(GEO.regP[r]) : GEO.regP[r] === GS.ip; }
+const geoSig = () => GS ? [GS.ip, GS.ir, GS.im, GS.ips ? [...GS.ips].join('+') : ''].join(',') : '';
+// v2.56 (Rafael 2026-12-08 00:41): VARIOS PAÍSES a la vez. El desplegable elige el primero; «➕ Añadir otro país» suma más (chips con ✕).
+// Con varios países, provincia y municipio no se usan (se vacían). PAISX = índices de los países añadidos además del del desplegable.
+let PAISX = [];
 function geoTexto(g) { if (g == null || !GEO.L) return ''; const R = GEO.L.regiones[geoReg(g)], Pa = R && GEO.L.paises[R[0]];
   return [g >= 0 ? GEO.L.municipios[g][1] : '', R ? R[1] : '', Pa ? Pa[1] : ''].filter(Boolean).join(', '); }
 function geoCeldas() {   // celdas de 1° de lo elegido (para bajar solo eso fuera de España)
   const s = geoSig(); if (GEO.csig === s) return GEO.celdas;
   const ir = GS.im >= 0 ? GEO.munR[GS.im] : GS.ir, c = new Set();
-  GEO.L.regiones.forEach((r, i) => { if (ir >= 0 ? i === ir : r[0] === GS.ip) r[3].forEach(k => c.add(k)); });
+  GEO.L.regiones.forEach((r, i) => { if (ir >= 0 ? i === ir : GS.ips ? GS.ips.has(r[0]) : r[0] === GS.ip) r[3].forEach(k => c.add(k)); });
   GEO.csig = s; GEO.celdas = c; return c; }
 function geoP() { const T = GEO.idx.T; if (T) P.forEach(p => { if (p.gi != null) p.g = T[p.gi]; }); }
 const geoN = n => n.toLocaleString('es-ES');
@@ -400,10 +403,20 @@ function geoRellena() {
   const lim = 400, mas = ms.length > lim; if (mas) ms = ms.slice(0, lim);
   $('mu').innerHTML = `<option value="">${ir === '' && qm.length < 3 ? 'Elige provincia o escribe 3 letras' : 'Todos'}</option>` +
     ms.map(([m, i]) => `<option value="${i}">${esc(m[1])}${ir === '' ? ' · ' + esc(L0.regiones[m[0]][1]) : ''} (${geoN(m[2])})</option>`).join('') + (mas ? '<option disabled>… escribe más letras para ver el resto</option>' : '');
-  $('mu').value = im;
+  $('mu').value = im; try { paisxPinta(); } catch (e) {}
 }
 function geoLee() { const a = $('cc').value, b = $('pr').value, c = $('mu').value;
-  GS = a === '' && b === '' && c === '' ? null : {ip: a === '' ? -1 : +a, ir: b === '' ? -1 : +b, im: c === '' ? -1 : +c}; }
+  if (a === '' || b !== '' || c !== '') PAISX = [];
+  GS = a === '' && b === '' && c === '' ? null : {ip: a === '' ? -1 : +a, ir: b === '' ? -1 : +b, im: c === '' ? -1 : +c};
+  if (GS && PAISX.length) GS.ips = new Set([GS.ip].concat(PAISX));
+  paisxPinta(); }
+function paisxPinta() { const z = $('ccMas'); if (!z || !GEO.L) return; const a = $('cc').value, uno = a !== '' && $('pr').value === '' && $('mu').value === '';
+  const nom = i => GEO.L.paises[i][1];
+  z.innerHTML = (PAISX.length ? PAISX.map(i => `<span class="ccchip">${esc(nom(i))} <button type="button" data-ccx="${i}" aria-label="Quitar ${esc(nom(i))}">✕</button></span>`).join('') : '')
+    + (uno ? `<select id="ccAdd" aria-label="Añadir otro país"><option value="">➕ Añadir otro país…</option>${[...$('cc').options].filter(o => o.value !== '' && o.value !== a && !PAISX.includes(+o.value)).map(o => `<option value="${o.value}">${esc(o.textContent)}</option>`).join('')}</select>` : '');
+  $('pr').disabled = $('mu').disabled = $('muq').disabled = PAISX.length > 0; }
+document.addEventListener('change', e => { if (e.target.id !== 'ccAdd' || e.target.value === '') return; PAISX.push(+e.target.value); geoLee(); geoEncuadra(); aplicar(); });
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-ccx]'); if (!b) return; PAISX = PAISX.filter(i => i !== +b.dataset.ccx); geoLee(); geoEncuadra(); aplicar(); });
 function geoEncuadra() {   // país o región: a sus celdas; municipio: a sus puntos cuando estén pintados
   if (!GS) return; GEO.fit = false;
   if (typeof alrMapaVisible === 'function' && !alrMapaVisible()) { GEO_PEND = true; return; }   // v2.47: con el mapa oculto Leaflet mide 0 px
@@ -416,13 +429,13 @@ function geoEncuadra() {   // país o región: a sus celdas; municipio: a sus pu
 function geoEncuadraFin() { if (!GEO.fit) return; let b = null;   // fuera de España solo cuenta si ya se ha pintado lo elegido
   [cl, clA, clS, clM, clR, clB].concat(EUSIG.startsWith('G' + geoSig() + '|') ? [clEU, clEUa, clEUs, clEUh] : []).forEach(g => { const x = g.getLayers().length ? g.getBounds() : null; if (x && x.isValid()) b = b ? b.extend(x) : L.latLngBounds(x.getSouthWest(), x.getNorthEast()); });
   if (b) { GEO.fit = false; map.fitBounds(b, {padding: [30, 30], maxZoom: 13}); } }
-$('cc').addEventListener('change', () => { $('pr').value = ''; $('mu').value = ''; $('muq').value = ''; geoRellena(); geoLee(); geoEncuadra(); });
+$('cc').addEventListener('change', () => { $('pr').value = ''; $('mu').value = ''; $('muq').value = ''; PAISX = PAISX.filter(i => String(i) !== $('cc').value); geoRellena(); geoLee(); geoEncuadra(); });
 $('pr').addEventListener('change', () => { const ir = $('pr').value; if (ir !== '' && $('cc').value === '') $('cc').value = String(GEO.regP[+ir]);
   $('mu').value = ''; $('muq').value = ''; geoRellena(); geoLee(); geoEncuadra(); });
 $('mu').addEventListener('change', () => { const im = $('mu').value; if (im !== '') { const ir = GEO.munR[+im]; $('cc').value = String(GEO.regP[ir]); geoRellena(); $('pr').value = String(ir); geoRellena(); $('mu').value = im; }
   geoLee(); geoEncuadra(); });
 $('muq').addEventListener('input', e => { e.stopPropagation(); if (GEO.L) geoRellena(); });
-$('geoX').addEventListener('click', () => { $('cc').value = $('pr').value = $('mu').value = $('muq').value = ''; geoRellena(); geoLee(); aplicar(); });
+$('geoX').addEventListener('click', () => { PAISX = []; $('cc').value = $('pr').value = $('mu').value = $('muq').value = ''; geoRellena(); geoLee(); aplicar(); });
 async function geoInicio() {
   const t = await leeY(GEO_DIR + 'lugares-admin.json');
   if (!t) { $('cc').title = 'Sin cobertura y sin copia guardada: el filtro por país aún no está disponible.'; return; }
@@ -1639,7 +1652,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v2.55';
+const APP_V = 'v2.56';
 function avisoVersion(v) { if (v && v !== APP_V) { $('actuV').textContent = v; $('actuB').hidden = false; } }
 $('actuBb').onclick = () => { $('actuB').hidden = true; location.reload(); };
 $('actuBx').onclick = () => { $('actuB').hidden = true; };
@@ -1806,7 +1819,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v2.55', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v2.56', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
@@ -2121,6 +2134,7 @@ function selGeoNombres() {   // {p: ISO, r: región, m: municipio} o null; sin l
   const g = {}; if (a !== '') g.p = L0.paises[+a][0];
   if (b !== '') { const r = L0.regiones[+b]; g.r = r[1]; g.p = L0.paises[r[0]][0]; }
   if (c !== '') g.m = L0.municipios[+c][1];
+  if (PAISX.length) g.px = PAISX.map(i => L0.paises[i][0]);   // v2.56: países añadidos
   return g;
 }
 function selGuarda() {
@@ -2147,6 +2161,7 @@ function selGeoIni() {   // país/provincia/municipio guardados, en cuanto está
   if (g.r != null) { const ir = L0.regiones.findIndex(r => r[0] === ip && r[1] === g.r && r[2]);
     if (ir >= 0) { $('pr').value = String(ir); geoRellena();
       if (g.m != null) { const im = L0.municipios.findIndex(m => m[0] === ir && m[1] === g.m && m[2]); if (im >= 0) $('mu').value = String(im); } } }
+  if (Array.isArray(g.px) && g.r == null && g.m == null) PAISX = g.px.map(c => L0.paises.findIndex(p => p[0] === c && p[2])).filter(i => i >= 0 && i !== ip);   // v2.56
   geoLee();
   let enl = false; try { const q = new URLSearchParams(location.search); enl = !!(q.get('id') || q.get('ll')); } catch (e) {}
   if (!enl && VMAP_INI !== 'mundo' && VMAP_INI !== 'ultima') geoEncuadra();   // v2.32
@@ -2584,7 +2599,8 @@ $('radSin').addEventListener('change', e => { e.stopPropagation(); $('rad').valu
 // (9) filtro de LUGAR puesto: etiqueta en el mapa para verlo y quitarlo de un toque.
 function lugChip() { const c = $('lugChip'); if (!c) return; if (!GS) { c.hidden = true; return; }
   const t = id => { const s = $(id); const o = s && s.value !== '' && s.selectedIndex >= 0 ? s.options[s.selectedIndex] : null; return o ? o.textContent.replace(/\s*\([\d.\s]+\)\s*$/, '').split(' · ')[0] : ''; };
-  $('lugChipT').textContent = '📍 Mostrando solo: ' + (t('mu') || t('pr') || t('cc') || 'el lugar elegido'); c.hidden = false; }
+  const px = GS.ips ? [t('cc')].concat(PAISX.map(i => GEO.L.paises[i][1])).join(', ') : '';
+  $('lugChipT').textContent = '📍 Mostrando solo: ' + (px || t('mu') || t('pr') || t('cc') || 'el lugar elegido'); c.hidden = false; }
 $('lugChipX').addEventListener('click', () => { $('geoX').click(); lugChip(); estado('Filtro de lugar quitado: se ve todo otra vez.'); });
 // (10) «🧭 Cómo llegar al punto del mapa»: antes de navegar, aviso de que puede no ser el parking.
 document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a.navaviso'); if (!a) return;
