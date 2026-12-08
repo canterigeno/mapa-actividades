@@ -603,7 +603,9 @@ function fichaParkings(p) {
   const fila = k => { const x = p[k === 's' ? 'ps' : 'pi'], nom = p.t === 'b' ? PK[k].t : (p.t === 'r' || p.t === 'c') ? 'Parking / inicio a pie' : p.t === 'f' ? (k === 's' ? 'Parking de inicio' : 'Parking de fin') : 'Parking';
     const marca = `<br><span class="pkbt"><button type="button" data-on="marcaParking" data-a="${encA(p.id, k)}">📍 ${x ? 'Corregir' : 'Marcar'} ${nomPk(p, k)}</button></span>` + (MIOS[p.id] && MIOS[p.id][k] ? (yaPropuesto(p.id, k) ? ' <small>📤 propuesto</small>' : ` <button type="button" data-on="proponParking" data-a="${encA(p.id, k)}">📤 Enviar propuesta</button>`) + ` <a href="#" data-on="quitaParking" data-a="${encA(p.id, k)}">Quitar el mío</a>` : '');
     if (!x && k === 'i' && p.t === 'f') return `<div class="pkr"><span class="pkb" style="background:${PK[k].col}">${PK[k].ic}</span> <b>${nom}</b> <small>(solo si es distinto del de inicio)</small> · ${marca}</div>`;
-    if (!x) return (k === 'i' && !comb && p.t === 'b' && !p.pi) ? `<div class="pkr"><span class="pkb" style="background:${PK[k].col}">${PK[k].ic}</span> <b>${nom}</b>: ${p.comb ? 'no hace falta (sin combinación)' : 'sin dato'} · ${marca}</div>`
+    // v2.77 (Rafael 2026-12-08 11:52): sin parking inferior conocido ya no se pinta como un segundo parking (P↓ «sin dato» parecía que había dos)
+    if (!x && k === 'i' && p.t === 'b' && !comb) return `<div class="pkr pkno"><small>Combinación de coches: ${p.comb ? 'no hace falta' : 'sin dato'}${p.comb ? '' : ' (si la hay, puedes marcar el parking de salida)'}</small>${p.comb ? '' : marca}</div>`;
+    if (!x) return false ? ''
       : `<div class="pkr"><span class="pkb" style="background:${PK[k].col}">${PK[k].ic}</span> <b>${nom}</b> <small>(${PK[k].sub})</small>: sin verificar — mira la reseña o Wikiloc · ${marca}</div>`;
     return `<div class="pkr"><span class="pkb" style="background:${PK[k].col}">${PK[k].ic}</span> <b>${nom}</b> <small>(${PK[k].sub})</small><br><a class="navb" href="${ir(x.la, x.lo)}" target="_blank" rel="noopener" title="Cómo llegar a este parking (GPS)" aria-label="Cómo llegar a este parking (GPS)">${GPSI} GPS</a> <button type="button" class="pkmap" data-on="verPk" data-a="${encA(p.id, k)}">🗺 Mapa</button> · ${marca}<br><small>Origen: ${origen(x.fu)}</small></div>`; };
   return `<div class="pks">${kinds.map(fila).join('')}<a class="navb navaviso" href="${ir(p.la, p.lo)}" target="_blank" rel="noopener" title="Cómo llegar al punto del mapa (GPS)" aria-label="Cómo llegar al punto del mapa (GPS)">${GPSI} GPS al punto del mapa</a> <button type="button" class="pkmap" data-on="verPk" data-a="${encA(p.id, 'a')}">🗺 Mapa</button> <small>(puede que no sea el parking)</small></div>`;
@@ -1780,7 +1782,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v2.76';
+const APP_V = 'v2.77';
 // v2.69 (Rafael 2026-12-08 10:59): botón «🔄 Actualizar» en la cabecera cuando la web está INSTALADA (app): busca la versión nueva,
 // borra la copia guardada de la web (no los datos ni lo tuyo) y recarga. Si no hay nada nuevo, recarga igual.
 try { const inst = (matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true || /[?&]pruebas\b/.test(location.search) || localStorage.getItem('e114-pruebas');
@@ -1954,7 +1956,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v2.76', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v2.77', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
