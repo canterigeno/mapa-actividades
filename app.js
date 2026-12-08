@@ -1300,7 +1300,9 @@ const euPz = f => { const x = f[16]; return x && typeof x === 'object' && x.pz ?
 // v3.03: contorno aproximado de Eslovenia (para no tocar el Catasto FVG italiano de al lado)
 const SI_POL = [[13.71,46.52],[14.43,46.44],[14.98,46.60],[15.00,46.66],[15.65,46.71],[16.11,46.87],[16.38,46.84],[16.60,46.48],[16.24,46.38],[15.70,46.20],[15.60,45.95],[15.40,45.83],[15.28,45.72],[15.37,45.64],[15.27,45.47],[14.92,45.47],[14.60,45.63],[14.40,45.48],[13.95,45.48],[13.58,45.52],[13.72,45.60],[13.90,45.63],[13.66,45.80],[13.60,45.80],[13.60,45.85],[13.63,45.94],[13.57,46.03],[13.47,46.21],[13.38,46.30],[13.66,46.45]];
 function enSI(la, lo) { let d = false; for (let i = 0, j = SI_POL.length - 1; i < SI_POL.length; j = i++) { const [xi, yi] = SI_POL[i], [xj, yj] = SI_POL[j]; if ((yi > la) !== (yj > la) && lo < (xj - xi) * (la - yi) / (yj - yi) + xi) d = !d; } return d; }
+let FICHA_EU = null;   // v3.21: fila de fuera de España de la ficha abierta (para compartirla por su código de OSM)
 function fichaEU(f) {
+  FICHA_EU = f;
   if (f[2] === 'h') return fichaX(euX(f));
   if (f[2] === 'w' || f[2] === 'v') valCand(valIdEU(f), f[2], f[3] || '', EUT[f[2]], f[0], f[1]);   // v2.11; v2.53
   let [la, lo, t, n, osm, ele, cap, , web, wiki, ref, lon, prof, desc, gr] = f;
@@ -1957,7 +1959,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.20';
+const APP_V = 'v3.21';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
@@ -2401,7 +2403,9 @@ function datosFicha() {
   if (!FICHA_LL) return null;
   const tit = ($('fichaC0').querySelector('.pop b') || {}).textContent || 'Punto del mapa', la = +(+FICHA_LL[0]).toFixed(6), lo = +(+FICHA_LL[1]).toFixed(6);
   const k = FICHA ? '' : origenLL(FICHA_LL[0], FICHA_LL[1]);   // v2.23: de qué capa sale, para abrir su ficha al recibir el enlace
-  return {n: tit, tipo: FICHA ? 'Parking de ' + (FICHA.n || BNOM[FICHA.t] || '') : '', zona: '', la, lo, url: MAPA_URL + '?ll=' + la + ',' + lo + (k ? '&k=' + k : '')};
+  // v3.21 (informe Dot): fuera de España el enlace lleva también el código de OpenStreetMap (&o=), para abrir ESE punto y no el más cercano
+  const o = k === 'eu' && FICHA_EU && FICHA_EU[0] === FICHA_LL[0] && FICHA_EU[1] === FICHA_LL[1] && /^[nwr]\d+$/.test(FICHA_EU[4] || '') ? FICHA_EU[4] : '';
+  return {n: tit, tipo: FICHA ? 'Parking de ' + (FICHA.n || BNOM[FICHA.t] || '') : '', zona: '', la, lo, url: MAPA_URL + '?ll=' + la + ',' + lo + (k ? '&k=' + k : '') + (o ? '&o=' + o : '')};
 }
 $('fichaSh').onclick = () => {
   const d = datosFicha(); if (!d) return;
@@ -2425,7 +2429,7 @@ function abreDesdeEnlace() {
   if (ENLACE_HECHO) return; ENLACE_HECHO = true;
   const q = new URLSearchParams(location.search), id = q.get('id'), ll = q.get('ll');
   if (!id && !ll) { vuelveDeGps(); return; }
-  try { const q2 = new URLSearchParams(location.search); ['id', 'll', 'k'].forEach(x => q2.delete(x));   // v2.25: el enlace se usa UNA vez;
+  try { const q2 = new URLSearchParams(location.search); ['id', 'll', 'k', 'o'].forEach(x => q2.delete(x));   // v2.25: el enlace se usa UNA vez;
     const s = q2.toString(); history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + location.hash); } catch (e) {}   // al recargar, mapa normal
   if ($('app').classList.contains('m-filtros')) ponModo('normal', false);
   if (id) {
@@ -2437,14 +2441,14 @@ function abreDesdeEnlace() {
   const m = /^(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)$/.exec(ll.trim());
   if (!m) return;
   const c = [+m[1], +m[2]];
-  abreLL(c, String(q.get('k') || '')).then(ok => { if (ok) return;
+  abreLL(c, String(q.get('k') || ''), String(q.get('o') || '')).then(ok => { if (ok) return;
     FICHA_LL = c; selMk.setLatLng(c); if (!map.hasLayer(selMk)) selMk.addTo(map);
     setTimeout(() => { map.invalidateSize(); map.setView(c, 16); }, 120);
     estado('Punto compartido: marcado con un círculo rojo.'); }).catch(() => {});
 }
 // v2.23: abre la ficha del punto de un enlace ?ll= (el más cercano a < 15 m): tabla de España, agua/servicios (k=x), capas (k=y<capa>) o fuera de España
 // (k=eu o sin k: se baja la celda de 1° del punto aunque esté lejos). Devuelve false si no lo encuentra (entonces, círculo rojo como antes).
-async function abreLL(c, k) {
+async function abreLL(c, k, o) {
   const cerca = (la, lo) => distKm(c[0], c[1], la, lo) < 0.015, mejor = (arr, f) => { let b = null, bd = 1e9; for (const e of arr) { const [la, lo] = f(e); const d = distKm(c[0], c[1], la, lo); if (d < bd) { bd = d; b = e; } } return bd < 0.015 ? b : null; };
   const ir = (ll, html) => { abreFicha(html, ll, null); setTimeout(() => { map.invalidateSize(); map.setView(ll, Math.max(map.getZoom(), 15)); }, 120); return true; };
   if (!k) { const p = mejor(P.filter(p => p.la != null && cerca(p.la, p.lo)), p => [p.la, p.lo]); if (p) { fichaDe(p); setTimeout(() => { map.invalidateSize(); map.setView([p.la, p.lo], Math.max(map.getZoom(), 14)); }, 120); return true; } }
@@ -2452,8 +2456,12 @@ async function abreLL(c, k) {
   if (k[0] === 'y' && k.length > 1) { if ((await Promise.all((k === 'yz' ? ['z', 'k'] : [k.slice(1)]).map(cargaY))).some(Boolean)) { const y = mejor(Y.filter(y => y.y === k.slice(1)), y => [y.la, y.lo]); if (y) return ir([y.la, y.lo], fichaY(y)); } return false; }
   if (!EUI && !(await euIndice())) return false;
   const ck = Math.floor(c[0]) + '_' + Math.floor(c[1]);
-  for (const a of [false, true]) { if (!euTiene(ck, a)) continue; await euCarga(ck, a); const e = mejor(EUC[(a ? 'a:' : 'c:') + ck] || [], e => [e.f[0], e.f[1]]); if (e) return ir([e.f[0], e.f[1]], fichaEU(e.f)); }
-  return false;
+  // v3.21: se miran las DOS capas (actividades y agua) antes de elegir; con código de OSM (&o=) se abre exactamente ese punto.
+  const filas = [];
+  for (const a of [false, true]) { if (!euTiene(ck, a)) continue; await euCarga(ck, a, false); filas.push(...(EUC[(a ? 'a:' : 'c:') + ck] || [])); }
+  const exacta = o ? filas.find(e => e.f[4] === o) : null;
+  const e = exacta || mejor(filas, e => [e.f[0], e.f[1]]);
+  return e ? ir([e.f[0], e.f[1]], fichaEU(e.f)) : false;
 }
 
 // ---------- E-114 (v1.88, orden de Rafael 2026-12-03 18:50): LA SELECCIÓN DEL PANEL SE GUARDA EN ESTE NAVEGADOR ----------
