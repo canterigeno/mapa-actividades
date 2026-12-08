@@ -1466,12 +1466,15 @@ let yo, yoAcc, LOC_MODO = 'ver', YO_W = null, YO_SIG = false, YO_ULT = null, YO_
 function localiza(modo) { LOC_MODO = modo; estado('Buscando tu ubicación…'); map.locate({setView: false, enableHighAccuracy: true, timeout: 20000, maximumAge: 60000}); }
 function yoPinta(ll, acc) {
   YO_ULT = {ll, acc, t: Date.now()};
-  if (yoAcc) yoAcc.setLatLng(ll).setRadius(acc); else yoAcc = L.circle(ll, {radius: acc, color: '#1e88e5', weight: 1, fillOpacity: .1, interactive: false}).addTo(map);
-  if (yo) yo.setLatLng(ll); else yo = L.circleMarker(ll, {radius: 8, color: '#fff', weight: 2, fillColor: '#1e88e5', fillOpacity: 1, interactive: false}).addTo(map);
-  const apx = acc > 2000;
-  if (apx && (!yo.getTooltip() || yo._yoKm !== Math.round(acc / 1000))) { yo._yoKm = Math.round(acc / 1000); yo.unbindTooltip();
-    yo.bindTooltip(`Ubicación aproximada (± ${yo._yoKm} km): en un ordenador suele salir por la conexión, no por GPS`, {permanent: true, direction: 'top', offset: [0, -8]}).openTooltip(); }
-  else if (!apx && yo.getTooltip()) yo.unbindTooltip();
+  // v2.85 (Rafael 2026-12-08 12:15 «no muestra dónde estás»): el punto azul iba en la capa de abajo y los grupos de puntos lo tapaban.
+  // Ahora va en una capa propia por encima de todo, más grande y con un halo que late.
+  if (!map.getPane('yoPane')) { const pn = map.createPane('yoPane'); pn.style.zIndex = 660; pn.style.pointerEvents = 'none'; }
+  if (yoAcc) yoAcc.setLatLng(ll).setRadius(acc); else yoAcc = L.circle(ll, {pane: 'yoPane', radius: acc, color: '#1e88e5', weight: 2, fillOpacity: .12, interactive: false}).addTo(map);
+  if (yo) yo.setLatLng(ll); else yo = L.marker(ll, {pane: 'yoPane', interactive: false, keyboard: false, icon: L.divIcon({className: 'yoIco', html: '<i></i><b></b>', iconSize: [24, 24], iconAnchor: [12, 12]})}).addTo(map);
+  // v2.85: mientras la precisión es mala, una etiqueta encima del punto dice que sigue afinando (y cuánto error lleva)
+  const txt = acc > 2000 ? `📡 Afinando… ± ${Math.round(acc / 1000)} km` : acc > 60 ? `📡 Afinando… ± ${Math.round(acc)} m` : '';
+  if (txt && yo._yoTxt !== txt) { yo._yoTxt = txt; yo.unbindTooltip(); yo.bindTooltip(txt, {permanent: true, direction: 'top', offset: [0, -12], pane: 'yoPane'}).openTooltip(); }
+  else if (!txt && yo._yoTxt) { yo._yoTxt = ''; yo.unbindTooltip(); }
 }
 function yoQuita() { if (yo) { yo.remove(); yo = null; } if (yoAcc) { yoAcc.remove(); yoAcc = null; } }
 function yoBoton() { const b = $('btnLocM'), on = YO_W != null || YO_PAUSA;
@@ -1490,7 +1493,8 @@ function yoBien(pos) {
   const pri = !YO_N++; $('yoBusca').hidden = true;
   yoPinta(ll, acc);
   if (pri) { estado(''); if ($('app').classList.contains('m-filtros')) ponModo('normal', false);
-    map.setView(ll, Math.max(map.getZoom(), acc > 5000 ? 10 : 15)); return; }
+    const zz = Math.max(5, Math.min(16, map.getBoundsZoom(ll.toBounds(Math.max(acc, 150) * 2.4))));   // v2.85: zoom según la precisión, y viaje suave (sin salto brusco)
+    map.flyTo(ll, zz, {duration: 1.2}); return; }
   if (!YO_SIG) return;
   const p = map.latLngToContainerPoint(ll), s = map.getSize();   // solo se mueve el mapa si te sales del centro (menos trabajo y sin tirones)
   if (Math.abs(p.x - s.x / 2) > s.x * .15 || Math.abs(p.y - s.y / 2) > s.y * .15) map.panTo(ll);
@@ -1798,7 +1802,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v2.84';
+const APP_V = 'v2.85';
 // v2.69 (Rafael 2026-12-08 10:59): botón «🔄 Actualizar» en la cabecera cuando la web está INSTALADA (app): busca la versión nueva,
 // borra la copia guardada de la web (no los datos ni lo tuyo) y recarga. Si no hay nada nuevo, recarga igual.
 try { const inst = (matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true || /[?&]pruebas\b/.test(location.search) || localStorage.getItem('e114-pruebas');
@@ -1972,7 +1976,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v2.84', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v2.85', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
