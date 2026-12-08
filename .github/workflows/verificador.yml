@@ -52,3 +52,8 @@ jobs:
           git config user.name "verificador-cantermaps"; git config user.email "verificador@cantermaps.com"
           git add avisos-fuente.json; git commit -qm "Avisos de la fuente $(date -u +%F) (verificador)" || exit 0
           git pull -q --rebase origin main && git push -q origin HEAD:main
+      - name: Enlaces arreglados para la web de pruebas (v3.14)
+        run: |
+          python3 verificador/enlaces.py est/informe/incidencias.csv enlaces-fuente.json
+          git add enlaces-fuente.json; git commit -qm "Enlaces arreglados $(date -u +%F) (verificador)" || exit 0
+          git pull -q --rebase origin main && git push -q origin HEAD:main

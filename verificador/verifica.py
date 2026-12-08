@@ -61,14 +61,16 @@ RE_WD = re.compile(r'wikidata\.org/wiki/(Q\d+)')
 RE_C2C = re.compile(r'camptocamp\.org/(waypoints|routes)/(\d+)')
 def refs_de_urls(texto):
     out = []
-    for u in re.findall(r'https?://[^\s;,]+', str(texto or '')):
+    for u in re.findall(r'https?://[^\s;,|‖]+', str(texto or '')):
         m = RE_OSM_URL.search(u)
         if m: out.append(('osm', m.group(1)[0] + m.group(2))); continue
         m = RE_WD.search(u)
         if m: out.append(('wikidata', m.group(1))); continue
         m = RE_C2C.search(u)
         if m: out.append(('c2c', m.group(1)[0] + m.group(2))); continue
-        out.append(('web', u.rstrip(').')))
+        u = u.rstrip('.')
+        while u.endswith(')') and u.count(')') > u.count('('): u = u[:-1]   # v3.14: no cortar «…_(Cartagena)» de Wikipedia
+        out.append(('web', u.rstrip('.')))
     return out
 def carga_puntos():
     P = []

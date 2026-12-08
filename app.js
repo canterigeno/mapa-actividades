@@ -680,6 +680,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   try { localStorage.setItem(VAL_COLA, JSON.stringify(c.slice(-20))); } catch (er) {}
   valManda(); cafeTrasAporte(); gcEv('nota/' + nota, 'Nota ' + nota); aviso(navigator.onLine ? `⭐ Gracias: tu nota (${nota} de 5) se ha enviado.` : '📴 Sin conexión: tu nota se enviará sola al volver la cobertura.', 2500); }, true);
 function abreFicha(html, ll, p) {   // E-056 v1.93: botón del buzón al final de cada ficha
+  html = enlArreglo(html);   // v3.14
   $('fichaC0').innerHTML = avisoFuente(html, p) + html + (p && ATF[p.t] ? atFicha(p, p.t) : '') + notaHtml(ll, p, html) + '<p class="fbuz"><button type="button" id="fichaBuz">✉ Sugerir / informar de un error</button></p>'; $('ficha').hidden = false; $('ficha').scrollTop = 0;
   FICHA_LL = ll; if (p !== FICHA) pkSel.remove(); FICHA = p; FICHA_X = null;   // p: la actividad (también al abrir uno de sus parkings) o null (agua/servicios)
   selMk.setLatLng(ll); if (!map.hasLayer(selMk)) selMk.addTo(map);
@@ -3111,3 +3112,17 @@ function avisoFuente(html, p) {
   return '<div class="avf">⚠️ <b>Según OpenStreetMap: ' + esc(t) + '.</b> <small>(revisado el ' + esc(f) + '; lo editan voluntarios y puede no estar al día). Si has estado, cuéntanos cómo está con «¿Fuiste?» o «✏️ Editar ficha».</small></div>';
 }
 (function () { const st = document.createElement('style'); st.textContent = '.avf{margin:0 0 8px;padding:8px 10px;border:2px solid #e65100;border-radius:10px;background:#fff3e0;color:#5d2e00;font-size:14px}.avf small{display:block;margin-top:3px}@media (prefers-color-scheme:dark){.avf{background:#3a2410;color:#ffcc80}}'; document.head.appendChild(st); })();
+
+// ---------- E-114 v3.14 (Rafael 2026-12-08 15:27): ENLACES DE LA FICHA ARREGLADOS POR EL VERIFICADOR ----------
+// enlaces-fuente.json (verificador/enlaces.py, cada lunes): si la web cambió de dirección se usa la nueva; si murió (dos semanas
+// seguidas) la copia del Internet Archive con «(copia archivada)»; si no hay copia, «(enlace roto)». El punto nunca se oculta.
+let ENF = null;
+fetch('enlaces-fuente.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(j => { ENF = j; }).catch(() => {});
+function enlArreglo(html) {
+  if (!ENF || !ENF.enlaces || !html) return html; const E = ENF.enlaces;
+  return String(html).replace(/<a\b([^>]*?)href="([^"]+)"([^>]*)>([\s\S]*?)<\/a>/g, (m, a1, h, a2, t) => {
+    const u = h.replace(/&amp;/g, '&'), e = E[u]; if (!e) return m;
+    if (e[1] === 'nueva') return '<a' + a1 + 'href="' + esc(e[0]) + '"' + a2 + '>' + t + '</a>';
+    if (e[1] === 'archivo') return '<a' + a1 + 'href="' + esc(e[0]) + '"' + a2 + '>' + t + '</a> <small class="enf">(copia archivada)</small>';
+    return m + ' <small class="enf">(enlace roto)</small>'; });
+}
