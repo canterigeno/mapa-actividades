@@ -1882,7 +1882,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.05';
+const APP_V = 'v3.06';
 // v2.69 (Rafael 2026-12-08 10:59): botón «🔄 Actualizar» en la cabecera cuando la web está INSTALADA (app): busca la versión nueva,
 // borra la copia guardada de la web (no los datos ni lo tuyo) y recarga. Si no hay nada nuevo, recarga igual.
 try { const inst = (matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true || /[?&]pruebas\b/.test(location.search) || localStorage.getItem('e114-pruebas');
@@ -2056,7 +2056,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v3.05', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v3.06', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
@@ -2985,5 +2985,45 @@ function faQuita(o) { o.fs.forEach(f => { try { f(); } catch (e) {} }); try { se
     if (ev.target.closest('#faCab')) { FA_ABIERTA = !FA_ABIERTA; faPinta(); }
   });
   const st = document.createElement('style'); st.textContent = '#lugChip{display:none!important}#filChip{position:absolute;z-index:1000;top:62px;left:50%;transform:translateX(-50%);width:max-content;max-width:92%;background:#d50000;color:#fff;border:2px solid #fff;border-radius:18px;box-shadow:0 2px 10px #0008;font-size:13px;line-height:1.2}#filChip[hidden],#app.m-filtros #filChip{display:none!important}#faCab{display:flex;align-items:center;gap:6px;width:100%;margin:0;padding:4px 10px;background:none;border:0;color:#fff;font-size:13px;text-align:left;cursor:pointer}#faRes{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:62vw;font-weight:400}#faCab i{font-style:normal}#faCuerpo{padding:2px 8px 8px;max-height:50vh;overflow:auto}.fag{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 2px;border-top:1px solid #ffffff55}.fag>span{overflow-wrap:anywhere}.fag button{flex:none;margin:0;padding:2px 10px;border:0;border-radius:14px;background:#fff;color:#d50000;font-weight:700}#faReset{display:block;width:100%;margin:8px 0 0;padding:8px;border:0;border-radius:12px;background:#fff;color:#d50000;font-weight:700}';
+  document.head.appendChild(st);
+})();
+
+// ---------- E-114 v3.06 (Rafael 2026-12-08): ELEGIR LA APP DE GPS ----------
+// Al pulsar «GPS» / «Cómo llegar», la primera vez se pregunta con qué app abrir la ruta (Google Maps, Waze, Apple Maps en iPhone/iPad
+// u «Otra app del móvil» con geo:). Si se marca «Recordar», va directa las siguientes veces; se cambia en Filtros › «🧭 App de GPS».
+const GPS_K = 'e114-app-gps';
+const GPS_APPS = [['g', 'Google Maps'], ['w', 'Waze'], ['a', 'Apple Maps'], ['o', 'Otra app del móvil']];
+function gpsLee() { try { return localStorage.getItem(GPS_K) || ''; } catch (e) { return ''; } }
+function gpsUrl(k, la, lo) {
+  if (k === 'w') return 'https://waze.com/ul?ll=' + la + ',' + lo + '&navigate=yes';
+  if (k === 'a') return 'https://maps.apple.com/?daddr=' + la + ',' + lo + '&dirflg=d';
+  if (k === 'o') return 'geo:' + la + ',' + lo + '?q=' + la + ',' + lo;
+  return 'https://www.google.com/maps/dir/?api=1&destination=' + la + ',' + lo;
+}
+function gpsAbre(k, la, lo) { const u = gpsUrl(k, la, lo); try { gEvento('gps-' + k); } catch (e) {}
+  if (k === 'o') location.href = u; else window.open(u, '_blank', 'noopener'); }
+function gpsBoton() { const b = $('gpsCambia'); if (!b) return; const k = gpsLee(); b.textContent = '🧭 App de GPS: ' + (k ? GPS_APPS.find(x => x[0] === k)[1] : 'preguntar cada vez') + ' (cambiar)'; }
+function gpsElige(la, lo) {   // la/lo null = solo cambiar la preferencia
+  let d = $('gpsD'); if (d) d.remove(); d = document.createElement('div'); d.id = 'gpsD'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const apps = GPS_APPS.filter(x => x[0] !== 'a' || ios), act = gpsLee();
+  d.innerHTML = '<div class="gpsC"><b>' + (la == null ? '¿Con qué app de GPS abro las rutas?' : '¿Con qué app abro la ruta?') + '</b>' +
+    apps.map(x => '<button type="button" data-gpsk="' + x[0] + '"' + (x[0] === act ? ' class="on"' : '') + '>' + x[1] + '</button>').join('') +
+    (la == null ? '<button type="button" data-gpsk="">Preguntar cada vez</button>' : '<label><input type="checkbox" id="gpsRec" checked> Recordar mi elección</label>') +
+    '<button type="button" id="gpsNo" class="gpsNo">Cancelar</button></div>';
+  document.body.appendChild(d);
+  d.addEventListener('click', ev => { if (ev.target === d || ev.target.id === 'gpsNo') { d.remove(); return; }
+    const b = ev.target.closest('[data-gpsk]'); if (!b) return; const k = b.dataset.gpsk;
+    if (la == null || ($('gpsRec') && $('gpsRec').checked)) { try { if (k) localStorage.setItem(GPS_K, k); else localStorage.removeItem(GPS_K); } catch (er) {} }
+    d.remove(); gpsBoton(); if (la != null) gpsAbre(k || 'g', la, lo); });
+}
+document.addEventListener('click', e => {   // fase de burbuja: antes ya han actuado el aviso de «puede no ser el parking» y el guardado de la vuelta
+  if (e.defaultPrevented) return; const a = e.target.closest && e.target.closest('a[href*="google.com/maps/dir"]'); if (!a) return;
+  const m = /destination=(-?[\d.]+),(-?[\d.]+)/.exec(a.getAttribute('href') || ''); if (!m) return;
+  e.preventDefault(); const k = gpsLee(); if (k) gpsAbre(k, m[1], m[2]); else gpsElige(m[1], m[2]); });
+(function () {
+  const r = $('selReset'); if (r && r.parentElement) { const b = document.createElement('button'); b.type = 'button'; b.id = 'gpsCambia';
+    b.style.cssText = 'width:auto;display:inline-block;padding:2px 8px;margin:6px 0 0'; b.onclick = () => gpsElige(null, null); r.parentElement.after(b); gpsBoton(); }
+  const st = document.createElement('style'); st.textContent = '#gpsD{position:fixed;inset:0;z-index:4000;background:#0007;display:flex;align-items:flex-end;justify-content:center}.gpsC{background:var(--panel);color:var(--fg);width:100%;max-width:480px;border-radius:16px 16px 0 0;padding:14px 14px max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}.gpsC b{font-size:18px}.gpsC button{margin:0;padding:12px;font-size:17px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}.gpsC button.on{border:2px solid #1565c0}.gpsC .gpsNo{background:none;border:0;text-decoration:underline;opacity:.8}.gpsC label{font-size:15px}';
   document.head.appendChild(st);
 })();
