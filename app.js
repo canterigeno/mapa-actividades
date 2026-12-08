@@ -1882,7 +1882,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.06';
+const APP_V = 'v3.07';
 // v2.69 (Rafael 2026-12-08 10:59): botón «🔄 Actualizar» en la cabecera cuando la web está INSTALADA (app): busca la versión nueva,
 // borra la copia guardada de la web (no los datos ni lo tuyo) y recarga. Si no hay nada nuevo, recarga igual.
 try { const inst = (matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true || /[?&]pruebas\b/.test(location.search) || localStorage.getItem('e114-pruebas');
@@ -2041,7 +2041,7 @@ function confirma(x, otro) {
   <p><small>Al enviar aceptas las <a href="condiciones.html" target="_blank" rel="noopener">condiciones de uso</a>. No se envía ningún dato personal; la propuesta queda pendiente hasta que se revise.</small></p>`);
   setTimeout(() => { if ($('propD').hidden || !$('miniMapa')) return;
     MINI = L.map('miniMapa', {zoomControl: false, attributionControl: false, dragging: true}).setView([x.la, x.lo], 16);
-    L.tileLayer(TILE, {maxZoom: 18}).addTo(MINI);
+    let MF = capaBase(18).addTo(MINI); satBtn(MINI, () => { MINI.removeLayer(MF); MF = capaBase(18).addTo(MINI); });   // v3.07
     if (base && !navigator.onLine) baseGuardada().then(ok => { if (ok && MINI) protomapsL.leafletLayer({url: BASE_URL, flavor: oscuro ? 'dark' : 'light', lang: 'es', maxDataZoom: 9, maxZoom: 18}).addTo(MINI).bringToBack(); });   // sin cobertura: mapa base propio si está guardado
     L.circleMarker([x.la, x.lo], {radius: 9, color: '#ff1744', weight: 3, fillColor: '#ffeb3b', fillOpacity: .9}).addTo(MINI);
     if (otro) { L.circleMarker(otro, {radius: 6, color: '#0008', weight: 1, fillColor: '#2f6fd0', fillOpacity: .9}).addTo(MINI);
@@ -2056,7 +2056,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v3.06', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v3.07', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
@@ -3025,5 +3025,34 @@ document.addEventListener('click', e => {   // fase de burbuja: antes ya han act
   const r = $('selReset'); if (r && r.parentElement) { const b = document.createElement('button'); b.type = 'button'; b.id = 'gpsCambia';
     b.style.cssText = 'width:auto;display:inline-block;padding:2px 8px;margin:6px 0 0'; b.onclick = () => gpsElige(null, null); r.parentElement.after(b); gpsBoton(); }
   const st = document.createElement('style'); st.textContent = '#gpsD{position:fixed;inset:0;z-index:4000;background:#0007;display:flex;align-items:flex-end;justify-content:center}.gpsC{background:var(--panel);color:var(--fg);width:100%;max-width:480px;border-radius:16px 16px 0 0;padding:14px 14px max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}.gpsC b{font-size:18px}.gpsC button{margin:0;padding:12px;font-size:17px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}.gpsC button.on{border:2px solid #1565c0}.gpsC .gpsNo{background:none;border:0;text-decoration:underline;opacity:.8}.gpsC label{font-size:15px}';
+  document.head.appendChild(st);
+})();
+
+// ---------- E-114 v3.07 (Rafael 2026-12-08): VISTA DE SATÉLITE (mapa grande y mapas pequeños) ----------
+// Botón 🛰/🗺 en cada mapa: cambia entre OpenStreetMap y las imágenes de satélite de Esri (World Imagery, con nombres de sitios encima).
+// La elección se recuerda en este navegador y la usan también los mapas pequeños (propuestas, añadir sitio, revisar antes de enviar).
+// Sin cobertura manda el mapa propio de España (el satélite necesita Internet).
+const SAT_K = 'e114-satelite', SAT_ATR = 'Imágenes © Esri, Maxar, Earthstar Geographics';
+function satOn() { try { return localStorage.getItem(SAT_K) === '1'; } catch (e) { return false; } }
+function satCapa(maxZoom) { return L.layerGroup([
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {maxZoom: maxZoom || 19, maxNativeZoom: 18, attribution: SAT_ATR}),
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {maxZoom: maxZoom || 19, maxNativeZoom: 18})]); }
+function capaBase(maxZoom) {   // capa de fondo para un mapa pequeño según la preferencia
+  return satOn() ? satCapa(maxZoom) : L.tileLayer(TILE, {maxZoom: maxZoom || 18}); }
+function satBtn(m, fondo) {   // fondo(): capa actual de ese mapa; se sustituye al pulsar
+  const C = L.Control.extend({options: {position: 'topright'}, onAdd() {
+    const b = L.DomUtil.create('button', 'satB'); b.type = 'button'; L.DomEvent.disableClickPropagation(b);
+    const pinta = () => { b.textContent = satOn() ? '🗺' : '🛰'; b.title = satOn() ? 'Ver el mapa normal' : 'Ver satélite'; b.setAttribute('aria-label', b.title); };
+    pinta(); b.onclick = () => { try { localStorage.setItem(SAT_K, satOn() ? '0' : '1'); } catch (e) {} fondo(); pinta(); try { gEvento('satelite-' + (satOn() ? 'si' : 'no')); } catch (e) {} };
+    m._satPinta = pinta; return b; }});
+  new C().addTo(m);
+}
+(function () {
+  let SAT = null;
+  const pon = () => { if (typeof base !== 'undefined' && base && map.hasLayer(base)) return;   // sin cobertura: el mapa propio
+    if (satOn()) { if (!SAT) SAT = satCapa(19); if (map.hasLayer(osm)) map.removeLayer(osm); if (!map.hasLayer(SAT)) map.addLayer(SAT); }
+    else { if (SAT && map.hasLayer(SAT)) map.removeLayer(SAT); if (!map.hasLayer(osm)) map.addLayer(osm); } };
+  satBtn(map, pon); pon();
+  const st = document.createElement('style'); st.textContent = '.satB{width:40px;height:40px;margin:0;padding:0;font-size:21px;line-height:1;border-radius:8px;border:2px solid #0003;background:#fff;box-shadow:0 1px 5px #0004;cursor:pointer}body:not(.v-mapa) #map .satB{display:none}';
   document.head.appendChild(st);
 })();

@@ -110,7 +110,7 @@ function miniYa() { if (!EDMINI || !EDMINI._ya || !ED) return; const g = EDMINI.
 let EDMINI = null, EDMK = null;
 function miniUbic(prec) { const d = $('edMini'); if (!d || !UB) return; d.hidden = false;
   if (!EDMINI) { EDMINI = L.map(d, {attributionControl: false, zoomControl: true}).setView([UB.la, UB.lo], 17);
-    L.tileLayer(TILE, {maxZoom: 19}).addTo(EDMINI);
+    let MF = capaBase(19).addTo(EDMINI); satBtn(EDMINI, () => { EDMINI.removeLayer(MF); MF = capaBase(19).addTo(EDMINI); });   // v3.07
     EDMK = L.marker([UB.la, UB.lo], {draggable: true, icon: ICO_ED}).addTo(EDMINI);
     EDMK.on('dragstart', () => { window.ED_MOVIDO = Date.now(); }); EDMK.on('dragend', () => { const ll = EDMK.getLatLng(); ponUbic(ll.lat, ll.lng, null, true); });
     EDMINI.on('click', ev => { EDMK.setLatLng(ev.latlng); ponUbic(ev.latlng.lat, ev.latlng.lng, null, true); });
@@ -208,7 +208,7 @@ function muestraPrevia(prop, fo) { quitaPrevia();
   d.querySelectorAll('[data-pdup]').forEach(b => b.onclick = () => { const o = dups[+b.dataset.pdup]; quitaPrevia(); const capa = prop.capa; cierra(); abre(capa, o.p || null, o.x || null, false); });
   try { d.scrollIntoView({block: 'start'}); d.scrollTop = 0; } catch (e) {}
   if (ll) setTimeout(() => { try { EDPREV = L.map('edPrevMap', {attributionControl: false, zoomControl: true}).setView(ll, 17);
-    L.tileLayer(TILE, {maxZoom: 19}).addTo(EDPREV); L.marker(ll, {icon: ICO_ED, interactive: false}).addTo(EDPREV);
+    let MF2 = capaBase(19).addTo(EDPREV); satBtn(EDPREV, () => { EDPREV.removeLayer(MF2); MF2 = capaBase(19).addTo(EDPREV); });   // v3.07 L.marker(ll, {icon: ICO_ED, interactive: false}).addTo(EDPREV);
     // v2.92 (Rafael 12:41): los sitios parecidos de la lista salen también en el mapa de la burbuja, en naranja y con su nombre
     if (dups.length) { const bb = L.latLngBounds([ll]); dups.forEach((o, i) => { const q = o.p || o.x; if (q.la == null) return; bb.extend([q.la, q.lo]);
         let ic = null; try { ic = o.mk ? o.mk.options.icon : o.p ? (MK[P.indexOf(o.p)] || {options: {}}).options.icon : (o.x.k === 'h' ? icoDu(o.x) : icoX(o.x.k)); } catch (er) {}
