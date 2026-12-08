@@ -1,0 +1,481 @@
+nivel,nueva,fuente,referencia,id,capa,tipo,nombre,lat,lon,incidencia
+blanco,True,c2c,w102125,c2c:c102125,camptocamp,e,Quié de Sinsat,42.80913,1.66666,nombre en la fuente: «Quièr de Sinsat»
+blanco,True,c2c,w178654,c2c:c178654,camptocamp,e,Roc de Mariailles,42.505,2.41972,nombre en la fuente: «Roc de Marialles»
+blanco,True,c2c,w189366,c2c:c189366,camptocamp,e,Montrebei - Paroi d'Aragon,42.07444,0.67074,nombre en la fuente: «Paret d'Aragó»
+blanco,True,c2c,w189367,c2c:c189367,camptocamp,e,Montrebei - Paroi de Catalogne,42.06733,0.68564,nombre en la fuente: «Paret de Catalunya»
+blanco,True,c2c,w222926,c2c:c222926,camptocamp,e,Fründschnuer,46.50097,7.73583,nombre en la fuente: «Fründenschnur»
+blanco,True,c2c,w243953,c2c:c243953,camptocamp,e,Vingrau - Refuge,42.86566,2.79231,nombre en la fuente: «Vingrau - El Petit Dru»
+blanco,True,c2c,w804373,c2c:c804373,camptocamp,e,Glencar,54.3501,-8.41347,nombre en la fuente: «Ghlean an Cairthe»
+blanco,True,c2c,r1064505,c2cr:1064505,camptocamp,m,Mont Fortin — Par le Vallon des Chavannes,45.7633,6.87027,nombre en la fuente: «Mont Fortin Mt Fortin from Pont Serrard»
+blanco,True,c2c,r1075100,c2cr:1075100,camptocamp,m,Pointe d'Entremont - Arête W - Point 2765 m — par le versant S,45.83035,7.09954,nombre en la fuente: «Cresta W - Punta Entremont - Quota 2765 Pendio Sud»
+blanco,True,c2c,r110159,c2cr:110159,camptocamp,m,Stockji — de Reckingen,46.45671,8.29107,nombre en la fuente: «Stockji Da Brunes»
+blanco,True,c2c,r114367,c2cr:114367,camptocamp,m,Le Monthieu — En aller-retour depuis la Frasse,45.81576,6.75027,nombre en la fuente: «Le Monthieu From la Frasse»
+blanco,True,c2c,r115997,c2cr:115997,camptocamp,m,Col de Charbonnière — Par le vallon de Nomenon,45.62021,7.2364,nombre en la fuente: «Colle Charbonnière da Sylvenoire»
+blanco,True,c2c,r116957,c2cr:116957,camptocamp,m,Hohture — Par Wase,46.28067,8.05868,"nombre en la fuente: «Hohture Versante NW, per Wase»"
+blanco,True,c2c,r117214,c2cr:117214,camptocamp,m,Tête et pointe de Barasson par le col E de Barasson,45.85075,7.20554,nombre en la fuente: «per il colle di Barasson e la cresta SW»
+blanco,True,c2c,r117627,c2cr:117627,camptocamp,m,Tour de la Tsa — Versant S,45.89689,7.41946,nombre en la fuente: «Tour de la Tsa Da Chez Chenoux per il versante sud»
+blanco,True,c2c,r1177379,c2cr:1177379,camptocamp,m,Corno Vitello — Par le Vallon de Mascognaz,45.80459,7.7884,nombre en la fuente: «Corno Vitello Da Champoluc per il Vallone di Mascognaz»
+blanco,True,c2c,r1183039,c2cr:1183039,camptocamp,m,Gletscherchamm — De la Silvrettahütte par le Chammgletscher (versant NW),46.84278,10.08496,"nombre en la fuente: «Gletscherchamm dalla Silvrettahutte per il ghiacciaio della Silvretta e quota 2350m, con discesa nella Verstancla»"
+blanco,True,c2c,r1190310,c2cr:1190310,camptocamp,m,Bec Fontaney — Couloir SE,45.83421,7.47863,nombre en la fuente: «Becca di Fontaney Da Porliod per il Col Salvè ed il Canale SE»
+blanco,True,c2c,r1192070,c2cr:1192070,camptocamp,m,Croix de Fana — Versant SE,45.77415,7.41762,nombre en la fuente: «Croce di Fana Anello da Fonteil»
+blanco,True,c2c,r119518,c2cr:119518,camptocamp,m,Mont Fallère — par le Vallon de Clusellaz,45.77544,7.1961,nombre en la fuente: «Mont Fallère da Thouraz»
+blanco,True,c2c,r120430,c2cr:120430,camptocamp,m,Pointe Montagnaya — Versant N,45.85027,7.48687,"nombre en la fuente: «Punta Montagnaya da Puillayes, versante N»"
+blanco,True,c2c,r1204308,c2cr:1204308,camptocamp,m,Tour du Mont Arp Vieille,45.60642,7.01753,nombre en la fuente: «Arp Vielle Tour antiorario»
+blanco,True,c2c,r123130,c2cr:123130,camptocamp,m,Tête de Villadel — Combe S,44.44094,6.90604,nombre en la fuente: «Cima delle Manse Versante S»
+blanco,True,c2c,r124630,c2cr:124630,camptocamp,m,Pointe d'Oren E — Boucle par le col Collon et le glacier d'Oren,45.9346,7.49476,nombre en la fuente: «Becca d'Oren E Per il Col Collon e discesa sul ghiacciaio d'Oren»
+blanco,True,c2c,r126230,c2cr:126230,camptocamp,m,Lyskamm / Liskamm E — Arête E (Voie normale du Lisjoch),45.89336,7.83307,nombre en la fuente: «Liskamm E - Orientale Via normale»
+blanco,True,c2c,r126378,c2cr:126378,camptocamp,m,Grivola - Pointe Rousse — Par le vallon de Vermiana,45.59435,7.28327,nombre en la fuente: «Grivola - Punta Rossa da Cretaz»
+blanco,True,c2c,r127115,c2cr:127115,camptocamp,m,Pointe Balthazar — par le vallon des sables - Arête E,45.08518,6.6327,nombre en la fuente: «Punta Baldassarre Punta Baldassarre dalla Valle Stretta»
+blanco,True,c2c,r127456,c2cr:127456,camptocamp,m,Fluchthorn — Par le glacier suspendu (Hangendegletscher),46.03439,7.93191,nombre en la fuente: «Fluchthorn Da  Mattmark-Staumauer per lo Schwarzberggl. e l’Allalingl.»
+blanco,True,c2c,r1282661,c2cr:1282661,camptocamp,m,Col Laris — Par le versant N,45.5895,7.57349,nombre en la fuente: «Colle Larissa Da Champorcher»
+blanco,True,c2c,r1287533,c2cr:1287533,camptocamp,m,Mont Fallère — Par les couloirs W,45.77466,7.19106,nombre en la fuente: «Mont Fallère Secondo canale occidentale»
+blanco,True,c2c,r1295167,c2cr:1295167,camptocamp,m,Grand tour de la Tête des Fra / Eiffra,45.79043,7.10872,nombre en la fuente: «Tor dei Fra»
+blanco,True,c2c,r129955,c2cr:129955,camptocamp,m,Piz Ciavazes — Voie de la Rampe,46.51037,11.77611,nombre en la fuente: «Piz Ciavazes Via «della Rampa»»
+blanco,True,c2c,r130165,c2cr:130165,camptocamp,m,Prisojnik — Face N par la fenêtre,46.42742,13.75574,nombre en la fuente: «Prisojnik skozi Prednje okno»
+blanco,True,c2c,r1349748,c2cr:1349748,camptocamp,m,"Grand Paradis — Via Ferrata ""Schiena de Asino""",45.51843,7.26719,nombre en la fuente: «Gran Paradiso Ferrata del Gran Paradiso»
+blanco,True,c2c,r135707,c2cr:135707,camptocamp,m,Bergseeschijen — Südgrat,46.65678,8.4904,nombre en la fuente: «Bergseeschijen Cresta S»
+blanco,True,c2c,r137931,c2cr:137931,camptocamp,m,Cima Alta di Riobianco — Spigolo N,46.42438,13.51835,nombre en la fuente: «Visoka Bela špica Severni raz»
+blanco,True,c2c,r145033,c2cr:145033,camptocamp,m,Crête  de Corleans col E 2750 m — Couloir N,45.81114,7.13769,nombre en la fuente: «Cresta  Corléans Colle E  Canale N»
+blanco,True,c2c,r145065,c2cr:145065,camptocamp,m,Pic de Bacanère — Depuis Artigue,42.83927,0.64769,nombre en la fuente: «Tuc deth Plan der Òme Des de l'Artiga»
+blanco,True,c2c,r145611,c2cr:145611,camptocamp,m,Tsaplana — Versant S,45.62742,7.36313,nombre en la fuente: «Tsaplana da Cretaz (o Gimillan)»
+blanco,True,c2c,r147045,c2cr:147045,camptocamp,m,Pic de la Hage — Face WSW depuis Gouaux de Luchon,42.85569,0.64896,"nombre en la fuente: «Tuc de Sahaja Cara E-SE, des de Gouaux de Luchon»"
+blanco,True,c2c,r147764,c2cr:147764,camptocamp,m,Stotzigen Firsten — De Realp par voie normale et descente par Plänggetlisboden,46.58353,8.47252,nombre en la fuente: «Stotzigen Firsten discesa versante NNE su Deierli e il ponte ponte Chalt Herbrig 1827m.»
+blanco,True,c2c,r1519294,c2cr:1519294,camptocamp,m,"Monte Ciaslaràs — en boucle : montée par la Valle del Maurin et le versant Nord, descente par le versant Sud et le Vallone dell'Infernetto",44.54532,6.88228,nombre en la fuente: «Monte Ciaslaràs ad anello: dalla Valle del Maurin e discesa nella Valle dell'Infernetto»
+blanco,True,c2c,r152771,c2cr:152771,camptocamp,m,"Les Rodomonts — Par la vallée des Fenils, depuis Saanen",46.49786,7.24355,"nombre en la fuente: «Les Rodomonts / Grossenberg Über den Grischbachtal, von Saanen»"
+blanco,True,c2c,r1546157,c2cr:1546157,camptocamp,m,Osp - Grande paroi — Netopir,45.57209,13.86298,nombre en la fuente: «Osp - Velika stena Netopir»
+blanco,True,c2c,r1546159,c2cr:1546159,camptocamp,m,Osp - Grande paroi — Internacionala,45.57223,13.86286,nombre en la fuente: «Osp - Velika stena Internacionala»
+blanco,True,c2c,r154799,c2cr:154799,camptocamp,m,Murnovec — vom Gasthof Baumgartner,46.52172,13.8878,nombre en la fuente: «Murnovec z Bukovnika»
+blanco,True,c2c,r160645,c2cr:160645,camptocamp,m,Pic de Thoumasset — Par Quioulès et l'arête N,42.67634,1.62799,nombre en la fuente: «Pic de Tomaset per Quiolèrs i la carena N»
+blanco,True,c2c,r160883,c2cr:160883,camptocamp,m,Vignemale - Pique Longue — Par les Oulettes de Gaube,42.80137,-0.13586,nombre en la fuente: «Vinyamala - Pica Longa / Comachibosa per les Oletas de Gauba»
+blanco,True,c2c,r161174,c2cr:161174,camptocamp,m,Mont Vélan — Voie normale depuis Bourg Saint Pierre → Descente par le glacier de Valsorey,45.91955,7.23594,nombre en la fuente: «Mont Velan Via normale dalla Cabane du Vélan >> Discesa per il glacier de Valsorey»
+blanco,True,c2c,r1624454,c2cr:1624454,camptocamp,m,Grand Seru - Pointe Ettore Mattirolo — Arête SE (Voie Normale),45.09951,6.59498,nombre en la fuente: «Rocche dei Serous - Punta Ettore Mattirolo Cresta SE (via normale)»
+blanco,True,c2c,r163377,c2cr:163377,camptocamp,m,Aiguillette des Posettes — Voie normale,46.01444,6.93908,nombre en la fuente: «Aiguillette des Posettes Standard ascent»
+blanco,True,c2c,r163583,c2cr:163583,camptocamp,m,Pic de Campsaure — Boucle par la cabane de Campsaure,42.7344,0.64932,nombre en la fuente: «Pic de Campsaure Volta per la cabana de Campsaure»
+blanco,True,c2c,r1640083,c2cr:1640083,camptocamp,m,Pointe d'Oren E — Traversée Cabane Chanrion -> Refuge Nacamuli par le Col Collon,45.95564,7.49327,nombre en la fuente: «Becca d'Oren E Traversata Cab. De Chanrion – Rif. Nacamuli per il Col de Collon.»
+blanco,True,c2c,r164746,c2cr:164746,camptocamp,m,Forcella della Lavina — dai laghi di Fusine,46.44831,13.64464,nombre en la fuente: «Klanška škrbina z Belopeških jezer»
+blanco,True,c2c,r165898,c2cr:165898,camptocamp,m,"Bödagrat — Versant NE, depuis Juppa",46.43139,9.53922,nombre en la fuente: «Bödagrat / Bödengrat da Juppa per la Bergalga»
+blanco,True,c2c,r1663335,c2cr:1663335,camptocamp,m,Mangart — from the Koritnica Valley,46.43665,13.6779,nombre en la fuente: «Mangart iz Koritnice»
+blanco,True,c2c,r169652,c2cr:169652,camptocamp,m,Pierra Menta — tour en 2 jours depuis Granier,45.6108,6.63344,"nombre en la fuente: «Pierra Menta Granier-Pierre Percée-Refuge de La Coire-Cols du Coin, du Bresson et du Mont Rosset»"
+blanco,True,c2c,r169662,c2cr:169662,camptocamp,m,Les Courtes — Versant S du Col de la Tour des Courtes et Arête WNW (voie normale),45.92787,6.99609,nombre en la fuente: «Les Courtes Da Argentière per il couloir NE e discesa sul versante S»
+blanco,True,c2c,r171883,c2cr:171883,camptocamp,m,"Nadelhorn — De Bordier, par le Windjoch et arête NE",46.14444,7.84651,nombre en la fuente: «Nadelhorn Dalla Bordierhütte per il Riedgletscher e la cresta NE.»
+blanco,True,c2c,r175939,c2cr:175939,camptocamp,m,"Dôme de l'Arpont — Versant E, par le Glacier de l'Arpont",45.30483,6.78456,nombre en la fuente: «Dôme de l'Arpont Per ghiacciaio dell'Arpont»
+blanco,True,c2c,r1798322,c2cr:1798322,camptocamp,m,Rocca Sbarua — Voie des turinois,44.96807,7.3011,nombre en la fuente: «Rocca Sbarua Via dei Torinesi»
+blanco,True,c2c,r184675,c2cr:184675,camptocamp,m,Stellihorn — par le Stellipass et le Nollengletscher,46.03619,8.00126,nombre en la fuente: «Stellihorn Dalla diga di Mattmark»
+blanco,True,c2c,r185824,c2cr:185824,camptocamp,m,Roche du Vallon — en boucle par le Cruq des aiguilles,45.08525,6.3422,nombre en la fuente: «Roche du Vallon Circular vessant S > Lac du Goléon»
+blanco,True,c2c,r187953,c2cr:187953,camptocamp,m,Breithorn Central — Versant SW (voie normale),45.93902,7.74974,nombre en la fuente: «Breithorn Centrale dal Colle del Breithorn»
+blanco,True,c2c,r191734,c2cr:191734,camptocamp,m,Punta di Elgio / Helgenhorn — Tour du Lac Toggia depuis le Val Bedretto,46.46002,8.44005,nombre en la fuente: «Punta di Elgio da All'Acqua con traversata in Val Toggia»
+blanco,True,c2c,r1930414,c2cr:1930414,camptocamp,m,Vežica — North Ridge,46.3463,14.63171,nombre en la fuente: «Vežica Severni raz»
+blanco,True,c2c,r1930447,c2cr:1930447,camptocamp,m,Vršiči — Lukman,46.34778,14.63238,nombre en la fuente: «Vršiči Lukmanova smer»
+blanco,True,c2c,r1943899,c2cr:1943899,camptocamp,m,Leenflue — East ridge,47.28801,7.69732,nombre en la fuente: «Leenflue Ostgrat»
+blanco,True,c2c,r196523,c2cr:196523,camptocamp,m,Pyramide Vincent — Versant NW (voie normale),45.90774,7.86147,nombre en la fuente: «Piramide Vincent Via Normale»
+blanco,True,c2c,r200906,c2cr:200906,camptocamp,m,Nunalphorn — Da Melchtal per Stafeli ed il versante SW,46.82151,8.32239,nombre en la fuente: «Nünalphorn Vom Melchtal über die W-Seite»
+blanco,True,c2c,r204458,c2cr:204458,camptocamp,m,Cambre d'Aze — Par l'épaule N/NW depuis la station d'Eyne,42.46586,2.10849,nombre en la fuente: «Cambra d'Ase Des de l'estació d'Eina»
+blanco,True,c2c,r210640,c2cr:210640,camptocamp,m,Pointe Eales — Face NE,45.92102,7.01752,nombre en la fuente: «Pointe Eales SV stena»
+blanco,True,c2c,r221150,c2cr:221150,camptocamp,m,Col Oriental du Grand Neyron — Traversée  S → N,45.54294,7.23997,nombre en la fuente: «Colle Orientale del Gran Neyron (Bivacco Sberna) Traversata  S >> N»
+blanco,True,c2c,r227532,c2cr:227532,camptocamp,m,Bergseeschijen — Voie Esther,46.65678,8.4904,nombre en la fuente: «Bergseeschijen Parete S - Via Esther»
+blanco,True,c2c,r227542,c2cr:227542,camptocamp,m,Bergseeschijen — Pilier SE,46.65678,8.4904,nombre en la fuente: «Bergseeschijen Parete S - Pilastro SE»
+blanco,True,c2c,r240814,c2cr:240814,camptocamp,m,Ruchstock — Face NE (Voie normale),46.86879,8.4672,nombre en la fuente: «Ruchstock Ab Bannalp über Bannalper Schonegg und NE-Seite (Normalroute)»
+blanco,True,c2c,r248293,c2cr:248293,camptocamp,m,Tochuhorn — Pointe E par l'arête NE,46.25946,8.00654,nombre en la fuente: «Tochuhorn  Cima E per la cresta NE»
+blanco,True,c2c,r250131,c2cr:250131,camptocamp,m,Piz Blaisun — Face SW,46.58981,9.85455,nombre en la fuente: «Piz Blaisun Discesa della Foura da l'Üertsch»
+blanco,True,c2c,r250564,c2cr:250564,camptocamp,m,Piz Tiarms — Descente sur le Fellital,46.69704,8.65628,nombre en la fuente: «Piz Tiarms Vom Oberalppass via Fellilücke»
+blanco,True,c2c,r255783,c2cr:255783,camptocamp,m,Monts Forciaz — par le Vallon de Bouc,45.57476,7.07868,nombre en la fuente: «Mont Forciaz Dalla Diga di Beauregard»
+blanco,True,c2c,r258149,c2cr:258149,camptocamp,m,Jôf Fuart — Da S attraverso la forcella del Vallone,46.42669,13.49553,nombre en la fuente: «Viš z juga čez Krniško škrbino»
+blanco,True,c2c,r259473,c2cr:259473,camptocamp,m,Mont de Vertosan - Sommet N — Par le vallon de Flassin,45.79244,7.18777,nombre en la fuente: «Monte Vertosan per il vallone di Flassin»
+blanco,True,c2c,r269050,c2cr:269050,camptocamp,m,Grand Golliat — Antécime E par le col des Angroniettes,45.84297,7.13161,nombre en la fuente: «Grand Golliaz anticima est per il colle di Angroniettes»
+blanco,True,c2c,r273156,c2cr:273156,camptocamp,m,Tour de Saint Ours — Versant NW par le Valnontey,45.53452,7.35521,nombre en la fuente: «Torre di Sant'Orso per la Valnontey»
+blanco,True,c2c,r273337,c2cr:273337,camptocamp,m,"Punta Cadini — montée par la face Nord-Est, descente par la face Nord, depuis le rifugio Cesare Branca ou le rifugio Forni",46.40398,10.57983,nombre en la fuente: «Punta Cadini Parete N»
+blanco,True,c2c,r273639,c2cr:273639,camptocamp,m,Ferdenrothorn — Couloir E,46.40576,7.70772,"nombre en la fuente: «Ferdenrothorn Parete SE, canalone E»"
+blanco,True,c2c,r275933,c2cr:275933,camptocamp,m,"Surettahorn / Pizzo Suretta — Versant W, par Bergseeli",46.51113,9.35083,nombre en la fuente: «Pizzo Suretta da W  - dalla Berghus zoll per il Bergseeli»
+blanco,True,c2c,r286874,c2cr:286874,camptocamp,m,Aiguille de Bionnassay — Arête E depuis le Col de Bionnassay,45.83767,6.82377,nombre en la fuente: «Aiguille de Bionnassay Cresta E dal colle di Bionnassay - salendo dal rifugio Gonella»
+blanco,True,c2c,r288113,c2cr:288113,camptocamp,m,Mont Coudrey - Cheverine (truc) -  Albard — Gatto Nando,45.62096,7.75015,nombre en la fuente: «Monte Coudrey - Albard Gatto matto»
+blanco,True,c2c,r288124,c2cr:288124,camptocamp,m,Cima Scotoni — Voie Lacedelli - Ghedina - Lorenzi / voie des Scoiattoli,46.55246,12.00817,nombre en la fuente: «Cima Scotoni Via degli Scoiattoli»
+blanco,True,c2c,r290356,c2cr:290356,camptocamp,m,Punta Cinque Dita / Fünffinger Spitze — Traversée complète,46.51085,11.75198,nombre en la fuente: «Le Cinque Dita Spigolo del Pollice e traversata al Medio»
+blanco,True,c2c,r311816,c2cr:311816,camptocamp,m,Böshorn — Couloir central,46.20157,8.01794,nombre en la fuente: «Böshorn canale centrale»
+blanco,True,c2c,r313165,c2cr:313165,camptocamp,m,Piatta di Grevon — Boucle par le versant N,45.66978,7.3117,nombre en la fuente: «Piatta di Grevon  Da Pila»
+blanco,True,c2c,r324569,c2cr:324569,camptocamp,m,Crou de Bleintse — par le versant SE,45.84575,7.26436,nombre en la fuente: «Crou de Bleintse da Chatelair»
+blanco,True,c2c,r326613,c2cr:326613,camptocamp,m,Pic de Finestrelles — Start in Núria and end in Eina,42.4506,2.11121,nombre en la fuente: «Pic de Finestrelles Pujada des de Núria i baixada cap a Eina i Bolquera»
+blanco,True,c2c,r333322,c2cr:333322,camptocamp,m,Port de l'Artigue — Depuis l'Artigue,42.70681,1.38769,nombre en la fuente: «Port de l'Artiga Des de l'Artiga»
+blanco,True,c2c,r340753,c2cr:340753,camptocamp,m,Tour d'Eyne — Corredor GAM (accès par Prats Balaguer),42.43672,2.16105,nombre en la fuente: «Torre d'Eina Corredor GAM (accés per Núria)»
+blanco,True,c2c,r341471,c2cr:341471,camptocamp,m,Pointe de Leppe — Par le vallon Grauson et le col Vallonet,45.63893,7.39239,nombre en la fuente: «Punta di Leppe da Gimillan attraverso il Monte Vallonet»
+blanco,True,c2c,r342631,c2cr:342631,camptocamp,m,Col de l'Albe — Traverse from l'Ospitalet to Soldeu,42.5964,1.73687,nombre en la fuente: «Coll d'Alba Travessa de l'Ospitalet al refugi de Juclar i Soldeu»
+blanco,True,c2c,r343956,c2cr:343956,camptocamp,m,Raids autour du Grand Paradis — Tour anti-horaire - De Valnontey à Lillaz,45.54081,7.31985,nombre en la fuente: «Tour del Gran Paradiso In senso antiorario - da Valnontey à Lillaz»
+blanco,True,c2c,r347677,c2cr:347677,camptocamp,m,Pointe Noire (Urtier) — Par le vallon d'Urtier,45.58763,7.42813,nombre en la fuente: «Punta Nera (Urtier) dal vallone dell' Urtier»
+blanco,True,c2c,r347869,c2cr:347869,camptocamp,m,Col des Rayes Noires — Par le vallon du Lauson,45.57912,7.30897,nombre en la fuente: «Colle Rayes Noires da Valnontey»
+blanco,True,c2c,r349450,c2cr:349450,camptocamp,m,Steinskardtinden — depuis  Kattfjordeidet (voie normale),69.65453,18.57663,nombre en la fuente: «Steinskardtinden from Kattfjordeidet (normal route)»
+blanco,True,c2c,r350243,c2cr:350243,camptocamp,m,Rassevarri — versant SW,69.22122,19.59899,nombre en la fuente: «Rassevarri from Fossbakk (normal route)»
+blanco,True,c2c,r351595,c2cr:351595,camptocamp,m,Storsteinnestinden — par Sjurdalen depuis Kattfjordeidet,69.67069,18.53522,nombre en la fuente: «Storsteinnestindan / Soria Moria up Sjurdalen from Kattfjordeidet»
+blanco,True,c2c,r352318,c2cr:352318,camptocamp,m,Durmålstinden — depuis Kattfjordeidet (voie normale),69.62617,18.47071,nombre en la fuente: «Durmålstinden from Kattfjordeidet (normal route)»
+blanco,True,c2c,r352501,c2cr:352501,camptocamp,m,Grand Cornier - pointe 3733 — Versant W,46.04789,7.60549,nombre en la fuente: «Grand Cornier - Punta S 3733 Da Ferpecle per Bricola e la cresta W.»
+blanco,True,c2c,r361401,c2cr:361401,camptocamp,m,Pyramide Vincent — Arête SSW,45.90462,7.8604,nombre en la fuente: «Piramide Vincent Cresta SSW»
+blanco,True,c2c,r369832,c2cr:369832,camptocamp,m,Cabane Forno — De la Maloja,46.36613,9.70257,nombre en la fuente: «Capanna del Forno SAC Dalla strada del Maloja»
+blanco,True,c2c,r375698,c2cr:375698,camptocamp,m,Sidelenhütte — Depuis le Col de la Furka,46.5851,8.42094,nombre en la fuente: «Sidelen Hütte dal Passo della Furka»
+blanco,True,c2c,r375912,c2cr:375912,camptocamp,m,Finsteraarhornhütte  SAC — Depuis le Fieschertal,46.48994,8.14523,nombre en la fuente: «Finsteraarhornhütte  SAC to Burghütte»
+blanco,True,c2c,r377396,c2cr:377396,camptocamp,m,Cima Ovest di Lavaredo — Voie Cassin,46.61962,12.29463,nombre en la fuente: «Zahodna Cina Cassin - Ratti»
+blanco,True,c2c,r391149,c2cr:391149,camptocamp,m,L'Arolette — ou Tête de Balme versant N,46.03992,6.97128,nombre en la fuente: «L'Arolette da Cretton»
+blanco,True,c2c,r404872,c2cr:404872,camptocamp,m,"Cabane FX Bagnoud (Panossière) — Depuis Fionnay, par le torrent",46.01641,7.30411,nombre en la fuente: «Cabane FXB Panossière  Da Fionnay»
+blanco,True,c2c,r405610,c2cr:405610,camptocamp,m,Fenêtre d'en Haut / Col de Fonteinte — ou col de Fonteinte versant S,45.8565,7.16745,nombre en la fuente: «Col de Fonteinte Da St. Rhemy»
+blanco,True,c2c,r407236,c2cr:407236,camptocamp,m,Cabane des Dix — Par le Pas de Chèvres,46.0169,7.44653,nombre en la fuente: «Cabane des Dix CAS Da Arolla»
+blanco,True,c2c,r415135,c2cr:415135,camptocamp,m,Wasserbergfirst — Face N en traversée,46.93903,8.81222,nombre en la fuente: «Wasserbergfirst traversata Sud-Nord»
+blanco,True,c2c,r421677,c2cr:421677,camptocamp,m,Pic des Sept Hommes — Depuis les Estables,42.47291,2.43435,nombre en la fuente: «Pic dels Set Homes des de les Estables»
+blanco,True,c2c,r425093,c2cr:425093,camptocamp,m,Mont Creya — De Champlong (Lillaz),45.62178,7.39877,nombre en la fuente: «Monte Creyaz da Champlong (Lillaz)»
+blanco,True,c2c,r431469,c2cr:431469,camptocamp,m,Cabane du Mont Rose — De Furi par le Gornergletscher,45.99125,7.78209,nombre en la fuente: «Monte Rosa Hütte SAC da Furi per il Gornergletscher»
+blanco,True,c2c,r432781,c2cr:432781,camptocamp,m,Petit Golliat — Couloir S,45.83785,7.12453,nombre en la fuente: «Petit Golliat Canale Sud»
+blanco,True,c2c,r432948,c2cr:432948,camptocamp,m,Pointe du Trayo — Par le Vallon du Trayo,45.61877,7.27045,nombre en la fuente: «Punta del Trajo da Epinel per il vallone del Trajo»
+blanco,True,c2c,r432970,c2cr:432970,camptocamp,m,Pointe du Drinc — Par le col de la Pierre,45.67267,7.30009,nombre en la fuente: «Punta del Drinc da Pila»
+blanco,True,c2c,r437654,c2cr:437654,camptocamp,m,Tour Ponton — Par le Vallon d'Urtier,45.59832,7.43702,nombre en la fuente: «Torre Ponton da Lillaz per il vallone dell' Urtier»
+blanco,True,c2c,r45136,c2cr:45136,camptocamp,m,Col du Grand Saint Bernard — Versant N,45.88056,7.18312,nombre en la fuente: «Colle del Gran San Bernardo Versant N par la route du Col - depuis l'entrée N du tunnel»
+blanco,True,c2c,r45152,c2cr:45152,camptocamp,m,Col d'Argentière — Par le glacier du Tour Noir,45.94368,7.01846,nombre en la fuente: «Col d'Argentière W Slope»
+blanco,True,c2c,r45154,c2cr:45154,camptocamp,m,Le Tarent — Versant N (Voie normale),46.3831,7.14813,nombre en la fuente: «Le Tarent Da L'Etivaz per il versante N(Combe de L'Audalle)»
+blanco,True,c2c,r45166,c2cr:45166,camptocamp,m,Pigne d'Arolla — Par les Vignettes (Voie Normale),46.00044,7.46948,nombre en la fuente: «Pigne d'Arolla da Arolla per il Col des Vignettes»
+blanco,True,c2c,r45182,c2cr:45182,camptocamp,m,Teysachaux — Versant W,46.5331,6.99541,nombre en la fuente: «Teysachaux W Norabidea La Pudze-tik hasita»
+blanco,True,c2c,r45247,c2cr:45247,camptocamp,m,Mont Clapier — Tour et Sommet,44.11125,7.40788,nombre en la fuente: «Mont Clapier Loop and Summit»
+blanco,True,c2c,r45268,c2cr:45268,camptocamp,m,Weissmies — Par l'Almagellertal,46.1103,7.99272,nombre en la fuente: «Weissmies Per l'Allmagertal»
+blanco,True,c2c,r45272,c2cr:45272,camptocamp,m,Trifthorn — Face NW et arête NE (voie normale),46.05525,7.67807,nombre en la fuente: «Trifthorn Via Normale»
+blanco,True,c2c,r45283,c2cr:45283,camptocamp,m,Sustenhorn — De Steingletscher (voie normale),46.69803,8.42472,nombre en la fuente: «Sustenhorn Über den Steigletscher von Steingletscher»
+blanco,True,c2c,r45296,c2cr:45296,camptocamp,m,Drümännler — Voie Normale,46.5263,7.52147,nombre en la fuente: «Drümännler Von Fildrich»
+blanco,True,c2c,r45310,c2cr:45310,camptocamp,m,Gros Châtillon — Voie Normale,46.23955,7.05693,nombre en la fuente: «Gros Châtillon Normal route»
+blanco,True,c2c,r45337,c2cr:45337,camptocamp,m,Wandflue — Voie Normale,46.55948,7.26577,nombre en la fuente: «Wandflue Normalroute von der Grubenberghütte»
+blanco,True,c2c,r45356,c2cr:45356,camptocamp,m,Tête de Lapras — Face S par le Vallon du Mas,44.75407,5.83978,nombre en la fuente: «Tête de Lapras By the Mas valley»
+blanco,True,c2c,r45368,c2cr:45368,camptocamp,m,Tête de Parassac — Versant N,44.41758,6.85132,nombre en la fuente: «Tête de Parassac Dal colle della Maddalena»
+blanco,True,c2c,r45410,c2cr:45410,camptocamp,m,Grand Chavalard — Face E,46.19117,7.12615,nombre en la fuente: «Grand Chavalard Anello con salita per il vallone NE all’Hautes Fenetres e la cresta N e discesa per il versante Est.»
+blanco,True,c2c,r45433,c2cr:45433,camptocamp,m,Col de Sort — Par le versant val de Rhêmes,45.56377,7.16971,nombre en la fuente: «Colle di Sort Da Rhêmes Notre Dame per il vallone di Sort»
+blanco,True,c2c,r45437,c2cr:45437,camptocamp,m,Walighürli — Depuis Feutersoey,46.39447,7.24044,nombre en la fuente: «Walighürli Von Feutersoey über die N-Flanke und den NE-Grat»
+blanco,True,c2c,r45464,c2cr:45464,camptocamp,m,Pointe de Rabuigne — Par le versant NNW,45.60633,7.06456,nombre en la fuente: «Punta di Rabuigne Per il versante NW»
+blanco,True,c2c,r45465,c2cr:45465,camptocamp,m,Col de Malatra — Par la combe des Merdeux,45.83397,7.09429,"nombre en la fuente: «colle Malatrà  Per la Comba des Merdeux, da Mottes»"
+blanco,True,c2c,r45515,c2cr:45515,camptocamp,m,Rimpfischhorn — De Britanniahütte (voie normale),46.05949,7.92029,nombre en la fuente: «Rimpfischhorn From the Britannia Hut (normale route)»
+blanco,True,c2c,r45516,c2cr:45516,camptocamp,m,Nordend — Arête S (voie normale),45.94581,7.8406,nombre en la fuente: «Punta Nordend dalla Monte Rosa Hutte»
+blanco,True,c2c,r45536,c2cr:45536,camptocamp,m,Böshorn — Versant N,46.19893,7.99294,nombre en la fuente: «Böshorn da Engiloch»
+blanco,True,c2c,r45543,c2cr:45543,camptocamp,m,Dôme des Glaciers — Versant SW (voie normale),45.76865,6.78749,nombre en la fuente: «Dôme des Glaciers Versante SW - da chalette de Lanchette»
+blanco,True,c2c,r45553,c2cr:45553,camptocamp,m,Giglistock — Voie Normale,46.72031,8.407,nombre en la fuente: «Giglistock Dallo Steinlimibrucke»
+blanco,True,c2c,r45558,c2cr:45558,camptocamp,m,Fletschhorn — Versants SW et W et arête NW (depuis la Weissmieshütte),46.14891,7.9862,nombre en la fuente: «Fletschhorn dalla Weissmieshütte»
+blanco,True,c2c,r45560,c2cr:45560,camptocamp,m,Jungfrau — Arête SE par le Rottalsattel (Voie Normale),46.5342,7.96457,nombre en la fuente: «Jungfrau dalla Rottsattel per la Cresta SE»
+blanco,True,c2c,r45570,c2cr:45570,camptocamp,m,"Le Môle — Voie normale, depuis Chez Béroud",46.09989,6.45297,nombre en la fuente: «Le Môle Via normale»
+blanco,True,c2c,r45665,c2cr:45665,camptocamp,m,Pointe d'Andey — Versant E (voie normale),46.0386,6.43121,nombre en la fuente: «Pointe d'Andey E Face (normal Route)»
+blanco,True,c2c,r45711,c2cr:45711,camptocamp,m,Pointe Valletta — Face E par le vallon de Citrin,45.80403,7.15751,nombre en la fuente: «Pointe Valletta Da Cerisey»
+blanco,True,c2c,r45732,c2cr:45732,camptocamp,m,Galehorn — Face E - depuis Engiloch,46.23123,8.01072,nombre en la fuente: «Galehorn versante SE (Ritzitälli)»
+blanco,True,c2c,r45735,c2cr:45735,camptocamp,m,Pic du Rognolet — Versant SE par la Combe du Bridan,45.48888,6.39046,nombre en la fuente: «Pic du Rognolet E slopes by the Bridan valley - from Celliers»
+blanco,True,c2c,r45792,c2cr:45792,camptocamp,m,Grassen — Tour et Sommet,46.75769,8.45856,nombre en la fuente: «Grassen S Side»
+blanco,True,c2c,r45821,c2cr:45821,camptocamp,m,La Dotse — Voie Normale,45.91179,7.09824,nombre en la fuente: «La Dotse Normal route»
+blanco,True,c2c,r45833,c2cr:45833,camptocamp,m,Col du Chardonnet — Traversée Aiguille des Grands Montets → Le Tour (Les 3 Cols),45.98316,7.02585,nombre en la fuente: «Col du Chardonnet  Trois Cols»
+blanco,True,c2c,r45840,c2cr:45840,camptocamp,m,Grammont — Face E,46.35335,6.8415,nombre en la fuente: «Grammont E-Flanke»
+blanco,True,c2c,r45869,c2cr:45869,camptocamp,m,Château des Dames — Versant NW,45.92357,7.55224,nombre en la fuente: «Château des Dames Da Place Moulin»
+blanco,True,c2c,r45871,c2cr:45871,camptocamp,m,Mont Avril — par le col d'Amiante et le glacier du Mont Durand,45.909,7.3464,nombre en la fuente: «Mont Avril per al rifugio Amiante»
+blanco,True,c2c,r45877,c2cr:45877,camptocamp,m,Tête de Valpelline — Par le col de la Division,45.98263,7.57969,nombre en la fuente: «Tête de Valpelline From Rifugio Aosta»
+blanco,True,c2c,r45941,c2cr:45941,camptocamp,m,Balmhorn — Voie Normale,46.43479,7.65782,nombre en la fuente: «Balmhorn Normal Route»
+blanco,True,c2c,r45946,c2cr:45946,camptocamp,m,Mont Thabor — Versant SE par la Vallée Étroite,45.08788,6.59759,nombre en la fuente: «Monte Thabor Per la Valle Stretta»
+blanco,True,c2c,r45954,c2cr:45954,camptocamp,m,Cime de Gollien S - Col NE — Par le vallon de Sort,45.562,7.14123,nombre en la fuente: «Cime di Gollien S - Colle 3112 da Rhêmes ND»
+blanco,True,c2c,r45956,c2cr:45956,camptocamp,m,Gross Grünhorn — Versant W (voie normale),46.5287,8.06913,nombre en la fuente: «Gross Grünhorn W Face (Normal Route)»
+blanco,True,c2c,r45969,c2cr:45969,camptocamp,m,Bishorn — Versant NW (voie normale),46.11784,7.71514,nombre en la fuente: «Bishorn Dalla Cabane de Tracuit»
+blanco,True,c2c,r46004,c2cr:46004,camptocamp,m,Dent d'Hérens — versant W - Épaule E,45.96428,7.60254,nombre en la fuente: «Dent d'Hérens Spalla dent'Herens»
+blanco,True,c2c,r46005,c2cr:46005,camptocamp,m,Col du Belvédère — En traversée Flégère > Vallon de Bérard,45.9924,6.88999,nombre en la fuente: «Col du Belvédère Traverse»
+blanco,True,c2c,r46036,c2cr:46036,camptocamp,m,Bec de Luseney — Par le glacier de Luseney,45.88004,7.47674,nombre en la fuente: «Becca di Luseney Per le glacier Luseney»
+blanco,True,c2c,r46045,c2cr:46045,camptocamp,m,Üssers Barrhorn — Couloir NW,46.19891,7.71039,nombre en la fuente: «Üssers Barrhorn Per la cresta W e discesa dal canalone NW»
+blanco,True,c2c,r46101,c2cr:46101,camptocamp,m,Ouille Noire — Arête N,45.4064,7.0499,nombre en la fuente: «Ouille Noire Dal Ponte de l'Aiguillette»
+blanco,True,c2c,r46102,c2cr:46102,camptocamp,m,Pointe Dufour — Arête W (voie normale),45.93786,7.85894,nombre en la fuente: «Pointe Dufour W ridge (normal route)»
+blanco,True,c2c,r46166,c2cr:46166,camptocamp,m,Roche de l'Abisse — Depuis Limonetto,44.15815,7.53036,nombre en la fuente: «Rocca dell'Abisso da Limonetto»
+blanco,True,c2c,r46174,c2cr:46174,camptocamp,m,Cime d'Entrelor — Par le Vallon d'Entrelor,45.53048,7.15258,nombre en la fuente: «Cima di Entrelor Da Rhêmes Notre Dame»
+blanco,True,c2c,r46177,c2cr:46177,camptocamp,m,Cime du Mercantour — Par le lac Cerise,44.12907,7.29248,nombre en la fuente: «Cima di Mercantour Attraverso il lago Cerise»
+blanco,True,c2c,r46178,c2cr:46178,camptocamp,m,"Piz Uter — de Resgia, en boucle par le Piz Arpiglia, descente par la face NW",46.58336,9.98952,nombre en la fuente: «Piz Uter da Resgia  per il Piz Arpiglia»
+blanco,True,c2c,r46184,c2cr:46184,camptocamp,m,Pic de Terre Noire — Versant N,44.89438,6.84155,nombre en la fuente: «Monte Terra Nera Versante N»
+blanco,True,c2c,r46187,c2cr:46187,camptocamp,m,Cime du Gélas — Couloir E (Voie normale hivernale),44.12228,7.38513,nombre en la fuente: «Cime du Gélas Standard-Route über die Madone de Fenestre»
+blanco,True,c2c,r46195,c2cr:46195,camptocamp,m,Pizzo Predèlp — Voie normale versant N,46.5331,8.82239,nombre en la fuente: «Pizzo Predèlp Dalla strada del Lucomagno»
+blanco,True,c2c,r46210,c2cr:46210,camptocamp,m,Côte de Champorcher — Combe S et col de Chaléby,45.80812,7.47953,nombre en la fuente: «Côte de Champorcher Da Lignan»
+blanco,True,c2c,r46235,c2cr:46235,camptocamp,m,Pointe de Barasson — Voie Normale versant N,45.87742,7.18929,nombre en la fuente: «Pointe de Barasson Normal Route»
+blanco,True,c2c,r46238,c2cr:46238,camptocamp,m,Älplihorn — Voie normale depuis Monstein,46.71141,9.79857,nombre en la fuente: «Älplihorn Normaler Weg ab Monstein»
+blanco,True,c2c,r46247,c2cr:46247,camptocamp,m,Steghorn — Par la Lämmerenhütte,46.39587,7.56689,nombre en la fuente: «Steghorn Via Normale»
+blanco,True,c2c,r46249,c2cr:46249,camptocamp,m,Piz de Mucia — De la cabane Gentiane,46.46606,9.16217,nombre en la fuente: «Piz de Mucia Dalla Capanna Genziana»
+blanco,True,c2c,r46265,c2cr:46265,camptocamp,m,La Luette — Versant E (voie normale),46.01054,7.38923,nombre en la fuente: «La Luette Via normale dalla Cabane des Dix»
+blanco,True,c2c,r46340,c2cr:46340,camptocamp,m,Tällihorn (Safiental) — Voie normale depuis Thalkirch,46.64207,9.25923,nombre en la fuente: «Tällihorn (Safiental) Normal route from Thalkirch»
+blanco,True,c2c,r46379,c2cr:46379,camptocamp,m,Cime de la Coste du Col / Monte Viraysse — Par le Col de Sautron depuis Saretto,44.47674,6.88505,nombre en la fuente: «Monte Viraysse per il Colle del Sautron - da Saretto»
+blanco,True,c2c,r46441,c2cr:46441,camptocamp,m,Piz d'Emmat Dadaint — Par le Lej Grevasalvas - depuis la route du Julierpass,46.45892,9.70614,nombre en la fuente: «Piz d'Emmat Dadaint per il Lago Grevasalvas»
+blanco,True,c2c,r46447,c2cr:46447,camptocamp,m,Dôme des Pichères — Versant SE,45.47079,6.81793,nombre en la fuente: «Dôme des Pichères SO-Hang»
+blanco,True,c2c,r46469,c2cr:46469,camptocamp,m,Grand Mont d'Arêches — Boucle -  la Serraz >> Combe N,45.652,6.53868,nombre en la fuente: «Grand Mont d'Arêches Normalweg über Cuvy und Abfaht über die Nordmulde»
+blanco,True,c2c,r46481,c2cr:46481,camptocamp,m,Pic de Ségure — Versant NW par le Bois de Ségure,44.75201,6.93994,nombre en la fuente: «Pic de Ségure Per il bois de Segure - da Ristolas»
+blanco,True,c2c,r46491,c2cr:46491,camptocamp,m,Mont Dzalou — Combe W,45.88315,7.4888,"nombre en la fuente: «Monte Dzalou Da Pouillaye, versante W»"
+blanco,True,c2c,r46498,c2cr:46498,camptocamp,m,Mäderhorn — Depuis l'Hospice,46.25401,8.05137,nombre en la fuente: «Mäderhorn Dall'Ospizio del Sempione»
+blanco,True,c2c,r46555,c2cr:46555,camptocamp,m,Le Chantonnet — Par Crêtet de la Perche,45.89816,7.07007,"nombre en la fuente: «Le Chantonnet Via the ""Crette de la Perche""»"
+blanco,True,c2c,r46593,c2cr:46593,camptocamp,m,Pigne d'Arolla — Boucle Pas de Chèvre → Vignettes,46.00913,7.45109,nombre en la fuente: «Pigne d'Arolla Traversata Dix - Vignettes - Col de l'Évêque»
+blanco,True,c2c,r46603,c2cr:46603,camptocamp,m,Légette du Mirantin — Versant E - depuis le Planay,45.68688,6.51463,nombre en la fuente: «Légette du Mirantin Ostwand über Ladray und Plan Villard»
+blanco,True,c2c,r46659,c2cr:46659,camptocamp,m,Grivola - Pointe Rousse — Du refuge Vittorio Sella descente sur Crétaz,45.59394,7.28087,nombre en la fuente: «Grivola - Punta Rossa traversata dal rifugio Vittorio Sella con discesa su Crétaz»
+blanco,True,c2c,r46671,c2cr:46671,camptocamp,m,Ouille d'Arbéron — Crête SW,45.28954,7.09797,"nombre en la fuente: «Punta Arnas Cresta SW, da Vincendières con variante di discesa da Sud»"
+blanco,True,c2c,r46673,c2cr:46673,camptocamp,m,Pointe Marie — Versant NW (voie normale),45.29042,7.09893,nombre en la fuente: «Punta Maria versante NW - da Vincendières»
+blanco,True,c2c,r46709,c2cr:46709,camptocamp,m,Granta Parei — Depuis le Refuge Benevolo,45.49473,7.06368,nombre en la fuente: «Granta Parei dal Rifugio Benevolo per la Parete W»
+blanco,True,c2c,r46778,c2cr:46778,camptocamp,m,Grand Glaiza — Versant SW - depuis les Fonts,44.84641,6.83782,nombre en la fuente: «Punta Merciantaira Versante SW»
+blanco,True,c2c,r46789,c2cr:46789,camptocamp,m,Wildhorn — Versant NE par la cabane Wildhorn (voie normale),46.38896,7.40965,"nombre en la fuente: «Wildhorn Versante NE, da rifugio Wildhorn»"
+blanco,True,c2c,r46799,c2cr:46799,camptocamp,m,Wetterhorn — Par le Rosenlauigletscher,46.6378,8.11694,nombre en la fuente: «Wetterhorn per il Rosenlauibiwak»
+blanco,True,c2c,r46844,c2cr:46844,camptocamp,m,Aiguille du Grand Fond — Tour - Brèche de Parozan >> Col d'Arpire,45.6795,6.67146,nombre en la fuente: «Aiguille du Grand Fond Route der Grand-Fond-Nadel über die Parozan-Scharte und den Arpire-Pass»
+blanco,True,c2c,r46850,c2cr:46850,camptocamp,m,Mont Roisetta — Versant SW,45.88437,7.68056,nombre en la fuente: «Monte Roisetta da Valtournenche»
+blanco,True,c2c,r468674,c2cr:468674,camptocamp,m,Pic de la Soucarrane / de la Rouge — depuis Soulcem par le port de Roumazet,42.63668,1.4398,nombre en la fuente: «Pica Roja des de Solcem pel port de Romaset»
+blanco,True,c2c,r46900,c2cr:46900,camptocamp,m,Grosses Fiescherhorn — Versant E,46.53987,8.08117,nombre en la fuente: «Grosses Fiescherhorn Versante E dalla Finsteraarhornhütte»
+blanco,True,c2c,r46901,c2cr:46901,camptocamp,m,"Ebnefluh / Äbeni Flue — Traversée Konkordia → Lötschenlücke, par le Gletscherhornfirn",46.49451,7.9669,nombre en la fuente: «Äbeni Flue Traversata E >> W. Dal Gletscherhornfirn e discesa sulla Lotschental per l’Anujoch»
+blanco,True,c2c,r46902,c2cr:46902,camptocamp,m,Brunegghorn — Face W (voie normale),46.15764,7.71415,nombre en la fuente: «Brunegghorn Von der Turtmannhütte»
+blanco,True,c2c,r46906,c2cr:46906,camptocamp,m,Aiguille des Sasses — Voie Normale - Versant SE,45.84735,7.15119,nombre en la fuente: «Aiguille de Leisasse Via Normale - da St Remy»
+blanco,True,c2c,r46907,c2cr:46907,camptocamp,m,Cime Guilié — Vallon de Balma Ghilié (versant N),44.16026,7.30436,nombre en la fuente: «Cima Ghiliè Da Pian della Casa per il Vallone di Balma Ghilié.»
+blanco,True,c2c,r46912,c2cr:46912,camptocamp,m,Pointe du Lamet — Versant NW par le Glacier du Lamet,45.24469,6.99454,"nombre en la fuente: «Punta Lamet Da NW, per il ghiacciaio di Lamet»"
+blanco,True,c2c,r46935,c2cr:46935,camptocamp,m,Pointe Foura — Traversée Refuge V. Emmanuel → Refuge Chivasso,45.48039,7.20176,nombre en la fuente: «Punta Foura Traversata Vittorio Emanuele → Chivasso»
+blanco,True,c2c,r47005,c2cr:47005,camptocamp,m,Cima di Terrarossa — Versante N per la Huda Paliza,46.42649,13.4605,nombre en la fuente: «Špik Hude police iz Zajzere (Huda polica)»
+blanco,True,c2c,r47016,c2cr:47016,camptocamp,m,Cime Nere / Hintere Schwärze — par Marzellferner,46.7884,10.88548,"nombre en la fuente: «Cime Nere Versante N, per il Marzellferner»"
+blanco,True,c2c,r47053,c2cr:47053,camptocamp,m,Forca de lis Sieris — Da S,46.4195,13.45472,nombre en la fuente: «Škrbina nad Tratico s Pecola»
+blanco,True,c2c,r47058,c2cr:47058,camptocamp,m,Luknja — depuis Aljažev dom (val Vrata),46.39144,13.83385,nombre en la fuente: «Luknja iz Aljaževega doma v Vratih»
+blanco,True,c2c,r47059,c2cr:47059,camptocamp,m,Luknja — depuis Zadnjica,46.37902,13.80826,nombre en la fuente: «Luknja Da SW»
+blanco,True,c2c,r47075,c2cr:47075,camptocamp,m,"Golfen — Versant SW, depuis Frondeigen",46.77524,12.243,nombre en la fuente: «Golfen Da S»
+blanco,True,c2c,r47076,c2cr:47076,camptocamp,m,Gran Zebrù / Königspitze — Voie Normale : Couloir S et face SE,46.47795,10.57143,nombre en la fuente: «Gran Zebrù Via normale per la Val Cedec»
+blanco,True,c2c,r47162,c2cr:47162,camptocamp,m,Mangart — Da N,46.44367,13.65365,nombre en la fuente: «Mangart s severa»
+blanco,True,c2c,r47233,c2cr:47233,camptocamp,m,Piz Daint — Versant NW,46.62957,10.29131,nombre en la fuente: «Piz Daint per Buffalora»
+blanco,True,c2c,r47234,c2cr:47234,camptocamp,m,Piz Dora — Par Fuldera et Era de la Bes-cha,46.61316,10.33819,nombre en la fuente: «Piz Dora da Tschierv per Era da la Bescha»
+blanco,True,c2c,r47260,c2cr:47260,camptocamp,m,Razor — Da SW per la Mlinarica,46.41691,13.7871,nombre en la fuente: «Razor z Mlinarice (JZ)»
+blanco,True,c2c,r47373,c2cr:47373,camptocamp,m,Wiriehore — depuis la sation de ski de Wiriehorn,46.59357,7.52245,nombre en la fuente: «Wiriehore Von Untere-Heiteren»
+blanco,True,c2c,r47476,c2cr:47476,camptocamp,m,Gross Leckihorn — Boucle par les Stotzigen Firsten - depuis Realp,46.56568,8.47337,nombre en la fuente: «Gross Leckihorn Giro per il Muttengletscher - da Realp»
+blanco,True,c2c,r47512,c2cr:47512,camptocamp,m,Plan de la Douve — Par le Vallon de la Gérine,46.44739,7.17023,nombre en la fuente: «Plan de la Douve Per il Vallone della Gerine»
+blanco,True,c2c,r47526,c2cr:47526,camptocamp,m,Rossstock — Par la Lidernenhütte - depuis Khäppeliberg,46.93299,8.69543,nombre en la fuente: «Rossstock da Käppeliberg»
+blanco,True,c2c,r47544,c2cr:47544,camptocamp,m,Vorder Blistock — Da Mettmen per la cresta N.,46.94629,9.10907,nombre en la fuente: «Vorder Blisögg Mettmen - Ober Stafel»
+blanco,True,c2c,r47556,c2cr:47556,camptocamp,m,Mont Vorassay — Versant NE du col de Tricot,45.85836,6.77848,nombre en la fuente: «Mont Vorassay Via normale da Bionnassay»
+blanco,True,c2c,r47577,c2cr:47577,camptocamp,m,"Oberwalderblase, q 2293m — Dorsale NW",46.52235,8.35928,nombre en la fuente: «Oberwalderblase NW-Hang»
+blanco,True,c2c,r47600,c2cr:47600,camptocamp,m,Munt Buffalora — De Chasa dal Stradin,46.63365,10.27086,nombre en la fuente: «Munt Buffalora per Buffalora»
+blanco,True,c2c,r47605,c2cr:47605,camptocamp,m,Stössenstock — Arête du Grassen par le Hohbergtal,46.76778,8.47275,nombre en la fuente: «Stössenstock per la Hohbergtal»
+blanco,True,c2c,r47623,c2cr:47623,camptocamp,m,Piz Campagnung — Par le Val d'Agnel,46.49553,9.69555,nombre en la fuente: «Piz Campagnung Von der Julierpassstrasse»
+blanco,True,c2c,r47634,c2cr:47634,camptocamp,m,Pointe du Dard — Versant NE,45.64391,6.53925,nombre en la fuente: «Pointe du Dard Klassischer Weg»
+blanco,True,c2c,r47638,c2cr:47638,camptocamp,m,Hengst — Par Schlund,46.83407,7.98556,nombre en la fuente: «Hengst Von Hirsegg via Schlund»
+blanco,True,c2c,r47640,c2cr:47640,camptocamp,m,Cornettes de Bise — Couloir du Saix Rouquin,46.32621,6.77969,nombre en la fuente: «Cornettes de Bise Canale del Séraukin»
+blanco,True,c2c,r47736,c2cr:47736,camptocamp,m,Wildstrubel — De la Gemmi,46.39808,7.56299,nombre en la fuente: «Wildstrubel dal Gemmipass»
+blanco,True,c2c,r47754,c2cr:47754,camptocamp,m,Piz d'Agnel — Par le Val d'Agnel,46.49829,9.71474,nombre en la fuente: «Piz d'Agnel da Sur Gonda per la Fuorcla d'Agnel»
+blanco,True,c2c,r477666,c2cr:477666,camptocamp,m,Pic de la Sède — Versant S depuis les Oulettes d'Ossoue,42.77134,-0.11691,nombre en la fuente: «Pic de la Sède des del refugi de Baysellance»
+blanco,True,c2c,r47785,c2cr:47785,camptocamp,m,Roc de Tavaneuse — voie normale depuis Essert-la-Pierre,46.2258,6.68969,nombre en la fuente: «Roc de Tavaneuse Da Essert-la-Pierre per il passaggio della Savolaire»
+blanco,True,c2c,r47817,c2cr:47817,camptocamp,m,Wildhorn — Par le Vallon de la Nétage,46.33457,7.34545,nombre en la fuente: «Wildhorn Über das Nétage-Tal»
+blanco,True,c2c,r47862,c2cr:47862,camptocamp,m,Cime du Gélas — Tour du Gelas,44.1102,7.36756,nombre en la fuente: «Monte Gelas Traversata»
+blanco,True,c2c,r47899,c2cr:47899,camptocamp,m,Schilthorn — Versant NW (Col du Simplon),46.21648,8.01311,nombre en la fuente: «Schilthorn Versante NW - da Engiloch»
+blanco,True,c2c,r47916,c2cr:47916,camptocamp,m,Pointe de Charbonnel — Versant N (version hivernale),45.30241,7.03876,nombre en la fuente: «Pointe de Charbonnel Per il Versante N»
+blanco,True,c2c,r47918,c2cr:47918,camptocamp,m,Magehorn — Versant SE,46.23502,8.00987,nombre en la fuente: «Magehorn Da Engiloch per la Ritztälli»
+blanco,True,c2c,r47923,c2cr:47923,camptocamp,m,Hochstuhl / Stol — par Bielschitzasattel,46.44368,14.18144,nombre en la fuente: «Stol iz Medvedjega dola čez sedlo Belščica»
+blanco,True,c2c,r47934,c2cr:47934,camptocamp,m,Aiguilles des Angroniettes — Boucle par la Pointe de Combette,45.89389,7.09928,nombre en la fuente: «Aiguilles des Angroniettes Giro delle Marmontains con traversata della Pointe de Combette»
+blanco,True,c2c,r47955,c2cr:47955,camptocamp,m,Bric Froid — Versant W - de Thures,44.8751,6.89043,nombre en la fuente: «Punta Ramiere Versante W - da Thures»
+blanco,True,c2c,r47974,c2cr:47974,camptocamp,m,Arpelistock — Traversée Col du Pillon >> Col du Sanetsch >> Geltenhütte,46.36949,7.33904,nombre en la fuente: «Arpelistock Traversata Col du Pillon-cabane Gelten m 2002 via col du Sanetsch e arete de l’Arpille»
+blanco,True,c2c,r47976,c2cr:47976,camptocamp,m,Mont Tondu — Voie normale par le glacier de Tré la Tête,45.76396,6.75542,nombre en la fuente: «Mont Tondu Via normale in andata e ritorno attraverso il ghiacciaio di Tré la Tête.»
+blanco,True,c2c,r47984,c2cr:47984,camptocamp,m,Monte Leone — Par le Breithornpass,46.24888,8.1104,nombre en la fuente: «Monte Leone Per il colle del Breithorn»
+blanco,True,c2c,r47985,c2cr:47985,camptocamp,m,Aiguille de la Bérangère — Aller-retour des Conscrits,45.79667,6.77449,nombre en la fuente: «Aiguille de la Bérangère Andata e ritorno dal rifugio dei Conscrits»
+blanco,True,c2c,r48007,c2cr:48007,camptocamp,m,Bortelhorn / Punta del Rebbio — Face WSW depuis Bérisal,46.29422,8.09434,nombre en la fuente: «Punta del Rebbio Da Bérisal per la Cresta SW»
+blanco,True,c2c,r48017,c2cr:48017,camptocamp,m,Pointe de la Galise — Versant N - Depuis Rhêmes Notre Dame,45.47128,7.10134,nombre en la fuente: «Punta Galisia Versante N - dal Ghiacciaio di Fond»
+blanco,True,c2c,r48023,c2cr:48023,camptocamp,m,"Pointe Zumstein — Traversée des 6 ""4000""",45.87329,7.87592,nombre en la fuente: «Punta Zumstein Monte Rosa: traversata dei 4000»
+blanco,True,c2c,r48044,c2cr:48044,camptocamp,m,Dreiländerspitz — Traversée Chamanna Tuoi>> Wiesbadenerhütte,46.85356,10.13924,nombre en la fuente: «Dreiländerspitze Da Chamanna Tuoi traversata alla Wiesbadener Hutte»
+blanco,True,c2c,r48050,c2cr:48050,camptocamp,m,Col du Monêtier — Traversée W → E,44.94356,6.44581,nombre en la fuente: «Col du Monêtier Traversata W-E del col de Monetier dal rifugio del glacier Blanc a Monetier les Bains»
+blanco,True,c2c,r48067,c2cr:48067,camptocamp,m,Tour du Mont Viso — Voie italienne - depuis La Monta,44.6675,7.08972,nombre en la fuente: «Giro del Monviso Giro orario - da Pian della Regina»
+blanco,True,c2c,r48072,c2cr:48072,camptocamp,m,Pigne d'Arolla — Traversée Cabane des Dix → Cabane des Vignettes,46.00633,7.45731,nombre en la fuente: «Pigne d'Arolla In traversata dal Pas des Chèvres al Col des Vignettes»
+blanco,True,c2c,r48086,c2cr:48086,camptocamp,m,Col des Agneaux — Traversée Glacier d'Arsine >> Glacier du Rif de la Planche,44.96645,6.40421,nombre en la fuente: «Col des Agneaux Normalweg ab Villard d'Arène»
+blanco,True,c2c,r48112,c2cr:48112,camptocamp,m,"Pazolastock — montée par le versant E, descente par les pentes NE",46.64458,8.67281,"nombre en la fuente: «Pazolastock climb via the E slope, descent via the NE slopes»"
+blanco,True,c2c,r48124,c2cr:48124,camptocamp,m,Dôme de Tsan / Cian — Par la combe de Valcornera,45.88707,7.53284,nombre en la fuente: «Dôme de Cian Da Prarayer»
+blanco,True,c2c,r48145,c2cr:48145,camptocamp,m,Mont Tout Blanc / Taou Blanc — Par le vallon de Vaudalettaz,45.5199,7.1449,nombre en la fuente: «Monte Taou Blanc Da Thumel»
+blanco,True,c2c,r48152,c2cr:48152,camptocamp,m,"Grand Roc — Versant S, par le versant E du Col de la Masse",45.26357,6.70663,nombre en la fuente: «Grand Roc Da Plan d'Amont»
+blanco,True,c2c,r48163,c2cr:48163,camptocamp,m,Zwächten — Par le Meiental,46.75566,8.53124,nombre en la fuente: «Zwächten Normalroute von der Sustenstrasse»
+blanco,True,c2c,r48170,c2cr:48170,camptocamp,m,"Croix Rousse — Par le col d'Arbéron et la face SW, descente par la Lombarde",45.27865,7.10704,nombre en la fuente: «Croce Rossa Per il Col d'Arberon e la Parete SW»
+blanco,True,c2c,r48176,c2cr:48176,camptocamp,m,Aiguille de  Malatra — Couloir W depuis le  Val Ferret,45.82699,7.06982,nombre en la fuente: «Guglia di Malatrà dalla Val Ferret»
+blanco,True,c2c,r481950,c2cr:481950,camptocamp,m,Crête de Corleans col W 2658 m — Couloir N,45.81193,7.12183,nombre en la fuente: «Cresta  Corleans colle 2658 m Canale N da Crevacol»
+blanco,True,c2c,r48211,c2cr:48211,camptocamp,m,Finsteraarhorn — Versant SW,46.53317,8.11762,nombre en la fuente: «Finsteraarhorn Von der Finsteraarhornhütte»
+blanco,True,c2c,r48228,c2cr:48228,camptocamp,m,Dammastock — Par le Rhonegletscher,46.64384,8.42123,nombre en la fuente: «Dammastock Via Normale dal ghiacciaio del Rodano»
+blanco,True,c2c,r48235,c2cr:48235,camptocamp,m,Radüner Rothorn — Voie normale depuis la route du Flüelapass,46.73735,9.94681,nombre en la fuente: «Radüner Rothorn Normaler Weg ab der Straße des Flüelapass»
+blanco,True,c2c,r48268,c2cr:48268,camptocamp,m,Pain de Sucre (Queyras) — Versant W depuis le refuge Agnel,44.69092,6.98768,nombre en la fuente: «Monte Pan di Zucchero Versante W - dal Refugio Agnel»
+blanco,True,c2c,r48281,c2cr:48281,camptocamp,m,"Pointe de Ronce — Versant NW, depuis la route du Mont Cenis",45.27329,6.95146,nombre en la fuente: «Punta Roncia Versante NW - dal Colle del Moncenisio»
+blanco,True,c2c,r48344,c2cr:48344,camptocamp,m,Rochers du Vallon — Versant SW,45.08963,6.33276,nombre en la fuente: «Rochers du Vallon S Flanke»
+blanco,True,c2c,r48376,c2cr:48376,camptocamp,m,Sentisch Horn — de Tschugga,46.77645,9.91773,"nombre en la fuente: «Sentisch Horn Von Tschuggen, Route 531»"
+blanco,True,c2c,r484366,c2cr:484366,camptocamp,m,Cervin — Voie Schmid,45.98374,7.66119,nombre en la fuente: «Matterhorn N Face - Schmid Route»
+blanco,True,c2c,r48533,c2cr:48533,camptocamp,m,"Steingässler — Da Schonhalden per Hintersass, Chammhuttli e la conca N.",47.06603,9.32314,nombre en la fuente: «Steingässler Von Schönhalde»
+blanco,True,c2c,r48543,c2cr:48543,camptocamp,m,Col de la Tête des Hommes — Par le Mont Ros,45.63564,7.57741,nombre en la fuente: «Col de la Tête des Hommes Per il Versante S»
+blanco,True,c2c,r48549,c2cr:48549,camptocamp,m,Épaule de Foggiale — Par le Vallon de Tulla,42.31813,8.88058,nombre en la fuente: «Épaule de Foggiale Per il vallone di Tula»
+blanco,True,c2c,r48583,c2cr:48583,camptocamp,m,"Grande Dent de Morcles — D'Ovronnaz, avec traversée de Tête Noire",46.2026,7.12021,nombre en la fuente: «Grande Dent de Morcles Da Ovronnaz per il Col de Fenestral con traversata alla Tete Noire e discesa sul versante E»
+blanco,True,c2c,r48616,c2cr:48616,camptocamp,m,Piz Mandra — per i Pasculs da Boval,46.44495,9.92088,nombre en la fuente: «Piz Mandra Von Morteratsch»
+blanco,True,c2c,r48644,c2cr:48644,camptocamp,m,Cime Piana — Par le versant S,45.64458,7.60445,nombre en la fuente: «Cima Piana Per il versante S»
+blanco,True,c2c,r48692,c2cr:48692,camptocamp,m,Bocca Pampanosa — Par le Refuge de Tighiettu,42.35673,8.9161,nombre en la fuente: «Bocca Pampanosa Per la valle di Stagni- Rif. Tighiettu»
+blanco,True,c2c,r48696,c2cr:48696,camptocamp,m,L'Arpelin — Versant SE,44.82958,6.75156,nombre en la fuente: «L'Arpelin per il Col Perdu - da Le Laus»
+blanco,True,c2c,r48784,c2cr:48784,camptocamp,m,"Vilan — Montée par les pentes SE, descente par l'Ochsenberg",47.00097,9.62044,"nombre en la fuente: «Vilan Von Seewis, Route 101a»"
+blanco,True,c2c,r48852,c2cr:48852,camptocamp,m,"Oberalpstock — Da Disentis, discesa in Maderanertal per lo Staldenfirn",46.72081,8.78839,nombre en la fuente: «Oberalpstock Über den Staldenfirn ins/vom Madranertal»
+blanco,True,c2c,r48856,c2cr:48856,camptocamp,m,Aiguille d'Argentière — Couloirs du Creux de la Corbeille,45.09943,6.3604,nombre en la fuente: «Aiguille d'Argentière S Flanke»
+blanco,True,c2c,r48895,c2cr:48895,camptocamp,m,Blüemberg — Versant NE,46.95403,8.75085,nombre en la fuente: «Blüemberg Da Muotathal»
+blanco,True,c2c,r48912,c2cr:48912,camptocamp,m,Vrtača / Wertatscha — Traversée N-S,46.43437,14.22524,nombre en la fuente: «Vrtača Prečenje S-J»
+blanco,True,c2c,r48946,c2cr:48946,camptocamp,m,Cambre d'Aze — En circuit par la vallée d'Eyne,42.46645,2.11705,nombre en la fuente: «Cambra d'Ase Des de Sant Pere dels Forcats»
+blanco,True,c2c,r48949,c2cr:48949,camptocamp,m,Storžič — Couloir SW,46.34568,14.39328,nombre en la fuente: «Storžič JZ grapa (Ror)»
+blanco,True,c2c,r48968,c2cr:48968,camptocamp,m,Tolsta Košuta — Voie normale,46.44351,14.43388,nombre en la fuente: «Tolsta Košuta običajni pristop»
+blanco,True,c2c,r48974,c2cr:48974,camptocamp,m,Mont Bego — Versant SE,44.06743,7.47485,nombre en la fuente: «Mont Bego dal Lago delle Mesce»
+blanco,True,c2c,r49009,c2cr:49009,camptocamp,m,Pointe de Bénevent — Tour et sommet,46.33474,6.75183,nombre en la fuente: «Pointe de Bénevent Turm und Gipfel»
+blanco,True,c2c,r49025,c2cr:49025,camptocamp,m,Oberalpstock — Versant W vers Bächenfirn de/à Golzern,46.74235,8.73409,nombre en la fuente: «Oberalpstock Dalla Maderanertal per il Bachenfirn.»
+blanco,True,c2c,r49114,c2cr:49114,camptocamp,m,Selun — Depuis Starkenbach - Strichboden,47.1679,9.25305,nombre en la fuente: «Selun Da Starkenbach per il versante N»
+blanco,True,c2c,r491229,c2cr:491229,camptocamp,m,Mont Portola — par Pra de Bosc,45.62178,7.87297,nombre en la fuente: «Monte Portolo da Santa Margherita»
+blanco,True,c2c,r49175,c2cr:49175,camptocamp,m,Pointe Gnifetti — Par les glaciers de Lys et de Grenz (voie normale),45.92683,7.87674,nombre en la fuente: «Punta Gnifetti per il Ghiacciaio del Lys»
+blanco,True,c2c,r49186,c2cr:49186,camptocamp,m,Grande Tête de By — Versant S,45.91163,7.30189,nombre en la fuente: «Gran Testa di By Versante S»
+blanco,True,c2c,r49266,c2cr:49266,camptocamp,m,Pointe de la Traversière — Traversée refuge Benevolo → Refuge M. Bezzi,45.49978,7.04451,nombre en la fuente: «Becca della Traversiere Da Thumel in Val di Rhemes attraverso il Rifugio Benevolo»
+blanco,True,c2c,r49282,c2cr:49282,camptocamp,m,Galenstock — Par le Tiefengletscher et l'arête N,46.60478,8.44728,nombre en la fuente: «Galenstock Per il Tiefengletscher»
+blanco,True,c2c,r49348,c2cr:49348,camptocamp,m,"Punta di Elgio / Helgenhorn — Versant SE, depuis All'Acqua",46.46368,8.46089,nombre en la fuente: «Helgenhorn Von Val Bedretto»
+blanco,True,c2c,r49358,c2cr:49358,camptocamp,m,Piz Tschierva — De Boval par le Fuorcla Misaun,46.42735,9.91762,nombre en la fuente: «Piz Tschierva Per Chunetta Sur»
+blanco,True,c2c,r49364,c2cr:49364,camptocamp,m,Sassal Mason — Per il Vadret da Sassal Mason,46.40065,10.0175,nombre en la fuente: «Sassal Mason Vom Ospizio Bernina»
+blanco,True,c2c,r49475,c2cr:49475,camptocamp,m,Col Leynir — Par le Vallon de Vaudalettaz,45.51774,7.13984,nombre en la fuente: «Colle Leynir dalla Val di Rhemes»
+blanco,True,c2c,r49477,c2cr:49477,camptocamp,m,Aiguille d'Argentière — Versant W et arête NW (Voie Whymper),45.96182,6.94081,nombre en la fuente: «Aiguille d'Argentière West flank and NW Ridge (Whymper route)»
+blanco,True,c2c,r49500,c2cr:49500,camptocamp,m,Pizzo Tresero — Voie normale depuis Forni - Descente par le canaletto dell'Isola Persa,46.39161,10.54857,nombre en la fuente: «Pizzo Tresero per il Rifugio Branca»
+blanco,True,c2c,r49505,c2cr:49505,camptocamp,m,Pic de Crabère — Voie Normale,42.84242,0.88852,nombre en la fuente: «Tuc de Crabèra Via normal»
+blanco,True,c2c,r49507,c2cr:49507,camptocamp,m,Port de la Hourquette — Liaison étang d'Araing-estany de Montoliu,42.80694,0.89639,nombre en la fuente: «Pòrt dera Horqueta Enllaç lac d'Araing - lac de Montoliu»
+blanco,True,c2c,r49523,c2cr:49523,camptocamp,m,Mont Giusalet — Face NW,45.19733,6.94271,nombre en la fuente: «Monte Giusalet Canale N»
+blanco,True,c2c,r49524,c2cr:49524,camptocamp,m,Müeterlishorn — De Göschenenalp,46.62523,8.5023,nombre en la fuente: «Müeterlishorn Da Goscheneralpsee per il Blauberg gletscher»
+blanco,True,c2c,r49677,c2cr:49677,camptocamp,m,Poncione di Cassina Baggio - Cime W — Par le Gerenpass,46.49309,8.46552,nombre en la fuente: «Poncione di Cassina Baggio - Cima SW da All'Acqua per il Gerenpass»
+blanco,True,c2c,r49731,c2cr:49731,camptocamp,m,Brudelhorn — Depuis Geschinen par la face NW,46.47007,8.31406,nombre en la fuente: «Brudelhorn Da Geschinen per il pendio NW»
+blanco,True,c2c,r49747,c2cr:49747,camptocamp,m,Piz Moesola / Marscholhorn - Vetta E — Da Hinterrhein,46.51289,9.17108,nombre en la fuente: «Marscholhorn - E-Gipfel Von Hinterrhein»
+blanco,True,c2c,r49749,c2cr:49749,camptocamp,m,Pointe Bassac N — Traversée refuge Mario Bezzi > Val de Rhêmes par le col Bassac,45.56446,7.04517,nombre en la fuente: «Punta Bassac N dal Rifugio Bezzi»
+blanco,True,c2c,r49753,c2cr:49753,camptocamp,m,Sommet du Guiau — Ravin de la Casse,45.00937,6.6787,nombre en la fuente: «Cima della Sueur Canale S (Ravin de la Casse) - da Plampinet»
+blanco,True,c2c,r49778,c2cr:49778,camptocamp,m,Roc Noir de Combeynot — Couloir N Oriental,45.01603,6.40185,"nombre en la fuente: «Roc Noir de Combeynot Canale ""Orient Express""»"
+blanco,True,c2c,r49800,c2cr:49800,camptocamp,m,"Selun — Montée depuis Selamatt, descente à Starkenbach",47.17595,9.26218,"nombre en la fuente: «Selun Aufstieg von Alp Selamatt, Abfahrt nach Starkenbach»"
+blanco,True,c2c,r49875,c2cr:49875,camptocamp,m,Pointe de la Terrasse — Traversée Émosson -> Loriaz -> Le Couteray,46.05137,6.89276,nombre en la fuente: «Pointe de la Terrasse Traversata Finhaut-Le Couteray-Buet per il lago d’Emosson ed il col de la Terrasse.»
+blanco,True,c2c,r49904,c2cr:49904,camptocamp,m,Irgilihorn — De Zwischbergen,46.15737,8.12315,nombre en la fuente: «Irgilihorn Via Normale»
+blanco,True,c2c,r49972,c2cr:49972,camptocamp,m,Hohe Kreuzspitze / Monte Altacroce — Versant N,46.8555,11.21378,nombre en la fuente: «Monte Altacroce Grande Punta di Montecroce»
+blanco,True,c2c,r50010,c2cr:50010,camptocamp,m,Puig de Campcardós / Puigpedrós — Traversée W >> E,42.50645,1.78864,nombre en la fuente: «Puigpedrós / Campcardós pujada per la portella Blanca de Meranges i baixada per la baga de Santou»
+blanco,True,c2c,r50182,c2cr:50182,camptocamp,m,Firsthöreli / Mattner First — Depuis Bisital,46.93283,8.81303,nombre en la fuente: «Firsthöreli Dalla Bisistal»
+blanco,True,c2c,r50344,c2cr:50344,camptocamp,m,Pic de Serrère — Par la vallée de Ransol,42.62534,1.60337,nombre en la fuente: «Pic de la Serrera Per la Vall de Ransol»
+blanco,True,c2c,r50366,c2cr:50366,camptocamp,m,Pointe de Chaligne — Versant NE,45.77927,7.25733,nombre en la fuente: «Punta Chaligne Da Buthier»
+blanco,True,c2c,r50398,c2cr:50398,camptocamp,m,"Monte Albrage — Face W, depuis Ponte Soubeyran (Chiappera)",44.53469,6.93502,nombre en la fuente: «Monte Albrage Versante S - da Campo Base»
+blanco,True,c2c,r50414,c2cr:50414,camptocamp,m,Bec de Giasson — Circuit  par le refuge Mario Bezzi,45.55668,7.05962,nombre en la fuente: «Becca di Giasson Traversata dal rifugio Bezzi a Bonne»
+blanco,True,c2c,r50418,c2cr:50418,camptocamp,m,"Punta del Sabbione / Hohsandhorn — Voie Normale, depuis le Binntal",46.38184,8.27369,nombre en la fuente: «Punta del Sabbione da Fald per il Mittlebargpass»
+blanco,True,c2c,r50437,c2cr:50437,camptocamp,m,Monte Cabianca — Couloir NW,46.01874,9.84242,nombre en la fuente: «Monte Cabianca per il Canale N»
+blanco,True,c2c,r50452,c2cr:50452,camptocamp,m,Hourquette d'Ossoue — Traversée Wallon>>Bayssellance,42.79563,-0.16342,nombre en la fuente: «Horqueta d'Ossó Travessa Wallon>>Bayssellance»
+blanco,True,c2c,r50468,c2cr:50468,camptocamp,m,"Surettahorn / Pizzo Suretta — Traversée Splügenpass → Sufers, par le Val Suretta",46.51033,9.35085,"nombre en la fuente: «Surettahorn Von Splügen, Abfahrt nach Sufner Schmelzi»"
+blanco,True,c2c,r50478,c2cr:50478,camptocamp,m,"Wyssbodehorn — Versant SE, de Egga",46.1995,8.02553,"nombre en la fuente: «Wyssbodehorn Versante SE, da Rossbode»"
+blanco,True,c2c,r50488,c2cr:50488,camptocamp,m,Ober Rappehorn — Par le Binntal,46.4099,8.26854,nombre en la fuente: «Ober Rappehorn Dalla Binntal per il versante SW»
+blanco,True,c2c,r50567,c2cr:50567,camptocamp,m,Piz Ursera — Da La Motta per le Valli Orsera e Ursera,46.41845,10.06573,nombre en la fuente: «Piz Ursera Von Li Mason über die Livignostrasse»
+blanco,True,c2c,r50587,c2cr:50587,camptocamp,m,La Belle Plinier — Versant N,45.18252,6.70635,nombre en la fuente: «La Belle Plinier Dal vallone del Ruisseau de Saint Antoine - versante N»
+blanco,True,c2c,r50592,c2cr:50592,camptocamp,m,Bec de la Rayette / Noeud de la Rayette — Par la combe de Vertsan,45.89101,7.41002,nombre en la fuente: «Becca della Rayette Da Ruz»
+blanco,True,c2c,r50674,c2cr:50674,camptocamp,m,Kolåstinden — Voie normale depuis Standalhytta,62.25972,6.31417,nombre en la fuente: «Kolåstinden Normal route from Standalhytta»
+blanco,True,c2c,r50675,c2cr:50675,camptocamp,m,Sylvkallen / Sølvkallen — Depuis Standalhytta ou Standaleidet,62.24729,6.43801,nombre en la fuente: «Sylvkallen / Sølvkallen From Standalen»
+blanco,True,c2c,r50706,c2cr:50706,camptocamp,m,Konkordiahütte — Traversée Blatten → Konkordiahutte,46.46208,7.93657,nombre en la fuente: «Konkordiahütte SAC da Blatten per la Lötschenlücke»
+blanco,True,c2c,r50809,c2cr:50809,camptocamp,m,Refuge des Conscrits — Accès hivernal,45.78268,6.75998,nombre en la fuente: «Refuge des Conscrits from les Contamines»
+blanco,True,c2c,r50811,c2cr:50811,camptocamp,m,Grand Serre — Traversée Grand Serre - Bivouac Leonessa par le col S de l'Herbetet,45.56735,7.30697,nombre en la fuente: «Gran Serra / Gran Sertz Traversata gran Serra - Biv. Leonessa per il colle S dell'Herbetet»
+blanco,True,c2c,r50828,c2cr:50828,camptocamp,m,Doldenhorn — Versant NW depuis Doldenhornhütte,46.4837,7.70204,nombre en la fuente: «Doldenhorn Via normale»
+blanco,True,c2c,r50840,c2cr:50840,camptocamp,m,Bishorn — Par la cabane Turtmann via les glaciers Brunegg et Turtmann,46.18331,7.69916,nombre en la fuente: «Bishorn Von der Turtmannhütte»
+blanco,True,c2c,r50849,c2cr:50849,camptocamp,m,Col de Teleccio — Par le Vallon de Valeille,45.55382,7.38929,nombre en la fuente: «Colle di Teleccio Per la Valeille»
+blanco,True,c2c,r50917,c2cr:50917,camptocamp,m,Crêt du Rey — Traversée Arête N >> Couloir N - depuis le Mappa,45.6319,6.59534,nombre en la fuente: «Crêt du Rey Cresta Nord-Nord-Est e Canale Nord»
+blanco,True,c2c,r50927,c2cr:50927,camptocamp,m,Col de la Pyramide — Versant W depuis le Pic Blanc,45.13468,6.13178,nombre en la fuente: «Col de la Pyramide Parete Ovest»
+blanco,True,c2c,r50940,c2cr:50940,camptocamp,m,Tête d'Armancette — Voie normale depuis Les Contamines,45.82278,6.75558,nombre en la fuente: «Tête d'Armancette Standard route from Les Contamines»
+blanco,True,c2c,r50943,c2cr:50943,camptocamp,m,Col du Bonhomme — Traversée depuis les remontées des Contamines et par la Gitte,45.765,6.71209,nombre en la fuente: «Col du Bonhomme Traversata dalle risalite des Contamines e dalla Gitte»
+blanco,True,c2c,r50944,c2cr:50944,camptocamp,m,Pic du Rif — Traversée Col du Monêtier → Glacier de Séguret-Foran,44.93988,6.44076,nombre en la fuente: «Pic du Rif Traversata del Dome de Monetier dal rifugio del glacier Blanc agli Chalet di Chambran»
+blanco,True,c2c,r50947,c2cr:50947,camptocamp,m,Dôme de la Lauze — Traversée Glacier de la Girose → Vallon de la Selle,45.00778,6.21338,nombre en la fuente: «Dôme de la Lauze Vallone della Selle»
+blanco,True,c2c,r50949,c2cr:50949,camptocamp,m,Vallons de la Meije — Itinéraires entre la Gare intermédiaire 2400 m et P1,45.02069,6.28061,nombre en la fuente: «Vallons de la Meije Itinerari tra la Stazione intermedia 2400 e P1»
+blanco,True,c2c,r50955,c2cr:50955,camptocamp,m,Pointe Trifide — Couloirs des Trifides,45.00834,6.26666,nombre en la fuente: «Pointe Trifide Corridors and steep slopes of Vallons de la Meije (Trifides)»
+blanco,True,c2c,r50967,c2cr:50967,camptocamp,m,Pointe Giordani — Par le glacier d'Indren (voie normale),45.90559,7.86785,nombre en la fuente: «Punta Giordani Via normale da Indren»
+blanco,True,c2c,r51015,c2cr:51015,camptocamp,m,Mont Rascias — Par Dondena,45.61731,7.56925,nombre en la fuente: «Monte Rascias Per Dondena»
+blanco,True,c2c,r51063,c2cr:51063,camptocamp,m,Cima delle Fasce — par le refuge Jervis depuis Ceresole Reale,45.41673,7.19495,nombre en la fuente: «Cima delle Fasce Per il rifugio Jervis - da Chapili di Sotto»
+blanco,True,c2c,r510980,c2cr:510980,camptocamp,m,Pizzo Lucendro — da Realp per la parete NW,46.56086,8.50251,nombre en la fuente: «Pizzo Lucendro Von der Rotondohütte mit Abfahrt über die Nordwestflanke»
+blanco,True,c2c,r51108,c2cr:51108,camptocamp,m,Mont de la Tsa — Par le vallon de Clusellaz,45.77571,7.22622,nombre en la fuente: «Mont de la Tsa Per la Val Clusella»
+blanco,True,c2c,r51122,c2cr:51122,camptocamp,m,Col de la Mayt — Versant S,44.83634,6.95035,nombre en la fuente: «Colle Mayt Versante S»
+blanco,True,c2c,r51146,c2cr:51146,camptocamp,m,Chli Chärpf — Traversée Elm-Schwanden,46.94462,9.10931,nombre en la fuente: «Chli Chärpf Da Elm per il versante SE»
+blanco,True,c2c,r51212,c2cr:51212,camptocamp,m,Mont le Steliere — Par le vallon d'Insciauda,44.26281,7.10705,nombre en la fuente: «Monte Le Steliere Da Bagni di Vinadio»
+blanco,True,c2c,r51232,c2cr:51232,camptocamp,m,Pizzo Tre Confini — Voie Normale,46.03669,10.04754,nombre en la fuente: «Pizzo Tre Confini Da Lizzola lungo la Val Bondione»
+blanco,True,c2c,r51233,c2cr:51233,camptocamp,m,"Col du Raisin — Versant NE, par le vallon du Raisin",45.01586,6.5191,nombre en la fuente: «Col du Raisin Da Nevache»
+blanco,True,c2c,r51245,c2cr:51245,camptocamp,m,Col du Bataillon d'Aoste — Versant S,45.793,7.05831,nombre en la fuente: «Colle Battaglione Aosta Da Morge»
+blanco,True,c2c,r51284,c2cr:51284,camptocamp,m,"Rütistein — Traversée Biet, descente sur Waag",47.03074,8.82217,nombre en la fuente: «Rütistein Traversata da Weglosen a Waag»
+blanco,True,c2c,r51333,c2cr:51333,camptocamp,m,"Hagelstock — De Khäppeliberg, en boucle",46.91756,8.68335,nombre en la fuente: «Hagelstock Da Chäppeliberg»
+blanco,True,c2c,r51340,c2cr:51340,camptocamp,m,Pointe Fetita — Par les Ors,45.77136,7.09152,nombre en la fuente: «Punta Fetita da Challancin per Les Ors»
+blanco,True,c2c,r51427,c2cr:51427,camptocamp,m,"Vrh nad Škrbino — Per la via normale a S, per Canalone W",46.2471,13.78369,nombre en la fuente: «Vrh nad Škrbino iz Tolminskih Raven»
+blanco,True,c2c,r51511,c2cr:51511,camptocamp,m,Forcella Lavinal dell'Orso — dalla strada per il rifugio Corsi,46.41727,13.48966,nombre en la fuente: «Škrbina Prednje špranje iz Jezerske doline (Grantagar)»
+blanco,True,c2c,r51515,c2cr:51515,camptocamp,m,Cime Missoun — D'Upega,44.11393,7.7116,nombre en la fuente: «Cima Missun Da Upega»
+blanco,True,c2c,r51546,c2cr:51546,camptocamp,m,Laucherenstock — Da Bannalp con discesa diretta sul lago,46.86519,8.44589,"nombre en la fuente: «Laucherenstock Von Bannalp, Abfahrt nach Fell, Routen 304 +300»"
+blanco,True,c2c,r51590,c2cr:51590,camptocamp,m,Grieshorn / Corno Gries — Depuis All'Acqua,46.46843,8.42613,nombre en la fuente: «Corno Gries dalla Val Corno per la Cresta NE»
+blanco,True,c2c,r51595,c2cr:51595,camptocamp,m,"Pizzo Forcella — Versant S, par la Sidelenlücke",46.47451,8.43094,nombre en la fuente: «Forcella Per il versante S e la cresta NW»
+blanco,True,c2c,r51614,c2cr:51614,camptocamp,m,Zunderspitz - Cima d'Incendio — face NE,46.90453,11.28521,nombre en la fuente: «Cima d'Incendio da Val Ridanna»
+blanco,True,c2c,r51618,c2cr:51618,camptocamp,m,Piz Tumpiv — Da Breil,46.77727,9.02425,nombre en la fuente: «Piz Tumpiv Über Val Dadens»
+blanco,True,c2c,r51633,c2cr:51633,camptocamp,m,Tschima da Flix — Per la Capanna Jenatsch,46.50807,9.71702,"nombre en la fuente: «Tschima da Flix Via Fuorcla d'Agnel, Vadret Calderas»"
+blanco,True,c2c,r51634,c2cr:51634,camptocamp,m,Piz d'Err — depuis Jenatsch,46.51592,9.71428,"nombre en la fuente: «Piz d'Err Von der Jenatschütte, Abfahrt nach Sur»"
+blanco,True,c2c,r51851,c2cr:51851,camptocamp,m,Ofenhorn / Punta d'Arbola — Depuis Riale,46.42535,8.35336,nombre en la fuente: «Punta d'Arbola da Riale per il Lago del Sabbione»
+blanco,True,c2c,r51886,c2cr:51886,camptocamp,m,Nesthorn — Traversée Oberaletschhütte → Gredetschtal,46.4025,7.92126,nombre en la fuente: «Nesthorn Dall’Oberaletsch hutte per il Beichgletscher e la cresta W.»
+blanco,True,c2c,r51902,c2cr:51902,camptocamp,m,Pointe de la Traversière — Depuis le refuge M. Bezzi,45.5056,7.03618,nombre en la fuente: «Becca della Traversiere Per il rifugio Bezzi»
+blanco,True,c2c,r51921,c2cr:51921,camptocamp,m,Beichpass — Traversée Oberaletschhütte >> Lötschental,46.40902,7.91811,nombre en la fuente: «Beichpass Traversata Oberaletsch - Lotschental»
+blanco,True,c2c,r51925,c2cr:51925,camptocamp,m,Hubelhorn — Traversée Räterischenboden → Gaulihutte,46.59947,8.25131,nombre en la fuente: «Hubelhorn Traversata Raterischenbodensee > Hubelhorn > Gaulihutte»
+blanco,True,c2c,r51945,c2cr:51945,camptocamp,m,Pointe des Buffettes — Versant N par le Glacier des Roches - depuis le Pont de la Neige,45.40655,7.02762,nombre en la fuente: «Pointe des Buffettes Via Normale»
+blanco,True,c2c,r51948,c2cr:51948,camptocamp,m,Ludwigshöhe — Versant S (voie normale),45.91667,7.86354,nombre en la fuente: «Ludwigshöhe Da Punta Indren»
+blanco,True,c2c,r51988,c2cr:51988,camptocamp,m,Pic de Coma d'Or / Coume d'Or — Tour anti-horaire du Puig Pedros par les Bésines,42.5873,1.86059,nombre en la fuente: «Pic de la Coma d'Or Volta antihorària del Puigpedrós de Lanós per les Vésines»
+blanco,True,c2c,r521730,c2cr:521730,camptocamp,m,Mont Herban — Par le Versant NE,45.59439,7.31828,nombre en la fuente: «Monte Herban da Cretaz per il versante NE»
+blanco,True,c2c,r52308,c2cr:52308,camptocamp,m,Chaiserstuel — Bannalp round tour (aka Bannalp Rundtour),46.8844,8.46299,nombre en la fuente: «Chaiserstuel Traversata da Bannalp per la Isenthal con rientro per il Sinsgäuer Schonegg»
+blanco,True,c2c,r524050,c2cr:524050,camptocamp,m,"Mittaghorn (Lauterbrunnen) — Depuis Fafleralp, en boucle sur le Anengletscher",46.46275,7.90228,nombre en la fuente: «Mittaghorn (Lauterbrunnen) Per l'Anungletscher»
+blanco,True,c2c,r52480,c2cr:52480,camptocamp,m,Pic des Sept Hommes — Depuis les Mariailles,42.49751,2.41429,nombre en la fuente: «Pic dels Set Homes des de Merialles»
+blanco,True,c2c,r52528,c2cr:52528,camptocamp,m,Puig Dels Tres Vents — par la Coume Mitjane,42.5,2.42391,nombre en la fuente: «Puig dels Tres Vents o de Tretzevents per la Coma Mitjana»
+blanco,True,c2c,r52612,c2cr:52612,camptocamp,m,Puig Pedros — Couloir NW,42.57811,1.83933,nombre en la fuente: «Puigpedrós de Lanós Corredor NW»
+blanco,True,c2c,r52884,c2cr:52884,camptocamp,m,Albaron — Par le Glacier du Colerin (voie normale depuis Avèrole),45.31026,7.08885,nombre en la fuente: «Albaron di Savoia Da Averole per il Ghiacciaio di Collerin»
+blanco,True,c2c,r52969,c2cr:52969,camptocamp,m,Aletschhorn — Traversée Oberaletsch → Mittelaletsch,46.42957,7.99178,nombre en la fuente: «Aletschhorn Traversata dal Oberaletschhutten al Mittelaletschbivak»
+blanco,True,c2c,r52986,c2cr:52986,camptocamp,m,Bec de Giasson — Par le vallon d'Invergnan,45.55549,7.05885,nombre en la fuente: «Becca di Giasson Per il ghiacciaio di Giasson»
+blanco,True,c2c,r53041,c2cr:53041,camptocamp,m,Blinnenhorn — Du col du Nufenen,46.45252,8.34937,nombre en la fuente: «Corno Cieco Dal passo Nufenen»
+blanco,True,c2c,r53044,c2cr:53044,camptocamp,m,Pointe N de Bézin — Par le Glacier de la Jave,45.38641,7.00874,nombre en la fuente: «Pointe N de Bézin Dalla strada del Col d'Iseran»
+blanco,True,c2c,r53051,c2cr:53051,camptocamp,m,"Croda Rossa di Anterselva / Rote Wand — Combe NE - ""Montalalm""",46.8655,12.20307,nombre en la fuente: «Croda Rossa di Anterselva Per la Hintermontal»
+blanco,True,c2c,r53094,c2cr:53094,camptocamp,m,Spitzhorli — Versant E depuis le col du Simplon,46.24933,7.9967,nombre en la fuente: «Spitzhorli dal Passo del Sempione»
+blanco,True,c2c,r53151,c2cr:53151,camptocamp,m,Col de Malatra — Par la combe de Malatra - Depuis Planpincieux,45.83699,7.07823,nombre en la fuente: «colle Malatrà  vallone di Malatrà > colle Malatrà > Tête Entre deux Sauts > vallone d'Armina»
+blanco,True,c2c,r53216,c2cr:53216,camptocamp,m,Mäderhorn — Versant W - depuis Schallbett,46.25381,8.0479,nombre en la fuente: «Mäderhorn Versante W - da Schalbett»
+blanco,True,c2c,r53312,c2cr:53312,camptocamp,m,Jalovec — Couloir NE,46.4258,13.69094,nombre en la fuente: «Jalovec Ozebnik»
+blanco,True,c2c,r53374,c2cr:53374,camptocamp,m,Torrenthorn — Traversée Loèche-les-Bains >> Torrenthorn >> Lötschental,46.38467,7.68857,nombre en la fuente: «Torrenthorn Traversata Leukerbad-Lotschental concatenando il Torrenthorn m 2998»
+blanco,True,c2c,r53400,c2cr:53400,camptocamp,m,Pyramide Vincent — de staffal,45.88904,7.84126,nombre en la fuente: «Piramide Vincent Da Stafal»
+blanco,True,c2c,r53491,c2cr:53491,camptocamp,m,Brunnistock — Dalla Rugghubelhütte con discesa nella Isenthal,46.86522,8.51216,nombre en la fuente: «Brunnistock Von der Rugghubelhütte >> Abfahrt nach St. Jakbob (Isenthal)»
+blanco,True,c2c,r53543,c2cr:53543,camptocamp,m,Bec de Nona — Par le vallon de Comboé,45.68641,7.33828,nombre en la fuente: «Becca di Nona Da Pila»
+blanco,True,c2c,r535461,c2cr:535461,camptocamp,m,Petit Combin — par la facette NW et l'arête NE (arête des Follats),46.00719,7.27095,nombre en la fuente: «Petit Combin per la Parete N e la cresta NE delle Follats»
+blanco,True,c2c,r53647,c2cr:53647,camptocamp,m,Fletschhorn — Face N,46.17028,7.99982,nombre en la fuente: «Fletschhorn Parete N - Via dei Viennesi»
+blanco,True,c2c,r53655,c2cr:53655,camptocamp,m,Pointe Marcel Kurz — Par le Vallon d'Oren,45.95485,7.52306,nombre en la fuente: «Pointe Marcel Kurz Dalla diga di Place Moulin»
+blanco,True,c2c,r53690,c2cr:53690,camptocamp,m,Vorder Galmihorn — Traversée Finsteraarhornhütten → Reckingen,46.50546,8.17722,"nombre en la fuente: «Vorder Galmihorn Von der Finsteraarhornhütte, nach Reckingen»"
+blanco,True,c2c,r53774,c2cr:53774,camptocamp,m,Aiguille du Tour — Sommet S par le Col Supérieur du Tour (voie normale),45.99338,7.0128,nombre en la fuente: «Aiguille du Tour S summit via Col Sup du Tour (from the Albert 1er hut)»
+blanco,True,c2c,r53775,c2cr:53775,camptocamp,m,Pointe Isabelle — Par le glacier des Courtes (voie normale du bassin du Talèfre),45.91806,7.01033,nombre en la fuente: «Punta Isabella Normal route (WNW spur)»
+blanco,True,c2c,r53795,c2cr:53795,camptocamp,m,Petite Ciamarella — Voie de gauche,45.35954,7.10941,nombre en la fuente: «Petite Ciamarella Linke Route»
+blanco,True,c2c,r53813,c2cr:53813,camptocamp,m,Les Rouies — Versant S (voie normale),44.86567,6.26996,nombre en la fuente: «Les Rouies Voie Normal du Pigeonnier»
+blanco,True,c2c,r53816,c2cr:53816,camptocamp,m,Breithorn W — Versant S (voie normale),45.93161,7.73918,nombre en la fuente: «Breithorn W Normal route from Klein Matterhorn»
+blanco,True,c2c,r53835,c2cr:53835,camptocamp,m,Grand Paradis — Par le Glacier du Grand Paradis (voie normale),45.51659,7.2686,nombre en la fuente: «Grand Paradis By the Glacier du Grand Paradis (normal route)»
+blanco,True,c2c,r54080,c2cr:54080,camptocamp,m,Mont Pourri — Versant W par le Glacier du Grand Col et le Col des Roches,45.548,6.86341,nombre en la fuente: «Mont Pourri Via normale dal lago Marlou»
+blanco,True,c2c,r54082,c2cr:54082,camptocamp,m,Les Courtes — Voie normale et traversée,45.9278,7.00238,nombre en la fuente: «Les Courtes Normal route and traverse»
+blanco,True,c2c,r54094,c2cr:54094,camptocamp,m,Pic de l'Étendard — Versant NE (voie normale - à pied),45.19383,6.17348,nombre en la fuente: «Pic de l'Étendard Vessant NE (via normal - a peu)»
+blanco,True,c2c,r54231,c2cr:54231,camptocamp,m,Mont Mars — Par la crête de Carisé,45.63061,7.92023,nombre en la fuente: «Monte Mars Cresta dei Carisey»
+blanco,True,c2c,r54299,c2cr:54299,camptocamp,m,Les Courtes — Voie des Suisses,45.93277,7.0041,nombre en la fuente: «Les Courtes Schweizer-Route»
+blanco,True,c2c,r54321,c2cr:54321,camptocamp,m,Les Courtes — Voie des Autrichiens,45.93295,7.00463,nombre en la fuente: «Les Courtes Österreicher-Route»
+blanco,True,c2c,r54495,c2cr:54495,camptocamp,m,Allalinhorn — Par Taschhütte et le Feechopf,46.05191,7.84529,nombre en la fuente: «Allalinhorn Normalweg»
+blanco,True,c2c,r54543,c2cr:54543,camptocamp,m,Castor — Par le Schwärzegletscher,45.95578,7.73745,nombre en la fuente: «Castore Parete W dalla Monte Rosa Hütte per lo Schwärzegletscher»
+blanco,True,c2c,r54586,c2cr:54586,camptocamp,m,Täschhorn — Arête S (voie normale),46.07537,7.86484,nombre en la fuente: «Täschhorn Cresta S»
+blanco,True,c2c,r54612,c2cr:54612,camptocamp,m,"Nadelhorn — Arête NE via l'Ulrichshorn, depuis la Cabane Bordier",46.13544,7.85542,"nombre en la fuente: «Nadelhorn NE-Grat via Ulrichshorn, von der Bordierhütte»"
+blanco,True,c2c,r55035,c2cr:55035,camptocamp,m,Pic de Neige Cordier — Arête SW (Voie Normale),44.95539,6.38746,nombre en la fuente: «Pic de Neige Cordier Standard-Route»
+blanco,True,c2c,r55196,c2cr:55196,camptocamp,m,Castor — Versant NW (voie normale du Zwillingsjoch),45.92237,7.7894,nombre en la fuente: «Castor NW aurpegia- bide normala Ayas-etik»
+blanco,True,c2c,r55241,c2cr:55241,camptocamp,m,Nadelhorn — Arête NE depuis la Mischabelhütte (voie normale),46.11027,7.89544,"nombre en la fuente: «Nadelhorn Cresta NE, via normale dalla Mischabel hutte»"
+blanco,True,c2c,r55346,c2cr:55346,camptocamp,m,Combin de Grafeneire — Versant NW (voie normale),45.99015,7.30244,nombre en la fuente: «Combin de Grafeneire NW side (normal Route)»
+blanco,True,c2c,r55637,c2cr:55637,camptocamp,m,Cascades de Montremont,45.8519,6.27613,nombre en la fuente: «Cascade de Montremont»
+blanco,True,c2c,r55789,c2cr:55789,camptocamp,m,Spazzacaldeira — Arête NE + Dente + Fiamma,46.33966,9.6401,nombre en la fuente: «Pizzo Spazzacaldera  Cresta NE  (Via Normale) e Dente»
+blanco,True,c2c,r55939,c2cr:55939,camptocamp,m,Nesthorn — Arête W depuis la Baltschiederklause,46.379,7.89814,nombre en la fuente: «Nesthorn Cresta W»
+blanco,True,c2c,r56031,c2cr:56031,camptocamp,m,Castor — Arête SE (voie normale du Felikjoch),45.9168,7.80173,nombre en la fuente: «Castor SE ridge (Normal route from Felikjoch)»
+blanco,True,c2c,r56034,c2cr:56034,camptocamp,m,Grand Paradis — Arête E du Roc par le Col de l'Abeille,45.51651,7.27219,nombre en la fuente: «Gran Paradiso Cresta E del Roc per il Ghiacciaio della Tribalazione»
+blanco,True,c2c,r56776,c2cr:56776,camptocamp,m,Dammazwillinge — Pilier SW,46.60812,8.45216,nombre en la fuente: «Dammazwillinge Pilastro SW  -  via Arigoni Geier»
+blanco,True,c2c,r56909,c2cr:56909,camptocamp,m,Grivola - Pointe Rousse — par le vallon de Pousset,45.59359,7.30213,nombre en la fuente: «Grivola - Punta Rossa Dal Bivacco Gratton»
+blanco,True,c2c,r57364,c2cr:57364,camptocamp,m,Les Droites — Couloir Lagarde direct,45.93403,6.99733,nombre en la fuente: «Les Droites Kuloar Lagarde direkt»
+blanco,True,c2c,r57831,c2cr:57831,camptocamp,m,Grand Paradis — Petite Face N - Arête N,45.52126,7.26595,nombre en la fuente: «Gran Paradiso Piccola parete N - Cresta N»
+blanco,True,c2c,r583845,c2cr:583845,camptocamp,m,Travnik — Aschenbrenner - Variante Debeljak,46.43035,13.71259,nombre en la fuente: «Travnik Debeljakova Varianta»
+blanco,True,c2c,r584371,c2cr:584371,camptocamp,m,Kamniško sedlo — depuis Kamniška Bistrica,46.34279,14.59619,nombre en la fuente: «Kamniško sedlo iz Kamniške Bistrice»
+blanco,True,c2c,r593635,c2cr:593635,camptocamp,m,Lognan — La Trapette,45.97128,6.93036,nombre en la fuente: «Lognan La Trappette»
+blanco,True,c2c,r595219,c2cr:595219,camptocamp,m,Bächlitalhütte SAC — Du Räterichsbodensee,46.58775,8.30607,nombre en la fuente: «Bächlitalhütte SAC Dalla diga di Raetireschbodensee»
+blanco,True,c2c,r597518,c2cr:597518,camptocamp,m,Pizzo Scalino — Via normale dalla Val Malenco (per la Vedretta di Pizzo Scalino),46.29907,9.94801,nombre en la fuente: «Pizzo Scalino Über die NW-Flanke»
+blanco,True,c2c,r603457,c2cr:603457,camptocamp,m,Straffulgrat (sommet E) — Arête S depuis l'ancien Hospice,46.24889,8.01334,nombre en la fuente: «Straffulgrat (Cima E) dorsale sud dall'Ospizio vecchio»
+blanco,True,c2c,r605752,c2cr:605752,camptocamp,m,"Stockberg — Face S, par le Risipass",47.22345,9.24608,nombre en la fuente: «Stockberg da Berhalden-Luttertannen per il Risipass»
+blanco,True,c2c,r613440,c2cr:613440,camptocamp,m,Riedchopf — Traversée S-N de l'Alpeltitälli vers Partnun,46.97434,9.8531,nombre en la fuente: «Riedchopf Traverse über Alpeltitälli nach Partnun»
+blanco,True,c2c,r617957,c2cr:617957,camptocamp,m,Forcella Mosè — dal rifugio Corsi,46.42512,13.49544,nombre en la fuente: «Škrbina Zadnje Špranje (Mojzes) s koče Corsi»
+blanco,True,c2c,r620275,c2cr:620275,camptocamp,m,Pointe Helbronner — Vallée Blanche depuis Helbronner,45.85812,6.92688,nombre en la fuente: «Punta Helbronner Discesa a Chamonix per la Vallèe Blanche»
+blanco,True,c2c,r621299,c2cr:621299,camptocamp,m,Grand Rossa — Col ou sommet par Giasset - Dondena,45.63462,7.55717,nombre en la fuente: «Gran Rossa da Champorcher»
+blanco,True,c2c,r623343,c2cr:623343,camptocamp,m,Col Saint Marcel / Coronas — Par le Vallon de Saint Marcel,45.67804,7.45088,nombre en la fuente: «Colle di Saint Marcel dal vallone di Saint Marcel»
+blanco,True,c2c,r628208,c2cr:628208,camptocamp,m,Cima Madriccio / Madritschspitze — versant S,46.49163,10.62915,nombre en la fuente: «Cima Madriccio per la Valle del Pozzo»
+blanco,True,c2c,r670447,c2cr:670447,camptocamp,m,Kandersteg - Oeschinensee — tour du lac par la vire de l'Untere Fründschnuer,46.49083,7.731,nombre en la fuente: «Kandersteg - Oeschinensee Around Oeschinensee»
+blanco,True,c2c,r672401,c2cr:672401,camptocamp,m,Kanin / Monte Canin — par le Picco di Carnizza,46.37158,13.42523,nombre en la fuente: «Visoki Kanin čez Vrh Krnice»
+blanco,True,c2c,r679331,c2cr:679331,camptocamp,m,Triglavski dom (Kredarica) — Voie normale hivernale (vallée Krma),46.36586,13.87618,nombre en la fuente: «Triglavski dom (Kredarica) Winter standard ascent (Krma valley)»
+blanco,True,c2c,r689311,c2cr:689311,camptocamp,m,Cima del Vallone — Pilier N (Krobath - Metzger),46.42933,13.51034,nombre en la fuente: «Trbiška Krniška špica Severni raz (Krobath - Metzger)»
+blanco,True,c2c,r690551,c2cr:690551,camptocamp,m,Vetta Bella — Cheminée S,46.43026,13.52698,nombre en la fuente: «Lepa glava Južni kamin»
+blanco,True,c2c,r691445,c2cr:691445,camptocamp,m,Cima delle Cenge — Goulet SW,46.42963,13.53371,nombre en la fuente: «Visoka polica JZ grapa»
+blanco,True,c2c,r691615,c2cr:691615,camptocamp,m,Cima delle Cenge — Desna direttissima,46.42939,13.53404,nombre en la fuente: «Visoka polica Desna direttissima»
+blanco,True,c2c,r701752,c2cr:701752,camptocamp,m,Mlačca — Glace en moulinette,46.45285,13.93579,nombre en la fuente: «Mlačca Top rope Ice»
+blanco,True,c2c,r705314,c2cr:705314,camptocamp,m,Hochstuhl / Stol — depuis Valvasorjev dom,46.42841,14.1625,nombre en la fuente: «Stol od Valvasorjevega doma»
+blanco,True,c2c,r720064,c2cr:720064,camptocamp,m,Cabane Tschierva CAS — depuis Pontresina,46.44429,9.87399,nombre en la fuente: «Chamanna Tschierva SAC Da Pontresina»
+blanco,True,c2c,r724883,c2cr:724883,camptocamp,m,Mont Saron — Versant S,45.8341,7.26275,nombre en la fuente: «Mont Saron  da Villa di Allein»
+blanco,True,c2c,r729053,c2cr:729053,camptocamp,m,Refuge du Théodule — De Zermatt,45.9843,7.72818,nombre en la fuente: «Rifugio Teodulo Da Zermatt»
+blanco,True,c2c,r729101,c2cr:729101,camptocamp,m,Refuge Mario Bezzi — Accès hivernal depuis le Valgrisenche,45.58538,7.03041,nombre en la fuente: «Rifugio Mario Bezzi da Valgrisenche per Useleres»
+blanco,True,c2c,r738113,c2cr:738113,camptocamp,m,Tête du Gavio — Par le versant NE,45.59265,7.29718,nombre en la fuente: «Testa del Gavio per il versante NE»
+blanco,True,c2c,r749617,c2cr:749617,camptocamp,m,Circuit Miserin → Bantse par le Bec Cotasse et la Pointe du Lac Gelé,45.59125,7.51427,"nombre en la fuente: «per il rif. Miserin, con risalita alla Punta dell'Asgelas e discesa dal vallone dei Banchi»"
+blanco,True,c2c,r751236,c2cr:751236,camptocamp,m,Col des Courtes — Couloir NE,45.9213,7.01701,nombre en la fuente: «Col des Courtes SV grapa»
+blanco,True,c2c,r751285,c2cr:751285,camptocamp,m,Col des Droites — Face N,45.93456,6.99855,nombre en la fuente: «Col des Droites S stena»
+blanco,True,c2c,r787049,c2cr:787049,camptocamp,m,Pelc nad Klonicami — Arête (W) NW,46.40595,13.67039,nombre en la fuente: «Pelc nad Klonicami (Z) SZ greben»
+blanco,True,c2c,r794607,c2cr:794607,camptocamp,m,Grande Mèsule / Großer Möseler — Versant S (été),46.95724,11.80874,nombre en la fuente: «Grande Mèsule Versante S dal lago di Neves»
+blanco,True,c2c,r800203,c2cr:800203,camptocamp,m,Triglav — Voie normale hivernale (arête E),46.37693,13.84483,nombre en la fuente: «Triglav Winter Normalweg (Ost Grat)»
+blanco,True,c2c,r826751,c2cr:826751,camptocamp,m,Straffulgrat (Sommet W) — depuis  Niederdalp,46.23682,8.00236,nombre en la fuente: «Straffelgrat (Cima W) Da  Niederdalp»
+blanco,True,c2c,r874983,c2cr:874983,camptocamp,m,Cime de la Valletta de Bardoney — Versant N par le Vallon d'Urtier,45.58311,7.41744,nombre en la fuente: «Cima della Valetta di Bardoney Cima Valletta di Bardoney : da Lillaz»
+blanco,True,c2c,r876923,c2cr:876923,camptocamp,m,Bec de Montandayné — Par le col Bonney,45.53287,7.27114,nombre en la fuente: «Becca di Montandayné da Pravieux per il Col Bonney»
+blanco,True,c2c,r885748,c2cr:885748,camptocamp,m,Penne Blanche — Par le vallon de Grauson,45.62071,7.42475,nombre en la fuente: «Penna Bianca Per il vallone del Grauson»
+blanco,True,c2c,r915105,c2cr:915105,camptocamp,m,Monte Granero — Versant W (voie normale) depuis le refuge Granero,44.71708,7.07183,nombre en la fuente: «Monte Granero Versante W (via normale) dal rifugio Granero»
+blanco,True,c2c,r969276,c2cr:969276,camptocamp,m,Mont Fallère — Versant N,45.78404,7.20469,nombre en la fuente: «Mont Fallère Mont Fallere : versante nord»
+blanco,True,c2c,r983071,c2cr:983071,camptocamp,m,Pointe du Lac Gelé — Par le Mont Rascias,45.58027,7.51714,nombre en la fuente: «Punta dell'Asgelas da Grand Mont Blanc (o Dondena)»
+blanco,True,c2c,r56155,esc:n12985245395,escalada,e,Zona de escalada sin nombre,45.40793,6.70297,nombre en la fuente: «La Pierre à Crêpa La Fée du Logis»

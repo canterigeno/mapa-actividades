@@ -1,0 +1,780 @@
+nivel,nueva,fuente,referencia,id,capa,tipo,nombre,lat,lon,incidencia
+rojo,True,osm,n7873502155,C-OSM-3618,espana,c,Abrigo de los Aljibes,40.75798,-3.83052,acceso no
+rojo,True,osm,n7598934031,C-OSM-4012,espana,c,Sima de las Palomas,40.18104,-2.0332,acceso no
+rojo,True,osm,n301218718,C-OSM-4307,espana,c,Cova de Sant Martí,39.82407,3.10322,acceso no
+rojo,True,osm,n10894549600,C-OSM-5478,espana,c,Cueva Las Tarayuelas,27.95365,-15.45738,acceso private
+rojo,True,osm,n10894549599,C-OSM-5479,espana,c,Cueva Barranquillo de Martin Mayor,27.95053,-15.44347,acceso private
+rojo,True,osm,w381513068,F-OSMR-004,espana,f,Via Ferrata de Obarra,42.40033,0.59632,acceso no
+rojo,True,osm,n10117380418,P-OSM-0510,espana,p,Área de Autocaravanas Natur Playa Muchavista,38.3921,-0.41321,no existe en OSM (borrado o fusionado)
+rojo,True,osm,w287047287,P-OSM-1531,espana,p,Camping (sin nombre en OSM),41.51186,1.70291,acceso private
+rojo,True,osm,w966487517,P-OSM-2389,espana,p,Terreny d'acampada el Sotet,41.4558,0.35718,acceso private
+rojo,True,osm,w966487520,P-OSM-2392,espana,p,Terreny d'acampada Els Ametllers,41.55214,1.89884,acceso private
+rojo,True,osm,w966487522,P-OSM-2394,espana,p,Terreny d'acampada Can Maura,41.52432,2.30951,acceso private
+rojo,True,osm,w966487529,P-OSM-2400,espana,p,Terreny d'acampada Ballsau,41.96575,2.40282,acceso private
+rojo,True,osm,w966547205,P-OSM-2403,espana,p,Terreny d'acampada El Serrat,42.0786,2.30435,acceso private
+rojo,True,osm,w966547207,P-OSM-2405,espana,p,Terreny d'acampada Llombregueres de Baix,42.09112,2.3482,acceso private
+rojo,True,osm,w966724547,P-OSM-2414,espana,p,Terreny d'acampada La Sort,42.20854,1.69831,acceso private
+rojo,True,osm,w966724551,P-OSM-2417,espana,p,Terreny d'acampada La Caseta,42.2055,1.69808,acceso private
+rojo,True,osm,w966724558,P-OSM-2420,espana,p,Terreny d'acampada Coll de Vilamajor,42.20727,1.80592,acceso private
+rojo,True,osm,w967802377,P-OSM-2426,espana,p,Terreny d'acampada La Roca del Secut,42.30936,2.17492,acceso private
+rojo,True,osm,w967802380,P-OSM-2429,espana,p,Terreny d'acampada Furriols,42.35368,2.15895,acceso private
+rojo,True,osm,w967802382,P-OSM-2431,espana,p,Terreny d'acampada El Cai,42.18585,2.37918,acceso private
+rojo,True,osm,w967902399,P-OSM-2442,espana,p,Terreny d'acampada El Cor de la Llacuna,42.34793,2.93841,acceso private
+rojo,True,osm,w967902400,P-OSM-2443,espana,p,Terreny d'acampada Mas Tres Puig de Dalt,42.37646,3.03517,acceso private
+rojo,True,osm,w967902402,P-OSM-2445,espana,p,Terreny d'acampada La Pineda de Mas Tres Puig,42.37458,3.03409,acceso private
+rojo,True,osm,w1207030991,P-OSM-2713,espana,p,Campamento Nuestra Señora de las Cumbres,42.64983,0.14182,acceso private
+rojo,True,osm,w1252070937,P-OSM-2798,espana,p,Club Guadalete,36.58317,-6.20622,acceso private
+rojo,True,osm,r13039526,P-OSM-3336,espana,p,Terreny d'acampada La Triassa de Bechdejú,41.96759,2.61438,acceso private
+rojo,True,osm,r14143989,P-OSM-3355,espana,p,Terreny d'acampada Camp dels Cireres,42.24324,1.74512,acceso private
+rojo,True,osm,w447191532,R-OSM-0147,espana,r,Refugio de Arroyo Berruga,37.224956,-2.588041,acceso no
+rojo,True,osm,n10679394701,R-OSM-0285,espana,r,Refugio de cazadores,42.099174,-3.177559,acceso private
+rojo,True,osm,w1112862848,R-OSM-0658,espana,r,Casa del Guarda,41.404448,-5.502455,acceso private
+rojo,True,osm,w373566265,R-OSM-1656,espana,r,Cabaña de los Pardines,42.608435,0.430661,cerrado
+rojo,True,osm,n10800296287,esc:n10800296287,escalada,e,Roche du Cerf,47.78018,6.8341,acceso no
+rojo,True,osm,r21355784,esc:r21355784,escalada,e,Steinbruch Möhren,48.9272,10.874,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,r8894356,esc:r8894356,escalada,e,Zona de escalada sin nombre,44.48966,6.81081,acceso no
+rojo,True,osm,w1588157031,esc:w1588157031,escalada,e,Le Chaffour,50.4959,5.7929,acceso private; cerrado
+rojo,True,osm,w159973678,esc:w159973678,escalada,e,Louhos,60.90018,26.64658,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,w167863551,esc:w167863551,escalada,e,Steinbruch am Steigknückel,49.95758,9.2585,en desuso/abandonado (etiquetas OSM); cerrado
+rojo,True,osm,w218213341,esc:w218213341,escalada,e,Gaudlitzberg,51.4359,12.79191,acceso private
+rojo,True,osm,w255039235,esc:w255039235,escalada,e,Klettergarten Cunnersdorf,50.95945,13.96707,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,w25863729,esc:w25863729,escalada,e,Pex Hill Quarry,53.39278,-2.7518,cerrado
+rojo,True,osm,w438301506,esc:w438301506,escalada,e,Hintere Südwand,47.73347,11.44805,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,w683692139,esc:w683692139,escalada,e,Brumleytal,52.25556,7.67893,acceso private
+rojo,True,osm,w686485908,esc:w686485908,escalada,e,Zona de escalada sin nombre,50.5707,5.80112,acceso private
+rojo,True,osm,w930392901,esc:w930392901,escalada,e,Klettergarten Nofels: Kinderbereich,47.25186,9.57901,acceso no
+rojo,True,osm,n10016960824,eu:n10016960824,fuera,c,Pach-lowe mines,50.77613,5.63948,cerrado
+rojo,True,osm,n10034229931,eu:n10034229931,fuera,c,L'œil de la galerie,48.67001,6.13708,acceso private
+rojo,True,osm,n10098574811,eu:n10098574811,fuera,c,Felsenhöhle,49.77823,6.71242,acceso no
+rojo,True,osm,n10098611975,eu:n10098611975,fuera,c,Tropfsteinhöhlen der Albach,49.97554,6.56601,acceso no
+rojo,True,osm,n10303260511,eu:n10303260511,fuera,c,Ľudská priepasť,48.628,20.41182,acceso no
+rojo,True,osm,n10303260513,eu:n10303260513,fuera,c,Gravitačná jaskyňa,48.62637,20.40363,acceso no
+rojo,True,osm,n10572617800,eu:n10572617800,fuera,c,Geissloch,49.83,11.2344,acceso no
+rojo,True,osm,n1068078871,eu:n1068078871,fuera,c,Spielhöhle,47.93386,16.16541,acceso private
+rojo,True,osm,n10750261547,eu:n10750261547,fuera,c,Märchenhöhle,47.56101,14.92401,acceso no
+rojo,True,osm,n10768008515,eu:n10768008515,fuera,k,Domaine de Mormal,50.2393,3.70463,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n10797755012,eu:n10797755012,fuera,c,Prízemná jaskyňa,48.65104,20.79158,acceso no
+rojo,True,osm,n10827621255,eu:n10827621255,fuera,c,Suchá diera,48.65105,20.7915,acceso no
+rojo,True,osm,n11054426262,eu:n11054426262,fuera,c,Horný starec,48.64083,20.84242,acceso no
+rojo,True,osm,n11057262039,eu:n11057262039,fuera,k,,49.07876,15.25381,acceso private
+rojo,True,osm,n11169140797,eu:n11169140797,fuera,w,,43.12388,11.59174,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n11183307065,eu:n11183307065,fuera,w,,44.68602,8.70562,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n11343931268,eu:n11343931268,fuera,c,Náhodná jaskyňa,48.64462,20.85126,acceso no
+rojo,True,osm,n11343937770,eu:n11343937770,fuera,c,Podkrovná jaskyňa,48.64414,20.85045,acceso no
+rojo,True,osm,n11638806104,eu:n11638806104,fuera,c,Sokolia priepasť,48.62312,20.83667,acceso no
+rojo,True,osm,n11638806106,eu:n11638806106,fuera,c,Jaskyňa pod valom,48.62821,20.83395,acceso no
+rojo,True,osm,n11663854633,eu:n11663854633,fuera,v,,43.63567,-1.44674,acceso no
+rojo,True,osm,n11682767097,eu:n11682767097,fuera,c,Grutta De Margiani Ghiani K0681,39.84842,9.26404,acceso private
+rojo,True,osm,n11690115832,eu:n11690115832,fuera,c,Pri salaši 4,48.57156,20.71292,acceso no
+rojo,True,osm,n11922573760,eu:n11922573760,fuera,a,Aire Domaine du Vivier - Monthou-sur-Bievre,47.47328,1.28971,acceso private
+rojo,True,osm,n12095122816,eu:n12095122816,fuera,v,,45.57859,10.55474,acceso private
+rojo,True,osm,n12097512397,eu:n12097512397,fuera,w,,39.48289,-84.06634,cerrado
+rojo,True,osm,n1219367462,eu:n1219367462,fuera,k,Mullin-y-Carty,54.11106,-4.64357,acceso private
+rojo,True,osm,n12451478627,eu:n12451478627,fuera,c,Slepúchova priepasť,48.56227,20.65975,acceso no
+rojo,True,osm,n12451478644,eu:n12451478644,fuera,c,Malá Jablonia vyvieračka,48.55964,20.6368,acceso no
+rojo,True,osm,n12476289827,eu:n12476289827,fuera,c,Rútená 1,48.57983,20.70733,acceso no
+rojo,True,osm,n12484342431,eu:n12484342431,fuera,k,Drummer's Lodge,50.35854,-4.79287,acceso private
+rojo,True,osm,n12736170902,eu:n12736170902,fuera,c,Béla-barlang,46.88696,17.44237,acceso private
+rojo,True,osm,n12736612061,eu:n12736612061,fuera,c,Zsófiapusztai-víznyelőbarlang,47.07284,17.67387,acceso private
+rojo,True,osm,n12738826074,eu:n12738826074,fuera,c,Róka-nyelő-barlang,46.8096,17.35436,acceso no
+rojo,True,osm,n12738826076,eu:n12738826076,fuera,c,Szúnyogos-nyelő barlangja,46.81196,17.35556,acceso no
+rojo,True,osm,n12738885309,eu:n12738885309,fuera,c,Kisbükkös-völgyi-barlang,46.85283,17.23603,acceso no
+rojo,True,osm,n12752509561,eu:n12752509561,fuera,c,Bodzás-nyelő,47.70829,18.85945,acceso no
+rojo,True,osm,n12752558448,eu:n12752558448,fuera,c,Szurdok-völgyi 3. sz. víznyelő,47.68591,18.91,acceso no
+rojo,True,osm,n12756703644,eu:n12756703644,fuera,c,Lehelős-lyuk,47.54299,18.99135,acceso private
+rojo,True,osm,n12756730141,eu:n12756730141,fuera,c,Ferenc 4. sz. barlang,47.52641,19.01743,acceso private
+rojo,True,osm,n12762880010,eu:n12762880010,fuera,c,Döbbenet-barlang,47.63404,18.42838,acceso private
+rojo,True,osm,n12762880012,eu:n12762880012,fuera,c,Öreg-Kovács-hegyi 22. sz. víznyelő barlangja,47.6339,18.42373,acceso no
+rojo,True,osm,n12762880019,eu:n12762880019,fuera,c,Likas-kői-barlang,47.66581,18.54679,acceso no
+rojo,True,osm,n12762880027,eu:n12762880027,fuera,c,Laktanya melletti nagytöbör barlangja,47.6791,18.4893,acceso private
+rojo,True,osm,n12762908862,eu:n12762908862,fuera,c,Melegesi-sziklahasadék,47.37607,18.38116,acceso no
+rojo,True,osm,n12762938950,eu:n12762938950,fuera,c,Gödrösi Explóziós-barlang,46.92302,17.86998,acceso private
+rojo,True,osm,n12766171125,eu:n12766171125,fuera,c,Felső-forrási-hasadékbarlang,48.12232,20.61227,acceso private
+rojo,True,osm,n12766171127,eu:n12766171127,fuera,c,Őz-tebri 2.sz. barlang,48.12773,20.60858,acceso no
+rojo,True,osm,n12772908496,eu:n12772908496,fuera,w,,49.20812,-122.90498,cerrado
+rojo,True,osm,n1278188218,eu:n1278188218,fuera,c,Arzgrube,47.40933,16.43322,acceso no
+rojo,True,osm,n1309307439,eu:n1309307439,fuera,c,Erlenhöhle,51.29554,7.26208,acceso no
+rojo,True,osm,n13453266573,eu:n13453266573,fuera,l,,67.02568,27.28007,acceso private
+rojo,True,osm,n13540969357,eu:n13540969357,fuera,w,,37.50707,15.10183,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n13541007333,eu:n13541007333,fuera,w,,37.50654,15.10077,en desuso/abandonado (etiquetas OSM); cerrado
+rojo,True,osm,n13772977930,eu:n13772977930,fuera,v,,43.07712,-70.93511,acceso private
+rojo,True,osm,n13791416477,eu:n13791416477,fuera,c,Limonitová jaskyňa,48.62714,20.83322,acceso no
+rojo,True,osm,n13791416480,eu:n13791416480,fuera,c,Nad bariérou,48.62964,20.83294,acceso no
+rojo,True,osm,n13982541247,eu:n13982541247,fuera,w,,37.6954,15.10652,en desuso/abandonado (etiquetas OSM); cerrado
+rojo,True,osm,n13989429134,eu:n13989429134,fuera,k,Skautské tábořiště Na Dědku,49.56607,13.80341,acceso private
+rojo,True,osm,n14108154954,eu:n14108154954,fuera,k,Wildberry Glamping & Cycling,48.56351,-0.24588,acceso private
+rojo,True,osm,n1633064541,eu:n1633064541,fuera,c,Hirlatzhöhle,47.54498,13.63095,acceso no
+rojo,True,osm,n1643343317,eu:n1643343317,fuera,l,Milleniumstugan,63.32203,18.58476,acceso private
+rojo,True,osm,n1657900209,eu:n1657900209,fuera,c,Malá Ľadnica,48.52578,20.46672,acceso no
+rojo,True,osm,n1675080175,eu:n1675080175,fuera,c,Caverna del Col de le Palse,46.06955,12.46627,acceso no
+rojo,True,osm,n1888984429,eu:n1888984429,fuera,a,,60.33504,15.54424,acceso private
+rojo,True,osm,n1917323213,eu:n1917323213,fuera,c,Height Cave,54.07732,-2.05603,acceso private
+rojo,True,osm,n2240025885,eu:n2240025885,fuera,v,,51.07391,7.56391,acceso private
+rojo,True,osm,n2278465777,eu:n2278465777,fuera,l,Capitelle de Verdier dite de Jeff,43.83279,4.16445,acceso private
+rojo,True,osm,n2293083104,eu:n2293083104,fuera,l,Cabane des Bouscatiers,43.84085,4.1745,acceso private
+rojo,True,osm,n2293083106,eu:n2293083106,fuera,l,Capitelle DFCI Pic Méjean,43.8335,4.17765,acceso private
+rojo,True,osm,n2438110399,eu:n2438110399,fuera,l,C187,43.84807,4.2797,acceso private
+rojo,True,osm,n2440706652,eu:n2440706652,fuera,w,,47.85692,17.77538,cerrado
+rojo,True,osm,n2447145497,eu:n2447145497,fuera,l,,43.48992,3.72617,acceso private
+rojo,True,osm,n2452100247,eu:n2452100247,fuera,c,Erika-Künzel-Stollen,48.79699,9.77735,acceso no
+rojo,True,osm,n2705673945,eu:n2705673945,fuera,k,,48.79008,13.38469,acceso private
+rojo,True,osm,n271252985,eu:n271252985,fuera,c,Ponholz-Höhle,49.15008,12.07658,acceso no
+rojo,True,osm,n2754493906,eu:n2754493906,fuera,k,NTKC Het Essenbos,51.81767,3.94414,acceso private
+rojo,True,osm,n2780386351,eu:n2780386351,fuera,k,NTKC De Slufter,53.15605,4.84356,acceso private
+rojo,True,osm,n2785063727,eu:n2785063727,fuera,c,"Геологічна пам'ятка природи ""Печера ""Оптимістична""",48.73494,25.9738,acceso private
+rojo,True,osm,n2794929888,eu:n2794929888,fuera,c,Čerešňová priepasť,48.56982,20.69051,acceso no
+rojo,True,osm,n2794929897,eu:n2794929897,fuera,c,Fajka,48.57204,20.68951,acceso no
+rojo,True,osm,n299611754,eu:n299611754,fuera,k,Pistohiekka,61.56006,28.0077,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3022141797,eu:n3022141797,fuera,h,,14.39706,-60.86705,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3274859118,eu:n3274859118,fuera,c,Maxi-barlang,48.09599,20.59472,acceso no
+rojo,True,osm,n3274881967,eu:n3274881967,fuera,c,Fenyves-réti 2. sz. víznyelőbarlang,48.1029,20.56347,acceso no
+rojo,True,osm,n3319454862,eu:n3319454862,fuera,c,Cubákos 2. sz. barlang,48.10462,20.57236,acceso no
+rojo,True,osm,n3370311674,eu:n3370311674,fuera,w,,19.5789,-71.77985,cerrado
+rojo,True,osm,n3462281462,eu:n3462281462,fuera,c,Kis Kotyor-víznyelő,48.50037,20.6049,acceso no
+rojo,True,osm,n3468026383,eu:n3468026383,fuera,c,Névtelen-nyelő,47.60832,18.42347,acceso private
+rojo,True,osm,n3468026407,eu:n3468026407,fuera,c,Vaddisznós-nyelő barlangja,47.61977,18.41847,acceso private
+rojo,True,osm,n3472049266,eu:n3472049266,fuera,w,,45.19024,5.73613,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3663315225,eu:n3663315225,fuera,k,Granvin Hytter & Camping,60.55455,6.73104,cerrado
+rojo,True,osm,n3664477240,eu:n3664477240,fuera,k,т/с Ельна-1,55.67007,27.01204,acceso private
+rojo,True,osm,n3807358229,eu:n3807358229,fuera,w,,-1.21613,36.76797,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807358241,eu:n3807358241,fuera,w,,-1.23467,36.59905,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807359323,eu:n3807359323,fuera,w,,-1.41262,36.60262,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807359349,eu:n3807359349,fuera,w,,-1.54714,36.79101,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807360851,eu:n3807360851,fuera,w,,-1.75945,36.6258,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807361984,eu:n3807361984,fuera,w,,-1.84145,36.80694,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807361992,eu:n3807361992,fuera,w,,-1.86496,36.7613,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807361999,eu:n3807361999,fuera,w,,-1.87891,36.78264,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807362014,eu:n3807362014,fuera,w,,-1.91494,36.65148,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807362016,eu:n3807362016,fuera,w,,-1.9166,36.66139,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807362023,eu:n3807362023,fuera,w,,-1.93192,36.71799,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807362035,eu:n3807362035,fuera,w,,-1.95358,36.75055,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807362037,eu:n3807362037,fuera,w,,-1.96379,36.74173,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807362040,eu:n3807362040,fuera,w,,-1.97284,36.78855,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807362056,eu:n3807362056,fuera,w,,-2.01183,36.66873,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807363867,eu:n3807363867,fuera,w,,-2.03003,36.84088,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807363873,eu:n3807363873,fuera,w,,-2.03234,36.84276,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807363884,eu:n3807363884,fuera,w,,-2.0497,36.64972,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807363899,eu:n3807363899,fuera,w,,-2.08538,36.79209,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807363920,eu:n3807363920,fuera,w,,-2.1335,36.80981,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807363943,eu:n3807363943,fuera,w,,-2.20818,37.47989,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807365613,eu:n3807365613,fuera,w,,-2.28471,36.81078,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807365624,eu:n3807365624,fuera,w,,-2.309,36.89379,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807365639,eu:n3807365639,fuera,w,,-2.33207,36.69455,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807366684,eu:n3807366684,fuera,w,,-2.53109,36.81917,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807366690,eu:n3807366690,fuera,w,,-2.54892,37.22602,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807366692,eu:n3807366692,fuera,w,,-2.56018,36.85179,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807366699,eu:n3807366699,fuera,w,,-2.58241,36.90659,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807366741,eu:n3807366741,fuera,w,,-2.78934,37.28144,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807367888,eu:n3807367888,fuera,w,,-2.94979,37.51143,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807367944,eu:n3807367944,fuera,w,,-2.99545,37.62773,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807367952,eu:n3807367952,fuera,w,,-3.004,37.86691,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807368771,eu:n3807368771,fuera,w,,-3.0525,37.72184,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807368778,eu:n3807368778,fuera,w,,-3.0599,37.71652,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807368784,eu:n3807368784,fuera,w,,-3.07106,37.75274,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807368786,eu:n3807368786,fuera,w,,-3.07766,37.76242,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807368799,eu:n3807368799,fuera,w,,-3.10723,37.69348,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807368821,eu:n3807368821,fuera,w,,-3.17096,37.70517,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807368837,eu:n3807368837,fuera,w,,0.06066,33.99231,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807368854,eu:n3807368854,fuera,w,,0.08321,33.98272,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807370047,eu:n3807370047,fuera,w,,0.13813,33.9969,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807370051,eu:n3807370051,fuera,w,,0.14114,34.01007,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807370053,eu:n3807370053,fuera,w,,0.14413,34.09747,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807371372,eu:n3807371372,fuera,w,,0.16818,34.04375,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807371379,eu:n3807371379,fuera,w,,0.1777,34.10024,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807371391,eu:n3807371391,fuera,w,,0.19303,34.04726,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807371417,eu:n3807371417,fuera,w,,0.22096,34.11163,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807371441,eu:n3807371441,fuera,w,,0.23668,34.02912,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807371443,eu:n3807371443,fuera,w,,0.23717,34.07949,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807371455,eu:n3807371455,fuera,w,,0.2545,34.07188,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807372365,eu:n3807372365,fuera,w,,0.26287,34.11533,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807372402,eu:n3807372402,fuera,w,,0.28549,34.19099,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807372409,eu:n3807372409,fuera,w,,0.28864,34.15525,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807372454,eu:n3807372454,fuera,w,,0.30624,34.16123,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807373266,eu:n3807373266,fuera,w,,0.3085,34.34446,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807373272,eu:n3807373272,fuera,w,,0.30887,34.2362,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807373285,eu:n3807373285,fuera,w,,0.31149,34.32865,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807373323,eu:n3807373323,fuera,w,,0.31554,34.25883,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807373356,eu:n3807373356,fuera,w,,0.31959,34.3503,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807374333,eu:n3807374333,fuera,w,,0.32933,34.25082,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807375120,eu:n3807375120,fuera,w,,0.34014,34.33527,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807375122,eu:n3807375122,fuera,w,,0.34023,34.32215,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807375143,eu:n3807375143,fuera,w,,0.3422,34.33361,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807376189,eu:n3807376189,fuera,w,,0.34754,34.25076,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807376212,eu:n3807376212,fuera,w,,0.35163,34.21998,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807376225,eu:n3807376225,fuera,w,,0.35315,34.36892,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807376227,eu:n3807376227,fuera,w,,0.35343,34.26286,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807376246,eu:n3807376246,fuera,w,,0.35552,34.34882,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807377104,eu:n3807377104,fuera,w,,0.36421,34.34914,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807377106,eu:n3807377106,fuera,w,,0.36426,34.27495,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807377779,eu:n3807377779,fuera,w,,0.37402,34.37127,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807377791,eu:n3807377791,fuera,w,,0.37481,34.36734,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807377803,eu:n3807377803,fuera,w,,0.37649,34.1885,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807377822,eu:n3807377822,fuera,w,,0.3794,34.34033,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807377843,eu:n3807377843,fuera,w,,0.38139,34.24355,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807378585,eu:n3807378585,fuera,w,,0.38832,34.24179,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807378601,eu:n3807378601,fuera,w,,0.39115,34.38773,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807378620,eu:n3807378620,fuera,w,,0.39292,34.27602,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807378622,eu:n3807378622,fuera,w,,0.39315,34.29679,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807378636,eu:n3807378636,fuera,w,,0.39501,34.24196,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807379794,eu:n3807379794,fuera,w,,0.40669,34.24,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807379812,eu:n3807379812,fuera,w,,0.41332,34.33525,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807379844,eu:n3807379844,fuera,w,,0.46094,34.15894,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807380474,eu:n3807380474,fuera,w,,0.47048,34.32601,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n3807380504,eu:n3807380504,fuera,w,,0.48025,34.17619,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n4021115480,eu:n4021115480,fuera,c,Otoška jama,45.79196,14.19728,acceso no
+rojo,True,osm,n4280932036,eu:n4280932036,fuera,c,Priepasť pri salaši I.,48.57288,20.72762,acceso no
+rojo,True,osm,n4428584597,eu:n4428584597,fuera,c,Dvojitá priepasť,48.58183,20.41812,acceso no
+rojo,True,osm,n4547853330,eu:n4547853330,fuera,c,Grotta Urbani,43.52232,13.62457,acceso no
+rojo,True,osm,n4557473491,eu:n4557473491,fuera,c,Grotte Cosquer,43.20277,5.44894,acceso no
+rojo,True,osm,n456327083,eu:n456327083,fuera,k,,64.08335,-21.05515,acceso private
+rojo,True,osm,n4571629580,eu:n4571629580,fuera,w,,38.93538,-9.08799,cerrado
+rojo,True,osm,n459884977,eu:n459884977,fuera,r,,48.48514,18.99008,acceso private
+rojo,True,osm,n4998041835,eu:n4998041835,fuera,c,Grotte du Delta Souterrain de la Grande Source,44.43837,2.51852,acceso no
+rojo,True,osm,n5009832349,eu:n5009832349,fuera,k,Camp der Wildnisschule Waldschrat,52.47977,14.01745,acceso private
+rojo,True,osm,n501606915,eu:n501606915,fuera,c,Zwergenhöhle,51.97322,8.5828,acceso no
+rojo,True,osm,n5426584221,eu:n5426584221,fuera,l,,52.70352,13.52812,acceso no
+rojo,True,osm,n5647904721,eu:n5647904721,fuera,l,Hiidenkota,66.39955,25.46251,acceso private
+rojo,True,osm,n5837378304,eu:n5837378304,fuera,h,,47.40314,8.51554,cerrado
+rojo,True,osm,n6100310403,eu:n6100310403,fuera,c,Galerie aux Posty,50.15581,5.22283,acceso private
+rojo,True,osm,n6161633399,eu:n6161633399,fuera,c,Hárskúti-cseppkőbarlang,47.19707,17.81347,acceso private
+rojo,True,osm,n6423221285,eu:n6423221285,fuera,c,Grotta dell'Arciduchessa Carlotta,45.70488,13.71116,acceso no
+rojo,True,osm,n6443973869,eu:n6443973869,fuera,l,Botnlangi,64.10196,-18.65135,acceso private
+rojo,True,osm,n6457260420,eu:n6457260420,fuera,c,Hófehérke-barlang,47.60924,18.41878,acceso private
+rojo,True,osm,n666247200,eu:n666247200,fuera,k,Base Scout San Martino,40.14519,8.73238,acceso private
+rojo,True,osm,n6694390798,eu:n6694390798,fuera,w,,48.15846,17.10701,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,n759451150,eu:n759451150,fuera,k,Robin Hole Camping Site,53.90519,-1.77482,acceso private
+rojo,True,osm,n765932754,eu:n765932754,fuera,c,Enges Loch,48.77977,9.91669,acceso no
+rojo,True,osm,n7859305713,eu:n7859305713,fuera,c,Abisso Purgatorio,38.07873,12.72752,acceso no
+rojo,True,osm,n7862726811,eu:n7862726811,fuera,c,Jaskinia Zbójnicka,49.41833,20.91111,acceso no
+rojo,True,osm,n8093642875,eu:n8093642875,fuera,c,Grotta Radi,46.10407,12.48743,acceso no
+rojo,True,osm,n809948244,eu:n809948244,fuera,c,Henkeput,50.79728,5.74598,cerrado
+rojo,True,osm,n809948278,eu:n809948278,fuera,c,Lourdesgrot,50.86245,5.82794,cerrado
+rojo,True,osm,n809948671,eu:n809948671,fuera,c,Fallenberggroeve,50.82471,5.66492,cerrado
+rojo,True,osm,n8109429608,eu:n8109429608,fuera,c,Grotta presso l'Antro delle Mate,46.11078,12.48877,acceso no
+rojo,True,osm,n8112327238,eu:n8112327238,fuera,c,Grotta 6ª e Grotta 7ª a SW del Zuc Torondo,46.10678,12.48937,acceso no
+rojo,True,osm,n8715570514,eu:n8715570514,fuera,c,Igue du dolmen,44.50477,1.68791,acceso no
+rojo,True,osm,n8937986411,eu:n8937986411,fuera,c,Laciho jaskyňa,48.8381,21.11477,acceso no
+rojo,True,osm,n8951344119,eu:n8951344119,fuera,l,,48.23084,24.77993,acceso private
+rojo,True,osm,n910331728,eu:n910331728,fuera,c,Merkensteinhöhle,47.98206,16.13372,acceso no
+rojo,True,osm,n9127311702,eu:n9127311702,fuera,c,Vaddisznós-barlang,46.80823,17.35149,acceso private
+rojo,True,osm,n9129890395,eu:n9129890395,fuera,c,Dudášova diera,48.61979,20.4444,acceso no
+rojo,True,osm,n9144809619,eu:n9144809619,fuera,c,Peștera Humpleu,46.66874,22.81763,acceso private
+rojo,True,osm,n9448151805,eu:n9448151805,fuera,c,Leitenhöhle,47.0738,15.22206,acceso no
+rojo,True,osm,n9458688519,eu:n9458688519,fuera,c,Leitnerhöhle,47.11473,14.98127,acceso no
+rojo,True,osm,n9502757983,eu:n9502757983,fuera,l,,49.76486,8.05259,acceso private
+rojo,True,osm,r10991659,eu:r10991659,fuera,k,Arbogast,47.03811,7.10597,acceso private
+rojo,True,osm,r11105274,eu:r11105274,fuera,k,База церкви Жива Надія,48.73814,32.4213,acceso private
+rojo,True,osm,r11687332,eu:r11687332,fuera,k,Gyermektábor (Budapest XV. kerület Önkormányzat üdülője),48.02912,18.912,acceso private
+rojo,True,osm,r13686726,eu:r13686726,fuera,a,P9-Wohnmobilstellplatz-Freiburg,48.01525,7.83566,acceso private
+rojo,True,osm,r14072204,eu:r14072204,fuera,k,Shepherd Park Scout Campsite,51.27869,0.8818,acceso private
+rojo,True,osm,r1749204,eu:r1749204,fuera,k,Camping Europa,46.1498,9.33152,acceso private
+rojo,True,osm,r19475170,eu:r19475170,fuera,k,Enerevets privata säsongscamping,56.78797,16.4277,acceso private
+rojo,True,osm,r20145259,eu:r20145259,fuera,k,Strand Kemping,47.15894,18.95199,acceso private
+rojo,True,osm,r20394201,eu:r20394201,fuera,k,Campingplatz Grabstederfeld,53.35107,7.96759,acceso private
+rojo,True,osm,r9575612,eu:r9575612,fuera,k,De Bessenhof,52.06806,4.71548,acceso private
+rojo,True,osm,r9728291,eu:r9728291,fuera,k,Wassersport- und Campingclub Otterstadt,49.37182,8.46431,acceso private
+rojo,True,osm,w1002247116,eu:w1002247116,fuera,k,"Закинутий піонерський табір ""Космос"" (державний)",50.57705,30.76649,acceso private
+rojo,True,osm,w1010774934,eu:w1010774934,fuera,l,,48.88794,21.91157,acceso no
+rojo,True,osm,w1014208298,eu:w1014208298,fuera,e,Heartlands Snowshoe s2,44.62157,-78.12426,acceso private
+rojo,True,osm,w1014208300,eu:w1014208300,fuera,e,Wetlands Snowshoe s2,44.6213,-78.11519,acceso private
+rojo,True,osm,w1014208302,eu:w1014208302,fuera,e,Wetlands Snowshoe s1,44.61801,-78.11783,acceso private
+rojo,True,osm,w1014208410,eu:w1014208410,fuera,e,Heartlands Snowshoe s3,44.62011,-78.12172,acceso private
+rojo,True,osm,w1014367938,eu:w1014367938,fuera,e,Heartlands Snowshoe s5,44.62305,-78.12221,acceso private
+rojo,True,osm,w1015075542,eu:w1015075542,fuera,k,,48.18261,14.12783,acceso private
+rojo,True,osm,w101764672,eu:w101764672,fuera,k,Segelfluggelände Dorsten,51.66122,6.98204,acceso private
+rojo,True,osm,w1019254486,eu:w1019254486,fuera,e,Snowshoe Shortcut,49.86014,-119.72374,acceso no
+rojo,True,osm,w1019807377,eu:w1019807377,fuera,l,Berg- und Wanderhütte,50.52768,12.86197,acceso private
+rojo,True,osm,w1024501553,eu:w1024501553,fuera,k,Κατασκηνώσεις Καστανούσας Ο.Χ.Α. Απολύτρωσις,41.30668,22.88779,acceso private
+rojo,True,osm,w1024877199,eu:w1024877199,fuera,l,,46.274,5.82555,acceso no
+rojo,True,osm,w1038882887,eu:w1038882887,fuera,l,,45.8123,11.16598,acceso private
+rojo,True,osm,w1046476758,eu:w1046476758,fuera,k,Campingplatz Gammelsbach,49.54569,8.96907,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,w1052446885,eu:w1052446885,fuera,k,Arramajan leirikeskus,60.9727,26.07921,acceso private
+rojo,True,osm,w1058580174,eu:w1058580174,fuera,k,,51.49196,14.11446,acceso private
+rojo,True,osm,w1060010114,eu:w1060010114,fuera,r,Dom na Zgornji Slivni,46.11809,14.80722,en desuso/abandonado (etiquetas OSM); cerrado
+rojo,True,osm,w1079514682,eu:w1079514682,fuera,k,Hepohiekan leirialue,61.3058,28.29049,acceso private
+rojo,True,osm,w1080515643,eu:w1080515643,fuera,f,Ferrata Luigi Glarey,45.79163,6.88503,acceso no
+rojo,True,osm,w1080731505,eu:w1080731505,fuera,k,Letní dětský tábor Slavkov,48.7675,14.23764,acceso private
+rojo,True,osm,w108525507,eu:w108525507,fuera,k,Rantasalmen Lomakylä,62.13314,28.29691,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,w1093417664,eu:w1093417664,fuera,l,,48.75006,22.41909,acceso private
+rojo,True,osm,w1098810211,eu:w1098810211,fuera,l,Lindenhütte,51.46822,9.1297,acceso private
+rojo,True,osm,w110224489,eu:w110224489,fuera,l,Untere Haushamer Alm,47.64783,11.87616,acceso private
+rojo,True,osm,w1106282118,eu:w1106282118,fuera,k,Camping de la Plaine,45.259,2.80347,acceso no
+rojo,True,osm,w110884582,eu:w110884582,fuera,a,Wohnmobilpark,50.18986,7.36837,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,w1112059324,eu:w1112059324,fuera,k,Schattenparker,48.02408,7.83757,acceso private
+rojo,True,osm,w1112904748,eu:w1112904748,fuera,k,,49.28332,6.12436,acceso private
+rojo,True,osm,w1113425350,eu:w1113425350,fuera,k,NTKC 't Springendal,52.43704,6.90307,acceso private
+rojo,True,osm,w1113457290,eu:w1113457290,fuera,l,Ovile Sutteterra,40.21386,9.55648,acceso private
+rojo,True,osm,w1115491598,eu:w1115491598,fuera,l,,52.66141,25.93845,acceso private
+rojo,True,osm,w1116293233,eu:w1116293233,fuera,l,Cuile Tattanu Pais,40.2436,9.59529,acceso private
+rojo,True,osm,w1120415519,eu:w1120415519,fuera,k,Parque de Campismo Municipal da Praia da Tocha,40.32636,-8.83855,acceso private
+rojo,True,osm,w1133569918,eu:w1133569918,fuera,k,,52.99912,4.76448,acceso private
+rojo,True,osm,w1156206978,eu:w1156206978,fuera,k,,47.3825,12.60587,acceso private
+rojo,True,osm,w115740659,eu:w115740659,fuera,r,Chalet Vidron,44.11179,7.32041,acceso private
+rojo,True,osm,w1163540978,eu:w1163540978,fuera,k,De Lepelaar,51.91325,4.18049,acceso private
+rojo,True,osm,w1163625584,eu:w1163625584,fuera,k,Campingplatz Wachsames Hähnchen,51.66885,6.88335,acceso private
+rojo,True,osm,w116412343,eu:w116412343,fuera,r,Bakuninhütte,50.56281,10.46224,acceso private
+rojo,True,osm,w116573940,eu:w116573940,fuera,r,Peilsteinhütte,48.00985,16.05265,en desuso/abandonado (etiquetas OSM); cerrado
+rojo,True,osm,w1174859497,eu:w1174859497,fuera,l,,64.00169,20.29154,acceso private
+rojo,True,osm,w1193444511,eu:w1193444511,fuera,l,Cabane du Plat,45.74007,6.04908,acceso private
+rojo,True,osm,w1198730673,eu:w1198730673,fuera,l,Cabane de berger,45.35878,6.40968,acceso private
+rojo,True,osm,w119932132,eu:w119932132,fuera,f,Via Ferrata Gorge della Dora Riparia,45.1324,6.99877,cerrado
+rojo,True,osm,w120232824,eu:w120232824,fuera,k,,56.00991,9.02389,acceso private
+rojo,True,osm,w120656209,eu:w120656209,fuera,l,Malga di Campo,45.93241,10.03064,acceso private
+rojo,True,osm,w1211536093,eu:w1211536093,fuera,k,NTKC De Brobbelbies,51.73048,5.6016,acceso private
+rojo,True,osm,w1216248311,eu:w1216248311,fuera,k,Romagna Camping,43.90753,11.82957,acceso private
+rojo,True,osm,w1217787209,eu:w1217787209,fuera,k,Campeggio La Giunchiglia,44.26429,10.65526,acceso private
+rojo,True,osm,w1224612110,eu:w1224612110,fuera,l,,43.1347,12.30537,acceso private
+rojo,True,osm,w1227373831,eu:w1227373831,fuera,k,Zeltgelände Christlicher Verein junger Menschen,48.44325,7.90768,acceso private
+rojo,True,osm,w1228125267,eu:w1228125267,fuera,k,CRAI Scout Activity Centre,51.66986,-3.15085,acceso private
+rojo,True,osm,w1229979415,eu:w1229979415,fuera,l,,49.00291,19.71346,acceso private
+rojo,True,osm,w1238535426,eu:w1238535426,fuera,k,Blackberry Woods,50.91579,-0.076,acceso private
+rojo,True,osm,w1241712563,eu:w1241712563,fuera,k,Zona de odihnă „7 lacuri”,47.13753,28.67999,acceso private
+rojo,True,osm,w1246910318,eu:w1246910318,fuera,k,NTKC Den Treek,52.11434,5.3759,acceso private
+rojo,True,osm,w1254660727,eu:w1254660727,fuera,k,Hippodrome,47.94619,0.22184,acceso private
+rojo,True,osm,w126147044,eu:w126147044,fuera,k,ESV Lok Raw Cottbus e.V.,51.75348,14.34248,acceso private
+rojo,True,osm,w1272635740,eu:w1272635740,fuera,k,,56.46142,21.00359,acceso private
+rojo,True,osm,w129023318,eu:w129023318,fuera,r,Schwarzwasserhütte,47.33122,10.08716,cerrado
+rojo,True,osm,w1296043611,eu:w1296043611,fuera,k,Erlengrund,47.2223,11.43247,acceso private
+rojo,True,osm,w1296043613,eu:w1296043613,fuera,k,Hinkelsteinwiese,47.22246,11.42996,acceso private
+rojo,True,osm,w1296328906,eu:w1296328906,fuera,k,"Campeggio ""Alfonsine""",46.45742,12.20158,acceso private
+rojo,True,osm,w129651778,eu:w129651778,fuera,k,Le Hameau de la Semois,49.79052,5.04888,cerrado
+rojo,True,osm,w129886966,eu:w129886966,fuera,f,See-Steig,51.2428,8.47724,acceso private
+rojo,True,osm,w1300957530,eu:w1300957530,fuera,w,,45.52482,7.17369,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,w1301701744,eu:w1301701744,fuera,l,,44.80695,5.79745,acceso private
+rojo,True,osm,w1303852372,eu:w1303852372,fuera,k,Club Nature et Soleil de Sardan,43.8768,4.05485,acceso private
+rojo,True,osm,w1303874925,eu:w1303874925,fuera,k,Camping Village Punta Navaccia,43.18802,12.07505,acceso private
+rojo,True,osm,w1304866140,eu:w1304866140,fuera,l,,49.48416,18.58622,acceso private
+rojo,True,osm,w1311949492,eu:w1311949492,fuera,k,Point Accueil Jeunes,48.98677,-0.4849,acceso private
+rojo,True,osm,w1316085460,eu:w1316085460,fuera,k,Karting Est,47.93983,0.21765,acceso private
+rojo,True,osm,w1316085462,eu:w1316085462,fuera,k,Nurburgring,47.93765,0.2183,acceso private
+rojo,True,osm,w1317674317,eu:w1317674317,fuera,l,Rifugio Monte Irice,38.11096,13.51397,acceso private
+rojo,True,osm,w1321476398,eu:w1321476398,fuera,k,S.N. Noris e.V.,49.48336,10.70293,acceso private
+rojo,True,osm,w1324633683,eu:w1324633683,fuera,k,Bază de odihnă,47.23881,27.76123,acceso private
+rojo,True,osm,w1330935617,eu:w1330935617,fuera,l,Grillhütte Bieringen,49.34884,9.52737,acceso private
+rojo,True,osm,w1344338775,eu:w1344338775,fuera,k,Freds Field,52.9743,-1.44134,acceso private
+rojo,True,osm,w1344338777,eu:w1344338777,fuera,k,,52.97267,-1.44315,acceso private
+rojo,True,osm,w1348766662,eu:w1348766662,fuera,l,,56.64586,-3.54304,acceso private
+rojo,True,osm,w1350406612,eu:w1350406612,fuera,l,Hochkendlhütte,47.44591,12.89452,acceso private
+rojo,True,osm,w1352297039,eu:w1352297039,fuera,k,Camping Rocca Mare,43.64263,13.36462,acceso no
+rojo,True,osm,w1356148486,eu:w1356148486,fuera,k,,50.30973,7.6392,acceso no
+rojo,True,osm,w1356383834,eu:w1356383834,fuera,l,,68.35854,18.49485,acceso private
+rojo,True,osm,w1360083867,eu:w1360083867,fuera,v,,46.56529,16.4485,acceso private
+rojo,True,osm,w136634340,eu:w136634340,fuera,k,La Vague,48.82218,-1.56871,acceso private
+rojo,True,osm,w136641795,eu:w136641795,fuera,k,L'Albatros,48.7929,-1.56388,acceso private
+rojo,True,osm,w137053031,eu:w137053031,fuera,f,Kaisergams-Klettersteig,47.71371,14.83735,acceso private
+rojo,True,osm,w1373012119,eu:w1373012119,fuera,k,Campingclub Buchenknopf,49.5752,7.68481,acceso private
+rojo,True,osm,w1375221941,eu:w1375221941,fuera,k,Braid Wood Scout & Guide Activity Centre,51.73496,-0.64993,acceso private
+rojo,True,osm,w1385711862,eu:w1385711862,fuera,l,,49.00507,19.7124,acceso private
+rojo,True,osm,w1385914564,eu:w1385914564,fuera,k,Berka,52.7786,6.41391,acceso private
+rojo,True,osm,w1386038721,eu:w1386038721,fuera,a,Alte Germania,50.79176,12.91652,acceso private
+rojo,True,osm,w1386653380,eu:w1386653380,fuera,l,,56.50949,-3.86905,acceso private
+rojo,True,osm,w1395498188,eu:w1395498188,fuera,k,,47.35796,9.11458,acceso private
+rojo,True,osm,w1414715334,eu:w1414715334,fuera,f,"Via Ferrata ""La Voie du Paradis"" 1/2",45.558,7.21038,acceso no
+rojo,True,osm,w1417955751,eu:w1417955751,fuera,k,Vorea Camping,39.8372,16.26267,acceso private
+rojo,True,osm,w1424668262,eu:w1424668262,fuera,l,Cabane de la jasse des Espagnols,42.64393,1.97491,acceso private
+rojo,True,osm,w1430328559,eu:w1430328559,fuera,l,,49.01302,7.88969,acceso private
+rojo,True,osm,w143047507,eu:w143047507,fuera,l,Rifugio Gugiatti-Sertorelli,46.21337,9.92086,acceso private
+rojo,True,osm,w1432102215,eu:w1432102215,fuera,a,,37.82986,21.28303,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,w1435112393,eu:w1435112393,fuera,k,NTKC 't Aagt,53.35944,6.45706,acceso private
+rojo,True,osm,w1463417394,eu:w1463417394,fuera,k,GaviksTorpet,62.88979,18.21248,acceso private
+rojo,True,osm,w146378430,eu:w146378430,fuera,k,Camping de la Bourgnatelle,44.91663,1.83715,acceso private
+rojo,True,osm,w1473317135,eu:w1473317135,fuera,k,,47.93274,19.89357,acceso private
+rojo,True,osm,w147561164,eu:w147561164,fuera,k,Nunnykirk Scout Campsite,55.23163,-1.88743,acceso private
+rojo,True,osm,w147745930,eu:w147745930,fuera,r,Rifugio Sant'Osvaldo,46.06589,12.40461,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,w1480330514,eu:w1480330514,fuera,a,Area di sosta Camper,44.71271,10.64743,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,w1482101325,eu:w1482101325,fuera,k,CEAV - Centro Escutista de Arcos de Valdevez,41.85377,-8.47256,acceso private
+rojo,True,osm,w1482101327,eu:w1482101327,fuera,k,CENF - Centro Escutista do Núcleo de Famalicão,41.41687,-8.59927,acceso private
+rojo,True,osm,w1482101333,eu:w1482101333,fuera,k,Parque Escutista de Vila Marim,41.1829,-7.85786,acceso private
+rojo,True,osm,w151091621,eu:w151091621,fuera,f,Klettersteig Braunwald / Eggstöcke Teil1,46.96087,8.97784,acceso no
+rojo,True,osm,w151091623,eu:w151091623,fuera,f,Klettersteig Braunwald / Eggstöcke Teil2,46.96014,8.97199,acceso no
+rojo,True,osm,w151608622,eu:w151608622,fuera,l,Rifugio Savona,44.19867,7.93352,acceso private
+rojo,True,osm,w151699331,eu:w151699331,fuera,k,Zeltgelände der DPSG Stamm Linn,51.3305,6.63327,acceso private
+rojo,True,osm,w1517852258,eu:w1517852258,fuera,l,,62.56065,6.62325,acceso private
+rojo,True,osm,w1534215531,eu:w1534215531,fuera,k,"Stanica Obozowa 49 Błękitnego Szczepu ""Pod Błękitną Chmurką"" w Lipnicy Małej",49.55459,19.60421,acceso private
+rojo,True,osm,w154551177,eu:w154551177,fuera,k,,51.39674,7.42827,acceso private
+rojo,True,osm,w1549903257,eu:w1549903257,fuera,l,,46.13707,10.17513,acceso private
+rojo,True,osm,w1551622404,eu:w1551622404,fuera,a,Agriturismo Argaland,44.77718,10.27432,acceso private
+rojo,True,osm,w1556759542,eu:w1556759542,fuera,l,,46.08023,10.16576,acceso private
+rojo,True,osm,w1557705556,eu:w1557705556,fuera,k,Base de loisirs d'Haulmé,49.85666,4.80535,acceso private
+rojo,True,osm,w1559072625,eu:w1559072625,fuera,k,Hill Side Terrace,51.51787,-1.81914,acceso private
+rojo,True,osm,w1562795950,eu:w1562795950,fuera,f,Muskelteufel,51.24225,8.47794,acceso private
+rojo,True,osm,w1565602782,eu:w1565602782,fuera,f,Via Ferrata,49.67045,-123.13299,acceso private
+rojo,True,osm,w1577471238,eu:w1577471238,fuera,k,,51.75268,-3.54763,acceso private
+rojo,True,osm,w1580188846,eu:w1580188846,fuera,l,Appelsintreet,60.83502,8.93718,acceso private
+rojo,True,osm,w1583623373,eu:w1583623373,fuera,k,Penn Wood Scout Campsite,51.71977,-2.26231,acceso private
+rojo,True,osm,w160788963,eu:w160788963,fuera,r,Rifugio Marchetti,44.13658,10.58607,cerrado
+rojo,True,osm,w163581845,eu:w163581845,fuera,k,Camping Tre Frei,45.23559,7.37382,acceso private
+rojo,True,osm,w165447169,eu:w165447169,fuera,l,Maison forestière du Plan du Tour,45.6982,6.21418,acceso private
+rojo,True,osm,w166412041,eu:w166412041,fuera,k,Camping Vierwaldstättersee,47.06089,8.4028,acceso private
+rojo,True,osm,w167900893,eu:w167900893,fuera,k,NTKC Roggebot,52.55119,5.81753,acceso private
+rojo,True,osm,w168135181,eu:w168135181,fuera,l,Rifugio Sgabo,44.75714,10.70762,acceso private
+rojo,True,osm,w168699681,eu:w168699681,fuera,l,Erinnerungshütte,47.38682,11.11442,acceso private
+rojo,True,osm,w169770345,eu:w169770345,fuera,l,Salaš Rovne pod Frčkovom,48.88531,19.0657,acceso private
+rojo,True,osm,w178842971,eu:w178842971,fuera,l,Rifugio Capanna Vetta di Ron,46.21908,9.97003,acceso private
+rojo,True,osm,w180004111,eu:w180004111,fuera,a,,47.81479,8.1804,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,w181642253,eu:w181642253,fuera,r,Volikas,35.37419,24.05517,acceso private
+rojo,True,osm,w181985468,eu:w181985468,fuera,l,Kelheimer Hütte,47.68972,12.04583,acceso private
+rojo,True,osm,w183315497,eu:w183315497,fuera,l,Casera Vescovà,46.2568,12.14651,acceso private
+rojo,True,osm,w184733739,eu:w184733739,fuera,k,Paccar Scout Camp,51.60247,-0.54215,acceso private
+rojo,True,osm,w186096068,eu:w186096068,fuera,r,Rifugio Città di Forlì,43.86682,11.73082,acceso private
+rojo,True,osm,w186975357,eu:w186975357,fuera,k,Camping Kindervreugde,51.076,2.5849,acceso private
+rojo,True,osm,w190313004,eu:w190313004,fuera,l,Cabane forestière,45.48318,6.41188,acceso private
+rojo,True,osm,w194937914,eu:w194937914,fuera,k,Marshside Scout Camp,51.33019,1.30501,acceso private
+rojo,True,osm,w196524596,eu:w196524596,fuera,r,,63.7695,-19.68358,acceso private
+rojo,True,osm,w197513973,eu:w197513973,fuera,r,Cabane de Sausses,44.03315,6.74138,acceso private
+rojo,True,osm,w201450574,eu:w201450574,fuera,l,Bivacco Giusto Gervasutti,46.38162,12.44763,acceso no
+rojo,True,osm,w203321865,eu:w203321865,fuera,l,Ricovero Monte Prado,44.24758,10.39404,acceso private
+rojo,True,osm,w206280606,eu:w206280606,fuera,k,Club der Campingfreunde Gelsenkirchen Resser Mark e.V.,51.66608,6.8937,acceso private
+rojo,True,osm,w206973418,eu:w206973418,fuera,k,Emy Camp,24.96663,34.93021,cerrado
+rojo,True,osm,w207009348,eu:w207009348,fuera,k,Camp Site B,52.17892,-0.50196,acceso private
+rojo,True,osm,w207009362,eu:w207009362,fuera,k,Overflow Camp Site A,52.1778,-0.49606,acceso private
+rojo,True,osm,w210985372,eu:w210985372,fuera,r,Clubheim Fälensee,47.2543,9.42539,acceso private
+rojo,True,osm,w215465020,eu:w215465020,fuera,l,Langerkopfhütte,49.32223,7.74307,acceso private
+rojo,True,osm,w217679325,eu:w217679325,fuera,a,Little Dinham Caravan Park,50.53718,-4.86688,acceso private
+rojo,True,osm,w220070602,eu:w220070602,fuera,l,Siglhütte,47.69439,12.01267,acceso private
+rojo,True,osm,w222198856,eu:w222198856,fuera,k,TSV Hessen - Frankenberg,51.17625,8.94355,acceso private
+rojo,True,osm,w222805821,eu:w222805821,fuera,a,Carthago,46.58299,16.28565,acceso private
+rojo,True,osm,w225394737,eu:w225394737,fuera,k,,53.04506,8.87164,acceso private
+rojo,True,osm,w230232877,eu:w230232877,fuera,k,The Quick,51.64909,0.00019,acceso private
+rojo,True,osm,w231625914,eu:w231625914,fuera,k,De Wilgenborgh,52.23539,4.90703,acceso private
+rojo,True,osm,w233890929,eu:w233890929,fuera,a,Wohnmobilstellplatz Am Bad De Baalje,53.46557,7.4767,acceso private
+rojo,True,osm,w240009466,eu:w240009466,fuera,k,Green Meadows Country Park,54.95046,-2.94313,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,w240054015,eu:w240054015,fuera,k,Clubplatz Antekoje,52.27969,7.35009,acceso private
+rojo,True,osm,w240484065,eu:w240484065,fuera,a,Wheal Rose Camping and Caravan Park,50.25954,-5.20409,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,w240563327,eu:w240563327,fuera,k,Nirvana,42.4381,18.59188,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,w242050991,eu:w242050991,fuera,k,,50.71914,8.12214,acceso private
+rojo,True,osm,w242287961,eu:w242287961,fuera,k,Saint-Clair,43.82731,6.22394,acceso private
+rojo,True,osm,w242413579,eu:w242413579,fuera,r,Kadettenhütte,47.77084,8.57387,acceso private
+rojo,True,osm,w242823940,eu:w242823940,fuera,k,PRL du Porteau,47.1161,-2.15214,acceso private
+rojo,True,osm,w243050220,eu:w243050220,fuera,l,Buron du Rauffet,45.10168,2.62634,acceso no
+rojo,True,osm,w249015477,eu:w249015477,fuera,k,"Campingclub ""Klein Heike""",51.66857,6.88637,acceso private
+rojo,True,osm,w25582831,eu:w25582831,fuera,l,Probstalmhütte,47.65813,11.48759,acceso private
+rojo,True,osm,w256019755,eu:w256019755,fuera,r,,54.50868,-2.91961,acceso private
+rojo,True,osm,w258141166,eu:w258141166,fuera,k,Club der Biehainer Sonnenfreunde,51.28397,14.93973,acceso private
+rojo,True,osm,w258639212,eu:w258639212,fuera,r,Cabane de Bois Gentil,46.57838,6.24916,acceso private
+rojo,True,osm,w259894225,eu:w259894225,fuera,l,La Fania,44.02217,10.31585,acceso private
+rojo,True,osm,w261405255,eu:w261405255,fuera,l,La Gentille Vieille,46.69641,6.28581,acceso private
+rojo,True,osm,w261682956,eu:w261682956,fuera,k,Beauséjour,47.93669,0.21719,acceso private
+rojo,True,osm,w263504789,eu:w263504789,fuera,k,Jugendzeltplatz Fuchsenweiher,49.47474,10.75687,acceso private
+rojo,True,osm,w264119416,eu:w264119416,fuera,r,Rifugio Militare del Forte di Orino,45.87316,8.73669,acceso private
+rojo,True,osm,w265008620,eu:w265008620,fuera,k,Cub 7 (Aiders Patch),52.97635,-1.44404,acceso private
+rojo,True,osm,w265009356,eu:w265009356,fuera,k,Cub 3,52.97542,-1.44491,acceso private
+rojo,True,osm,w265009583,eu:w265009583,fuera,k,Cub 6,52.9755,-1.44492,acceso private
+rojo,True,osm,w26933413,eu:w26933413,fuera,r,Wetterstein Hütte,47.38026,11.10831,cerrado
+rojo,True,osm,w271715911,eu:w271715911,fuera,k,Camping La Vallée de l'Indre,47.29053,0.71407,acceso private
+rojo,True,osm,w274438333,eu:w274438333,fuera,r,Refuge des Adus,44.12439,7.24448,acceso private
+rojo,True,osm,w276524710,eu:w276524710,fuera,l,Edelweiß-Hütte,47.66387,11.49331,acceso private
+rojo,True,osm,w278539875,eu:w278539875,fuera,k,Caravan Club Olofsbo,56.92179,12.39658,acceso private
+rojo,True,osm,w280165976,eu:w280165976,fuera,l,,42.18331,13.3345,acceso private
+rojo,True,osm,w283091845,eu:w283091845,fuera,f,Sentiero ferrata F. Berti,46.50217,12.2024,acceso no
+rojo,True,osm,w284872736,eu:w284872736,fuera,k,Camping de la Forêt,49.43344,0.82928,acceso private
+rojo,True,osm,w285202086,eu:w285202086,fuera,k,Village du Bosc,43.66006,3.32165,acceso private
+rojo,True,osm,w289104407,eu:w289104407,fuera,r,Wintertalerhütte,46.94317,13.98576,acceso private
+rojo,True,osm,w299713183,eu:w299713183,fuera,f,Via Ferrata Bethaz Bovard - Primo troncone,45.62928,7.06094,acceso no
+rojo,True,osm,w303765563,eu:w303765563,fuera,r,Cabane du Pré d'Antoni,44.6389,6.36259,acceso private
+rojo,True,osm,w313085617,eu:w313085617,fuera,k,,51.39212,7.43731,acceso private
+rojo,True,osm,w31485545,eu:w31485545,fuera,k,Sport- und Naturfreunde Dortmund,51.42325,7.38945,acceso private
+rojo,True,osm,w316028011,eu:w316028011,fuera,k,Zeltlager der Sportkreisjugend Ludwigsburg,49.13804,9.56683,acceso private
+rojo,True,osm,w319027359,eu:w319027359,fuera,k,Peggy's Pasture,52.66711,1.16601,acceso private
+rojo,True,osm,w319476005,eu:w319476005,fuera,a,,57.05607,-4.12947,acceso private
+rojo,True,osm,w33795797,eu:w33795797,fuera,r,ULMC Caseg Fraith Hut,53.12188,-3.96828,acceso private
+rojo,True,osm,w350751052,eu:w350751052,fuera,k,DGB-Jugendcamp Markelfingen,47.7276,9.02777,acceso no
+rojo,True,osm,w35147110,eu:w35147110,fuera,f,Via Ferrata Tichodrome,46.95921,6.72931,acceso no
+rojo,True,osm,w35332058,eu:w35332058,fuera,k,Feriendorf am Flämingbad,51.90001,12.43985,acceso private
+rojo,True,osm,w358220139,eu:w358220139,fuera,k,Le Domaine de Louvarel,46.49389,5.32601,acceso private
+rojo,True,osm,w358301719,eu:w358301719,fuera,e,West Cirque Access (CLOSED FOR 2027),50.05975,-122.96154,acceso no
+rojo,True,osm,w361814396,eu:w361814396,fuera,l,Rifugio Enzo Aldo in Pontogna,45.75994,10.19602,acceso private
+rojo,True,osm,w364564622,eu:w364564622,fuera,l,Capanna Sociale Val Vallaro,46.22901,10.43718,acceso private
+rojo,True,osm,w365275581,eu:w365275581,fuera,a,,49.53016,14.17551,acceso private
+rojo,True,osm,w367004682,eu:w367004682,fuera,l,Enzian-Hütte,47.66778,11.49781,acceso private
+rojo,True,osm,w36722641,eu:w36722641,fuera,l,Ricovero Casa Cadorna,45.83607,13.5595,acceso private
+rojo,True,osm,w36738634,eu:w36738634,fuera,k,Sonia,45.43613,12.43589,acceso private
+rojo,True,osm,w368191948,eu:w368191948,fuera,k,AWV Coburg,50.15927,11.07701,acceso private
+rojo,True,osm,w369358702,eu:w369358702,fuera,r,хотел Мусала,42.19786,23.58726,cerrado
+rojo,True,osm,w37046100,eu:w37046100,fuera,k,Jugendzeltplatz Villingen-Schwenningen,48.05639,8.42495,acceso private
+rojo,True,osm,w37105518,eu:w37105518,fuera,r,Rifugio Bolettone,45.83712,9.18048,en desuso/abandonado (etiquetas OSM); cerrado
+rojo,True,osm,w373357975,eu:w373357975,fuera,a,Leirplass Hogstadvika,58.88634,5.85885,acceso private
+rojo,True,osm,w373590747,eu:w373590747,fuera,k,Glade 4,52.976,-1.443,acceso private
+rojo,True,osm,w373590817,eu:w373590817,fuera,k,Glade 2,52.9762,-1.44224,acceso private
+rojo,True,osm,w375935269,eu:w375935269,fuera,k,Bradley Wood Scout Campsite & Activity Centre,53.68769,-1.77008,acceso private
+rojo,True,osm,w375982591,eu:w375982591,fuera,k,ZHP Stanica Fenton,53.2856,-0.74781,acceso private
+rojo,True,osm,w37655759,eu:w37655759,fuera,l,Rauhalmhütte,47.6496,11.64849,acceso private
+rojo,True,osm,w376897398,eu:w376897398,fuera,k,Camping municipal,48.97171,-1.05637,acceso no
+rojo,True,osm,w380412849,eu:w380412849,fuera,k,Zeltplatz Wanderverein Soden,49.92465,9.23556,acceso private
+rojo,True,osm,w381702992,eu:w381702992,fuera,k,Scout 4,52.97513,-1.44188,acceso private
+rojo,True,osm,w381703673,eu:w381703673,fuera,k,Scout 3,52.9759,-1.44183,acceso private
+rojo,True,osm,w382061019,eu:w382061019,fuera,k,Centrale dell'Anapo,37.10216,14.95662,acceso private
+rojo,True,osm,w385823073,eu:w385823073,fuera,k,Camp U Medvěda,44.54567,22.15801,acceso private
+rojo,True,osm,w388321922,eu:w388321922,fuera,k,Nowhurst Camp Site,51.07888,-0.38284,acceso private
+rojo,True,osm,w389876267,eu:w389876267,fuera,f,Ferrata Alfredo Benini,46.18678,10.89975,acceso no
+rojo,True,osm,w390403898,eu:w390403898,fuera,f,Klettersteig Wartsteinband,47.65148,12.80495,acceso no
+rojo,True,osm,w404724859,eu:w404724859,fuera,l,Wanderhütte Obervogelgesang,50.94363,14.01255,acceso private
+rojo,True,osm,w40526818,eu:w40526818,fuera,f,Klettersteig Pursteinwand,46.91316,11.94675,acceso no
+rojo,True,osm,w406298192,eu:w406298192,fuera,l,Chatka Wielkanocna,50.78263,15.56664,acceso private
+rojo,True,osm,w40719448,eu:w40719448,fuera,r,Tannheimer Hütte,47.4957,10.61979,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,w40817524,eu:w40817524,fuera,k,,49.29033,9.65506,acceso private
+rojo,True,osm,w408196296,eu:w408196296,fuera,k,La Hormiga,-34.83535,-58.29075,cerrado
+rojo,True,osm,w40958458,eu:w40958458,fuera,l,Chalet Scout Saint-Maurice,45.89188,6.13515,acceso private
+rojo,True,osm,w409870893,eu:w409870893,fuera,k,Zeltgemeinschaft Dänisch-Nienhof,54.48469,10.12298,acceso private
+rojo,True,osm,w411783773,eu:w411783773,fuera,l,Rifugio Madonna della Cona,42.85431,13.19661,acceso private
+rojo,True,osm,w416962978,eu:w416962978,fuera,c,Frantoio Ipogeo di Masseria Pezze D'Aglio,40.81924,17.41207,acceso private
+rojo,True,osm,w418961473,eu:w418961473,fuera,l,Cabane de la Flaconniere,47.91022,6.77018,acceso no
+rojo,True,osm,w42543489,eu:w42543489,fuera,k,Familiensportbund DIE INSEL,48.35161,11.44017,acceso private
+rojo,True,osm,w428155082,eu:w428155082,fuera,l,Debela Gora,46.14847,21.9188,acceso private
+rojo,True,osm,w430222586,eu:w430222586,fuera,a,,68.47013,15.89334,acceso private
+rojo,True,osm,w434313974,eu:w434313974,fuera,k,Campingplatz (privat),52.14437,12.66639,acceso private
+rojo,True,osm,w438843221,eu:w438843221,fuera,l,Bivacco della Pedata,42.71414,13.34524,acceso private
+rojo,True,osm,w440864867,eu:w440864867,fuera,l,Schweinlachhütte,48.80072,8.28441,acceso private
+rojo,True,osm,w441792850,eu:w441792850,fuera,e,Sauce Myrtille,45.88543,6.75759,acceso no
+rojo,True,osm,w44385318,eu:w44385318,fuera,k,Watersportvereniging Randwijck,50.82824,5.70131,acceso private
+rojo,True,osm,w450056012,eu:w450056012,fuera,k,Zeltplatz im Eichbott,49.13633,9.10889,acceso private
+rojo,True,osm,w450102678,eu:w450102678,fuera,l,Válovy,48.79231,18.06027,acceso private
+rojo,True,osm,w452420305,eu:w452420305,fuera,k,Campingfreunde Schusterwörth e.V.,49.76782,8.43947,acceso private
+rojo,True,osm,w453412117,eu:w453412117,fuera,l,,50.74885,7.20484,acceso private
+rojo,True,osm,w45964966,eu:w45964966,fuera,a,RV park Leipzig center and zoo,51.35679,12.38477,acceso private
+rojo,True,osm,w464326336,eu:w464326336,fuera,l,ragojaurehytta,67.47313,16.09187,acceso private
+rojo,True,osm,w46671318,eu:w46671318,fuera,l,,50.66936,6.15825,acceso no
+rojo,True,osm,w467819720,eu:w467819720,fuera,r,Rifugio Fontanelle,43.89101,11.70743,acceso private
+rojo,True,osm,w47387695,eu:w47387695,fuera,k,Dauercamping Freizeitgemeinschaft Karpfenzug,49.42782,8.45651,acceso private
+rojo,True,osm,w481917031,eu:w481917031,fuera,v,,47.59663,7.5336,acceso private
+rojo,True,osm,w485965903,eu:w485965903,fuera,l,Three Fingers Lookout,48.1699,-121.68779,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,w49209730,eu:w49209730,fuera,k,Campingplatz Sondernheim,49.19583,8.36619,acceso private
+rojo,True,osm,w492260191,eu:w492260191,fuera,l,Schutzhütte am Kemitzenstein,50.05074,11.1105,acceso private
+rojo,True,osm,w495485972,eu:w495485972,fuera,k,La Pomme de Pin,43.67393,-1.35817,acceso private
+rojo,True,osm,w500083740,eu:w500083740,fuera,l,Jankošová chata,48.82567,19.972,acceso private
+rojo,True,osm,w501369469,eu:w501369469,fuera,k,Kamp Špik,46.48595,13.83679,acceso private
+rojo,True,osm,w51349457,eu:w51349457,fuera,k,Camping Rheinblick,49.76862,8.4352,acceso private
+rojo,True,osm,w517094823,eu:w517094823,fuera,a,Camping Löwenhof - Leone,46.73469,11.64749,acceso private
+rojo,True,osm,w51814674,eu:w51814674,fuera,k,,50.8815,10.02415,acceso private
+rojo,True,osm,w52299135,eu:w52299135,fuera,l,Rifugio Santa Barbara,37.69864,14.97501,acceso private
+rojo,True,osm,w524902563,eu:w524902563,fuera,k,Parque da Juventude Adventista (Campismo),40.08792,-8.86796,acceso private
+rojo,True,osm,w529708100,eu:w529708100,fuera,k,Ølgod campingplads,55.81246,8.61382,cerrado
+rojo,True,osm,w530886976,eu:w530886976,fuera,l,,63.8798,22.89029,acceso private
+rojo,True,osm,w533790583,eu:w533790583,fuera,l,,50.105,7.75585,acceso private
+rojo,True,osm,w533980404,eu:w533980404,fuera,k,Camping Lou Cigalon,43.33194,5.082,acceso no
+rojo,True,osm,w537157650,eu:w537157650,fuera,k,Wohlfühloase am Trausdorfberg,47.02575,15.70716,acceso private
+rojo,True,osm,w538229472,eu:w538229472,fuera,l,Latvajärvi vuokrakämppä,66.0696,27.78117,acceso private
+rojo,True,osm,w543801595,eu:w543801595,fuera,k,Campo Scout Migliarina,43.8774,10.256,acceso private
+rojo,True,osm,w553640519,eu:w553640519,fuera,v,SONED Teboulba نقطة تصريف المياه بطبلبة,35.65043,10.98444,acceso private
+rojo,True,osm,w57826672,eu:w57826672,fuera,l,Jagdhütte Elenberg,47.53678,7.9985,acceso private
+rojo,True,osm,w583924459,eu:w583924459,fuera,k,Camping Brongaard,51.83109,4.17827,acceso private
+rojo,True,osm,w587956270,eu:w587956270,fuera,k,NTKC Huizen,52.30953,5.21941,acceso private
+rojo,True,osm,w589319151,eu:w589319151,fuera,f,Klammgrabensteig,47.38408,15.49387,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,w59062159,eu:w59062159,fuera,k,Tolmers,51.71843,-0.11635,acceso private
+rojo,True,osm,w59411694,eu:w59411694,fuera,l,Oberseite Alm,46.93029,12.31863,acceso private
+rojo,True,osm,w607973577,eu:w607973577,fuera,a,,46.60607,6.95807,acceso no
+rojo,True,osm,w60931262,eu:w60931262,fuera,f,Via Ferrata - L'Échelle de l'Enfer,45.30361,5.88614,acceso no
+rojo,True,osm,w617494231,eu:w617494231,fuera,l,Capanna Fonte a Noce,43.7506,10.50984,acceso private
+rojo,True,osm,w617694402,eu:w617694402,fuera,l,Baita Napoleù,46.00923,10.0898,acceso private
+rojo,True,osm,w618602799,eu:w618602799,fuera,k,CNTM (Club nautique),50.51689,4.22394,acceso private
+rojo,True,osm,w624418601,eu:w624418601,fuera,k,Kukkolan leirikeskus,61.35186,24.42094,acceso private
+rojo,True,osm,w625775070,eu:w625775070,fuera,a,New Inn Caravan Park,53.4215,0.19433,acceso private
+rojo,True,osm,w636573206,eu:w636573206,fuera,k,YHA Eden Project,50.3634,-4.74927,cerrado
+rojo,True,osm,w639762907,eu:w639762907,fuera,f,Via Ferrata La Traditionelle: Première Partie,44.23015,6.89999,acceso no
+rojo,True,osm,w639762911,eu:w639762911,fuera,f,Via Ferrata La Traditionelle: Pilier à Strates,44.23387,6.90445,acceso no
+rojo,True,osm,w639762913,eu:w639762913,fuera,f,Via Ferrata La Traditionelle: Secteur des Passerelles,44.23582,6.90751,acceso no
+rojo,True,osm,w641314854,eu:w641314854,fuera,f,Via Ferrata Rochers de Saint-Ours: L'Ourson,44.48813,6.81135,acceso no
+rojo,True,osm,w641314856,eu:w641314856,fuera,f,Via Ferrata Rochers de Saint-Ours: L'Aiguille de Luce & du Coq,44.48997,6.81003,acceso no
+rojo,True,osm,w65748134,eu:w65748134,fuera,l,Bivacco Campiluzzi,45.80977,11.1639,acceso private
+rojo,True,osm,w66174846,eu:w66174846,fuera,l,Abri de montagne Brunnenmaettle,47.99758,7.14175,acceso private
+rojo,True,osm,w663479607,eu:w663479607,fuera,l,"""Під г. Гордя""",48.27766,24.70738,acceso private
+rojo,True,osm,w675210190,eu:w675210190,fuera,k,Enneywevers,51.47528,-2.575,cerrado
+rojo,True,osm,w676177505,eu:w676177505,fuera,l,Rif. Di Donato,42.09676,14.04552,acceso private
+rojo,True,osm,w696117436,eu:w696117436,fuera,k,Camping Virage Porsche,47.93468,0.21042,acceso private
+rojo,True,osm,w698113821,eu:w698113821,fuera,l,Rifugio Alleluia,44.03255,10.19922,acceso private
+rojo,True,osm,w700763967,eu:w700763967,fuera,l,Capanna Garnerone,44.12101,10.18132,acceso private
+rojo,True,osm,w70828685,eu:w70828685,fuera,k,Schlaubetal Camping,52.23053,14.42439,acceso private
+rojo,True,osm,w711133687,eu:w711133687,fuera,f,Goldweg Klettersteig,46.84895,10.55565,acceso no
+rojo,True,osm,w715789764,eu:w715789764,fuera,k,Dětský tábor,49.67988,16.33895,acceso private
+rojo,True,osm,w71831445,eu:w71831445,fuera,l,,48.6879,20.58889,acceso private
+rojo,True,osm,w719654397,eu:w719654397,fuera,k,Hurricane,51.84145,1.02301,acceso private
+rojo,True,osm,w72080845,eu:w72080845,fuera,k,Jugendzeltplatz am Ansveruskreuz,53.71624,10.73881,acceso private
+rojo,True,osm,w721109567,eu:w721109567,fuera,l,Cabane des Grands Plans,44.80926,6.44226,acceso private
+rojo,True,osm,w722117524,eu:w722117524,fuera,k,Pfadfinderplatz - DPSG Stamm Kaster,51.01119,6.55362,acceso private
+rojo,True,osm,w72392060,eu:w72392060,fuera,k,Campingplatz Haithabu,54.50152,9.57342,acceso private
+rojo,True,osm,w724759402,eu:w724759402,fuera,k,Meggernie Outdoor Centre,56.59314,-4.31241,acceso private
+rojo,True,osm,w729485418,eu:w729485418,fuera,k,Camping GCU de Prémanon,46.46269,6.03574,acceso private
+rojo,True,osm,w731247253,eu:w731247253,fuera,k,GCU Saint-Georges-d'Oléron,45.9904,-1.31365,acceso private
+rojo,True,osm,w744173912,eu:w744173912,fuera,r,Im Fall,46.97504,8.63334,acceso private
+rojo,True,osm,w745341029,eu:w745341029,fuera,k,Budapest XII. Kerület Hegyvidéki Önkormányzat Üdülőtábora,47.2298,18.96645,acceso private
+rojo,True,osm,w74613989,eu:w74613989,fuera,l,Rifugio Avert Darengo,46.22447,9.25997,acceso private
+rojo,True,osm,w746816728,eu:w746816728,fuera,k,Lake Holloman Campground,32.80838,-106.12261,cerrado
+rojo,True,osm,w749821108,eu:w749821108,fuera,a,The Ride,50.37745,-4.09963,acceso private
+rojo,True,osm,w760170808,eu:w760170808,fuera,l,,48.05057,24.80989,acceso private
+rojo,True,osm,w769154793,eu:w769154793,fuera,k,Camping De Geuldert,51.73672,5.92857,acceso private
+rojo,True,osm,w79942070,eu:w79942070,fuera,l,Rifugio Il Giovo,46.15482,9.17356,cerrado
+rojo,True,osm,w802016132,eu:w802016132,fuera,k,Vereins-Zeltplatz,52.0358,11.84079,acceso private
+rojo,True,osm,w804479358,eu:w804479358,fuera,l,"Будинки ""Едельвейс""",48.40123,24.5163,acceso private
+rojo,True,osm,w818078961,eu:w818078961,fuera,a,Oaklands,51.71445,-0.41343,acceso private
+rojo,True,osm,w819817384,eu:w819817384,fuera,k,Harmergreen Scout Camp Site,51.84129,-0.18119,acceso private
+rojo,True,osm,w824169056,eu:w824169056,fuera,k,Tentenkamp Jomahei,51.08142,5.66387,acceso private
+rojo,True,osm,w827694084,eu:w827694084,fuera,k,,58.2123,8.3882,acceso private
+rojo,True,osm,w82803160,eu:w82803160,fuera,l,Bleier-Hütte,47.72981,12.19594,acceso private
+rojo,True,osm,w828529125,eu:w828529125,fuera,k,Sannäs,61.78336,16.68828,acceso private
+rojo,True,osm,w833438202,eu:w833438202,fuera,f,Attersee Klettersteig - Ehemaliger Verlauf,47.80525,13.5528,en desuso/abandonado (etiquetas OSM); acceso no; cerrado
+rojo,True,osm,w836761169,eu:w836761169,fuera,l,Cabane pastorale de la Lavine (Valgaudemar),44.815,6.25872,acceso private
+rojo,True,osm,w839918178,eu:w839918178,fuera,k,Lochgoilhead Scout Camp,56.17116,-4.9005,acceso private
+rojo,True,osm,w840765004,eu:w840765004,fuera,k,,49.53432,16.17005,acceso private
+rojo,True,osm,w844957291,eu:w844957291,fuera,k,Biwakplatz,47.82427,11.04082,acceso no
+rojo,True,osm,w845680352,eu:w845680352,fuera,l,Cabane de Mirabail,42.63721,1.66408,acceso private
+rojo,True,osm,w850446244,eu:w850446244,fuera,r,,42.0759,23.92542,cerrado
+rojo,True,osm,w85717033,eu:w85717033,fuera,k,Dauercamping,49.42493,8.4715,acceso private
+rojo,True,osm,w86350348,eu:w86350348,fuera,l,Capanna sociale Giacomo Ghislandi,45.85025,9.46092,acceso private
+rojo,True,osm,w868011913,eu:w868011913,fuera,k,Downe Activity Center,51.32254,0.05022,acceso private
+rojo,True,osm,w870016373,eu:w870016373,fuera,l,"Cabane pastorale d'Urduas ""Le Louch""",42.8785,0.89054,acceso private
+rojo,True,osm,w88488966,eu:w88488966,fuera,l,Capanna Sinel,45.73425,11.10783,acceso private
+rojo,True,osm,w894052779,eu:w894052779,fuera,k,Camping la Valette,44.27951,4.10056,acceso no
+rojo,True,osm,w923359313,eu:w923359313,fuera,l,Indre Syltevik,70.5476,30.35381,acceso private
+rojo,True,osm,w923896793,eu:w923896793,fuera,v,,54.19527,-3.29098,acceso private
+rojo,True,osm,w925880153,eu:w925880153,fuera,k,Pražanka,49.79058,13.77128,acceso private
+rojo,True,osm,w933231538,eu:w933231538,fuera,k,Interessengemeinschaft Campingobjekt „Tonsee“ e.V.,52.15977,13.68976,acceso private
+rojo,True,osm,w94190311,eu:w94190311,fuera,l,Ex Rifugio Monte Misone,45.96732,10.83266,acceso private
+rojo,True,osm,w94610847,eu:w94610847,fuera,r,Blackrock Cottage,56.63718,-4.8263,acceso private
+rojo,True,osm,w95563265,eu:w95563265,fuera,k,,54.98796,8.36172,acceso private
+rojo,True,osm,w956034902,eu:w956034902,fuera,a,Dernford Farm,52.13551,0.14666,acceso private
+rojo,True,osm,w956557876,eu:w956557876,fuera,k,,42.3912,25.4182,acceso private
+rojo,True,osm,w96105790,eu:w96105790,fuera,l,Innichner Alm - Malga di San Candido,46.70925,12.28971,acceso private
+rojo,True,osm,w963420048,eu:w963420048,fuera,k,Het Abbertsbos,52.50552,5.84072,acceso private
+rojo,True,osm,w96597392,eu:w96597392,fuera,k,Camping Flaschberger,46.63182,13.39749,acceso private
+rojo,True,osm,w966989107,eu:w966989107,fuera,a,Aree Attrezzate Maremonti,37.90795,15.1441,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,w96841604,eu:w96841604,fuera,r,Altusrieder Hütte,47.55029,10.14455,acceso private
+rojo,True,osm,w968564476,eu:w968564476,fuera,k,,53.1913,-6.2808,acceso private
+rojo,True,osm,w969493047,eu:w969493047,fuera,r,Хижа Момин Кладенец,42.40843,22.89145,cerrado
+rojo,True,osm,w97009361,eu:w97009361,fuera,r,Schwandalpe,47.54517,10.08321,acceso private
+rojo,True,osm,w970867916,eu:w970867916,fuera,k,Naturistencamping Aamsveen,52.17962,6.94003,acceso private
+rojo,True,osm,w975617985,eu:w975617985,fuera,f,Ferrata Via Avalon,43.14435,16.58835,acceso no
+rojo,True,osm,w975721529,eu:w975721529,fuera,l,,46.04698,14.51804,acceso private
+rojo,True,osm,w97936301,eu:w97936301,fuera,k,Camping-Freunde Berlin,52.39549,13.16351,acceso private
+rojo,True,osm,w98130975,eu:w98130975,fuera,k,Camping de Bernezac,45.64083,-1.07814,acceso private
+rojo,True,osm,w987006141,eu:w987006141,fuera,l,Winchester Mountain Lookout,48.95652,-121.64301,en desuso/abandonado (etiquetas OSM)
+rojo,True,osm,w988089980,eu:w988089980,fuera,k,Fordell Firs,56.05318,-3.37794,acceso private
+rojo,True,osm,w988355889,eu:w988355889,fuera,k,Camp Gateway - Staten Island,40.59978,-74.05533,cerrado
+rojo,True,osm,w998616902,eu:w998616902,fuera,l,Slakki,65.05565,-17.61669,acceso private
+rojo,True,osm,r13840523,inv:r13840523,invierno,i,Skitourenabend Sudelfeld Route 1,47.67765,12.02475,acceso no
+rojo,True,osm,w102474694,inv:w102474694;w184610508;w945959003;w1369342873,invierno,i,Tannalpstrasse,46.77398,8.27678,acceso private
+rojo,True,osm,w184610508,inv:w102474694;w184610508;w945959003;w1369342873,invierno,i,Tannalpstrasse,46.77398,8.27678,acceso private
+rojo,True,osm,w1026356226,inv:w170315043;w1026356226;w1026356228;w1204855879,invierno,i,Route du Ganet,46.62282,7.19023,acceso private
+rojo,True,osm,w331942882,inv:w249294880;w249294884;w331942879;w331942880;w331942882,invierno,i,Senda de Raquetas de Nieve,42.79359,-0.52932,acceso private
+rojo,True,osm,w441792850,inv:w441792850,invierno,i,Sauce Myrtille,45.88543,6.75759,acceso no
+rojo,True,osm,w8328563,inv:w8328563,invierno,i,Fürstenbrunnensteig,50.02772,11.81279,acceso no
+rojo,True,osm,w967370226,inv:w967370225;w967370226,invierno,i,Sältenüebweg,46.74356,9.82656,acceso no
+rojo,True,osm,w977026115,inv:w977026115,invierno,i,Frutt,46.77402,8.26972,acceso private
+naranja,True,osm,n12778965509,C-OSM-6227,espana,c,Cueva de Refugio,41.78099,-3.10006,borrado en OSM
+naranja,True,osm,r20517366,R-OSM-2276,espana,r,Refugio de Viadós,42.660624,0.377273,borrado en OSM
+naranja,True,osm,n12241985195,esc:n12241985195,escalada,e,Sector 6 Boulder 42,46.42954,8.84957,borrado en OSM
+naranja,True,osm,n12241985197,esc:n12241985197,escalada,e,Sector 6 Boulder 36,46.42914,8.84968,borrado en OSM
+naranja,True,osm,n12241987455,esc:n12241987455,escalada,e,Sector 6 Boulder 45,46.42955,8.84891,borrado en OSM
+naranja,True,osm,n12241987457,esc:n12241987457,escalada,e,Sector 6 Boulder 41,46.42939,8.84932,borrado en OSM
+naranja,True,osm,n12241987460,esc:n12241987460,escalada,e,Sector 6 Boulder 38,46.42924,8.8492,borrado en OSM
+naranja,True,osm,n12241987462,esc:n12241987462,escalada,e,Sector 6 Boulder 20,46.42838,8.8493,borrado en OSM
+naranja,True,osm,n12241987469,esc:n12241987469,escalada,e,Sector 6 Boulder 7,46.429,8.84746,borrado en OSM
+naranja,True,osm,n12241987474,esc:n12241987474,escalada,e,Sector 6 Boulder 3,46.4293,8.84837,borrado en OSM
+naranja,True,osm,n12241987476,esc:n12241987476,escalada,e,Sector 6 Boulder 1,46.4295,8.8483,borrado en OSM
+naranja,True,osm,n10001542921,eu:n10001542921,fuera,r,,46.8771,13.17918,no existe en OSM (borrado o fusionado)
+naranja,True,osm,n10313748152,eu:n10313748152,fuera,w,,51.7292,19.49024,borrado en OSM
+naranja,True,osm,n1052586742,eu:n1052586742,fuera,k,,52.9329,-3.18063,borrado en OSM
+naranja,True,osm,n1323506094,eu:n1323506094,fuera,a,,40.34627,-7.80932,borrado en OSM
+naranja,True,osm,n13990544352,eu:n13990544352,fuera,w,,48.83118,2.41709,borrado en OSM
+naranja,True,osm,n4580348232,eu:n4580348232,fuera,w,Wasserspender,51.57041,8.10564,borrado en OSM
+naranja,True,osm,n8735939439,eu:n8735939439,fuera,k,Ideal Camping,40.87624,14.04647,borrado en OSM
+naranja,True,osm,w119095236,eu:w119095236,fuera,k,Camping 't Wantij,53.40457,5.38001,borrado en OSM
+naranja,True,osm,w887217021,eu:w887217021,fuera,e,R2,46.02974,-74.28331,borrado en OSM
+naranja,True,osm,w887217023,eu:w887217023,fuera,e,R4,46.02726,-74.28293,borrado en OSM
+blanco,True,osm,w1282272637,P-OSM-2901,espana,p,Camping (sin nombre en OSM),38.38945,-0.41505,nombre en la fuente: «Sunset Camper Área»
+blanco,True,osm,n12090977456,esc:n12090977456,escalada,e,Zona de escalada sin nombre,47.10158,11.81068,nombre en la fuente: «Kinderparadies»
+blanco,True,osm,n12945390007,esc:n12945390007,escalada,e,Zona de escalada sin nombre,44.27879,7.00754,nombre en la fuente: «Monkey»
+blanco,True,osm,n13075627999,esc:n13075627999,escalada,e,Zona de escalada sin nombre,44.17134,7.30208,nombre en la fuente: «Gruppo Aosta»
+blanco,True,osm,n1598939343,esc:n1598939343,escalada,e,Zona de escalada sin nombre,47.22314,10.91995,nombre en la fuente: «Mixedgartl»
+blanco,True,osm,n1598941288,esc:n1598941288,escalada,e,Zona de escalada sin nombre,47.05893,10.97916,nombre en la fuente: «Burgstein Eisfall»
+blanco,True,osm,n2754952587,esc:n2754952587,escalada,e,Zona de escalada sin nombre,47.724,18.57582,nombre en la fuente: «Falmászóhely»
+blanco,True,osm,n4395944669,esc:n4395944669,escalada,e,Zona de escalada sin nombre,42.0048,8.79317,nombre en la fuente: «Voie du CAF»
+blanco,True,osm,n4406826272,esc:n4406826272,escalada,e,Zona de escalada sin nombre,41.79998,9.2138,nombre en la fuente: «Arête de Zonza variante»
+blanco,True,osm,n5640425421,esc:n5640425421,escalada,e,Zona de escalada sin nombre,41.59073,1.80188,nombre en la fuente: «Sol Solet»
+blanco,True,osm,n5830706301,esc:n5830706301,escalada,e,Zona de escalada sin nombre,46.01551,6.89854,nombre en la fuente: «L'île aux Razmokets»
+blanco,True,osm,n670109140,esc:n670109140,escalada,e,Zona de escalada sin nombre,43.09401,-0.07659,nombre en la fuente: «Grottes du Roy»
+blanco,True,osm,n6863083640,esc:n6863083640,escalada,e,Zona de escalada sin nombre,44.17945,7.292,nombre en la fuente: «Le Chant de la Dinde»
+blanco,True,osm,n7618103050,esc:n7618103050,escalada,e,Zona de escalada sin nombre,53.33343,-1.58475,nombre en la fuente: «Angel Cave»
+blanco,True,osm,n8148627938,esc:n8148627938,escalada,e,Zona de escalada sin nombre,46.17744,8.30822,nombre en la fuente: «Via Il Cammino del Sole»
+blanco,True,osm,n8155097105,esc:n8155097105,escalada,e,Zona de escalada sin nombre,45.83291,8.10341,nombre en la fuente: «Via Normale»
+blanco,True,osm,n9120157712,esc:n9120157712,escalada,e,Zona de escalada sin nombre,45.99231,6.46566,nombre en la fuente: «Fanfoué des Pnottas»
+blanco,True,osm,n9126189111,esc:n9126189111,escalada,e,Zona de escalada sin nombre,44.94101,6.28581,nombre en la fuente: «Tête de la Maye : Pain Grillé»
+blanco,True,osm,n9129893425,esc:n9129893425,escalada,e,Zona de escalada sin nombre,42.14638,24.75302,nombre en la fuente: «Rock (20-30 m) with hooks»
+blanco,True,osm,n9466132207,esc:n9466132207,escalada,e,Zona de escalada sin nombre,47.43896,11.31162,nombre en la fuente: «Gams N Edelweiss»
+blanco,True,osm,n9918032109,esc:n9918032109,escalada,e,Zona de escalada sin nombre,46.56845,23.67043,nombre en la fuente: «New age»
+blanco,True,osm,r10108962,esc:r10108962,escalada,e,Zona de escalada sin nombre,45.37858,6.73151,nombre en la fuente: «Via Ferrata Cascade de la Fraîche»
+blanco,True,osm,r10226449,esc:r10226449,escalada,e,Zona de escalada sin nombre,45.29484,6.9177,nombre en la fuente: «Via Ferrata Le Pichet»
+blanco,True,osm,r10621005,esc:r10621005,escalada,e,Zona de escalada sin nombre,50.83279,14.35895,nombre en la fuente: «Via Ferrata Kavárnička»
+blanco,True,osm,r10656261,esc:r10656261,escalada,e,Zona de escalada sin nombre,49.39572,16.77703,nombre en la fuente: «Ferratový Park Velká Dohoda»
+blanco,True,osm,r11271624,esc:r11271624,escalada,e,Zona de escalada sin nombre,45.46119,6.71756,nombre en la fuente: «Via Ferrata Plan-du-Bouc»
+blanco,True,osm,r13162947,esc:r13162947,escalada,e,Zona de escalada sin nombre,45.23482,6.75604,nombre en la fuente: «Via Ferrata L'École Buissonnière»
+blanco,True,osm,r13164378,esc:r13164378,escalada,e,Zona de escalada sin nombre,45.30268,6.94275,nombre en la fuente: «Via Ferrata du Col de la Madeleine»
+blanco,True,osm,r14599911,esc:r14599911,escalada,e,Zona de escalada sin nombre,44.67617,6.30104,nombre en la fuente: «Via Ferrata Le Rocher d'Arthouze»
+blanco,True,osm,r15092990,esc:r15092990,escalada,e,Zona de escalada sin nombre,45.60984,5.97864,nombre en la fuente: «Les Via Ferrata Jules Carret: Grotte à Carret»
+blanco,True,osm,r16021849,esc:r16021849,escalada,e,Zona de escalada sin nombre,43.64188,3.17789,nombre en la fuente: «Via Ferrata les Balcons de l'Orb»
+blanco,True,osm,r16532901,esc:r16532901,escalada,e,Zona de escalada sin nombre,45.22086,6.80808,nombre en la fuente: «Via Ferrata les Gorges d'Ambin»
+blanco,True,osm,r16625364,esc:r16625364,escalada,e,Zona de escalada sin nombre,42.95588,-0.19671,nombre en la fuente: «Via Ferrata Falaise du Then»
+blanco,True,osm,r1717304,esc:r1717304,escalada,e,Zona de escalada sin nombre,46.05779,6.76328,nombre en la fuente: «Via Ferrata du Mont»
+blanco,True,osm,r17887615,esc:r17887615,escalada,e,Zona de escalada sin nombre,41.9303,9.27022,nombre en la fuente: «Via Ferrata de Chisa»
+blanco,True,osm,r18048121,esc:r18048121,escalada,e,Zona de escalada sin nombre,47.45738,13.82493,nombre en la fuente: «Klettersteig Franz»
+blanco,True,osm,r18048123,esc:r18048123,escalada,e,Zona de escalada sin nombre,47.45647,13.82792,nombre en la fuente: «Hilde-Klettersteig»
+blanco,True,osm,r1959909,esc:r1959909,escalada,e,Zona de escalada sin nombre,47.54577,12.92094,nombre en la fuente: «Berchtesgadener Weg»
+blanco,True,osm,r19663627,esc:r19663627,escalada,e,Zona de escalada sin nombre,45.97945,7.66575,nombre en la fuente: «Hörnligrat»
+blanco,True,osm,r20044811,esc:r20044811,escalada,e,Zona de escalada sin nombre,46.10649,2.93678,nombre en la fuente: «Via Ferrata Les Gorges de la Sioule»
+blanco,True,osm,r21366324,esc:r21366324,escalada,e,Zona de escalada sin nombre,45.69107,3.92739,nombre en la fuente: «Via Ferrata Gorges du Diable»
+blanco,True,osm,r21371156,esc:r21371156,escalada,e,Zona de escalada sin nombre,46.11314,3.67041,nombre en la fuente: «Via Ferrata de Grand Bois»
+blanco,True,osm,r21724942,esc:r21724942,escalada,e,Zona de escalada sin nombre,44.47804,6.54428,nombre en la fuente: «Via Ferrata des Orres: La Cascade»
+blanco,True,osm,r8372407,esc:r8372407,escalada,e,Zona de escalada sin nombre,46.97908,6.00532,nombre en la fuente: «Via Ferrata Les Baumes du Verneau»
+blanco,True,osm,r8441226,esc:r8441226,escalada,e,Zona de escalada sin nombre,47.42304,13.70197,nombre en la fuente: «Kali Kinderklettersteig»
+blanco,True,osm,r8516251,esc:r8516251,escalada,e,Zona de escalada sin nombre,45.21749,6.21038,nombre en la fuente: «Via Ferrata Comborcière»
+blanco,True,osm,r8526639,esc:r8526639,escalada,e,Zona de escalada sin nombre,46.52583,6.01955,nombre en la fuente: «Via Ferrata La Roche au Dade - Parcours Initial»
+blanco,True,osm,r8734915,esc:r8734915,escalada,e,Zona de escalada sin nombre,44.83125,6.47522,nombre en la fuente: «Via Ferrata Le Torrent de la Combe»
+blanco,True,osm,r8734929,esc:r8734929,escalada,e,Zona de escalada sin nombre,44.80846,6.50784,nombre en la fuente: «Via Ferrata de Tournoux»
+blanco,True,osm,r8803342,esc:r8803342,escalada,e,Zona de escalada sin nombre,45.02182,6.47949,nombre en la fuente: «Via Ferrata L'Aiguillette du Lauzet»
+blanco,True,osm,r8808951,esc:r8808951,escalada,e,Zona de escalada sin nombre,44.08859,7.5877,nombre en la fuente: «Via Ferrata de Tende (Les Comtes Lascaris)»
+blanco,True,osm,r8834558,esc:r8834558,escalada,e,Zona de escalada sin nombre,47.89302,6.88635,nombre en la fuente: «Via Ferrata La Source de la Moselle»
+blanco,True,osm,r8835224,esc:r8835224,escalada,e,Zona de escalada sin nombre,44.42372,3.21011,nombre en la fuente: «Via Ferrata de Roqueprins»
+blanco,True,osm,r8836514,esc:r8836514,escalada,e,Zona de escalada sin nombre,44.4473,3.90842,nombre en la fuente: «Via Ferrata du Lac de Villefort»
+blanco,True,osm,r8845831,esc:r8845831,escalada,e,Zona de escalada sin nombre,45.91327,5.51614,nombre en la fuente: «Via Ferrata La Guinguette»
+blanco,True,osm,r8859356,esc:r8859356,escalada,e,Zona de escalada sin nombre,44.75476,6.78998,nombre en la fuente: «Via Ferrata Château-Queyras»
+blanco,True,osm,r8873714,esc:r8873714,escalada,e,Zona de escalada sin nombre,44.20015,3.58973,nombre en la fuente: «Via Ferrata de Rousses (Gorges du Tapoul)»
+blanco,True,osm,r8878704,esc:r8878704,escalada,e,Zona de escalada sin nombre,44.67445,5.74941,nombre en la fuente: «Via Ferrata La Berche»
+blanco,True,osm,r8894356,esc:r8894356,escalada,e,Zona de escalada sin nombre,44.48966,6.81081,nombre en la fuente: «Via Ferrata Rochers de Saint-Ours»
+blanco,True,osm,r8897315,esc:r8897315,escalada,e,Zona de escalada sin nombre,44.8182,5.90841,nombre en la fuente: «Via Ferrata Les Vias du Lac du Sautet: Belvédère»
+blanco,True,osm,r8900483,esc:r8900483,escalada,e,Zona de escalada sin nombre,44.69638,5.93453,nombre en la fuente: «Via Ferrata Défilé des Étroits: Voie Vertigo»
+blanco,True,osm,r8940973,esc:r8940973,escalada,e,Zona de escalada sin nombre,42.76687,0.0036,nombre en la fuente: «Via Ferrata Chaos de Coumély»
+blanco,True,osm,r9053153,esc:r9053153,escalada,e,Zona de escalada sin nombre,44.86425,3.31925,nombre en la fuente: «Via Ferrata du Malzieu»
+blanco,True,osm,r9428405,esc:r9428405,escalada,e,Zona de escalada sin nombre,44.9587,6.17018,nombre en la fuente: «Via Ferrata Saint-Christophe»
+blanco,True,osm,r9884588,esc:r9884588,escalada,e,Zona de escalada sin nombre,44.07912,7.21685,nombre en la fuente: «Via Ferrata Baus de la Frema»
+blanco,True,osm,r9910062,esc:r9910062,escalada,e,Zona de escalada sin nombre,45.88267,6.45516,nombre en la fuente: «Via Ferrata Yves Pollet-Villard»
+blanco,True,osm,r9979547,esc:r9979547,escalada,e,Zona de escalada sin nombre,45.96124,6.87828,nombre en la fuente: «Via Ferrata des Evettes»
+blanco,True,osm,r9982704,esc:r9982704,escalada,e,Zona de escalada sin nombre,45.69554,6.27074,nombre en la fuente: «Via Ferrata La Cordée des Dahuts»
+blanco,True,osm,w1023992628,esc:w1023992628,escalada,e,Zona de escalada sin nombre,47.80022,13.70488,nombre en la fuente: «Schütlingeckersteig»
+blanco,True,osm,w1026101322,esc:w1026101322,escalada,e,Zona de escalada sin nombre,47.3001,11.33522,nombre en la fuente: «Hohe Warte Südgrat»
+blanco,True,osm,w1071694959,esc:w1071694959,escalada,e,Zona de escalada sin nombre,47.55035,12.64214,nombre en la fuente: «Pipifax»
+blanco,True,osm,w1180052920,esc:w1180052920,escalada,e,Zona de escalada sin nombre,46.58264,7.27945,nombre en la fuente: «Gastlosen: klassische Überschreitung»
+blanco,True,osm,w1379159539,esc:w1379159539,escalada,e,Zona de escalada sin nombre,46.32458,6.88884,nombre en la fuente: «Torgon Express»
+blanco,True,osm,w139577513,esc:w139577513,escalada,e,Zona de escalada sin nombre,47.39552,11.11567,nombre en la fuente: «Siemens-Wolf»
+blanco,True,osm,w1419727547,esc:w1419727547,escalada,e,Zona de escalada sin nombre,42.78134,-0.45366,nombre en la fuente: «Los Balcones del Anayet»
+blanco,True,osm,w1422519581,esc:w1422519581,escalada,e,Zona de escalada sin nombre,45.89581,6.89571,nombre en la fuente: «Arête des Papillons»
+blanco,True,osm,w1429031535,esc:w1429031535,escalada,e,Zona de escalada sin nombre,38.55328,-2.07501,nombre en la fuente: «Tirolina ferrata Ayna»
+blanco,True,osm,w1547644361,esc:w1547644361,escalada,e,Zona de escalada sin nombre,43.72004,3.55375,nombre en la fuente: «Parapluie»
+blanco,True,osm,w1563098633,esc:w1563098633,escalada,e,Zona de escalada sin nombre,47.55818,12.34545,nombre en la fuente: «Rigelekante»
+blanco,True,osm,w1572416205,esc:w1572416205,escalada,e,Zona de escalada sin nombre,45.02183,6.7245,nombre en la fuente: «Cresta Ungherini»
+blanco,True,osm,w1575565185,esc:w1575565185,escalada,e,Caprice des Dieux,46.42841,8.84842,nombre en la fuente: «Merite le Detour»
+blanco,True,osm,w173931007,esc:w173931007,escalada,e,Zona de escalada sin nombre,47.36527,10.92161,nombre en la fuente: «Südgrat»
+blanco,True,osm,w176718277,esc:w176718277,escalada,e,Zona de escalada sin nombre,46.27689,13.14438,nombre en la fuente: «Spigolo del Glemine»
+blanco,True,osm,w27683407,esc:w27683407,escalada,e,Zona de escalada sin nombre,45.75431,6.16683,nombre en la fuente: «La Directe des Bœufs»
+blanco,True,osm,w393883598,esc:w393883598,escalada,e,Zona de escalada sin nombre,45.23525,7.3063,nombre en la fuente: «Falesia Rivlin»
+blanco,True,osm,w529631816,esc:w529631816,escalada,e,Zona de escalada sin nombre,47.54571,12.92383,nombre en la fuente: «1. Band»
+blanco,True,osm,w619376236,esc:w619376236,escalada,e,Zona de escalada sin nombre,47.58451,12.87272,nombre en la fuente: «Auf die Schnelle»
+blanco,True,osm,w703454037,esc:w703454037,escalada,e,Zona de escalada sin nombre,60.9671,10.65922,nombre en la fuente: «Kjosberget»
+blanco,True,osm,w734468997,esc:w734468997,escalada,e,Zona de escalada sin nombre,47.69772,12.98976,nombre en la fuente: «Doriweg»
+blanco,True,osm,w742186980,esc:w742186980,escalada,e,Zona de escalada sin nombre,44.5437,6.87321,nombre en la fuente: «Chaîne du Pas de l'Infernet»
+blanco,True,osm,w832902727,esc:w832902727,escalada,e,Zona de escalada sin nombre,47.57334,12.86968,nombre en la fuente: «Blaueisumrahmung»
+blanco,True,osm,w959734457,esc:w959734457,escalada,e,Zona de escalada sin nombre,44.08859,7.38655,nombre en la fuente: «Voie normale du Neiglier»
+blanco,True,osm,w989145053,esc:w989145053,escalada,e,Zona de escalada sin nombre,47.56192,12.31874,nombre en la fuente: «Jakobsweg»
+blanco,True,osm,n10167724110,eu:n10167724110,fuera,k,2,47.66986,-77.46534,nombre en la fuente: «Pointe-de-Sable»
+blanco,True,osm,n10684464268,eu:n10684464268,fuera,l,Tobermory Hutt,50.52318,-115.01342,nombre en la fuente: «Tobermory Creek Cabin»
+blanco,True,osm,w1389643727,eu:w1389643727,fuera,f,Ibex Klettersteig - Via ferrata Ibex,46.8695,11.27395,nombre en la fuente: «Variante Plattenschleicher»
+blanco,True,osm,w1545878558,eu:w1545878558,fuera,k,Intercamp TJ Volduchy,49.78782,13.64543,nombre en la fuente: «Intercamp Habr»
+blanco,True,osm,w180338152,eu:w180338152,fuera,k,Aginara Beach,37.83652,21.12872,nombre en la fuente: «Camping Aginara»

@@ -1,0 +1,14 @@
+nivel,nueva,fuente,referencia,id,capa,tipo,nombre,lat,lon,incidencia
+naranja,True,wikidata,Q43151508,C-WD-0196,espana,c,Barranco del Galistero,38.73503,-0.16067,la fuente lo sitúa a 11774 m
+naranja,True,wikidata,Q43151320,C-WD-0204,espana,c,"Coves Roges, abrigo 1",38.75767,-0.31856,la fuente lo sitúa a 5286 m
+naranja,True,wikidata,Q11920666,C-WD-2299,espana,c,espluga d'en Ponça,42.1771,1.06444,la fuente lo sitúa a 232 m
+naranja,True,wikidata,Q11922580,C-WD-2523,espana,c,forat de la Bóu,42.27669,0.89422,la fuente lo sitúa a 208 m
+blanco,True,wikidata,Q21789801,C-WD-0859,espana,c,jaciment arqueològic de Sant Gregori,41.13958,0.83557,nombre en la fuente: «Sant Gregori Archeological site»
+blanco,True,wikidata,Q111601534,C-WD-2368,espana,c,Baumes de Caixurma,42.2113,2.55887,nombre en la fuente: «Caixurma caves»
+blanco,True,wikidata,Q25511436,C-WD-2758,espana,c,Covas de Valdavara,42.85292,-7.13576,nombre en la fuente: «Valdavara Caves»
+blanco,True,wikidata,Q109331821,C-WD-2789,espana,c,Berrogei zaldunen haitzuloa,42.9321,-2.7683,nombre en la fuente: «Cave of the Forty Knights»
+blanco,True,wikidata,Q12263435,C-WD-2848,espana,c,cova de Mendukilo,42.97555,-1.92037,nombre en la fuente: «Mendukilo cave»
+blanco,True,wikidata,Q87438923,C-WD-2850,espana,c,Uxar kobazuloa,42.9902,-2.5441,nombre en la fuente: «Uxar cave»
+blanco,True,wikidata,Q105092611,C-WD-2860,espana,c,Mainea,43.03228,-1.92003,nombre en la fuente: «Maine»
+blanco,True,wikidata,Q136523598,C-WD-2903,espana,c,Santakutze kobazuloa,43.25516,-2.38349,nombre en la fuente: «Santakutz Cave»
+blanco,True,wikidata,Q12253005,C-WD-2908,espana,c,Aizpitarteko leizeak,43.265,-1.89,nombre en la fuente: «Aizpitarte»
