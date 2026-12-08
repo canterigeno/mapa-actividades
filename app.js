@@ -1964,7 +1964,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.25';
+const APP_V = 'v3.26';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
@@ -3235,8 +3235,7 @@ function satBtn(m, fondo) {   // fondo(): capa actual de ese mapa; se sustituye 
 // Actividades todavía por rellenar: al marcarlas sale un aviso con guasa (Rafael: «No seas ansioso, esto todavía está por desarrollar y rellenar»).
 function alpPasa(y) { const A = vals('act'); if (y.ak == null) y.ak = ACT_RE_H.test(y.gr || '') ? 'h' : ACT_RE_C.test(y.n || '') ? 'c' : 'a'; return A.has(y.ak); }
 const ANSIA = {a: 'el alpinismo', c: 'las crestas', h: 'el hielo', s: 'la escalada', r: 'las raquetas', e: 'el esquí de travesía'};
-document.querySelectorAll('.act').forEach(e => e.addEventListener('change', () => { if (e.checked && ANSIA[e.value])
-  aviso('🐣 Paciencia, que esta actividad aún está en pañales: faltan puntos y detalles. Estamos en ello.', 5000); }));   // v3.11: frase elegida por Rafael
+// v3.26 (Rafael 2026-12-08 19:10): el aviso «en pañales» ya no es un mensaje que salta; va DENTRO de «Filtros ▾» de cada una de estas actividades (index.html, .panal).
 
 // ---------- E-114 v3.13 (Rafael 2026-12-08): AVISOS DE LA FUENTE EN LA FICHA — NUNCA SE OCULTA NADA ----------
 // El verificador semanal (verificador/avisos.py) deja en avisos-fuente.json lo que OpenStreetMap marca de cada sitio (acceso privado,
