@@ -662,8 +662,25 @@ window.verPk = (id, k) => { const p = P.find(q => q.id === id); if (!p) return;
 // con Esc o al abrir otra; se desplaza por dentro si es larga y no mueve el mapa.
 const selMk = L.circleMarker([0, 0], {radius: 13, color: '#ff1744', weight: 3, fill: false, interactive: false});
 let FICHA = null, FICHA_LL = null, VIS = [], FICHA_X = null;   // FICHA_X: agua/vaciado/ducha abierta (edición)   // FICHA: actividad abierta (para pintar sus parkings); FICHA_LL: dónde está lo que se enseña
+// v2.88 (Rafael 2026-12-08 12:21–12:22): «⭐ Tu nota» de 1 a 5 en la ficha de CUALQUIER sitio (actividades, pernocta, fuentes, servicios,
+// refugios, escalada, fuera de España…), sin tener que haber ido; puede votar cualquiera. Se envía por la misma cola que el «¿Fuiste?»
+// (tipo «nota»); tu nota queda guardada en el móvil y se puede cambiar. La media sale en la ficha cuando haya votos sumados (≥ 3).
+const NOTA_K = 'e114-mis-notas';
+function notaLee() { try { return JSON.parse(localStorage.getItem(NOTA_K) || '{}') || {}; } catch (e) { return {}; } }
+function notaId(ll, p) { return p && p.id ? p.id : 'LL' + (+ll[0]).toFixed(5) + ',' + (+ll[1]).toFixed(5); }
+function notaHtml(ll, p, html) { if (!ll) return ''; const id = notaId(ll, p), mia = notaLee()[id] || 0, v = VAL[id];
+  const media = v && Array.isArray(v.st) && v.st[1] >= VAL_MINV ? `<small class="nmed">Media: ★ ${String(v.st[0]).replace('.', ',')} (${v.st[1]} votos)</small>` : '';
+  return `<div class="nota" data-nid="${esc(id)}"><b>⭐ ${mia ? 'Tu nota' : '¿Qué nota le das?'}</b> <span class="nest">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-nv="${n}" class="${n <= mia ? 'on' : ''}" aria-label="${n} de 5" title="${n} de 5">★</button>`).join('')}</span>${media}</div>`; }
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.nota [data-nv]'); if (!b) return; e.preventDefault();
+  const box = b.closest('.nota'), id = box.dataset.nid, nota = +b.dataset.nv, ll = FICHA_LL || [0, 0], p = FICHA && notaId(ll, FICHA) === id ? FICHA : null;
+  const N = notaLee(); N[id] = nota; try { localStorage.setItem(NOTA_K, JSON.stringify(N)); } catch (er) {}
+  box.querySelectorAll('[data-nv]').forEach(x => x.classList.toggle('on', +x.dataset.nv <= nota)); box.querySelector('b').textContent = '⭐ Tu nota';
+  const nom = p ? p.n : (($('fichaC0').querySelector('b') || {}).textContent || '').slice(0, 120);
+  const c = valColaLee(); c.push({v: 1, app: APP_V, fecha: new Date().toISOString(), disp: dispositivo(), tipo: 'validacion', items: [{id, k: p ? 'P' + p.t : 'X', n: nom, la: +ll[0], lo: +ll[1], visto: valDia(Date.now()), est: 'nota', nota}]});
+  try { localStorage.setItem(VAL_COLA, JSON.stringify(c.slice(-20))); } catch (er) {}
+  valManda(); gcEv('nota/' + nota, 'Nota ' + nota); aviso(navigator.onLine ? `⭐ Gracias: tu nota (${nota} de 5) se ha enviado.` : '📴 Sin conexión: tu nota se enviará sola al volver la cobertura.', 2500); }, true);
 function abreFicha(html, ll, p) {   // E-056 v1.93: botón del buzón al final de cada ficha
-  $('fichaC0').innerHTML = html + '<p class="fbuz"><button type="button" id="fichaBuz">✉ Sugerir / informar de un error</button></p>'; $('ficha').hidden = false; $('ficha').scrollTop = 0;
+  $('fichaC0').innerHTML = html + notaHtml(ll, p, html) + '<p class="fbuz"><button type="button" id="fichaBuz">✉ Sugerir / informar de un error</button></p>'; $('ficha').hidden = false; $('ficha').scrollTop = 0;
   FICHA_LL = ll; if (p !== FICHA) pkSel.remove(); FICHA = p; FICHA_X = null;   // p: la actividad (también al abrir uno de sus parkings) o null (agua/servicios)
   selMk.setLatLng(ll); if (!map.hasLayer(selMk)) selMk.addTo(map);
   pintaParkings(VIS);
@@ -1809,7 +1826,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v2.87';
+const APP_V = 'v2.88';
 // v2.69 (Rafael 2026-12-08 10:59): botón «🔄 Actualizar» en la cabecera cuando la web está INSTALADA (app): busca la versión nueva,
 // borra la copia guardada de la web (no los datos ni lo tuyo) y recarga. Si no hay nada nuevo, recarga igual.
 try { const inst = (matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true || /[?&]pruebas\b/.test(location.search) || localStorage.getItem('e114-pruebas');
@@ -1983,7 +2000,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v2.87', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v2.88', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
