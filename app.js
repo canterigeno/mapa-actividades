@@ -1883,7 +1883,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.10';
+const APP_V = 'v3.11';
 // v2.69 (Rafael 2026-12-08 10:59): botón «🔄 Actualizar» en la cabecera cuando la web está INSTALADA (app): busca la versión nueva,
 // borra la copia guardada de la web (no los datos ni lo tuyo) y recarga. Si no hay nada nuevo, recarga igual.
 try { const inst = (matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true || /[?&]pruebas\b/.test(location.search) || localStorage.getItem('e114-pruebas');
@@ -2057,7 +2057,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v3.10', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v3.11', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
@@ -3089,4 +3089,4 @@ function satBtn(m, fondo) {   // fondo(): capa actual de ese mapa; se sustituye 
 function alpPasa(y) { const A = vals('act'); if (y.ak == null) y.ak = ACT_RE_H.test(y.gr || '') ? 'h' : ACT_RE_C.test(y.n || '') ? 'c' : 'a'; return A.has(y.ak); }
 const ANSIA = {a: 'el alpinismo', c: 'las crestas', h: 'el hielo', s: 'la escalada', r: 'las raquetas', e: 'el esquí de travesía'};
 document.querySelectorAll('.act').forEach(e => e.addEventListener('change', () => { if (e.checked && ANSIA[e.value])
-  aviso('🐣 ¡No seas ansioso! ' + ANSIA[e.value][0].toUpperCase() + ANSIA[e.value].slice(1) + ' todavía está por desarrollar y rellenar. Lo que ves es un adelanto.', 5000); }));
+  aviso('🐣 Paciencia, que esta actividad aún está en pañales: faltan puntos y detalles. Estamos en ello.', 5000); }));   // v3.11: frase elegida por Rafael
