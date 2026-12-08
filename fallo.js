@@ -16,7 +16,11 @@ const reg = (k, x) => { try { REG.push([new Date().toISOString().slice(5, 19).re
 reg('abre', (typeof location !== 'undefined' ? location.pathname : '') + ' · ' + (navigator.onLine === false ? 'sin red' : 'con red'));
 addEventListener('click', e => { try { const t = e.target.closest && e.target.closest('button,a,label,summary,input,select,[data-on]'); if (!t) return;
   const q = t.id || t.dataset.on || t.dataset.gab || t.dataset.gall || t.dataset.gnone || (t.className && String(t.className).split(' ')[0]) || t.tagName.toLowerCase();
-  reg('toca', q + (t.type === 'checkbox' ? (t.checked ? ' ✓' : ' ✗') : '')); } catch (x) {} }, true);
+  const lab = (t.closest('label') || (t.type === 'checkbox' && t.parentElement) || t); const nom = (t.type === 'checkbox' || t.tagName === 'LABEL' || !t.id) ? (lab.innerText || '').replace(/\s+/g, ' ').replace(/\(\d[\d.]*\)/g, '').trim().slice(0, 40) : '';
+  reg('toca', q + (nom ? ' «' + nom + '»' : '') + (t.type === 'checkbox' ? (t.checked ? ' ✓' : ' ✗') : '')); } catch (x) {} }, true);
+// v2.66b: al cerrar Filtros o mover el mapa, cuántos puntos se ven (para «no salen los puntos»)
+addEventListener('click', e => { try { if (!(e.target.closest && e.target.closest('#filMapa2,#btnVerMapa,.filmapa,#lugChipX'))) return;
+  setTimeout(() => { const c = document.getElementById('count'); reg('ve', (c && c.innerText || '').replace(/\s+/g, ' ').slice(0, 80) + ' · zoom ' + (typeof map !== 'undefined' && map.getZoom ? map.getZoom() : '?')); }, 1500); } catch (x) {} }, true);
 const apunta = (m, d) => { try { ERRS.push({t: new Date().toTimeString().slice(0, 8), m: String(m || '').slice(0, 200), d: String(d || '').replace(/^https?:\/\/[^/]+/, '').slice(0, 120)}); if (ERRS.length > 8) ERRS.shift(); reg('ERROR', ERRS[ERRS.length - 1].m + ' @ ' + ERRS[ERRS.length - 1].d); } catch (e) {} };
 addEventListener('error', e => apunta(e.message || (e.target && e.target.tagName ? 'no carga ' + e.target.tagName.toLowerCase() : 'error'), (e.filename ? e.filename + ':' + e.lineno : (e.target && (e.target.src || e.target.href)) || '')), true);
 addEventListener('unhandledrejection', e => apunta('promesa: ' + ((e.reason && (e.reason.message || e.reason)) || ''), ''));
