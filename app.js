@@ -1882,7 +1882,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.08';
+const APP_V = 'v3.09';
 // v2.69 (Rafael 2026-12-08 10:59): botón «🔄 Actualizar» en la cabecera cuando la web está INSTALADA (app): busca la versión nueva,
 // borra la copia guardada de la web (no los datos ni lo tuyo) y recarga. Si no hay nada nuevo, recarga igual.
 try { const inst = (matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true || /[?&]pruebas\b/.test(location.search) || localStorage.getItem('e114-pruebas');
@@ -2056,7 +2056,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v3.08', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v3.09', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
@@ -3036,6 +3036,7 @@ document.addEventListener('click', e => {   // fase de burbuja: antes ya han act
 // La elección se recuerda en este navegador y la usan también los mapas pequeños. Sin cobertura manda el mapa propio de España.
 const SAT_K = 'e114-satelite';
 const SAT_EOX = '<a href="https://s2maps.eu" target="_blank" rel="noopener">Sentinel-2 cloudless - https://s2maps.eu</a> by <a href="https://eox.at" target="_blank" rel="noopener">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2016 &amp; 2017)';
+const SAT_CH = '© <a href="https://www.swisstopo.admin.ch" target="_blank" rel="noopener">swisstopo</a>', SAT_AT = 'Datenquelle: <a href="https://www.basemap.at" target="_blank" rel="noopener">basemap.at</a>';
 const SAT_ES = 'PNOA cedido por © <a href="https://www.ign.es" target="_blank" rel="noopener">Instituto Geográfico Nacional</a>', SAT_FR = 'Orthophotos © <a href="https://geoservices.ign.fr" target="_blank" rel="noopener">IGN France</a> (Licence Ouverte Etalab 2.0)';
 function satOn() { try { return localStorage.getItem(SAT_K) === '1'; } catch (e) { return false; } }
 function satCapa(maxZoom) { const mz = maxZoom || 19; return L.layerGroup([
@@ -3045,10 +3046,13 @@ function satCapa(maxZoom) { const mz = maxZoom || 19; return L.layerGroup([
   L.tileLayer('https://www.ign.es/wmts/pnoa-ma?request=GetTile&service=WMTS&VERSION=1.0.0&Layer=OI.OrthoimageCoverage&Style=default&Format=image/jpeg&TileMatrixSet=GoogleMapsCompatible&TileMatrix={z}&TileRow={y}&TileCol={x}',
     {maxZoom: mz, maxNativeZoom: 19, minZoom: 6, bounds: [[35.9, -9.4], [43.85, 4.4]]}),
   L.tileLayer('https://www.ign.es/wmts/pnoa-ma?request=GetTile&service=WMTS&VERSION=1.0.0&Layer=OI.OrthoimageCoverage&Style=default&Format=image/jpeg&TileMatrixSet=GoogleMapsCompatible&TileMatrix={z}&TileRow={y}&TileCol={x}',
-    {maxZoom: mz, maxNativeZoom: 19, minZoom: 6, bounds: [[27.6, -18.2], [29.5, -13.3]]})]); }   // Canarias
+    {maxZoom: mz, maxNativeZoom: 19, minZoom: 6, bounds: [[27.6, -18.2], [29.5, -13.3]]}),   // Canarias
+  // v3.09: Suiza (swisstopo SWISSIMAGE, OGD: uso libre también comercial citando la fuente) y Austria (basemap.at Orthofoto, CC BY 4.0)
+  L.tileLayer('https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/{z}/{x}/{y}.jpeg', {maxZoom: mz, maxNativeZoom: 19, minZoom: 8, bounds: [[45.8, 5.95], [47.81, 10.5]]}),
+  L.tileLayer('https://mapsneu.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/{z}/{y}/{x}.jpeg', {maxZoom: mz, maxNativeZoom: 19, minZoom: 8, bounds: [[46.37, 9.53], [49.02, 17.17]]})]); }
 function capaBase(maxZoom) {   // capa de fondo para un mapa pequeño según la preferencia (con su crédito, también en los pequeños)
   if (!satOn()) return L.tileLayer(TILE, {maxZoom: maxZoom || 18, attribution: '© OpenStreetMap'});
-  const g = satCapa(maxZoom); g.getLayers()[0].options.attribution = 'Satélite: ' + SAT_EOX.replace('Sentinel-2 cloudless - https://s2maps.eu', 'Sentinel-2 cloudless') + ' · ' + SAT_ES + ' · ' + SAT_FR; return g; }
+  const g = satCapa(maxZoom); g.getLayers()[0].options.attribution = 'Satélite: ' + SAT_EOX.replace('Sentinel-2 cloudless - https://s2maps.eu', 'Sentinel-2 cloudless') + ' · ' + SAT_ES + ' · ' + SAT_FR + ' · ' + SAT_CH + ' · ' + SAT_AT; return g; }
 function satBtn(m, fondo) {   // fondo(): capa actual de ese mapa; se sustituye al pulsar
   if (!m.attributionControl) { m.attributionControl = L.control.attribution({prefix: false}).addTo(m); m.getContainer().classList.add('satMini'); }
   const C = L.Control.extend({options: {position: 'topright'}, onAdd() {
@@ -3068,10 +3072,11 @@ function satBtn(m, fondo) {   // fondo(): capa actual de ese mapa; se sustituye 
   document.head.appendChild(st);
 })();
 // v3.08: en el mapa grande solo se citan las fuentes de satélite que se están viendo (la nota de abajo ocupa menos).
-(function () { const B = {es: L.latLngBounds([[35.9, -9.4], [43.85, 4.4]]), ca: L.latLngBounds([[27.6, -18.2], [29.5, -13.3]]), fr: L.latLngBounds([[41.3, -5.2], [51.15, 9.6]])};
+(function () { const B = {es: L.latLngBounds([[35.9, -9.4], [43.85, 4.4]]), ca: L.latLngBounds([[27.6, -18.2], [29.5, -13.3]]), fr: L.latLngBounds([[41.3, -5.2], [51.15, 9.6]]), ch: L.latLngBounds([[45.8, 5.95], [47.81, 10.5]]), at: L.latLngBounds([[46.37, 9.53], [49.02, 17.17]])};
   const ac = map.attributionControl; if (!ac) return;
-  const fija = () => { [SAT_EOX, SAT_FR, SAT_ES].forEach(t => ac.removeAttribution(t)); if (!satOn() || !map.getContainer().querySelector('img[src*="eox.at"],img[src*="geopf.fr"],img[src*="ign.es"]') && !satOn()) return;
+  const fija = () => { [SAT_EOX, SAT_FR, SAT_ES, SAT_CH, SAT_AT].forEach(t => ac.removeAttribution(t)); if (!satOn() || !map.getContainer().querySelector('img[src*="eox.at"],img[src*="geopf.fr"],img[src*="ign.es"]') && !satOn()) return;
     const v = map.getBounds(), z = map.getZoom(); ac.addAttribution(SAT_EOX);
-    if (z >= 6 && v.intersects(B.fr) && !B.es.contains(v)) ac.addAttribution(SAT_FR); if (z >= 6 && (v.intersects(B.es) || v.intersects(B.ca))) ac.addAttribution(SAT_ES); };
+    if (z >= 6 && v.intersects(B.fr) && !B.es.contains(v)) ac.addAttribution(SAT_FR); if (z >= 6 && (v.intersects(B.es) || v.intersects(B.ca))) ac.addAttribution(SAT_ES);
+    if (z >= 8 && v.intersects(B.ch)) ac.addAttribution(SAT_CH); if (z >= 8 && v.intersects(B.at)) ac.addAttribution(SAT_AT); };
   map.eachLayer(l => { if (l.getAttribution && /s2maps|IGN France|PNOA/.test(l.getAttribution() || '')) ac.removeAttribution(l.getAttribution()); });
   map.on('moveend zoomend layeradd', () => setTimeout(fija, 0)); fija(); })();
