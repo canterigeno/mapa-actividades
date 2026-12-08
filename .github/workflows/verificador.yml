@@ -55,5 +55,6 @@ jobs:
       - name: Enlaces arreglados para la web de pruebas (v3.14)
         run: |
           python3 verificador/enlaces.py est/informe/incidencias.csv enlaces-fuente.json
-          git add enlaces-fuente.json; git commit -qm "Enlaces arreglados $(date -u +%F) (verificador)" || exit 0
+          python3 verificador/aplica_enlaces.py   # v3.19: arreglo en los DATOS, no solo en la lista
+          git add -A enlaces-fuente.json datos.json capas.json escalada.json invierno.json eu escalada-eu; git commit -qm "Enlaces arreglados en los datos $(date -u +%F) (verificador)" || exit 0
           git pull -q --rebase origin main && git push -q origin HEAD:main

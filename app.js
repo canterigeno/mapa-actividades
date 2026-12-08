@@ -685,11 +685,9 @@ function abreFicha(html, ll, p) {   // E-056 v1.93: botón del buzón al final d
     const u = a.getAttribute('href');
     if (!/^https?:/i.test(u)) return;
     if (ENF) { aplicaEnlaceFuente(a, u); return; }
-    // Los enlaces generados por la propia app para navegar no vienen del catálogo.
-    if (a.matches('.gps, .navb') && new URL(u).origin === 'https://www.google.com' && new URL(u).pathname === '/maps/dir/') return;
-    a.dataset.enfOriginal = u; a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true');
-    const aviso = document.createElement('small'); aviso.className = 'enf';
-    aviso.textContent = ENF_ERROR ? ' (enlaces sin verificar)' : ' (comprobando enlace)'; a.after(aviso);
+    // v3.19 (Rafael 2026-12-08): los enlaces se arreglan en los DATOS (verificador/aplica_enlaces.py); sin la lista, la ficha
+    // enseña los enlaces normal (ya no los desactiva todos). Si la lista llega después, se aplica igual sobre la ficha abierta.
+    a.dataset.enfOriginal = u;
   });
   const cuerpo = $('fichaC0');
   cuerpo.innerHTML = avisoFuente(html, p);
@@ -1926,7 +1924,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.18';
+const APP_V = 'v3.19';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
