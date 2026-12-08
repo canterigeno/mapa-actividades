@@ -93,6 +93,16 @@ function ponUbic(la, lo, prec, desdeMini) {
   const pinta = () => { const t = $('edUbi'); if (t) t.textContent = `${UB.la.toFixed(5)}, ${UB.lo.toFixed(5)}` + (prec ? ` · precisión ±${Math.round(prec)} m` + (prec > 50 ? ' ⚠️ mala: afina arrastrando el punto' : '') : '') + ' · puedes arrastrar el punto'; };
   pinta(); if (!desdeMini) miniUbic(prec); else if (EDMINI && EDMINI._circ) { EDMINI.removeLayer(EDMINI._circ); EDMINI._circ = null; }
 }
+// v2.93 (Rafael 2026-12-08 12:45): en el mapa pequeño del formulario se ven los sitios que YA hay en el mapa (los del mismo tipo en naranja y
+// con nombre; los demás en gris), para que nadie proponga uno que ya está. Tocar uno dice qué es (no mueve tu chincheta).
+function miniYa() { if (!EDMINI || !EDMINI._ya || !ED) return; const g = EDMINI._ya; g.clearLayers(); const b = EDMINI.getBounds().pad(.2), capa = ED.capa;
+  const tP = Object.keys(CAPA_P).find(k => CAPA_P[k] === capa), tX = Object.keys(CAPA_X).find(k => CAPA_X[k] === capa); let n = 0;
+  const pon = (la, lo, nom, mismo) => { if (la == null || !b.contains([la, lo]) || n > 300) return; n++;
+    L.circleMarker([la, lo], {radius: mismo ? 9 : 6, color: '#fff', weight: 2, fillColor: mismo ? '#e65100' : '#757575', fillOpacity: .95, bubblingMouseEvents: false})
+      .bindTooltip(esc(nom || 'sin nombre'), {permanent: mismo && EDMINI.getZoom() >= 15, direction: 'right', offset: [8, 0], className: 'ttYa'}).addTo(g); };
+  for (const p of P) pon(p.la, p.lo, p.n, p.t === tP);
+  for (const x of X) pon(x.la, x.lo, x.n, x.k === tX);
+  for (const mk of window.NUEVOS_MK || []) { if (!mk._x) continue; const q = mk.getLatLng(); pon(q.lat, q.lng, mk._x.n || (mk._mio ? 'Tu propuesta' : 'Propuesta'), mk._capa === capa); } }
 // v2.48h (Rafael 22:57): el punto se ve y se arrastra en un MAPA PEQUEÑO dentro del formulario (el grande queda tapado detrás).
 let EDMINI = null, EDMK = null;
 function miniUbic(prec) { const d = $('edMini'); if (!d || !UB) return; d.hidden = false;
@@ -101,6 +111,7 @@ function miniUbic(prec) { const d = $('edMini'); if (!d || !UB) return; d.hidden
     EDMK = L.marker([UB.la, UB.lo], {draggable: true, icon: ICO_ED}).addTo(EDMINI);
     EDMK.on('dragstart', () => { window.ED_MOVIDO = Date.now(); }); EDMK.on('dragend', () => { const ll = EDMK.getLatLng(); ponUbic(ll.lat, ll.lng, null, true); });
     EDMINI.on('click', ev => { EDMK.setLatLng(ev.latlng); ponUbic(ev.latlng.lat, ev.latlng.lng, null, true); });
+    EDMINI._ya = L.layerGroup().addTo(EDMINI); EDMINI.on('moveend', miniYa); setTimeout(miniYa, 120);
     setTimeout(() => { try { EDMINI.invalidateSize(); EDMINI.setView([UB.la, UB.lo], 17); } catch (e) {} }, 80); }
   else { EDMK.setLatLng([UB.la, UB.lo]); EDMINI.panTo([UB.la, UB.lo]); }
   if (EDMINI._circ) { EDMINI.removeLayer(EDMINI._circ); EDMINI._circ = null; }
