@@ -1444,18 +1444,61 @@ document.addEventListener('click', ev => { const el = ev.target && ev.target.clo
 // ---------- ubicación ----------
 // E-114 v1.92 (orden 21:47): «📍 Dónde estoy» SOLO centra el mapa y pone el punto azul; NO filtra (antes ponía «Buscar alrededor» a 25 km y,
 // sin nada en 25 km o con la ubicación aproximada de un PC, desaparecían todos los puntos). Para filtrar: «📍 Alrededor de mí».
-let yo, yoAcc, LOC_MODO = 'ver';
+// E-114 v2.67 (Rafael 2026-12-07 14:19 (5) y 22:38): UBICACIÓN EN DIRECTO, como Google Maps. «📍» / «Dónde estoy» sigue tu posición
+// mientras el mapa está abierto (watchPosition; se pausa con la pantalla apagada o la app en segundo plano y vuelve sola), con el círculo
+// de precisión en metros que se encoge según afina el GPS. El mapa te sigue hasta que lo mueves con el dedo; 📍 otra vez = volver a
+// centrarte; 📍 con el mapa ya siguiéndote = dejar de seguir (se quita el punto azul). Sin guardar ni mandar la posición a ningún sitio.
+let yo, yoAcc, LOC_MODO = 'ver', YO_W = null, YO_SIG = false, YO_ULT = null, YO_N = 0, YO_PAUSA = false;
 function localiza(modo) { LOC_MODO = modo; estado('Buscando tu ubicación…'); map.locate({setView: false, enableHighAccuracy: true, timeout: 20000, maximumAge: 60000}); }
-$('btnLoc').onclick = () => localiza('ver');
-$('btnLocAlr').onclick = () => localiza('alr');
-map.on('locationfound', e => { estado(''); if (yo) yo.remove(); if (yoAcc) { yoAcc.remove(); yoAcc = null; }
-  const acc = e.accuracy || 0;
-  if (acc > 150) yoAcc = L.circle(e.latlng, {radius: acc, color: '#1e88e5', weight: 1, fillOpacity: .06, interactive: false}).addTo(map);
-  yo = L.circleMarker(e.latlng, {radius: 8, color: '#fff', weight: 2, fillColor: '#1e88e5', fillOpacity: 1, interactive: false}).addTo(map);
-  if (LOC_MODO !== 'alr' && $('app').classList.contains('m-filtros')) ponModo('normal', false);   // v2.45: «Alrededor de mí» se queda en los filtros
-  if (LOC_MODO === 'alr') ponCentro(e.latlng, 'donde estás');
-  else map.setView(e.latlng, Math.max(map.getZoom(), acc > 5000 ? 10 : 13));
-  if (acc > 2000) yo.bindTooltip(`Ubicación aproximada (± ${Math.round(acc / 1000)} km): en un ordenador suele salir por la conexión, no por GPS`, {permanent: true, direction: 'top', offset: [0, -8]}).openTooltip(); });
+function yoPinta(ll, acc) {
+  YO_ULT = {ll, acc, t: Date.now()};
+  if (yoAcc) yoAcc.setLatLng(ll).setRadius(acc); else yoAcc = L.circle(ll, {radius: acc, color: '#1e88e5', weight: 1, fillOpacity: .1, interactive: false}).addTo(map);
+  if (yo) yo.setLatLng(ll); else yo = L.circleMarker(ll, {radius: 8, color: '#fff', weight: 2, fillColor: '#1e88e5', fillOpacity: 1, interactive: false}).addTo(map);
+  const apx = acc > 2000;
+  if (apx && (!yo.getTooltip() || yo._yoKm !== Math.round(acc / 1000))) { yo._yoKm = Math.round(acc / 1000); yo.unbindTooltip();
+    yo.bindTooltip(`Ubicación aproximada (± ${yo._yoKm} km): en un ordenador suele salir por la conexión, no por GPS`, {permanent: true, direction: 'top', offset: [0, -8]}).openTooltip(); }
+  else if (!apx && yo.getTooltip()) yo.unbindTooltip();
+}
+function yoQuita() { if (yo) { yo.remove(); yo = null; } if (yoAcc) { yoAcc.remove(); yoAcc = null; } }
+function yoBoton() { const b = $('btnLocM'), on = YO_W != null || YO_PAUSA;
+  b.classList.toggle('yoOn', on); b.classList.toggle('yoSig', on && YO_SIG);
+  b.title = !on ? 'Dónde estoy (ubicación en directo)' : YO_SIG ? 'Siguiendo tu ubicación · pulsa para dejar de seguirla' : 'Volver a centrar el mapa en ti';
+  b.setAttribute('aria-label', b.title); b.setAttribute('aria-pressed', String(on));
+  const f = $('btnLoc'); f.textContent = on ? '📍 Dejar de seguir mi ubicación' : '📍 Dónde estoy';
+  f.title = on ? 'Quita el punto azul y deja de seguir tu posición' : 'Centra el mapa donde estás y te sigue mientras te mueves (no quita ningún punto)'; }
+function yoBien(pos) {
+  const c = pos.coords, ll = L.latLng(c.latitude, c.longitude), acc = Math.max(0, c.accuracy || 0), pri = !YO_N++;
+  yoPinta(ll, acc);
+  if (pri) { estado(''); if ($('app').classList.contains('m-filtros')) ponModo('normal', false);
+    map.setView(ll, Math.max(map.getZoom(), acc > 5000 ? 10 : 15)); return; }
+  if (!YO_SIG) return;
+  const p = map.latLngToContainerPoint(ll), s = map.getSize();   // solo se mueve el mapa si te sales del centro (menos trabajo y sin tirones)
+  if (Math.abs(p.x - s.x / 2) > s.x * .15 || Math.abs(p.y - s.y / 2) > s.y * .15) map.panTo(ll);
+}
+function yoMal(err) {
+  if (err && err.code === 1) { yoPara(); return estado('No se ha podido obtener la ubicación (permiso denegado). Actívalo en los ajustes del navegador.'); }
+  if (!YO_N) estado('Sin señal de ubicación todavía… sigue buscando.');
+}
+function yoArranca(primera) {
+  if (!navigator.geolocation) return estado('Este navegador no da la ubicación.');
+  if (primera) YO_N = 0;
+  YO_W = navigator.geolocation.watchPosition(yoBien, yoMal, {enableHighAccuracy: true, maximumAge: 5000, timeout: 30000});
+  yoBoton();
+}
+function yoPara() { if (YO_W != null) navigator.geolocation.clearWatch(YO_W); YO_W = null; YO_SIG = false; YO_PAUSA = false; yoQuita(); yoBoton(); }
+function yoPulsa(desdeMapa) {
+  if (YO_W == null && !YO_PAUSA) { YO_SIG = true; LOC_MODO = 'ver'; estado('Buscando tu ubicación…'); yoArranca(true); return; }
+  if (desdeMapa && !YO_SIG) { YO_SIG = true; if (YO_ULT) map.setView(YO_ULT.ll, Math.max(map.getZoom(), YO_ULT.acc > 5000 ? 10 : 15)); yoBoton(); return; }
+  yoPara(); estado('Ubicación en directo desactivada.');
+}
+$('btnLoc').onclick = () => yoPulsa(false);
+$('btnLocAlr').onclick = () => { if (YO_W != null && YO_ULT && Date.now() - YO_ULT.t < 30000) { LOC_MODO = 'alr'; ponCentro(YO_ULT.ll, 'donde estás'); return; } localiza('alr'); };
+map.on('dragstart', () => { if (YO_SIG) { YO_SIG = false; yoBoton(); } });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { if (YO_W != null) { navigator.geolocation.clearWatch(YO_W); YO_W = null; YO_PAUSA = true; } }
+  else if (YO_PAUSA) { YO_PAUSA = false; yoArranca(false); } });
+map.on('locationfound', e => { estado(''); yoPinta(e.latlng, e.accuracy || 0);   // «Alrededor de mí» (una sola vez)
+  if (LOC_MODO === 'alr') ponCentro(e.latlng, 'donde estás'); });
 map.on('locationerror', () => estado('No se ha podido obtener la ubicación (permiso denegado o sin señal).'));
 
 // ---------- sin cobertura: guardar la zona visible ----------
@@ -1728,7 +1771,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v2.66';
+const APP_V = 'v2.67';
 function avisoVersion(v) { if (v && v !== APP_V) { $('actuV').textContent = v; $('actuB').hidden = false; } }
 $('actuBb').onclick = () => { $('actuB').hidden = true; location.reload(); };
 $('actuBx').onclick = () => { $('actuB').hidden = true; };
@@ -1895,7 +1938,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v2.66', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v2.67', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
@@ -2592,7 +2635,7 @@ function vfCierra() {
 $('btnFil').addEventListener('click', vfAbre);
 ['filMapa', 'filMapa2'].forEach(id => $(id).addEventListener('click', vfCierra));
 window.addEventListener('popstate', () => { if ($('app').classList.contains('m-filtros')) ponModo('mapa', true); });
-$('btnLocM').addEventListener('click', () => $('btnLoc').click());
+$('btnLocM').addEventListener('click', () => yoPulsa(true));
 $('side').addEventListener('click', ev => {
   const d = ev.target.closest('.fdet');
   if (d) { const c = $(d.dataset.det), ab = d.getAttribute('aria-expanded') !== 'true'; d.setAttribute('aria-expanded', String(ab)); if (c) c.hidden = !ab; return; }
