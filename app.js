@@ -678,7 +678,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   const nom = p ? p.n : (($('fichaC0').querySelector('b') || {}).textContent || '').slice(0, 120);
   const c = valColaLee(); c.push({v: 1, app: APP_V, fecha: new Date().toISOString(), disp: dispositivo(), tipo: 'validacion', items: [{id, k: p ? 'P' + p.t : 'X', n: nom, la: +ll[0], lo: +ll[1], visto: valDia(Date.now()), est: 'nota', nota}]});
   try { localStorage.setItem(VAL_COLA, JSON.stringify(c.slice(-20))); } catch (er) {}
-  valManda(); gcEv('nota/' + nota, 'Nota ' + nota); aviso(navigator.onLine ? `⭐ Gracias: tu nota (${nota} de 5) se ha enviado.` : '📴 Sin conexión: tu nota se enviará sola al volver la cobertura.', 2500); }, true);
+  valManda(); cafeTrasAporte(); gcEv('nota/' + nota, 'Nota ' + nota); aviso(navigator.onLine ? `⭐ Gracias: tu nota (${nota} de 5) se ha enviado.` : '📴 Sin conexión: tu nota se enviará sola al volver la cobertura.', 2500); }, true);
 function abreFicha(html, ll, p) {   // E-056 v1.93: botón del buzón al final de cada ficha
   $('fichaC0').innerHTML = html + (p && ATF[p.t] ? atFicha(p, p.t) : '') + notaHtml(ll, p, html) + '<p class="fbuz"><button type="button" id="fichaBuz">✉ Sugerir / informar de un error</button></p>'; $('ficha').hidden = false; $('ficha').scrollTop = 0;
   FICHA_LL = ll; if (p !== FICHA) pkSel.remove(); FICHA = p; FICHA_X = null;   // p: la actividad (también al abrir uno de sus parkings) o null (agua/servicios)
@@ -1874,7 +1874,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v2.99';
+const APP_V = 'v3.00';
 // v2.69 (Rafael 2026-12-08 10:59): botón «🔄 Actualizar» en la cabecera cuando la web está INSTALADA (app): busca la versión nueva,
 // borra la copia guardada de la web (no los datos ni lo tuyo) y recarga. Si no hay nada nuevo, recarga igual.
 try { const inst = (matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true || /[?&]pruebas\b/.test(location.search) || localStorage.getItem('e114-pruebas');
@@ -2048,7 +2048,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v2.99', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v3.00', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
@@ -2712,7 +2712,7 @@ function valEnvia() {
   if (items.length) {
     const c = valColaLee(); c.push({v: 1, app: APP_V, fecha: new Date().toISOString(), disp: dispositivo(), tipo: 'validacion', items});
     try { localStorage.setItem(VAL_COLA, JSON.stringify(c.slice(-20))); } catch (e) {}
-    valManda(); aviso(navigator.onLine ? '✅ ¡Gracias! Tu respuesta ayuda a mantener el mapa al día.' : '📴 Sin conexión: se enviará sola al volver la cobertura.', 3500);
+    valManda(); cafeTrasAporte(); aviso(navigator.onLine ? '✅ ¡Gracias! Tu respuesta ayuda a mantener el mapa al día.' : '📴 Sin conexión: se enviará sola al volver la cobertura.', 3500);
   }
   valCierra();
 }
@@ -2738,13 +2738,26 @@ if ($('validD')) {
 // (que ya lleva el botón), encima de otra ventana, al traer datos de la dirección vieja ni a navegadores automáticos (pruebas, robots).
 const CAFE_KEY = 'e056-cafe-visto';
 function abreCafe() { const d = $('cafeD'); if (!d || !/^https:\/\/\S+$/.test(CAFE_URL)) return; d.hidden = false; gcEv('cafe/aviso', 'Aviso del café'); try { sessionStorage.setItem(CAFE_KEY, '1'); } catch (e) {} setTimeout(() => { try { $('cafeX').focus(); } catch (e) {} }, 30); }
+// v3.00 (Rafael 13:26): después de la 3.ª visita, el aviso del café vuelve a salir tras APORTAR algo (votar estrellas, «¿Fuiste?», proponer
+// un sitio o parking, avisar de un fallo), como mucho una vez por visita y no antes de 7 días desde la última vez.
+function cafeTrasAporte() { return;   // v3.00 (Rafael 13:27): DESACTIVADO — el aviso sale UNA sola vez en todo (3.ª visita) y nunca más en ese dispositivo; se deja el enganche por si se quiere más adelante
+  try { if ((+localStorage.getItem('e114-visitas') || 0) < 3 || sessionStorage.getItem(CAFE_KEY) === '1') return;
+  const u = +localStorage.getItem('e114-cafe-ult') || 0; if (Date.now() - u < 7 * 864e5) return;
+  setTimeout(() => { const otro = [...document.querySelectorAll('[role=dialog]')].some(el => el.id !== 'cafeD' && !el.hidden && getComputedStyle(el).display !== 'none');
+    if (otro) return; localStorage.setItem('e114-cafe-ult', String(Date.now())); abreCafe(); }, 2600); } catch (e) {} }
+window.cafeTrasAporte = cafeTrasAporte;
+addEventListener('e114-fallo-enviado', () => cafeTrasAporte());
 function cierraCafe() { if ($('cafeD')) $('cafeD').hidden = true; }
 if ($('cafeD')) {
   $('cafeX').onclick = cierraCafe;
   $('cafeD').addEventListener('click', e => { if (e.target === $('cafeD')) cierraCafe(); });
   $('cafeDA').addEventListener('click', () => setTimeout(cierraCafe, 300));
   addEventListener('keydown', e => { if (e.key === 'Escape' && !$('cafeD').hidden) cierraCafe(); });
-  setTimeout(() => { let visto = false; try { visto = sessionStorage.getItem(CAFE_KEY) === '1'; } catch (e) {}
+  // v3.00 (Rafael 2026-12-08 13:24): el aviso del café sale UNA sola vez, en la TERCERA visita (visita = sesión nueva del navegador).
+  // El botón del café de la cabecera sigue siempre.
+  let VISN = 0; try { if (!sessionStorage.getItem('e114-visita')) { sessionStorage.setItem('e114-visita', '1'); localStorage.setItem('e114-visitas', String((+localStorage.getItem('e114-visitas') || 0) + 1)); }
+    VISN = +localStorage.getItem('e114-visitas') || 0; } catch (e) {}
+  setTimeout(() => { let visto = false; try { visto = sessionStorage.getItem(CAFE_KEY) === '1' || VISN !== 3 || localStorage.getItem('e114-cafe3') === '1'; if (!visto) { localStorage.setItem('e114-cafe3', '1'); localStorage.setItem('e114-cafe-ult', String(Date.now())); } } catch (e) {}
     const otro = [...document.querySelectorAll('[role=dialog]')].some(el => el.id !== 'cafeD' && !el.hidden && getComputedStyle(el).display !== 'none');
     if (!visto && !otro && !navigator.webdriver && !/importar=/.test(location.hash) && !filHoy() && !valToca()) abreCafe(); }, 1200);   // v2.16: un aviso por visita
 }

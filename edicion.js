@@ -187,7 +187,7 @@ async function enviar() {
   MIAS.push(r); guarda(); cierra(); aplicaTodo();
   if (nuevo && prop.la != null) { try { ponModo('mapa', true); } catch (e) {}   // v2.48h: ver dónde ha quedado
     setTimeout(() => { try { map.setView([prop.la, prop.lo], Math.max(map.getZoom(), 16)); L.popup({autoPan: true}).setLatLng([prop.la, prop.lo]).setContent('✅ <b>Tu propuesta</b><br>pendiente de revisión').openOn(map); } catch (e) {} }, 250); }
-  await manda(); ev('edicion/' + prop.tipo + '-' + capa, 'Edición');
+  await manda(); ev('edicion/' + prop.tipo + '-' + capa, 'Edición'); try { window.cafeTrasAporte && window.cafeTrasAporte(); } catch (e) {}   // v3.00
   estado(r.estado === 'enviada' ? '✅ Guardado y enviado: lo verás ya en tu móvil como «pendiente de revisión».' : '📴 Sin conexión: queda guardado y se enviará solo al volver la cobertura.');
 }
 // v2.48i: VISTA PREVIA antes de enviar — el punto en un mapa y lo rellenado; «✅ Enviar» o «✏️ Cambiar» (vuelve al formulario tal cual).
