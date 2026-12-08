@@ -1477,7 +1477,7 @@ function yoBoton() { const b = $('btnLocM'), on = YO_W != null || YO_PAUSA;
   const f = $('btnLoc'); f.textContent = on ? '📍 Dejar de seguir mi ubicación' : '📍 Dónde estoy';
   f.title = on ? 'Quita el punto azul y deja de seguir tu posición' : 'Centra el mapa donde estás y te sigue mientras te mueves (no quita ningún punto)'; }
 function yoBien(pos) {
-  const c = pos.coords, ll = L.latLng(c.latitude, c.longitude), acc = Math.max(0, c.accuracy || 0), pri = !YO_N++;
+  const c = pos.coords, ll = L.latLng(c.latitude, c.longitude), acc = Math.max(0, c.accuracy || 0), pri = !YO_N++; $('yoBusca').hidden = true;
   yoPinta(ll, acc);
   if (pri) { estado(''); if ($('app').classList.contains('m-filtros')) ponModo('normal', false);
     map.setView(ll, Math.max(map.getZoom(), acc > 5000 ? 10 : 15)); return; }
@@ -1495,11 +1495,12 @@ function yoArranca(primera) {
   YO_W = navigator.geolocation.watchPosition(yoBien, yoMal, {enableHighAccuracy: true, maximumAge: 5000, timeout: 30000});
   // v2.78 (Rafael 2026-12-08 12:02 «no sale ni mi posición ni el círculo»): el GPS fino puede tardar mucho bajo techo; se pide
   // además una posición aproximada rápida (red/wifi) para pintar algo enseguida, y si a los 12 s no hay nada se dice por qué.
-  if (primera) { try { navigator.geolocation.getCurrentPosition(pos => { if (!YO_N && YO_W != null) yoBien(pos); }, () => {}, {enableHighAccuracy: false, maximumAge: 600000, timeout: 8000}); } catch (e) {}
+  if (primera) { $('yoBusca').hidden = false;   // v2.79 (Rafael 12:03): círculo que se estrecha mientras busca, para que se vea que está trabajando
+    try { navigator.geolocation.getCurrentPosition(pos => { if (!YO_N && YO_W != null) yoBien(pos); }, () => {}, {enableHighAccuracy: false, maximumAge: 600000, timeout: 8000}); } catch (e) {}
     setTimeout(() => { if (!YO_N && YO_W != null) estado('Todavía sin ubicación: comprueba que la ubicación del móvil está activada y que esta web tiene permiso (candado junto a la dirección → Permisos → Ubicación).'); }, 12000); }
   yoBoton();
 }
-function yoPara() { if (YO_W != null) navigator.geolocation.clearWatch(YO_W); YO_W = null; YO_SIG = false; YO_PAUSA = false; yoQuita(); yoBoton(); }
+function yoPara() { $('yoBusca').hidden = true; if (YO_W != null) navigator.geolocation.clearWatch(YO_W); YO_W = null; YO_SIG = false; YO_PAUSA = false; yoQuita(); yoBoton(); }
 function yoPulsa(desdeMapa) {
   if (YO_W == null && !YO_PAUSA) { YO_SIG = true; LOC_MODO = 'ver'; estado('Buscando tu ubicación…'); yoArranca(true); return; }
   if (desdeMapa && !YO_SIG) { YO_SIG = true; if (YO_ULT) map.setView(YO_ULT.ll, Math.max(map.getZoom(), YO_ULT.acc > 5000 ? 10 : 15)); yoBoton(); return; }
@@ -1786,7 +1787,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v2.78';
+const APP_V = 'v2.79';
 // v2.69 (Rafael 2026-12-08 10:59): botón «🔄 Actualizar» en la cabecera cuando la web está INSTALADA (app): busca la versión nueva,
 // borra la copia guardada de la web (no los datos ni lo tuyo) y recarga. Si no hay nada nuevo, recarga igual.
 try { const inst = (matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true || /[?&]pruebas\b/.test(location.search) || localStorage.getItem('e114-pruebas');
@@ -1960,7 +1961,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v2.78', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v2.79', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
