@@ -680,7 +680,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   try { localStorage.setItem(VAL_COLA, JSON.stringify(c.slice(-20))); } catch (er) {}
   valManda(); gcEv('nota/' + nota, 'Nota ' + nota); aviso(navigator.onLine ? `⭐ Gracias: tu nota (${nota} de 5) se ha enviado.` : '📴 Sin conexión: tu nota se enviará sola al volver la cobertura.', 2500); }, true);
 function abreFicha(html, ll, p) {   // E-056 v1.93: botón del buzón al final de cada ficha
-  $('fichaC0').innerHTML = html + notaHtml(ll, p, html) + '<p class="fbuz"><button type="button" id="fichaBuz">✉ Sugerir / informar de un error</button></p>'; $('ficha').hidden = false; $('ficha').scrollTop = 0;
+  $('fichaC0').innerHTML = html + (p && ATF[p.t] ? atFicha(p, p.t) : '') + notaHtml(ll, p, html) + '<p class="fbuz"><button type="button" id="fichaBuz">✉ Sugerir / informar de un error</button></p>'; $('ficha').hidden = false; $('ficha').scrollTop = 0;
   FICHA_LL = ll; if (p !== FICHA) pkSel.remove(); FICHA = p; FICHA_X = null;   // p: la actividad (también al abrir uno de sus parkings) o null (agua/servicios)
   selMk.setLatLng(ll); if (!map.hasLayer(selMk)) selMk.addTo(map);
   pintaParkings(VIS);
@@ -1325,6 +1325,49 @@ $('btnGratis').addEventListener('click', () => {
 });
 // ---------- filtros ----------
 const vals = c => new Set([...document.querySelectorAll('.' + c + ':checked')].map(e => e.value));
+// ---------- v2.99 (Rafael 2026-12-08 13:06–13:11): FILTROS DE DATOS QUE APORTA LA GENTE (servicios y condiciones) ----------
+// Cada filtro: los sitios que CUMPLEN se ven normales; los SIN DATO no desaparecen (se ven apagados y en la lista van debajo, «sin verificar»);
+// solo se ocultan los que NO cumplen (o los sin dato si se marca «Ocultar los que no tienen el dato»). Un filtro sale a la vista por defecto
+// cuando al menos el 20 % de los sitios de ese tipo tienen el dato; por debajo existe pero está guardado en «Con pocos datos todavía» y se activa
+// a mano. Valores en p.at / x.at: {clave: 1 sí, 0 no} (sin la clave = sin dato).
+// PRUEBAS: ?demo=filtros (en la web de pruebas) INVENTA datos para verlo funcionar; ?demo=no lo quita. Nunca en la publicada.
+const ATF = {
+  p: [['agua', '💧 Agua'], ['vaciado', '🚐 Vaciado'], ['ducha', '🚿 Ducha'], ['wc', '🚻 WC'], ['plano', '📐 Plano'], ['sombra', '🌳 Sombra'], ['tranquilo', '🤫 Tranquilo'], ['legal', '✅ Legal o tolerado']],
+  b: [['agua_ahora', '💦 Con agua ahora'], ['equipado', '🔩 Bien equipado'], ['aprox_facil', '🚶 Aproximación fácil'], ['sin_maleza', '🌿 Sin maleza']],
+  c: [['acceso_libre', '🔓 Acceso libre (sin permiso)'], ['apta_inicio', '🔦 Apta para iniciarse']],
+  f: [['alquiler', '🧰 Alquiler de material cerca'], ['sombra', '🌳 Con sombra']],
+  h: [['caliente', '🔥 Agua caliente'], ['h24', '🕐 Abierta 24 h'], ['gratis', '🆓 Gratis']]};
+const ATF_MIN = 0.20;
+let ATDEMO = false; try { const q = new URLSearchParams(location.search).get('demo'); if (q === 'filtros') localStorage.setItem('e114-demo', '1'); if (q === 'no') localStorage.removeItem('e114-demo');
+  ATDEMO = !!localStorage.getItem('e114-demo') && (!!localStorage.getItem('e114-pruebas') || /^(localhost|127\.)/.test(location.hostname)) && !/cantermaps\.com$/.test(location.hostname); } catch (e) {}
+function atHash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967296; }
+function atDemo() {   // datos inventados: cada dato con una cobertura distinta (unos por encima del 20 % y otros por debajo), ~65 % «sí»
+  const COB = {agua: .45, vaciado: .30, ducha: .24, wc: .35, plano: .22, sombra: .12, tranquilo: .08, legal: .40, agua_ahora: .30, equipado: .25, aprox_facil: .10, sin_maleza: .05,
+    acceso_libre: .28, apta_inicio: .10, alquiler: .21, caliente: .50, h24: .26, gratis: .15};
+  const pon = (o, t) => { (ATF[t] || []).forEach(([k]) => { const r = atHash(o.id + '|' + k); if (r < (COB[k] || 0)) { (o.at || (o.at = {}))[k] = atHash(k + '|' + o.id) < .65 ? 1 : 0; } }); };
+  P.forEach(p => pon(p, p.t)); X.forEach(x => { if (x.k === 'h') { x.id = x.id || ('X' + x.la + ',' + x.lo); pon(x, 'h'); } }); }
+const ATCOB = {};
+function atCobertura() { for (const t in ATF) { const L0 = t === 'h' ? X.filter(x => x.k === 'h') : P.filter(p => p.t === t); ATCOB[t] = {};
+  for (const [k] of ATF[t]) { let n = 0; for (const o of L0) if (o.at && o.at[k] != null) n++; ATCOB[t][k] = L0.length ? n / L0.length : 0; } } }
+function atUI() { atCobertura(); for (const t in ATF) { const d = $(t === 'h' ? 'dH' : 'd' + t.toUpperCase()); if (!d) continue; let f = d.querySelector('.atf'); if (!f) { f = document.createElement('fieldset'); f.className = 'atf'; d.appendChild(f); }
+    const fila = ([k, l]) => `<label><input type="checkbox" class="atc" data-t="${t}" data-k="${k}"> ${l} <small>(dato en el ${Math.round(ATCOB[t][k] * 100)} %)</small></label>`;
+    const si = ATF[t].filter(([k]) => ATCOB[t][k] >= ATF_MIN), no = ATF[t].filter(([k]) => ATCOB[t][k] < ATF_MIN);
+    f.innerHTML = `<legend>Servicios y condiciones ${ATDEMO ? '<b style="color:#c62828">· DATOS INVENTADOS (prueba)</b>' : ''}</legend>` + si.map(fila).join('') +
+      (no.length ? `<details class="atpocos"><summary>Con pocos datos todavía (actívalos a mano)</summary>${no.map(fila).join('')}</details>` : '') +
+      `<label class="atoc"><input type="checkbox" class="atoc" data-t="${t}"> Ocultar los que no tienen el dato</label><small>Sin dato = se ve apagado y va al final de la lista («sin verificar»). Solo desaparecen los que no lo cumplen.</small>`; } }
+function atActivos(t) { return [...document.querySelectorAll(`.atc[data-t="${t}"]:checked`)].map(e => e.dataset.k); }
+function atEstado(o, t) {   // 1 = cumple todo lo marcado · 2 = sin dato en alguno (sin verificar) · 0 = no cumple (o sin dato y «ocultar»)
+  const A = atActivos(t); if (!A.length) return 1; let sv = false;
+  for (const k of A) { const v = o.at && o.at[k]; if (v === 0) return 0; if (v == null) sv = true; }
+  if (sv && document.querySelector(`.atoc[data-t="${t}"]:checked`)) return 0; return sv ? 2 : 1; }
+function atSig() { return [...document.querySelectorAll('.atc:checked,input.atoc:checked')].map(e => (e.dataset.t || '') + (e.dataset.k || 'oc')).join(','); }
+function atFicha(o, t) {   // estado de los filtros marcados en la ficha
+  const A = atActivos(t); if (!A.length || !ATF[t]) return ''; const L1 = Object.fromEntries(ATF[t]);
+  return '<div class="atfi">' + A.map(k => { const v = o.at && o.at[k]; return `<span class="${v === 1 ? 'ats' : v === 0 ? 'atn' : 'atq'}">${v === 1 ? '✅' : v === 0 ? '❌' : '❓'} ${L1[k]}${v == null ? ' · <b>sin verificar</b>: ¿lo sabes? <button type="button" id="atAnade">Añádelo</button>' : ''}</span>`; }).join('') + '</div>'; }
+{ let nP = 0, nX = 0; setInterval(() => { try { if (P.length && (P.length !== nP || X.length !== nX)) { nP = P.length; nX = X.length; if (ATDEMO) atDemo();
+  const marcados = new Set([...document.querySelectorAll('.atc:checked,input.atoc:checked')].map(e => (e.dataset.t || '') + '|' + (e.dataset.k || 'oc')));
+  atUI(); document.querySelectorAll('.atc,input.atoc').forEach(e => { if (marcados.has((e.dataset.t || '') + '|' + (e.dataset.k || 'oc'))) e.checked = true; }); } } catch (e) { console.warn('atf', e); } }, 1500); }
+document.addEventListener('click', e => { if (e.target && e.target.id === 'atAnade') { e.preventDefault(); const b = $('fichaEd'); if (b) b.click(); } });
 function aplicar() {
   selGuarda();   // E-114 v1.88
   const T = vals('t'), LVs = vals('lv'), Ks = vals('k'), PT = vals('pt'), PG = vals('pg'), q = $('q').value.trim().toLowerCase();
@@ -1347,7 +1390,9 @@ function aplicar() {
     if (p.si && !$('sinInfo').checked) return;
     if (p.nd && $('soloDep').checked) return;   // v1.97: «Solo interés deportivo»   // E-114a: cuevas sin información, ocultas por defecto
     if (q && !(p.n + ' ' + p.z + ' ' + p.pr + ' ' + p.cc).toLowerCase().includes(q)) return;
-    if (CEN) { const d = distKm(CEN.lat, CEN.lng, p.la, p.lo); if (R != null && d > R) return; cerca.push([d, i]); }
+    const atS = ATF[p.t] ? atEstado(p, p.t) : 1; if (!atS) return;   // v2.99
+    if (CEN) { const d = distKm(CEN.lat, CEN.lng, p.la, p.lo); if (R != null && d > R) return; cerca.push([d, i, atS === 2]); }
+    if (MK[i].setOpacity) MK[i].setOpacity(atS === 2 ? .4 : 1); MK[i]._sv = atS === 2;
     on.push(MK[i]);
   });
   // v2.48g (Rafael 22:34): los sitios NUEVOS de usuarios van en el mismo agrupador (se juntan en burbujas) y siguen los filtros de tipo y radio.
@@ -1370,10 +1415,12 @@ function aplicar() {
     if (x.k === 'h' && x.ex && x.ex[6] === 'y' && !duY) return;   // v2.09: duchas de playa solo con «Incluir duchas de playa»
     if (GS && !geoOk(x.g)) return;
     if (q && !(x.n + ' ' + x.pr + ' ' + x.cc + ' ' + XK[x.k].n).toLowerCase().includes(q)) return;
-    if (CEN) { const d = distKm(CEN.lat, CEN.lng, x.la, x.lo); if (R != null && d > R) return; cerca.push([d, -1 - j]); }
+    const atX = x.k === 'h' ? atEstado(x, 'h') : 1; if (!atX) return;   // v2.99
+    if (CEN) { const d = distKm(CEN.lat, CEN.lng, x.la, x.lo); if (R != null && d > R) return; cerca.push([d, -1 - j, atX === 2]); }
+    if (x.k === 'h' && XMK[j] && XMK[j].setOpacity) XMK[j].setOpacity(atX === 2 ? .4 : 1);
     (x.k === 'v' ? onS : x.k === 'h' ? onH : onA).push(XMK[j]);
   });
-  const sig = [[...XS], [...XKs], [...XG], geoSig(), q, CEN ? [CEN.lat, CEN.lng, R] : '', X.length, duY].join('|');
+  const sig = [[...XS], [...XKs], [...XG], geoSig(), q, CEN ? [CEN.lat, CEN.lng, R] : '', X.length, duY, atSig()].join('|');
   if (sig !== XSIG) { XSIG = sig; clA.clearLayers(); clA.addLayers(onA); clS.clearLayers(); clS.addLayers(onS); clH.clearLayers(); clH.addLayers(onH); }
   const tY = aplicarY(CC, PR, q, R, cerca);   // E-101
   ES_N = on.length + (XS.size && X.length ? onA.length + onS.length + onH.length : 0);   // v2.47
@@ -1391,12 +1438,13 @@ function pintaCerca(cerca, R) {
   CERCA_N = cerca.length;
   if (!CEN) { $('cerca').innerHTML = ''; return; }
   if (R != null) circ = L.circle(CEN, {radius: R * 1000, color: '#1e88e5', weight: 1, fillOpacity: .04, interactive: false}).addTo(map);
-  cerca.sort((a, b) => a[0] - b[0]);
+  cerca.sort((a, b) => (a[2] ? 1 : 0) - (b[2] ? 1 : 0) || a[0] - b[0]);   // v2.99: primero los verificados; los «sin verificar» debajo
   const fila = ([d, i]) => { if (i <= -1e6) { const y = Y[-1e6 - i];   // E-101: capas CC BY-SA
       return `<div class="cer" data-i="${i}" style="cursor:pointer;padding:2px 0;border-bottom:1px solid var(--line)"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${y.y === 'm' ? YCOL[y.c] : '#ad1457'}"></span> ${d < 10 ? d.toFixed(1) : Math.round(d)} km · ${y.y === 'm' ? esc([...y.gg].map(g => YGN[g]).join('/')) : 'Refugio libre'} · ${esc(y.n || '(sin nombre)')}</div>`; }
     const x = i < 0 ? X[-1 - i] : null, p = x ? null : P[i];   // i < 0: punto de agua o servicio (E-073)
     return `<div class="cer" data-i="${i}" style="cursor:pointer;padding:2px 0;border-bottom:1px solid var(--line)"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${x ? XK[x.k].c : color(p)}"></span> ${d < 10 ? d.toFixed(1) : Math.round(d)} km · ${esc(x ? XK[x.k].n : TIPO[p.t] || '')}${x ? (x.n ? ' · ' + esc(x.n) : '') : ' · ' + esc(p.n || '(sin nombre)')}</div>`; };
-  $('cerca').innerHTML = cerca.length ? cerca.slice(0, 100).map(fila).join('') + (cerca.length > 100 ? `<small>… y ${cerca.length - 100} más (acerca el radio)</small>` : '') : '<small>Nada con estos filtros en ese radio.</small>';
+  const filaV = (c, k, A) => (c[2] && (!k || !A[k - 1][2]) ? '<div class="atsep">❓ Sin verificar (no tienen el dato todavía)</div>' : '') + fila(c).replace('<div class="cer"', c[2] ? '<div class="cer atsv"' : '<div class="cer"');
+  $('cerca').innerHTML = cerca.length ? cerca.slice(0, 100).map(filaV).join('') + (cerca.length > 100 ? `<small>… y ${cerca.length - 100} más (acerca el radio)</small>` : '') : '<small>Nada con estos filtros en ese radio.</small>';
 }
 $('cerca').addEventListener('click', e => { const el = e.target.closest('.cer'); if (!el) return; const i = +el.dataset.i;
   if ($('app').classList.contains('m-filtros')) ponModo('normal', false);   // E-088: desde «solo filtros» se vuelve a ver el mapa
@@ -1826,7 +1874,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v2.98';
+const APP_V = 'v2.99';
 // v2.69 (Rafael 2026-12-08 10:59): botón «🔄 Actualizar» en la cabecera cuando la web está INSTALADA (app): busca la versión nueva,
 // borra la copia guardada de la web (no los datos ni lo tuyo) y recarga. Si no hay nada nuevo, recarga igual.
 try { const inst = (matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true || /[?&]pruebas\b/.test(location.search) || localStorage.getItem('e114-pruebas');
@@ -2000,7 +2048,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v2.98', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v2.99', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
