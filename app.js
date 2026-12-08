@@ -1780,7 +1780,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v2.75';
+const APP_V = 'v2.76';
 // v2.69 (Rafael 2026-12-08 10:59): botón «🔄 Actualizar» en la cabecera cuando la web está INSTALADA (app): busca la versión nueva,
 // borra la copia guardada de la web (no los datos ni lo tuyo) y recarga. Si no hay nada nuevo, recarga igual.
 try { const inst = (matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true || /[?&]pruebas\b/.test(location.search) || localStorage.getItem('e114-pruebas');
@@ -1954,7 +1954,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v2.75', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v2.76', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
@@ -2724,7 +2724,16 @@ function bbGrueso(pts, m) {
   return b;
 }
 // (2) Radio: casilla editable + barra de 1 en 1 km (1–200) + «Sin límite». Los cambios se aplican al soltar o tras una pausa corta.
-function radSync() { const v = $('rad').value, r = $('radR'), s = $('radSin'); if (!r) return;
+// v2.76 (Rafael 2026-12-08 11:50): barra del radio también en el mapa (abajo, entre la mariquita y los botones de la derecha) con la
+// chincheta puesta; al moverla, el círculo cambia y la pantalla se ajusta al círculo.
+function radMapaSync() { const d = $('radMapa'); if (!d) return; d.hidden = !CEN; if (!CEN) return; const R = num($('rad').value);
+  if (document.activeElement !== $('radMapaR')) $('radMapaR').value = String(R == null ? 200 : Math.max(1, Math.min(200, R)));
+  $('radMapaV').textContent = R == null ? 'Sin límite' : R + ' km'; }
+try { L.DomEvent.disableClickPropagation($('radMapa')); L.DomEvent.disableScrollPropagation($('radMapa')); } catch (e) {}
+$('radMapaR').addEventListener('input', e => { e.stopPropagation(); const v = $('radMapaR').value; $('rad').value = v; $('radSin').checked = false;
+  $('radMapaV').textContent = v + ' km'; const R = +v; if (CEN) { if (circ) circ.setRadius(R * 1000); map.fitBounds(CEN.toBounds(R * 2000), {padding: [6, 6], animate: false}); }
+  clearTimeout(RAD_T); RAD_T = setTimeout(() => { radSync(); aplicar(); }, 250); });
+function radSync() { const v = $('rad').value, r = $('radR'), s = $('radSin'); if (!r) return; radMapaSync();
   if (v !== '' && num(v) != null) r.value = String(Math.max(1, Math.min(200, Math.round(num(v))))); s.checked = v === ''; r.disabled = v === ''; }
 let RAD_T = null;
 function radAplica() { clearTimeout(RAD_T); RAD_T = setTimeout(() => { aplicar();
