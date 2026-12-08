@@ -1,5 +1,8 @@
 // v2.48j (Rafael 23:12): la dirección antigua canterigeno.github.io/mapa-actividades manda a cantermaps.com (misma ruta, consulta y #).
-try { if (location.hostname === 'canterigeno.github.io' && location.pathname.indexOf('/mapa-actividades') === 0 && !/[?&]noredir\b/.test(location.search))
+// v2.62 (Rafael 2026-12-08 10:04): WEB DE PRUEBAS. canterigeno.github.io/mapa-actividades/?pruebas abre la versión en pruebas y lo recuerda
+// en ese navegador (no redirige más); cantermaps.com es la ESTABLE y solo se actualiza cuando Rafael da una versión por buena. ?estable lo quita.
+try { if (/[?&]pruebas\b/.test(location.search)) localStorage.setItem('e114-pruebas', '1'); if (/[?&]estable\b/.test(location.search)) localStorage.removeItem('e114-pruebas'); } catch (e) {}
+try { if (location.hostname === 'canterigeno.github.io' && location.pathname.indexOf('/mapa-actividades') === 0 && !/[?&](noredir|pruebas)\b/.test(location.search) && !localStorage.getItem('e114-pruebas'))
   location.replace('https://cantermaps.com' + (location.pathname.slice('/mapa-actividades'.length) || '/') + location.search + location.hash); } catch (e) {}
 // CanterMaps — PANEL PRIVADO de Rafael (E-114, piloto 1 Claude Code E-119, 2026-12-05; encargos 16:36/16:38/16:39/16:41/16:44/16:59).
 // v2.31 (2026-12-06, revisión de Rafael 08:55): aviso claro sin la llave de GoatCounter, resumen con datos de la hoja, buzón en lenguaje humano

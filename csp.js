@@ -1,6 +1,13 @@
 // v2.48j (Rafael 23:12): la dirección antigua canterigeno.github.io/mapa-actividades manda a cantermaps.com (misma ruta, consulta y #).
-try { if (location.hostname === 'canterigeno.github.io' && location.pathname.indexOf('/mapa-actividades') === 0 && !/[?&]noredir\b/.test(location.search))
+// v2.62 (Rafael 2026-12-08 10:04): WEB DE PRUEBAS. canterigeno.github.io/mapa-actividades/?pruebas abre la versión en pruebas y lo recuerda
+// en ese navegador (no redirige más); cantermaps.com es la ESTABLE y solo se actualiza cuando Rafael da una versión por buena. ?estable lo quita.
+try { if (/[?&]pruebas\b/.test(location.search)) localStorage.setItem('e114-pruebas', '1'); if (/[?&]estable\b/.test(location.search)) localStorage.removeItem('e114-pruebas'); } catch (e) {}
+try { if (location.hostname === 'canterigeno.github.io' && location.pathname.indexOf('/mapa-actividades') === 0 && !/[?&](noredir|pruebas)\b/.test(location.search) && !localStorage.getItem('e114-pruebas'))
   location.replace('https://cantermaps.com' + (location.pathname.slice('/mapa-actividades'.length) || '/') + location.search + location.hash); } catch (e) {}
+try { if (location.hostname === 'canterigeno.github.io') document.addEventListener('DOMContentLoaded', () => { const b = document.createElement('div');
+  b.textContent = '🧪 WEB DE PRUEBAS — no es la publicada (cantermaps.com)'; b.setAttribute('role', 'status');
+  Object.assign(b.style, {position: 'fixed', left: '0', right: '0', bottom: '0', zIndex: '3000', background: '#6a1b9a', color: '#fff', font: '700 12px system-ui,sans-serif', textAlign: 'center', padding: '3px', pointerEvents: 'none', opacity: '.92'});
+  document.body.appendChild(b); }); } catch (e) {}
 // CanterMaps v2.21 (2026-12-05): con Cloudflare delante, su detección de bots llega como script EN LÍNEA al final del HTML y la CSP lo
 // bloquea; aquí se repite lo mismo que hace ese script (iframe oculto + /cdn-cgi/challenge-platform/scripts/jsd/main.js del propio sitio)
 // leyendo sus datos (r, t, ray) del script bloqueado. Si Cloudflare cambia el formato, simplemente no se carga (nada visible).
