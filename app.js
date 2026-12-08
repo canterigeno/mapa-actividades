@@ -1826,7 +1826,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v2.96';
+const APP_V = 'v2.97';
 // v2.69 (Rafael 2026-12-08 10:59): botón «🔄 Actualizar» en la cabecera cuando la web está INSTALADA (app): busca la versión nueva,
 // borra la copia guardada de la web (no los datos ni lo tuyo) y recarga. Si no hay nada nuevo, recarga igual.
 try { const inst = (matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true || /[?&]pruebas\b/.test(location.search) || localStorage.getItem('e114-pruebas');
@@ -2000,7 +2000,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v2.96', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v2.97', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
@@ -2540,6 +2540,10 @@ function valRepVence(v) { return v.ra ? v.ra + VAL_REP * 864e5 : 0; }   // cuán
 function valViva(v, ahora) { return (v.t && ahora - v.t <= VAL_DIAS * 864e5) || (v.ra && ahora - valRepVence(v) < VAL_DIAS * 864e5); }
 let VAL = {};   // validaciones.json → {id: {u: último aviso AAAA-MM-DD, e: último estado, n: confirmaciones bien/regular, c: avisos de cerrado, p: precio distinto, ub: última vez bien}}
 fetch('validaciones.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(j => { if (j && j.s) VAL = j.s; }).catch(() => {});
+// v2.97 (Rafael 2026-12-08 12:52): medias de estrellas desde el servidor (?a=notas, un voto por móvil y sitio; caché 5 min) → VAL[id].st
+addEventListener('load', () => setTimeout(() => { try { const u = window.CM_EDICION && window.CM_EDICION.srv; if (!u) return;
+  fetch(u + '?a=notas', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(j => { if (!j || !j.ok || !j.s) return;
+    for (const id in j.s) VAL[id] = Object.assign(VAL[id] || {}, {st: j.s[id].st}); window.NOTAS_FECHA = j.fecha || ''; }).catch(() => {}); } catch (e) {} }, 1500));
 function valDia(t) { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 function valFecha(s) { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(s || ''); return m ? m[3] + '/' + m[2] + '/' + m[1] : ''; }
 function valIdX(x) { return x.osm || (x.k + '@' + x.la + ',' + x.lo); }
