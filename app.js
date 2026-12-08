@@ -1264,13 +1264,16 @@ const euX = f => { const [pr, cc] = String(f[9] || '|').split('|'); return {la: 
 // v1.95: ducha, precio y servicios de campings y áreas de Europa (objeto en f[16], etiquetas de OpenStreetMap)
 const euND = f => { const x = f[16]; return x && typeof x === 'object' && x.nd ? String(x.nd) : ''; };   // v2.22: motivo de «sin interés deportivo» fuera de España
 const euPz = f => { const x = f[16]; return x && typeof x === 'object' && x.pz ? x : null; };
+// v3.03: contorno aproximado de Eslovenia (para no tocar el Catasto FVG italiano de al lado)
+const SI_POL = [[13.71,46.52],[14.43,46.44],[14.98,46.60],[15.00,46.66],[15.65,46.71],[16.11,46.87],[16.38,46.84],[16.60,46.48],[16.24,46.38],[15.70,46.20],[15.60,45.95],[15.40,45.83],[15.28,45.72],[15.37,45.64],[15.27,45.47],[14.92,45.47],[14.60,45.63],[14.40,45.48],[13.95,45.48],[13.58,45.52],[13.72,45.60],[13.90,45.63],[13.66,45.80],[13.60,45.80],[13.60,45.85],[13.63,45.94],[13.57,46.03],[13.47,46.21],[13.38,46.30],[13.66,46.45]];
+function enSI(la, lo) { let d = false; for (let i = 0, j = SI_POL.length - 1; i < SI_POL.length; j = i++) { const [xi, yi] = SI_POL[i], [xj, yj] = SI_POL[j]; if ((yi > la) !== (yj > la) && lo < (xj - xi) * (la - yi) / (yj - yi) + xi) d = !d; } return d; }
 function fichaEU(f) {
   if (f[2] === 'h') return fichaX(euX(f));
   if (f[2] === 'w' || f[2] === 'v') valCand(valIdEU(f), f[2], f[3] || '', EUT[f[2]], f[0], f[1]);   // v2.11; v2.53
   let [la, lo, t, n, osm, ele, cap, , web, wiki, ref, lon, prof, desc, gr] = f;
   // v3.01 (Rafael 2026-12-08 13:37): Eslovenia — sin número de catastro ni enlace al Kataster jam (la Jamarska zveza Slovenije pidió no
   // publicar datos de su catastro; a nivel deportivo no aporta). Se mantiene la cueva, su ubicación y los datos de fuentes abiertas.
-  if (t === 'c' && (/katasterjam\.si|jamarska-zveza\.si/i.test(String(web || '')) || (la > 45.4 && la < 46.9 && lo > 13.35 && lo < 16.62 && /^\s*\d{1,6}\s*$/.test(String(ref || ''))))) {
+  if (t === 'c' && (/katasterjam\.si|jamarska-zveza\.si/i.test(String(web || '')) || (ref && !/FVG|catasto/i.test(String(ref)) && (enSI(la, lo) || (la > 45.4 && la < 46.9 && lo > 13.35 && lo < 16.62 && /jam[aeo]|brezno|pe[čc]ina|luknja|spodmol/i.test(String(n || '')) && !/grott|pozz|cavern|abiss|ripar|antro|h[öo]hle/i.test(String(n || ''))))))) {
     if (/katasterjam\.si|jamarska-zveza\.si/i.test(String(web || ''))) web = ''; ref = ''; }
   const FVG = f[15] === 'fvg';   // E-114 (v1.67): cueva del Catasto Speleologico Regionale FVG (IODL 2.0)
   const IE = f[15] === 'ie';    // E-114 (v1.80): cueva de la base de karst de Geological Survey Ireland (CC BY 4.0)
@@ -1879,7 +1882,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.02';
+const APP_V = 'v3.03';
 // v2.69 (Rafael 2026-12-08 10:59): botón «🔄 Actualizar» en la cabecera cuando la web está INSTALADA (app): busca la versión nueva,
 // borra la copia guardada de la web (no los datos ni lo tuyo) y recarga. Si no hay nada nuevo, recarga igual.
 try { const inst = (matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true || /[?&]pruebas\b/.test(location.search) || localStorage.getItem('e114-pruebas');
@@ -2053,7 +2056,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v3.02', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v3.03', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
