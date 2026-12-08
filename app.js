@@ -1826,7 +1826,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v2.97';
+const APP_V = 'v2.98';
 // v2.69 (Rafael 2026-12-08 10:59): botón «🔄 Actualizar» en la cabecera cuando la web está INSTALADA (app): busca la versión nueva,
 // borra la copia guardada de la web (no los datos ni lo tuyo) y recarga. Si no hay nada nuevo, recarga igual.
 try { const inst = (matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true || /[?&]pruebas\b/.test(location.search) || localStorage.getItem('e114-pruebas');
@@ -2000,7 +2000,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v2.97', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v2.98', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
@@ -2540,10 +2540,29 @@ function valRepVence(v) { return v.ra ? v.ra + VAL_REP * 864e5 : 0; }   // cuán
 function valViva(v, ahora) { return (v.t && ahora - v.t <= VAL_DIAS * 864e5) || (v.ra && ahora - valRepVence(v) < VAL_DIAS * 864e5); }
 let VAL = {};   // validaciones.json → {id: {u: último aviso AAAA-MM-DD, e: último estado, n: confirmaciones bien/regular, c: avisos de cerrado, p: precio distinto, ub: última vez bien}}
 fetch('validaciones.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(j => { if (j && j.s) VAL = j.s; }).catch(() => {});
-// v2.97 (Rafael 2026-12-08 12:52): medias de estrellas desde el servidor (?a=notas, un voto por móvil y sitio; caché 5 min) → VAL[id].st
+// v2.98 (Rafael 2026-12-08 12:52–13:04): las CUENTAS de las estrellas se hacen AQUÍ, con los envíos que da el servidor (?a=datos&t=validacion,
+// lectura genérica): así las reglas se cambian en la web sin tocar el servidor. Reglas (Rafael 13:01–13:02):
+//  · un voto por móvil y sitio (vale el último de ese móvil);
+//  · peso de cada móvil según su historial ACTUAL (el primer voto gana peso cuando luego vota en más sitios): 1 de base; +0,1 por sitio
+//    distinto (hasta +2); +1 si sus sitios están a más de 50 km entre sí (+0,5 si a más de 10 km); con 5 o más sitios todos en menos
+//    de 5 km (solo su zona) pesa la mitad; +0,5 a los votos con foto. Un voto nuevo cuenta siempre.
+function notasCalcula(filas) {
+  const ult = {}, hist = {};
+  for (const f of filas || []) { const d = f.d; if (!d || !Array.isArray(f.items)) continue;
+    for (const it of f.items) { const id = String(it && it.id || ''); if (!id) continue; const h = hist[d] || (hist[d] = {});
+      if (!h[id]) h[id] = isFinite(it.la) && isFinite(it.lo) && it.la !== null ? [+it.la, +it.lo] : null;
+      const n = +it.nota; if (n >= 1 && n <= 5 && Math.round(n) === n) ult[d + '|' + id] = {n, foto: !!(it.foto || f.foto)}; } }
+  const peso = {};
+  for (const d in hist) { const ids = Object.keys(hist[d]), pts = ids.map(x => hist[d][x]).filter(Boolean); let ext = 0;
+    for (let a = 0; a < pts.length; a++) for (let b = a + 1; b < pts.length; b++) { const dy = (pts[a][0] - pts[b][0]) * 111, dx = (pts[a][1] - pts[b][1]) * 111 * Math.cos(pts[a][0] * Math.PI / 180); ext = Math.max(ext, Math.hypot(dx, dy)); }
+    let w = 1 + Math.min(2, (ids.length - 1) * 0.1) + (ext > 50 ? 1 : ext > 10 ? 0.5 : 0); if (ids.length >= 5 && pts.length >= 5 && ext < 5) w *= 0.5; peso[d] = w; }
+  const sum = {};
+  for (const k in ult) { const d = k.slice(0, k.indexOf('|')), id = k.slice(k.indexOf('|') + 1), w = (peso[d] || 1) + (ult[k].foto ? 0.5 : 0);
+    const s = sum[id] || (sum[id] = [0, 0, 0]); s[0] += ult[k].n * w; s[1] += w; s[2]++; }
+  const out = {}; for (const id in sum) out[id] = [Math.round(sum[id][0] / sum[id][1] * 10) / 10, sum[id][2]]; return out; }
 addEventListener('load', () => setTimeout(() => { try { const u = window.CM_EDICION && window.CM_EDICION.srv; if (!u) return;
-  fetch(u + '?a=notas', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(j => { if (!j || !j.ok || !j.s) return;
-    for (const id in j.s) VAL[id] = Object.assign(VAL[id] || {}, {st: j.s[id].st}); window.NOTAS_FECHA = j.fecha || ''; }).catch(() => {}); } catch (e) {} }, 1500));
+  fetch(u + '?a=datos&t=validacion', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(j => { if (!j || !j.ok || !Array.isArray(j.filas)) return;
+    const M = notasCalcula(j.filas); for (const id in M) VAL[id] = Object.assign(VAL[id] || {}, {st: M[id]}); window.NOTAS_FECHA = j.fecha || ''; }).catch(() => {}); } catch (e) {} }, 1500));
 function valDia(t) { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 function valFecha(s) { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(s || ''); return m ? m[3] + '/' + m[2] + '/' + m[1] : ''; }
 function valIdX(x) { return x.osm || (x.k + '@' + x.la + ',' + x.lo); }
