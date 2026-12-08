@@ -160,7 +160,7 @@ function cercanos(capa, la, lo) {
   const tP = Object.keys(CAPA_P).find(k => CAPA_P[k] === capa), tX = Object.keys(CAPA_X).find(k => CAPA_X[k] === capa);
   if (tP) for (const p of P) if (p.t === tP && Math.abs(p.la - la) < 0.01 && dist(p.la, p.lo, la, lo) < m) out.push({p, d: dist(p.la, p.lo, la, lo)});
   if (tX) for (const x of X) if (x.k === tX && Math.abs(x.la - la) < 0.01 && dist(x.la, x.lo, la, lo) < m) out.push({x, d: dist(x.la, x.lo, la, lo)});
-  for (const mk of window.NUEVOS_MK || []) if (mk._capa === capa && !mk._mio && mk._x) { const q = mk.getLatLng(), d = dist(q.lat, q.lng, la, lo); if (d < m) out.push({x: mk._x, d}); }   // v2.51
+  for (const mk of window.NUEVOS_MK || []) if (mk._capa === capa && !mk._mio && mk._x) { const q = mk.getLatLng(), d = dist(q.lat, q.lng, la, lo); if (d < m) out.push({x: mk._x, d, mk}); }   // v2.51 (v2.96: con su marcador, para el icono)
   return out.sort((a, b) => a.d - b.d).slice(0, 4);
 }
 
@@ -211,7 +211,7 @@ function muestraPrevia(prop, fo) { quitaPrevia();
     L.tileLayer(TILE, {maxZoom: 19}).addTo(EDPREV); L.marker(ll, {icon: ICO_ED, interactive: false}).addTo(EDPREV);
     // v2.92 (Rafael 12:41): los sitios parecidos de la lista salen también en el mapa de la burbuja, en naranja y con su nombre
     if (dups.length) { const bb = L.latLngBounds([ll]); dups.forEach((o, i) => { const q = o.p || o.x; if (q.la == null) return; bb.extend([q.la, q.lo]);
-        let ic = null; try { ic = o.p ? (MK[P.indexOf(o.p)] || {options: {}}).options.icon : (o.x.k === 'h' ? icoDu(o.x) : icoX(o.x.k)); } catch (er) {}
+        let ic = null; try { ic = o.mk ? o.mk.options.icon : o.p ? (MK[P.indexOf(o.p)] || {options: {}}).options.icon : (o.x.k === 'h' ? icoDu(o.x) : icoX(o.x.k)); } catch (er) {}
         (ic ? L.marker([q.la, q.lo], {icon: ic, interactive: false}) : L.circleMarker([q.la, q.lo], {radius: 10, color: '#fff', weight: 3, fillColor: '#e65100', fillOpacity: 1})).bindTooltip(`${i + 1}. ${esc(q.n || 'sin nombre')} (${Math.round(o.d)} m)`, {permanent: true, direction: 'right', offset: [10, 0]}).addTo(EDPREV); });
       EDPREV.invalidateSize(); EDPREV.fitBounds(bb.pad(.4), {maxZoom: 19}); }
     EDPREV.invalidateSize(); } catch (e) {} }, 60); }
