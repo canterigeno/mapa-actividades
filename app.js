@@ -1964,7 +1964,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.24';
+const APP_V = 'v3.25';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
@@ -2737,8 +2737,13 @@ function notasCalcula(filas) {
     const s = sum[id] || (sum[id] = [0, 0, 0]); s[0] += ult[k].n * w; s[1] += w; s[2]++; }
   const out = {}; for (const id in sum) out[id] = [Math.round(sum[id][0] / sum[id][1] * 10) / 10, sum[id][2]]; return out; }
 addEventListener('load', () => setTimeout(() => { try { const u = window.CM_EDICION && window.CM_EDICION.srv; if (!u) return;
-  fetch(u + '?a=datos&t=validacion', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(j => { if (!j || !j.ok || !Array.isArray(j.filas)) return;
-    const M = notasCalcula(j.filas); for (const id in M) VAL[id] = Object.assign(VAL[id] || {}, {st: M[id]}); window.NOTAS_FECHA = j.fecha || ''; }).catch(() => {}); } catch (e) {} }, 1500));
+  // v3.25: junta lo del formulario antiguo (?a=datos) y lo del servidor v5 (?a=leer); el móvil sale cifrado igual en los dos
+  const lee = q => fetch(u + q, {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).catch(() => null);
+  Promise.all([lee('?a=datos&t=validacion'), lee('?a=leer&t=validacion')]).then(([a, b]) => {
+    const filas = [].concat(a && a.ok && Array.isArray(a.filas) ? a.filas : [], b && b.ok && Array.isArray(b.filas) ? b.filas : []);
+    if (!filas.length && !(a && a.ok)) return;
+    filas.sort((x, y) => String(x.f).localeCompare(String(y.f)));
+    const M = notasCalcula(filas); for (const id in M) VAL[id] = Object.assign(VAL[id] || {}, {st: M[id]}); window.NOTAS_FECHA = (b && b.fecha) || (a && a.fecha) || ''; }); } catch (e) {} }, 1500));
 function valDia(t) { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 function valFecha(s) { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(s || ''); return m ? m[3] + '/' + m[2] + '/' + m[1] : ''; }
 function valIdX(x) { return x.osm || (x.k + '@' + x.la + ',' + x.lo); }
@@ -2797,12 +2802,28 @@ function valPendientes() {
 }
 function valColaLee() { try { return JSON.parse(localStorage.getItem(VAL_COLA) || '[]') || []; } catch (e) { return []; } }
 async function valManda() {   // v3.24: devuelve true si salió todo; lo que falla se queda en la cola y se reintenta solo
+  // v3.25 (servidor v5, Rafael 2026-12-08 18:36): va al SERVIDOR con ACUSE DE RECIBO (id) y sin duplicados (uid). Si el servidor es
+  // antiguo (< v5) o rechaza el formato, va al formulario de Google como antes. Sin red o sin respuesta: se queda en la cola.
   let c = valColaLee(); if (!c.length) return true; if (!navigator.onLine) return false;
-  const quedan = [];
-  for (const x of c) { try { await fetch(FORM_URL, {method: 'POST', mode: 'no-cors', body: new URLSearchParams({[FORM_CAMPO]: JSON.stringify(x)})}); } catch (e) { quedan.push(x); } }
+  const srv = window.CM_EDICION && window.CM_EDICION.srv, v5 = srv && await srvV5(srv), quedan = [];
+  for (const x of c) {
+    if (!x.uid) x.uid = 'v' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+    let hecho = false;
+    if (v5) { try {
+      const r = await fetch(srv, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify({a: 'guardar', t: 'validacion', uid: x.uid, disp: x.disp, abierto_ms: 60000,
+        datos: {items: x.items, app: x.app, fecha: x.fecha, v: x.v, tipo: x.tipo}})});
+      const j = await r.json(); if (j && j.ok && j.id) hecho = true;
+      else if (j && ['campos', 'tipo', 'uid', 'disp'].indexOf(j.error) < 0) { quedan.push(x); continue; }   // límite, mantenimiento…: se reintenta
+    } catch (e) { quedan.push(x); continue; } }
+    if (!hecho) { try { await fetch(FORM_URL, {method: 'POST', mode: 'no-cors', body: new URLSearchParams({[FORM_CAMPO]: JSON.stringify(x)})}); } catch (e) { quedan.push(x); } }
+  }
   try { localStorage.setItem(VAL_COLA, JSON.stringify(quedan)); } catch (e) {}
   return !quedan.length;
 }
+let SRV_V5 = null;
+async function srvV5(u) { if (SRV_V5 !== null) return SRV_V5;
+  try { const j = await (await fetch(u + '?a=ping', {cache: 'no-cache'})).json(); SRV_V5 = !!(j && j.ok && j.v >= 5); } catch (e) { return false; }
+  return SRV_V5; }
 addEventListener('online', valManda);
 function valAbre(L) {
   const d = $('validD'); if (!d || !L.length) return false;
