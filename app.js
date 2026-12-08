@@ -1488,9 +1488,39 @@ function pintaCerca(cerca, R) {
     const x = i < 0 ? X[-1 - i] : null, p = x ? null : P[i];   // i < 0: punto de agua o servicio (E-073)
     return `<div class="cer" data-i="${i}" style="cursor:pointer;padding:2px 0;border-bottom:1px solid var(--line)"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${x ? XK[x.k].c : color(p)}"></span> ${d < 10 ? d.toFixed(1) : Math.round(d)} km · ${esc(x ? XK[x.k].n : TIPO[p.t] || '')}${x ? (x.n ? ' · ' + esc(x.n) : '') : ' · ' + esc(p.n || '(sin nombre)')}</div>`; };
   const filaV = (c, k, A) => (c[2] && (!k || !A[k - 1][2]) ? '<div class="atsep">❓ Sin verificar (no tienen el dato todavía)</div>' : '') + fila(c).replace('<div class="cer"', c[2] ? '<div class="cer atsv"' : '<div class="cer"');
-  $('cerca').innerHTML = cerca.length ? cerca.slice(0, 100).map(filaV).join('') + (cerca.length > 100 ? `<small>… y ${cerca.length - 100} más (acerca el radio)</small>` : '') : '<small>Nada con estos filtros en ese radio.</small>';
+  const pinta = eu => { const T = cerca.concat(eu.map(([d, f], j) => [d, 'eu' + j, false])).sort((a, b) => (a[2] ? 1 : 0) - (b[2] ? 1 : 0) || a[0] - b[0]);
+    const filaT = (c, k, A) => typeof c[1] === 'string' ? filaEUc(c[0], CERCA_EUL[+c[1].slice(2)], c[1]) : filaV(c, k, A);
+    $('cerca').innerHTML = T.length ? T.slice(0, 100).map(filaT).join('') + (T.length > 100 ? `<small>… y ${T.length - 100} más (acerca el radio)</small>` : '') : '<small>Nada con estos filtros en ese radio.</small>'; };
+  CERCA_EUL = []; pinta([]);
+  // v3.20 (fallo Muradal, informe Dot 2026-12-08): los puntos de FUERA DE ESPAÑA también cuentan en la lista y en «Ver mapa (N)»
+  const seq = ++CERCA_SEQ, nEs = cerca.length;
+  CERCA_P = cercaEU(R).then(eu => { if (seq !== CERCA_SEQ) return; CERCA_EUL = eu.map(x => x[1]); CERCA_N = nEs + eu.length; if (eu.length) pinta(eu);
+    const b = $('alrVer'); if (b && !b.hidden) { const R2 = num($('rad').value); b.textContent = '🗺 Ver mapa (' + CERCA_N.toLocaleString('es-ES') + (R2 != null ? ' a ≤ ' + R2 + ' km' : ' sin límite de distancia') + ')'; } })
+    .catch(e => console.warn('cercaEU', e));
 }
-$('cerca').addEventListener('click', e => { const el = e.target.closest('.cer'); if (!el) return; const i = +el.dataset.i;
+let CERCA_EUL = [], CERCA_SEQ = 0, CERCA_P = Promise.resolve();
+function filaEUc(d, f, id) { const t = f[2];
+  return `<div class="cer" data-i="${id}" style="cursor:pointer;padding:2px 0;border-bottom:1px solid var(--line)"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#607d8b"></span> ${d < 10 ? d.toFixed(1) : Math.round(d)} km · ${esc(EUT[t] || '')} · ${esc(f[3] || '(sin nombre)')}</div>`; }
+async function cercaEU(R) {   // puntos de fuera de España dentro del radio, con los mismos filtros que el mapa
+  if (!CEN) return [];
+  const Rk = R != null ? R : 150;
+  if (!(EUI || await euIndice())) return [];
+  const AG = euAgua(), geo = !!GS, ks = euCeldas(CEN.toBounds(Rk * 2000)).flatMap(k => AG ? ['c:' + k, 'a:' + k] : ['c:' + k]);
+  if (!ks.length) return [];
+  await Promise.all(ks.map(id => euCarga(id.slice(2), id[0] === 'a', geo)));
+  const F = euFiltro(), q = $('q').value.trim().toLowerCase(), r = [];
+  for (const k of ks) for (const {f, g} of (EUC[k] || [])) {
+    if (!geoOk(g) || !F.cls(euClase(f))) continue;
+    if (f[2] === 'c' && F.cv.activo && !F.cv.ok(cvF(f))) continue;
+    if (q && !((f[3] || '') + ' ' + EUT[f[2]]).toLowerCase().includes(q)) continue;
+    const d = distKm(CEN.lat, CEN.lng, f[0], f[1]); if (d <= Rk) r.push([d, f]); }
+  return r.sort((a, b) => a[0] - b[0]);
+}
+$('cerca').addEventListener('click', e => { const el = e.target.closest('.cer'); if (!el) return;
+  if (el.dataset.i.startsWith('eu')) { const f = CERCA_EUL[+el.dataset.i.slice(2)]; if (!f) return;
+    if ($('app').classList.contains('m-filtros')) ponModo('normal', false);
+    abreFicha(fichaEU(f), [f[0], f[1]], null); setTimeout(() => { map.invalidateSize(); map.setView([f[0], f[1]], Math.max(map.getZoom(), 13)); }, 80); return; }
+  const i = +el.dataset.i;
   if ($('app').classList.contains('m-filtros')) ponModo('normal', false);   // E-088: desde «solo filtros» se vuelve a ver el mapa
   if (i <= -1e6) { const y = Y[-1e6 - i]; abreFicha(fichaY(y), [y.la, y.lo], null); } else if (i < 0) { const x = X[-1 - i]; abreFicha(fichaX(x), [x.la, x.lo], null); } else fichaDe(P[i]);
   setTimeout(() => { map.invalidateSize(); map.setView(FICHA_LL, Math.max(map.getZoom(), 13)); }, 80); });
@@ -1500,11 +1530,14 @@ function ponCentro(ll, txt) {
   cenMk.on('click', () => { try { pickBurbuja(); } catch (e) {} });   // v2.73 (Rafael 2026-12-08 11:37): tocar la chincheta vuelve a sacar «Ver la lista y cambiar el radio»
   $('cenTxt').textContent = '(' + txt + ')'; $('btnCenX').hidden = false;
   if ($('rad').value === '') $('rad').value = '25';
-  aplicar(); const R0 = num($('rad').value);
+  aplicar(); const R0 = num($('rad').value), cen = CEN;
+  const sigue = () => { if ($('app').classList.contains('m-filtros') && !alrMapaVisible()) { ALR_PEND = true; alrLista(); } else { ALR_PEND = false; alrEncaja(); } };   // v2.45
   // E-114 v1.92: si en el radio no hay NADA, el mapa no se queda vacío: se amplía el radio (50, 100, sin límite) y se dice.
-  if (R0 != null && !CERCA_N) { for (const r of ['50', '100', '']) { if (r && +r <= R0) continue; $('rad').value = r; aplicar(); if (CERCA_N) break; }
-    const R1 = num($('rad').value); estado(`No había nada a menos de ${R0} km: radio ampliado a ${R1 != null ? R1 + ' km' : '«Sin límite»'}.`); }
-  if ($('app').classList.contains('m-filtros') && !alrMapaVisible()) { ALR_PEND = true; alrLista(); } else { ALR_PEND = false; alrEncaja(); }   // v2.45
+  // v3.20: antes se miraba solo España (Muradal, Portugal: ampliaba a 50 km y la propia ferrata no salía); ahora espera a los de fuera.
+  (async () => { await CERCA_P; if (CEN !== cen) return;
+    if (R0 != null && !CERCA_N) { for (const r of ['50', '100', '']) { if (r && +r <= R0) continue; $('rad').value = r; aplicar(); await CERCA_P; if (CEN !== cen) return; if (CERCA_N) break; }
+      const R1 = num($('rad').value); estado(`No había nada a menos de ${R0} km: radio ampliado a ${R1 != null ? R1 + ' km' : '«Sin límite»'}.`); }
+    sigue(); })().catch(e => { console.warn('ponCentro', e); sigue(); });
 }
 // E-114 v2.45 (cola 09:44): el encaje del radio se hace con el mapa A LA VISTA (con el mapa oculto Leaflet mide 0 px y aleja hasta zoom mínimo).
 var ALR_PEND = false;
@@ -1924,7 +1957,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.19';
+const APP_V = 'v3.20';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
