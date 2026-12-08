@@ -133,6 +133,7 @@ def ad_osm(claves, log):
                     elif cod in (404, 410) and len(sub) == 1: pass
                     elif cod is None or cod >= 500: [obs.__setitem__(t + x, {'ok': None}) for x in sub]; continue
                     time.sleep(1)
+            if (i // max(1, len(trozo))) % 20 == 0: log(f'  OSM {TIPO[t]}: {i + len(trozo)} de {len(ids)}')
             for x in trozo:
                 if t + x in obs: continue
                 e = vistos.get(int(x))
@@ -242,7 +243,9 @@ def main():
     ap.add_argument('--max', type=int, default=0, help='máximo de referencias por adaptador (pruebas)')
     ap.add_argument('--solo', default=''); ap.add_argument('--estado', default=os.path.join(RAIZ, 'verificador', 'estado'))
     ap.add_argument('--salida', default=os.path.join(RAIZ, 'verificador', 'informe'))
+    ap.add_argument('--rota', type=int, default=4, help='OSM: comprueba 1/N de los elementos cada pasada (rotando por semana)')
     a = ap.parse_args(); os.makedirs(a.estado, exist_ok=True); os.makedirs(a.salida, exist_ok=True)
+    TAG = a.modo + ('-' + a.solo if a.solo else '')   # 2026-12-08: una parte por adaptador, cada una con su foto e informe
     t0 = time.time(); ahora = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=1))).strftime('%Y-%m-%d %H:%M')
     LOG = []
     def log(s): LOG.append(s); print(s, flush=True)
@@ -254,6 +257,9 @@ def main():
     for ad, ks in sorted(claves.items()):
         if a.solo and ad != a.solo: continue
         ks = sorted(ks)[:a.max] if a.max else sorted(ks)
+        if ad == 'osm' and a.rota > 1 and not a.max:   # 1/N por pasada: cada elemento se revisa cada N semanas
+            import zlib; sem = datetime.date.today().isocalendar()[1] % a.rota
+            ks = [k for k in ks if zlib.crc32(k.encode()) % a.rota == sem]; log(f'OSM: esta pasada revisa la parte {sem + 1} de {a.rota} ({len(ks)} elementos)')
         if ad == 'web': r = ad_web(ks, log, a.modo)
         elif a.modo == 'pc': continue   # desde el PC solo las webs que bloquean servidores
         elif ad == 'osm': r = ad_osm(ks, log)
@@ -262,10 +268,11 @@ def main():
         else: continue
         obs.update({(ad, k): v for k, v in r.items()})
     # foto anterior
-    fe = os.path.join(a.estado, f'estado-{a.modo}.json.gz')
+    fe = os.path.join(a.estado, f'estado-{TAG}.json.gz')
     antes = json.load(gzip.open(fe, 'rt', encoding='utf-8')) if os.path.exists(fe) else None
     base = antes is None
     prev_inc = (antes or {}).get('incidencias', {}); prev_fallos = (antes or {}).get('fallos', {})
+    if a.solo: prev_inc = {c: v for c, v in prev_inc.items() if v['fuente'] == a.solo}
     inc, fallos = {}, {}
     for p in P:
         for ref in p['refs']:
@@ -279,17 +286,17 @@ def main():
     # las comprobadas sin respuesta (ok=None) conservan lo que había, para no «arreglarse» solas por un fallo de red
     for c, v in prev_inc.items():
         ad, k = v['fuente'], v['referencia']
-        if (ad, k) in obs and obs[(ad, k)].get('ok') is None and c not in inc: v = dict(v, nueva=False); inc[c] = v
+        if c not in inc and ((ad, k) not in obs or obs[(ad, k)].get('ok') is None): v = dict(v, nueva=False); inc[c] = v   # sin revisar esta vez: se conserva
     resueltas = [v for c, v in prev_inc.items() if c not in inc and (v['fuente'], v['referencia']) in obs]
     json.dump({'fecha': ahora, 'modo': a.modo, 'incidencias': inc, 'fallos': fallos}, gzip.open(fe, 'wt', encoding='utf-8'), ensure_ascii=False)
     # informe
     ORD = {'rojo': 0, 'naranja': 1, 'blanco': 2}; filas = sorted(inc.values(), key=lambda v: (ORD[v['nivel']], v['fuente'], v['id']))
-    with open(os.path.join(a.salida, f'incidencias-{a.modo}.csv'), 'w', newline='', encoding='utf-8') as f:
+    with open(os.path.join(a.salida, f'incidencias-{TAG}.csv'), 'w', newline='', encoding='utf-8') as f:
         w = csv.DictWriter(f, fieldnames=['nivel', 'nueva', 'fuente', 'referencia', 'id', 'capa', 'tipo', 'nombre', 'lat', 'lon', 'incidencia']); w.writeheader(); w.writerows(filas)
     nuevas = [v for v in filas if v['nueva']]; sin = sum(1 for v in obs.values() if v.get('ok') is None)
     from collections import Counter
     grp = Counter((v['nivel'], v['fuente'], re.sub(r'\(HTTP \d+\)|«.*»|\d+ m|https?://\S+', '', v['incidencia']).strip()) for v in (filas if base else nuevas))
-    L = [f'# Verificador CanterMaps — {ahora} ({a.modo})', '',
+    L = [f'# Verificador CanterMaps — {ahora} ({TAG})', '',
          ('**PASADA INICIAL (línea base): no se manda ninguna alerta.** Todo lo que no cuadra hoy queda en incidencias para revisarlo por tandas; '
           'desde la próxima pasada solo se avisará de lo que cambie.') if base else f'Nuevas desde la pasada anterior ({antes["fecha"]}): **{len(nuevas)}** · resueltas: {len(resueltas)}',
          '', f'- Puntos comprobados: {len(P)} · referencias leídas: {len(obs)} · sin respuesta (no cuentan): {sin} · duración: {(time.time() - t0) / 60:.0f} min',
@@ -300,10 +307,10 @@ def main():
     urg = [v for v in nuevas if v['nivel'] == 'rojo'] if not base else []
     if urg:
         L += ['', '## 🔴 Urgente (nuevo)', ''] + [f'- {v["nombre"]} ({v["id"]}): {v["incidencia"]} — {v["fuente"]} {v["referencia"]}' for v in urg[:100]]
-    L += ['', f'Detalle completo: incidencias-{a.modo}.csv (una fila por incidencia; columna «nueva»).', '', '## Registro', ''] + ['- ' + x for x in LOG]
-    open(os.path.join(a.salida, f'resumen-{a.modo}.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
+    L += ['', f'Detalle completo: incidencias-{TAG}.csv (una fila por incidencia; columna «nueva»).', '', '## Registro', ''] + ['- ' + x for x in LOG]
+    open(os.path.join(a.salida, f'resumen-{TAG}.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
     json.dump({'fecha': ahora, 'modo': a.modo, 'base': base, 'urgentes': len(urg), 'nuevas': len(nuevas), 'abiertas': len(filas)},
-              open(os.path.join(a.salida, f'ultimo-{a.modo}.json'), 'w'), ensure_ascii=False)
+              open(os.path.join(a.salida, f'ultimo-{TAG}.json'), 'w'), ensure_ascii=False)
     print('\n'.join(L[:12]))
 
 if __name__ == '__main__':
