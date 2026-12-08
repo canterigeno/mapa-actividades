@@ -33,11 +33,14 @@ function queHay() {   // qué tenía abierto: la ficha (id y nombre) o la pantal
   } catch (e) {}
   return o;
 }
+// El servidor guarda «errores» (errores_json) pero no campos nuevos: el registro va también ahí, compacto, como última entrada «REGISTRO».
+function regCompacto() { try { let t = REG.slice(-REG_MAX).map(r => r[0].slice(6) + ' ' + r[1] + ' ' + r[2]).join(' | '); if (t.length > 3500) t = '…' + t.slice(-3500);
+  return t ? [{t: 'REGISTRO', m: t, d: REG.length + ' pasos'}] : []; } catch (e) { return []; } }
 function datos() {
   return {version: (typeof APP_V !== 'undefined' ? APP_V : ''), navegador: navigator.userAgent.slice(0, 300), idioma: (navigator.language || '').slice(0, 12),
     pantalla: screen.width + 'x' + screen.height + ' @' + (devicePixelRatio || 1) + ' ventana ' + innerWidth + 'x' + innerHeight,
     instalada: !!(matchMedia && matchMedia('(display-mode: standalone)').matches), en_linea: navigator.onLine !== false,
-    abierto: queHay(), errores: ERRS.slice(), registro: REG.slice(-REG_MAX)};
+    abierto: queHay(), errores: ERRS.slice().concat(regCompacto()), registro: REG.slice(-REG_MAX)};
 }
 async function captura() {
   const f = $f('fa_foto') && $f('fa_foto').files[0]; if (!f) return null;
