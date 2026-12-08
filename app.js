@@ -1274,7 +1274,9 @@ function fichaEU(f) {
   let [la, lo, t, n, osm, ele, cap, , web, wiki, ref, lon, prof, desc, gr] = f;
   // v3.01 (Rafael 2026-12-08 13:37): Eslovenia — sin número de catastro ni enlace al Kataster jam (la Jamarska zveza Slovenije pidió no
   // publicar datos de su catastro; a nivel deportivo no aporta). Se mantiene la cueva, su ubicación y los datos de fuentes abiertas.
-  if (t === 'c' && (/katasterjam\.si|jamarska-zveza\.si/i.test(String(web || '')) || (ref && !/FVG|catasto/i.test(String(ref)) && (enSI(la, lo) || (la > 45.4 && la < 46.9 && lo > 13.35 && lo < 16.62 && /jam[aeo]|brezno|pe[čc]ina|luknja|spodmol/i.test(String(n || '')) && !/grott|pozz|cavern|abiss|ripar|antro|h[öo]hle/i.test(String(n || ''))))))) {
+  // v3.14: el contorno SI_POL entra en el Carso de Trieste (Italia): no tocar números del Catasto FVG (ref con VG, web catastogrotte
+  // o nombre italiano/alemán). Auditoría del piloto 2 (E-114-SI304): 98 → 75 fichas sin número, las 23 recuperadas son italianas.
+  if (t === 'c' && (/katasterjam\.si|jamarska-zveza\.si/i.test(String(web || '')) || (ref && !/FVG|catasto|\bVG\b/i.test(String(ref)) && !/catastogrotte/i.test(String(web || '')) && !/grott|pozz|cavern|abiss|ripar|antro|buco|h[öo]hle/i.test(String(n || '')) && (enSI(la, lo) || (la > 45.4 && la < 46.9 && lo > 13.35 && lo < 16.62 && /jam[aeo]|brezno|pe[čc]ina|luknja|spodmol/i.test(String(n || ''))))))) {
     ref = ''; }  // v3.04: el enlace al Kataster jam se mantiene (lo pide la JZS); solo se quita el número
   const FVG = f[15] === 'fvg';   // E-114 (v1.67): cueva del Catasto Speleologico Regionale FVG (IODL 2.0)
   const IE = f[15] === 'ie';    // E-114 (v1.80): cueva de la base de karst de Geological Survey Ireland (CC BY 4.0)
@@ -1883,7 +1885,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.13';
+const APP_V = 'v3.14';
 // v2.69 (Rafael 2026-12-08 10:59): botón «🔄 Actualizar» en la cabecera cuando la web está INSTALADA (app): busca la versión nueva,
 // borra la copia guardada de la web (no los datos ni lo tuyo) y recarga. Si no hay nada nuevo, recarga igual.
 try { const inst = (matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true || /[?&]pruebas\b/.test(location.search) || localStorage.getItem('e114-pruebas');
@@ -2057,7 +2059,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v3.13', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v3.14', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
