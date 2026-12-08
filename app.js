@@ -680,8 +680,21 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   try { localStorage.setItem(VAL_COLA, JSON.stringify(c.slice(-20))); } catch (er) {}
   valManda(); cafeTrasAporte(); gcEv('nota/' + nota, 'Nota ' + nota); aviso(navigator.onLine ? `⭐ Gracias: tu nota (${nota} de 5) se ha enviado.` : '📴 Sin conexión: tu nota se enviará sola al volver la cobertura.', 2500); }, true);
 function abreFicha(html, ll, p) {   // E-056 v1.93: botón del buzón al final de cada ficha
-  html = enlArreglo(html);   // v3.14
-  $('fichaC0').innerHTML = avisoFuente(html, p) + html + (p && ATF[p.t] ? atFicha(p, p.t) : '') + notaHtml(ll, p, html) + '<p class="fbuz"><button type="button" id="fichaBuz">✉ Sugerir / informar de un error</button></p>'; $('ficha').hidden = false; $('ficha').scrollTop = 0;
+  const fuente = document.createElement('template'); fuente.innerHTML = html;
+  fuente.content.querySelectorAll('a[href]').forEach(a => {
+    const u = a.getAttribute('href');
+    if (!/^https?:/i.test(u)) return;
+    if (ENF) { aplicaEnlaceFuente(a, u); return; }
+    // Los enlaces generados por la propia app para navegar no vienen del catálogo.
+    if (a.matches('.gps, .navb') && new URL(u).origin === 'https://www.google.com' && new URL(u).pathname === '/maps/dir/') return;
+    a.dataset.enfOriginal = u; a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true');
+    const aviso = document.createElement('small'); aviso.className = 'enf';
+    aviso.textContent = ENF_ERROR ? ' (enlaces sin verificar)' : ' (comprobando enlace)'; a.after(aviso);
+  });
+  const cuerpo = $('fichaC0');
+  cuerpo.innerHTML = avisoFuente(html, p);
+  cuerpo.append(fuente.content);
+  cuerpo.insertAdjacentHTML('beforeend', (p && ATF[p.t] ? atFicha(p, p.t) : '') + notaHtml(ll, p, html) + '<p class="fbuz"><button type="button" id="fichaBuz">✉ Sugerir / informar de un error</button></p>'); $('ficha').hidden = false; $('ficha').scrollTop = 0;
   FICHA_LL = ll; if (p !== FICHA) pkSel.remove(); FICHA = p; FICHA_X = null;   // p: la actividad (también al abrir uno de sus parkings) o null (agua/servicios)
   selMk.setLatLng(ll); if (!map.hasLayer(selMk)) selMk.addTo(map);
   pintaParkings(VIS);
@@ -1119,7 +1132,7 @@ const EUT = {c: 'Cueva', f: 'Vía ferrata', b: 'Barranco', r: 'Refugio guardado'
   a: 'Área de autocaravanas', v: 'Vaciado para furgonetas y autocaravanas', w: 'Agua potable', e: 'Esquí de travesía', h: 'Ducha'};   // v1.95: h duchas
 const EUB = {c: 'c', f: 'f', b: 'b', r: 'r', l: 'r', k: 'p', a: 'p', v: 'v', w: 'a', e: 'm', h: 'h'};   // tipo del buscador / del icono
 let EUI = null, EUCARGA = null, EUSUB = null, EUSUBC = null, EUSIG = '', EUBSIG = '', EUN = null, EUNC = null, EUSEQ = 0;
-const EUC = {}, EUCP = {};   // celdas cargadas: filas y marcadores; promesas de carga
+const EUC = {}, EUCP = {}, EUGEO = new Set();   // filas, promesas de datos e índices geográficos completos
 const euOn = () => true;     // E-124: sin casilla aparte
 const HUS = {'A': 'K1', 'A/B': 'K1', 'B': 'K2', 'B/C': 'K2', 'C': 'K3', 'C/D': 'K4', 'D': 'K4', 'D/E': 'K5', 'E': 'K5', 'E/F': 'K6', 'F': 'K6'};
 const euK = g => { g = String(g || '').trim().toUpperCase(); return g && '123456'.includes(g[0]) ? 'K' + g[0] : (HUS[g] || ''); };
@@ -1173,13 +1186,22 @@ function euMarca(f) {
 // Cada celda va en dos archivos: eu/c/ (actividades, refugios, pernocta, vaciado y esquí) y eu/a/ (agua potable, solo si «💧 Agua» está encendida).
 // Clave interna: «c:la_lo» o «a:la_lo». euCarga(k) acepta la celda sin prefijo (= c:).
 const euTiene = (k, a) => { const n = EUI && EUI.celdas[k] && EUI.celdas[k].n; return !!n && (a ? !!(n.w || n.h) : Object.keys(n).some(t => t !== 'w' && t !== 'h')); };   // v1.95: eu/a = agua y duchas
-function euCarga(k, a) {
-  const id = (a ? 'a:' : 'c:') + k; if (EUCP[id]) return EUCP[id];
-  if (!euTiene(k, a)) { EUC[id] = []; return (EUCP[id] = Promise.resolve(true)); }
-  EUCP[id] = (async () => { const t = await leeY('eu/' + (a ? 'a' : 'c') + '/' + k + '.json'); if (!t) { EUCP[id] = null; return false; }
-    const j = JSON.parse(t), gi = await geoIdx((a ? 'a/' : 'c/') + k); EUC[id] = j.rows.map((f, i) => ({f, m: euMarca(f), g: gi ? gi[i] : null})); return true; })();
-  return EUCP[id];
+async function euCarga(k, a, geo = !!GS) {
+  const id = (a ? 'a:' : 'c:') + k, path = (a ? 'a/' : 'c/') + k;
+  if (!EUC[id]) {
+    if (!euTiene(k, a)) { EUC[id] = []; EUGEO.add(id); return true; }
+    if (!EUCP[id]) EUCP[id] = (async () => {
+      const t = await leeY('eu/' + path + '.json'); if (!t) return false;
+      EUC[id] = JSON.parse(t).rows.map(f => ({f, m: euMarca(f), g: null})); return true;
+    })().catch(() => false).finally(() => { delete EUCP[id]; });
+    if (!(await EUCP[id])) return false;
+  }
+  if (!geo || EUGEO.has(id)) return true;
+  const gi = await geoIdx(path);
+  if (!Array.isArray(gi) || gi.length !== EUC[id].length) { if (gi) delete GEO.idx[path]; return false; }   // La geometría sigue disponible; reintentar el índice al recuperar red.
+  EUC[id].forEach((e, i) => { e.g = gi[i]; }); EUGEO.add(id); return true;
 }
+const euLista = (id, geo) => EUC[id] && (!geo || EUGEO.has(id));
 const euAgua = () => (vals('cap').has('a') && vals('xk').has('f')) || (vals('cap').has('h') && vals('xk').has('h'));   // v1.95: también con «🚿 Duchas»
 // ¿Pasa los filtros de siempre? (mismas casillas que España). c = clase del resumen (tipo + K o pago) o fila completa.
 function euFiltro() {
@@ -1202,32 +1224,41 @@ function euFiltro() {
 const euClase = f => { const t = f[2]; if (t === 'c' && euND(f)) return 'cn';   // v2.22: cueva sin interés deportivo conocido
   return t === 'f' ? 'f' + (euK(f[14]).slice(1) || '?') : 'kavh'.includes(t) ? t + euPago(f) : t; };
 const grupoDe = t => t === 'w' ? 'a' : t === 'v' ? 's' : t === 'h' ? 'h' : '';
-async function aplicaEU() {
-  const seq = ++EUSEQ, n0 = $('countEU'), vacia = () => { [clEU, clEUa, clEUs, clEUh, bur, burA, burS, burH].forEach(g => g.clearLayers()); EUSIG = EUBSIG = ''; };
-  const GC = GS && GEO.L ? geoCeldas() : null;   // E-114 v1.79: con país / región / municipio, solo sus celdas de 1°
-  if (!EUI && !(await euIndice())) { if (n0) n0.textContent = '🇪🇺 Fuera de España: sin cobertura y sin copia guardada.'; return; }
+async function aplicaEU(seq) {
+  if (seq !== EUSEQ) return;
+  const n0 = $('countEU');
+  const geo = !!GS, GC = GS && GEO.L ? geoCeldas() : null;
+  const listo = EUI || await euIndice();
+  if (seq !== EUSEQ) return;
+  if (!listo) { if (n0) n0.textContent = '🇪🇺 Fuera de España: datos no disponibles. Vuelve a intentarlo con cobertura.'; return; }
+  const carga = id => euCarga(id.slice(2), id[0] === 'a', geo);
+  const lista = id => euLista(id, geo);
+  const avisoParcial = ' · algunos datos o límites no están disponibles; vuelve a intentarlo con cobertura.';
   try { euResumen(); } catch (e) { console.warn('euResumen', e); }   // v2.47: total de fuera de España para «Ver mapa»
   const F = euFiltro(), q = $('q').value.trim().toLowerCase(), z = map.getZoom(), b = map.getBounds(), R = num($('rad').value);
   const pasaF = f => { if (!F.cls(euClase(f))) return false; if (f[2] === 'c' && F.cv.activo && !F.cv.ok(cvF(f))) return false; if (q && !((f[3] || '') + ' ' + EUT[f[2]]).toLowerCase().includes(q)) return false;
     if (CEN && R != null && distKm(CEN.lat, CEN.lng, f[0], f[1]) > R) return false; return true; };
   if (GC && GC.size <= GEO_MAXC) {   // E-114 v1.79: región, municipio o país pequeño: se bajan sus celdas y se pintan sus puntos a cualquier zoom
     const AG = euAgua(), ks = [...GC].filter(k => EUI.celdas[k]).flatMap(k => AG ? ['c:' + k, 'a:' + k] : ['c:' + k]);
-    if (n0 && ks.some(k => !EUC[k])) n0.textContent = '🇪🇺 Cargando los puntos de la zona elegida…';
-    await Promise.all(ks.map(id => euCarga(id.slice(2), id[0] === 'a'))); if (seq !== EUSEQ) return;
+    if (n0 && ks.some(k => !lista(k))) n0.textContent = '🇪🇺 Cargando los puntos y límites de la zona elegida…';
+    await Promise.all(ks.map(carga)); if (seq !== EUSEQ) return;
+    const parcial = ks.some(k => !lista(k));
     const on = {'': [], a: [], s: [], h: []};
     for (const k of ks) for (const {f, m, g} of (EUC[k] || [])) if (geoOk(g) && pasaF(f)) on[grupoDe(f[2])].push(m);
-    const sig = 'G' + geoSig() + '|' + ks.filter(k => EUC[k]).join(',') + '|' + F.sig + '|' + q + '|' + (CEN ? [CEN.lat, CEN.lng, R] : '');
+    const sig = 'G' + geoSig() + '|' + ks.filter(lista).join(',') + '|' + F.sig + '|' + q + '|' + (CEN ? [CEN.lat, CEN.lng, R] : '');
     if (sig !== EUSIG) { EUSIG = sig; clEU.clearLayers(); clEU.addLayers(on['']); clEUa.clearLayers(); clEUa.addLayers(on.a); clEUs.clearLayers(); clEUs.addLayers(on.s); clEUh.clearLayers(); clEUh.addLayers(on.h); }
     if (EUBSIG) { bur.clearLayers(); burA.clearLayers(); burS.clearLayers(); burH.clearLayers(); EUBSIG = ''; }
     redibuja(); const n = on[''].length + on.a.length + on.s.length + on.h.length;
-    if (n0) n0.textContent = n ? `🇪🇺 Fuera de España en lo elegido: ${n.toLocaleString('es-ES')} puntos` : '';
+    if (n0) n0.textContent = parcial ? (n ? `🇪🇺 ${n.toLocaleString('es-ES')} puntos${avisoParcial}` : '🇪🇺 Los datos o límites de la zona no están disponibles. Vuelve a intentarlo con cobertura.') :
+      n ? `🇪🇺 Fuera de España en lo elegido: ${n.toLocaleString('es-ES')} puntos` : '';
     EU_N = n; EU_PTS = []; for (const g of [on[''], on.a, on.s, on.h]) for (const m of g) { const ll = m.getLatLng(); EU_PTS.push([ll.lat, ll.lng, 1]); } pieCuenta();   // v2.47
     if (GEO.fit) geoEncuadraFin(); return;
   }
   if (z < EU_Z) {
     if (z >= EU_Z - 1) euCeldas(b).forEach(k => { euCarga(k); if (euAgua()) euCarga(k, true); });   // un zoom antes: se van bajando las celdas visibles, sin pintarlas
-    if (!EUSUB && !(await euSub())) { if (n0) n0.textContent = '🇪🇺 Fuera de España: sin cobertura y sin copia guardada.'; return; }
+    const resumen = EUSUB || await euSub();
     if (seq !== EUSEQ) return;
+    if (!resumen) { if (n0) n0.textContent = '🇪🇺 Fuera de España: datos no disponibles. Vuelve a intentarlo con cobertura.'; return; }
     const sig = F.sig + '|' + q + '|' + (CEN ? [CEN.lat, CEN.lng, R] : '') + '|' + geoSig();
     if (sig !== EUBSIG || EUSIG) {
       const on = {'': [], a: [], s: [], h: []}; let tot = 0;
@@ -1242,22 +1273,24 @@ async function aplicaEU() {
     }
     return;
   }
-  const AG = euAgua(), ids = k => AG ? ['c:' + k, 'a:' + k] : ['c:' + k], carga = id => euCarga(id.slice(2), id[0] === 'a');
+  const AG = euAgua(), ids = k => AG ? ['c:' + k, 'a:' + k] : ['c:' + k];
   const ks = euCeldas(b.pad(0.6)).filter(k => !GC || GC.has(k)).flatMap(ids);   // las visibles Y las vecinas (con filtro geográfico, solo las suyas)
   const vis = new Set(euCeldas(b).flatMap(ids));
-  if (n0 && ks.some(k => !EUC[k])) n0.textContent = '🇪🇺 Cargando puntos de fuera de España…';
+  if (n0 && ks.some(k => vis.has(k) && !lista(k))) n0.textContent = '🇪🇺 Cargando puntos de fuera de España…';
   await Promise.all(ks.filter(k => vis.has(k)).map(carga));   // primero las visibles
   if (seq !== EUSEQ) return;
   const on = {'': [], a: [], s: [], h: []};
   for (const k of ks) for (const {f, m, g} of (EUC[k] || [])) if (geoOk(g) && pasaF(f)) on[grupoDe(f[2])].push(m);
-  const sig = geoSig() + '|' + ks.filter(k => EUC[k]).join(',') + '|' + F.sig + '|' + q + '|' + (CEN ? [CEN.lat, CEN.lng, R] : '');
+  const sig = geoSig() + '|' + ks.filter(lista).join(',') + '|' + F.sig + '|' + q + '|' + (CEN ? [CEN.lat, CEN.lng, R] : '');
   if (sig !== EUSIG) { EUSIG = sig; clEU.clearLayers(); clEU.addLayers(on['']); clEUa.clearLayers(); clEUa.addLayers(on.a); clEUs.clearLayers(); clEUs.addLayers(on.s); clEUh.clearLayers(); clEUh.addLayers(on.h); }
   if (EUBSIG) { bur.clearLayers(); burA.clearLayers(); burS.clearLayers(); burH.clearLayers(); EUBSIG = ''; }   // las burbujas se quitan DESPUÉS de pintar los puntos
   redibuja();
   const n = on[''].length + on.a.length + on.s.length + on.h.length;
-  if (n0) n0.textContent = ks.length ? `🇪🇺 Fuera de España (aquí y alrededor): ${n.toLocaleString('es-ES')} puntos de OpenStreetMap` : '';
-  const faltan = ks.filter(k => !EUC[k] && !vis.has(k));   // las vecinas, después; al llegar se repinta
-  if (faltan.length) Promise.all(faltan.map(carga)).then(() => { if (seq === EUSEQ) euPronto(); });
+  const parcial = ks.some(k => vis.has(k) && !lista(k));
+  if (n0) n0.textContent = parcial ? (n ? `🇪🇺 ${n.toLocaleString('es-ES')} puntos${avisoParcial}` : '🇪🇺 Los datos o límites de esta zona no están disponibles. Vuelve a intentarlo con cobertura.') :
+    ks.length ? `🇪🇺 Fuera de España (aquí y alrededor): ${n.toLocaleString('es-ES')} puntos de OpenStreetMap` : '';
+  const faltan = ks.filter(k => !lista(k) && !vis.has(k));   // si todas fallan, no se rearma un bucle de reintentos
+  if (faltan.length) Promise.all(faltan.map(carga)).then(ok => { if (seq === EUSEQ && ok.some(Boolean)) euPronto(); });
 }
 // Con el lienzo (preferCanvas), los puntos añadidos al terminar un zoom no se veían hasta mover el mapa: se fuerza el repintado.
 function redibuja() { try { const r = map.getRenderer(L.circleMarker([0, 0])); if (r && r._update) { r._update(); r._redraw && r._redraw(); } } catch (e) {} }
@@ -1319,7 +1352,8 @@ async function euAbre(r) {   // r = [nombre, lat, lon, tipo, celda, fila]
   await euCarga(r[4]); const x = (EUC['c:' + r[4]] || [])[r[5]];
   abreFicha(x ? fichaEU(x.f) : `<div class="pop"><b>${esc(r[0])}</b><p>${esc(EUT[r[3]])}</p></div>`, [r[1], r[2]], null);
 }
-let euT = null; const euPronto = () => { clearTimeout(euT); euT = setTimeout(() => aplicaEU().catch(e => console.warn('EU', e)), 120); };
+let euT = null; const euPronto = () => { const seq = ++EUSEQ; clearTimeout(euT);
+  euT = setTimeout(() => aplicaEU(seq).catch(e => console.warn('EU', e)), 120); };
 map.on('moveend zoomend', euPronto);
 euIndice().then(ok => ok && euSub()).then(ok => { if (ok) euPronto(); });   // E-124: el resumen se baja a la vez que los datos de España, no después
 
@@ -1892,14 +1926,43 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.17';
-// v2.69 (Rafael 2026-12-08 10:59): botón «🔄 Actualizar» en la cabecera cuando la web está INSTALADA (app): busca la versión nueva,
-// borra la copia guardada de la web (no los datos ni lo tuyo) y recarga. Si no hay nada nuevo, recarga igual.
+const APP_V = 'v3.18';
+// Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
+function esperaControl(sw, candidato) {
+  if (sw.controller === candidato) return Promise.resolve(true);
+  return new Promise(ok => {
+    let plazo;
+    function fin(listo) {
+      clearTimeout(plazo); sw.removeEventListener('controllerchange', comprueba);
+      candidato.removeEventListener('statechange', comprueba); ok(listo);
+    }
+    function comprueba() {
+      if (sw.controller === candidato) fin(true);
+      else if (candidato.state === 'redundant') fin(false);
+    }
+    sw.addEventListener('controllerchange', comprueba);
+    candidato.addEventListener('statechange', comprueba);
+    plazo = setTimeout(() => fin(false), 15000);
+    comprueba();
+  });
+}
 try { const inst = (matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true || /[?&]pruebas\b/.test(location.search) || localStorage.getItem('e114-pruebas');
-  const b = $('btnAct'); if (b && inst) { b.hidden = false; b.onclick = async () => { b.disabled = true; b.textContent = '⏳'; try { estado('Actualizando a la última versión…'); } catch (e) {}
-    try { const r = navigator.serviceWorker && await navigator.serviceWorker.getRegistration(); if (r) { await r.update(); if (r.waiting) r.waiting.postMessage && r.waiting.postMessage('saltar'); } } catch (e) {}
-    try { for (const k of await caches.keys()) if (/^app-v/.test(k)) await caches.delete(k); } catch (e) {}
-    location.reload(); }; } } catch (e) {}
+  const b = $('btnAct'); if (b && inst) { b.hidden = false; b.onclick = async () => {
+    if (navigator.onLine === false) { estado('Sin conexión: conservamos la versión guardada.'); return; }
+    const icono = b.textContent;
+    b.disabled = true; b.textContent = '⏳'; estado('Buscando una versión nueva…');
+    try {
+      const sw = navigator.serviceWorker, previo = sw && sw.controller;
+      const r = sw && await sw.getRegistration();
+      if (!r) { estado('No se puede comprobar la actualización en este navegador.'); return; }
+      await r.update();
+      const candidato = r.installing || r.waiting || (r.active !== previo && r.active);
+      if (!candidato) { estado('Ya estás usando la última versión.'); return; }
+      if (await esperaControl(sw, candidato)) location.reload();
+      else estado('La actualización no se ha completado. Conservamos la versión actual.');
+    } catch (e) { estado('No se ha podido buscar una actualización. Conservamos la versión guardada.'); }
+    finally { b.disabled = false; b.textContent = icono; }
+  }; } } catch (e) {}
 function avisoVersion(v) { if (v && v !== APP_V) { $('actuV').textContent = v; $('actuB').hidden = false; } }
 $('actuBb').onclick = () => { $('actuB').hidden = true; location.reload(); };
 $('actuBx').onclick = () => { $('actuB').hidden = true; };
@@ -1912,7 +1975,9 @@ if ('serviceWorker' in navigator && !/\.translate\.goog$/.test(location.hostname
   }).catch(e => console.warn('SW', e));
 }
 addEventListener('offline', () => { estado('Sin conexión: se usa lo guardado.'); eligeBase(); });
-addEventListener('online', () => { estado(''); eligeBase(); });
+addEventListener('online', () => { estado(''); eligeBase(); euPronto();
+  if (!GEO.L) geoInicio().catch(e => console.warn('GEO', e));
+  else if (!GEO.idx.T) geoIdx('T').then(i => { if (i) { geoP(); if (GS) aplicar(); } }); });
 
 cargar();
 
@@ -3126,15 +3191,41 @@ function avisoFuente(html, p) {
 // ---------- E-114 v3.14 (Rafael 2026-12-08 15:27): ENLACES DE LA FICHA ARREGLADOS POR EL VERIFICADOR ----------
 // enlaces-fuente.json (verificador/enlaces.py, cada lunes): si la web cambió de dirección se usa la nueva; si murió (dos semanas
 // seguidas) la copia del Internet Archive con «(copia archivada)»; si no hay copia, «(enlace roto)». El punto nunca se oculta.
-let ENF = null;
-fetch('enlaces-fuente.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(j => { ENF = j; }).catch(() => {});
-function enlArreglo(html) {
-  if (!ENF || !ENF.enlaces || !html) return html; const E = ENF.enlaces;
-  return String(html).replace(/<a\b([^>]*?)href="([^"]+)"([^>]*)>([\s\S]*?)<\/a>/g, (m, a1, h, a2, t) => {
-    const u = h.replace(/&amp;/g, '&'), e = E[u]; if (!e) return m;
-    if (e[1] === 'nueva') return '<a' + a1 + 'href="' + esc(e[0]) + '"' + a2 + '>' + t + '</a>';
-    if (e[1] === 'archivo') return '<a' + a1 + 'href="' + esc(e[0]) + '"' + a2 + '>' + t + '</a> <small class="enf">(copia archivada)</small>';
-    // v3.17: la web ya no es de este sitio (dominio perdido, redirige a otra web no validada): sin enlace
-    if (e[1] === 'quitar') return t + ' <small class="enf">(web no disponible)</small>';
-    return m + ' <small class="enf">(enlace roto)</small>'; });
+let ENF = null, ENF_ERROR = false, ENF_PET = null;
+function aplicaEnlaceFuente(a, u) {
+  const pendiente = a.hasAttribute('data-enf-original') && a.nextElementSibling;
+  if (pendiente && pendiente.classList.contains('enf')) pendiente.remove();
+  a.removeAttribute('data-enf-original'); a.removeAttribute('aria-disabled');
+  const e = Object.prototype.hasOwnProperty.call(ENF.enlaces, u) ? ENF.enlaces[u] : null;
+  let texto = '';
+  if (Array.isArray(e) && e[1] === 'quitar') {
+    const nota = document.createElement('small'); nota.className = 'enf'; nota.textContent = ' (web no disponible)';
+    a.replaceWith(...a.childNodes, nota);
+    return;
+  } else {
+    a.setAttribute('href', u);
+    if (Array.isArray(e)) {
+      if ((e[1] === 'nueva' || e[1] === 'archivo') && typeof e[0] === 'string' && /^https?:\/\//i.test(e[0])) {
+        a.setAttribute('href', e[0]); if (e[1] === 'archivo') texto = ' (copia archivada)';
+      } else texto = ' (enlace roto)';
+    }
+  }
+  if (texto && a.parentNode) { const nota = document.createElement('small'); nota.className = 'enf'; nota.textContent = texto; a.after(nota); }
 }
+function cargaEnlacesFuente() {
+  if (ENF_PET) return ENF_PET;
+  ENF_PET = fetch('enlaces-fuente.json', {cache: 'no-cache'}).then(r => {
+    if (!r.ok) throw new Error('Índice de enlaces no disponible');
+    return r.json();
+  }).then(j => {
+    if (!j || !j.enlaces || typeof j.enlaces !== 'object' || Array.isArray(j.enlaces)) throw new Error('Índice de enlaces no válido');
+    ENF = j; ENF_ERROR = false;
+    $('fichaC0').querySelectorAll('a[data-enf-original]').forEach(a => aplicaEnlaceFuente(a, a.dataset.enfOriginal));
+  }).catch(() => {
+    ENF_ERROR = true;
+    $('fichaC0').querySelectorAll('a[data-enf-original] + .enf').forEach(n => { n.textContent = ' (enlaces sin verificar)'; });
+  }).finally(() => { ENF_PET = null; });
+  return ENF_PET;
+}
+cargaEnlacesFuente();
+addEventListener('online', () => { if (!ENF) cargaEnlacesFuente(); });
