@@ -1,3 +1,4 @@
+// CanterMaps v2.57 (2026-12-08, E-114 cola 14:19: burbujas que se quedaban invisibles al cambiar filtros varias veces; ver «E-114 v2.57» abajo).
 // CanterMaps v2.47 (2026-12-07, E-114 cola 15:05–17:11, DEPURACIÓN: contador «Ver mapa» con fuera de España, radio con casilla editable
 // y barra de 1 km, «Ver mapa» encuadra el grueso de puntos sin aislados, icono roto del punto añadido, nombre opcional en pernocta y
 // servicios, foto con cámara, GPS con varias lecturas, 🐞 visible, etiqueta del filtro de lugar, «🧭 Cómo llegar» grande con aviso). Antes:
@@ -302,6 +303,35 @@ const RADIO_BUR = z => z <= 4 ? 50 : z <= 8 ? 45 : 40;
   };
   pr.clearLayers = function () { if (this._e114run) { this._e114q = [['c']]; return this; } return clr0.call(this); };
   pr.removeLayers = function (a) { if (this._e114run) { (this._e114q = this._e114q || []).push(['r', a]); return this; } return rem0.call(this, a); };
+})();
+// ---------- E-114 v2.57 (Rafael 2026-12-07 14:19: «al cambiar varias veces de filtros desaparecen los puntos») ----------
+// Leaflet.markercluster oculta las burbujas (opacity 0) mientras anima un zoom o un encuadre y las enseña al terminar. Si en ese rato se
+// vacía y se rellena la capa (cambiar filtros y «Ver mapa», que encuadra), las burbujas nuevas se quedaban en el mapa con opacity 0: estaban
+// y contaban, pero NO SE VEÍAN hasta el siguiente zoom (en iPhone, más lento, pasaba mucho). Ahora, al acabar cada zoom, movimiento o tanda de
+// pintado y sin animación en marcha, se vuelve a enseñar cualquier burbuja o marcador que se haya quedado invisible. No cambia qué puntos salen.
+let E114_REP = null, E114_REPN = 0;
+function e114Repara() {
+  E114_REP = null; let n = 0, ocupado = !!map._animatingZoom;
+  map.eachLayer(g => { if (!(g instanceof L.MarkerClusterGroup) || !g._featureGroup) return;
+    if (g._inZoomAnimation || g._e114run) { ocupado = true; return; }
+    if (ocupado || g._spiderfied) return;   // una burbuja abierta en abanico se deja como está
+    try {   // si el mapa se movió o hizo zoom mientras esta capa animaba, markercluster no se enteró: la zona nueva quedaba sin puntos
+      if (g._zoom !== Math.round(map._zoom)) { g._zoomEnd(); if (g._inZoomAnimation) { ocupado = true; return; } }
+      const eb = g._getExpandedVisibleBounds(); if (!g._currentShownBounds || !g._currentShownBounds.equals(eb)) { g._moveEnd(); n++; }
+    } catch (e) { console.warn('v2.57', e); }
+    g._featureGroup.eachLayer(l => { const i = l._icon; if (i && i.style.opacity === '0') { if (l.clusterShow) l.clusterShow(); else l.setOpacity(1); n++; } }); });
+  if (ocupado) { e114Pide(250); return 0; }
+  if (n) { E114_REPN += n; console.info('v2.57: burbujas que estaban invisibles, enseñadas:', n); }
+  return n;
+}
+function e114Pide(ms) { if (!E114_REP) E114_REP = setTimeout(e114Repara, ms || 450); }   // una ya pedida NO se retrasa (con eventos seguidos no llegaba nunca)
+map.on('zoomend moveend viewreset', () => e114Pide(450));
+(function () {   // también al acabar cada tanda de pintado (y su cola) y cada animación de las burbujas
+  const pr = L.MarkerClusterGroup.prototype, add1 = pr.addLayers, clr1 = pr.clearLayers;
+  // los métodos de animación de markercluster se copian en CADA capa al crearla: se escucha su evento «animationend»
+  L.MarkerClusterGroup.addInitHook(function () { this.on('animationend unspiderfied', () => e114Pide(450)); });
+  pr.addLayers = function () { const r = add1.apply(this, arguments); e114Pide(600); return r; };
+  pr.clearLayers = function () { const r = clr1.apply(this, arguments); e114Pide(600); return r; };
 })();
 const cl = L.markerClusterGroup({chunkedLoading: true, disableClusteringAtZoom: 12, maxClusterRadius: RADIO_BUR});
 map.addLayer(cl);
@@ -1652,7 +1682,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v2.56';
+const APP_V = 'v2.57';
 function avisoVersion(v) { if (v && v !== APP_V) { $('actuV').textContent = v; $('actuB').hidden = false; } }
 $('actuBb').onclick = () => { $('actuB').hidden = true; location.reload(); };
 $('actuBx').onclick = () => { $('actuB').hidden = true; };
@@ -1819,7 +1849,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v2.56', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v2.57', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
