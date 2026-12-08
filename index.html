@@ -89,6 +89,7 @@ button.share:active{transform:scale(.97)}button.share.sm{height:auto;padding:5px
 .gpsi svg{vertical-align:-4px}a.gps{display:inline-block;padding:2px 9px;border-radius:14px;background:#1565c0;color:#fff!important;text-decoration:none;font-weight:700}
 #ccMas{margin-top:4px}#ccMas select{width:100%}.ccchip{display:inline-block;margin:2px 4px 2px 0;padding:2px 4px 2px 9px;border-radius:14px;background:#1565c0;color:#fff;font-size:.9em}.ccchip button{margin:0 0 0 4px;padding:0 6px;width:auto;background:transparent;color:#fff;border:0;font-weight:700}
 #fgOtros{margin:10px 0 4px;border:1px solid var(--line);border-radius:8px;padding:4px 8px}#fgOtros summary{cursor:pointer;font-weight:600}#fgOtros button{display:block;width:100%;margin:6px 0}
+.row:has(#ccBtn){flex-wrap:wrap}.row:has(#ccBtn)>div{flex:1 1 100%;min-width:0}#ccBtn{width:100%;text-align:left;margin:2px 0;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ccPick{margin:4px 0;border:1px solid var(--line);border-radius:8px;padding:6px;background:var(--panel)}#ccPick[hidden]{display:none}#ccQ{width:100%;box-sizing:border-box;margin-bottom:4px}#ccLista{max-height:260px;overflow:auto}#ccLista label{display:flex;gap:8px;align-items:center;padding:5px 2px;border-bottom:1px solid var(--line)}#ccLista .cct{font-weight:700;font-size:.85em;margin:6px 0 2px;opacity:.8}.ccpie{display:flex;gap:8px;margin-top:6px}.ccpie button{flex:1;margin:0}
 </style></head><body>
 <div id="marca" hidden><span id="marcaTxt"></span><button id="marcaX" type="button">Cancelar</button></div>
 <div id="modos" role="group" aria-label="Vista"><button type="button" data-m="normal" aria-pressed="true" title="Mapa y filtros" aria-label="Mapa y filtros">◧</button><button type="button" data-m="mapa" aria-pressed="false" title="Solo mapa (pantalla completa)" aria-label="Solo mapa">⛶</button><button type="button" data-m="filtros" aria-pressed="false" title="Solo filtros" aria-label="Solo filtros">☰</button></div>
@@ -102,7 +103,7 @@ button.share:active{transform:scale(.97)}button.share.sm{height:auto;padding:5px
 <div id="count"></div><div id="countEU" class="actu"></div>
 <section class="fgr" id="fgLugar" aria-labelledby="fgLugarT"><h3 id="fgLugarT">📍 Lugar</h3>
 <input id="q" type="search" placeholder="Buscar nombre o zona…" style="margin-top:8px">
-<div class="row" style="margin-top:6px"><div><b>País</b><select id="cc"><option value="">Todos</option></select><div id="ccMas"></div></div>
+<div class="row" style="margin-top:6px"><div><b>País</b><select id="cc" hidden style="display:none"><option value="">Todos</option></select><div id="ccMas" hidden style="display:none"></div><button id="ccBtn" type="button" aria-haspopup="true" aria-expanded="false">Todos ▾</button><div id="ccPick" hidden><input id="ccQ" type="search" placeholder="Buscar país…" aria-label="Buscar país"><div id="ccLista"></div><div class="ccpie"><button id="ccNing" type="button">Quitar todos</button><button id="ccOk" type="button" class="verde">✔ Listo</button></div></div></div>
 <div><b>Provincia / región</b><select id="pr"><option value="">Todas</option></select></div></div>
 <div class="row" style="margin-top:4px"><div><b>Municipio</b> <small>(escribe para buscar)</small><div class="row"><input id="muq" type="search" placeholder="Municipio…" autocomplete="off" style="flex:1"><select id="mu" style="flex:1.4"><option value="">Elige provincia o escribe 3 letras</option></select><button id="geoX" type="button" title="Quitar el filtro de país, provincia y municipio" style="flex:0 0 auto">✕</button></div></div></div>
 </section>
@@ -206,7 +207,7 @@ button.share:active{transform:scale(.97)}button.share.sm{height:auto;padding:5px
 <button id="alrVer" type="button" class="verde" hidden>🗺 Ver mapa</button><div id="cerca" style="max-height:220px;overflow:auto;font-size:.9em"></div></div>
 </div>
 </details>
-<div class="cabh"><h1><img src="logo-cantermaps-simple.svg" alt="" class="logoh" width="26" height="26">CanterMaps <small>v2.59</small></h1><a id="cafeH" class="cafeh" href="#" target="_blank" rel="noopener" hidden title="El mapa es libre y sin publicidad. Si te ayuda, invítame a un café (PayPal)">☕ Invítame a un café</a></div>
+<div class="cabh"><h1><img src="logo-cantermaps-simple.svg" alt="" class="logoh" width="26" height="26">CanterMaps <small>v2.60</small></h1><a id="cafeH" class="cafeh" href="#" target="_blank" rel="noopener" hidden title="El mapa es libre y sin publicidad. Si te ayuda, invítame a un café (PayPal)">☕ Invítame a un café</a></div>
 <div id="novP" class="nov" role="status" hidden></div>
 <div id="fuente"><small>Cargando datos…</small></div><div id="novF" class="actu" hidden></div>
 <details><summary>Leyenda, fuentes y licencias</summary>

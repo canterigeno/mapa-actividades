@@ -423,7 +423,7 @@ function geoP() { const T = GEO.idx.T; if (T) P.forEach(p => { if (p.gi != null)
 const geoN = n => n.toLocaleString('es-ES');
 function geoRellena() {
   const L0 = GEO.L, ip = $('cc').value, ir = $('pr').value, im = $('mu').value, qm = fold($('muq').value.trim());
-  const ps = L0.paises.map((p, i) => [p, i]).filter(([p]) => p[0] && p[2]).sort((a, b) => (b[0][0] === 'ESP') - (a[0][0] === 'ESP') || ord(a[0][1], b[0][1]));
+  const ps = L0.paises.map((p, i) => [p, i]).filter(([p]) => p[0] && p[2]).sort((a, b) => ord(a[0][1], b[0][1]));   // v2.60: sin España fija arriba
   $('cc').innerHTML = '<option value="">Todos</option>' + ps.map(([p, i]) => `<option value="${i}">${esc(p[1])} (${geoN(p[2])})</option>`).join(''); $('cc').value = ip;
   const rs = L0.regiones.map((r, i) => [r, i]).filter(([r]) => r[2] && r[1] && (ip === '' || r[0] === +ip)).sort((a, b) => ord(a[0][1], b[0][1]));
   $('pr').innerHTML = '<option value="">Todas</option>' + rs.map(([r, i]) => `<option value="${i}">${esc(r[1])}${ip === '' ? ' · ' + esc(L0.paises[r[0]][1]) : ''} (${geoN(r[2])})</option>`).join(''); $('pr').value = ir;
@@ -444,7 +444,32 @@ function paisxPinta() { const z = $('ccMas'); if (!z || !GEO.L) return; const a 
   const nom = i => GEO.L.paises[i][1];
   z.innerHTML = (PAISX.length ? PAISX.map(i => `<span class="ccchip">${esc(nom(i))} <button type="button" data-ccx="${i}" aria-label="Quitar ${esc(nom(i))}">✕</button></span>`).join('') : '')
     + (uno ? `<select id="ccAdd" aria-label="Añadir otro país"><option value="">➕ Añadir otro país…</option>${[...$('cc').options].filter(o => o.value !== '' && o.value !== a && !PAISX.includes(+o.value)).map(o => `<option value="${o.value}">${esc(o.textContent)}</option>`).join('')}</select>` : '');
-  $('pr').disabled = $('mu').disabled = $('muq').disabled = PAISX.length > 0; }
+  $('pr').disabled = $('mu').disabled = $('muq').disabled = PAISX.length > 0; try { ccBtnPinta(); } catch (e) {} }
+// v2.60 (Rafael 2026-12-08 09:57): SELECTOR DE PAÍSES con casillas (marcar/desmarcar varios sin que se quite ninguno), buscador,
+// «Tus países» arriba (los más usados, contados en este dispositivo) y el resto por orden alfabético, sin España fija.
+const USO_K = 'e114-paises-uso';
+const usoLee = () => { try { return JSON.parse(localStorage.getItem(USO_K) || '{}'); } catch (e) { return {}; } };
+function usoSuma(iso) { const u = usoLee(); u[iso] = (u[iso] || 0) + 1; try { localStorage.setItem(USO_K, JSON.stringify(u)); } catch (e) {} }
+const ccSel = () => { const a = $('cc').value; return a === '' ? [] : [+a].concat(PAISX); };
+function ccBtnPinta() { if (!GEO.L) return; const s = ccSel(), b = $('ccBtn');
+  b.textContent = (s.length ? s.map(i => GEO.L.paises[i][1]).join(', ') : 'Todos') + ' ▾'; }
+function ccListaPinta() { if (!GEO.L) return; const q = fold($('ccQ').value.trim()), s = new Set(ccSel()), u = usoLee();
+  const ps = GEO.L.paises.map((p, i) => [p, i]).filter(([p]) => p[0] && p[2] && (!q || fold(p[1]).includes(q)));
+  const tus = q ? [] : ps.filter(([p]) => u[p[0]]).sort((a, b) => u[b[0][0]] - u[a[0][0]] || ord(a[0][1], b[0][1])).slice(0, 6);
+  const fila = ([p, i]) => `<label><input type="checkbox" data-cci="${i}"${s.has(i) ? ' checked' : ''}> ${esc(p[1])} <small>(${geoN(p[2])})</small></label>`;
+  const resto = ps.slice().sort((a, b) => ord(a[0][1], b[0][1]));
+  $('ccLista').innerHTML = (tus.length ? '<div class="cct">⭐ Tus países</div>' + tus.map(fila).join('') + '<div class="cct">Todos los países</div>' : '') + (resto.length ? resto.map(fila).join('') : '<small>Ningún país con ese nombre.</small>'); }
+function ccAplica(lista) {
+  $('pr').value = ''; $('mu').value = ''; $('muq').value = '';
+  $('cc').value = lista.length ? String(lista[0]) : ''; PAISX = lista.slice(1);
+  geoRellena(); geoLee(); geoEncuadra(); aplicar(); }
+$('ccBtn').addEventListener('click', () => { const p = $('ccPick'), abre = p.hidden; p.hidden = !abre; $('ccBtn').setAttribute('aria-expanded', String(abre)); if (abre) { $('ccQ').value = ''; ccListaPinta(); } });
+$('ccOk').addEventListener('click', () => { $('ccPick').hidden = true; $('ccBtn').setAttribute('aria-expanded', 'false'); });
+$('ccNing').addEventListener('click', () => { ccAplica([]); ccListaPinta(); });
+$('ccQ').addEventListener('input', e => { e.stopPropagation(); ccListaPinta(); });
+$('ccLista').addEventListener('change', e => { e.stopPropagation(); const c = e.target.closest('[data-cci]'); if (!c) return;
+  const i = +c.dataset.cci, l = ccSel().filter(x => x !== i); if (c.checked) { l.push(i); usoSuma(GEO.L.paises[i][0]); }
+  ccAplica(l); });
 document.addEventListener('change', e => { if (e.target.id !== 'ccAdd' || e.target.value === '') return; PAISX.push(+e.target.value); geoLee(); geoEncuadra(); aplicar(); });
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-ccx]'); if (!b) return; PAISX = PAISX.filter(i => i !== +b.dataset.ccx); geoLee(); geoEncuadra(); aplicar(); });
 function geoEncuadra() {   // país o región: a sus celdas; municipio: a sus puntos cuando estén pintados
@@ -1683,7 +1708,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v2.59';
+const APP_V = 'v2.60';
 function avisoVersion(v) { if (v && v !== APP_V) { $('actuV').textContent = v; $('actuB').hidden = false; } }
 $('actuBb').onclick = () => { $('actuB').hidden = true; location.reload(); };
 $('actuBx').onclick = () => { $('actuB').hidden = true; };
@@ -1850,7 +1875,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v2.59', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v2.60', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
@@ -2157,7 +2182,7 @@ function selMigra(c) {   // selección guardada por la v1.88 (casillas internas)
 var SEL_LISTO = false, SEL_FUERA = false;
 const SEL_K = 'e114-seleccion-v1';
 function selClave(e) { return e.id ? '#' + e.id : (e.className.split(' ')[0] || '?') + ':' + e.value; }
-function selCampos() { return [...document.querySelectorAll('#side input[type=checkbox], #side select, #side input.rnum')].filter(e => !['cc', 'pr', 'mu', 'rad', 'radSin', 'radR'].includes(e.id) && !e.closest('#yInt')); }
+function selCampos() { return [...document.querySelectorAll('#side input[type=checkbox], #side select, #side input.rnum')].filter(e => !['cc', 'pr', 'mu', 'rad', 'radSin', 'radR'].includes(e.id) && !e.closest('#yInt') && !e.closest('#ccPick')); }
 function selLee() { try { return JSON.parse(localStorage.getItem(SEL_K) || 'null'); } catch (e) { return null; } }
 function selGeoNombres() {   // {p: ISO, r: región, m: municipio} o null; sin lugares-admin.json todavía, lo que hubiera guardado
   const L0 = GEO.L; if (!L0) { const v = selLee(); return (v && v.g) || null; }
