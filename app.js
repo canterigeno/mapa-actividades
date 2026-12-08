@@ -1819,8 +1819,12 @@ function busca(qr, lim = 12) {
       if (e.n === q) s += 20; else if (e.n.startsWith(q)) s += 10; else if (e.n.includes(q)) s += 6;
       const okF = 'fkav'.includes(r[3]) ? true : F.cls(r[3]);   // K y pago no van en nombres.json: se miran al abrir
       out.push({s: s - (okF === false ? 3 : 0) - .5, k: 'e', r}); } }
+  if (AVF && AVF.alias) { const vis = new Set();   // v3.16: también por el nombre que usa la fuente
+    for (const k in AVF.alias) { const v = AVF.alias[k], kk = v[1] + ',' + v[2]; if (vis.has(kk)) continue; const n = fold(v[0]);
+      let s = 0, ok = true; for (const t of nom) { const x = puntoPal(t, n.split(' ')); if (!x) { ok = false; break; } s += x; } if (!ok) continue;
+      vis.add(kk); out.push({s: s - .8, k: 'al', a: v}); } }
   // A igual puntuación, primero lo más cercano al centro del mapa (y los lugares antes que las actividades).
-  const c = map.getCenter(), ll = r => r.k === 'p' ? [P[r.i].la, P[r.i].lo] : r.k === 'l' ? [r.l.la, r.l.lo] : r.k === 'y' ? [Y[r.j].la, Y[r.j].lo] : r.k === 'e' || r.k === 'ye' ? [r.r[1], r.r[2]] : [X[r.j].la, X[r.j].lo];
+  const c = map.getCenter(), ll = r => r.k === 'p' ? [P[r.i].la, P[r.i].lo] : r.k === 'l' ? [r.l.la, r.l.lo] : r.k === 'y' ? [Y[r.j].la, Y[r.j].lo] : r.k === 'e' || r.k === 'ye' ? [r.r[1], r.r[2]] : r.k === 'al' ? [r.a[1], r.a[2]] : [X[r.j].la, X[r.j].lo];
   out.forEach(r => { const [la, lo] = ll(r); r.d = distKm(c.lat, c.lng, la, lo); });
   out.sort((a, b) => b.s - a.s || (b.k === 'l') - (a.k === 'l') || a.d - b.d);
   return out.slice(0, lim);
@@ -1837,6 +1841,7 @@ function filaBusca(r, idx) {
     tit = r.r[0]; sub = EUT[t] + ' · ' + 'fuera de España' + ' (OpenStreetMap)'; }
   else if (r.k === 'ye') { const m = r.r[3] === 'm'; ico = BICO[m ? 'm' : 'y']; col = m ? YCOL[r.r[7]] : '#ad1457'; tit = r.r[0];
     sub = (m ? [...r.r[6]].map(g => YGN[g]).join(' / ') + ' (Camptocamp)' : (RTP[r.r[6]] || 'Refugio') + ' (Refuges.info)') + ' · fuera de España'; }   // E-115 F1b-2
+  else if (r.k === 'al') { ico = '🔎'; col = '#607d8b'; tit = r.a[0]; sub = 'En el mapa como «' + r.a[3] + '»'; }
   else { const x = X[r.j]; ico = BICO[x.k === 'v' ? 'v' : x.k === 'h' ? 'h' : 'a']; col = XK[x.k].c; tit = x.n; sub = XK[x.k].n + ' · ' + x.pr; }
   return `<div class="bres${idx === Bsel.act ? ' act' : ''}" role="option" data-n="${idx}"><span class="bico" style="background:${col}">${ico}</span><span class="btx"><b>${esc(tit)}</b><small>${esc(sub)}</small></span></div>`;
 }
@@ -1856,6 +1861,7 @@ function eligeBusca(n) {
   $('bres').hidden = true; $('bq').blur();
   if ($('app').classList.contains('m-filtros')) ponModo('normal', false);
   if (r.k === 'l') { $('bq').value = r.l.m; $('bx').hidden = false; cierraFicha(); setTimeout(() => { map.invalidateSize(); ponCentro([r.l.la, r.l.lo], 'alrededor de ' + r.l.m); }, 60); return; }
+  if (r.k === 'al') { $('bq').value = r.a[3]; $('bx').hidden = false; cierraFicha(); setTimeout(() => { map.invalidateSize(); map.setView([r.a[1], r.a[2]], Math.max(map.getZoom(), 15)); }, 60); return; }   // v3.16
   if (r.k === 'p') { const p = P[r.i]; $('bq').value = p.n; fichaDe(p); }
   else if (r.k === 'y') { const y = Y[r.j]; $('bq').value = y.n; abreFicha(fichaY(y), [y.la, y.lo], null); }
   else if (r.k === 'ye') { $('bq').value = r.r[0]; $('bx').hidden = false; yeuAbre(r.r).then(() => setTimeout(() => { map.invalidateSize(); map.setView(FICHA_LL || [r.r[1], r.r[2]], Math.max(map.getZoom(), 14)); }, 60)); return; }   // E-115 F1b-2
@@ -1886,7 +1892,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.15';
+const APP_V = 'v3.16';
 // v2.69 (Rafael 2026-12-08 10:59): botón «🔄 Actualizar» en la cabecera cuando la web está INSTALADA (app): busca la versión nueva,
 // borra la copia guardada de la web (no los datos ni lo tuyo) y recarga. Si no hay nada nuevo, recarga igual.
 try { const inst = (matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true || /[?&]pruebas\b/.test(location.search) || localStorage.getItem('e114-pruebas');
@@ -2060,7 +2066,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v3.15', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v3.16', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
@@ -3104,14 +3110,18 @@ document.querySelectorAll('.act').forEach(e => e.addEventListener('change', () =
 let AVF = null;
 fetch('avisos-fuente.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(j => { AVF = j; }).catch(() => {});
 function avisoFuente(html, p) {
-  if (!AVF || !AVF.avisos) return ''; const A = AVF.avisos, ks = new Set();
+  if (!AVF || !AVF.avisos) return ''; const A = AVF.avisos, ks = new Set(); const AL = AVF.alias || {};
   if (p && p.id) ks.add(p.id);
   String(html || '').replace(/openstreetmap\.org\/(node|way|relation)\/(\d+)/g, (m, t, n) => { ks.add(t[0] + n); return m; });
-  const t = [...new Set([...ks].map(k => A[k]).filter(Boolean))].join(', '); if (!t) return '';
+  String(html || '').replace(/camptocamp\.org\/(routes|waypoints)\/(\d+)/g, (m, t, n) => { ks.add('c2c:' + t[0] + n); return m; });
+  String(html || '').replace(/wikidata\.org\/wiki\/(Q\d+)/g, (m, q) => { ks.add(q); return m; });
+  const al = [...new Set([...ks].map(k => AL[k] && AL[k][0]).filter(Boolean))];   // v3.16: «también llamado»
+  const alH = al.length ? '<div class="avfal">También llamado: <b>' + al.map(esc).join('</b> · <b>') + '</b> <small>(nombre en la fuente)</small></div>' : '';
+  const t = [...new Set([...ks].map(k => A[k]).filter(Boolean))].join(', '); if (!t) return alH;
   const f = String(AVF.fecha || '').split('-').reverse().join('-');
-  return '<div class="avf">⚠️ <b>Según OpenStreetMap: ' + esc(t) + '.</b> <small>(revisado el ' + esc(f) + '; lo editan voluntarios y puede no estar al día). Si has estado, cuéntanos cómo está con «¿Fuiste?» o «✏️ Editar ficha».</small></div>';
+  return '<div class="avf">⚠️ <b>Según OpenStreetMap: ' + esc(t) + '.</b> <small>(revisado el ' + esc(f) + '; lo editan voluntarios y puede no estar al día). Si has estado, cuéntanos cómo está con «¿Fuiste?» o «✏️ Editar ficha».</small></div>' + alH;
 }
-(function () { const st = document.createElement('style'); st.textContent = '.avf{margin:0 0 8px;padding:8px 10px;border:2px solid #e65100;border-radius:10px;background:#fff3e0;color:#5d2e00;font-size:14px}.avf small{display:block;margin-top:3px}@media (prefers-color-scheme:dark){.avf{background:#3a2410;color:#ffcc80}}'; document.head.appendChild(st); })();
+(function () { const st = document.createElement('style'); st.textContent = '.avf{margin:0 0 8px;padding:8px 10px;border:2px solid #e65100;border-radius:10px;background:#fff3e0;color:#5d2e00;font-size:14px}.avf small{display:block;margin-top:3px}.avfal{margin:0 0 8px;font-size:14px;opacity:.9}@media (prefers-color-scheme:dark){.avf{background:#3a2410;color:#ffcc80}}'; document.head.appendChild(st); })();
 
 // ---------- E-114 v3.14 (Rafael 2026-12-08 15:27): ENLACES DE LA FICHA ARREGLADOS POR EL VERIFICADOR ----------
 // enlaces-fuente.json (verificador/enlaces.py, cada lunes): si la web cambió de dirección se usa la nueva; si murió (dos semanas

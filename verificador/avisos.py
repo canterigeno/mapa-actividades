@@ -18,5 +18,16 @@ for r in csv.DictReader(open(ent, encoding='utf-8')):
     if not t: continue
     for k in [x for x in re.split(r'[;\s]+', r['referencia']) if re.fullmatch(r'[nwr]\d+', x)] + ([r['id']] if r['capa'] == 'espana' else []):
         A[k] = t
-json.dump({'fecha': datetime.date.today().isoformat(), 'fuente': 'OpenStreetMap', 'avisos': A}, open(sal, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-print(len(A), 'avisos')
+AL = {}   # v3.16: nombres distintos en la fuente → «también llamado» (ficha) y buscador. No se toca nuestro nombre.
+for r in csv.DictReader(open(ent, encoding='utf-8')):
+    m = re.match(r'nombre en la fuente: «(.*)»', r['incidencia'])
+    if not m or not m.group(1).strip(): continue
+    try: la, lo = round(float(r['lat']), 5), round(float(r['lon']), 5)
+    except Exception: continue
+    pre = {'c2c': 'c2c:', 'wikidata': '', 'osm': ''}.get(r['fuente'])
+    if pre is None: continue
+    v = [m.group(1).strip()[:120], la, lo, r['nombre'][:120]]
+    AL[pre + r['referencia']] = v
+    if r['capa'] == 'espana' and r['id']: AL[r['id']] = v
+json.dump({'fecha': datetime.date.today().isoformat(), 'fuente': 'OpenStreetMap', 'avisos': A, 'alias': AL}, open(sal, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+print(len(A), 'avisos', len(AL), 'alias')
