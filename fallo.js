@@ -6,7 +6,18 @@
 // en el panel privado, pestaña «Fallos». Si el servidor aún no sabe recibir fallos (ping v < 2), el botón NO sale. Sin Telegram.
 (() => {
 const ERRS = [];
-const apunta = (m, d) => { try { ERRS.push({t: new Date().toTimeString().slice(0, 8), m: String(m || '').slice(0, 200), d: String(d || '').replace(/^https?:\/\/[^/]+/, '').slice(0, 120)}); if (ERRS.length > 8) ERRS.shift(); } catch (e) {} };
+// v2.64 (Rafael 2026-12-08 10:20): REGISTRO PEQUEÑO GUARDADO EN EL MÓVIL (sobrevive a cerrar la web): últimos errores y últimos toques
+// (qué botón o casilla, sin textos escritos ni posición), como mucho 60 entradas y ~8 KB. Se adjunta solo al enviar un fallo con 🐞.
+const REG_K = 'e114-registro', REG_MAX = 60;
+let REG = []; try { REG = JSON.parse(localStorage.getItem(REG_K) || '[]'); if (!Array.isArray(REG)) REG = []; } catch (e) { REG = []; }
+let regT = 0; const regGuarda = () => { clearTimeout(regT); regT = setTimeout(() => { try { while (JSON.stringify(REG).length > 8000) REG.shift(); localStorage.setItem(REG_K, JSON.stringify(REG)); } catch (e) {} }, 400); };
+addEventListener('pagehide', () => { try { localStorage.setItem(REG_K, JSON.stringify(REG)); } catch (e) {} });
+const reg = (k, x) => { try { REG.push([new Date().toISOString().slice(5, 19).replace('T', ' '), k, String(x || '').slice(0, 160)]); if (REG.length > REG_MAX) REG.splice(0, REG.length - REG_MAX); regGuarda(); } catch (e) {} };
+reg('abre', (typeof location !== 'undefined' ? location.pathname : '') + ' · ' + (navigator.onLine === false ? 'sin red' : 'con red'));
+addEventListener('click', e => { try { const t = e.target.closest && e.target.closest('button,a,label,summary,input,select,[data-on]'); if (!t) return;
+  const q = t.id || t.dataset.on || t.dataset.gab || t.dataset.gall || t.dataset.gnone || (t.className && String(t.className).split(' ')[0]) || t.tagName.toLowerCase();
+  reg('toca', q + (t.type === 'checkbox' ? (t.checked ? ' ✓' : ' ✗') : '')); } catch (x) {} }, true);
+const apunta = (m, d) => { try { ERRS.push({t: new Date().toTimeString().slice(0, 8), m: String(m || '').slice(0, 200), d: String(d || '').replace(/^https?:\/\/[^/]+/, '').slice(0, 120)}); if (ERRS.length > 8) ERRS.shift(); reg('ERROR', ERRS[ERRS.length - 1].m + ' @ ' + ERRS[ERRS.length - 1].d); } catch (e) {} };
 addEventListener('error', e => apunta(e.message || (e.target && e.target.tagName ? 'no carga ' + e.target.tagName.toLowerCase() : 'error'), (e.filename ? e.filename + ':' + e.lineno : (e.target && (e.target.src || e.target.href)) || '')), true);
 addEventListener('unhandledrejection', e => apunta('promesa: ' + ((e.reason && (e.reason.message || e.reason)) || ''), ''));
 const $f = id => document.getElementById(id);
@@ -26,7 +37,7 @@ function datos() {
   return {version: (typeof APP_V !== 'undefined' ? APP_V : ''), navegador: navigator.userAgent.slice(0, 300), idioma: (navigator.language || '').slice(0, 12),
     pantalla: screen.width + 'x' + screen.height + ' @' + (devicePixelRatio || 1) + ' ventana ' + innerWidth + 'x' + innerHeight,
     instalada: !!(matchMedia && matchMedia('(display-mode: standalone)').matches), en_linea: navigator.onLine !== false,
-    abierto: queHay(), errores: ERRS.slice()};
+    abierto: queHay(), errores: ERRS.slice(), registro: REG.slice(-REG_MAX)};
 }
 async function captura() {
   const f = $f('fa_foto') && $f('fa_foto').files[0]; if (!f) return null;
@@ -42,7 +53,7 @@ function abre() {
     <label>Captura de pantalla (opcional) <input id="fa_foto" type="file" accept="image/*"></label>
     <label>Tu correo (opcional, solo si quieres respuesta) <input id="fa_mail" type="email" maxlength="120" autocomplete="email"></label>
     <input id="fa_web" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-5000px;height:1px;width:1px">
-    <details><summary><small>Se adjunta solo (nada personal)</small></summary><small>Versión ${x.version} · ${x.pantalla} · ${x.instalada ? 'app instalada' : 'navegador'}${x.abierto.punto ? ' · ficha «' + x.abierto.punto.replace(/[<>&"]/g, '') + '»' : ''} · ${x.errores.length} error(es) interno(s) recientes · navegador y sistema</small></details>
+    <details><summary><small>Se adjunta solo (nada personal)</small></summary><small>Versión ${x.version} · ${x.pantalla} · ${x.instalada ? 'app instalada' : 'navegador'}${x.abierto.punto ? ' · ficha «' + x.abierto.punto.replace(/[<>&"]/g, '') + '»' : ''} · ${x.errores.length} error(es) interno(s) recientes · registro de los últimos ${x.registro.length} pasos (qué se tocó, sin textos) · navegador y sistema</small></details>
     <p id="fa_est" class="actu"></p>
     <div class="edacc"><button type="button" id="fa_no">Cancelar</button> <button type="button" id="fa_si" class="pri">Enviar aviso</button></div></div>`;
   d.hidden = false; ABIERTO = Date.now(); setTimeout(() => { try { $f('fa_txt').focus(); } catch (e) {} }, 30);
