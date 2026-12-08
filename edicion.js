@@ -154,7 +154,7 @@ async function enviar() {
   const movido = UB && (nuevo || dist(UB.la, UB.lo, ED.orig.la, ED.orig.lo) > 3);
   let fo = null; try { fo = await foto(); } catch (e) {}
   if (!nuevo && !Object.keys(cambios).length && !movido && !fo && !(x && x._nid)) return ($('edErr').textContent = 'No has cambiado nada.');
-  if (nuevo && !ED.dupOk) { const c = cercanos(capa, UB.la, UB.lo);
+  if (false) { const c = [];   // v2.90: la pregunta de duplicados va ahora DENTRO de la burbuja de «Revisa antes de enviar»
     if (c.length) { $('edErr').innerHTML = '¿Es alguno de estos? ' + c.map((o, i) => `<button type="button" data-dup="${i}">${esc((o.p || o.x).n || 'sin nombre')} (${Math.round(o.d)} m)</button>`).join(' ') + ' <button type="button" data-dup="no">No, es otro</button>';
       $('edErr').onclick = e => { const b = e.target.closest('[data-dup]'); if (!b) return; if (b.dataset.dup === 'no') { ED.dupOk = 1; enviar(); return; } const o = c[+b.dataset.dup]; cierra(); abre(capa, o.p || null, o.x || null, false); };
       return; } }
@@ -174,15 +174,19 @@ async function enviar() {
 let EDPREV = null;
 function quitaPrevia() { if (EDPREV) { try { EDPREV.remove(); } catch (e) {} EDPREV = null; } const d = $('edPrev'); if (d) d.remove(); }
 function muestraPrevia(prop, fo) { quitaPrevia();
+  const dups = prop.tipo === 'nuevo' && !ED.dupOk && UB ? cercanos(prop.capa, UB.la, UB.lo) : [];   // v2.90 (Rafael 12:37): duplicados en la burbuja
   const ll = prop.la != null ? [prop.la, prop.lo] : (ED.orig ? [ED.orig.la, ED.orig.lo] : null), cap = (ESQ.capas[prop.capa] || {}).l || prop.capa;
   const d = document.createElement('div'); d.id = 'edPrev'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Revisa antes de enviar');
   d.innerHTML = `<div class="edf"><h3>👀 Revisa antes de enviar</h3>${ll ? '<div id="edPrevMap"></div>' : ''}
     <p><b>${esc(prop.campos.nombre || prop.nombre_actual || cap)}</b> <small>${esc(cap)}${prop.tipo === 'nuevo' ? ' · sitio nuevo' : ' · corrección'}</small></p>
     <table>${filasCampos(prop.capa, prop.campos)}</table>${fo ? '<p>📷 Con foto</p>' : ''}
-    <div class="edacc"><button type="button" id="edPrevOk" class="edok">✅ Enviar</button><button type="button" id="edPrevNo">✏️ Cambiar</button></div></div>`;
+    ${dups.length ? `<div class="eddup"><b>⚠️ ¿Es alguno de estos sitios que ya están en el mapa?</b>${dups.map((o, i) => `<button type="button" data-pdup="${i}">${esc((o.p || o.x).n || 'sin nombre')} <small>(a ${Math.round(o.d)} m)</small></button>`).join('')}<small>Si es uno de ellos, tócalo para añadir tu información a ese sitio. Si no, pulsa «No, es otro: enviar».</small></div>` : ''}
+    <div class="edacc"><button type="button" id="edPrevOk" class="edok">${dups.length ? '✅ No, es otro: enviar' : '✅ Enviar'}</button><button type="button" id="edPrevNo">✏️ Cambiar</button></div></div>`;
   $('edD').appendChild(d);
   $('edPrevNo').onclick = () => { quitaPrevia(); };
-  $('edPrevOk').onclick = () => { quitaPrevia(); ED.previa = 1; enviar(); };
+  $('edPrevOk').onclick = () => { quitaPrevia(); ED.previa = 1; ED.dupOk = 1; enviar(); };
+  d.querySelectorAll('[data-pdup]').forEach(b => b.onclick = () => { const o = dups[+b.dataset.pdup]; quitaPrevia(); const capa = prop.capa; cierra(); abre(capa, o.p || null, o.x || null, false); });
+  try { d.scrollIntoView({block: 'start'}); d.scrollTop = 0; } catch (e) {}
   if (ll) setTimeout(() => { try { EDPREV = L.map('edPrevMap', {attributionControl: false, zoomControl: true}).setView(ll, 17);
     L.tileLayer(TILE, {maxZoom: 19}).addTo(EDPREV); L.marker(ll, {icon: ICO_ED, interactive: false}).addTo(EDPREV); EDPREV.invalidateSize(); } catch (e) {} }, 60); }
 let MANDANDO = false;
