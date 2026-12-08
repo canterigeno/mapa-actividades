@@ -398,7 +398,8 @@ async function cargar() {
 // en el mismo orden: >= 0 municipio; < 0 región = -(i+1). Calculado sin conexión (Natural Earth, dominio público; geoBoundaries gbOpen, ver
 // geo/LICENCIAS.txt). Se baja al arrancar (≈0,5 MB comprimido) y queda guardado para usar sin cobertura; las capas, con cada capa o celda.
 const GEO_DIR = 'geo/', GEO_MAXC = 60, GEO = {L: null, idx: {}, pidx: {}, regP: [], munR: [], fit: false, celdas: null, csig: ''};
-let GS = null;   // selección: null (todo) o {ip, ir, im} (índices; -1 = cualquiera)
+let GS = null;   // selección: null (todo) o {p, r, m}: conjuntos de índices de países, regiones y municipios (v2.63)
+const GSEL = {p: new Set(), r: new Set(), m: new Set()};
 function geoIdx(n) {   // baja una vez el índice de una capa o celda; null si no hay (sin cobertura y sin copia)
   if (GEO.idx[n]) return Promise.resolve(GEO.idx[n]);
   if (!GEO.pidx[n]) GEO.pidx[n] = leeY(GEO_DIR + n + '.json').then(t => { GEO.pidx[n] = null; if (!t) return null; return (GEO.idx[n] = JSON.parse(t).i); }).catch(() => (GEO.pidx[n] = null));
@@ -407,8 +408,8 @@ function geoIdx(n) {   // baja una vez el índice de una capa o celda; null si n
 function geoAsigna(lista, n) { geoIdx(n).then(i => { if (!i) return; lista.forEach(o => { o.g = i[o.gi]; }); if (GS) aplicar(); }); }
 const geoReg = g => g == null ? -1 : g >= 0 ? GEO.munR[g] : -g - 1;
 function geoOk(g) { if (!GS) return true; if (g == null) return false;
-  if (GS.im >= 0) return g === GS.im; const r = geoReg(g); if (GS.ir >= 0) return r === GS.ir; return GS.ips ? GS.ips.has(GEO.regP[r]) : GEO.regP[r] === GS.ip; }
-const geoSig = () => GS ? [GS.ip, GS.ir, GS.im, GS.ips ? [...GS.ips].join('+') : ''].join(',') : '';
+  if (GS.m.size) return GS.m.has(g); const r = geoReg(g); if (GS.r.size) return GS.r.has(r); return GS.p.has(GEO.regP[r]); }
+const geoSig = () => GS ? [[...GS.p].join('+'), [...GS.r].join('+'), [...GS.m].join('+')].join(',') : '';
 // v2.56 (Rafael 2026-12-08 00:41): VARIOS PAÍSES a la vez. El desplegable elige el primero; «➕ Añadir otro país» suma más (chips con ✕).
 // Con varios países, provincia y municipio no se usan (se vacían). PAISX = índices de los países añadidos además del del desplegable.
 let PAISX = [];
@@ -416,8 +417,8 @@ function geoTexto(g) { if (g == null || !GEO.L) return ''; const R = GEO.L.regio
   return [g >= 0 ? GEO.L.municipios[g][1] : '', R ? R[1] : '', Pa ? Pa[1] : ''].filter(Boolean).join(', '); }
 function geoCeldas() {   // celdas de 1° de lo elegido (para bajar solo eso fuera de España)
   const s = geoSig(); if (GEO.csig === s) return GEO.celdas;
-  const ir = GS.im >= 0 ? GEO.munR[GS.im] : GS.ir, c = new Set();
-  GEO.L.regiones.forEach((r, i) => { if (ir >= 0 ? i === ir : GS.ips ? GS.ips.has(r[0]) : r[0] === GS.ip) r[3].forEach(k => c.add(k)); });
+  const RS = GS.m.size ? new Set([...GS.m].map(m => GEO.munR[m])) : GS.r.size ? GS.r : null, c = new Set();
+  GEO.L.regiones.forEach((r, i) => { if (RS ? RS.has(i) : GS.p.has(r[0])) r[3].forEach(k => c.add(k)); });
   GEO.csig = s; GEO.celdas = c; return c; }
 function geoP() { const T = GEO.idx.T; if (T) P.forEach(p => { if (p.gi != null) p.g = T[p.gi]; }); }
 const geoN = n => n.toLocaleString('es-ES');
@@ -435,47 +436,63 @@ function geoRellena() {
     ms.map(([m, i]) => `<option value="${i}">${esc(m[1])}${ir === '' ? ' · ' + esc(L0.regiones[m[0]][1]) : ''} (${geoN(m[2])})</option>`).join('') + (mas ? '<option disabled>… escribe más letras para ver el resto</option>' : '');
   $('mu').value = im; try { paisxPinta(); } catch (e) {}
 }
-function geoLee() { const a = $('cc').value, b = $('pr').value, c = $('mu').value;
-  if (a === '' || b !== '' || c !== '') PAISX = [];
-  GS = a === '' && b === '' && c === '' ? null : {ip: a === '' ? -1 : +a, ir: b === '' ? -1 : +b, im: c === '' ? -1 : +c};
-  if (GS && PAISX.length) GS.ips = new Set([GS.ip].concat(PAISX));
-  paisxPinta(); }
+function geoLee() {   // v2.63: selección múltiple en los tres niveles (GSEL); GS = null si no hay nada elegido
+  GS = GSEL.p.size || GSEL.r.size || GSEL.m.size ? {p: GSEL.p, r: GSEL.r, m: GSEL.m} : null;
+  try { geoUIPinta(); } catch (e) {} }
 function paisxPinta() { const z = $('ccMas'); if (!z || !GEO.L) return; const a = $('cc').value, uno = a !== '' && $('pr').value === '' && $('mu').value === '';
   const nom = i => GEO.L.paises[i][1];
   z.innerHTML = (PAISX.length ? PAISX.map(i => `<span class="ccchip">${esc(nom(i))} <button type="button" data-ccx="${i}" aria-label="Quitar ${esc(nom(i))}">✕</button></span>`).join('') : '')
     + (uno ? `<select id="ccAdd" aria-label="Añadir otro país"><option value="">➕ Añadir otro país…</option>${[...$('cc').options].filter(o => o.value !== '' && o.value !== a && !PAISX.includes(+o.value)).map(o => `<option value="${o.value}">${esc(o.textContent)}</option>`).join('')}</select>` : '');
   $('pr').disabled = $('mu').disabled = $('muq').disabled = PAISX.length > 0; try { ccBtnPinta(); } catch (e) {} }
-// v2.60 (Rafael 2026-12-08 09:57): SELECTOR DE PAÍSES con casillas (marcar/desmarcar varios sin que se quite ninguno), buscador,
-// «Tus países» arriba (los más usados, contados en este dispositivo) y el resto por orden alfabético, sin España fija.
+// v2.63 (Rafael 2026-12-08 10:06): SELECTORES CON CASILLAS en País, Provincia/región y Municipio: se marcan varios, todos o ninguno,
+// con «Marcar todos · Desmarcar todos» en la línea del título y un buscador. Manda lo más concreto: municipios > regiones > países.
+// País: «Tus países» (los más usados en este dispositivo) arriba y el resto por orden alfabético, sin España fija.
 const USO_K = 'e114-paises-uso';
 const usoLee = () => { try { return JSON.parse(localStorage.getItem(USO_K) || '{}'); } catch (e) { return {}; } };
 function usoSuma(iso) { const u = usoLee(); u[iso] = (u[iso] || 0) + 1; try { localStorage.setItem(USO_K, JSON.stringify(u)); } catch (e) {} }
-const ccSel = () => { const a = $('cc').value; return a === '' ? [] : [+a].concat(PAISX); };
-function ccBtnPinta() { if (!GEO.L) return; const s = ccSel(), b = $('ccBtn');
-  b.textContent = (s.length ? s.map(i => GEO.L.paises[i][1]).join(', ') : 'Todos') + ' ▾'; }
-function ccListaPinta() { if (!GEO.L) return; const q = fold($('ccQ').value.trim()), s = new Set(ccSel()), u = usoLee();
-  const ps = GEO.L.paises.map((p, i) => [p, i]).filter(([p]) => p[0] && p[2] && (!q || fold(p[1]).includes(q)));
-  const tus = q ? [] : ps.filter(([p]) => u[p[0]]).sort((a, b) => u[b[0][0]] - u[a[0][0]] || ord(a[0][1], b[0][1])).slice(0, 6);
-  const fila = ([p, i]) => `<label><input type="checkbox" data-cci="${i}"${s.has(i) ? ' checked' : ''}> ${esc(p[1])} <small>(${geoN(p[2])})</small></label>`;
-  const resto = ps.slice().sort((a, b) => ord(a[0][1], b[0][1]));
-  $('ccLista').innerHTML = (tus.length ? '<div class="cct">⭐ Tus países</div>' + tus.map(fila).join('') + '<div class="cct">Todos los países</div>' : '') + (resto.length ? resto.map(fila).join('') : '<small>Ningún país con ese nombre.</small>'); }
-function ccAplica(lista) {
-  $('pr').value = ''; $('mu').value = ''; $('muq').value = '';
-  $('cc').value = lista.length ? String(lista[0]) : ''; PAISX = lista.slice(1);
-  geoRellena(); geoLee(); geoEncuadra(); aplicar(); }
-$('ccBtn').addEventListener('click', () => { const p = $('ccPick'), abre = p.hidden; p.hidden = !abre; $('ccBtn').setAttribute('aria-expanded', String(abre)); if (abre) { $('ccQ').value = ''; ccListaPinta(); } });
-$('ccOk').addEventListener('click', () => { $('ccPick').hidden = true; $('ccBtn').setAttribute('aria-expanded', 'false'); });
-$('ccNing').addEventListener('click', () => { ccAplica([]); ccListaPinta(); });
-$('ccQ').addEventListener('input', e => { e.stopPropagation(); ccListaPinta(); });
-$('ccLista').addEventListener('change', e => { e.stopPropagation(); const c = e.target.closest('[data-cci]'); if (!c) return;
-  const i = +c.dataset.cci, l = ccSel().filter(x => x !== i); if (c.checked) { l.push(i); usoSuma(GEO.L.paises[i][0]); }
-  ccAplica(l); });
+const GNIV = {p: 'paises', r: 'regiones', m: 'municipios'}, GLIM = 400;
+function geoNom(k, i) { const L0 = GEO.L; return k === 'p' ? L0.paises[i][1] : k === 'r' ? L0.regiones[i][1] : L0.municipios[i][1]; }
+function geoNombres() { if (!GEO.L) return ''; const k = GSEL.m.size ? 'm' : GSEL.r.size ? 'r' : GSEL.p.size ? 'p' : ''; if (!k) return '';
+  const n = [...GSEL[k]].map(i => geoNom(k, i)).filter(Boolean); return n.length > 3 ? n.slice(0, 3).join(', ') + ` y ${n.length - 3} más` : n.join(', '); }
+function geoCands(k, q) {   // [nombre, índice, cuenta] que se pueden elegir en ese nivel, según lo elegido arriba
+  const L0 = GEO.L; let a;
+  if (k === 'p') a = L0.paises.map((p, i) => [p[1], i, p[2], p[0]]).filter(x => x[3] && x[2]);
+  else if (k === 'r') a = L0.regiones.map((r, i) => [r[1] + (GSEL.p.size === 1 ? '' : ' · ' + L0.paises[r[0]][1]), i, r[2], r[0]]).filter(x => x[2] && x[0] && (!GSEL.p.size || GSEL.p.has(x[3])));
+  else { if (!GSEL.r.size && q.length < 3 && !GSEL.m.size) return null;
+    a = L0.municipios.map((m, i) => [m[1] + ' · ' + L0.regiones[m[0]][1], i, m[2], m[0]]).filter(x => x[2] && (GSEL.m.has(x[1]) || (GSEL.r.size ? GSEL.r.has(x[3]) : !GSEL.p.size || GSEL.p.has(GEO.regP[x[3]])))); }
+  if (q) a = a.filter(x => fold(x[0]).includes(q));
+  return a.sort((x, y) => ord(x[0], y[0])); }
+function geoBtnTxt(k) { const n = GSEL[k].size; if (!n) return k === 'p' ? 'Todos' : k === 'r' ? 'Todas' : 'Todos';
+  const v = [...GSEL[k]].map(i => geoNom(k, i)).filter(Boolean); return v.length > 2 ? v.slice(0, 2).join(', ') + ` y ${v.length - 2} más` : v.join(', '); }
+function geoUIPinta() { if (!GEO.L) return; ['p', 'r', 'm'].forEach(k => { const b = $('gb-' + k); if (b) b.textContent = geoBtnTxt(k) + ' ▾'; const x = $('gx-' + k); if (x && !x.hidden) geoLista(k); }); try { lugChip(); } catch (e) {} }
+function geoLista(k) { const q = fold($('gq-' + k).value.trim()), sel = GSEL[k], cands = geoCands(k, q), z = $('gl-' + k);
+  if (cands === null) { z.innerHTML = '<small>Elige antes una provincia o escribe 3 letras.</small>'; return; }
+  const fila = x => `<label><input type="checkbox" data-gk="${k}" data-gi="${x[1]}"${sel.has(x[1]) ? ' checked' : ''}> ${esc(x[0])} <small>(${geoN(x[2])})</small></label>`;
+  let h = '';
+  if (k === 'p' && !q) { const u = usoLee(), tus = cands.filter(x => u[x[3]]).sort((a, b) => u[b[3]] - u[a[3]] || ord(a[0], b[0])).slice(0, 6);
+    if (tus.length) h += '<div class="cct">⭐ Tus países</div>' + tus.map(fila).join('') + '<div class="cct">Todos los países</div>'; }
+  const mas = cands.length > GLIM; h += cands.slice(0, GLIM).map(fila).join('') + (mas ? `<small>… ${geoN(cands.length - GLIM)} más: escribe para afinar.</small>` : '') + (cands.length ? '' : '<small>Ninguno con ese nombre.</small>');
+  z.innerHTML = h; }
+function geoCambia() {   // al cambiar un nivel, lo de abajo que ya no cabe se quita
+  if (GSEL.p.size) [...GSEL.r].forEach(r => { if (!GSEL.p.has(GEO.regP[r])) GSEL.r.delete(r); });
+  if (GSEL.r.size) [...GSEL.m].forEach(m => { if (!GSEL.r.has(GEO.munR[m])) GSEL.m.delete(m); });
+  else if (GSEL.p.size) [...GSEL.m].forEach(m => { if (!GSEL.p.has(GEO.regP[GEO.munR[m]])) GSEL.m.delete(m); });
+  geoLee(); geoEncuadra(); aplicar(); }
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-gab],[data-gall],[data-gnone],[data-gok]'); if (!t || !GEO.L) return; e.preventDefault();
+  if (t.dataset.gab) { const k = t.dataset.gab, x = $('gx-' + k), abre = x.hidden; ['p', 'r', 'm'].forEach(o => { $('gx-' + o).hidden = true; }); x.hidden = !abre; if (abre) { $('gq-' + k).value = ''; geoLista(k); } return; }
+  if (t.dataset.gok) { $('gx-' + t.dataset.gok).hidden = true; return; }
+  const k = t.dataset.gall || t.dataset.gnone;
+  if (t.dataset.gnone) GSEL[k].clear(); else { const c = geoCands(k, k === 'm' ? fold(($('gq-' + k) || {value: ''}).value.trim()) : ''); /* «Marcar todos» = todos (municipios: los de la lista) */ if (c) c.slice(0, k === 'm' ? 5000 : 1e6).forEach(x => GSEL[k].add(x[1])); }
+  geoCambia(); });
+document.addEventListener('change', e => { const c = e.target.closest && e.target.closest('[data-gk]'); if (!c) return; e.stopPropagation();
+  const k = c.dataset.gk, i = +c.dataset.gi; if (c.checked) { GSEL[k].add(i); if (k === 'p') usoSuma(GEO.L.paises[i][0]); } else GSEL[k].delete(i); geoCambia(); }, true);
+document.addEventListener('input', e => { const q = e.target.closest && e.target.closest('[data-gq]'); if (!q) return; e.stopPropagation(); geoLista(q.dataset.gq); }, true);
 document.addEventListener('change', e => { if (e.target.id !== 'ccAdd' || e.target.value === '') return; PAISX.push(+e.target.value); geoLee(); geoEncuadra(); aplicar(); });
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-ccx]'); if (!b) return; PAISX = PAISX.filter(i => i !== +b.dataset.ccx); geoLee(); geoEncuadra(); aplicar(); });
 function geoEncuadra() {   // país o región: a sus celdas; municipio: a sus puntos cuando estén pintados
   if (!GS) return; GEO.fit = false;
   if (typeof alrMapaVisible === 'function' && !alrMapaVisible()) { GEO_PEND = true; return; }   // v2.47: con el mapa oculto Leaflet mide 0 px
-  if (GS.im >= 0) { GEO.fit = true; setTimeout(geoEncuadraFin, 300); return; }
+  if (GS.m.size) { GEO.fit = true; setTimeout(geoEncuadraFin, 300); return; }
   const c = [...geoCeldas()].map(k => k.split('_').map(Number)); if (!c.length) return;
   const la = c.map(x => x[0]), lo = c.map(x => x[1]);
   const bg = bbGrueso(c.map(x => [x[0] + .5, x[1] + .5, 1]), .5);   // v2.47: sin ultramar ni islas lejanas (Francia, España + Canarias…)
@@ -490,7 +507,7 @@ $('pr').addEventListener('change', () => { const ir = $('pr').value; if (ir !== 
 $('mu').addEventListener('change', () => { const im = $('mu').value; if (im !== '') { const ir = GEO.munR[+im]; $('cc').value = String(GEO.regP[ir]); geoRellena(); $('pr').value = String(ir); geoRellena(); $('mu').value = im; }
   geoLee(); geoEncuadra(); });
 $('muq').addEventListener('input', e => { e.stopPropagation(); if (GEO.L) geoRellena(); });
-$('geoX').addEventListener('click', () => { PAISX = []; $('cc').value = $('pr').value = $('mu').value = $('muq').value = ''; geoRellena(); geoLee(); aplicar(); });
+$('geoX').addEventListener('click', () => { PAISX = []; GSEL.p.clear(); GSEL.r.clear(); GSEL.m.clear(); $('cc').value = $('pr').value = $('mu').value = $('muq').value = ''; geoRellena(); geoLee(); aplicar(); });
 async function geoInicio() {
   const t = await leeY(GEO_DIR + 'lugares-admin.json');
   if (!t) { $('cc').title = 'Sin cobertura y sin copia guardada: el filtro por país aún no está disponible.'; return; }
@@ -1708,7 +1725,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v2.62';
+const APP_V = 'v2.63';
 function avisoVersion(v) { if (v && v !== APP_V) { $('actuV').textContent = v; $('actuB').hidden = false; } }
 $('actuBb').onclick = () => { $('actuB').hidden = true; location.reload(); };
 $('actuBx').onclick = () => { $('actuB').hidden = true; };
@@ -1875,7 +1892,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v2.62', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v2.63', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
@@ -2184,14 +2201,10 @@ const SEL_K = 'e114-seleccion-v1';
 function selClave(e) { return e.id ? '#' + e.id : (e.className.split(' ')[0] || '?') + ':' + e.value; }
 function selCampos() { return [...document.querySelectorAll('#side input[type=checkbox], #side select, #side input.rnum')].filter(e => !['cc', 'pr', 'mu', 'rad', 'radSin', 'radR'].includes(e.id) && !e.closest('#yInt') && !e.closest('#ccPick')); }
 function selLee() { try { return JSON.parse(localStorage.getItem(SEL_K) || 'null'); } catch (e) { return null; } }
-function selGeoNombres() {   // {p: ISO, r: región, m: municipio} o null; sin lugares-admin.json todavía, lo que hubiera guardado
+function selGeoNombres() {   // v2.63: {ps: [ISO], rs: [[ISO, región]], ms: [[ISO, región, municipio]]} o null
   const L0 = GEO.L; if (!L0) { const v = selLee(); return (v && v.g) || null; }
-  const a = $('cc').value, b = $('pr').value, c = $('mu').value; if (a === '' && b === '' && c === '') return null;
-  const g = {}; if (a !== '') g.p = L0.paises[+a][0];
-  if (b !== '') { const r = L0.regiones[+b]; g.r = r[1]; g.p = L0.paises[r[0]][0]; }
-  if (c !== '') g.m = L0.municipios[+c][1];
-  if (PAISX.length) g.px = PAISX.map(i => L0.paises[i][0]);   // v2.56: países añadidos
-  return g;
+  if (!GS) return null; const iso = r => L0.paises[L0.regiones[r][0]][0];
+  return {ps: [...GSEL.p].map(i => L0.paises[i][0]), rs: [...GSEL.r].map(r => [iso(r), L0.regiones[r][1]]), ms: [...GSEL.m].map(m => { const r = L0.municipios[m][0]; return [iso(r), L0.regiones[r][1], L0.municipios[m][1]]; })};
 }
 function selGuarda() {
   if (!SEL_LISTO || SEL_FUERA) return;
@@ -2210,14 +2223,14 @@ function selRestaura() {   // una vez, con los datos ya cargados y antes del pri
   SEL_LISTO = true; try { estadoGratis(); } catch (e) {}
   if (FIL_TOCA) { selGuarda(); if (FIL_TOCA === 2) setTimeout(filAbre, 600); }
 }
-function selGeoIni() {   // país/provincia/municipio guardados, en cuanto está lugares-admin.json
-  const v = selLee(), g = v && v.g, L0 = GEO.L; if (!g || !L0 || $('cc').value !== '') return;
-  const ip = L0.paises.findIndex(p => p[0] === g.p && p[2]); if (ip < 0) return;
-  $('cc').value = String(ip); geoRellena();
-  if (g.r != null) { const ir = L0.regiones.findIndex(r => r[0] === ip && r[1] === g.r && r[2]);
-    if (ir >= 0) { $('pr').value = String(ir); geoRellena();
-      if (g.m != null) { const im = L0.municipios.findIndex(m => m[0] === ir && m[1] === g.m && m[2]); if (im >= 0) $('mu').value = String(im); } } }
-  if (Array.isArray(g.px) && g.r == null && g.m == null) PAISX = g.px.map(c => L0.paises.findIndex(p => p[0] === c && p[2])).filter(i => i >= 0 && i !== ip);   // v2.56
+function selGeoIni() {   // lugar guardado (formato v2.63 o el antiguo {p, r, m, px}), en cuanto está lugares-admin.json
+  const v = selLee(), g = v && v.g, L0 = GEO.L; if (!g || !L0 || GS) return;
+  const ip = c => L0.paises.findIndex(p => p[0] === c && p[2]), ir = (c, n) => { const p = ip(c); return L0.regiones.findIndex(r => r[0] === p && r[1] === n && r[2]); };
+  const im = (c, n, m) => { const r = ir(c, n); return r < 0 ? -1 : L0.municipios.findIndex(x => x[0] === r && x[1] === m && x[2]); };
+  if (g.ps || g.rs || g.ms) { (g.ps || []).forEach(c => { const i = ip(c); if (i >= 0) GSEL.p.add(i); }); (g.rs || []).forEach(([c, n]) => { const i = ir(c, n); if (i >= 0) GSEL.r.add(i); });
+    (g.ms || []).forEach(([c, n, m]) => { const i = im(c, n, m); if (i >= 0) GSEL.m.add(i); }); }
+  else { if (g.p) { const i = ip(g.p); if (i >= 0) GSEL.p.add(i); } (g.px || []).forEach(c => { const i = ip(c); if (i >= 0) GSEL.p.add(i); });
+    if (g.r != null && g.p) { const i = ir(g.p, g.r); if (i >= 0) GSEL.r.add(i); if (g.m != null) { const k = im(g.p, g.r, g.m); if (k >= 0) GSEL.m.add(k); } } }
   geoLee();
   let enl = false; try { const q = new URLSearchParams(location.search); enl = !!(q.get('id') || q.get('ll')); } catch (e) {}
   if (!enl && VMAP_INI !== 'mundo' && VMAP_INI !== 'ultima') geoEncuadra();   // v2.32
@@ -2655,8 +2668,7 @@ $('radSin').addEventListener('change', e => { e.stopPropagation(); $('rad').valu
 // (9) filtro de LUGAR puesto: etiqueta en el mapa para verlo y quitarlo de un toque.
 function lugChip() { const c = $('lugChip'); if (!c) return; if (!GS) { c.hidden = true; return; }
   const t = id => { const s = $(id); const o = s && s.value !== '' && s.selectedIndex >= 0 ? s.options[s.selectedIndex] : null; return o ? o.textContent.replace(/\s*\([\d.\s]+\)\s*$/, '').split(' · ')[0] : ''; };
-  const px = GS.ips ? [t('cc')].concat(PAISX.map(i => GEO.L.paises[i][1])).join(', ') : '';
-  $('lugChipT').textContent = '📍 Mostrando solo: ' + (px || t('mu') || t('pr') || t('cc') || 'el lugar elegido'); c.hidden = false; }
+  $('lugChipT').textContent = '📍 Mostrando solo: ' + (geoNombres() || 'el lugar elegido'); c.hidden = false; }
 $('lugChipX').addEventListener('click', () => { $('geoX').click(); lugChip(); estado('Filtro de lugar quitado: se ve todo otra vez.'); });
 // (10) «🧭 Cómo llegar al punto del mapa»: antes de navegar, aviso de que puede no ser el parking.
 document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a.navaviso'); if (!a) return;
