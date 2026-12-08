@@ -1498,7 +1498,7 @@ function yoBien(pos) {
   const pri = !YO_N++; yoBuscaFuera();
   yoPinta(ll, acc);
   if (pri) { estado(''); if ($('app').classList.contains('m-filtros')) ponModo('normal', false);
-    const zz = Math.max(5, Math.min(16, map.getBoundsZoom(ll.toBounds(Math.max(acc, 150) * 2.4))));   // v2.85: zoom según la precisión, y viaje suave (sin salto brusco)
+    const zz = acc > 2000 ? 13 : 15;   // v2.87 (Rafael 12:19): siempre se acerca a una distancia razonable (calle/pueblo), venga de donde venga   // v2.85: zoom según la precisión, y viaje suave (sin salto brusco)
     // v2.86 (Rafael 12:17 «más orgánico»): el círculo de búsqueda se desvanece, el mapa viaja hasta ti y el círculo azul de
     // precisión llega grande y se va cerrando sobre tu punto hasta su tamaño real.
     map.once('moveend', () => yoCierra(acc)); map.flyTo(ll, zz, {duration: 1.2}); if (yoAcc) yoAcc.setStyle({opacity: 0, fillOpacity: 0}); return; }
@@ -1525,7 +1525,7 @@ function yoArranca(primera) {
 function yoPara() { yoBuscaFuera(); if (YO_W != null) navigator.geolocation.clearWatch(YO_W); YO_W = null; YO_SIG = false; YO_PAUSA = false; yoQuita(); yoBoton(); }
 function yoPulsa(desdeMapa) {
   if (YO_W == null && !YO_PAUSA) { YO_SIG = true; LOC_MODO = 'ver'; estado('Buscando tu ubicación…'); yoArranca(true); return; }
-  if (desdeMapa && !YO_SIG) { YO_SIG = true; if (YO_ULT) map.setView(YO_ULT.ll, Math.max(map.getZoom(), YO_ULT.acc > 5000 ? 10 : 15)); yoBoton(); return; }
+  if (desdeMapa && !YO_SIG) { YO_SIG = true; if (YO_ULT) map.flyTo(YO_ULT.ll, YO_ULT.acc > 2000 ? 13 : 15, {duration: 1.2}); yoBoton(); return; }
   yoPara(); estado('Ubicación en directo desactivada.');
 }
 $('btnLoc').onclick = () => yoPulsa(false);
@@ -1809,7 +1809,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v2.86';
+const APP_V = 'v2.87';
 // v2.69 (Rafael 2026-12-08 10:59): botón «🔄 Actualizar» en la cabecera cuando la web está INSTALADA (app): busca la versión nueva,
 // borra la copia guardada de la web (no los datos ni lo tuyo) y recarga. Si no hay nada nuevo, recarga igual.
 try { const inst = (matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true || /[?&]pruebas\b/.test(location.search) || localStorage.getItem('e114-pruebas');
@@ -1983,7 +1983,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v2.86', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v2.87', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
