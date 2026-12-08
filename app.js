@@ -1606,6 +1606,7 @@ document.addEventListener('click', ev => { const el = ev.target && ev.target.clo
 // mientras el mapa está abierto (watchPosition; se pausa con la pantalla apagada o la app en segundo plano y vuelve sola), con el círculo
 // de precisión en metros que se encoge según afina el GPS. El mapa te sigue hasta que lo mueves con el dedo; 📍 otra vez = volver a
 // centrarte; 📍 con el mapa ya siguiéndote = dejar de seguir (se quita el punto azul). Sin guardar ni mandar la posición a ningún sitio.
+let YO_GEN = 0;   // v3.22 (informe Dot): cada búsqueda de ubicación tiene su número; las respuestas de una búsqueda ya apagada se tiran
 let yo, yoAcc, LOC_MODO = 'ver', YO_W = null, YO_SIG = false, YO_ULT = null, YO_N = 0, YO_PAUSA = false;
 function localiza(modo) { LOC_MODO = modo; estado('Buscando tu ubicación…'); map.locate({setView: false, enableHighAccuracy: true, timeout: 20000, maximumAge: 60000}); }
 function yoPinta(ll, acc) {
@@ -1656,17 +1657,18 @@ function yoMal(err) {
 }
 function yoArranca(primera) {
   if (!navigator.geolocation) return estado('Este navegador no da la ubicación.');
-  if (primera) { YO_N = 0; YO_T0 = Date.now(); }
-  YO_W = navigator.geolocation.watchPosition(yoBien, yoMal, {enableHighAccuracy: true, maximumAge: 5000, timeout: 30000});
+  if (primera) { YO_N = 0; YO_T0 = Date.now(); YO_ULT = null; }
+  const gen = YO_GEN, vale = () => gen === YO_GEN && YO_W != null;
+  YO_W = navigator.geolocation.watchPosition(pos => { if (gen === YO_GEN) yoBien(pos); }, err => { if (gen === YO_GEN) yoMal(err); }, {enableHighAccuracy: true, maximumAge: 5000, timeout: 30000});
   // v2.78 (Rafael 2026-12-08 12:02 «no sale ni mi posición ni el círculo»): el GPS fino puede tardar mucho bajo techo; se pide
   // además una posición aproximada rápida (red/wifi) para pintar algo enseguida, y si a los 12 s no hay nada se dice por qué.
   if (primera) { $('yoBusca').hidden = false;   // v2.79 (Rafael 12:03): círculo que se estrecha mientras busca, para que se vea que está trabajando
-    try { navigator.geolocation.getCurrentPosition(pos => { if (!YO_N && YO_W != null) yoBien(pos); }, () => {}, {enableHighAccuracy: false, maximumAge: 600000, timeout: 8000}); } catch (e) {}
-    setTimeout(() => { if (!YO_N && YO_W != null && YO_ULT && Date.now() - YO_ULT.t < 30000) yoBien({coords: {latitude: YO_ULT.ll.lat, longitude: YO_ULT.ll.lng, accuracy: YO_ULT.acc}}); }, 25500);
-    setTimeout(() => { if (!YO_N && YO_W != null) estado('Todavía sin ubicación: comprueba que la ubicación del móvil está activada y que esta web tiene permiso (candado junto a la dirección → Permisos → Ubicación).'); }, 12000); }
+    try { navigator.geolocation.getCurrentPosition(pos => { if (!YO_N && vale()) yoBien(pos); }, () => {}, {enableHighAccuracy: false, maximumAge: 600000, timeout: 8000}); } catch (e) {}
+    setTimeout(() => { if (!YO_N && vale() && YO_ULT && Date.now() - YO_ULT.t < 30000) yoBien({coords: {latitude: YO_ULT.ll.lat, longitude: YO_ULT.ll.lng, accuracy: YO_ULT.acc}}); }, 25500);
+    setTimeout(() => { if (!YO_N && vale()) estado('Todavía sin ubicación: comprueba que la ubicación del móvil está activada y que esta web tiene permiso (candado junto a la dirección → Permisos → Ubicación).'); }, 12000); }
   yoBoton();
 }
-function yoPara() { yoBuscaFuera(); if (YO_W != null) navigator.geolocation.clearWatch(YO_W); YO_W = null; YO_SIG = false; YO_PAUSA = false; yoQuita(); yoBoton(); }
+function yoPara() { YO_GEN++; yoBuscaFuera(); if (YO_W != null) navigator.geolocation.clearWatch(YO_W); YO_W = null; YO_SIG = false; YO_PAUSA = false; yoQuita(); yoBoton(); }
 function yoPulsa(desdeMapa) {
   if (YO_W == null && !YO_PAUSA) { YO_SIG = true; LOC_MODO = 'ver'; estado('Buscando tu ubicación…'); yoArranca(true); return; }
   if (desdeMapa && !YO_SIG) { YO_SIG = true; if (YO_ULT) map.flyTo(YO_ULT.ll, YO_ULT.acc > 2000 ? 13 : 15, {duration: 1.2}); yoBoton(); return; }
@@ -1959,7 +1961,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.21';
+const APP_V = 'v3.22';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
