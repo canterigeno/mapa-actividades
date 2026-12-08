@@ -82,7 +82,7 @@ async function foto() {
 let UB = null, UBMK = null, GPS_W = null, GPS_T = null;
 function ponUbic(la, lo, prec, desdeMini) {
   UB = {la: Math.round(la * 1e6) / 1e6, lo: Math.round(lo * 1e6) / 1e6};
-  if (!UBMK) { UBMK = L.marker([la, lo], {draggable: true, zIndexOffset: 2000, icon: ICO_ED}).addTo(map); UBMK.on('dragend', () => { const ll = UBMK.getLatLng(); UB = {la: +ll.lat.toFixed(6), lo: +ll.lng.toFixed(6)}; pinta(); }); }
+  if (!UBMK) { UBMK = L.marker([la, lo], {draggable: true, zIndexOffset: 2000, icon: ICO_ED}).addTo(map); UBMK.on('dragstart', () => { window.ED_MOVIDO = Date.now(); }); UBMK.on('dragend', () => { const ll = UBMK.getLatLng(); UB = {la: +ll.lat.toFixed(6), lo: +ll.lng.toFixed(6)}; pinta(); }); }
   else UBMK.setLatLng([la, lo]);
   const pinta = () => { const t = $('edUbi'); if (t) t.textContent = `${UB.la.toFixed(5)}, ${UB.lo.toFixed(5)}` + (prec ? ` · precisión ±${Math.round(prec)} m` + (prec > 50 ? ' ⚠️ mala: afina arrastrando el punto' : '') : '') + ' · puedes arrastrar el punto'; };
   pinta(); if (!desdeMini) miniUbic(prec); else if (EDMINI && EDMINI._circ) { EDMINI.removeLayer(EDMINI._circ); EDMINI._circ = null; }
@@ -93,7 +93,7 @@ function miniUbic(prec) { const d = $('edMini'); if (!d || !UB) return; d.hidden
   if (!EDMINI) { EDMINI = L.map(d, {attributionControl: false, zoomControl: true}).setView([UB.la, UB.lo], 17);
     L.tileLayer(TILE, {maxZoom: 19}).addTo(EDMINI);
     EDMK = L.marker([UB.la, UB.lo], {draggable: true, icon: ICO_ED}).addTo(EDMINI);
-    EDMK.on('dragend', () => { const ll = EDMK.getLatLng(); ponUbic(ll.lat, ll.lng, null, true); });
+    EDMK.on('dragstart', () => { window.ED_MOVIDO = Date.now(); }); EDMK.on('dragend', () => { const ll = EDMK.getLatLng(); ponUbic(ll.lat, ll.lng, null, true); });
     EDMINI.on('click', ev => { EDMK.setLatLng(ev.latlng); ponUbic(ev.latlng.lat, ev.latlng.lng, null, true); });
     setTimeout(() => { try { EDMINI.invalidateSize(); EDMINI.setView([UB.la, UB.lo], 17); } catch (e) {} }, 80); }
   else { EDMK.setLatLng([UB.la, UB.lo]); EDMINI.panTo([UB.la, UB.lo]); }
@@ -112,12 +112,18 @@ async function abre(capa, p, x, nuevo) {
     if (GPS_W != null) { navigator.geolocation.clearWatch(GPS_W); GPS_W = null; }
     $('edUbi').textContent = 'Buscando tu posición (afinando unos segundos)…'; let mejor = null, n = 0; const t0 = Date.now();
     const fin = () => { if (GPS_W != null) { navigator.geolocation.clearWatch(GPS_W); GPS_W = null; } clearTimeout(GPS_T);
-      if (!mejor) { const t = $('edUbi'); if (t) t.textContent = 'No se pudo saber tu posición: usa «Elegir en el mapa».'; } };
+      if (mejor && !puesto && $('edUbi')) { puesto = true; ponUbic(mejor.latitude, mejor.longitude, mejor.accuracy); map.setView([UB.la, UB.lo], Math.max(map.getZoom(), 16)); }
+      const t = $('edUbi'); if (t) t.textContent = mejor ? '✔ Posición fijada (± ' + Math.round(mejor.accuracy) + ' m). Si no es exacta, arrastra el punto.' : 'No se pudo saber tu posición: usa «Elegir en el mapa».'; };
+    // v2.89 (Rafael 2026-12-08 12:35): no se pone el punto con la primera lectura (salía en otro sitio): se espera a una con ≤ 100 m
+    // de error o a 6 s; mientras, el texto dice que sigue afinando y con cuánto error va.
+    let puesto = false; const tic = setInterval(() => { const t = $('edUbi'); if (!t || GPS_W == null) return clearInterval(tic); t.textContent = '📡 Afinando tu posición: quedan ' + Math.max(0, 20 - Math.round((Date.now() - t0) / 1000)) + ' s' + (mejor ? ' · ± ' + Math.round(mejor.accuracy) + ' m' : '') + (puesto ? ' (puedes mover el punto)' : ''); }, 1000);   // v2.89 (Rafael 12:35): cuenta atrás de 20 s
     GPS_W = navigator.geolocation.watchPosition(g => { n++; const c = g.coords; if (mejor && c.accuracy >= mejor.accuracy) return; mejor = c;
-        if (!$('edUbi')) return fin(); ponUbic(c.latitude, c.longitude, c.accuracy); map.setView([UB.la, UB.lo], Math.max(map.getZoom(), 16));
-        if (c.accuracy <= 12 || (n >= 3 && Date.now() - t0 > 4000 && c.accuracy <= 25)) fin(); },
-      () => { fin(); }, {enableHighAccuracy: true, timeout: 15000, maximumAge: 0});
-    GPS_T = setTimeout(fin, 12000); };
+        if (!$('edUbi')) return fin(); if ((window.ED_MOVIDO || 0) > t0) return fin();   // la persona ya movió el punto: se respeta
+        if (!puesto && c.accuracy > 100 && Date.now() - t0 < 6000) return;
+        puesto = true; ponUbic(c.latitude, c.longitude, c.accuracy); map.setView([UB.la, UB.lo], Math.max(map.getZoom(), 16));
+        if (c.accuracy <= 8) fin(); },
+      () => {}, {enableHighAccuracy: true, timeout: 20000, maximumAge: 0});
+    GPS_T = setTimeout(fin, 20000); };
   $('edCam').onclick = () => $('ed_cam').click();
   $('ed_cam').onchange = () => { const f = $('ed_cam').files[0]; $('edCamT').textContent = f ? '✔ Foto hecha (' + Math.round(f.size / 1024) + ' KB)' : ''; if (f && $('ed_foto')) $('ed_foto').value = ''; };
   if (nuevo && NOM_OPC.has(capa) && $('ed_nombre')) { const l = $('ed_nombre').closest('label'); if (l && l.firstChild) l.firstChild.textContent = 'Nombre (opcional)';
