@@ -482,7 +482,7 @@ function geoCambia() {   // al cambiar un nivel, lo de abajo que ya no cabe se q
 document.addEventListener('click', e => { const x = e.target.closest && e.target.closest('[data-gfx]'); if (!x) return; e.preventDefault(); e.stopPropagation();
   const u = usoLee(); delete u[x.dataset.gfx]; try { localStorage.setItem(USO_K, JSON.stringify(u)); } catch (er) {} geoLista('p'); }, true);
 document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-gab],[data-gall],[data-gnone],[data-gok]'); if (!t || !GEO.L) return; e.preventDefault();
-  if (t.dataset.gab) { const k = t.dataset.gab, x = $('gx-' + k), abre = x.hidden; ['p', 'r', 'm'].forEach(o => { $('gx-' + o).hidden = true; }); x.hidden = !abre; if (abre) { $('gq-' + k).value = ''; geoLista(k); } return; }
+  if (t.dataset.gab) { const k = t.dataset.gab, x = $('gx-' + k), abre = x.hidden; ['p', 'r', 'm'].forEach(o => { $('gx-' + o).hidden = true; }); x.hidden = !abre; if (abre) geoLista(k);   /* v3.05 (Rafael 14:38): ya no se borra lo escrito al abrir o al marcar */ return; }
   if (t.dataset.gok) { $('gx-' + t.dataset.gok).hidden = true; return; }
   const k = t.dataset.gall || t.dataset.gnone;
   if (t.dataset.gnone) GSEL[k].clear(); else { const c = geoCands(k, k === 'm' ? fold(($('gq-' + k) || {value: ''}).value.trim()) : ''); /* «Marcar todos» = todos (municipios: los de la lista) */ if (c) c.slice(0, k === 'm' ? 5000 : 1e6).forEach(x => GSEL[k].add(x[1])); }
@@ -1882,7 +1882,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.04';
+const APP_V = 'v3.05';
 // v2.69 (Rafael 2026-12-08 10:59): botón «🔄 Actualizar» en la cabecera cuando la web está INSTALADA (app): busca la versión nueva,
 // borra la copia guardada de la web (no los datos ni lo tuyo) y recarga. Si no hay nada nuevo, recarga igual.
 try { const inst = (matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true || /[?&]pruebas\b/.test(location.search) || localStorage.getItem('e114-pruebas');
@@ -2056,7 +2056,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v3.04', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v3.05', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
@@ -2639,7 +2639,7 @@ function valCand(id, k, n, tp, la, lo) { VALCAND = {a: [id, k, n, tp, la, lo], l
 document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href*="google.com/maps/dir"]'); if (!a || !a.closest('#ficha') || !VALCAND) return;
   const ll = FICHA_LL; if (!ll || Math.abs(ll[0] - VALCAND.la) > 1e-6 || Math.abs(ll[1] - VALCAND.lo) > 1e-6) { if (!FICHA || FICHA.la !== VALCAND.la || FICHA.lo !== VALCAND.lo) return; }
   valMira(...VALCAND.a); }, true);
-const VAL_MINV = 3;   // v2.35: estrellas visibles desde 3 votos
+const VAL_MINV = 1;   // v3.05: en la web de PRUEBAS desde 1 voto (Rafael 14:39); en la estable sigue en 3 — NO copiar este valor al pasar a cantermaps.com
 // v2.39 preguntas cortas (tabla generada desde E-114-FUI2\preguntas.py): {tipo: [[código, pregunta, [respuestas]]]}
 const VQ = {"b": [["avance", "¿Se avanza bien?", ["Sin problema", "Algo de maleza", "Cuesta mucho", "Zarzal infernal"]], ["agua", "¿Llevaba agua?", ["Seco", "Charcos", "Poca", "Mucha"]], ["equipo", "Equipamiento", ["Bien", "Regular", "Mal"]], ["recom", "¿Lo recomiendas?", ["Sí", "No"]]], "c": [["aguac", "¿Agua dentro?", ["Seco", "Charcos", "Hay que mojarse", "Sifones"]], ["estrechos", "Pasos estrechos", ["Ninguno", "Alguno", "Muchos"]], ["instal", "Instalaciones o equipamiento", ["Bien", "Regular", "Mal", "No hay"]], ["acceso", "¿Acceso abierto?", ["Libre", "Cerrado", "Con permiso"]]], "f": [["cable", "Estado del cable", ["Bien", "Regular", "Mal"]], ["gente", "Gente", ["Tranquilo", "Normal", "Masificado"]], ["recom", "¿Lo recomiendas?", ["Sí", "No"]]], "p": [["cobertura", "Cobertura móvil", ["Buena", "Regular", "Sin cobertura"]], ["servicios", "Bares o servicios cerca", ["Al lado", "A menos de 1 km", "Lejos"]], ["aguap", "Punto de agua", ["Potable", "No potable", "No hay"]], ["grises", "Descarga de grises", ["Sí", "No"]], ["dormir", "¿Se pudo dormir?", ["Sí, tranquilo", "Con ruido", "Nos echaron", "Prohibido"]], ["llano", "Llano", ["Plano", "Algo inclinado", "Muy inclinado"]], ["limpieza", "Limpieza", ["Limpio", "Normal", "Sucio"]], ["gentep", "Gente", ["Solos", "Algunos", "Lleno"]]]};
 const VQ_T = {"b": "Barranco", "c": "Cueva", "f": "Vía ferrata", "p": "Pernocta"};
@@ -2890,7 +2890,7 @@ $('rad').addEventListener('change', e => { e.stopPropagation(); let v = num($('r
 $('radSin').addEventListener('input', e => e.stopPropagation());   // si no, aplicar() la desmarca antes del «change»
 $('radSin').addEventListener('change', e => { e.stopPropagation(); $('rad').value = $('radSin').checked ? '' : $('radR').value; radSync(); radAplica(); });
 // (9) filtro de LUGAR puesto: etiqueta en el mapa para verlo y quitarlo de un toque.
-function lugChip() { const c = $('lugChip'); if (!c) return; if (!GS) { c.hidden = true; return; }
+function lugChip() { try { faPinta(); } catch (e) {} const c = $('lugChip'); if (!c) return; if (!GS) { c.hidden = true; return; }
   const t = id => { const s = $(id); const o = s && s.value !== '' && s.selectedIndex >= 0 ? s.options[s.selectedIndex] : null; return o ? o.textContent.replace(/\s*\([\d.\s]+\)\s*$/, '').split(' · ')[0] : ''; };
   $('lugChipT').textContent = '📍 Mostrando solo: ' + (geoNombres() || 'el lugar elegido'); c.hidden = false; }
 $('lugChipX').addEventListener('click', () => { $('geoX').click(); lugChip(); estado('Filtro de lugar quitado: se ve todo otra vez.'); });
@@ -2926,3 +2926,64 @@ $('iosCopia').addEventListener('click', async () => { let ok = false; try { awai
   aviso(ok ? 'Enlace copiado: pégalo en Safari' : 'Copia este enlace: ' + urlMapa(), ok ? 2600 : 9000); gEvento('copia-ios'); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('iosD').hidden) cierraIOS(); });
 pintaInst();
+
+// ---------- E-114 v3.05 (Rafael 2026-12-08): LÍNEA DE FILTROS ACTIVOS ----------
+// Arriba del mapa, una etiqueta roja «🔎 Mostrando solo: …» con TODO lo que se aparta de la selección de fábrica (lugar, chincheta, texto,
+// capas, filtros numéricos, casillas y desplegables). Se pliega y despliega tocándola; desplegada, cada grupo lleva su ✕ y abajo
+// «↺ Restablecer filtros» (todo a fábrica sin recargar). Sustituye a la etiqueta de solo-lugar de la v2.47.
+const FA_FAB = new Map();
+(function () { try { selCampos().forEach(e => FA_FAB.set(e, e.type === 'checkbox' ? e.checked : e.value)); } catch (e) {} })();
+let FA_ABIERTA = false;
+function faTxt(e) {
+  const l = e.closest('label') || (e.id && document.querySelector('label[for="' + e.id + '"]'));
+  let t = '';
+  if (l) { const c = l.cloneNode(true); c.querySelectorAll('small,input,select,button').forEach(x => x.remove()); t = c.textContent; }
+  if (!t.trim()) { const d = e.closest('div'); const b = d && d.querySelector('b'); t = b ? b.textContent : (e.getAttribute('aria-label') || e.id || ''); }
+  t = t.replace(/\s+/g, ' ').trim(); return t.length > 38 ? t.slice(0, 36) + '…' : t;
+}
+function faGrupo(e) {
+  const fs = e.closest('fieldset'); if (fs) { const lg = fs.querySelector(':scope>legend'); if (lg && lg.textContent.trim()) return lg.textContent.trim(); }
+  const g = e.closest('.fgr'); if (g) { const h = g.querySelector('h3'); if (h) return h.textContent.replace(/\s+/g, ' ').trim(); }
+  const d = e.closest('details'); if (d) { const s = d.querySelector(':scope>summary'); if (s) return s.textContent.replace(/\s+/g, ' ').trim(); }
+  return 'Otros filtros';
+}
+function faLista() {   // [{g, items: [texto], quita()}]
+  const G = new Map(), add = (g, t, f) => { if (!G.has(g)) G.set(g, {g, items: [], fs: []}); const o = G.get(g); o.items.push(t); o.fs.push(f); };
+  try { if (GS) add('📍 Lugar', geoNombres() || 'el lugar elegido', () => $('geoX').click()); } catch (e) {}
+  if (CEN) { const R = num($('rad').value); add('📌 Alrededor', R == null ? 'chincheta sin límite' : '≤ ' + R + ' km', () => $('btnCenX').click()); }
+  const q = $('q'); if (q && q.value.trim()) add('🔤 Texto', '«' + q.value.trim() + '»', () => { q.value = ''; q.dispatchEvent(new Event('input')); });
+  FA_FAB.forEach((v0, e) => {
+    if (!e.isConnected) return; const v = e.type === 'checkbox' ? e.checked : e.value; if (v === v0) return;
+    let t; if (e.type === 'checkbox') t = (v ? '' : 'sin ') + faTxt(e);
+    else if (e.options) { const o = e.options[e.selectedIndex]; t = faTxt(e) + ': ' + (o ? o.textContent.trim() : v); }
+    else t = faTxt(e) + ' ' + (v === '' ? '(vacío)' : v + ' m');
+    add(faGrupo(e), t, () => { if (e.type === 'checkbox') e.checked = v0; else e.value = v0; e.dispatchEvent(new Event('change', {bubbles: true})); });
+  });
+  return [...G.values()];
+}
+function faPinta() {
+  const c = $('filChip'); if (!c) return; const L0 = faLista();
+  if (!L0.length) { c.hidden = true; FA_ABIERTA = false; return; }
+  const res = L0.map(o => o.g.replace(/^[^\p{L}]+/u, '') + ': ' + o.items.join(', ')).join(' · ');
+  c.innerHTML = '<button type="button" id="faCab" aria-expanded="' + FA_ABIERTA + '">🔎 <b>Mostrando solo</b> <span id="faRes"></span> <i>' + (FA_ABIERTA ? '▴' : '▾') + '</i></button>' +
+    (FA_ABIERTA ? '<div id="faCuerpo">' + L0.map((o, i) => '<div class="fag"><span><b></b> <span></span></span><button type="button" data-fax="' + i + '" aria-label="Quitar este filtro">✕</button></div>').join('') +
+      '<button type="button" id="faReset">↺ Restablecer filtros</button></div>' : '');
+  const r = $('faRes'); r.textContent = res; c.hidden = false;
+  if (r.scrollWidth > r.clientWidth + 1) r.textContent = '(' + L0.reduce((a, o) => a + o.items.length, 0) + ') — toca para verlos';   // no cabe en una línea: solo «Hay filtros»
+  $('faCab').querySelector('b').textContent = r.textContent.startsWith('(') ? 'Hay filtros' : 'Mostrando solo';
+  if (FA_ABIERTA) c.querySelectorAll('.fag').forEach((d, i) => { d.querySelector('b').textContent = L0[i].g; d.querySelector('span>span').textContent = L0[i].items.join(', '); });
+  c.hidden = false; c._L = L0;
+}
+function faQuita(o) { o.fs.forEach(f => { try { f(); } catch (e) {} }); try { selGuarda(); } catch (e) {} try { aplicar(); } catch (e) {} faPinta(); }
+(function () {
+  const lc = $('lugChip'); if (!lc) return;
+  const c = document.createElement('div'); c.id = 'filChip'; c.setAttribute('role', 'status'); c.hidden = true; lc.after(c);
+  try { L.DomEvent.disableClickPropagation(c); L.DomEvent.disableScrollPropagation(c); } catch (e) {}
+  c.addEventListener('click', ev => {
+    const x = ev.target.closest('[data-fax]'); if (x) { const o = c._L && c._L[+x.dataset.fax]; if (o) { faQuita(o); estado('Filtro quitado: ' + o.g.replace(/^[^\p{L}]+/u, '') + '.'); } return; }
+    if (ev.target.closest('#faReset')) { (c._L || []).forEach(o => o.fs.forEach(f => { try { f(); } catch (e) {} })); try { selGuarda(); } catch (e) {} try { aplicar(); } catch (e) {} FA_ABIERTA = false; faPinta(); estado('Filtros restablecidos: se ve todo como de fábrica.'); return; }
+    if (ev.target.closest('#faCab')) { FA_ABIERTA = !FA_ABIERTA; faPinta(); }
+  });
+  const st = document.createElement('style'); st.textContent = '#lugChip{display:none!important}#filChip{position:absolute;z-index:1000;top:62px;left:50%;transform:translateX(-50%);width:max-content;max-width:92%;background:#d50000;color:#fff;border:2px solid #fff;border-radius:18px;box-shadow:0 2px 10px #0008;font-size:13px;line-height:1.2}#filChip[hidden],#app.m-filtros #filChip{display:none!important}#faCab{display:flex;align-items:center;gap:6px;width:100%;margin:0;padding:4px 10px;background:none;border:0;color:#fff;font-size:13px;text-align:left;cursor:pointer}#faRes{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:62vw;font-weight:400}#faCab i{font-style:normal}#faCuerpo{padding:2px 8px 8px;max-height:50vh;overflow:auto}.fag{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 2px;border-top:1px solid #ffffff55}.fag>span{overflow-wrap:anywhere}.fag button{flex:none;margin:0;padding:2px 10px;border:0;border-radius:14px;background:#fff;color:#d50000;font-weight:700}#faReset{display:block;width:100%;margin:8px 0 0;padding:8px;border:0;border-radius:12px;background:#fff;color:#d50000;font-weight:700}';
+  document.head.appendChild(st);
+})();
