@@ -1408,6 +1408,7 @@ function aplicar() {
     for (const m of (window.NUEVOS_MK || [])) { const k = m._capa, tt = CAPT[k], xx = CAPX[k];
       if (tt ? !T.has(tt) : xx ? !XSn.has(xCap(xx)) : false) continue;   // v2.71 (Rafael 2026-12-08 11:33): los sitios nuevos (también los míos)
       if (GS && !geoOk(nuevoG(m))) continue;                              // siguen a la actividad/servicio, al lugar elegido y al radio, como los demás
+      if (q && !String((m._x && m._x.n) || (m.options && m.options.title) || '').toLowerCase().includes(q)) continue;   // v3.02: y al texto de Filtros
       if (CEN) { const ll = m.getLatLng(), d = distKm(CEN.lat, CEN.lng, ll.lat, ll.lng); if (R != null && d > R) continue; }
       onN.push(m); } } catch (e) { console.warn('nuevos', e); }
   cl.clearLayers(); cl.addLayers(on.concat(onN)); VIS = on.map(m => m._p); pintaParkings(VIS);
@@ -1878,7 +1879,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.01';
+const APP_V = 'v3.02';
 // v2.69 (Rafael 2026-12-08 10:59): botón «🔄 Actualizar» en la cabecera cuando la web está INSTALADA (app): busca la versión nueva,
 // borra la copia guardada de la web (no los datos ni lo tuyo) y recarga. Si no hay nada nuevo, recarga igual.
 try { const inst = (matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true || /[?&]pruebas\b/.test(location.search) || localStorage.getItem('e114-pruebas');
@@ -2052,7 +2053,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v3.01', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v3.02', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
@@ -2499,7 +2500,7 @@ function mudEnlace() {
 }
 // v2.02: antes de avisar se mira que la dirección nueva ya tenga el importador (si no, se callaría y los datos se quedarían aquí).
 function mudAviso() {
-  if (!MUD_VIEJO) return;
+  if (!MUD_VIEJO || /[?&]pruebas\b/.test(location.search) || localStorage.getItem('e114-pruebas')) return;   // v3.02: no en la web de pruebas
   try { if (Date.now() - (+localStorage.getItem(MUD_LUEGO) || 0) < 3 * 864e5) return; } catch (e) {}
   const destino = (new URLSearchParams(location.search).get('mudanza_destino')) || MUD_DEST;
   fetch(destino + 'app.js', {cache: 'no-store'}).then(r => r.ok ? r.text() : '').then(t => { if (t.includes('function mudImportar')) mudMostrar(); }).catch(() => {});
