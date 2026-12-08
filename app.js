@@ -1330,10 +1330,14 @@ function aplicar() {
     on.push(MK[i]);
   });
   // v2.48g (Rafael 22:34): los sitios NUEVOS de usuarios van en el mismo agrupador (se juntan en burbujas) y siguen los filtros de tipo y radio.
+  // v2.71: municipio de un sitio nuevo = el del punto de la tabla más cercano (a menos de 15 km); se calcula una vez
+  function nuevoG(m) { if (m._g !== undefined) return m._g; const q = m.getLatLng(); let b = null, bd = 0.02;
+    for (const p of P) { if (p.g == null || p.la == null) continue; const dl = p.la - q.lat; if (dl > 0.15 || dl < -0.15) continue; const d = dl * dl + ((p.lo - q.lng) * Math.cos(q.lat * Math.PI / 180)) ** 2; if (d < bd) { bd = d; b = p.g; } }
+    return (m._g = b); }
   const onN = []; try { const XSn = vals('cap'), CAPT = {pernocta: 'p', ferrata: 'f', barranco: 'b', cueva: 'c', refugio: 'r'}, CAPX = {agua: 'a', vaciado: 'v', ducha: 'h'};
     for (const m of (window.NUEVOS_MK || [])) { const k = m._capa, tt = CAPT[k], xx = CAPX[k];
-      if (m._mio) { onN.push(m); continue; }   // v2.48h: lo mío pendiente se ve siempre (si no, con Pernocta apagada no lo encontraba)
-      if (tt ? !T.has(tt) : xx ? !XSn.has(xCap(xx)) : false) continue;
+      if (tt ? !T.has(tt) : xx ? !XSn.has(xCap(xx)) : false) continue;   // v2.71 (Rafael 2026-12-08 11:33): los sitios nuevos (también los míos)
+      if (GS && !geoOk(nuevoG(m))) continue;                              // siguen a la actividad/servicio, al lugar elegido y al radio, como los demás
       if (CEN) { const ll = m.getLatLng(), d = distKm(CEN.lat, CEN.lng, ll.lat, ll.lng); if (R != null && d > R) continue; }
       onN.push(m); } } catch (e) { console.warn('nuevos', e); }
   cl.clearLayers(); cl.addLayers(on.concat(onN)); VIS = on.map(m => m._p); pintaParkings(VIS);
@@ -1771,7 +1775,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v2.70';
+const APP_V = 'v2.72';
 // v2.69 (Rafael 2026-12-08 10:59): botón «🔄 Actualizar» en la cabecera cuando la web está INSTALADA (app): busca la versión nueva,
 // borra la copia guardada de la web (no los datos ni lo tuyo) y recarga. Si no hay nada nuevo, recarga igual.
 try { const inst = (matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true || /[?&]pruebas\b/.test(location.search) || localStorage.getItem('e114-pruebas');
@@ -1945,7 +1949,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v2.70', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v2.72', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
