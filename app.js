@@ -470,7 +470,7 @@ function geoLista(k) { const q = fold($('gq-' + k).value.trim()), sel = GSEL[k],
   const fila = x => `<label><input type="checkbox" data-gk="${k}" data-gi="${x[1]}"${sel.has(x[1]) ? ' checked' : ''}> ${esc(x[0])} <small>(${geoN(x[2])})</small></label>`;
   let h = '';
   if (k === 'p' && !q) { const u = usoLee(), tus = cands.filter(x => u[x[3]]).sort((a, b) => u[b[3]] - u[a[3]] || ord(a[0], b[0])).slice(0, 6);
-    if (tus.length) h += '<div class="cct">⭐ Tus países</div>' + tus.map(fila).join('') + '<div class="cct">Todos los países</div>'; }
+    if (tus.length) h += '<div class="cct">⭐ Tus países</div>' + tus.map(x => fila(x).replace('</label>', `<button type="button" class="gfx" data-gfx="${x[3]}" title="Quitar de «Tus países»" aria-label="Quitar ${esc(x[0])} de Tus países">✕</button></label>`)).join('') + '<div class="cct">Todos los países</div>'; }
   const mas = cands.length > GLIM; h += cands.slice(0, GLIM).map(fila).join('') + (mas ? `<small>… ${geoN(cands.length - GLIM)} más: escribe para afinar.</small>` : '') + (cands.length ? '' : '<small>Ninguno con ese nombre.</small>');
   z.innerHTML = h; }
 function geoCambia() {   // al cambiar un nivel, lo de abajo que ya no cabe se quita
@@ -478,6 +478,9 @@ function geoCambia() {   // al cambiar un nivel, lo de abajo que ya no cabe se q
   if (GSEL.r.size) [...GSEL.m].forEach(m => { if (!GSEL.r.has(GEO.munR[m])) GSEL.m.delete(m); });
   else if (GSEL.p.size) [...GSEL.m].forEach(m => { if (!GSEL.p.has(GEO.regP[GEO.munR[m]])) GSEL.m.delete(m); });
   geoLee(); geoEncuadra(); aplicar(); }
+// v2.65 (Rafael 2026-12-08 10:26): ✕ para quitar un país de «Tus países» (solo lo saca de favoritos; no lo desmarca).
+document.addEventListener('click', e => { const x = e.target.closest && e.target.closest('[data-gfx]'); if (!x) return; e.preventDefault(); e.stopPropagation();
+  const u = usoLee(); delete u[x.dataset.gfx]; try { localStorage.setItem(USO_K, JSON.stringify(u)); } catch (er) {} geoLista('p'); }, true);
 document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-gab],[data-gall],[data-gnone],[data-gok]'); if (!t || !GEO.L) return; e.preventDefault();
   if (t.dataset.gab) { const k = t.dataset.gab, x = $('gx-' + k), abre = x.hidden; ['p', 'r', 'm'].forEach(o => { $('gx-' + o).hidden = true; }); x.hidden = !abre; if (abre) { $('gq-' + k).value = ''; geoLista(k); } return; }
   if (t.dataset.gok) { $('gx-' + t.dataset.gok).hidden = true; return; }
@@ -1725,7 +1728,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v2.64';
+const APP_V = 'v2.65';
 function avisoVersion(v) { if (v && v !== APP_V) { $('actuV').textContent = v; $('actuB').hidden = false; } }
 $('actuBb').onclick = () => { $('actuB').hidden = true; location.reload(); };
 $('actuBx').onclick = () => { $('actuB').hidden = true; };
@@ -1892,7 +1895,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v2.64', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v2.65', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
