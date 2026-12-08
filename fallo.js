@@ -13,6 +13,9 @@ let REG = []; try { REG = JSON.parse(localStorage.getItem(REG_K) || '[]'); if (!
 let regT = 0; const regGuarda = () => { clearTimeout(regT); regT = setTimeout(() => { try { while (JSON.stringify(REG).length > 8000) REG.shift(); localStorage.setItem(REG_K, JSON.stringify(REG)); } catch (e) {} }, 400); };
 addEventListener('pagehide', () => { try { localStorage.setItem(REG_K, JSON.stringify(REG)); } catch (e) {} });
 const reg = (k, x) => { try { REG.push([new Date().toISOString().slice(5, 19).replace('T', ' '), k, String(x || '').slice(0, 160)]); if (REG.length > REG_MAX) REG.splice(0, REG.length - REG_MAX); regGuarda(); } catch (e) {} };
+// v3.23 (Rafael 2026-12-08 18:07): lo que se escribe en el buscador NO va a las estadísticas; se apunta solo aquí, en el móvil,
+// y solo sale si la persona envía un fallo con 🐞 (se le dice en «Se adjunta»).
+try { window.cmReg = reg; } catch (e) {}
 reg('abre', (typeof location !== 'undefined' ? location.pathname : '') + ' · ' + (navigator.onLine === false ? 'sin red' : 'con red'));
 addEventListener('click', e => { try { const t = e.target.closest && e.target.closest('button,a,label,summary,input,select,[data-on]'); if (!t) return;
   const q = t.id || t.dataset.on || t.dataset.gab || t.dataset.gall || t.dataset.gnone || (t.className && String(t.className).split(' ')[0]) || t.tagName.toLowerCase();
@@ -60,7 +63,7 @@ function abre() {
     <label>Captura de pantalla (opcional) <input id="fa_foto" type="file" accept="image/*"></label>
     <label>Tu correo (opcional, solo si quieres respuesta) <input id="fa_mail" type="email" maxlength="120" autocomplete="email"></label>
     <input id="fa_web" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-5000px;height:1px;width:1px">
-    <details><summary><small>Se adjunta solo (nada personal)</small></summary><small>Versión ${x.version} · ${x.pantalla} · ${x.instalada ? 'app instalada' : 'navegador'}${x.abierto.punto ? ' · ficha «' + x.abierto.punto.replace(/[<>&"]/g, '') + '»' : ''} · ${x.errores.length} error(es) interno(s) recientes · registro de los últimos ${x.registro.length} pasos (qué se tocó, sin textos) · navegador y sistema</small></details>
+    <details><summary><small>Se adjunta solo (nada personal; incluye lo que buscaste)</small></summary><small>Versión ${x.version} · ${x.pantalla} · ${x.instalada ? 'app instalada' : 'navegador'}${x.abierto.punto ? ' · ficha «' + x.abierto.punto.replace(/[<>&"]/g, '') + '»' : ''} · ${x.errores.length} error(es) interno(s) recientes · registro de los últimos ${x.registro.length} pasos (qué se tocó y lo que buscaste en el buscador) · navegador y sistema</small></details>
     <p id="fa_est" class="actu"></p>
     <div class="edacc"><button type="button" id="fa_no">Cancelar</button> <button type="button" id="fa_si" class="pri">Enviar aviso</button></div></div>`;
   d.hidden = false; ABIERTO = Date.now(); setTimeout(() => { try { $f('fa_txt').focus(); } catch (e) {} }, 30);

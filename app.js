@@ -1926,7 +1926,9 @@ new MutationObserver(() => { if ($('bres').hidden) map.getContainer().classList.
 function eligeBusca(n) {
   const r = Bsel.res[n]; if (!r) return;
   try { if (window.GC) { if (r.k === 'l') GC.busca('lugar', r.l.m); else if (r.k === 'p') GC.busca(BNOM[P[r.i].t] || P[r.i].t, P[r.i].n); else if (r.k === 'y') GC.busca('capa', Y[r.j].n); else if (r.k === 'e') GC.busca('europa', r.r[0]); else if (r.k === 'ye') GC.busca('capa', r.r[0]); else GC.busca('agua-servicios', X[r.j].n); } } catch (e) {}   // E-102: lo elegido, no lo escrito
-  try { const qb = fold($('bq').value || '').replace(/[^a-z0-9 ]+/g, ' ').trim().slice(0, 40); if (qb) gcEv('buscado/' + qb, 'Texto buscado'); } catch (e) {}   // v2.19: el texto escrito, recortado
+  // v3.23 (Rafael 2026-12-08 18:07, informe Dot): el texto escrito YA NO va a las estadísticas (las condiciones dicen que solo el sitio elegido);
+  // se apunta en el registro del móvil y solo sale si se envía un fallo con 🐞.
+  try { const qb = String($('bq').value || '').trim().slice(0, 40); if (qb && window.cmReg) cmReg('busca', qb); } catch (e) {}
   $('bres').hidden = true; $('bq').blur();
   if ($('app').classList.contains('m-filtros')) ponModo('normal', false);
   if (r.k === 'l') { $('bq').value = r.l.m; $('bx').hidden = false; cierraFicha(); setTimeout(() => { map.invalidateSize(); ponCentro([r.l.la, r.l.lo], 'alrededor de ' + r.l.m); }, 60); return; }
@@ -1961,7 +1963,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.22';
+const APP_V = 'v3.23';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
