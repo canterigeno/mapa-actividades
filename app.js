@@ -634,7 +634,8 @@ function fichaMZ(p) {
 function pintaParkings(visibles) {
   pintaPoliMZ(visibles); capaP.clearLayers();   // v2.49: los parkings de la ficha abierta se ven siempre
   const z = map.getZoom(), b = map.getBounds().pad(.2);
-  const lista = !$('verP').checked ? (FICHA && (FICHA.ps || FICHA.pi) ? [FICHA] : []) : z >= 11 ? visibles.filter(p => (p.ps || p.pi) && b.contains([p.la, p.lo])) : (FICHA && (FICHA.ps || FICHA.pi) ? [FICHA] : []);
+  const lista = !$('verP').checked ? [] : z >= 11 ? visibles.filter(p => (p.ps || p.pi) && p !== FICHA && (b.contains([p.la, p.lo]) || (p.ps && b.contains([p.ps.la, p.ps.lo])) || (p.pi && b.contains([p.pi.la, p.pi.lo])))) : [];
+  if (FICHA && (FICHA.ps || FICHA.pi)) lista.unshift(FICHA);   // v2.74 (Rafael 11:42): los parkings de la ficha abierta no desaparecen al acercarse aunque el punto quede fuera de la pantalla
   lista.slice(0, 400).forEach(p => ['s', 'i'].forEach(k => { const x = p[k === 's' ? 'ps' : 'pi']; if (!x) return;
     L.polyline([[p.la, p.lo], [x.la, x.lo]], {color: PK[k].col, weight: 2, dashArray: '4 6', opacity: .8, interactive: false}).addTo(capaP);
     L.marker([x.la, x.lo], {icon: icoP(k), title: PK[k].t + ' — ' + p.n}).on('click', () => abreFicha(`<div class="pop"><b>${PK[k].t}</b> <small>(${PK[k].sub})</small><br>${esc(p.n)}<br><a href="${ir(x.la, x.lo)}" target="_blank" rel="noopener" class="gps" title="Cómo llegar (GPS)" aria-label="Cómo llegar (GPS)">${GPSI} GPS</a><br><small>Origen: ${origen(x.fu)}</small><br><a href="#" data-on="verFicha" data-a="${encA(p.id)}">← Ficha de «${esc(p.n)}»</a></div>`, [x.la, x.lo], p)).addTo(capaP); }));
@@ -1056,7 +1057,7 @@ function aplicarY(CC, PR, q, R, cerca) {
   NF_YB = [];   // v2.42: barrancos de Europa que pasan (para la lista del rápel)
   const YS = vals('cy'), YG = vals('ym'), sinDup = $('ydup') && $('ydup').checked, onM = [], onR = [], onB = [], onZ = [], zSin = !!($('escSin') && $('escSin').checked);
   // E-114b: barrancos de Europa de OpenCanyon con «Fuera de España» + tipo Barrancos y los mismos filtros de barrancos
-  const OCB = !!(vals('t').has('b')), LVs = vals('lv'), inc = $('incSin').checked, sinComb = $('sinComb').checked;
+  const OCB = !!(vals('t').has('b')), LVs = vals('lv'), inc = $('incSin').checked, sinComb = $('sinComb').checked || $('conComb').checked;
   const bf = ['vmax', 'amax', 'ret', 'apx', 'dsc'].map(k => num($(k).value)), okMax = (v, m) => m == null || (v == null ? inc : v <= m), okRet = (v, m) => m == null || (v == null ? inc : m === 0 ? v === 0 : v < m);
   const okR = rapOk(), pasaB = y => okR(y.rm) && LVs.has(y.lv || '?') && okMax(y.V, bf[0]) && okMax(y.A, bf[1]) && okRet(y.tr, bf[2]) && okMax(y.ta, bf[3]) && okMax(y.td, bf[4]) && !(sinComb && !inc);
   if (OCB && !YCARGA.b && ocCerca()) cargaY('b').then(ok => { if (ok) aplicar(); });
@@ -1163,7 +1164,7 @@ const euAgua = () => (vals('cap').has('a') && vals('xk').has('f')) || (vals('cap
 function euFiltro() {
   const T = vals('t'), PT = vals('pt'), PG = vals('pg'), RE = vals('re'), CAP = vals('cap'), XKs = vals('xk'), XG = vals('xg'), CY = vals('cy'), YG = vals('ym'), Ks = vals('k'), LVs = vals('lv');
   const inc = $('incSin').checked, bSin = ['vmax', 'amax', 'ret', 'apx', 'dsc'].every(k => num($(k).value) == null) || inc;   // sin datos de tiempos: solo si se incluyen los «sin dato»
-  const bOk = T.has('b') && LVs.has('?') && bSin && !($('sinComb').checked && !inc) && !$('rSin').checked;   // v2.26: los de OSM no traen rápel
+  const bOk = T.has('b') && LVs.has('?') && bSin && !(($('sinComb').checked || $('conComb').checked) && !inc) && !$('rSin').checked;   // v2.26: los de OSM no traen rápel
   const cls = c => { const t = c[0], x = c.slice(1);
     switch (t) {
       case 'b': return bOk; case 'c': return T.has('c') && !$('soloTopo').checked && !(x === 'n' && $('soloDep').checked);   // v2.22
@@ -1174,7 +1175,7 @@ function euFiltro() {
       case 'h': return CAP.has('h') && XKs.has('h') && XG.has(x);   // v1.95: duchas (mismas casillas que las de España)
       case 'e': return CY.has('m') && YG.has('e'); } return false; };
   const cv = cvFiltro();   // v2.34: filtros de cuevas (fila a fila, al acercar)
-  const sig = [...T, '|', ...PT, ...PG, ...RE, ...CAP, ...XKs, ...XG, ...CY, ...YG, ...Ks, ...LVs, inc, bSin, $('soloTopo').checked, $('sinComb').checked, $('soloDep').checked, $('rSin').checked, cv.sig].join(',');   // v2.26 / v2.34
+  const sig = [...T, '|', ...PT, ...PG, ...RE, ...CAP, ...XKs, ...XG, ...CY, ...YG, ...Ks, ...LVs, inc, bSin, $('soloTopo').checked, $('sinComb').checked, $('conComb').checked, $('soloDep').checked, $('rSin').checked, cv.sig].join(',');   // v2.26 / v2.34
   return {cls, sig, cv};
 }
 const euClase = f => { const t = f[2]; if (t === 'c' && euND(f)) return 'cn';   // v2.22: cueva sin interés deportivo conocido
@@ -1309,7 +1310,7 @@ function aplicar() {
   selGuarda();   // E-114 v1.88
   const T = vals('t'), LVs = vals('lv'), Ks = vals('k'), PT = vals('pt'), PG = vals('pg'), q = $('q').value.trim().toLowerCase();
   const vmax = num($('vmax').value), amax = num($('amax').value), ret = num($('ret').value), apx = num($('apx').value), dsc = num($('dsc').value), okR = rapOk(), CVF = cvFiltro();
-  const sinComb = $('sinComb').checked, inc = $('incSin').checked, CC = $('cc').value, PR = $('pr').value;
+  const sinComb = $('sinComb').checked, conComb = $('conComb').checked, inc = $('incSin').checked, CC = $('cc').value, PR = $('pr').value;
   const okMax = (v, m) => m == null || (v == null ? inc : v <= m);
   const okRet = (v, m) => m == null || (v == null ? inc : m === 0 ? v === 0 : v < m);
   radSync(); const on = [], cerca = [], R = num($('rad').value);
@@ -1317,7 +1318,8 @@ function aplicar() {
     if (!T.has(p.t)) return;
     if (GS && !geoOk(p.g)) return;   // E-114 v1.79: país / región / municipio
     if (p.t === 'b') { if (!LVs.has(p.lv || '?') || !okR(p.rm)) return; if (!okMax(p.V, vmax) || !okMax(p.A, amax) || !okRet(p.tr, ret) || !okMax(p.ta, apx) || !okMax(p.td, dsc)) return;
-      if (sinComb && (p.comb ? p.comb.startsWith('s') : !inc)) return; }
+      if (sinComb && (p.comb ? p.comb.startsWith('s') : !inc)) return;
+      if (conComb && (p.comb ? !p.comb.startsWith('s') : !inc)) return; }   // v2.74 (Rafael 11:44): también «Con combinación»
     if (p.t === 'f' && !Ks.has(p.K)) return;
     if (p.t === 'p' && (!PT.has(p.pt) || !PG.has(p.pg))) return;
     if (p.t === 'r' && !vals('re').has(p.ek)) return;
@@ -1440,6 +1442,7 @@ map.getContainer().addEventListener('click', ev => { if (!pick) return;
 $('btnCenX').onclick = () => { CEN = null; if (cenMk) cenMk.remove(); cenMk = null; $('btnCenX').hidden = true; $('alrVer').hidden = true; ALR_PEND = false; $('cenTxt').textContent = '(sin centro: pulsa «Alrededor de mí» o elige un punto)'; aplicar(); };
 $('side').addEventListener('input', aplicar);
 $('side').addEventListener('change', aplicar);
+['sinComb', 'conComb'].forEach((id, i, a) => $(id).addEventListener('change', () => { if ($(id).checked) $(a[1 - i]).checked = false; }, true));   // v2.74: una u otra
 $('side').addEventListener('change', ev => { const el = ev.target; if (!el || el.tagName !== 'INPUT' && el.tagName !== 'SELECT') return;   // v2.19: qué filtros se tocan (una vez por visita)
   const k = el.id || ((el.className || 'f').split(' ')[0] + '-' + el.value); gcEv('filtro/' + k + (el.type === 'checkbox' ? (el.checked ? '-on' : '-off') : ''), 'Filtro', true); });
 map.on('moveend', () => { if (map.getZoom() < 7) return; const c = map.getCenter();   // v2.19: zona mirada en celdas de 5° (no la posición de nadie)
@@ -1777,7 +1780,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v2.73';
+const APP_V = 'v2.74';
 // v2.69 (Rafael 2026-12-08 10:59): botón «🔄 Actualizar» en la cabecera cuando la web está INSTALADA (app): busca la versión nueva,
 // borra la copia guardada de la web (no los datos ni lo tuyo) y recarga. Si no hay nada nuevo, recarga igual.
 try { const inst = (matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true || /[?&]pruebas\b/.test(location.search) || localStorage.getItem('e114-pruebas');
@@ -1951,7 +1954,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v2.73', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v2.74', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
@@ -2195,10 +2198,21 @@ $('fichaSh').onclick = () => {
   comparte(d.n + ' — en CanterMaps', txt, d.url);
 };
 let ENLACE_HECHO = false;
+// v2.74 (Rafael 2026-12-08 11:42): al pulsar GPS el móvil abre el navegador y, al volver, a veces recarga la web y se pierde
+// el sitio. Se apunta qué ficha estaba abierta y, si la web vuelve a abrirse en menos de 3 h, se reabre esa ficha.
+const VUELTA_K = 'e114-vuelta';
+document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href*="maps/dir"]'); if (!a) return; const c = map.getCenter();
+  try { localStorage.setItem(VUELTA_K, JSON.stringify({t: Date.now(), id: FICHA && FICHA.id || null, ll: FICHA_LL || null, la: c.lat, lo: c.lng, z: map.getZoom()})); } catch (er) {} }, true);
+function vuelveDeGps() { let v = null; try { v = JSON.parse(localStorage.getItem(VUELTA_K) || 'null'); localStorage.removeItem(VUELTA_K); } catch (e) {}
+  if (!v || !(Date.now() - v.t < 3 * 3600e3)) return;
+  const p = v.id ? P.find(x => x.id === v.id) : null;
+  if (p) { fichaDe(p); setTimeout(() => { map.invalidateSize(); map.setView([p.la, p.lo], Math.max(v.z || 0, 13)); }, 120); }
+  else if (v.ll) { try { abreLL(v.ll, ''); } catch (e) {} map.setView(v.ll, Math.max(v.z || 0, 13)); }
+  else if (isFinite(v.la)) map.setView([v.la, v.lo], v.z || 13); }
 function abreDesdeEnlace() {
   if (ENLACE_HECHO) return; ENLACE_HECHO = true;
   const q = new URLSearchParams(location.search), id = q.get('id'), ll = q.get('ll');
-  if (!id && !ll) return;
+  if (!id && !ll) { vuelveDeGps(); return; }
   try { const q2 = new URLSearchParams(location.search); ['id', 'll', 'k'].forEach(x => q2.delete(x));   // v2.25: el enlace se usa UNA vez;
     const s = q2.toString(); history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + location.hash); } catch (e) {}   // al recargar, mapa normal
   if ($('app').classList.contains('m-filtros')) ponModo('normal', false);
