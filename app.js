@@ -678,7 +678,8 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   const nom = p ? p.n : (($('fichaC0').querySelector('b') || {}).textContent || '').slice(0, 120);
   const c = valColaLee(); c.push({v: 1, app: APP_V, fecha: new Date().toISOString(), disp: dispositivo(), tipo: 'validacion', items: [{id, k: p ? 'P' + p.t : 'X', n: nom, la: +ll[0], lo: +ll[1], visto: valDia(Date.now()), est: 'nota', nota}]});
   try { localStorage.setItem(VAL_COLA, JSON.stringify(c.slice(-20))); } catch (er) {}
-  valManda(); cafeTrasAporte(); gcEv('nota/' + nota, 'Nota ' + nota); aviso(navigator.onLine ? `⭐ Gracias: tu nota (${nota} de 5) se ha enviado.` : '📴 Sin conexión: tu nota se enviará sola al volver la cobertura.', 2500); }, true);
+  cafeTrasAporte(); gcEv('nota/' + nota, 'Nota ' + nota);   // v3.24: «enviada» solo si salió
+  valManda().then(ok => aviso(ok ? `⭐ Gracias: tu nota (${nota} de 5) se ha enviado.` : navigator.onLine ? '⚠️ No se ha podido enviar tu nota ahora. Queda guardada y se enviará sola más tarde.' : '📴 Sin conexión: tu nota se enviará sola al volver la cobertura.', 3500)); }, true);
 function abreFicha(html, ll, p) {   // E-056 v1.93: botón del buzón al final de cada ficha
   const fuente = document.createElement('template'); fuente.innerHTML = html;
   fuente.content.querySelectorAll('a[href]').forEach(a => {
@@ -1963,7 +1964,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.23';
+const APP_V = 'v3.24';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
@@ -2795,11 +2796,12 @@ function valPendientes() {
   return Object.entries(V).filter(([id, v]) => !N.has(id) && toca(v)).sort((a, b) => cu(b[1]) - cu(a[1])).slice(0, VAL_MAX);
 }
 function valColaLee() { try { return JSON.parse(localStorage.getItem(VAL_COLA) || '[]') || []; } catch (e) { return []; } }
-async function valManda() {
-  let c = valColaLee(); if (!c.length || !navigator.onLine) return;
+async function valManda() {   // v3.24: devuelve true si salió todo; lo que falla se queda en la cola y se reintenta solo
+  let c = valColaLee(); if (!c.length) return true; if (!navigator.onLine) return false;
   const quedan = [];
   for (const x of c) { try { await fetch(FORM_URL, {method: 'POST', mode: 'no-cors', body: new URLSearchParams({[FORM_CAMPO]: JSON.stringify(x)})}); } catch (e) { quedan.push(x); } }
   try { localStorage.setItem(VAL_COLA, JSON.stringify(quedan)); } catch (e) {}
+  return !quedan.length;
 }
 addEventListener('online', valManda);
 function valAbre(L) {
@@ -2839,15 +2841,19 @@ function valEnvia() {
   if (items.length) {
     const c = valColaLee(); c.push({v: 1, app: APP_V, fecha: new Date().toISOString(), disp: dispositivo(), tipo: 'validacion', items});
     try { localStorage.setItem(VAL_COLA, JSON.stringify(c.slice(-20))); } catch (e) {}
-    valManda(); cafeTrasAporte(); aviso(navigator.onLine ? '✅ ¡Gracias! Tu respuesta ayuda a mantener el mapa al día.' : '📴 Sin conexión: se enviará sola al volver la cobertura.', 3500);
+    cafeTrasAporte();
+    // v3.24 (informe Dot): solo «Gracias» si el envío salió; si falla, se dice y queda guardado para reintentarlo solo
+    valManda().then(ok => aviso(ok ? '✅ ¡Gracias! Tu respuesta ayuda a mantener el mapa al día.' : navigator.onLine ? '⚠️ No se ha podido enviar ahora. Queda guardada en tu móvil y se enviará sola más tarde.' : '📴 Sin conexión: queda guardada y se enviará sola al volver la cobertura.', 4500));
   }
   valCierra();
 }
 if ($('validD')) {
-  $('validOk').onclick = valEnvia; $('validX').onclick = valEnvia; $('validNo').onclick = valEnvia;   // v2.39: cerrar GUARDA lo contestado
+  // v3.24 (Rafael 2026-12-08 18:09, informe Dot): SOLO «Enviar» envía. La ✕, «Ahora no», tocar fuera o Escape cierran SIN enviar
+  // (lo no enviado se puede volver a preguntar otro día). Antes (v2.39) cerrar también enviaba lo contestado.
+  $('validOk').onclick = valEnvia; $('validX').onclick = valCierra; $('validNo').onclick = valCierra;
   $('validL').addEventListener('click', vqClick);   // v2.39: burbuja de preguntas
-  $('validD').addEventListener('click', e => { if (e.target === $('validD')) valEnvia(); });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && !$('validD').hidden) valEnvia(); });
+  $('validD').addEventListener('click', e => { if (e.target === $('validD')) valCierra(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !$('validD').hidden) valCierra(); });
   setTimeout(valManda, 5000);
   let intentos = 0;
   const valMira0 = () => {
