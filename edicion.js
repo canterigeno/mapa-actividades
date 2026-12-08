@@ -97,12 +97,15 @@ function ponUbic(la, lo, prec, desdeMini) {
 // con nombre; los demás en gris), para que nadie proponga uno que ya está. Tocar uno dice qué es (no mueve tu chincheta).
 function miniYa() { if (!EDMINI || !EDMINI._ya || !ED) return; const g = EDMINI._ya; g.clearLayers(); const b = EDMINI.getBounds().pad(.2), capa = ED.capa;
   const tP = Object.keys(CAPA_P).find(k => CAPA_P[k] === capa), tX = Object.keys(CAPA_X).find(k => CAPA_X[k] === capa); let n = 0;
-  const pon = (la, lo, nom, mismo) => { if (la == null || !b.contains([la, lo]) || n > 300) return; n++;
-    L.circleMarker([la, lo], {radius: mismo ? 9 : 6, color: '#fff', weight: 2, fillColor: mismo ? '#e65100' : '#757575', fillOpacity: .95, bubblingMouseEvents: false})
-      .bindTooltip(esc(nom || 'sin nombre'), {permanent: mismo && EDMINI.getZoom() >= 15, direction: 'right', offset: [8, 0], className: 'ttYa'}).addTo(g); };
-  for (const p of P) pon(p.la, p.lo, p.n, p.t === tP);
-  for (const x of X) pon(x.la, x.lo, x.n, x.k === tX);
-  for (const mk of window.NUEVOS_MK || []) { if (!mk._x) continue; const q = mk.getLatLng(); pon(q.lat, q.lng, mk._x.n || (mk._mio ? 'Tu propuesta' : 'Propuesta'), mk._capa === capa); } }
+  // v2.94 (Rafael 12:45): con los MISMOS iconos que el mapa grande (no puntos de colores)
+  const pon = (la, lo, nom, mismo, ico) => { if (la == null || !b.contains([la, lo]) || n > 300) return; n++;
+    const m = ico ? L.marker([la, lo], {icon: ico, bubblingMouseEvents: false, keyboard: false, zIndexOffset: mismo ? 500 : 0})
+      : L.circleMarker([la, lo], {radius: mismo ? 9 : 6, color: '#fff', weight: 2, fillColor: mismo ? '#e65100' : '#757575', fillOpacity: .95, bubblingMouseEvents: false});
+    m.bindTooltip(esc(nom || 'sin nombre'), {permanent: mismo && EDMINI.getZoom() >= 15, direction: 'right', offset: ico ? [12, 0] : [8, 0], className: 'ttYa'}).addTo(g); };
+  const icoDe = (mk) => { try { return mk && mk.options && mk.options.icon; } catch (er) { return null; } };
+  P.forEach((p, i) => pon(p.la, p.lo, p.n, p.t === tP, icoDe(typeof MK !== 'undefined' && MK[i])));
+  for (const x of X) { let ic = null; try { ic = x.k === 'h' ? icoDu(x) : icoX(x.k); } catch (er) {} pon(x.la, x.lo, x.n, x.k === tX, ic); }
+  for (const mk of window.NUEVOS_MK || []) { if (!mk._x) continue; const q = mk.getLatLng(); pon(q.lat, q.lng, mk._x.n || (mk._mio ? 'Tu propuesta' : 'Propuesta'), mk._capa === capa, icoDe(mk)); } }
 // v2.48h (Rafael 22:57): el punto se ve y se arrastra en un MAPA PEQUEÑO dentro del formulario (el grande queda tapado detrás).
 let EDMINI = null, EDMK = null;
 function miniUbic(prec) { const d = $('edMini'); if (!d || !UB) return; d.hidden = false;
@@ -208,7 +211,8 @@ function muestraPrevia(prop, fo) { quitaPrevia();
     L.tileLayer(TILE, {maxZoom: 19}).addTo(EDPREV); L.marker(ll, {icon: ICO_ED, interactive: false}).addTo(EDPREV);
     // v2.92 (Rafael 12:41): los sitios parecidos de la lista salen también en el mapa de la burbuja, en naranja y con su nombre
     if (dups.length) { const bb = L.latLngBounds([ll]); dups.forEach((o, i) => { const q = o.p || o.x; if (q.la == null) return; bb.extend([q.la, q.lo]);
-        L.circleMarker([q.la, q.lo], {radius: 10, color: '#fff', weight: 3, fillColor: '#e65100', fillOpacity: 1}).bindTooltip(`${i + 1}. ${esc(q.n || 'sin nombre')} (${Math.round(o.d)} m)`, {permanent: true, direction: 'right', offset: [10, 0]}).addTo(EDPREV); });
+        let ic = null; try { ic = o.p ? (MK[P.indexOf(o.p)] || {options: {}}).options.icon : (o.x.k === 'h' ? icoDu(o.x) : icoX(o.x.k)); } catch (er) {}
+        (ic ? L.marker([q.la, q.lo], {icon: ic, interactive: false}) : L.circleMarker([q.la, q.lo], {radius: 10, color: '#fff', weight: 3, fillColor: '#e65100', fillOpacity: 1})).bindTooltip(`${i + 1}. ${esc(q.n || 'sin nombre')} (${Math.round(o.d)} m)`, {permanent: true, direction: 'right', offset: [10, 0]}).addTo(EDPREV); });
       EDPREV.invalidateSize(); EDPREV.fitBounds(bb.pad(.4), {maxZoom: 19}); }
     EDPREV.invalidateSize(); } catch (e) {} }, 60); }
 let MANDANDO = false;
