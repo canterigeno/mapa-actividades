@@ -46,3 +46,9 @@ jobs:
           git config user.name "verificador-cantermaps"; git config user.email "verificador@cantermaps.com"
           git add -A estado informe; git commit -qm "Verificador $(date -u +%F)" || exit 0
           git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} nueva:verificador-estado
+      - name: Avisos de la fuente para la web de pruebas (v3.13, Rafael 2026-12-08)
+        run: |
+          python3 verificador/avisos.py est/informe/incidencias.csv avisos-fuente.json
+          git config user.name "verificador-cantermaps"; git config user.email "verificador@cantermaps.com"
+          git add avisos-fuente.json; git commit -qm "Avisos de la fuente $(date -u +%F) (verificador)" || exit 0
+          git pull -q --rebase origin main && git push -q origin HEAD:main

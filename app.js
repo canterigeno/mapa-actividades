@@ -680,7 +680,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   try { localStorage.setItem(VAL_COLA, JSON.stringify(c.slice(-20))); } catch (er) {}
   valManda(); cafeTrasAporte(); gcEv('nota/' + nota, 'Nota ' + nota); aviso(navigator.onLine ? `⭐ Gracias: tu nota (${nota} de 5) se ha enviado.` : '📴 Sin conexión: tu nota se enviará sola al volver la cobertura.', 2500); }, true);
 function abreFicha(html, ll, p) {   // E-056 v1.93: botón del buzón al final de cada ficha
-  $('fichaC0').innerHTML = html + (p && ATF[p.t] ? atFicha(p, p.t) : '') + notaHtml(ll, p, html) + '<p class="fbuz"><button type="button" id="fichaBuz">✉ Sugerir / informar de un error</button></p>'; $('ficha').hidden = false; $('ficha').scrollTop = 0;
+  $('fichaC0').innerHTML = avisoFuente(html, p) + html + (p && ATF[p.t] ? atFicha(p, p.t) : '') + notaHtml(ll, p, html) + '<p class="fbuz"><button type="button" id="fichaBuz">✉ Sugerir / informar de un error</button></p>'; $('ficha').hidden = false; $('ficha').scrollTop = 0;
   FICHA_LL = ll; if (p !== FICHA) pkSel.remove(); FICHA = p; FICHA_X = null;   // p: la actividad (también al abrir uno de sus parkings) o null (agua/servicios)
   selMk.setLatLng(ll); if (!map.hasLayer(selMk)) selMk.addTo(map);
   pintaParkings(VIS);
@@ -1883,7 +1883,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.12';
+const APP_V = 'v3.13';
 // v2.69 (Rafael 2026-12-08 10:59): botón «🔄 Actualizar» en la cabecera cuando la web está INSTALADA (app): busca la versión nueva,
 // borra la copia guardada de la web (no los datos ni lo tuyo) y recarga. Si no hay nada nuevo, recarga igual.
 try { const inst = (matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true || /[?&]pruebas\b/.test(location.search) || localStorage.getItem('e114-pruebas');
@@ -2057,7 +2057,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v3.12', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v3.13', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
@@ -3093,3 +3093,19 @@ function alpPasa(y) { const A = vals('act'); if (y.ak == null) y.ak = ACT_RE_H.t
 const ANSIA = {a: 'el alpinismo', c: 'las crestas', h: 'el hielo', s: 'la escalada', r: 'las raquetas', e: 'el esquí de travesía'};
 document.querySelectorAll('.act').forEach(e => e.addEventListener('change', () => { if (e.checked && ANSIA[e.value])
   aviso('🐣 Paciencia, que esta actividad aún está en pañales: faltan puntos y detalles. Estamos en ello.', 5000); }));   // v3.11: frase elegida por Rafael
+
+// ---------- E-114 v3.13 (Rafael 2026-12-08): AVISOS DE LA FUENTE EN LA FICHA — NUNCA SE OCULTA NADA ----------
+// El verificador semanal (verificador/avisos.py) deja en avisos-fuente.json lo que OpenStreetMap marca de cada sitio (acceso privado,
+// prohibido, cerrado, en desuso o abandonado, borrado). La ficha lo dice arriba, con la fecha de la revisión; el sitio sigue en el mapa.
+// Lo que confirmen o corrijan los usuarios sale en la misma ficha («¿Fuiste?», estrellas y ediciones aprobadas).
+let AVF = null;
+fetch('avisos-fuente.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(j => { AVF = j; }).catch(() => {});
+function avisoFuente(html, p) {
+  if (!AVF || !AVF.avisos) return ''; const A = AVF.avisos, ks = new Set();
+  if (p && p.id) ks.add(p.id);
+  String(html || '').replace(/openstreetmap\.org\/(node|way|relation)\/(\d+)/g, (m, t, n) => { ks.add(t[0] + n); return m; });
+  const t = [...new Set([...ks].map(k => A[k]).filter(Boolean))].join(', '); if (!t) return '';
+  const f = String(AVF.fecha || '').split('-').reverse().join('-');
+  return '<div class="avf">⚠️ <b>Según OpenStreetMap: ' + esc(t) + '.</b> <small>(revisado el ' + esc(f) + '; lo editan voluntarios y puede no estar al día). Si has estado, cuéntanos cómo está con «¿Fuiste?» o «✏️ Editar ficha».</small></div>';
+}
+(function () { const st = document.createElement('style'); st.textContent = '.avf{margin:0 0 8px;padding:8px 10px;border:2px solid #e65100;border-radius:10px;background:#fff3e0;color:#5d2e00;font-size:14px}.avf small{display:block;margin-top:3px}@media (prefers-color-scheme:dark){.avf{background:#3a2410;color:#ffcc80}}'; document.head.appendChild(st); })();
