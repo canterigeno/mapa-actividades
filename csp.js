@@ -6,6 +6,7 @@ try { if (location.hostname === 'canterigeno.github.io' && location.pathname.ind
   location.replace('https://cantermaps.com' + (location.pathname.slice('/mapa-actividades'.length) || '/') + location.search + location.hash); } catch (e) {}
 try { if (location.hostname === 'canterigeno.github.io') document.addEventListener('DOMContentLoaded', () => { const b = document.createElement('div');
   b.textContent = '🧪 WEB DE PRUEBAS — no es la publicada (cantermaps.com)'; b.setAttribute('role', 'status');
+  addEventListener('load', () => { try { if (typeof APP_V !== 'undefined') b.textContent = '🧪 WEB DE PRUEBAS ' + APP_V + ' — no es la publicada (cantermaps.com)'; } catch (e) {} });   // v2.95 (Rafael 12:48): con el número de versión
   Object.assign(b.style, {position: 'fixed', left: '0', right: '0', bottom: '0', zIndex: '3000', background: '#6a1b9a', color: '#fff', font: '700 12px system-ui,sans-serif', textAlign: 'center', padding: '3px', pointerEvents: 'none', opacity: '.92'});
   document.body.appendChild(b); }); } catch (e) {}
 // CanterMaps v2.21 (2026-12-05): con Cloudflare delante, su detección de bots llega como script EN LÍNEA al final del HTML y la CSP lo
