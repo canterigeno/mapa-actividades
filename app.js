@@ -1083,6 +1083,7 @@ function aplicarY(CC, PR, q, R, cerca) {
   if ((YS.size || OCB) && Y.length) Y.forEach((y, j) => {
     if (y.y === 'b') { if (!OCB || !pasaB(y)) return; } else if (!YS.has(y.y === 'n' ? 'm' : y.y)) return;   // v1.86: n va con «⛰ Montaña»
     if ((y.y === 'm' || y.y === 'n') && ![...y.gg].some(g => YG.has(g))) return;
+    if ((y.y === 'm' || y.y === 'n') && ![...y.gg].some(g => g !== 'a' && YG.has(g)) && !alpPasa(y)) return;   // v3.10: alpinismo / crestas / hielo por separado
     if (y.y === 'r' && sinDup && y.dup) return;
     if (y.y === 'z' && y.oc && !zSin) return;   // v1.84: zonas de escalada sin datos, ocultas por defecto
     if (GS && !geoOk(y.g)) return;   // E-114 v1.79
@@ -1882,7 +1883,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.09';
+const APP_V = 'v3.10';
 // v2.69 (Rafael 2026-12-08 10:59): botón «🔄 Actualizar» en la cabecera cuando la web está INSTALADA (app): busca la versión nueva,
 // borra la copia guardada de la web (no los datos ni lo tuyo) y recarga. Si no hay nada nuevo, recarga igual.
 try { const inst = (matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true || /[?&]pruebas\b/.test(location.search) || localStorage.getItem('e114-pruebas');
@@ -2056,7 +2057,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v3.09', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v3.10', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
@@ -2360,7 +2361,7 @@ async function abreLL(c, k) {
 function m_k(y) { return yKind(y, vals('ym')); }
 function actSync() {
   const A = vals('act');
-  document.querySelectorAll('#yInt .ym').forEach(e => { e.checked = A.has(e.value); });
+  document.querySelectorAll('#yInt .ym').forEach(e => { e.checked = e.value === 'a' ? (A.has('a') || A.has('c') || A.has('h')) : A.has(e.value); });   // v3.10: crestas y hielo aparte
   [['z', A.has('s')], ['m', A.size > 0]].forEach(([v, on]) => { const e = document.querySelector('#yInt .cy[value=' + v + ']'); if (e && e.checked !== on) { e.checked = on; e.dispatchEvent(new Event('change')); } });
 }
 document.querySelectorAll('.act').forEach(e => e.addEventListener('change', actSync));
@@ -2371,6 +2372,7 @@ if ($('leyIco')) $('leyIco').innerHTML = [['s', 'escalada (mosquetón)'], ['e', 
   .map(([k, t]) => '<span style="white-space:nowrap">' + actSvg(k, '#2f6fd0', 16) + ' ' + t + '</span>').join(' · ');
 function selMigra(c) {   // selección guardada por la v1.88 (casillas internas) → casillas de actividad
   if (c && '#rmax' in c && !('#rhasta' in c)) { c['#rhasta'] = c['#rmax'] || ''; delete c['#rmax']; }   // v2.32: «Rápel máx. hasta» de la v2.26 → «hasta»
+  if (c && 'act:a' in c && !('act:c' in c)) { c['act:c'] = c['act:a']; c['act:h'] = c['act:a']; }   // v3.10
   if (!c || 'act:s' in c || !('cy:m' in c || 'cy:z' in c)) return;
   const m = !!c['cy:m']; c['act:s'] = c['cy:z'] || (m && c['ym:s'] !== 0) ? 1 : 0;
   ['e', 'r', 'a'].forEach(g => { c['act:' + g] = m && c['ym:' + g] !== 0 ? 1 : 0; });
@@ -3080,3 +3082,11 @@ function satBtn(m, fondo) {   // fondo(): capa actual de ese mapa; se sustituye 
     if (z >= 8 && v.intersects(B.ch)) ac.addAttribution(SAT_CH); if (z >= 8 && v.intersects(B.at)) ac.addAttribution(SAT_AT); };
   map.eachLayer(l => { if (l.getAttribution && /s2maps|IGN France|PNOA/.test(l.getAttribution() || '')) ac.removeAttribution(l.getAttribution()); });
   map.on('moveend zoomend layeradd', () => setTimeout(fija, 0)); fija(); })();
+
+// ---------- E-114 v3.10 (Rafael 2026-12-08): ALPINISMO, CRESTAS Y HIELO POR SEPARADO + «NO SEAS ANSIOSO» ----------
+// Las rutas de alpinismo se reparten con la misma regla que ya decide su icono (yKind): hielo/mixto por el grado, crestas por el nombre.
+// Actividades todavía por rellenar: al marcarlas sale un aviso con guasa (Rafael: «No seas ansioso, esto todavía está por desarrollar y rellenar»).
+function alpPasa(y) { const A = vals('act'); if (y.ak == null) y.ak = ACT_RE_H.test(y.gr || '') ? 'h' : ACT_RE_C.test(y.n || '') ? 'c' : 'a'; return A.has(y.ak); }
+const ANSIA = {a: 'el alpinismo', c: 'las crestas', h: 'el hielo', s: 'la escalada', r: 'las raquetas', e: 'el esquí de travesía'};
+document.querySelectorAll('.act').forEach(e => e.addEventListener('change', () => { if (e.checked && ANSIA[e.value])
+  aviso('🐣 ¡No seas ansioso! ' + ANSIA[e.value][0].toUpperCase() + ANSIA[e.value].slice(1) + ' todavía está por desarrollar y rellenar. Lo que ves es un adelanto.', 5000); }));
