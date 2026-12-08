@@ -14,7 +14,13 @@ if (!SRV_URL) return;
 const KEY = 'cm-ediciones-v1', CAPA_P = {b: 'barranco', f: 'ferrata', c: 'cueva', p: 'pernocta', r: 'refugio'}, CAPA_X = {a: 'agua', v: 'vaciado', h: 'ducha'};
 const DUP_M = {pernocta: 150, agua: 150, vaciado: 150, ducha: 150};
 // v2.47: icono explícito (el de Leaflet por defecto pedía vendor/images/marker-icon-2x.png y marker-shadow.png, que no existen: icono roto)
-const ICO_ED = L.icon({iconUrl: 'vendor/marker-icon.png', iconRetinaUrl: 'vendor/marker-icon.png', iconSize: [25, 41], iconAnchor: [12, 41], popupAnchor: [1, -34], tooltipAnchor: [16, -28]});
+// v2.91 (Rafael 2026-12-08 12:38): chincheta azul como la de antes, algo más grande, con «MUÉVEME» dentro (el punto se puede arrastrar)
+const MUEVE_T = {es: 'MUÉVEME', en: 'MOVE ME', fr: 'BOUGE-MOI', de: 'SCHIEB MICH', it: 'SPOSTAMI', pt: 'MOVE-ME', ca: 'MOU-ME', eu: 'MUGI', gl: 'MÓVEME', nl: 'SLEEP MIJ',
+  pl: 'PRZESUŃ', cs: 'POSUŇ MĚ', sk: 'POSUŇ MA', sl: 'PREMAKNI', hr: 'POMAKNI', hu: 'MOZGASS', ro: 'MUTĂ-MĂ', bg: 'ПРЕМЕСТИ', el: 'ΜΕΤΑΚΙΝΗΣΕ', sv: 'FLYTTA', da: 'FLYT MIG',
+  no: 'FLYTT MEG', fi: 'SIIRRÄ', et: 'LIIGUTA', lv: 'PĀRVIETO', lt: 'PERKELK', uk: 'ПЕРЕМІСТИ', ru: 'ДВИГАЙ', tr: 'TAŞI', ar: 'حرّكني', 'zh-CN': '移动我', ja: '動かして', ko: '옮겨줘'};
+const MUEVE = (() => { let l = 'es'; try { l = (typeof idiomaActual === 'function' && idiomaActual()) || 'es'; } catch (e) {} return MUEVE_T[l] || MUEVE_T[String(l).split('-')[0]] || MUEVE_T.en; })();   // v2.92: en el idioma elegido
+const MUEVE_FS = Math.max(6, Math.min(10, 34 / (0.74 * [...MUEVE].length)));
+const ICO_ED = L.divIcon({className: 'icoMueve', html: `<svg translate="no" class="notranslate" xmlns="http://www.w3.org/2000/svg" width="56" height="74" viewBox="0 0 56 74"><path d="M28 72 C22 58 3 44 3 27 A25 25 0 0 1 53 27 C53 44 34 58 28 72 Z" fill="#2a81cb" stroke="#1a5c94" stroke-width="2.5"/><circle cx="28" cy="27" r="21" fill="#fff"/><text x="28" y="${27 + MUEVE_FS * .36}" text-anchor="middle" font-family="Arial,sans-serif" font-size="${MUEVE_FS.toFixed(1)}" font-weight="700" fill="#1a5c94">${MUEVE}</text></svg>`, iconSize: [56, 74], iconAnchor: [28, 72], popupAnchor: [0, -66], tooltipAnchor: [24, -50]});
 const NOM_OPC = new Set(['pernocta', 'agua', 'vaciado', 'ducha']);   // v2.47 (Rafael 15:05): nombre opcional al añadir   // el resto (actividades) 300 m
 let ESQ = null, MIAS = [], APROB = [], ED = null;
 try { MIAS = JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch (e) { MIAS = []; }
@@ -180,7 +186,7 @@ function muestraPrevia(prop, fo) { quitaPrevia();
   d.innerHTML = `<div class="edf"><h3>👀 Revisa antes de enviar</h3>${ll ? '<div id="edPrevMap"></div>' : ''}
     <p><b>${esc(prop.campos.nombre || prop.nombre_actual || cap)}</b> <small>${esc(cap)}${prop.tipo === 'nuevo' ? ' · sitio nuevo' : ' · corrección'}</small></p>
     <table>${filasCampos(prop.capa, prop.campos)}</table>${fo ? '<p>📷 Con foto</p>' : ''}
-    ${dups.length ? `<div class="eddup"><b>⚠️ ¿Es alguno de estos sitios que ya están en el mapa?</b>${dups.map((o, i) => `<button type="button" data-pdup="${i}">${esc((o.p || o.x).n || 'sin nombre')} <small>(a ${Math.round(o.d)} m)</small></button>`).join('')}<small>Si es uno de ellos, tócalo para añadir tu información a ese sitio. Si no, pulsa «No, es otro: enviar».</small></div>` : ''}
+    ${dups.length ? `<div class="eddup"><b>⚠️ ¿Es alguno de estos sitios que ya están en el mapa?</b>${dups.map((o, i) => `<button type="button" data-pdup="${i}">${i + 1}. ${esc((o.p || o.x).n || 'sin nombre')} <small>(a ${Math.round(o.d)} m)</small></button>`).join('')}<small>Si es uno de ellos, tócalo para añadir tu información a ese sitio. Si no, pulsa «No, es otro: enviar».</small></div>` : ''}
     <div class="edacc"><button type="button" id="edPrevOk" class="edok">${dups.length ? '✅ No, es otro: enviar' : '✅ Enviar'}</button><button type="button" id="edPrevNo">✏️ Cambiar</button></div></div>`;
   $('edD').appendChild(d);
   $('edPrevNo').onclick = () => { quitaPrevia(); };
@@ -188,7 +194,12 @@ function muestraPrevia(prop, fo) { quitaPrevia();
   d.querySelectorAll('[data-pdup]').forEach(b => b.onclick = () => { const o = dups[+b.dataset.pdup]; quitaPrevia(); const capa = prop.capa; cierra(); abre(capa, o.p || null, o.x || null, false); });
   try { d.scrollIntoView({block: 'start'}); d.scrollTop = 0; } catch (e) {}
   if (ll) setTimeout(() => { try { EDPREV = L.map('edPrevMap', {attributionControl: false, zoomControl: true}).setView(ll, 17);
-    L.tileLayer(TILE, {maxZoom: 19}).addTo(EDPREV); L.marker(ll, {icon: ICO_ED, interactive: false}).addTo(EDPREV); EDPREV.invalidateSize(); } catch (e) {} }, 60); }
+    L.tileLayer(TILE, {maxZoom: 19}).addTo(EDPREV); L.marker(ll, {icon: ICO_ED, interactive: false}).addTo(EDPREV);
+    // v2.92 (Rafael 12:41): los sitios parecidos de la lista salen también en el mapa de la burbuja, en naranja y con su nombre
+    if (dups.length) { const bb = L.latLngBounds([ll]); dups.forEach((o, i) => { const q = o.p || o.x; if (q.la == null) return; bb.extend([q.la, q.lo]);
+        L.circleMarker([q.la, q.lo], {radius: 10, color: '#fff', weight: 3, fillColor: '#e65100', fillOpacity: 1}).bindTooltip(`${i + 1}. ${esc(q.n || 'sin nombre')} (${Math.round(o.d)} m)`, {permanent: true, direction: 'right', offset: [10, 0]}).addTo(EDPREV); });
+      EDPREV.invalidateSize(); EDPREV.fitBounds(bb.pad(.4), {maxZoom: 19}); }
+    EDPREV.invalidateSize(); } catch (e) {} }, 60); }
 let MANDANDO = false;
 async function manda() {
   if (MANDANDO || navigator.onLine === false) return; MANDANDO = true;
