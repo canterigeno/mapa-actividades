@@ -1444,6 +1444,10 @@ map.getContainer().addEventListener('click', ev => { if (!pick) return;
 $('btnCenX').onclick = () => { CEN = null; if (cenMk) cenMk.remove(); cenMk = null; $('btnCenX').hidden = true; $('alrVer').hidden = true; ALR_PEND = false; $('cenTxt').textContent = '(sin centro: pulsa «Alrededor de mí» o elige un punto)'; aplicar(); };
 $('side').addEventListener('input', aplicar);
 $('side').addEventListener('change', aplicar);
+// v2.80 (Rafael 2026-12-08 12:04): al desplegar un apartado de Filtros (p. ej. «Otros», «Mis propuestas»), la pantalla sube para enseñar
+// lo que se ha abierto (antes solo cambiaba el triangulito y el contenido quedaba fuera de la vista, por debajo).
+document.addEventListener('toggle', e => { const d = e.target; if (!d || d.tagName !== 'DETAILS' || !d.open || !d.closest('#side')) return;
+  setTimeout(() => { try { const r = d.getBoundingClientRect(), H = innerHeight; if (r.bottom > H - 100 || r.top < 0) d.scrollIntoView({block: r.height > H - 140 ? 'start' : 'end', behavior: 'smooth'}); } catch (er) {} }, 80); }, true);
 ['sinComb', 'conComb'].forEach((id, i, a) => $(id).addEventListener('change', () => { if ($(id).checked) $(a[1 - i]).checked = false; }, true));   // v2.74: una u otra
 $('side').addEventListener('change', ev => { const el = ev.target; if (!el || el.tagName !== 'INPUT' && el.tagName !== 'SELECT') return;   // v2.19: qué filtros se tocan (una vez por visita)
   const k = el.id || ((el.className || 'f').split(' ')[0] + '-' + el.value); gcEv('filtro/' + k + (el.type === 'checkbox' ? (el.checked ? '-on' : '-off') : ''), 'Filtro', true); });
@@ -1787,7 +1791,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v2.79';
+const APP_V = 'v2.81';
 // v2.69 (Rafael 2026-12-08 10:59): botón «🔄 Actualizar» en la cabecera cuando la web está INSTALADA (app): busca la versión nueva,
 // borra la copia guardada de la web (no los datos ni lo tuyo) y recarga. Si no hay nada nuevo, recarga igual.
 try { const inst = (matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true || /[?&]pruebas\b/.test(location.search) || localStorage.getItem('e114-pruebas');
@@ -1961,7 +1965,7 @@ function confirma(x, otro) {
 async function envia(x) {
   if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
-  const r = Object.assign({v: 1, app: 'v2.79', fecha: new Date().toISOString(), disp: dispositivo()}, x);
+  const r = Object.assign({v: 1, app: 'v2.81', fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
   PROPS.push(r); guardaProps(); cierraProp();
   await mandaPendientes();
@@ -1987,8 +1991,12 @@ addEventListener('online', mandaPendientes);
 setTimeout(mandaPendientes, 4000);
 
 // --- 5) «Mis propuestas» (registro en este dispositivo) ---
+function misFallos() { try { const l = JSON.parse(localStorage.getItem('e114-mis-fallos') || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
+addEventListener('e114-fallo-enviado', () => { try { pintaMisProps(); } catch (e) {} });
 function pintaMisProps() {
   const el = $('misProps'); if (!el) return;
+  setTimeout(() => { try { const F = misFallos(), u = $('misFallos'); if (!u) return; $('misFallosN').textContent = F.length ? ' (' + F.length + ')' : '';
+    u.innerHTML = F.length ? F.slice().reverse().map(x => `<li>${esc(String(x.f).slice(0, 10))} · 🐞 ${esc(x.t)}${x.id ? ` <small>(${esc(x.id)})</small>` : ''}</li>`).join('') : '<li>Aún no has enviado ninguno.</li>'; } catch (e) {} }, 0);
   const pend = PROPS.filter(x => !x.enviada).length;
   $('misPropsN').textContent = PROPS.length ? ` (${PROPS.length}${pend ? `, ${pend} sin enviar` : ''})` : '';
   el.innerHTML = PROPS.length ? PROPS.slice().reverse().slice(0, 50).map(x => `<li>${esc(String(x.fecha).slice(0, 10))} · ${x.tipo === 'parking' ? '🅿 ' + esc(x.parking) + ' — ' + esc(x.nombre_actividad) : x.tipo === 'buzon' ? '✉ ' + esc((BUZ_TIPOS.find(t => t[0] === x.asunto) || ['', 'Mensaje'])[1]) + ': ' + esc(String(x.mensaje).slice(0, 60)) : '🚐 ' + esc(x.nombre) + (x.correccion_de ? ' (corrección)' : '')}${x.la != null ? ` · <a href="#" data-on="verEn" data-a="${encA(x.la, x.lo)}">ver</a>` : ''} · ${x.enviada ? 'enviada' : '<b>pendiente de envío</b>'}</li>`).join('') : '<li>Aún no has enviado ninguna.</li>';

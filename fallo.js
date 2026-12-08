@@ -77,7 +77,9 @@ async function envia() {
     let img = null; try { img = await captura(); } catch (e) { img = null; }
     const r = await (await fetch(srv(), {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'},
       body: JSON.stringify({a: 'fallo', disp: disp(), abierto_ms: Date.now() - ABIERTO, trampa: $f('fa_web').value || '', texto: txt, correo: mail, datos: datos(), foto: img})})).json();
-    if (r && r.ok) { est.textContent = '✅ ¡Gracias! Aviso enviado.' + (mail ? ' Te contestaremos a tu correo.' : ''); setTimeout(cierra, 1800); }
+    if (r && r.ok) { try { const K = 'e114-mis-fallos', L0 = JSON.parse(localStorage.getItem(K) || '[]'); L0.push({f: new Date().toISOString(), t: txt.slice(0, 140), id: r.id || ''});   // v2.80: «Mis propuestas» enseña también los avisos de fallo enviados
+        localStorage.setItem(K, JSON.stringify(L0.slice(-50))); dispatchEvent(new Event('e114-fallo-enviado')); } catch (e) {}
+      est.textContent = '✅ ¡Gracias! Aviso enviado.' + (mail ? ' Te contestaremos a tu correo.' : ''); setTimeout(cierra, 1800); }
     else est.textContent = ({rapido: 'Espera unos segundos y vuelve a enviarlo.', limite: 'Has enviado muchos avisos hoy; prueba mañana.', grande: 'La captura es demasiado grande.'})[r && r.error] || 'No se ha podido enviar. Prueba más tarde.';
   } catch (e) { est.textContent = '📴 Sin conexión: no se ha podido enviar. Prueba cuando tengas cobertura.'; }
   finally { ENVIANDO = false; const b = $f('fa_si'); if (b) b.disabled = false; }
