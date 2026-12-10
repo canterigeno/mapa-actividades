@@ -1,3 +1,4 @@
+// CanterMaps v3.40 (2026-12-10 13:20, Rafael 13:04): AVISO DE REGULACIÓN DE ESCALADA visible en ficha, marcador (insignia ⛔/⚠) y lista: prohibido todo el año = rojo; por fechas = naranja con las fechas; resoluciones de zona (p. ej. BOJA) = aviso neutro; enlaces a la fuente oficial. Lo que no es escalar (acceso, acampada, equipar) no pone rojo. Datos de escalador también en las escuelas de Camptocamp; roca en castellano.
 // CanterMaps v3.39 (2026-12-10 13:15, aprobado por Rafael 12:44): la FUENTE también se parte: las cuevas ocultas por defecto viven en datos-extra/<PREF>.json (herramientas/recoloca.py, LEEME-DATOS.md); los trozos x/xd van por fichero fuente con desplazamiento g0 y todos llevan el municipio de cada fila (_g), así que la web ya no baja geo/T.json.
 // CanterMaps v3.38 (2026-12-10 13:30, petición de Rafael 12:47): ficha de ESCALADA útil para un escalador — botón «🧗 Web de escaladores» y «📄 Croquis», el portal oficial solo como «Origen del punto», tipo de escalada, roca, orientación, nº de vías, grados, longitud, aproximación, parking y aviso visible de regulación (prohibida / temporal); ver «v3.38».
 // CanterMaps v3.37 (2026-12-10 12:58, PRUEBAS): «🛖 Refugios libres» también enseña los refugios LIBRES de la tabla (aunque «Refugios» esté desmarcado) y oculta los de Refuges.info que coinciden (< 150 m) con un refugio visible de la tabla. Fallo de usuario: Refugio la Cantina y Guarrinza (Selva de Oza) no salían.
@@ -1021,7 +1022,7 @@ function cargaY(k) {
       lm: r[12], web: r[13], wp: r[14], de: r[15], ac: r[16], pr: pv[r[17]][0], cc: pv[r[17]][1], oc: r[18], mo: r[19], vias: r[20] || [],
       wesc: r[21] || '', cq: r[22] || '', og: r[23] || '', reg: r[24] || '', pk: r[25] || null, ap: r[26] || '', ne: r[27] || ''}));   // E-114 v1.84   // v3.38: datos de escalador (web, croquis, origen, regulación, parking, aproximación, nombre de escaladores)
     else if (k === 'k') { C2U = j.unir || {}; j.rows.forEach((r, gi) => nuevos.push({gi, y: 'z', c2c: 1, la: r[0], lo: r[1], osm: r[2], n: r[3], zn: r[4], ma: r[4], nv: r[5], gmin: r[6], gmax: r[7], c: r[8], es: r[9],
-      ro: r[10], ori: r[11], lm: r[12], web: r[13], wp: r[14], de: r[15], ac: r[16], pr: pv[r[17]][0], cc: pv[r[17]][1], oc: r[18], mo: r[19], vias: [], x: r[21] || {}})); }   // v1.99
+      ro: r[10], ori: r[11], lm: r[12], web: r[13], wp: r[14], de: r[15], ac: r[16], pr: pv[r[17]][0], cc: pv[r[17]][1], oc: r[18], mo: r[19], vias: [], x: r[21] || {}})); nuevos.forEach(y => { const x = y.x; if (x.web || x.cq || x.reg) Object.assign(y, {wesc: x.web || '', cq: x.cq || '', og: '', reg: x.reg || '', pk: x.pk || null, ap: x.ap || '', ne: x.ne || ''}); }); }   // v3.38: datos de escalador también en Camptocamp   // v1.99
     else if (k === 'g') { GGF = j.fuentes || []; GGU = j.unir || {}; j.rows.forEach((r, gi) => { const x = r[7] || {}; nuevos.push({gi, y: 'z', mmg: 1, la: r[0], lo: r[1], osm: r[2], n: r[3], tg: r[4], fu: r[5] || [], ln: r[6] || [],
       zn: '', nv: x.nv || 0, gmin: x.gmin || '', gmax: x.gmax || '', c: r[9] ?? 5, es: x.es || (r[4] === 'b' ? 'b' : ''), ro: x.ro || '', ori: x.ori || '', lm: x.hm || '', web: '', wp: '', de: '', ac: '', pr: r[8] || '', cc: '', oc: 0, mo: '', vias: [], x,
       wesc: x.web || '', cq: x.cq || '', og: x.or || '', reg: x.reg || '', pk: x.pk || null, ap: x.ap || '', ne: x.ne || ''});
@@ -1031,7 +1032,7 @@ function cargaY(k) {
     else if (k === 'm') j.rows.forEach((r, gi) => nuevos.push({gi, y: 'm', la: r[0], lo: r[1], id: r[2], n: r[3], gg: r[4], gr: r[5], c: r[6], dn: r[7], am: r[8], or: r[9], du: r[10], rs: r[11], lg: r[12], pr: pv[r[13]][0], cc: pv[r[13]][1], av: r[14], ma: r[15]}));
     else j.rows.forEach((r, gi) => nuevos.push({gi, y: 'r', la: r[0], lo: r[1], id: r[2], n: r[3], pl: r[4], al: r[5], fl: r[6] || '', pc: r[7], pr: pv[r[8]][0], cc: pv[r[8]][1], dup: r[9], u: r[10]}));
     const base = Y.length; Y = Y.concat(nuevos); geoAsigna(nuevos, k);   // E-114 v1.79
-    nuevos.forEach((y, i) => { const m = y.y === 'z' ? L.marker([y.la, y.lo], {icon: y.oc ? icoAct('s', '#9e9e9e', 1) : icoAct('s', YCOL[y.c]), title: y.n}) : y.y === 'b' ? L.marker([y.la, y.lo], {icon: icoAct('B', COL[LVC[y.lv]] || COL.gris), title: y.n})
+    nuevos.forEach((y, i) => { const m = y.y === 'z' ? L.marker([y.la, y.lo], {icon: zIco(y), title: (zRegK(zDat(y).reg) === 'r' ? '⛔ ' : zRegK(zDat(y).reg) === 'n' ? '⚠ ' : '') + y.n}) : y.y === 'b' ? L.marker([y.la, y.lo], {icon: icoAct('B', COL[LVC[y.lv]] || COL.gris), title: y.n})
       : L.marker([y.la, y.lo], {icon: y.y === 'm' || y.y === 'n' ? icoAct(m_k(y), YCOL[y.c]) : casaIco, title: y.n}); if (y.y === 'm' || y.y === 'n') m._k = m_k(y); tq(m, () => abreFicha(fichaY(y), [y.la, y.lo], null)); m._y = y; YMK[base + i] = m; });
     if (k === 'z' || k === 'k') c2Une();   // v1.99
     if (k === 'z' || k === 'k' || k === 'g') ggUne();   // v3.28: otras fuentes de escalada (lote del jueves 2026-12-10)
@@ -1069,7 +1070,7 @@ function fichaY(y) {
     const gr = y.gmin && y.gmax ? (y.gmin === y.gmax ? y.gmin : y.gmin + ' a ' + y.gmax) : (y.gmax || y.gmin || ''), fs = (y.fu || []).map(i => GGF[i]).filter(Boolean), x = y.x || {}, d = zDat(y), ex = zExtra(y, d);
     const obs = fs.some(f => f[2] !== 'mm' && /Observatorio/.test(f[0])), lo = (y.ln || []).filter(u => ZOFI.test(u)), lc = (y.ln || []).filter(u => !ZOFI.test(u) && u !== d.web && u !== d.cq);
     const R = [['Tipo', y.tg === 'b' ? 'Zona de boulder (bloque)' : 'Escuela / sector de escalada'], ...ex.R, y.es ? ['Tipo de escalada', [...y.es].map(c => ZEST[c] || c).join(', ')] : null,
-      y.ro ? ['Roca', y.ro] : null, y.ori ? ['Orientación', y.ori] : null, y.nv ? ['Nº de vías', (d.web ? '≈ ' : '') + y.nv + (obs && !d.web ? ' (según el Observatorio)' : '')] : null, gr ? ['Grados', gr] : null,
+      y.ro ? ['Roca', zRo(y.ro)] : null, y.ori ? ['Orientación', y.ori] : null, y.nv ? ['Nº de vías', (d.web ? '≈ ' : '') + y.nv + (obs && !d.web ? ' (según el Observatorio)' : '')] : null, gr ? ['Grados', gr] : null,
       y.lm ? ['Altura / vía más larga', y.lm + ' m'] : null, y.pr ? ['Zona', y.pr] : null,
       ['Ojo', d.web || d.cq ? 'Resumen de webs de escaladores: mira su web y el croquis, y comprueba accesos y restricciones (aves, propiedad) antes de ir.' : y.nv || y.gmax ? 'Datos resumidos de la fuente: mira sus enlaces (reseñas, croquis) y comprueba accesos y restricciones (aves, propiedad) antes de ir.' : 'De esta fuente solo tenemos el sitio y el nombre: mira sus enlaces (reseñas, croquis) y el mapa de origen, y comprueba accesos y restricciones (aves, propiedad) antes de ir.']];
     const bt = zBot(d) + ggLn(lc), ori = [d.og ? [d.og, 'portal oficial'] : null, ...fs.map(f => [f[1], f[2] === 'mm' ? 'mapa de origen' : f[0].split(' (')[0].split(' — ')[0]]), ...lo.filter(u => u !== d.og).map(u => [u, ''])];
@@ -1080,7 +1081,7 @@ function fichaY(y) {
     const u = `https://www.camptocamp.org/waypoints/${y.osm.slice(1)}`, x = y.x || {};
     const gr = y.gmin && y.gmax ? (y.gmin === y.gmax ? y.gmin : y.gmin + ' a ' + y.gmax) : (y.gmax || y.gmin || '');
     const R = [['Tipo', 'Escuela de escalada (Camptocamp)'], y.zn ? ['Macizo', y.zn] : null, ['Vías', y.nv ? y.nv + ' (según Camptocamp)' : 'sin número en Camptocamp'], gr ? ['Grados', gr] : null,
-      x.tp ? ['Tipo de vías', x.tp] : null, x.pf ? ['Perfil', x.pf] : null, y.ro ? ['Roca', y.ro] : null, y.ori ? ['Orientación', y.ori] : null,
+      x.tp ? ['Tipo de vías', x.tp] : null, x.pf ? ['Perfil', x.pf] : null, y.ro ? ['Roca', zRo(y.ro)] : null, y.ori ? ['Orientación', y.ori] : null,
       y.lm ? ['Altura máxima', y.lm + ' m'] : null, x.am ? ['Altura media', x.am + ' m'] : null, x.eq ? ['Equipamiento', x.eq] : null, y.ac ? ['Aproximación', y.ac] : null,
       x.alt ? ['Altitud', x.alt + ' m'] : null, x.me ? ['Mejores meses', x.me] : null, x.ni ? ['Con niños', x.ni] : null, x.ll ? ['Lluvia', x.ll] : null, ['País', y.pr],
       y.oc ? ['Ojo', 'Ficha de Camptocamp sin vías, grados ni descripción'] : null,
@@ -1093,7 +1094,7 @@ function fichaY(y) {
     const t = ({n: 'node', w: 'way', r: 'relation'})[y.osm[0]], u = `https://www.openstreetmap.org/${t}/${y.osm.slice(1)}`, oc = `https://openclimbing.org/${t}/${y.osm.slice(1)}`;
     const gr = y.gmin && y.gmax ? (y.gmin === y.gmax ? y.gmin : y.gmin + ' a ' + y.gmax) : (y.gmax || y.gmin || '');
     const d = zDat(y), ex = zExtra(y, d);   // v3.38
-    const R = [['Tipo', 'Zona de escalada (OpenStreetMap)'], y.zn ? ['Zona / escuela', y.zn] : null, ...ex.R, y.es ? ['Tipo de escalada', [...y.es].map(c => ZEST[c] || c).join(', ')] : null, y.ro ? ['Roca', y.ro] : null, y.ori ? ['Orientación', y.ori] : null,
+    const R = [['Tipo', 'Zona de escalada (OpenStreetMap)'], y.zn ? ['Zona / escuela', y.zn] : null, ...ex.R, y.es ? ['Tipo de escalada', [...y.es].map(c => ZEST[c] || c).join(', ')] : null, y.ro ? ['Roca', zRo(y.ro)] : null, y.ori ? ['Orientación', y.ori] : null,
       y.nv ? ['Nº de vías', y.nv + (y.vias.length ? ' (en OSM)' : '')] : ['Vías en OSM', 'ninguna cartografiada'], gr ? ['Grados', gr] : null,
       y.lm ? ['Vía más larga', y.lm + (/m$/.test(y.lm) ? '' : ' m')] : null, y.ac ? ['Acceso', y.ac] : null, y.eu ? ['País', y.pr] : ['Provincia', y.pr + (y.cc ? ' (' + y.cc + ')' : '')],
       y.oc ? ['Ojo', 'Zona con pocos datos en OpenStreetMap (' + (y.mo || 'sin datos') + ')'] : null,
@@ -1200,7 +1201,7 @@ function c2Une() {
   Y.forEach((y, j) => { if (y.y !== 'z' || y.c2c || y.c2 || !C2U[y.osm]) return; const L2 = C2U[y.osm]; y.c2 = L2; y.ma = L2.map(e => e[1]).join(' ');
     let cambia = false; if (y.oc && L2.some(e => e[2] || e[3] || e[4])) { y.oc = 0; y.mo = ''; cambia = true; }
     const cc = Math.max(...L2.map(e => e[5] === 5 ? -1 : e[5])); if ((y.c === 5 || y.c == null) && cc >= 0) { y.c = cc; cambia = true; }
-    if (cambia && YMK[j]) YMK[j].setIcon(icoAct('s', YCOL[y.c])); });
+    if ((cambia || zDat(y).reg) && YMK[j]) YMK[j].setIcon(zIco(y)); });
 }
 // v3.38: ficha útil para un escalador — web de escaladores, croquis, regulación, aproximación y parking; el portal oficial solo como «origen del punto»
 const ZOFI = /(\.gob\.es|gob\.es\/|comunidad\.madrid|madrid\.org|juntadeandalucia|navarra\.es|idena|sitna|aragon\.es|idearagon|euskadi\.eus|gencat\.cat|transparenciacatalunya|asturias\.es|gva\.es|xunta\.|jcyl\.es|castillalamancha|jccm\.es|carm\.es|larioja\.org|gobiernodecanarias|caib\.es|cantabria\.es|juntaex\.es|gouv\.fr|geopf\.fr|isere\.fr|boe\.es|datos\.gob|miteco|instalacionesdeportivasdearagon)/i;
@@ -1210,12 +1211,32 @@ function zDat(y) {   // datos de escalador de la zona y, si faltan, de sus otras
   return o; }
 const zA = (u, t, c) => `<a class="ft${c ? ' ' + c : ''}" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`;
 const zBot = d => (d.web ? zA(d.web, '🧗 Web de escaladores', 'wl') : '') + (d.cq ? zA(d.cq, '📄 Croquis', 'tp') : '');
+// v3.38 (Rafael 13:04): prohibido todo el año = aviso ROJO; por fechas = NARANJA con las fechas; resto (p. ej. resoluciones BOJA de zona) = aviso NEUTRO
+const ZMES = '(ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic)[a-z]*';
+function zRegK(t) {
+  t = String(t || ''); if (!t) return '';
+  const pro = /prohib|no se permite|no está permitid|no se puede escalar|cerrad[oa]|vedad|debekat/i, sinPro = t.replace(/fuera de (ellas|estas|las \d+ zonas)[^.;]*/gi, '')
+    .replace(/(prohibid\w* (acceder|el acceso|aparcar|pernoctar|acampar|equipar)|no se permite (equipar|acampar|aparcar|pernoctar)|acampada( libre)? prohibida|tampoco se permite)[^.;]*/gi, '');   // lo que no es escalar (acceso, acampada, equipar) no pone la zona en rojo
+  const todo = /prohib\w*[^.;]{0,60}todo el año|todo el año[^.;]{0,25}prohib|prohib\w*[^.;]{0,40}(permanente|definitiv|en todo momento)/i.test(sinPro);
+  const fech = new RegExp('\\b\\d{1,2}\\s*[-/]\\s*\\d{1,2}\\b|\\b\\d{1,2}[-\\s](de\\s)?' + ZMES + '\\b|\\b(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)\\b|nidifica|temporal|época de cría', 'i').test(sinPro);
+  if (todo) return 'r';
+  if (pro.test(sinPro)) return fech ? 'n' : 'r';
+  return fech && /restringid|cerrad[oa]|no se permite|limitad[oa] (del|de|entre|en)/i.test(sinPro) ? 'n' : 'i'; }
 function zReg(d) {
   if (!d.reg) return '';
-  const u = (d.reg.match(/https?:\/\/[^\s)]+/) || [''])[0].replace(/[.,;]+$/, ''), tx = d.reg.replace(u, '').replace(/[\s(\[·:—-]+$/, '').replace(/\(\s*\)/g, '').trim();
-  const tem = /temporal|nidifica|época|meses|\b(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)\b|\b\d{1,2}[-/]\d{1,2}\b/i.test(tx), pro = /prohib|no se permite|no está permitid|cerrad/i.test(tx);
-  const t = pro && !tem ? '⛔ Escalada prohibida' : tem ? '⚠ Restricción temporal' : '⚠ Regulación';
-  return `<div class="zreg${pro && !tem ? ' pro' : ''}"><b>${t}</b>: ${esc(tx)}${u ? ` · <a href="${esc(u)}" target="_blank" rel="noopener">norma o fuente</a>` : ''}<br><small>Compruébalo antes de ir: las restricciones cambian cada año.</small></div>`; }
+  const us = [...new Set((d.reg.match(/https?:\/\/[^\s)]+/g) || []).map(u => u.replace(/[.,;]+$/, '')))], k = zRegK(d.reg);
+  const tx = us.reduce((t, u) => t.split(u).join(''), d.reg).replace(/\(\s*\)/g, '').replace(/(Fuente|Mapa oficial[^:]*):?\s*(?=[.;]|$)/gi, '').replace(/[\s(\[·:—-]+$/, '').trim();
+  const ls = us.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${ZOFI.test(u) || /bizkaia\.eus|boja|bopa|bocm|dogv|dogc|boe\.es|caib|femecv|feec|fedme/i.test(u) ? 'fuente oficial' : esc(u.replace(/^https?:\/\/(www\.)?/i, '').split('/')[0])}</a>`).join(' · ');
+  const t = k === 'r' ? '⛔ Prohibido escalar (todo el año, al menos en parte de la zona)' : k === 'n' ? '⚠ Restricción por fechas' : 'ℹ️ Zona con regulación';
+  return `<div class="zreg ${k}"><b>${t}</b>: ${esc(tx)}${ls ? ' · ' + ls : ''}<br><small>Compruébalo antes de ir: las restricciones cambian cada año.</small></div>`; }
+function zIco(y) {   // marcador de escalada con insignia ⛔ / ⚠ si hay regulación prohibitiva
+  if (y.oc) return icoAct('s', '#9e9e9e', 1);
+  const k = zRegK(zDat(y).reg); if (k !== 'r' && k !== 'n') return icoAct('s', YCOL[y.c]);
+  const key = 'zr' + k + y.c; if (ACTI[key]) return ACTI[key];
+  return (ACTI[key] = L.divIcon({className: 'ytri', html: actSvg('s', YCOL[y.c], 20) + `<span class="zbad ${k}">${k === 'r' ? '⛔' : '⚠'}</span>`, iconSize: [20, 20], iconAnchor: [10, 10]})); }
+const ZROCA = {limestone: 'caliza', granite: 'granito', sandstone: 'arenisca', conglomerate: 'conglomerado', quartzite: 'cuarcita', gneiss: 'gneis', basalt: 'basalto', volcanic: 'volcánica', schist: 'esquisto', slate: 'pizarra', marble: 'mármol', dolomite: 'dolomía', gabbro: 'gabro', rhyolite: 'riolita', andesite: 'andesita', tuff: 'toba', porphyry: 'pórfido', serpentinite: 'serpentina', ophite: 'ofita', no: ''};
+const zRo = r => String(r || '').split(/\s*[;,]\s*/).map(v => ZROCA[v.toLowerCase()] ?? v).filter(Boolean).join(', ');   // v3.38: roca en castellano (OSM la da en inglés)
+const zRegLista = y => { const k = zRegK(zDat(y).reg); return k === 'r' ? ' · ⛔ prohibido (todo o parte)' : k === 'n' ? ' · ⚠ restricción por fechas' : ''; };
 function zExtra(y, d) {   // filas y bloques comunes
   const pk = d.pk && d.pk.length === 2 ? `<div class="pks">🅿️ Parking: <a href="https://www.google.com/maps/dir/?api=1&destination=${+d.pk[0]},${+d.pk[1]}" target="_blank" rel="noopener" class="gps" title="Cómo llegar al parking (GPS)">${GPSI} GPS</a></div>` : '';
   return {R: [d.ne && fold(d.ne) !== fold(y.n || '') ? ['Nombre entre escaladores', d.ne] : null, d.ap ? ['Aproximación', d.ap] : null], pk}; }
@@ -1229,7 +1250,7 @@ function c2Html(y) {
 function ggUne() {   // v3.28: segunda fuente (My Maps / Observatorio de Aragón) en zonas y escuelas que ya estaban en el mapa
   if (!GGU) return;
   Y.forEach((y, j) => { if (y.y !== 'z' || y.mmg || y.gg2 || !GGU[y.osm]) return; y.gg2 = GGU[y.osm];
-    if (y.oc) { y.oc = 0; y.mo = ''; if (YMK[j]) YMK[j].setIcon(icoAct('s', YCOL[y.c])); } });
+    if (y.oc) { y.oc = 0; y.mo = ''; } if (YMK[j]) YMK[j].setIcon(zIco(y)); });   // v3.38: también la insignia de regulación de sus otras fuentes
 }
 const ggLn = ls => (ls || []).filter(u => /^https?:\/\//i.test(u)).map(u => `<a class="ft" href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\/(www\.)?/i, '').split('/')[0])}</a>`).join('');
 function ggCred(fis) {
@@ -2113,7 +2134,7 @@ function filaBusca(r, idx) {
   let ico, col, tit, sub;
   if (r.k === 'p') { const p = P[r.i]; ico = BICO[p.t]; col = color(p); tit = p.n || '(sin nombre)'; sub = BNOM[p.t] + ' · ' + (p.z || p.pr); }
   else if (r.k === 'l') { ico = BICO.l; col = '#e53935'; tit = r.l.m; sub = ({c: 'Ciudad', t: 'Pueblo', v: 'Pueblo'}[r.l.osm] || 'Lugar') + ' · ' + provCerca(r.l) + ' · ver lo cercano'; }
-  else if (r.k === 'y' && Y[r.j].y === 'z') { const y = Y[r.j]; ico = BICO.z; col = y.oc ? '#9e9e9e' : YCOL[y.c]; tit = y.n; sub = 'Zona de escalada (OpenStreetMap)' + (y.zn ? ' · ' + y.zn : '') + ' · ' + y.pr; }   // v1.84
+  else if (r.k === 'y' && Y[r.j].y === 'z') { const y = Y[r.j]; ico = BICO.z; col = y.oc ? '#9e9e9e' : YCOL[y.c]; tit = y.n; sub = (y.mmg ? 'Zona de escalada' : y.c2c ? 'Escuela de escalada (Camptocamp)' : 'Zona de escalada (OpenStreetMap)') + (y.zn ? ' · ' + y.zn : '') + ' · ' + y.pr + zRegLista(y); }   // v3.38: aviso de regulación en la lista   // v1.84
   else if (r.k === 'y' && Y[r.j].y === 'n') { const y = Y[r.j]; ico = BICO.m; col = YCOL[y.c]; tit = y.n; sub = y.tp[0].toUpperCase() + y.tp.slice(1) + ' (OpenStreetMap) · ' + y.pr; }   // v1.86
   else if (r.k === 'y') { const y = Y[r.j]; ico = BICO[y.y === 'm' ? 'm' : 'y']; col = y.y === 'm' ? YCOL[y.c] : '#ad1457'; tit = y.n; sub = (y.y === 'm' ? [...y.gg].map(g => YGN[g]).join(' / ') : 'Refugio libre') + ' · ' + y.pr; }
   else if (r.k === 'e') { const t = r.r[3]; ico = BICO[EUB[t] === 'm' ? 'm' : EUB[t]]; col = t === 'c' ? CUEVA : t === 'r' || t === 'l' ? REFU : t === 'v' ? XK.v.c : t === 'k' ? PCOL.cam : t === 'a' ? PCOL.ac : COL.gris;
@@ -2176,7 +2197,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.39';
+const APP_V = 'v3.40';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
