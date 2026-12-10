@@ -1,3 +1,4 @@
+// CanterMaps v3.37 (2026-12-10 13:20, PRUEBAS): «🛖 Refugios libres» también enseña los refugios LIBRES de la tabla (aunque «Refugios» esté desmarcado) y oculta los de Refuges.info que coinciden (< 150 m) con un refugio visible de la tabla. Fallo de usuario: Refugio la Cantina y Guarrinza (Selva de Oza) no salían.
 // CanterMaps v3.36 (2026-12-10, aprobado por Rafael 12:29): las cuevas ocultas por defecto (sin interés deportivo / sin información, ~2/3 de la tabla) van en trozos aparte (trozos/xNN) y no se bajan al arrancar; ver «v3.36» abajo.
 // CanterMaps v3.35 (2026-12-10 11:55, Rafael por voz 11:51): datos por trozos (rama partir-datos) metidos en la web de PRUEBAS.
 // CanterMaps v3.34 (2026-12-10 11:33, agente-deportista invierno: la ficha de las RUTAS DE INVIERNO dice la fuente y licencia de cada punto —OpenStreetMap, Data ES o Camptocamp— con su enlace; + 72 itinerarios de raquetas del censo oficial Data ES de Francia; + 15 itinerarios de esquí de montaña nuevos de Camptocamp en su capa).
@@ -1120,7 +1121,7 @@ function fichaY(y) {
   const R = [['Tipo', (RTP[y.tp] || 'Refugio libre / cabaña no guardada') + ' (Refuges.info)'], y.pl != null ? ['Plazas para dormir', y.pl === 0 ? '0 (solo abrigo)' : y.pl] : null, y.al ? ['Altitud', y.al + ' m'] : null,
     fl.length ? ['Tiene', fl.join(', ')] : null, y.fl.includes('X') ? ['Ojo', 'le falta una pared'] : null, y.fl.includes('K') ? ['Llave', 'hay que pedir la llave'] : null,
     y.pc ? ['Coordenadas', RPREC[y.pc] || ''] : null, y.eu ? (y.pr || y.cc ? ['Zona', (y.pr || '') + (y.cc ? ' (' + y.cc + ')' : '')] : null) : ['Provincia', y.pr + (y.cc ? ' (' + y.cc + ')' : '')],
-    y.dup ? ['También', 'hay un refugio de OpenStreetMap a menos de 150 m (puede ser el mismo)'] : null,
+    (y.eu ? y.dup : rlCerca(y)) ? ['También', 'hay otro refugio del mapa a menos de 150 m (puede ser el mismo)'] : null,
     ['Ojo', 'Datos de usuarios: puede estar en mal estado, ocupado o cerrado. Lleva saco y esterilla.']];
   return `<div class="pop"><b>${esc(y.n || 'Refugio')}</b><div class="fts"><a class="ft" href="${esc(y.u)}" target="_blank" rel="noopener">Refuges.info</a></div>${tabla(R)}
   ${gm}<p class="yat"><small>Fuente: <a href="${esc(y.u)}" target="_blank" rel="noopener">Refuges.info</a> · ©Les contributeurs de Refuges.info · <a href="https://creativecommons.org/licenses/by-sa/2.0/fr/deed.es" target="_blank" rel="noopener">CC BY-SA 2.0</a> (traducido y resumido)</small></p></div>`;
@@ -1239,8 +1240,16 @@ map.on('moveend zoomend', zeuMirar);
 document.querySelectorAll('.cy').forEach(e => e.addEventListener('change', () => { if (e.checked && e.value === 'z') zeuMirar(); }));
 document.querySelectorAll('.cy').forEach(e => e.addEventListener('change', () => { if (e.checked) yeuMirar(); }));
 
+// v3.37: refugios de la tabla visibles ahora mismo, en rejilla de ~0,01° para ver si un refugio de Refuges.info está repetido (< 150 m).
+let RLV = null;
+function rlRejilla() { const g = new Map(); for (const p of (VIS || [])) { if (!p || p.t !== 'r' || p.la == null) continue;
+  const k = Math.floor(p.la * 100) + '_' + Math.floor(p.lo * 100); (g.get(k) || g.set(k, []).get(k)).push(p); } RLV = g; }
+function rlCerca(y) { if (!RLV) return false; const a = Math.floor(y.la * 100), b = Math.floor(y.lo * 100);
+  for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const p of (RLV.get((a + i) + '_' + (b + j)) || [])) if (distKm(y.la, y.lo, p.la, p.lo) < 0.15) return true;
+  return false; }
 // Llamada desde aplicar(): filtra y agrupa las capas CC BY-SA; devuelve los contadores.
-function aplicarY(CC, PR, q, R, cerca) {
+function aplicarY(CC, PR, q, R, cerca, nRL) {
+  rlRejilla();
   NF_YB = [];   // v2.42: barrancos de Europa que pasan (para la lista del rápel)
   const YS = vals('cy'), YG = vals('ym'), sinDup = $('ydup') && $('ydup').checked, onM = [], onR = [], onB = [], onZ = [], zSin = !!($('escSin') && $('escSin').checked);
   // E-114b: barrancos de Europa de OpenCanyon con «Fuera de España» + tipo Barrancos y los mismos filtros de barrancos
@@ -1252,7 +1261,7 @@ function aplicarY(CC, PR, q, R, cerca) {
     if (y.y === 'b') { if (!OCB || !pasaB(y)) return; } else if (!YS.has(y.y === 'n' ? 'm' : y.y)) return;   // v1.86: n va con «⛰ Montaña»
     if ((y.y === 'm' || y.y === 'n') && ![...y.gg].some(g => YG.has(g))) return;
     if ((y.y === 'm' || y.y === 'n') && ![...y.gg].some(g => g !== 'a' && YG.has(g)) && !alpPasa(y)) return;   // v3.10: alpinismo / crestas / hielo por separado
-    if (y.y === 'r' && sinDup && y.dup) return;
+    if (y.y === 'r' && sinDup && (y.eu ? y.dup : rlCerca(y))) return;   // v3.37: en España, repetido = hay un refugio VISIBLE de la tabla a < 150 m (así nunca se quedan los dos ni ninguno)
     if (y.y === 'z' && y.oc && !zSin) return;   // v1.84: zonas de escalada sin datos, ocultas por defecto
     if (GS && !geoOk(y.g)) return;   // E-114 v1.79
     if (q && !(y.n + ' ' + y.pr + ' ' + y.cc + ' ' + (y.ma || '') + (y.y === 'm' || y.y === 'n' ? [...y.gg].map(g => ' ' + YTL[g]).join('') : y.y === 'z' ? ' escalada ' + (y.zn || '') : ' refugio libre')).toLowerCase().includes(q)) return;
@@ -1261,11 +1270,11 @@ function aplicarY(CC, PR, q, R, cerca) {
     if (y.y === 'b') NF_YB.push(j);   // v2.42
     (y.y === 'm' || y.y === 'n' ? onM : y.y === 'b' ? onB : y.y === 'z' ? onZ : onR).push(YMK[j]);
   });
-  const sig = [[...YS], [...YG], sinDup, geoSig(), q, CEN ? [CEN.lat, CEN.lng, R] : '', Y.length, OCB, [...LVs], bf, inc, sinComb, zSin, $('rdesde').value, $('rhasta').value, $('rSin').checked].join('|');   // v2.26 / v2.32 rango
+  const sig = [[...YS], [...YG], sinDup, VIS ? VIS.length : 0, nRL || 0, [...vals('t')].join(''), [...vals('re')].join(''), geoSig(), q, CEN ? [CEN.lat, CEN.lng, R] : '', Y.length, OCB, [...LVs], bf, inc, sinComb, zSin, $('rdesde').value, $('rhasta').value, $('rSin').checked].join('|');   // v2.26 / v2.32 rango
   Y_N = onM.length + onR.length + onB.length + onZ.length;   // v2.47: para «Ver mapa (N puntos)»
   if (sig !== YSIG) { YSIG = sig; clM.clearLayers(); clM.addLayers(onM); clR.clearLayers(); clR.addLayers(onR); clB.clearLayers(); clB.addLayers(onB); clZ.clearLayers(); clZ.addLayers(onZ); }
   const t = (YS.has('m') ? (Y.some(y => y.y === 'm') ? ` · ⛰ ${onM.length.toLocaleString('es-ES')} de montaña` : ' · cargando montaña…') : '') +
-    (YS.has('r') ? (Y.some(y => y.y === 'r') ? ` · 🛖 ${onR.length.toLocaleString('es-ES')} refugios libres` : ' · cargando refugios…') : '') +
+    (YS.has('r') ? (Y.some(y => y.y === 'r') ? ` · 🛖 ${(onR.length + (nRL || 0)).toLocaleString('es-ES')} refugios libres` : ' · cargando refugios…') : '') +
     (YS.has('z') ? (Y.some(y => y.y === 'z') ? ` · 🧗 ${onZ.length.toLocaleString('es-ES')} zonas de escalada` : ' · cargando escalada…') : '') +
     (OCB && YCARGA.b ? (Y.some(y => y.y === 'b') ? ` · 🇪🇺 ${onB.length.toLocaleString('es-ES')} barrancos de Europa (OpenCanyon)` : ' · cargando barrancos de Europa…') : '');
   return t;
@@ -1577,16 +1586,17 @@ function aplicar() {
   const sinComb = $('sinComb').checked, conComb = $('conComb').checked, inc = $('incSin').checked, CC = $('cc').value, PR = $('pr').value;
   const okMax = (v, m) => m == null || (v == null ? inc : v <= m);
   const okRet = (v, m) => m == null || (v == null ? inc : m === 0 ? v === 0 : v < m);
-  radSync(); const on = [], cerca = [], R = num($('rad').value);
+  radSync(); const on = [], cerca = [], R = num($('rad').value), RLc = vals('cy').has('r');   // v3.37: «🛖 Refugios libres» también enseña los refugios libres de la tabla
   P.forEach((p, i) => {
-    if (!T.has(p.t)) return;
+    const soloRL = !T.has(p.t) && RLc && p.t === 'r' && p.ek === 'l';   // v3.37 (fallo de usuario, Selva de Oza): sin «Refugios» marcado, los libres van con la capa
+    if (!T.has(p.t) && !soloRL) return;
     if (GS && !geoOk(p.g)) return;   // E-114 v1.79: país / región / municipio
     if (p.t === 'b') { if (!LVs.has(p.lv || '?') || !okR(p.rm)) return; if (!okMax(p.V, vmax) || !okMax(p.A, amax) || !okRet(p.tr, ret) || !okMax(p.ta, apx) || !okMax(p.td, dsc)) return;
       if (sinComb && (p.comb ? p.comb.startsWith('s') : !inc)) return;
       if (conComb && (p.comb ? !p.comb.startsWith('s') : !inc)) return; }   // v2.74 (Rafael 11:44): también «Con combinación»
     if (p.t === 'f' && !Ks.has(p.K)) return;
     if (p.t === 'p' && (!PT.has(p.pt) || !PG.has(p.pg))) return;
-    if (p.t === 'r' && !vals('re').has(p.ek)) return;
+    if (p.t === 'r' && !soloRL && !vals('re').has(p.ek)) return;
     if (p.t === 'c' && $('soloTopo').checked && !p.nt) return;   // partir-datos: p.nt = nº de topos (ya en la base)
     if (p.t === 'c' && CVF.activo && !CVF.ok(cvP(p))) return;   // v2.34: filtros de cuevas
     if (p.si && !$('sinInfo').checked) return;
@@ -1625,7 +1635,7 @@ function aplicar() {
   });
   const sig = [[...XS], [...XKs], [...XG], geoSig(), q, CEN ? [CEN.lat, CEN.lng, R] : '', X.length, duY, atSig()].join('|');
   if (sig !== XSIG) { XSIG = sig; clA.clearLayers(); clA.addLayers(onA); clS.clearLayers(); clS.addLayers(onS); clH.clearLayers(); clH.addLayers(onH); }
-  const tY = aplicarY(CC, PR, q, R, cerca);   // E-101
+  const tY = aplicarY(CC, PR, q, R, cerca, VIS.filter(p => p.t === 'r' && p.ek === 'l').length);   // E-101
   ES_N = on.length + (XS.size && X.length ? onA.length + onS.length + onH.length : 0);   // v2.47
   $('count').textContent = on.length.toLocaleString('es-ES') + ' puntos visibles' + (CEN && R != null ? ` a ≤ ${R} km` : '') +
     (XS.size ? (X.length ? (XS.has('a') ? ` · 💧 ${onA.length.toLocaleString('es-ES')} de agua` : '') + (XS.has('s') ? ` · 🚐 ${onS.length.toLocaleString('es-ES')} vaciados` : '') + (XS.has('h') ? ` · 🚿 ${onH.length.toLocaleString('es-ES')} duchas` : '') : ' · cargando agua y servicios…') : '') + tY;   // E-093 (v1.46): solo las capas encendidas
@@ -2137,7 +2147,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.36';
+const APP_V = 'v3.37';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
