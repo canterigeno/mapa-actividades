@@ -1,0 +1,1131 @@
+{
+ "version": "faltan-eus v1 (2026-12-10, deportista local eus — CanterMaps jueves)",
+ "nota": "Sitios de País Vasco, Navarra y norte de Burgos que faltan en CanterMaps o con dato a revisar, de fuentes con derechos o sin coordenadas reutilizables: SOLO nombre, actividad, municipio y enlace (nada copiado: ni textos, ni fotos, ni topos, ni coordenadas). Para revisión antes de añadir.",
+ "regulacion_escalada_bizkaia": {
+  "fuente": "Diputación Foral de Bizkaia — «Bizkaiko eskalada guneen araudia / Regulaciones de las zonas de escalada de Bizkaia» (mapa y anexo PDF, Departamento de Sostenibilidad y Medio Natural; © DFB, todos los derechos: aquí solo el estado de cada sector como dato normativo y el enlace)",
+  "aviso": "Según el anexo, en Bizkaia la escalada SOLO está autorizada en estas 44 zonas (en las no citadas no se permite escalar ni equipar sin autorización) y las restricciones cambian de un año a otro: consultar a principios de cada año. En zonas rojas y amarillas, durante la restricción, tampoco se permite rápel, barranquismo, slackline ni espeleología. El PDF no lleva fecha visible: comprobar que es la versión vigente.",
+  "propuesta": "Mostrar este aviso (con enlace al anexo) en las fichas de escalada de Bizkaia que ya están (Atxarte, Baltzola, Galdames, La Arboleda, Ogoño, Otoio, Pagasarri, Urduliz) y, si se consiguen coordenadas abiertas, añadir las 36 zonas que faltan con su estado. Las zonas rojas no deberían añadirse como zona de escalada (o solo con «PROHIBIDO»).",
+  "enlaces": [
+   "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+   "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Mapa_Eskalada_guneak_Zonas%20de%20escalada.pdf",
+   "https://www.bizkaia.eus/es/tema-detalle/-/edukia/dt/6386"
+  ],
+  "zonas": [
+   {
+    "n": 1,
+    "zona": "Ametzorbe",
+    "colores_mapa": [
+     "verde"
+    ],
+    "sectores": [
+     {
+      "codigo": "1",
+      "sector": "AMETZORBE 2 sektoreak / 2 sectores",
+      "estado": "permitido (verde)"
+     }
+    ],
+    "en_cantermaps": "NO (falta; sin coordenadas abiertas)",
+    "enlaces": [
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Mapa_Eskalada_guneak_Zonas%20de%20escalada.pdf"
+    ]
+   },
+   {
+    "n": 2,
+    "zona": "Alluitz",
+    "colores_mapa": [
+     "amarillo",
+     "verde"
+    ],
+    "sectores": [
+     {
+      "codigo": "2A",
+      "sector": "ALLUITZ SW (Artola-Larrano)",
+      "estado": "restricción temporal: prohibido 01/01 a 31/08 (dd/mm)"
+     },
+     {
+      "codigo": "2B",
+      "sector": "ALLUITZ Amilla",
+      "estado": "permitido (verde)"
+     },
+     {
+      "codigo": "2C",
+      "sector": "Alluitz Ne",
+      "estado": "permitido (verde)"
+     }
+    ],
+    "en_cantermaps": "NO (falta; sin coordenadas abiertas)",
+    "enlaces": [
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Mapa_Eskalada_guneak_Zonas%20de%20escalada.pdf"
+    ]
+   },
+   {
+    "n": 3,
+    "zona": "Aluzea-Oba Atxak",
+    "colores_mapa": [
+     "verde"
+    ],
+    "sectores": [
+     {
+      "codigo": "3",
+      "sector": "Aluzeako Atxa - Obako Atxa",
+      "estado": "permitido (verde)"
+     }
+    ],
+    "en_cantermaps": "NO (falta; sin coordenadas abiertas)",
+    "enlaces": [
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Mapa_Eskalada_guneak_Zonas%20de%20escalada.pdf"
+    ]
+   },
+   {
+    "n": 4,
+    "zona": "Anboto",
+    "colores_mapa": [
+     "amarillo"
+    ],
+    "sectores": [
+     {
+      "codigo": "4",
+      "sector": "Anboto E -Frailia-Kurutzeta N-Atxuri",
+      "estado": "restricción temporal: prohibido 01/01 a 15/09 (dd/mm)"
+     }
+    ],
+    "en_cantermaps": "NO (falta; sin coordenadas abiertas)",
+    "enlaces": [
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Mapa_Eskalada_guneak_Zonas%20de%20escalada.pdf"
+    ]
+   },
+   {
+    "n": 5,
+    "zona": "Andasto",
+    "colores_mapa": [
+     "amarillo",
+     "verde"
+    ],
+    "sectores": [
+     {
+      "codigo": "5A",
+      "sector": "ANDASTO Nagusia-Hegalkina / Principal-Extraplomo",
+      "estado": "restricción temporal: prohibido 01/01 a 31/08 (dd/mm)"
+     },
+     {
+      "codigo": "5B",
+      "sector": "ANDASTO Beste hormak / Resto de paredes",
+      "estado": "permitido (verde)"
+     }
+    ],
+    "en_cantermaps": "NO (falta; sin coordenadas abiertas)",
+    "enlaces": [
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Mapa_Eskalada_guneak_Zonas%20de%20escalada.pdf"
+    ]
+   },
+   {
+    "n": 6,
+    "zona": "Arangio",
+    "colores_mapa": [
+     "amarillo"
+    ],
+    "sectores": [
+     {
+      "codigo": "6",
+      "sector": "ARANGIO E (Oriol)",
+      "estado": "restricción temporal: prohibido 01/01 a 31/08 (dd/mm)"
+     }
+    ],
+    "en_cantermaps": "NO (falta; sin coordenadas abiertas)",
+    "enlaces": [
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Mapa_Eskalada_guneak_Zonas%20de%20escalada.pdf"
+    ]
+   },
+   {
+    "n": 7,
+    "zona": "Armañón-Jorrios",
+    "colores_mapa": [
+     "rojo"
+    ],
+    "sectores": [
+     {
+      "codigo": "7",
+      "sector": "ARMAÑÓN-JORRIOS Peña del Cuadro-Sopeña",
+      "estado": "PROHIBIDO todo el año"
+     }
+    ],
+    "en_cantermaps": "NO (falta; sin coordenadas abiertas)",
+    "enlaces": [
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Mapa_Eskalada_guneak_Zonas%20de%20escalada.pdf"
+    ]
+   },
+   {
+    "n": 8,
+    "zona": "Atxarre",
+    "colores_mapa": [
+     "rojo",
+     "verde"
+    ],
+    "sectores": [
+     {
+      "codigo": "8A",
+      "sector": "ATXARRE Ermita",
+      "estado": "permitido (verde)"
+     },
+     {
+      "codigo": "8B",
+      "sector": "ATXARRE Artadia / Encinar",
+      "estado": "PROHIBIDO todo el año"
+     }
+    ],
+    "en_cantermaps": "NO (falta; sin coordenadas abiertas)",
+    "enlaces": [
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Mapa_Eskalada_guneak_Zonas%20de%20escalada.pdf"
+    ]
+   },
+   {
+    "n": 9,
+    "zona": "Atxarte",
+    "colores_mapa": [
+     "rojo",
+     "amarillo",
+     "verde"
+    ],
+    "sectores": [
+     {
+      "codigo": "9A",
+      "sector": "ATXARTE Atxurtu-Espolones (4. eta 5. / 4º y 5º)",
+      "estado": "restricción temporal: prohibido 01/01 a 15/09 (dd/mm)"
+     },
+     {
+      "codigo": "9B",
+      "sector": "ATXARTE Aurrekoatxa N",
+      "estado": "PROHIBIDO todo el año"
+     },
+     {
+      "codigo": "9C",
+      "sector": "ATXARTE Sagastakoba",
+      "estado": "restricción temporal: prohibido 01/03 a 30/06 (dd/mm)"
+     },
+     {
+      "codigo": "9D",
+      "sector": "ATXARTE Beste sektoreak / Resto de sectores",
+      "estado": "permitido (verde)"
+     }
+    ],
+    "en_cantermaps": "escuelas-camptocamp (c2c) — Atxarte",
+    "enlaces": [
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Mapa_Eskalada_guneak_Zonas%20de%20escalada.pdf"
+    ]
+   },
+   {
+    "n": 10,
+    "zona": "Baltzola",
+    "colores_mapa": [
+     "amarillo",
+     "verde"
+    ],
+    "sectores": [
+     {
+      "codigo": "10",
+      "sector": "Baltzola-Abaro-Indusi",
+      "estado": "ver observaciones del anexo (restricciones locales posibles)"
+     }
+    ],
+    "en_cantermaps": "escalada.json (OSM) — Baltzola",
+    "enlaces": [
+     "https://www.bizkaia.eus/kirolak/escalada/zona-escalada/-/asset_publisher/Jr1pkxIhZPnM/content/indusi/880303",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Mapa_Eskalada_guneak_Zonas%20de%20escalada.pdf"
+    ]
+   },
+   {
+    "n": 11,
+    "zona": "Bentatxuri",
+    "colores_mapa": [
+     "amarillo"
+    ],
+    "sectores": [
+     {
+      "codigo": "11",
+      "sector": "Bentatxuri",
+      "estado": "restricción temporal: prohibido 01/01 a 15/09 (dd/mm)"
+     }
+    ],
+    "en_cantermaps": "NO (falta; sin coordenadas abiertas)",
+    "enlaces": [
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Mapa_Eskalada_guneak_Zonas%20de%20escalada.pdf"
+    ]
+   },
+   {
+    "n": 12,
+    "zona": "Busturia",
+    "colores_mapa": [
+     "amarillo"
+    ],
+    "sectores": [
+     {
+      "codigo": "12",
+      "sector": "BUSTURIA Harrobia / Cantera",
+      "estado": "restricción temporal: prohibido 01/02 a 30/06 (dd/mm)"
+     }
+    ],
+    "en_cantermaps": "NO (falta; sin coordenadas abiertas)",
+    "enlaces": [
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Mapa_Eskalada_guneak_Zonas%20de%20escalada.pdf"
+    ]
+   },
+   {
+    "n": 13,
+    "zona": "Ereño",
+    "colores_mapa": [
+     "verde"
+    ],
+    "sectores": [
+     {
+      "codigo": "13",
+      "sector": "EREÑO Harrobia / Cantera",
+      "estado": "permitido (verde)"
+     }
+    ],
+    "en_cantermaps": "NO (falta; sin coordenadas abiertas)",
+    "enlaces": [
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Mapa_Eskalada_guneak_Zonas%20de%20escalada.pdf"
+    ]
+   },
+   {
+    "n": 14,
+    "zona": "Eskuagatx",
+    "colores_mapa": [
+     "rojo",
+     "amarillo",
+     "verde"
+    ],
+    "sectores": [
+     {
+      "codigo": "14A",
+      "sector": "ESKUAGATX Deabru Atxa",
+      "estado": "PROHIBIDO todo el año"
+     },
+     {
+      "codigo": "14B",
+      "sector": "Eskuagatx N-Nw",
+      "estado": "PROHIBIDO todo el año"
+     },
+     {
+      "codigo": "14C",
+      "sector": "Eskuagatx W",
+      "estado": "restricción temporal: prohibido 01/01 a 31/08 (dd/mm)"
+     },
+     {
+      "codigo": "14D",
+      "sector": "ESKUAGATX Bulder",
+      "estado": "permitido (verde)"
+     }
+    ],
+    "en_cantermaps": "NO (falta; sin coordenadas abiertas)",
+    "enlaces": [
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Mapa_Eskalada_guneak_Zonas%20de%20escalada.pdf"
+    ]
+   },
+   {
+    "n": 15,
+    "zona": "Galdames",
+    "colores_mapa": [
+     "amarillo",
+     "verde"
+    ],
+    "sectores": [
+     {
+      "codigo": "15A",
+      "sector": "GALDAMES Aranaga",
+      "estado": "restricción temporal: prohibido 01/02 a 15/09 (dd/mm)"
+     },
+     {
+      "codigo": "15B",
+      "sector": "GALDAMES La Escarpada (Corta)",
+      "estado": "restricción temporal: prohibido 01/02 a 15/09 (dd/mm)"
+     },
+     {
+      "codigo": "15C",
+      "sector": "GALDAMES La Escarpada (Sortalde-Sartalde)",
+      "estado": "permitido (verde)"
+     }
+    ],
+    "en_cantermaps": "otras-fuentes-escalada (censo Euskadi) — Galdames",
+    "enlaces": [
+     "https://www.bizkaia.eus/kirolak/escalada/zona-escalada/-/asset_publisher/Jr1pkxIhZPnM/content/zona-galdames/880303",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Mapa_Eskalada_guneak_Zonas%20de%20escalada.pdf"
+    ]
+   },
+   {
+    "n": 16,
+    "zona": "Gandarias",
+    "colores_mapa": [
+     "rojo"
+    ],
+    "sectores": [
+     {
+      "codigo": "16",
+      "sector": "GANDARIAS (Lemoa)",
+      "estado": "PROHIBIDO todo el año"
+     }
+    ],
+    "en_cantermaps": "NO (falta; sin coordenadas abiertas)",
+    "enlaces": [
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Mapa_Eskalada_guneak_Zonas%20de%20escalada.pdf"
+    ]
+   },
+   {
+    "n": 17,
+    "zona": "Garamendi",
+    "colores_mapa": [
+     "rojo"
+    ],
+    "sectores": [
+     {
+      "codigo": "17",
+      "sector": "GARAMENDI (Igorre)",
+      "estado": "PROHIBIDO todo el año"
+     }
+    ],
+    "en_cantermaps": "NO (falta; sin coordenadas abiertas)",
+    "enlaces": [
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Mapa_Eskalada_guneak_Zonas%20de%20escalada.pdf"
+    ]
+   },
+   {
+    "n": 18,
+    "zona": "Gaztelugatxe",
+    "colores_mapa": [
+     "rojo"
+    ],
+    "sectores": [
+     {
+      "codigo": "18",
+      "sector": "GAZTELUGATXE Biotopo osoa / Todo el Biotopo",
+      "estado": "PROHIBIDO todo el año"
+     }
+    ],
+    "en_cantermaps": "NO (falta; sin coordenadas abiertas)",
+    "enlaces": [
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Mapa_Eskalada_guneak_Zonas%20de%20escalada.pdf"
+    ]
+   },
+   {
+    "n": 19,
+    "zona": "Gorobel",
+    "colores_mapa": [
+     "rojo"
+    ],
+    "sectores": [
+     {
+      "codigo": "19",
+      "sector": "GOROBEL (Sierra Salvada). Txarlazo-Iturrigorri",
+      "estado": "PROHIBIDO todo el año"
+     }
+    ],
+    "en_cantermaps": "NO (falta; sin coordenadas abiertas)",
+    "enlaces": [
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Mapa_Eskalada_guneak_Zonas%20de%20escalada.pdf"
+    ]
+   },
+   {
+    "n": 20,
+    "zona": "Ilunbe (Lamindao)",
+    "colores_mapa": [
+     "verde"
+    ],
+    "sectores": [
+     {
+      "codigo": "20",
+      "sector": "ILUNBE (Lamindao)",
+      "estado": "permitido (verde)"
+     }
+    ],
+    "en_cantermaps": "NO (falta; sin coordenadas abiertas)",
+    "enlaces": [
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Mapa_Eskalada_guneak_Zonas%20de%20escalada.pdf"
+    ]
+   },
+   {
+    "n": 21,
+    "zona": "Iruatxeta (Ipizte)",
+    "colores_mapa": [
+     "amarillo"
+    ],
+    "sectores": [
+     {
+      "codigo": "21",
+      "sector": "IRUATXETA N-SE (Ipizte)",
+      "estado": "restricción temporal: prohibido 01/01 a 15/09 (dd/mm)"
+     }
+    ],
+    "en_cantermaps": "NO (falta; sin coordenadas abiertas)",
+    "enlaces": [
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Mapa_Eskalada_guneak_Zonas%20de%20escalada.pdf"
+    ]
+   },
+   {
+    "n": 22,
+    "zona": "Itzina",
+    "colores_mapa": [
+     "rojo",
+     "amarillo"
+    ],
+    "sectores": [
+     {
+      "codigo": "22",
+      "sector": "ITZINA Biotopo Babestua / Biotopo Protegido",
+      "estado": "restricción: zona roja todo el año + zonas amarillas 01/01-15/09"
+     }
+    ],
+    "en_cantermaps": "NO (falta; sin coordenadas abiertas)",
+    "enlaces": [
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Mapa_Eskalada_guneak_Zonas%20de%20escalada.pdf"
+    ]
+   },
+   {
+    "n": 23,
+    "zona": "Kobagorri",
+    "colores_mapa": [
+     "amarillo"
+    ],
+    "sectores": [
+     {
+      "codigo": "23",
+      "sector": "KOBAGORRI (Axbisker)",
+      "estado": "restricción temporal: prohibido 01/01 a 31/08 (dd/mm)"
+     }
+    ],
+    "en_cantermaps": "NO (falta; sin coordenadas abiertas)",
+    "enlaces": [
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Mapa_Eskalada_guneak_Zonas%20de%20escalada.pdf"
+    ]
+   },
+   {
+    "n": 24,
+    "zona": "La Arboleda",
+    "colores_mapa": [
+     "verde"
+    ],
+    "sectores": [
+     {
+      "codigo": "24",
+      "sector": "LA ARBOLEDA Laberinto-Golf-Parkotxa",
+      "estado": "permitido (verde)"
+     }
+    ],
+    "en_cantermaps": "escalada.json (OSM) — La Arboleda",
+    "enlaces": [
+     "https://www.bizkaia.eus/kirolak/escalada/zona-escalada/-/asset_publisher/Jr1pkxIhZPnM/content/escalada-arboleda/880303",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Mapa_Eskalada_guneak_Zonas%20de%20escalada.pdf"
+    ]
+   },
+   {
+    "n": 25,
+    "zona": "La Herrera",
+    "colores_mapa": [
+     "rojo"
+    ],
+    "sectores": [
+     {
+      "codigo": "25",
+      "sector": "LA HERRERA (Zalla)",
+      "estado": "PROHIBIDO todo el año"
+     }
+    ],
+    "en_cantermaps": "NO (falta; sin coordenadas abiertas)",
+    "enlaces": [
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Mapa_Eskalada_guneak_Zonas%20de%20escalada.pdf"
+    ]
+   },
+   {
+    "n": 26,
+    "zona": "Leziaga",
+    "colores_mapa": [
+     "verde"
+    ],
+    "sectores": [
+     {
+      "codigo": "26",
+      "sector": "LEZIAGA Bulder",
+      "estado": "permitido (verde)"
+     }
+    ],
+    "en_cantermaps": "NO (falta; sin coordenadas abiertas)",
+    "enlaces": [
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Mapa_Eskalada_guneak_Zonas%20de%20escalada.pdf"
+    ]
+   },
+   {
+    "n": 27,
+    "zona": "Mañaria",
+    "colores_mapa": [
+     "verde"
+    ],
+    "sectores": [
+     {
+      "codigo": "27",
+      "sector": "MAÑARIA Bulder",
+      "estado": "permitido (verde)"
+     }
+    ],
+    "en_cantermaps": "NO (falta; sin coordenadas abiertas)",
+    "enlaces": [
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Mapa_Eskalada_guneak_Zonas%20de%20escalada.pdf"
+    ]
+   },
+   {
+    "n": 28,
+    "zona": "Matxitxako",
+    "colores_mapa": [
+     "rojo",
+     "verde"
+    ],
+    "sectores": [
+     {
+      "codigo": "28A",
+      "sector": "Matxitxako Nw",
+      "estado": "PROHIBIDO todo el año"
+     },
+     {
+      "codigo": "28B",
+      "sector": "MATXITXAKO NE Bulder",
+      "estado": "ver observaciones del anexo (restricciones locales posibles)"
+     }
+    ],
+    "en_cantermaps": "NO (falta; sin coordenadas abiertas)",
+    "enlaces": [
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Mapa_Eskalada_guneak_Zonas%20de%20escalada.pdf"
+    ]
+   },
+   {
+    "n": 29,
+    "zona": "Mugarra",
+    "colores_mapa": [
+     "rojo",
+     "amarillo",
+     "verde"
+    ],
+    "sectores": [
+     {
+      "codigo": "29A",
+      "sector": "MUGARRA Horma nagusia / Pared principal",
+      "estado": "PROHIBIDO todo el año"
+     },
+     {
+      "codigo": "29B",
+      "sector": "MUGARRA Hegalkina eta N/ Extraplomo y N",
+      "estado": "restricción temporal: prohibido 01/01 a 31/08 (dd/mm)"
+     },
+     {
+      "codigo": "29C",
+      "sector": "MUGARRA Koabe",
+      "estado": "restricción temporal: prohibido 01/01 a 15/09 (dd/mm)"
+     },
+     {
+      "codigo": "29D",
+      "sector": "MUGARRA Behe hegalkina / Extraplomo inferior",
+      "estado": "permitido (verde)"
+     },
+     {
+      "codigo": "29E",
+      "sector": "MUGARRA Marmol harrobia / Cantera de marmol",
+      "estado": "permitido (verde)"
+     }
+    ],
+    "en_cantermaps": "NO (falta; sin coordenadas abiertas)",
+    "enlaces": [
+     "https://www.bizkaia.eus/kirolak/escalada/zona-escalada/-/asset_publisher/Jr1pkxIhZPnM/content/escalada-mugarra/880303",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Mapa_Eskalada_guneak_Zonas%20de%20escalada.pdf"
+    ]
+   },
+   {
+    "n": 30,
+    "zona": "Muruetagane",
+    "colores_mapa": [
+     "amarillo"
+    ],
+    "sectores": [
+     {
+      "codigo": "30",
+      "sector": "MURUETAGANE (San Antolín)",
+      "estado": "restricción temporal: prohibido 01/03 a 15/09 (dd/mm)"
+     }
+    ],
+    "en_cantermaps": "NO (falta; sin coordenadas abiertas)",
+    "enlaces": [
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Mapa_Eskalada_guneak_Zonas%20de%20escalada.pdf"
+    ]
+   },
+   {
+    "n": 31,
+    "zona": "Ogoño",
+    "colores_mapa": [
+     "rojo",
+     "amarillo",
+     "verde"
+    ],
+    "sectores": [
+     {
+      "codigo": "31A",
+      "sector": "OGOÑO Talaia goialdea / superior",
+      "estado": "restricción temporal: prohibido 01/03 a 15/09 (dd/mm)"
+     },
+     {
+      "codigo": "31B",
+      "sector": "OGOÑO Talaia behealdea / inferior",
+      "estado": "restricción temporal: prohibido 01/01 a 15/09 (dd/mm)"
+     },
+     {
+      "codigo": "31C",
+      "sector": "Ogoño N-Ne",
+      "estado": "PROHIBIDO todo el año"
+     },
+     {
+      "codigo": "31D",
+      "sector": "OGOÑO Elantxobe Portua / Puerto",
+      "estado": "permitido (verde)"
+     }
+    ],
+    "en_cantermaps": "escuelas-camptocamp (c2c) — Cap Ogoño (Elantxobe)",
+    "enlaces": [
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Mapa_Eskalada_guneak_Zonas%20de%20escalada.pdf"
+    ]
+   },
+   {
+    "n": 32,
+    "zona": "Olabarrietabekoa",
+    "colores_mapa": [
+     "rojo"
+    ],
+    "sectores": [
+     {
+      "codigo": "32",
+      "sector": "Olabarrietabekoa",
+      "estado": "PROHIBIDO todo el año"
+     }
+    ],
+    "en_cantermaps": "NO (falta; sin coordenadas abiertas)",
+    "enlaces": [
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Mapa_Eskalada_guneak_Zonas%20de%20escalada.pdf"
+    ]
+   },
+   {
+    "n": 33,
+    "zona": "Ordunte",
+    "colores_mapa": [
+     "rojo"
+    ],
+    "sectores": [
+     {
+      "codigo": "33",
+      "sector": "ORDUNTE (BKE osoan / en toda la ZEC)",
+      "estado": "PROHIBIDO todo el año"
+     }
+    ],
+    "en_cantermaps": "NO (falta; sin coordenadas abiertas)",
+    "enlaces": [
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Mapa_Eskalada_guneak_Zonas%20de%20escalada.pdf"
+    ]
+   },
+   {
+    "n": 34,
+    "zona": "Otoio",
+    "colores_mapa": [
+     "amarillo"
+    ],
+    "sectores": [
+     {
+      "codigo": "34",
+      "sector": "Otoio",
+      "estado": "restricción temporal: prohibido 01/02 a 30/06 (dd/mm)"
+     }
+    ],
+    "en_cantermaps": "escalada.json (OSM) y otras fuentes — Otoio Zirin / Escuela de escalada Otoio",
+    "enlaces": [
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Mapa_Eskalada_guneak_Zonas%20de%20escalada.pdf"
+    ]
+   },
+   {
+    "n": 35,
+    "zona": "Pagasarri",
+    "colores_mapa": [
+     "verde"
+    ],
+    "sectores": [
+     {
+      "codigo": "35",
+      "sector": "Pagasarri",
+      "estado": "permitido (verde)"
+     }
+    ],
+    "en_cantermaps": "otras-fuentes-escalada — Pagasarri",
+    "enlaces": [
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Mapa_Eskalada_guneak_Zonas%20de%20escalada.pdf"
+    ]
+   },
+   {
+    "n": 36,
+    "zona": "Punta Galea",
+    "colores_mapa": [
+     "rojo"
+    ],
+    "sectores": [
+     {
+      "codigo": "36",
+      "sector": "Punta Galea-Tunelboka",
+      "estado": "PROHIBIDO todo el año"
+     }
+    ],
+    "en_cantermaps": "NO (falta; sin coordenadas abiertas)",
+    "enlaces": [
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Mapa_Eskalada_guneak_Zonas%20de%20escalada.pdf"
+    ]
+   },
+   {
+    "n": 37,
+    "zona": "Santa Eufemi",
+    "colores_mapa": [
+     "rojo",
+     "amarillo"
+    ],
+    "sectores": [
+     {
+      "codigo": "37A",
+      "sector": "SANTA EUFEMI Urregarai",
+      "estado": "restricción temporal: prohibido 01/03 a 15/09 (dd/mm)"
+     },
+     {
+      "codigo": "37B",
+      "sector": "SANTA EUFEMI Urregarai Behealdea / Inferior",
+      "estado": "PROHIBIDO todo el año"
+     }
+    ],
+    "en_cantermaps": "NO (falta; sin coordenadas abiertas)",
+    "enlaces": [
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Mapa_Eskalada_guneak_Zonas%20de%20escalada.pdf"
+    ]
+   },
+   {
+    "n": 38,
+    "zona": "Sasiburu",
+    "colores_mapa": [
+     "rojo"
+    ],
+    "sectores": [
+     {
+      "codigo": "38",
+      "sector": "SASIBURU Alonsotegi Haitzak / Peñas",
+      "estado": "PROHIBIDO todo el año"
+     }
+    ],
+    "en_cantermaps": "NO (falta; sin coordenadas abiertas)",
+    "enlaces": [
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Mapa_Eskalada_guneak_Zonas%20de%20escalada.pdf"
+    ]
+   },
+   {
+    "n": 39,
+    "zona": "Turtzioz",
+    "colores_mapa": [
+     "rojo",
+     "verde"
+    ],
+    "sectores": [
+     {
+      "codigo": "39A",
+      "sector": "TURTZIOZ / TRUCÍOS Basinagre",
+      "estado": "PROHIBIDO todo el año"
+     },
+     {
+      "codigo": "39B",
+      "sector": "TURTZIOZ / TRUCÍOS Peñalba Arroila / Barranco",
+      "estado": "PROHIBIDO todo el año"
+     },
+     {
+      "codigo": "39C",
+      "sector": "TURTZIOZ / TRUCÍOS Peña del Sol",
+      "estado": "permitido (verde)"
+     }
+    ],
+    "en_cantermaps": "NO (falta; sin coordenadas abiertas)",
+    "enlaces": [
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Mapa_Eskalada_guneak_Zonas%20de%20escalada.pdf"
+    ]
+   },
+   {
+    "n": 40,
+    "zona": "Udalatx",
+    "colores_mapa": [
+     "amarillo",
+     "verde"
+    ],
+    "sectores": [
+     {
+      "codigo": "40A",
+      "sector": "Udalatx N-Ne",
+      "estado": "restricción temporal: prohibido 01/01 a 15/09 (dd/mm)"
+     },
+     {
+      "codigo": "40B",
+      "sector": "UDALATX Ongoeta Meategia / Mina",
+      "estado": "permitido (verde)"
+     }
+    ],
+    "en_cantermaps": "NO (falta; sin coordenadas abiertas)",
+    "enlaces": [
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Mapa_Eskalada_guneak_Zonas%20de%20escalada.pdf"
+    ]
+   },
+   {
+    "n": 41,
+    "zona": "Untzillatx",
+    "colores_mapa": [
+     "amarillo",
+     "verde"
+    ],
+    "sectores": [
+     {
+      "codigo": "41A",
+      "sector": "Untzillatx W-Fraileburu",
+      "estado": "restricción temporal: prohibido 01/02 a 15/09 (dd/mm)"
+     },
+     {
+      "codigo": "41B",
+      "sector": "Untzillatx S",
+      "estado": "permitido (verde)"
+     }
+    ],
+    "en_cantermaps": "NO (falta; sin coordenadas abiertas)",
+    "enlaces": [
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Mapa_Eskalada_guneak_Zonas%20de%20escalada.pdf"
+    ]
+   },
+   {
+    "n": 42,
+    "zona": "Urduliz",
+    "colores_mapa": [
+     "amarillo",
+     "verde"
+    ],
+    "sectores": [
+     {
+      "codigo": "42",
+      "sector": "URDULIZ Atxak / Peñas",
+      "estado": "ver observaciones del anexo (restricciones locales posibles)"
+     }
+    ],
+    "en_cantermaps": "escalada.json (OSM) — Peñas de Santa Marina (Urduliz)",
+    "enlaces": [
+     "https://www.bizkaia.eus/kirolak/escalada/zona-escalada/-/asset_publisher/Jr1pkxIhZPnM/content/zona-urduliz/880303",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Mapa_Eskalada_guneak_Zonas%20de%20escalada.pdf"
+    ]
+   },
+   {
+    "n": 43,
+    "zona": "Urragiko Atxa",
+    "colores_mapa": [
+     "rojo",
+     "amarillo"
+    ],
+    "sectores": [
+     {
+      "codigo": "43",
+      "sector": "URRAGIKO ATXA (Urrekoatxa)",
+      "estado": "restricción: zona roja todo el año + zonas amarillas 01/02-15/09"
+     }
+    ],
+    "en_cantermaps": "NO (falta; sin coordenadas abiertas)",
+    "enlaces": [
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Mapa_Eskalada_guneak_Zonas%20de%20escalada.pdf"
+    ]
+   },
+   {
+    "n": 44,
+    "zona": "Zanburu",
+    "colores_mapa": [
+     "rojo"
+    ],
+    "sectores": [
+     {
+      "codigo": "44",
+      "sector": "Zanburu",
+      "estado": "PROHIBIDO todo el año"
+     }
+    ],
+    "en_cantermaps": "NO (falta; sin coordenadas abiertas)",
+    "enlaces": [
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Mapa_Eskalada_guneak_Zonas%20de%20escalada.pdf"
+    ]
+   }
+  ]
+ },
+ "faltan_solo_enlace": [
+  {
+   "nombre": "Mugarra",
+   "actividad": "escalada deportiva",
+   "municipio": "Mañaria / Durangaldea (Bizkaia)",
+   "enlaces": [
+    "https://www.bizkaia.eus/kirolak/escalada/zona-escalada/-/asset_publisher/Jr1pkxIhZPnM/content/escalada-mugarra/880303",
+    "https://www.thecrag.com/es/escalar/spain/mugarra"
+   ],
+   "nota": "Zona clásica de Urkiola; no está en ninguna capa. Sectores con restricción (ver regulación de Bizkaia: 29A prohibido todo el año, 29B y 29C temporales)."
+  },
+  {
+   "nombre": "Indusi (Eskola, Ermita, Harrobi)",
+   "actividad": "escalada deportiva",
+   "municipio": "Dima (Bizkaia)",
+   "enlaces": [
+    "https://www.bizkaia.eus/kirolak/escalada/zona-escalada/-/asset_publisher/Jr1pkxIhZPnM/content/indusi/880303",
+    "https://www.bizkaia.eus/documents/880303/0/indusi.pdf/9ffaf34b-2ca8-f947-9fd5-a5b8603d879d?t=1794210820662"
+   ],
+   "nota": "Zona nueva del karst de Indusi (3 sectores). Revisar si la «Baltzola» de OpenStreetMap es la misma o está al lado."
+  },
+  {
+   "nombre": "Bedartzandi (Bedartzaundi)",
+   "actividad": "escalada deportiva",
+   "municipio": "Aulesti (Bizkaia)",
+   "enlaces": [
+    "https://www.bizkaia.eus/kirolak/escalada/zona-escalada/-/asset_publisher/Jr1pkxIhZPnM/content/bedartzandi-aulesti/880303"
+   ],
+   "nota": "No figura en el anexo de regulaciones de la DFB consultado: comprobar si está autorizada."
+  },
+  {
+   "nombre": "Apellaniz",
+   "actividad": "escalada deportiva",
+   "municipio": "Arraia-Maeztu (Araba/Álava)",
+   "enlaces": [
+    "https://www.thecrag.com/es/escalar/spain/apellaniz"
+   ]
+  },
+  {
+   "nombre": "Zona de escalada Aritxulegi",
+   "actividad": "escalada",
+   "municipio": "Oiartzun (Gipuzkoa)",
+   "enlaces": [
+    "https://datos.gob.es/catalogo/l02000020-censo-de-equipamientos-de-actividad-fisica-y-deportiva-2025"
+   ],
+   "nota": "Censo de equipamientos deportivos de Gipuzkoa 2025 (instalación 58134001): la fuente no trae coordenadas."
+  },
+  {
+   "nombre": "Zona de escalada Aiako Harria-Muganix",
+   "actividad": "escalada",
+   "municipio": "Oiartzun (Gipuzkoa)",
+   "enlaces": [
+    "https://datos.gob.es/catalogo/l02000020-censo-de-equipamientos-de-actividad-fisica-y-deportiva-2025"
+   ],
+   "nota": "Censo de Gipuzkoa 2025 (instalación 58134201), sin coordenadas. Puede ser parte de Aiako Harria, que ya está (IDENA/otras fuentes): revisar."
+  },
+  {
+   "nombre": "Refugio Almike y Refugio Arene Pelaio Deuna",
+   "actividad": "refugio (dudoso)",
+   "municipio": "Bermeo (Bizkaia)",
+   "enlaces": [
+    "https://www.euskadi.eus/equipamiento/refugio-almike/57579601/web01-a2kijoko/es/",
+    "https://www.euskadi.eus/equipamiento/refugio-arene-pelaio-deuna/57579801/web01-a2kijoko/es/"
+   ],
+   "nota": "Están en el censo deportivo de Euskadi (CC BY 4.0, con coordenadas) pero no queda claro que sean refugios de montaña: no añadidos hasta revisar."
+  },
+  {
+   "nombre": "Catálogo de cavidades de Burgos (G.E. Edelweiss)",
+   "actividad": "cuevas",
+   "municipio": "Provincia de Burgos (Merindades, Ojo Guareña, Páramos)",
+   "enlaces": [
+    "https://grupoedelweiss.com/pdf/BD_Listados/Base%20de%20Datos.Municipios.pdf"
+   ],
+   "nota": "Base de datos del Grupo Espeleológico Edelweiss (Diputación de Burgos): con derechos, sin coordenadas reutilizables. Sería la fuente buena para el norte de Burgos si se pide permiso."
+  },
+  {
+   "nombre": "Cuevas turísticas de Euskadi (Pozalagua, Santimamiñe, Arrikrutz, Ekainberri, Altxerri, Arenaza, Venta Laperra, Solacueva)",
+   "actividad": "cuevas (turísticas/arqueológicas)",
+   "municipio": "Euskadi",
+   "enlaces": [
+    "https://opendata.euskadi.eus/contenidos/ds_recursos_turisticos/cuevas_restos_arqueologicos/opendata/cuevas.geojson"
+   ],
+   "nota": "Open Data Euskadi (CC BY 4.0, con coordenadas). No añadidas: son visitas guiadas o cuevas con arte rupestre cerradas; si se quiere, como 2.ª fuente con aviso «solo visita guiada / cerrada»."
+  }
+ ],
+ "datos_corregidos": [
+  {
+   "ids": [
+    "F-OSM-0036",
+    "F-OSM-0037",
+    "F-OSM-0038",
+    "F-OSM-0079"
+   ],
+   "cambio": "Ferratas de Sobrón (Cresta Sobrón tramos 1-3 y Harri Gorri): zona «Burgos, Castilla y León» → «Sobrón, Lantarón (Araba/Álava)»; tramo 1 tenía provincia Burgos/Castilla y León. Están en la orilla alavesa del embalse (municipio Lantarón, como ya decía geo/T.json)."
+  }
+ ],
+ "licencias_revisadas": [
+  {
+   "fuente": "b5m — Diputación Foral de Gipuzkoa (catálogo espeleológico de Aranzadi)",
+   "licencia": "reutilización libre citando la autoría (aviso legal de b5m)",
+   "uso": "importado (C-GI)"
+  },
+  {
+   "fuente": "Censo de instalaciones deportivas de Euskadi — Gobierno Vasco",
+   "licencia": "CC BY 4.0",
+   "uso": "importado (F-EUS, R-EUS, euscid)"
+  },
+  {
+   "fuente": "bizkaia.eus (fichas de zonas y regulación de escalada)",
+   "licencia": "© Diputación Foral de Bizkaia, todos los derechos (aviso legal)",
+   "uso": "solo enlace y estado normativo"
+  },
+  {
+   "fuente": "Censo de equipamientos deportivos de Gipuzkoa 2025 (Gipuzkoa Irekia)",
+   "licencia": "datos abiertos, sin coordenadas",
+   "uso": "solo nombre"
+  },
+  {
+   "fuente": "theCrag, Climbingaway, 27crags, Wikiloc, Yumping/Picuco",
+   "licencia": "con derechos",
+   "uso": "solo enlace"
+  },
+  {
+   "fuente": "IDENA Navarra (toponimia, refugios)",
+   "licencia": "CC BY 4.0",
+   "uso": "revisado: los topónimos de refugio/cabaña/txabola son casi todos parajes, no refugios; no se importa"
+  }
+ ]
+}
