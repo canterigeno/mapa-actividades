@@ -1,0 +1,456 @@
+{
+ "version": "2026-12-10 13:54 (parkings 2: +25 parkings de la FCME y de Descente-Canyon que no se pueden atribuir con seguridad a un barranco sin parking)",
+ "nota": "Parkings de barrancos que NO entran en el mapa porque la posición es deducida o aproximada, o porque la fuente no dice claramente que sea de ese barranco. Para que Rafael los revise: si vale, se pasa a datos.json con su origen y enlace. «via_osm_m» = distancia (m) y tipo de la vía o aparcamiento de OpenStreetMap más cercano (solo comprobación).",
+ "propuestas": [
+  {
+   "id": "B-IB-0003",
+   "nombre": "Poyatos",
+   "ccaa": "Castilla-La Mancha",
+   "parking": "inferior",
+   "lat": 40.43426,
+   "lon": -2.034411,
+   "fuente": "FCME My Maps: «Aparcamiento con Combinación de vehículos. Cañón de Poyatos o Arroyo de la Dehesa»",
+   "enlace": "https://www.google.com/maps/d/viewer?mid=15gJkFKp_kZGlhqmQHQKcGH-cIDk",
+   "distancia_km": 0.64,
+   "via_osm_m": [
+    4,
+    "track"
+   ],
+   "motivo": "La FCME lo marca como aparcamiento para la combinación de coches; el barranco no tiene la combinación anotada (el parking general ya está puesto). ¿Poner como parking inferior?",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 13:54"
+  },
+  {
+   "id": "B-IB-1030",
+   "nombre": "Barranco de Chorreones",
+   "ccaa": "Castilla-La Mancha",
+   "parking": "superior",
+   "lat": 38.29268,
+   "lon": -2.42462,
+   "fuente": "FCME My Maps: «Aparcamiento 1 (Chorreones)»",
+   "enlace": "https://www.google.com/maps/d/viewer?mid=15gJkFKp_kZGlhqmQHQKcGH-cIDk",
+   "distancia_km": 1.22,
+   "via_osm_m": [
+    2,
+    "residential"
+   ],
+   "motivo": "La FCME marca 3 aparcamientos para Chorreones; en el mapa va el más cercano («Chorreones. Derecha. Y aparcamiento 2»). Alternativa.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 13:54"
+  },
+  {
+   "id": "B-IB-1030",
+   "nombre": "Barranco de Chorreones",
+   "ccaa": "Castilla-La Mancha",
+   "parking": "superior",
+   "lat": 38.28856,
+   "lon": -2.42339,
+   "fuente": "FCME My Maps: «Aparcamiento 3. Chorreones»",
+   "enlace": "https://www.google.com/maps/d/viewer?mid=15gJkFKp_kZGlhqmQHQKcGH-cIDk",
+   "distancia_km": 0.78,
+   "via_osm_m": [
+    9,
+    "secondary"
+   ],
+   "motivo": "Alternativa (ver arriba).",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 13:54"
+  },
+  {
+   "id": "B-IB-1226",
+   "nombre": "Salto del Pájaro",
+   "ccaa": "Castilla-La Mancha",
+   "parking": "superior",
+   "lat": 38.26042,
+   "lon": -2.41086,
+   "fuente": "FCME My Maps: «Aparcamiento 2 (Guerreros)»",
+   "enlace": "https://www.google.com/maps/d/viewer?mid=15gJkFKp_kZGlhqmQHQKcGH-cIDk",
+   "distancia_km": 0.47,
+   "via_osm_m": [
+    9,
+    "track"
+   ],
+   "motivo": "Aparcamiento de la FCME para el Salto del Guerrero, a 0,5 km del Salto del Pájaro: probablemente sirve, sin nombre propio.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 13:54"
+  },
+  {
+   "id": "B-IB-1227",
+   "nombre": "Salto del Tornajico",
+   "ccaa": "Castilla-La Mancha",
+   "parking": "superior",
+   "lat": 38.24301,
+   "lon": -2.42476,
+   "fuente": "FCME My Maps: «Aparcamiento 1 (Guerreros)»",
+   "enlace": "https://www.google.com/maps/d/viewer?mid=15gJkFKp_kZGlhqmQHQKcGH-cIDk",
+   "distancia_km": 0.85,
+   "via_osm_m": [
+    0,
+    "unclassified"
+   ],
+   "motivo": "Aparcamiento de la FCME para el Salto del Guerrero, a 0,85 km del Salto del Tornajico: probablemente sirve, sin nombre propio.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 13:54"
+  },
+  {
+   "id": "B-OC-0202",
+   "nombre": "Espinea",
+   "ccaa": "Castilla-La Mancha",
+   "parking": "superior",
+   "lat": 38.35751,
+   "lon": -2.33115,
+   "fuente": "FCME My Maps: «Aparcamiento 2. Cuesta Empedrada»",
+   "enlace": "https://www.google.com/maps/d/viewer?mid=15gJkFKp_kZGlhqmQHQKcGH-cIDk",
+   "distancia_km": 1.5,
+   "via_osm_m": [
+    6,
+    "secondary"
+   ],
+   "motivo": "Espinea queda a 1,5 km del aparcamiento de Cuesta Empedrada (FCME); no consta que sea el suyo.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 13:54"
+  },
+  {
+   "id": "B-IB-0088",
+   "nombre": "Barranco de las Majadas u Hocecilla",
+   "ccaa": "Castilla-La Mancha",
+   "parking": "superior",
+   "lat": 40.25422,
+   "lon": -2.07835,
+   "fuente": "FCME My Maps: «Aparcamiento Las Majadas»",
+   "enlace": "https://www.google.com/maps/d/viewer?mid=15gJkFKp_kZGlhqmQHQKcGH-cIDk",
+   "distancia_km": 6.7,
+   "via_osm_m": [
+    6,
+    "track"
+   ],
+   "motivo": "Mismo nombre (Las Majadas) pero a 6,7 km del punto del barranco: comprobar si el punto del barranco está bien.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 13:54"
+  },
+  {
+   "id": "B-IB-1616",
+   "nombre": "Cañón de Santa María",
+   "ccaa": "Castilla-La Mancha",
+   "parking": "superior",
+   "lat": 40.23666,
+   "lon": -2.07302,
+   "fuente": "FCME My Maps: «Aparcamiento Cañón del Júcar»",
+   "enlace": "https://www.google.com/maps/d/viewer?mid=15gJkFKp_kZGlhqmQHQKcGH-cIDk",
+   "distancia_km": 1.79,
+   "via_osm_m": [
+    0,
+    "service"
+   ],
+   "motivo": "A 1,8 km del Cañón de Santa María; la FCME no lo atribuye a este barranco.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 13:54"
+  },
+  {
+   "id": "B-IB-0977",
+   "nombre": "Cañón Casas del Cerro",
+   "ccaa": "Castilla-La Mancha",
+   "parking": "superior",
+   "lat": 39.17913,
+   "lon": -1.41168,
+   "fuente": "FCME My Maps: «Aparcamiento de Barranco de Nogueras I y II»",
+   "enlace": "https://www.google.com/maps/d/viewer?mid=15gJkFKp_kZGlhqmQHQKcGH-cIDk",
+   "distancia_km": 1.0,
+   "via_osm_m": [
+    11,
+    "secondary"
+   ],
+   "motivo": "A 1,0 km del Cañón Casas del Cerro; ¿es el mismo barranco con otro nombre?",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 13:54"
+  },
+  {
+   "id": "B-IB-1623",
+   "nombre": "Cañón de Lagunillos",
+   "ccaa": "Castilla-La Mancha",
+   "parking": "superior",
+   "lat": 40.385838,
+   "lon": -1.963328,
+   "fuente": "FCME My Maps: «Aparcamiento Umbría de Guillomar»",
+   "enlace": "https://www.google.com/maps/d/viewer?mid=15gJkFKp_kZGlhqmQHQKcGH-cIDk",
+   "distancia_km": 0.99,
+   "via_osm_m": [
+    12,
+    "track"
+   ],
+   "motivo": "A 1,0 km del Cañón de Lagunillos; atribuido por la FCME a otro barranco.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 13:54"
+  },
+  {
+   "id": "B-IB-1649",
+   "nombre": "Barranco del Vallegón Inferior",
+   "ccaa": "Asturias",
+   "parking": "inferior",
+   "lat": 43.236729,
+   "lon": -5.092485,
+   "fuente": "Descente-Canyon: «Vallegón», parking aval",
+   "enlace": "https://www.descente-canyon.com/canyoning/canyon/21648/Vallegon.html",
+   "distancia_km": 0.29,
+   "via_osm_m": [
+    23,
+    "trunk"
+   ],
+   "motivo": "La ficha de DC es el Vallegón entero; el nuestro es el inferior. El de abajo (aval, a 0,3 km) seguramente sirve.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 13:54"
+  },
+  {
+   "id": "B-IB-1649",
+   "nombre": "Barranco del Vallegón Inferior",
+   "ccaa": "Asturias",
+   "parking": "superior",
+   "lat": 43.235451,
+   "lon": -5.07607,
+   "fuente": "Descente-Canyon: «Vallegón», parking amont",
+   "enlace": "https://www.descente-canyon.com/canyoning/canyon/21648/Vallegon.html",
+   "distancia_km": 1.07,
+   "via_osm_m": [
+    1,
+    "tertiary"
+   ],
+   "motivo": "Parking de arriba del Vallegón entero (a 1,1 km del inferior).",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 13:54"
+  },
+  {
+   "id": "B-IB-1683",
+   "nombre": "Barranco de La Cañada la Bica",
+   "ccaa": "Canarias",
+   "parking": "superior",
+   "lat": 28.182209,
+   "lon": -17.20146,
+   "fuente": "Descente-Canyon: «Vica», parking amont",
+   "enlace": "https://www.descente-canyon.com/canyoning/canyon/22285/Vica.html",
+   "distancia_km": 0.93,
+   "via_osm_m": [
+    50,
+    "unclassified"
+   ],
+   "motivo": "Cañada la Bica = Vica (b/v), a 0,4 km; con parking amont y aval.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 13:54"
+  },
+  {
+   "id": "B-IB-1683",
+   "nombre": "Barranco de La Cañada la Bica",
+   "ccaa": "Canarias",
+   "parking": "inferior",
+   "lat": 28.185299,
+   "lon": -17.189844,
+   "fuente": "Descente-Canyon: «Vica», parking aval",
+   "enlace": "https://www.descente-canyon.com/canyoning/canyon/22285/Vica.html",
+   "distancia_km": 0.33,
+   "via_osm_m": [
+    10,
+    "primary"
+   ],
+   "motivo": "Ver arriba.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 13:54"
+  },
+  {
+   "id": "B-IB-1735",
+   "nombre": "Barranco Mantuba",
+   "ccaa": "Canarias",
+   "parking": "superior",
+   "lat": 28.352579,
+   "lon": -16.803213,
+   "fuente": "Descente-Canyon: «Lomo Morin», parking amont",
+   "enlace": "https://www.descente-canyon.com/canyoning/canyon/24073/Lomo-Morin.html",
+   "distancia_km": 0.79,
+   "via_osm_m": [
+    6,
+    "service"
+   ],
+   "motivo": "DC «Lomo Morin» está a 0,09 km de Barranco Mantuba: ¿mismo barranco con otro nombre?",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 13:54"
+  },
+  {
+   "id": "B-IB-1735",
+   "nombre": "Barranco Mantuba",
+   "ccaa": "Canarias",
+   "parking": "inferior",
+   "lat": 28.364826,
+   "lon": -16.817436,
+   "fuente": "Descente-Canyon: «Lomo Morin», parking aval",
+   "enlace": "https://www.descente-canyon.com/canyoning/canyon/24073/Lomo-Morin.html",
+   "distancia_km": 1.18,
+   "via_osm_m": [
+    1,
+    "service"
+   ],
+   "motivo": "Ver arriba.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 13:54"
+  },
+  {
+   "id": "B-IB-1737",
+   "nombre": "Barranco de Cuevas Negras",
+   "ccaa": "Canarias",
+   "parking": "superior",
+   "lat": 28.348532,
+   "lon": -16.807112,
+   "fuente": "Descente-Canyon: «Cochinos», parking amont",
+   "enlace": "https://www.descente-canyon.com/canyoning/canyon/24078/Cochinos.html",
+   "distancia_km": 0.6,
+   "via_osm_m": [
+    4,
+    "unclassified"
+   ],
+   "motivo": "DC «Cochinos» a 0,14 km de Barranco de Cuevas Negras: ¿mismo barranco?",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 13:54"
+  },
+  {
+   "id": "B-IB-1737",
+   "nombre": "Barranco de Cuevas Negras",
+   "ccaa": "Canarias",
+   "parking": "inferior",
+   "lat": 28.364799,
+   "lon": -16.817436,
+   "fuente": "Descente-Canyon: «Cochinos», parking aval",
+   "enlace": "https://www.descente-canyon.com/canyoning/canyon/24078/Cochinos.html",
+   "distancia_km": 1.87,
+   "via_osm_m": [
+    1,
+    "service"
+   ],
+   "motivo": "Ver arriba.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 13:54"
+  },
+  {
+   "id": "B-IB-1809",
+   "nombre": "Barranco de San Jerónimo",
+   "ccaa": "Canarias",
+   "parking": "superior",
+   "lat": 28.494858,
+   "lon": -16.419903,
+   "fuente": "Descente-Canyon: «Castillo», parking amont",
+   "enlace": "https://www.descente-canyon.com/canyoning/canyon/24080/Castillo.html",
+   "distancia_km": 0.22,
+   "via_osm_m": [
+    6,
+    "secondary"
+   ],
+   "motivo": "DC «Castillo» a 0,18 km de Barranco de San Jerónimo: ¿mismo barranco?",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 13:54"
+  },
+  {
+   "id": "B-IB-1809",
+   "nombre": "Barranco de San Jerónimo",
+   "ccaa": "Canarias",
+   "parking": "inferior",
+   "lat": 28.502724,
+   "lon": -16.424015,
+   "fuente": "Descente-Canyon: «Castillo», parking aval",
+   "enlace": "https://www.descente-canyon.com/canyoning/canyon/24080/Castillo.html",
+   "distancia_km": 0.83,
+   "via_osm_m": [
+    2,
+    "service"
+   ],
+   "motivo": "Ver arriba.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 13:54"
+  },
+  {
+   "id": "B-IB-1662",
+   "nombre": "Barranco de las Hayas",
+   "ccaa": "Canarias",
+   "parking": "superior",
+   "lat": 28.128189,
+   "lon": -17.312201,
+   "fuente": "Descente-Canyon: «Lances», parking amont",
+   "enlace": "https://www.descente-canyon.com/canyoning/canyon/23424/Lances.html",
+   "distancia_km": 0.47,
+   "via_osm_m": [
+    1,
+    "track"
+   ],
+   "motivo": "DC «Lances» a 0,21 km de Barranco de las Hayas (y Garañones a 0,09 km): ¿mismo barranco?",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 13:54"
+  },
+  {
+   "id": "B-IB-1662",
+   "nombre": "Barranco de las Hayas",
+   "ccaa": "Canarias",
+   "parking": "inferior",
+   "lat": 28.120398,
+   "lon": -17.309664,
+   "fuente": "Descente-Canyon: «Lances», parking aval",
+   "enlace": "https://www.descente-canyon.com/canyoning/canyon/23424/Lances.html",
+   "distancia_km": 0.52,
+   "via_osm_m": [
+    3,
+    "residential"
+   ],
+   "motivo": "Ver arriba.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 13:54"
+  },
+  {
+   "id": "B-IB-1153",
+   "nombre": "Hoz del Vau Azones",
+   "ccaa": "Asturias",
+   "parking": "superior",
+   "lat": 43.296074,
+   "lon": -4.770234,
+   "fuente": "Descente-Canyon: «I Caleyu et La Hoz de Miñances», parking",
+   "enlace": "https://www.descente-canyon.com/canyoning/canyon/22239/I-Caleyu-et-La-Hoz-de-Minances.html",
+   "distancia_km": 1.55,
+   "via_osm_m": [
+    3,
+    "primary"
+   ],
+   "motivo": "Parking de la ficha de DC que incluye una «Hoz»; a 1,6 km de la Hoz del Vau Azones.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 13:54"
+  },
+  {
+   "id": "B-IB-1499",
+   "nombre": "Hoz de Mildón",
+   "ccaa": "Asturias",
+   "parking": "superior",
+   "lat": 43.296074,
+   "lon": -4.770234,
+   "fuente": "Descente-Canyon: «I Caleyu et La Hoz de Miñances», parking",
+   "enlace": "https://www.descente-canyon.com/canyoning/canyon/22239/I-Caleyu-et-La-Hoz-de-Minances.html",
+   "distancia_km": 1.33,
+   "via_osm_m": [
+    3,
+    "primary"
+   ],
+   "motivo": "¿La Hoz de Miñances es la Hoz de Mildón? A 1,3 km.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 13:54"
+  },
+  {
+   "id": "B-IB-2032",
+   "nombre": "Salt des Mirador des Pi",
+   "ccaa": "Illes Balears",
+   "parking": "superior",
+   "lat": 39.70779,
+   "lon": 2.596775,
+   "fuente": "Descente-Canyon: «Salt de Vistamar», parking amont",
+   "enlace": "https://www.descente-canyon.com/canyoning/canyon/2847/Salt-de-Vistamar.html",
+   "distancia_km": 3.26,
+   "via_osm_m": [
+    7,
+    "parking"
+   ],
+   "motivo": "A 3,3 km del Salt des Mirador des Pi: nombre distinto.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 13:54"
+  }
+ ]
+}
