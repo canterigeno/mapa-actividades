@@ -1,3 +1,4 @@
+// CanterMaps v3.41 (2026-12-10 13:40, decisión de Rafael 13:16): las zonas de escalada que faltaban entran con la posición de theCrag o 27crags (u otra fuente), y la ficha lo dice en «Origen del punto: posición: theCrag/27crags» con su enlace.
 // CanterMaps v3.40 (2026-12-10 13:20, Rafael 13:04): AVISO DE REGULACIÓN DE ESCALADA visible en ficha, marcador (insignia ⛔/⚠) y lista: prohibido todo el año = rojo; por fechas = naranja con las fechas; resoluciones de zona (p. ej. BOJA) = aviso neutro; enlaces a la fuente oficial. Lo que no es escalar (acceso, acampada, equipar) no pone rojo. Datos de escalador también en las escuelas de Camptocamp; roca en castellano.
 // CanterMaps v3.39 (2026-12-10 13:15, aprobado por Rafael 12:44): la FUENTE también se parte: las cuevas ocultas por defecto viven en datos-extra/<PREF>.json (herramientas/recoloca.py, LEEME-DATOS.md); los trozos x/xd van por fichero fuente con desplazamiento g0 y todos llevan el municipio de cada fila (_g), así que la web ya no baja geo/T.json.
 // CanterMaps v3.38 (2026-12-10 13:30, petición de Rafael 12:47): ficha de ESCALADA útil para un escalador — botón «🧗 Web de escaladores» y «📄 Croquis», el portal oficial solo como «Origen del punto», tipo de escalada, roca, orientación, nº de vías, grados, longitud, aproximación, parking y aviso visible de regulación (prohibida / temporal); ver «v3.38».
@@ -1073,7 +1074,7 @@ function fichaY(y) {
       y.ro ? ['Roca', zRo(y.ro)] : null, y.ori ? ['Orientación', y.ori] : null, y.nv ? ['Nº de vías', (d.web ? '≈ ' : '') + y.nv + (obs && !d.web ? ' (según el Observatorio)' : '')] : null, gr ? ['Grados', gr] : null,
       y.lm ? ['Altura / vía más larga', y.lm + ' m'] : null, y.pr ? ['Zona', y.pr] : null,
       ['Ojo', d.web || d.cq ? 'Resumen de webs de escaladores: mira su web y el croquis, y comprueba accesos y restricciones (aves, propiedad) antes de ir.' : y.nv || y.gmax ? 'Datos resumidos de la fuente: mira sus enlaces (reseñas, croquis) y comprueba accesos y restricciones (aves, propiedad) antes de ir.' : 'De esta fuente solo tenemos el sitio y el nombre: mira sus enlaces (reseñas, croquis) y el mapa de origen, y comprueba accesos y restricciones (aves, propiedad) antes de ir.']];
-    const bt = zBot(d) + ggLn(lc), ori = [d.og ? [d.og, 'portal oficial'] : null, ...fs.map(f => [f[1], f[2] === 'mm' ? 'mapa de origen' : f[0].split(' (')[0].split(' — ')[0]]), ...lo.filter(u => u !== d.og).map(u => [u, ''])];
+    const bt = zBot(d) + ggLn(lc), ori = [x.pos ? [x.pos[1] || d.web || '#', 'posición: ' + x.pos[0]] : null, d.og ? [d.og, 'portal oficial'] : null, ...fs.filter(f => f[2] !== 'esc').map(f => [f[1], f[2] === 'mm' ? 'mapa de origen' : f[0].split(' (')[0].split(' — ')[0]]), ...lo.filter(u => u !== d.og).map(u => [u, ''])];   // v3.41: fuente de la posición (theCrag / 27crags…)
     return `<div class="pop"><b>${esc(d.ne && !/\(/.test(y.n || '') ? d.ne : y.n || 'Zona de escalada')}</b>${zReg(d)}${bt ? `<div class="fts">${bt}</div>` : ''}${tabla(R)}${ex.pk}${zOri(ori)}
     ${gm}<p class="yat"><small>Fuente: ${ggCred(y.fu || [])}${d.web || d.cq ? ' · web y croquis: solo enlace a sus autores' : ''}</small></p></div>`;
   }
@@ -1240,7 +1241,8 @@ const zRegLista = y => { const k = zRegK(zDat(y).reg); return k === 'r' ? ' · �
 function zExtra(y, d) {   // filas y bloques comunes
   const pk = d.pk && d.pk.length === 2 ? `<div class="pks">🅿️ Parking: <a href="https://www.google.com/maps/dir/?api=1&destination=${+d.pk[0]},${+d.pk[1]}" target="_blank" rel="noopener" class="gps" title="Cómo llegar al parking (GPS)">${GPSI} GPS</a></div>` : '';
   return {R: [d.ne && fold(d.ne) !== fold(y.n || '') ? ['Nombre entre escaladores', d.ne] : null, d.ap ? ['Aproximación', d.ap] : null], pk}; }
-const zOri = ls => { ls = ls.filter(l => l && /^https?:\/\//i.test(l[0])); return ls.length ? `<p class="zor"><small>Origen del punto: ${ls.map(l => `<a href="${esc(l[0])}" target="_blank" rel="noopener">${esc(l[1] || l[0].replace(/^https?:\/\/(www\.)?/i, '').split('/')[0])}</a>`).join(' · ')}</small></p>` : ''; };
+const zOri = ls => { ls = ls.filter(l => l && /^https?:\/\//i.test(l[0]));   // v3.41: «posición: theCrag» va la primera
+ return ls.length ? `<p class="zor"><small>Origen del punto: ${ls.map(l => `<a href="${esc(l[0])}" target="_blank" rel="noopener">${esc(l[1] || l[0].replace(/^https?:\/\/(www\.)?/i, '').split('/')[0])}</a>`).join(' · ')}</small></p>` : ''; };
 function c2Html(y) {
   if (!y.c2) return '';
   return `<div class="zc2"><b>🧗 Camptocamp (segunda fuente)</b>${y.c2.map(e => { const g = e[3] && e[4] ? (e[3] === e[4] ? e[3] : e[3] + ' a ' + e[4]) : (e[4] || e[3] || ''), u = 'https://www.camptocamp.org/waypoints/' + e[0];
@@ -1254,7 +1256,7 @@ function ggUne() {   // v3.28: segunda fuente (My Maps / Observatorio de Aragón
 }
 const ggLn = ls => (ls || []).filter(u => /^https?:\/\//i.test(u)).map(u => `<a class="ft" href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\/(www\.)?/i, '').split('/')[0])}</a>`).join('');
 function ggCred(fis) {
-  return [...new Set(fis)].map(i => GGF[i]).filter(Boolean).map(f => f[2] === 'mm'
+  return [...new Set(fis)].map(i => GGF[i]).filter(Boolean).map(f => f[2] === 'esc' ? 'posición y datos resumidos de webs de escaladores (theCrag, 27crags, clubes, federaciones; enlaces en la ficha, © sus autores)' : f[2] === 'mm'
     ? `punto, nombre y enlaces del <a href="${esc(f[1])}" target="_blank" rel="noopener">${esc(f[0])}</a> (mapa público; gracias a su autor por compartirlo)`
     : `<a href="${esc(f[1])}" target="_blank" rel="noopener">${esc(f[0])}</a> · <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>`).join(' · ');
 }
@@ -2197,7 +2199,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.40';
+const APP_V = 'v3.41';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
