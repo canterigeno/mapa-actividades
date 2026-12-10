@@ -1,6 +1,6 @@
 // Service worker — escalada integración (2026-12-10): caché cm-app-v257, datos-v153; ficha de escalador v3.38 y propuestas de escalada aplicadas
 // Service worker — datos (agente-deportista, 2026-12-10 13:01): caché datos-v152; provincias corregidas en 201 filas (deportista local es)
-// Service worker — CanterMaps v3.37 (2026-12-10 13:20; caché cm-app-v256, datos-v151): «🛖 Refugios libres» enseña también los refugios libres de la tabla (OSM, Observatorio…) sin repetidos con Refuges.info (fallo de usuario en la Selva de Oza: Refugio la Cantina y Guarrinza); fichas de la Cantina, Guarrinza, Saburcal y La Mina.
+// Service worker — CanterMaps v3.37 (2026-12-10 12:58; caché cm-app-v256, datos-v151): «🛖 Refugios libres» enseña también los refugios libres de la tabla (OSM, Observatorio…) sin repetidos con Refuges.info (fallo de usuario en la Selva de Oza: Refugio la Cantina y Guarrinza); fichas de la Cantina, Guarrinza, Saburcal y La Mina.
 // Service worker — datos (agente-deportista, 2026-12-10 12:50): caché datos-v150; normativa BOJA en barrancos y Tajo del Molino
 // Service worker — datos (agente-deportista, 2026-12-10 12:50): caché datos-v149; deportista local del noroeste — Asturias: 3 refugios y 1 camping
 // Service worker — datos (agente-deportista, 2026-12-10 12:48): caché datos-v148; regulación BOCM 2025 en La Pedriza
