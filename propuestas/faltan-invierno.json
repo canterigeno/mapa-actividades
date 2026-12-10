@@ -1,0 +1,1450 @@
+{
+ "version": "faltan-invierno v1 (2026-12-10 23:55, CanterMaps invierno — deportista local)",
+ "nota": "Itinerarios de hielo, mixto, corredores, alpinismo, crestas, raquetas y esquí de montaña de España que citan fuentes locales pero NO se han puesto en el mapa (sin posición publicada, duplicado, posible solape o sin fuente local), y regulaciones sin texto definitivo leído o sin zona clara. Solo datos factuales con su fuente.",
+ "itinerarios": [
+  {
+   "nombre": "Cascada de hielo de Los Militares",
+   "actividad": "hielo",
+   "zona": "Sierra Nevada",
+   "provincia": "Granada",
+   "municipio": null,
+   "lat": null,
+   "lon": null,
+   "pos_publicada": false,
+   "pos_fuente": null,
+   "grado": null,
+   "desnivel": null,
+   "orientacion": null,
+   "epoca": "invierno",
+   "acceso": null,
+   "altitud_max": null,
+   "fuentes": [
+    {
+     "nombre": "Travesía Pirenaica – mejores vías de hielo y nieve en Sierra Nevada",
+     "url": "https://travesiapirenaica.com/en/?p=15787"
+    }
+   ],
+   "duplicado_de": null,
+   "notas": "Citada como clásica local; sin posición ni datos publicados en la fuente leída.",
+   "motivo": "sin posición publicada por ninguna fuente"
+  },
+  {
+   "nombre": "Drytooling de Los Peñones",
+   "actividad": "mixto",
+   "zona": "Sierra Nevada",
+   "provincia": "Granada",
+   "municipio": null,
+   "lat": null,
+   "lon": null,
+   "pos_publicada": false,
+   "pos_fuente": null,
+   "grado": null,
+   "desnivel": null,
+   "orientacion": null,
+   "epoca": "todo el año (dry)",
+   "acceso": null,
+   "altitud_max": null,
+   "fuentes": [
+    {
+     "nombre": "Travesía Pirenaica – mejores vías de hielo y nieve en Sierra Nevada",
+     "url": "https://travesiapirenaica.com/en/?p=15787"
+    }
+   ],
+   "duplicado_de": null,
+   "notas": "Sector local de dry; ubicación no confirmada (OSM tiene varios 'Los Peñones').",
+   "motivo": "sin posición publicada por ninguna fuente"
+  },
+  {
+   "nombre": "Peñalara — Canal Central",
+   "actividad": "corredor",
+   "zona": "Guadarrama",
+   "provincia": "Segovia/Madrid",
+   "municipio": "Real Sitio de San Ildefonso / Rascafría",
+   "lat": 40.85004,
+   "lon": -3.95607,
+   "pos_publicada": true,
+   "pos_fuente": {
+    "nombre": "OpenStreetMap – Peñalara",
+    "url": "https://www.openstreetmap.org/node/840703994",
+    "que_es": "cumbre (salida de la canal)"
+   },
+   "grado": "F/PD- (35-45°, resaltes)",
+   "desnivel": "~300 m",
+   "orientacion": "N",
+   "epoca": "invierno",
+   "acceso": "Puerto de Cotos (1830 m) → Laguna Grande (60 min) → base (30 min)",
+   "altitud_max": 2428,
+   "fuentes": [
+    {
+     "nombre": "Carreras de Montaña (Mayayo) – Canal Central de Peñalara",
+     "url": "https://carrerasdemontana.com/2025/02/09/canal-central-penalara-invernal-guia-mayayo/"
+    },
+    {
+     "nombre": "Pyrenaica nº 165 (J. Sánchez), Guadarrama invernal",
+     "url": "https://pyrenaica.emf.eus/wp-content/uploads/hemeroteka/165/pdf/pyrenaica_165_24.pdf"
+    }
+   ],
+   "duplicado_de": null,
+   "notas": "Pyrenaica la llama 'Tubo central'. Ojo: comprobar que no sea el 'Couloir SE classique' de c2c 1556251 (misma cumbre, orientación distinta).",
+   "motivo": "puede solaparse con vías de Camptocamp (1556251 / 1624725): revisar a mano"
+  },
+  {
+   "nombre": "Peñalara — Canal del Robot",
+   "actividad": "corredor",
+   "zona": "Guadarrama",
+   "provincia": "Segovia/Madrid",
+   "municipio": "Real Sitio de San Ildefonso",
+   "lat": null,
+   "lon": null,
+   "pos_publicada": false,
+   "pos_fuente": null,
+   "grado": "corta",
+   "desnivel": null,
+   "orientacion": "N",
+   "epoca": "invierno",
+   "acceso": "Puerto de Cotos → Laguna Grande",
+   "altitud_max": null,
+   "fuentes": [
+    {
+     "nombre": "Carreras de Montaña (Mayayo) – Canal Central de Peñalara",
+     "url": "https://carrerasdemontana.com/2025/02/09/canal-central-penalara-invernal-guia-mayayo/"
+    }
+   ],
+   "duplicado_de": null,
+   "notas": "Da acceso a las canales de la Segunda Hermana.",
+   "motivo": "sin posición publicada por ninguna fuente"
+  },
+  {
+   "nombre": "Peñalara — Canal de la Ceja",
+   "actividad": "corredor",
+   "zona": "Guadarrama",
+   "provincia": "Segovia/Madrid",
+   "municipio": "Real Sitio de San Ildefonso",
+   "lat": null,
+   "lon": null,
+   "pos_publicada": false,
+   "pos_fuente": null,
+   "grado": "hielo en el estrechamiento",
+   "desnivel": null,
+   "orientacion": null,
+   "epoca": "invierno",
+   "acceso": "Laguna Grande",
+   "altitud_max": null,
+   "fuentes": [
+    {
+     "nombre": "Pyrenaica nº 165 (J. Sánchez), Guadarrama invernal",
+     "url": "https://pyrenaica.emf.eus/wp-content/uploads/hemeroteka/165/pdf/pyrenaica_165_24.pdf"
+    }
+   ],
+   "duplicado_de": "1625194",
+   "notas": "Ya en c2c como 'Hermana Mayor — Tubo de la Ceja'.",
+   "motivo": "duplicado de Camptocamp 1625194"
+  },
+  {
+   "nombre": "La Maliciosa — canales de la vertiente Sur",
+   "actividad": "corredor",
+   "zona": "Guadarrama",
+   "provincia": "Madrid",
+   "municipio": "Becerril de la Sierra / Navacerrada",
+   "lat": 40.76713,
+   "lon": -3.96862,
+   "pos_publicada": true,
+   "pos_fuente": {
+    "nombre": "OpenStreetMap – La Maliciosa",
+    "url": "https://www.openstreetmap.org/node/364096699",
+    "que_es": "cumbre"
+   },
+   "grado": null,
+   "desnivel": "400 m",
+   "orientacion": "S",
+   "epoca": "invierno",
+   "acceso": "Puerto de Navacerrada por el collado de las Cabrillas (3,5-4 h)",
+   "altitud_max": 2227,
+   "fuentes": [
+    {
+     "nombre": "Pyrenaica nº 165 (J. Sánchez), Guadarrama invernal",
+     "url": "https://pyrenaica.emf.eus/wp-content/uploads/hemeroteka/165/pdf/pyrenaica_165_24.pdf"
+    }
+   ],
+   "duplicado_de": null,
+   "notas": "Rara vez en condiciones por su orientación. Revisar solapamiento con 'Tubo de Todos' (c2c 1624725).",
+   "motivo": "puede solaparse con vías de Camptocamp (1556251 / 1624725): revisar a mano"
+  },
+  {
+   "nombre": "Cascadas de hielo de Llánaves de la Reina",
+   "actividad": "hielo",
+   "zona": "Cordillera Cantábrica",
+   "provincia": "León",
+   "municipio": "Boca de Huérgano",
+   "lat": null,
+   "lon": null,
+   "pos_publicada": false,
+   "pos_fuente": null,
+   "grado": null,
+   "desnivel": null,
+   "orientacion": null,
+   "epoca": "invierno",
+   "acceso": "Llánaves de la Reina (N-621, subida a San Glorio)",
+   "altitud_max": null,
+   "fuentes": [
+    {
+     "nombre": "theCrag (no leído, robots bloquea)",
+     "url": "https://www.thecrag.com/es/escalar/spain/oviedo-area/search"
+    }
+   ],
+   "duplicado_de": null,
+   "notas": "Escuela de hielo local citada en varias webs; sin posición publicada legible. El pueblo está en OSM node 348358182 (43.05407,-4.80005) pero no es la posición de las cascadas.",
+   "motivo": "sin posición publicada por ninguna fuente"
+  },
+  {
+   "nombre": "Cueto de Arbas desde el Puerto de Leitariegos",
+   "actividad": "raquetas",
+   "zona": "Cordillera Cantábrica",
+   "provincia": "Asturias / León",
+   "municipio": "Cangas del Narcea / Villablino",
+   "lat": null,
+   "lon": null,
+   "pos_publicada": false,
+   "pos_fuente": null,
+   "dificultad": "corta (Turismo Asturias)",
+   "desnivel": 480,
+   "distancia_km": 3.4,
+   "orientacion": null,
+   "epoca": "invierno con nieve; estación de Leitariegos",
+   "acceso": "Puerto de Leitariegos (AS-213/CL-631)",
+   "altitud_max": 2002,
+   "fuentes": [
+    {
+     "nombre": "Turismo Asturias — Ruta Cueto de Arbas",
+     "url": "https://www.turismoasturias.es/en/descubre/naturaleza/rutas/senderismo/ruta-cueto-de-arbas"
+    }
+   ],
+   "duplicado_de": null,
+   "notas": "Ruta oficial de verano también usada con raquetas/esquí; la web ofrece KML pero sin URL directa legible. Sin posición publicada localizada (no hay cima 'Cueto de Arbas' en OSM).",
+   "motivo": "sin posición publicada por ninguna fuente"
+  },
+  {
+   "nombre": "Pico Cornón desde el Puerto de Somiedo",
+   "actividad": "esquí de montaña",
+   "zona": "Cordillera Cantábrica",
+   "provincia": "Asturias / León",
+   "municipio": "Somiedo",
+   "lat": 43.02847,
+   "lon": -6.30648,
+   "pos_publicada": true,
+   "pos_fuente": {
+    "nombre": "OpenStreetMap (ODbL)",
+    "url": "https://www.openstreetmap.org/node/8096811487",
+    "que_es": "cumbre"
+   },
+   "dificultad": null,
+   "desnivel": null,
+   "distancia_km": null,
+   "orientacion": null,
+   "epoca": "enero-abril",
+   "acceso": "Puerto de Somiedo (OSM nodo 1514399648, 1485 m)",
+   "altitud_max": 2188,
+   "fuentes": [
+    {
+     "nombre": "OSM Pico Cornón",
+     "url": "https://www.openstreetmap.org/node/8096811487"
+    }
+   ],
+   "duplicado_de": null,
+   "notas": "Clásico del esquí de travesía en Somiedo; dentro del Parque Natural de Somiedo (zona de urogallo).",
+   "motivo": "la única fuente es OpenStreetMap (la cumbre): falta una fuente local que describa el itinerario"
+  },
+  {
+   "nombre": "Peña Orniz desde el Puerto de Somiedo",
+   "actividad": "esquí de montaña",
+   "zona": "Cordillera Cantábrica",
+   "provincia": "León",
+   "municipio": "Babia / Somiedo",
+   "lat": 43.02384,
+   "lon": -6.12236,
+   "pos_publicada": true,
+   "pos_fuente": {
+    "nombre": "OpenStreetMap (ODbL)",
+    "url": "https://www.openstreetmap.org/node/26864136",
+    "que_es": "cumbre"
+   },
+   "dificultad": null,
+   "desnivel": null,
+   "distancia_km": null,
+   "orientacion": null,
+   "epoca": "enero-abril",
+   "acceso": "Puerto de Somiedo / La Cueta (Babia)",
+   "altitud_max": 2191,
+   "fuentes": [
+    {
+     "nombre": "OSM Peña Orniz",
+     "url": "https://www.openstreetmap.org/node/26864136"
+    }
+   ],
+   "duplicado_de": null,
+   "notas": "Reserva de la Biosfera de Babia.",
+   "motivo": "la única fuente es OpenStreetMap (la cumbre): falta una fuente local que describa el itinerario"
+  },
+  {
+   "nombre": "Pico Tres Concejos desde Brañillín (Puerto de Pajares)",
+   "actividad": "esquí de montaña",
+   "zona": "Cordillera Cantábrica",
+   "provincia": "Asturias / León",
+   "municipio": "Lena",
+   "lat": 43.05683,
+   "lon": -5.6884,
+   "pos_publicada": true,
+   "pos_fuente": {
+    "nombre": "OpenStreetMap (ODbL)",
+    "url": "https://www.openstreetmap.org/node/1260543084",
+    "que_es": "cumbre"
+   },
+   "dificultad": null,
+   "desnivel": null,
+   "distancia_km": null,
+   "orientacion": null,
+   "epoca": "enero-abril",
+   "acceso": "Estación de Valgrande-Pajares (Brañillín)",
+   "altitud_max": 2014,
+   "fuentes": [
+    {
+     "nombre": "OSM Pico Tres Concejos",
+     "url": "https://www.openstreetmap.org/node/1260543084"
+    }
+   ],
+   "duplicado_de": null,
+   "notas": null,
+   "motivo": "la única fuente es OpenStreetMap (la cumbre): falta una fuente local que describa el itinerario"
+  },
+  {
+   "nombre": "Cuitu Nigru desde Valgrande-Pajares",
+   "actividad": "raquetas",
+   "zona": "Cordillera Cantábrica",
+   "provincia": "Asturias",
+   "municipio": "Lena",
+   "lat": 42.96786,
+   "lon": -5.78992,
+   "pos_publicada": true,
+   "pos_fuente": {
+    "nombre": "OpenStreetMap (ODbL)",
+    "url": "https://www.openstreetmap.org/node/8018860953",
+    "que_es": "cumbre"
+   },
+   "dificultad": null,
+   "desnivel": null,
+   "distancia_km": null,
+   "orientacion": null,
+   "epoca": "diciembre-marzo",
+   "acceso": "Estación de Valgrande-Pajares",
+   "altitud_max": 1862,
+   "fuentes": [
+    {
+     "nombre": "OSM Cuitu Nigru de Riba",
+     "url": "https://www.openstreetmap.org/node/8018860953"
+    }
+   ],
+   "duplicado_de": null,
+   "notas": "Cima dentro del dominio de la estación; ojo a pistas abiertas.",
+   "motivo": "la única fuente es OpenStreetMap (la cumbre): falta una fuente local que describa el itinerario"
+  },
+  {
+   "nombre": "Curavacas por Vidrieros",
+   "actividad": "esquí de montaña",
+   "zona": "Cordillera Cantábrica",
+   "provincia": "Palencia",
+   "municipio": "Triollo",
+   "lat": 42.97637,
+   "lon": -4.67396,
+   "pos_publicada": true,
+   "pos_fuente": {
+    "nombre": "OpenStreetMap (ODbL)",
+    "url": "https://www.openstreetmap.org/node/7089968683",
+    "que_es": "cumbre"
+   },
+   "dificultad": null,
+   "desnivel": null,
+   "distancia_km": null,
+   "orientacion": null,
+   "epoca": "enero-abril",
+   "acceso": "Vidrieros (PP-2154)",
+   "altitud_max": 2524,
+   "fuentes": [
+    {
+     "nombre": "OSM Curavacas",
+     "url": "https://www.openstreetmap.org/node/7089968683"
+    }
+   ],
+   "duplicado_de": null,
+   "notas": "Parque Natural Montaña Palentina (Fuentes Carrionas). Corredores con riesgo de alud.",
+   "motivo": "la única fuente es OpenStreetMap (la cumbre): falta una fuente local que describa el itinerario"
+  },
+  {
+   "nombre": "Espigüete con esquís desde Cardaño de Arriba",
+   "actividad": "esquí de montaña",
+   "zona": "Cordillera Cantábrica",
+   "provincia": "Palencia",
+   "municipio": "Velilla del Río Carrión",
+   "lat": 42.9446,
+   "lon": -4.79619,
+   "pos_publicada": true,
+   "pos_fuente": {
+    "nombre": "OpenStreetMap (ODbL)",
+    "url": "https://www.openstreetmap.org/node/9521238709",
+    "que_es": "cumbre"
+   },
+   "dificultad": null,
+   "desnivel": null,
+   "distancia_km": null,
+   "orientacion": null,
+   "epoca": "enero-abril",
+   "acceso": "Cardaño de Arriba (OSM nodo 699868961) / Pico Tres Provincias",
+   "altitud_max": 2454,
+   "fuentes": [
+    {
+     "nombre": "OSM Espigüete",
+     "url": "https://www.openstreetmap.org/node/9521238709"
+    }
+   ],
+   "duplicado_de": null,
+   "notas": "Camptocamp ya tiene la vía normal S como alpinismo (id 1941675); esta ficha es la versión con esquís: completar, no duplicar.",
+   "motivo": "la única fuente es OpenStreetMap (la cumbre): falta una fuente local que describa el itinerario"
+  },
+  {
+   "nombre": "Peña Labra desde el Puerto de Piedrasluengas",
+   "actividad": "raquetas",
+   "zona": "Cordillera Cantábrica",
+   "provincia": "Cantabria / Palencia",
+   "municipio": "Polaciones / La Pernía",
+   "lat": 43.04556,
+   "lon": -4.43214,
+   "pos_publicada": true,
+   "pos_fuente": {
+    "nombre": "OpenStreetMap (ODbL)",
+    "url": "https://www.openstreetmap.org/node/948475560",
+    "que_es": "cumbre"
+   },
+   "dificultad": null,
+   "desnivel": null,
+   "distancia_km": null,
+   "orientacion": null,
+   "epoca": "diciembre-marzo",
+   "acceso": "Puerto de Piedrasluengas (OSM nodo 8420317878, 1355 m)",
+   "altitud_max": 2029,
+   "fuentes": [
+    {
+     "nombre": "OSM Peña Labra",
+     "url": "https://www.openstreetmap.org/node/948475560"
+    }
+   ],
+   "duplicado_de": null,
+   "notas": null,
+   "motivo": "la única fuente es OpenStreetMap (la cumbre): falta una fuente local que describa el itinerario"
+  },
+  {
+   "nombre": "El Cuchillón desde Brañavieja",
+   "actividad": "esquí de montaña",
+   "zona": "Cordillera Cantábrica",
+   "provincia": "Cantabria",
+   "municipio": "Hermandad de Campoo de Suso",
+   "lat": 43.02694,
+   "lon": -4.39091,
+   "pos_publicada": true,
+   "pos_fuente": {
+    "nombre": "OpenStreetMap (ODbL)",
+    "url": "https://www.openstreetmap.org/node/575830349",
+    "que_es": "cumbre"
+   },
+   "dificultad": null,
+   "desnivel": null,
+   "distancia_km": null,
+   "orientacion": null,
+   "epoca": "enero-abril",
+   "acceso": "Brañavieja / Alto Campoo",
+   "altitud_max": 2174,
+   "fuentes": [
+    {
+     "nombre": "OSM El Cuchillón",
+     "url": "https://www.openstreetmap.org/node/575830349"
+    }
+   ],
+   "duplicado_de": null,
+   "notas": null,
+   "motivo": "la única fuente es OpenStreetMap (la cumbre): falta una fuente local que describa el itinerario"
+  },
+  {
+   "nombre": "Valdecebollas desde Brañosera",
+   "actividad": "raquetas",
+   "zona": "Cordillera Cantábrica",
+   "provincia": "Palencia",
+   "municipio": "Brañosera",
+   "lat": 42.96674,
+   "lon": -4.36542,
+   "pos_publicada": true,
+   "pos_fuente": {
+    "nombre": "OpenStreetMap (ODbL)",
+    "url": "https://www.openstreetmap.org/node/948561738",
+    "que_es": "cumbre"
+   },
+   "dificultad": null,
+   "desnivel": null,
+   "distancia_km": null,
+   "orientacion": null,
+   "epoca": "diciembre-marzo",
+   "acceso": "Brañosera / estación de San Cebrián de Mudá",
+   "altitud_max": 2143,
+   "fuentes": [
+    {
+     "nombre": "OSM Valdecebollas",
+     "url": "https://www.openstreetmap.org/node/948561738"
+    }
+   ],
+   "duplicado_de": null,
+   "notas": "Montaña Palentina.",
+   "motivo": "la única fuente es OpenStreetMap (la cumbre): falta una fuente local que describa el itinerario"
+  },
+  {
+   "nombre": "Pico Toneo desde el Puerto de San Isidro",
+   "actividad": "raquetas",
+   "zona": "Cordillera Cantábrica",
+   "provincia": "Asturias / León",
+   "municipio": "Aller / Puebla de Lillo",
+   "lat": 43.04928,
+   "lon": -5.39035,
+   "pos_publicada": true,
+   "pos_fuente": {
+    "nombre": "OpenStreetMap (ODbL)",
+    "url": "https://www.openstreetmap.org/node/576347165",
+    "que_es": "cumbre"
+   },
+   "dificultad": null,
+   "desnivel": null,
+   "distancia_km": null,
+   "orientacion": null,
+   "epoca": "diciembre-marzo",
+   "acceso": "Puerto de San Isidro",
+   "altitud_max": 2091,
+   "fuentes": [
+    {
+     "nombre": "OSM Pico Toneo",
+     "url": "https://www.openstreetmap.org/node/576347165"
+    }
+   ],
+   "duplicado_de": null,
+   "notas": "Zona Picoski ya en el mapa; comprobar que no coincide con ninguna de esas trazas.",
+   "motivo": "la única fuente es OpenStreetMap (la cumbre): falta una fuente local que describa el itinerario"
+  },
+  {
+   "nombre": "Pico del Lobo desde La Pinilla",
+   "actividad": "esquí de montaña",
+   "zona": "Gredos y Guadarrama",
+   "provincia": "Segovia / Guadalajara",
+   "municipio": "Riaza",
+   "lat": 41.18321,
+   "lon": -3.46625,
+   "pos_publicada": true,
+   "pos_fuente": {
+    "nombre": "OpenStreetMap (ODbL)",
+    "url": "https://www.openstreetmap.org/node/26863557",
+    "que_es": "cumbre"
+   },
+   "dificultad": null,
+   "desnivel": null,
+   "distancia_km": null,
+   "orientacion": null,
+   "epoca": "enero-marzo",
+   "acceso": "Estación de La Pinilla",
+   "altitud_max": 2274,
+   "fuentes": [
+    {
+     "nombre": "OSM Pico del Lobo",
+     "url": "https://www.openstreetmap.org/node/26863557"
+    }
+   ],
+   "duplicado_de": null,
+   "notas": "Sierra de Ayllón.",
+   "motivo": "la única fuente es OpenStreetMap (la cumbre): falta una fuente local que describa el itinerario"
+  },
+  {
+   "nombre": "Bola del Mundo desde el Puerto de Navacerrada",
+   "actividad": "raquetas",
+   "zona": "Gredos y Guadarrama",
+   "provincia": "Madrid / Segovia",
+   "municipio": "Cercedilla / Navacerrada",
+   "lat": 40.78469,
+   "lon": -3.97975,
+   "pos_publicada": true,
+   "pos_fuente": {
+    "nombre": "OpenStreetMap (ODbL)",
+    "url": "https://www.openstreetmap.org/node/1260549885",
+    "que_es": "cumbre"
+   },
+   "dificultad": null,
+   "desnivel": null,
+   "distancia_km": null,
+   "orientacion": null,
+   "epoca": "diciembre-marzo",
+   "acceso": "Puerto de Navacerrada (OSM nodo 4058659416, 1858 m); tren C-9 Cercedilla-Cotos",
+   "altitud_max": 2265,
+   "fuentes": [
+    {
+     "nombre": "OSM Alto de las Guarramillas (Bola del Mundo)",
+     "url": "https://www.openstreetmap.org/node/1260549885"
+    }
+   ],
+   "duplicado_de": null,
+   "notas": "PN Sierra de Guadarrama.",
+   "motivo": "la única fuente es OpenStreetMap (la cumbre): falta una fuente local que describa el itinerario"
+  },
+  {
+   "nombre": "Cerro de Valdemartín desde el Puerto de Cotos",
+   "actividad": "esquí de montaña",
+   "zona": "Gredos y Guadarrama",
+   "provincia": "Madrid",
+   "municipio": "Rascafría",
+   "lat": 40.79294,
+   "lon": -3.96243,
+   "pos_publicada": true,
+   "pos_fuente": {
+    "nombre": "OpenStreetMap (ODbL)",
+    "url": "https://www.openstreetmap.org/node/363594639",
+    "que_es": "cumbre"
+   },
+   "dificultad": null,
+   "desnivel": null,
+   "distancia_km": null,
+   "orientacion": null,
+   "epoca": "enero-marzo",
+   "acceso": "Puerto de Cotos (OSM nodo 4058675227, 1830 m)",
+   "altitud_max": 2282,
+   "fuentes": [
+    {
+     "nombre": "OSM Cerro de Valdemartín",
+     "url": "https://www.openstreetmap.org/node/363594639"
+    }
+   ],
+   "duplicado_de": null,
+   "notas": "PN Sierra de Guadarrama; lindante con Valdesquí.",
+   "motivo": "la única fuente es OpenStreetMap (la cumbre): falta una fuente local que describa el itinerario"
+  },
+  {
+   "nombre": "Cabeza de Hierro Mayor desde el Puerto de Cotos",
+   "actividad": "esquí de montaña",
+   "zona": "Gredos y Guadarrama",
+   "provincia": "Madrid",
+   "municipio": "Rascafría",
+   "lat": 40.79948,
+   "lon": -3.93288,
+   "pos_publicada": true,
+   "pos_fuente": {
+    "nombre": "OpenStreetMap (ODbL)",
+    "url": "https://www.openstreetmap.org/node/26863148",
+    "que_es": "cumbre"
+   },
+   "dificultad": null,
+   "desnivel": null,
+   "distancia_km": null,
+   "orientacion": null,
+   "epoca": "enero-marzo",
+   "acceso": "Puerto de Cotos",
+   "altitud_max": 2383,
+   "fuentes": [
+    {
+     "nombre": "OSM Cabeza de Hierro Mayor",
+     "url": "https://www.openstreetmap.org/node/26863148"
+    }
+   ],
+   "duplicado_de": null,
+   "notas": "PN Sierra de Guadarrama.",
+   "motivo": "la única fuente es OpenStreetMap (la cumbre): falta una fuente local que describa el itinerario"
+  },
+  {
+   "nombre": "Hermana Menor (Dos Hermanas) desde el Puerto de Cotos",
+   "actividad": "raquetas",
+   "zona": "Gredos y Guadarrama",
+   "provincia": "Madrid / Segovia",
+   "municipio": "Rascafría",
+   "lat": 40.83468,
+   "lon": -3.96589,
+   "pos_publicada": true,
+   "pos_fuente": {
+    "nombre": "OpenStreetMap (ODbL)",
+    "url": "https://www.openstreetmap.org/node/1304127297",
+    "que_es": "cumbre"
+   },
+   "dificultad": null,
+   "desnivel": null,
+   "distancia_km": null,
+   "orientacion": null,
+   "epoca": "diciembre-marzo",
+   "acceso": "Puerto de Cotos",
+   "altitud_max": 2269,
+   "fuentes": [
+    {
+     "nombre": "OSM Hermana Menor",
+     "url": "https://www.openstreetmap.org/node/1304127297"
+    }
+   ],
+   "duplicado_de": null,
+   "notas": "Macizo de Peñalara: grupos organizados necesitan autorización (folleto Peñalara). Camptocamp tiene 'Hermana Mayor — Tubo de la Ceja' (alpinismo), es otra vía.",
+   "motivo": "la única fuente es OpenStreetMap (la cumbre): falta una fuente local que describa el itinerario"
+  },
+  {
+   "nombre": "La Najarra desde el Puerto de la Morcuera",
+   "actividad": "raquetas",
+   "zona": "Gredos y Guadarrama",
+   "provincia": "Madrid",
+   "municipio": "Miraflores de la Sierra",
+   "lat": 40.8154,
+   "lon": -3.82807,
+   "pos_publicada": true,
+   "pos_fuente": {
+    "nombre": "OpenStreetMap (ODbL)",
+    "url": "https://www.openstreetmap.org/node/311044994",
+    "que_es": "cumbre"
+   },
+   "dificultad": null,
+   "desnivel": null,
+   "distancia_km": null,
+   "orientacion": null,
+   "epoca": "diciembre-marzo",
+   "acceso": "Puerto de la Morcuera (OSM nodo 280903637, 1773 m)",
+   "altitud_max": 2120,
+   "fuentes": [
+    {
+     "nombre": "OSM La Najarra",
+     "url": "https://www.openstreetmap.org/node/311044994"
+    }
+   ],
+   "duplicado_de": null,
+   "notas": null,
+   "motivo": "la única fuente es OpenStreetMap (la cumbre): falta una fuente local que describa el itinerario"
+  },
+  {
+   "nombre": "Reajo Alto desde el Puerto de Navafría",
+   "actividad": "raquetas",
+   "zona": "Gredos y Guadarrama",
+   "provincia": "Segovia / Madrid",
+   "municipio": "Navafría / Lozoya",
+   "lat": 41.01607,
+   "lon": -3.76725,
+   "pos_publicada": true,
+   "pos_fuente": {
+    "nombre": "OpenStreetMap (ODbL)",
+    "url": "https://www.openstreetmap.org/node/365263185",
+    "que_es": "cumbre"
+   },
+   "dificultad": null,
+   "desnivel": null,
+   "distancia_km": null,
+   "orientacion": null,
+   "epoca": "diciembre-marzo",
+   "acceso": "Puerto de Navafría (OSM nodo 1840352989, 1774 m), junto a las pistas de fondo",
+   "altitud_max": 2100,
+   "fuentes": [
+    {
+     "nombre": "OSM Reajo Alto",
+     "url": "https://www.openstreetmap.org/node/365263185"
+    }
+   ],
+   "duplicado_de": null,
+   "notas": null,
+   "motivo": "la única fuente es OpenStreetMap (la cumbre): falta una fuente local que describa el itinerario"
+  },
+  {
+   "nombre": "Mondalindo desde el Puerto de Canencia",
+   "actividad": "raquetas",
+   "zona": "Gredos y Guadarrama",
+   "provincia": "Madrid",
+   "municipio": "Bustarviejo / Canencia",
+   "lat": 40.88067,
+   "lon": -3.69583,
+   "pos_publicada": true,
+   "pos_fuente": {
+    "nombre": "OpenStreetMap (ODbL)",
+    "url": "https://www.openstreetmap.org/node/363599941",
+    "que_es": "cumbre"
+   },
+   "dificultad": null,
+   "desnivel": null,
+   "distancia_km": null,
+   "orientacion": null,
+   "epoca": "solo con nevadas (cota baja)",
+   "acceso": "Puerto de Canencia (OSM nodo 5277857060, 1504 m)",
+   "altitud_max": 1830,
+   "fuentes": [
+    {
+     "nombre": "OSM Mondalindo",
+     "url": "https://www.openstreetmap.org/node/363599941"
+    }
+   ],
+   "duplicado_de": null,
+   "notas": null,
+   "motivo": "la única fuente es OpenStreetMap (la cumbre): falta una fuente local que describa el itinerario"
+  },
+  {
+   "nombre": "La Mira desde la Plataforma de Gredos",
+   "actividad": "raquetas",
+   "zona": "Gredos y Guadarrama",
+   "provincia": "Ávila",
+   "municipio": "Hoyos del Espino / Navarredonda",
+   "lat": 40.25992,
+   "lon": -5.18253,
+   "pos_publicada": true,
+   "pos_fuente": {
+    "nombre": "OpenStreetMap (ODbL)",
+    "url": "https://www.openstreetmap.org/node/4046855548",
+    "que_es": "cumbre"
+   },
+   "dificultad": null,
+   "desnivel": null,
+   "distancia_km": null,
+   "orientacion": null,
+   "epoca": "diciembre-marzo",
+   "acceso": "Plataforma de Gredos",
+   "altitud_max": 2341,
+   "fuentes": [
+    {
+     "nombre": "OSM La Mira",
+     "url": "https://www.openstreetmap.org/node/4046855548"
+    }
+   ],
+   "duplicado_de": null,
+   "notas": null,
+   "motivo": "la única fuente es OpenStreetMap (la cumbre): falta una fuente local que describa el itinerario"
+  },
+  {
+   "nombre": "La Galana desde la Plataforma de Gredos (invernal)",
+   "actividad": "raquetas",
+   "zona": "Gredos y Guadarrama",
+   "provincia": "Ávila",
+   "municipio": "Hoyos del Espino",
+   "lat": null,
+   "lon": null,
+   "pos_publicada": false,
+   "pos_fuente": null,
+   "dificultad": "física muy alta, técnica alta (Club Pegaso)",
+   "desnivel": 1290,
+   "distancia_km": 20.2,
+   "orientacion": null,
+   "epoca": "invierno",
+   "acceso": "Plataforma de Gredos (1760 m)",
+   "altitud_max": 2564,
+   "fuentes": [
+    {
+     "nombre": "Club Montaña Pegaso — Gredos invernal 2025",
+     "url": "https://montanapegaso.es/carteles/2025/GREDOSINV2025_info.pdf"
+    }
+   ],
+   "duplicado_de": null,
+   "notas": "Circular. Camptocamp tiene La Galana 'Vía Portilla de la Muesca' (alpinismo, 40.25592,-5.29968): posible complemento, no se añade posición.",
+   "motivo": "sin posición publicada por ninguna fuente"
+  },
+  {
+   "nombre": "Canchal de la Ceja desde La Covatilla",
+   "actividad": "esquí de montaña",
+   "zona": "Gredos y Guadarrama",
+   "provincia": "Salamanca",
+   "municipio": "Béjar / La Hoya",
+   "lat": 40.30453,
+   "lon": -5.72894,
+   "pos_publicada": true,
+   "pos_fuente": {
+    "nombre": "OpenStreetMap (ODbL)",
+    "url": "https://www.openstreetmap.org/node/1241470032",
+    "que_es": "cumbre"
+   },
+   "dificultad": null,
+   "desnivel": null,
+   "distancia_km": null,
+   "orientacion": null,
+   "epoca": "enero-abril",
+   "acceso": "Estación de La Covatilla (OSM nodo 251085219, 1960 m)",
+   "altitud_max": 2427,
+   "fuentes": [
+    {
+     "nombre": "OSM Canchal de la Ceja",
+     "url": "https://www.openstreetmap.org/node/1241470032"
+    }
+   ],
+   "duplicado_de": null,
+   "notas": "Sierra de Béjar.",
+   "motivo": "la única fuente es OpenStreetMap (la cumbre): falta una fuente local que describa el itinerario"
+  },
+  {
+   "nombre": "El Calvitero desde La Covatilla",
+   "actividad": "esquí de montaña",
+   "zona": "Gredos y Guadarrama",
+   "provincia": "Salamanca / Ávila / Cáceres",
+   "municipio": "Béjar / Candelario",
+   "lat": 40.29213,
+   "lon": -5.74083,
+   "pos_publicada": true,
+   "pos_fuente": {
+    "nombre": "OpenStreetMap (ODbL)",
+    "url": "https://www.openstreetmap.org/node/948345328",
+    "que_es": "cumbre"
+   },
+   "dificultad": null,
+   "desnivel": null,
+   "distancia_km": null,
+   "orientacion": null,
+   "epoca": "enero-abril",
+   "acceso": "Estación de La Covatilla",
+   "altitud_max": 2399,
+   "fuentes": [
+    {
+     "nombre": "OSM Calvitero",
+     "url": "https://www.openstreetmap.org/node/948345328"
+    }
+   ],
+   "duplicado_de": null,
+   "notas": null,
+   "motivo": "la única fuente es OpenStreetMap (la cumbre): falta una fuente local que describa el itinerario"
+  },
+  {
+   "nombre": "La Covacha desde Navalguijo",
+   "actividad": "esquí de montaña",
+   "zona": "Gredos y Guadarrama",
+   "provincia": "Ávila / Cáceres",
+   "municipio": "Navalonguilla",
+   "lat": 40.21666,
+   "lon": -5.59881,
+   "pos_publicada": true,
+   "pos_fuente": {
+    "nombre": "OpenStreetMap (ODbL)",
+    "url": "https://www.openstreetmap.org/node/948343172",
+    "que_es": "cumbre"
+   },
+   "dificultad": null,
+   "desnivel": null,
+   "distancia_km": null,
+   "orientacion": null,
+   "epoca": "enero-abril",
+   "acceso": "Navalguijo",
+   "altitud_max": 2395,
+   "fuentes": [
+    {
+     "nombre": "OSM Covacha",
+     "url": "https://www.openstreetmap.org/node/948343172"
+    }
+   ],
+   "duplicado_de": null,
+   "notas": "Gredos occidental.",
+   "motivo": "la única fuente es OpenStreetMap (la cumbre): falta una fuente local que describa el itinerario"
+  },
+  {
+   "nombre": "Raquetas en el Puerto de la Ragua",
+   "actividad": "raquetas",
+   "zona": "Sierra Nevada",
+   "provincia": "Granada / Almería",
+   "municipio": "Bayárcal / Nevada",
+   "lat": 37.11336,
+   "lon": -3.02986,
+   "pos_publicada": true,
+   "pos_fuente": {
+    "nombre": "OpenStreetMap (ODbL)",
+    "url": "https://www.openstreetmap.org/node/972463634",
+    "que_es": "inicio (Puerto de la Ragua)"
+   },
+   "dificultad": null,
+   "desnivel": null,
+   "distancia_km": null,
+   "orientacion": null,
+   "epoca": "invierno con nieve",
+   "acceso": "Puerto de la Ragua (A-337), junto a las pistas de fondo",
+   "altitud_max": 2200,
+   "fuentes": [
+    {
+     "nombre": "Andalucía.org — snowshoe treks Puerto de la Ragua",
+     "url": "https://andalucia.org/en/snowshoe-treks-in-puerto-de-la-ragua-mountain-pass"
+    },
+    {
+     "nombre": "OSM Puerto de la Ragua",
+     "url": "https://www.openstreetmap.org/node/972463634"
+    }
+   ],
+   "duplicado_de": null,
+   "notas": "Excursión guiada que alcanza ~2200 m; el PRUG limita el fondo y trineos a las pistas existentes de la Ragua.",
+   "motivo": "ya está en el mapa como estación de esquí nórdico del Puerto de la Ragua (N-OSM-0015): completar su ficha si se confirma la oferta de raquetas"
+  },
+  {
+   "nombre": "La Alcazaba (esquí de montaña)",
+   "actividad": "esquí de montaña",
+   "zona": "Sierra Nevada",
+   "provincia": "Granada",
+   "municipio": "Trevélez / Güéjar Sierra",
+   "lat": 37.06787,
+   "lon": -3.30116,
+   "pos_publicada": true,
+   "pos_fuente": {
+    "nombre": "OpenStreetMap (ODbL)",
+    "url": "https://www.openstreetmap.org/node/937910053",
+    "que_es": "cumbre"
+   },
+   "dificultad": null,
+   "desnivel": null,
+   "distancia_km": null,
+   "orientacion": null,
+   "epoca": "febrero-mayo",
+   "acceso": "Trevélez o Hoya del Portillo",
+   "altitud_max": 3369,
+   "fuentes": [
+    {
+     "nombre": "OSM La Alcazaba",
+     "url": "https://www.openstreetmap.org/node/937910053"
+    }
+   ],
+   "duplicado_de": null,
+   "notas": "PN Sierra Nevada; esquí de travesía compatible donde no haya limitación de acceso (PRUG).",
+   "motivo": "la única fuente es OpenStreetMap (la cumbre): falta una fuente local que describa el itinerario"
+  },
+  {
+   "nombre": "Puntal de Vacares (esquí de montaña)",
+   "actividad": "esquí de montaña",
+   "zona": "Sierra Nevada",
+   "provincia": "Granada",
+   "municipio": "Güéjar Sierra",
+   "lat": 37.08075,
+   "lon": -3.28869,
+   "pos_publicada": true,
+   "pos_fuente": {
+    "nombre": "OpenStreetMap (ODbL)",
+    "url": "https://www.openstreetmap.org/node/1249956607",
+    "que_es": "cumbre"
+   },
+   "dificultad": null,
+   "desnivel": null,
+   "distancia_km": null,
+   "orientacion": null,
+   "epoca": "febrero-mayo",
+   "acceso": "Refugio Postero Alto / Güéjar Sierra",
+   "altitud_max": 3144,
+   "fuentes": [
+    {
+     "nombre": "OSM Puntal de Vacares",
+     "url": "https://www.openstreetmap.org/node/1249956607"
+    }
+   ],
+   "duplicado_de": null,
+   "notas": null,
+   "motivo": "la única fuente es OpenStreetMap (la cumbre): falta una fuente local que describa el itinerario"
+  },
+  {
+   "nombre": "Tajo de los Machos (esquí de montaña)",
+   "actividad": "esquí de montaña",
+   "zona": "Sierra Nevada",
+   "provincia": "Granada",
+   "municipio": "Lanjarón / Capileira",
+   "lat": 37.01617,
+   "lon": -3.40629,
+   "pos_publicada": true,
+   "pos_fuente": {
+    "nombre": "OpenStreetMap (ODbL)",
+    "url": "https://www.openstreetmap.org/node/576776968",
+    "que_es": "cumbre"
+   },
+   "dificultad": null,
+   "desnivel": null,
+   "distancia_km": null,
+   "orientacion": null,
+   "epoca": "febrero-mayo",
+   "acceso": "Hoya del Portillo o Collado del Veleta",
+   "altitud_max": 3088,
+   "fuentes": [
+    {
+     "nombre": "OSM Tajo Alto de los Machos",
+     "url": "https://www.openstreetmap.org/node/576776968"
+    }
+   ],
+   "duplicado_de": null,
+   "notas": null,
+   "motivo": "la única fuente es OpenStreetMap (la cumbre): falta una fuente local que describa el itinerario"
+  },
+  {
+   "nombre": "Pico Lakora desde Belagua",
+   "actividad": "raquetas",
+   "zona": "Pirineo",
+   "provincia": "Navarra",
+   "municipio": "Isaba",
+   "lat": 42.95477,
+   "lon": -0.837,
+   "pos_publicada": true,
+   "pos_fuente": {
+    "nombre": "OpenStreetMap (ODbL)",
+    "url": "https://www.openstreetmap.org/node/12633597480",
+    "que_es": "cumbre"
+   },
+   "dificultad": null,
+   "desnivel": null,
+   "distancia_km": null,
+   "orientacion": null,
+   "epoca": "diciembre-abril",
+   "acceso": "Refugio de Belagua (NA-1370)",
+   "altitud_max": 1864,
+   "fuentes": [
+    {
+     "nombre": "OSM Pico Lakora",
+     "url": "https://www.openstreetmap.org/node/12633597480"
+    }
+   ],
+   "duplicado_de": null,
+   "notas": "Reserva Natural de Larra; zona de urogallo.",
+   "motivo": "la única fuente es OpenStreetMap (la cumbre): falta una fuente local que describa el itinerario"
+  },
+  {
+   "nombre": "Txamantxoia desde Belagua",
+   "actividad": "esquí de montaña",
+   "zona": "Pirineo",
+   "provincia": "Navarra",
+   "municipio": "Isaba",
+   "lat": 42.90227,
+   "lon": -0.81699,
+   "pos_publicada": true,
+   "pos_fuente": {
+    "nombre": "OpenStreetMap (ODbL)",
+    "url": "https://www.openstreetmap.org/node/2351178277",
+    "que_es": "cumbre"
+   },
+   "dificultad": null,
+   "desnivel": null,
+   "distancia_km": null,
+   "orientacion": null,
+   "epoca": "diciembre-abril",
+   "acceso": "Collado de Eraize / Belagua",
+   "altitud_max": 1941,
+   "fuentes": [
+    {
+     "nombre": "OSM Txamantxoia",
+     "url": "https://www.openstreetmap.org/node/2351178277"
+    }
+   ],
+   "duplicado_de": null,
+   "notas": null,
+   "motivo": "la única fuente es OpenStreetMap (la cumbre): falta una fuente local que describa el itinerario"
+  },
+  {
+   "nombre": "Ezkaurre desde Isaba",
+   "actividad": "raquetas",
+   "zona": "Pirineo",
+   "provincia": "Navarra",
+   "municipio": "Isaba / Ansó",
+   "lat": 42.85308,
+   "lon": -0.84124,
+   "pos_publicada": true,
+   "pos_fuente": {
+    "nombre": "OpenStreetMap (ODbL)",
+    "url": "https://www.openstreetmap.org/node/3296698808",
+    "que_es": "cumbre"
+   },
+   "dificultad": null,
+   "desnivel": null,
+   "distancia_km": null,
+   "orientacion": null,
+   "epoca": "diciembre-marzo",
+   "acceso": "Isaba / Zuriza",
+   "altitud_max": 2045,
+   "fuentes": [
+    {
+     "nombre": "OSM Ezkaurre",
+     "url": "https://www.openstreetmap.org/node/3296698808"
+    }
+   ],
+   "duplicado_de": null,
+   "notas": null,
+   "motivo": "la única fuente es OpenStreetMap (la cumbre): falta una fuente local que describa el itinerario"
+  }
+ ],
+ "regulacion_pendiente": [
+  {
+   "espacio": "Parque Nacional de los Picos de Europa",
+   "osm_relacion": null,
+   "texto": "PRUG aprobado en Asturias por Decreto 21/2026 (BOPA 31/03/2026); articulado no leído. El proyecto de PRUG (2019) decía: escalada clásica y en hielo libres salvo en Zona de Reserva y sectores/épocas restringidos (Anexo VI); fuera de senda permitido con nieve continua; esquí de montaña en todo el parque salvo sobre lagos y ríos helados; vivac solo ligado a montaña/escalada por encima de 1400 m, una noche, grupos >10 con autorización.",
+   "fechas": "Sectores y épocas según Anexo VI (no leído)",
+   "url": "https://laadministracionaldia.inap.es/noticia.asp?id=1264433",
+   "actividades": [
+    "escalada",
+    "hielo",
+    "alpinismo",
+    "esquí de montaña",
+    "vivac"
+   ],
+   "url_proyecto": "https://transparencia.jcyl.es/huellanormativa/FYM/Decreto%20PRUG%20Picos%20de%20Europa/4.1%20Proyecto%20Decreto%20PRUG%20Picos%20de%20Europa.pdf",
+   "notas": "Verificar el texto definitivo (Asturias, Cantabria y CyL aprueban cada uno su parte)."
+  },
+  {
+   "espacio": "Parque Nacional de los Picos de Europa",
+   "osm_relacion": null,
+   "texto": "Proyecto de PRUG (2019, en información pública, no definitivo): esquí de montaña/travesía permitido en todo el parque salvo sobre lagos y ríos helados (art. 46.1); fondo solo en pistas del anexo III; con nieve continua se permite ir fuera de camino salvo Zona de Reserva (art. 44.2.a); el órgano gestor puede restringir deportes de invierno (art. 46.4); motos de nieve prohibidas.",
+   "fechas": null,
+   "url": "https://transparencia.jcyl.es/huellanormativa/FYM/Decreto%20PRUG%20Picos%20de%20Europa/4.1%20Proyecto%20Decreto%20PRUG%20Picos%20de%20Europa.pdf",
+   "actividades": "esquí de montaña, raquetas, esquí de fondo"
+  },
+  {
+   "espacio": "Parque Nacional de Ordesa y Monte Perdido",
+   "osm_relacion": null,
+   "texto": "Vivac prohibido en todo el sector Ordesa desde el 9-2-2022 (salvo zona de acampada de Góriz con reserva); se desaconseja entrar con el parque nevado, frío extremo o viento; consultar riesgo de aludes; tráfico restringido en ciertas épocas.",
+   "fechas": "vivac prohibido desde 2022-02-09",
+   "url": "https://www.miteco.gob.es/es/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales/ordesa/guia-visitante/recomendaciones.html",
+   "actividades": "raquetas, esquí de montaña"
+  },
+  {
+   "espacio": "Somport / Pirineo occidental (urogallo)",
+   "osm_relacion": null,
+   "texto": "La FAM recomienda a los raquetistas no salir de los itinerarios marcados en zonas de urogallo (Somport y valles occidentales); es recomendación, no norma.",
+   "fechas": "invierno (sin fechas oficiales)",
+   "url": "https://www.interempresas.net/Deportes-montanya/551681-Como-compatibilizar-las-raquetas-de-nieve-y-la-conservacion-del-urogallo.html",
+   "actividades": "raquetas"
+  }
+ ],
+ "fuentes_locales": [
+  {
+   "actividad": "hielo/alpinismo",
+   "zona": "España",
+   "nombre": "Libro Desnivel: Corredores invernales en Cordillera Cantábrica y Picos de Europa (37 vías)",
+   "url": "https://www.desnivel.com/librosdesnivel/corredores-invernales-en-cordillera-cantabrica-y-picos-de-europa-37-vias-clasicas-y-faciles/",
+   "tipo": "guía impresa (solo enlace)"
+  },
+  {
+   "actividad": "hielo/alpinismo",
+   "zona": "España",
+   "nombre": "Desnivel.com (noticias, reseñas)",
+   "url": "https://www.desnivel.com/",
+   "tipo": "revista/web"
+  },
+  {
+   "actividad": "hielo/alpinismo",
+   "zona": "Sierra Nevada, Guadarrama",
+   "nombre": "Pyrenaica (hemeroteca EMF)",
+   "url": "https://pyrenaica.emf.eus/",
+   "tipo": "revista de federación"
+  },
+  {
+   "actividad": "hielo/alpinismo",
+   "zona": "España",
+   "nombre": "Nevasport (artículos y foros)",
+   "url": "https://www.nevasport.com/",
+   "tipo": "web comunitaria"
+  },
+  {
+   "actividad": "hielo/alpinismo",
+   "zona": "España",
+   "nombre": "Barrabes blog",
+   "url": "https://www.barrabes.com/blog/",
+   "tipo": "blog"
+  },
+  {
+   "actividad": "hielo/alpinismo",
+   "zona": "Toda España",
+   "nombre": "Travesía Pirenaica (listas por zona)",
+   "url": "https://travesiapirenaica.com/",
+   "tipo": "blog"
+  },
+  {
+   "actividad": "alpinismo",
+   "zona": "Guadarrama, Gredos",
+   "nombre": "Carreras de Montaña (Mayayo)",
+   "url": "https://carrerasdemontana.com/",
+   "tipo": "blog con fichas y GPX"
+  },
+  {
+   "actividad": "alpinismo",
+   "zona": "Guadarrama, Gredos",
+   "nombre": "Club de Montaña Pegaso (fichas de actividades)",
+   "url": "https://www.montanapegaso.es/",
+   "tipo": "club"
+  },
+  {
+   "actividad": "alpinismo",
+   "zona": "España",
+   "nombre": "Mendikat (cumbres con coordenadas)",
+   "url": "https://www.mendikat.net/",
+   "tipo": "base de datos"
+  },
+  {
+   "actividad": "hielo/alpinismo",
+   "zona": "Asturias/Picos",
+   "nombre": "FEMPA – Federación de Montaña del Principado de Asturias",
+   "url": "https://fempa.net/",
+   "tipo": "federación"
+  },
+  {
+   "actividad": "hielo/alpinismo",
+   "zona": "Cataluña",
+   "nombre": "FEEC",
+   "url": "https://www.feec.cat/",
+   "tipo": "federación"
+  },
+  {
+   "actividad": "hielo/alpinismo",
+   "zona": "Madrid",
+   "nombre": "FMM – Federación Madrileña de Montañismo (reseñas en PDF)",
+   "url": "https://fmm.es/",
+   "tipo": "federación (robots no accesible)"
+  },
+  {
+   "actividad": "hielo/alpinismo",
+   "zona": "Andalucía",
+   "nombre": "FAM – Federación Andaluza de Montañismo",
+   "url": "https://www.fedamon.com/",
+   "tipo": "federación"
+  },
+  {
+   "actividad": "hielo",
+   "zona": "España",
+   "nombre": "theCrag (solo enlace: robots bloquea a Claude)",
+   "url": "https://www.thecrag.com/",
+   "tipo": "base de datos"
+  },
+  {
+   "actividad": "hielo",
+   "zona": "España",
+   "nombre": "UKClimbing logbook (solo enlace: robots bloquea)",
+   "url": "https://www.ukclimbing.com/logbook/",
+   "tipo": "base de datos"
+  },
+  {
+   "actividad": "alpinismo",
+   "zona": "Pirineo",
+   "nombre": "Rutas Pirineos (solo enlace: robots bloquea)",
+   "url": "https://www.rutaspirineos.org/",
+   "tipo": "web"
+  },
+  {
+   "actividad": "alpinismo",
+   "zona": "España",
+   "nombre": "SummitPost (solo enlace: robots bloquea)",
+   "url": "https://www.summitpost.org/",
+   "tipo": "web"
+  },
+  {
+   "actividad": "ambas",
+   "zona": "España",
+   "nombre": "FEDME — Federación Española de Deportes de Montaña y Escalada",
+   "url": "https://www.fedme.es",
+   "tipo": "federación"
+  },
+  {
+   "actividad": "ambas",
+   "zona": "Pirineo aragonés",
+   "nombre": "FAM — Federación Aragonesa de Montañismo (recomendaciones urogallo, refugios)",
+   "url": "https://www.fam.es",
+   "tipo": "federación"
+  },
+  {
+   "actividad": "ambas",
+   "zona": "Pirineo catalán",
+   "nombre": "FEEC — Federació d'Entitats Excursionistes de Catalunya",
+   "url": "https://www.feec.cat",
+   "tipo": "federación"
+  },
+  {
+   "actividad": "ambas",
+   "zona": "Guadarrama",
+   "nombre": "FMM — Federación Madrileña de Montañismo",
+   "url": "https://www.fmm.es",
+   "tipo": "federación"
+  },
+  {
+   "actividad": "ambas",
+   "zona": "Asturias",
+   "nombre": "FEMPA — Federación de Deportes de Montaña del Principado de Asturias",
+   "url": "https://www.fempa.net",
+   "tipo": "federación"
+  },
+  {
+   "actividad": "esquí de montaña",
+   "zona": "Pirineo catalán",
+   "nombre": "FGC dades obertes — circuits d'esquí de muntanya i raquetes (Boí, Espot, Port Ainé, La Molina, Núria)",
+   "url": "https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-circuits-esqui-de-muntanya/",
+   "tipo": "datos abiertos estaciones"
+  },
+  {
+   "actividad": "ambas",
+   "zona": "Pirineo/Cantábrica",
+   "nombre": "Camptocamp (CC BY-SA) — itinerarios y salidas",
+   "url": "https://www.camptocamp.org",
+   "tipo": "comunidad"
+  },
+  {
+   "actividad": "esquí de montaña",
+   "zona": "Cordillera Cantábrica",
+   "nombre": "Trazas 'Picoski' (San Isidro/Isoba) volcadas en OpenStreetMap",
+   "url": "https://www.openstreetmap.org/way/1500972508",
+   "tipo": "guía local en OSM"
+  },
+  {
+   "actividad": "raquetas",
+   "zona": "Asturias",
+   "nombre": "Turismo Asturias — rutas (fichas con desnivel, KML)",
+   "url": "https://www.turismoasturias.es",
+   "tipo": "turismo oficial"
+  },
+  {
+   "actividad": "raquetas",
+   "zona": "Cantabria",
+   "nombre": "Cantur — Alto Campoo (parte de nieve, raquetas)",
+   "url": "https://cantur.com",
+   "tipo": "estación pública"
+  },
+  {
+   "actividad": "raquetas",
+   "zona": "Gredos",
+   "nombre": "Turismo Castilla y León — rutas naturaleza y estaciones invernales",
+   "url": "https://www.turismocastillayleon.com",
+   "tipo": "turismo oficial"
+  },
+  {
+   "actividad": "raquetas",
+   "zona": "Gredos/Guadarrama",
+   "nombre": "Club de Montaña Pegaso — salidas invernales",
+   "url": "https://montanapegaso.es",
+   "tipo": "club"
+  },
+  {
+   "actividad": "ambas",
+   "zona": "Guadarrama",
+   "nombre": "Comunidad de Madrid — PN Sierra de Guadarrama (PRUG, folleto Peñalara)",
+   "url": "https://www.comunidad.madrid/medio-ambiente/parque-nacional-sierra-guadarrama",
+   "tipo": "parque"
+  },
+  {
+   "actividad": "ambas",
+   "zona": "Sierra Nevada",
+   "nombre": "Junta de Andalucía — PRUG PN Sierra Nevada",
+   "url": "https://www.juntadeandalucia.es/medioambiente/portal/documents/20151/2194500/anexo_2_PRUG_parque_nacional_sierra_nevada.pdf/3e74c240-b8d5-7d63-dfb9-978e36d7c432",
+   "tipo": "parque"
+  },
+  {
+   "actividad": "raquetas",
+   "zona": "Sierra Nevada",
+   "nombre": "Andalucía.org — Puerto de la Ragua",
+   "url": "https://andalucia.org/en/snowshoe-treks-in-puerto-de-la-ragua-mountain-pass",
+   "tipo": "turismo oficial"
+  },
+  {
+   "actividad": "ambas",
+   "zona": "Pirineo/Picos/Aigüestortes",
+   "nombre": "MITECO — Red de Parques Nacionales (normas de visita)",
+   "url": "https://www.miteco.gob.es/es/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales.html",
+   "tipo": "parque"
+  },
+  {
+   "actividad": "ambas",
+   "zona": "España",
+   "nombre": "Wikiloc (no legible por regla; solo enlazar)",
+   "url": "https://es.wikiloc.com/rutas/raquetas",
+   "tipo": "comunidad (no leída)"
+  }
+ ],
+ "revisar": [
+  {
+   "nota": "Andorra: «Skimo: Vallcivera» (Visit Andorra, ya en el mapa) puede ser el mismo recorrido que Camptocamp 400472 «Tossal de la Muga — volta per les valls de la Muga i de Vallcivera»; «Raquetes de neu: Port de Cabús» puede coincidir con un itinerario de Camptocamp del Port de Cabús. Puntos distintos (salida frente a cumbre): se dejan los dos."
+  },
+  {
+   "nota": "Varios itinerarios de Sierra Nevada comparten el punto de la cumbre (Mulhacén, Alcazaba): el punto es la cumbre de OpenStreetMap, no el pie de vía."
+  },
+  {
+   "nota": "Regulación de Picos de Europa: el PRUG se aprobó en 2026 (Asturias, Decreto 21/2026) pero no se ha leído el articulado; no se ha puesto aviso. Faltan también Gredos (Parque Regional), Alt Pirineu, Posets-Maladeta, Cadí-Moixeró y el Valle de Arán."
+  }
+ ]
+}

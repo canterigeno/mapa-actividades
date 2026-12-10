@@ -1,5 +1,5 @@
 {
- "version": "faltan-cat v7 (2026-12-10 13:43, deportista local cat) · antes: faltan-cat v6 (2026-12-10 13:20, deportista local cat)",
+ "version": "faltan-cat v8 (2026-12-10 23:55, CanterMaps invierno: los 56 itinerarios de raquetas y skimo de Visit Andorra pasan al mapa —invierno.json, fuente «o», con el punto de salida que publica Visit Andorra—; los circuitos de estaciones FGC siguen sin posición) · antes: faltan-cat v7 (2026-12-10 13:43, deportista local cat) · antes: faltan-cat v6 (2026-12-10 13:20, deportista local cat)",
  "nota": "Sitios de Cataluña y Andorra que faltan en CanterMaps y solo aparecen en fuentes con derechos o sin coordenadas reutilizables: NO se han puesto en el mapa; solo nombre, actividad, municipio y enlace, para revisión. Al final, posibles duplicados o datos dudosos vistos al revisar (no se han tocado filas ajenas). v3: más posibles duplicados y coordenadas aproximadas vistos al repasar barrancos, ferratas y cuevas de Cataluña. v4: 56 itinerarios de raquetas y esquí de montaña (skimo) de Andorra de Visit Andorra que no están en las rutas de invierno. v5: la capa de Camptocamp (montaña) tiene 52 itinerarios en Andorra; solo 2 se parecen a los de Visit Andorra (Port de Cabús, Vallcivera) y se apuntan en su fila. v6: 5 estaciones de esquí nórdico de Cataluña y Andorra (Lles, Aransa, Guils-Fontanera, Sant Joan de l'Erm, Naturland) con coordenadas de OSM, para decidir si entran como raquetas. v7: las 5 estaciones nórdicas pasan al mapa (tipo nuevo «Esquí nórdico», decisión de Rafael 13:29).",
  "faltan": [
   {
@@ -151,7 +151,7 @@
     "max_height": 2460,
     "dificultad": "Mitjana"
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.4771, 0.869774) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Les Mussoles",
@@ -166,7 +166,7 @@
     "max_height": 2751,
     "dificultad": "Difícil"
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.4771, 0.869774) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Torllussà",
@@ -181,7 +181,7 @@
     "max_height": 2751,
     "dificultad": "Difícil"
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.4771, 0.869774) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "El Llop - La Pala",
@@ -196,7 +196,7 @@
     "max_height": 2286,
     "dificultad": "Difícil"
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.564126, 1.093954) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Creu de l'Eixol",
@@ -211,7 +211,7 @@
     "max_height": 2230,
     "dificultad": "Fàcil"
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.564126, 1.093954) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Les Creus",
@@ -226,7 +226,7 @@
     "max_height": 2254,
     "dificultad": "Mitjana"
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.397721, 2.15871) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Mosquera",
@@ -241,7 +241,7 @@
     "max_height": 1935,
     "dificultad": "Mitjana"
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.564126, 1.093954) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Clot de la Bassa",
@@ -256,7 +256,7 @@
     "max_height": 2286,
     "dificultad": "Fàcil"
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.564126, 1.093954) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Bassetes",
@@ -271,7 +271,7 @@
     "max_height": 2279,
     "dificultad": "Fàcil"
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.4771, 0.869774) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Mulleres",
@@ -286,7 +286,7 @@
     "max_height": 2254,
     "dificultad": "Mitjana"
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.397721, 2.15871) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Alabau - Torrent",
@@ -301,7 +301,7 @@
     "max_height": 2199,
     "dificultad": "Mitjana"
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.336696, 1.942802) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Baixant del Bosc",
@@ -316,7 +316,7 @@
     "max_height": 1970,
     "dificultad": "Difícil"
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.428325, 1.211841) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Kilòmetre Vertical Hivern",
@@ -331,7 +331,7 @@
     "max_height": 2310,
     "dificultad": "Difícil"
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.564126, 1.093954) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Comalforn",
@@ -346,7 +346,7 @@
     "max_height": 2425,
     "dificultad": "Mitjana"
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.428325, 1.211841) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Rabasta",
@@ -361,7 +361,7 @@
     "max_height": 2425,
     "dificultad": "Fàcil"
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.428325, 1.211841) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Vilalta",
@@ -376,7 +376,7 @@
     "max_height": 2076,
     "dificultad": "Difícil"
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.336696, 1.942802) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "La Tosa",
@@ -391,7 +391,7 @@
     "max_height": 2525,
     "dificultad": "Difícil"
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.336696, 1.942802) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Itinerari de l'Orri",
@@ -404,7 +404,7 @@
     "min_height": 1930,
     "max_height": 1930
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.564126, 1.093954) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Itinerari Creu de L'Eixol",
@@ -415,7 +415,7 @@
    "datos": {
     "longitude": 900
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.564126, 1.093954) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Itinerari Camí de Roní",
@@ -427,7 +427,7 @@
     "longitude": 6150,
     "max_height": 2000
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.428325, 1.211841) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Itinerari Pic d l'Orri",
@@ -441,7 +441,7 @@
     "min_height": 2000,
     "max_height": 2440
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.428325, 1.211841) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Itinerari Comes de Rubió",
@@ -455,7 +455,7 @@
     "min_height": 1956,
     "max_height": 2440
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.428325, 1.211841) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Itinerari Picardes",
@@ -466,7 +466,7 @@
    "datos": {
     "longitude": 3500
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.564126, 1.093954) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Mirador del Canal",
@@ -478,7 +478,7 @@
     "longitude": 2300,
     "slope": "200"
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.397721, 2.15871) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Antic trampolí",
@@ -490,7 +490,7 @@
     "longitude": 360,
     "slope": "68"
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.397721, 2.15871) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Mirador del llac",
@@ -502,7 +502,7 @@
     "longitude": 1600,
     "slope": "100"
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.397721, 2.15871) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Pont Escudé",
@@ -514,7 +514,7 @@
     "longitude": 3500,
     "slope": "260"
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.397721, 2.15871) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Descoberta de la Fauna",
@@ -526,7 +526,7 @@
     "longitude": 4400,
     "slope": "167"
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.336696, 1.942802) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Itinerari Port Ainé",
@@ -540,7 +540,7 @@
     "min_height": 2000,
     "max_height": 2100
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.428325, 1.211841) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Circuit dels ponts",
@@ -552,455 +552,7 @@
     "longitude": 1100,
     "slope": "25"
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
-  },
-  {
-   "nombre": "Raquetes: Aparcament parc natural de la vall de sorteny estany de l'estanyo",
-   "actividad": "raquetas (itinerario)",
-   "municipio": "Ordino (Andorra)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/raquetes-aparcament-parc-natural-de-la-vall-de-sorteny-estany-de-l-estanyo/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Raquetes: Bony de les neres",
-   "actividad": "raquetas (itinerario)",
-   "municipio": "Andorra (parroquia sin confirmar)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/raquetes-bony-de-les-neres/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Raquetes: Bordes de l'ensegur",
-   "actividad": "raquetas (itinerario)",
-   "municipio": "Andorra (parroquia sin confirmar)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/raquetes-bordes-de-l-ensegur/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Raquetes: Bucle d'interpretacio del planell de sorteny",
-   "actividad": "raquetas (itinerario)",
-   "municipio": "Ordino (Andorra)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/raquetes-bucle-d-interpretacio-del-planell-de-sorteny/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Raquetes: Cabanes del castellar comis vell",
-   "actividad": "raquetas (itinerario)",
-   "municipio": "Andorra (parroquia sin confirmar)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/raquetes-cabanes-del-castellar-comis-vell/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Raquetes: Cami de l'obac d'incles",
-   "actividad": "raquetas (itinerario)",
-   "municipio": "Canillo (Andorra)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/raquetes-cami-de-l-obac-d-incles/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Raquetes: Cami de les bordes d'envalira a soldeu",
-   "actividad": "raquetas (itinerario)",
-   "municipio": "Andorra (parroquia sin confirmar)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/raquetes-cami-de-les-bordes-d-envalira-a-soldeu/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Raquetes: Cami de les pardines",
-   "actividad": "raquetas (itinerario)",
-   "municipio": "Andorra (parroquia sin confirmar)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/raquetes-cami-de-les-pardines/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Raquetes: Cami de mereig",
-   "actividad": "raquetas (itinerario)",
-   "municipio": "Andorra (parroquia sin confirmar)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/raquetes-cami-de-mereig/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Raquetes: Cami de perafita",
-   "actividad": "raquetas (itinerario)",
-   "municipio": "Andorra (parroquia sin confirmar)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/raquetes-cami-de-perafita/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Raquetes: Cami ral del serrat a sorteny",
-   "actividad": "raquetas (itinerario)",
-   "municipio": "Ordino (Andorra)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/raquetes-cami-ral-del-serrat-a-sorteny/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Raquetes: Circuit de les fonts",
-   "actividad": "raquetas (itinerario)",
-   "municipio": "Andorra (parroquia sin confirmar)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/raquetes-circuit-de-les-fonts/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Raquetes: Coll d'ordino GR 11",
-   "actividad": "raquetas (itinerario)",
-   "municipio": "Andorra (parroquia sin confirmar)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/raquetes-coll-d-ordino-gr-11/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Raquetes: Bosc dels menairons macarulla",
-   "actividad": "raquetas (itinerario)",
-   "municipio": "Andorra (parroquia sin confirmar)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/raquetes-de-neu-bosc-dels-menairons-macarulla/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Raquetes: Port de cabus",
-   "actividad": "raquetas (itinerario)",
-   "municipio": "Andorra (parroquia sin confirmar)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/raquetes-de-neu-port-de-cabus/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json; en la capa de Camptocamp (montaña) hay un itinerario parecido, revisar si es el mismo: Pic de la Bassera — des de Tor pel port de Cabús (https://www.camptocamp.org/routes/1070809)"
-  },
-  {
-   "nombre": "Raquetes: Estall serrer vall del madriu",
-   "actividad": "raquetas (itinerario)",
-   "municipio": "Escaldes-Engordany (Andorra)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/raquetes-estall-serrer-vall-del-madriu/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Raquetes: Estany de les abelletes",
-   "actividad": "raquetas (itinerario)",
-   "municipio": "Andorra (parroquia sin confirmar)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/raquetes-estany-de-les-abelletes/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Raquetes: Llac del cubil",
-   "actividad": "raquetas (itinerario)",
-   "municipio": "Andorra (parroquia sin confirmar)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/raquetes-llac-del-cubil/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Raquetes: Peretol",
-   "actividad": "raquetas (itinerario)",
-   "municipio": "Andorra (parroquia sin confirmar)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/raquetes-peretol/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Raquetes: Pessons",
-   "actividad": "raquetas (itinerario)",
-   "municipio": "Andorra (parroquia sin confirmar)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/raquetes-pessons/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Raquetes: Pic de carroi",
-   "actividad": "raquetas (itinerario)",
-   "municipio": "Andorra (parroquia sin confirmar)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/raquetes-pic-de-carroi/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Raquetes: Pic de casamanya",
-   "actividad": "raquetas (itinerario)",
-   "municipio": "Andorra (parroquia sin confirmar)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/raquetes-pic-de-casamanya/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Raquetes: Pic de la serrera",
-   "actividad": "raquetas (itinerario)",
-   "municipio": "Andorra (parroquia sin confirmar)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/raquetes-pic-de-la-serrera/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Raquetes: Pimes",
-   "actividad": "raquetas (itinerario)",
-   "municipio": "Andorra (parroquia sin confirmar)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/raquetes-pimes/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Raquetes: Piolets",
-   "actividad": "raquetas (itinerario)",
-   "municipio": "Andorra (parroquia sin confirmar)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/raquetes-piolets/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Raquetes: Pla i refugi guardat de sorteny",
-   "actividad": "raquetas (itinerario)",
-   "municipio": "Ordino (Andorra)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/raquetes-pla-i-refugi-guardat-de-sorteny/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Raquetes: Refugi de la vall del riu",
-   "actividad": "raquetas (itinerario)",
-   "municipio": "Andorra (parroquia sin confirmar)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/raquetes-refugi-de-la-vall-del-riu/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Raquetes: Refugi del pla de l'estany",
-   "actividad": "raquetas (itinerario)",
-   "municipio": "Andorra (parroquia sin confirmar)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/raquetes-refugi-del-pla-de-l-estany/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Raquetes: Refugi guardat borda de sorteny",
-   "actividad": "raquetas (itinerario)",
-   "municipio": "Ordino (Andorra)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/raquetes-refugi-guardat-borda-de-sorteny/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Raquetes: Riba escorxada",
-   "actividad": "raquetas (itinerario)",
-   "municipio": "Andorra (parroquia sin confirmar)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/raquetes-riba-escorxada/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Raquetes: Tomb del riu pollos",
-   "actividad": "raquetas (itinerario)",
-   "municipio": "Andorra (parroquia sin confirmar)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/raquetes-tomb-del-riu-pollos/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Skimo: Aparcament parc natural de la vall de sorteny estany de l'estanyo",
-   "actividad": "esquí de montaña (itinerario)",
-   "municipio": "Ordino (Andorra)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/skimo-aparcament-parc-natural-de-la-vall-de-sorteny--estany-de-l-estanyo/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Skimo: Aparcament parc natural de la vall de sorteny el forn",
-   "actividad": "esquí de montaña (itinerario)",
-   "municipio": "Ordino (Andorra)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/skimo-aparcament-parc-natural-de-la-vall-de-sorteny-el-forn/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Skimo: Bordes de l'ensegur",
-   "actividad": "esquí de montaña (itinerario)",
-   "municipio": "Andorra (parroquia sin confirmar)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/skimo-bordes-de-l-ensegur/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Skimo: Cabanes del castellar comis vell",
-   "actividad": "esquí de montaña (itinerario)",
-   "municipio": "Andorra (parroquia sin confirmar)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/skimo-cabanes-del-castellar-comis-vell/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Skimo: Cami de perafita",
-   "actividad": "esquí de montaña (itinerario)",
-   "municipio": "Andorra (parroquia sin confirmar)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/skimo-cami-de-perafita/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Skimo: Cami ral del serrat a sorteny",
-   "actividad": "esquí de montaña (itinerario)",
-   "municipio": "Ordino (Andorra)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/skimo-cami-ral-del-serrat-a-sorteny/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Skimo: Coll d'ordino GR 11",
-   "actividad": "esquí de montaña (itinerario)",
-   "municipio": "Andorra (parroquia sin confirmar)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/skimo-coll-d-ordino-gr-11/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Skimo: Collada de la coma de varilles",
-   "actividad": "esquí de montaña (itinerario)",
-   "municipio": "Andorra (parroquia sin confirmar)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/skimo-collada-de-la-coma-de-varilles/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Skimo: Collada dels meners",
-   "actividad": "esquí de montaña (itinerario)",
-   "municipio": "Andorra (parroquia sin confirmar)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/skimo-collada-dels-meners/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Skimo: Estall serrer vall del madriu",
-   "actividad": "esquí de montaña (itinerario)",
-   "municipio": "Escaldes-Engordany (Andorra)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/skimo-estall-serrer-vall-del-madriu/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Skimo: Grau roig engait",
-   "actividad": "esquí de montaña (itinerario)",
-   "municipio": "Andorra (parroquia sin confirmar)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/skimo-grau-roig-engait/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Skimo: Pic de carroi",
-   "actividad": "esquí de montaña (itinerario)",
-   "municipio": "Andorra (parroquia sin confirmar)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/skimo-pic-de-carroi/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Skimo: Pic de casamanya",
-   "actividad": "esquí de montaña (itinerario)",
-   "municipio": "Andorra (parroquia sin confirmar)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/skimo-pic-de-casamanya/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Skimo: Pic de l'aliga",
-   "actividad": "esquí de montaña (itinerario)",
-   "municipio": "Andorra (parroquia sin confirmar)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/skimo-pic-de-l-aliga/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Skimo: Pic de l'estanyo",
-   "actividad": "esquí de montaña (itinerario)",
-   "municipio": "Andorra (parroquia sin confirmar)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/skimo-pic-de-l-estanyo/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Skimo: Pic de la cabaneta",
-   "actividad": "esquí de montaña (itinerario)",
-   "municipio": "Andorra (parroquia sin confirmar)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/skimo-pic-de-la-cabaneta/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Skimo: Pic de la font blanca",
-   "actividad": "esquí de montaña (itinerario)",
-   "municipio": "Andorra (parroquia sin confirmar)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/skimo-pic-de-la-font-blanca/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Skimo: Pic de la serrera",
-   "actividad": "esquí de montaña (itinerario)",
-   "municipio": "Andorra (parroquia sin confirmar)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/skimo-pic-de-la-serrera/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Skimo: Pic de montmalus",
-   "actividad": "esquí de montaña (itinerario)",
-   "municipio": "Andorra (parroquia sin confirmar)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/skimo-pic-de-montmalus/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Skimo: Pic dels pedrons",
-   "actividad": "esquí de montaña (itinerario)",
-   "municipio": "Andorra (parroquia sin confirmar)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/skimo-pic-dels-pedrons/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Skimo: Port d'incles",
-   "actividad": "esquí de montaña (itinerario)",
-   "municipio": "Canillo (Andorra)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/skimo-port-d-incles/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Skimo: Refugi del pla de l'estany",
-   "actividad": "esquí de montaña (itinerario)",
-   "municipio": "Andorra (parroquia sin confirmar)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/skimo-refugi-del-pla-de-l-estany/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Skimo: Refugi guardat borda de sorteny",
-   "actividad": "esquí de montaña (itinerario)",
-   "municipio": "Ordino (Andorra)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/skimo-refugi-guardat-borda-de-sorteny/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Skimo: Tomb del riu pollos",
-   "actividad": "esquí de montaña (itinerario)",
-   "municipio": "Andorra (parroquia sin confirmar)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/skimo-tomb-del-riu-pollos/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
-  },
-  {
-   "nombre": "Skimo: Vallcivera",
-   "actividad": "esquí de montaña (itinerario)",
-   "municipio": "Andorra (parroquia sin confirmar)",
-   "enlace": "https://visitandorra.com/ca/natura-esports/skimo-vallcivera/",
-   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json; en la capa de Camptocamp (montaña) hay un itinerario parecido, revisar si es el mismo: Tossal de la Muga — volta per les valls de la Muga i de Vallcivera (https://www.camptocamp.org/routes/400472)"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.397721, 2.15871) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   }
  ],
  "revisar": [
