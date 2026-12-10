@@ -1,3 +1,4 @@
+// CanterMaps v3.48 (2026-12-10 19:55, Rafael 19:48): las filas de otras fuentes de escalada se pueden ocultar (extra.oc / extra.mo, p. ej. «Duplicado de …»): salen solo con «Zonas sin datos» y la ficha dice por qué.
 // CanterMaps v3.47 (2026-12-10 18:30, decisión de Rafael 18:25): POSIBLE PARKING — los parkings deducidos (ps_fu/pi_fu empieza por «[deducido…]»; la base de los trozos trae ps_d/pi_d) salen en NARANJA (#ef6c00) con borde discontinuo y «?» en el mapa, «Posible parking (deducido …)» en naranja en la ficha y línea en la leyenda; primeros: 7 barrancos de Aragón deducidos de la reseña de Descente-Canyon; ver «v3.47».
 // CanterMaps v3.46 (2026-12-10 18:30, coordinador): nº de vías aproximado («≈ 50 (aproximado)») cuando viene de ClimbingAway, que lo redondea.
 // CanterMaps v3.45 (2026-12-10 14:17, petición de Rafael 13:38): en la ficha de un barranco CON combinación de coches y sin parking de abajo (P↓), aviso «⚠️ Combinación de coches: falta el parking de abajo, márcalo si lo conoces» con el botón de marcarlo (antes salía «sin verificar — mira la reseña o Wikiloc»).
@@ -1044,7 +1045,7 @@ function cargaY(k) {
     else if (k === 'k') { C2U = j.unir || {}; j.rows.forEach((r, gi) => nuevos.push({gi, y: 'z', c2c: 1, la: r[0], lo: r[1], osm: r[2], n: r[3], zn: r[4], ma: r[4], nv: r[5], gmin: r[6], gmax: r[7], c: r[8], es: r[9],
       ro: r[10], ori: r[11], lm: r[12], web: r[13], wp: r[14], de: r[15], ac: r[16], pr: pv[r[17]][0], cc: pv[r[17]][1], oc: r[18], mo: r[19], vias: [], x: r[21] || {}})); nuevos.forEach(y => { const x = y.x; if (x.web || x.cq || x.reg) Object.assign(y, {wesc: x.web || '', cq: x.cq || '', og: '', reg: x.reg || '', pk: x.pk || null, ap: x.ap || '', ne: x.ne || ''}); }); }   // v3.38: datos de escalador también en Camptocamp   // v1.99
     else if (k === 'g') { GGF = j.fuentes || []; GGU = j.unir || {}; j.rows.forEach((r, gi) => { const x = r[7] || {}; nuevos.push({gi, y: 'z', mmg: 1, la: r[0], lo: r[1], osm: r[2], n: r[3], tg: r[4], fu: r[5] || [], ln: r[6] || [],
-      zn: '', nv: x.nv || 0, gmin: x.gmin || '', gmax: x.gmax || '', c: r[9] ?? 5, es: x.es || (r[4] === 'b' ? 'b' : ''), ro: x.ro || '', ori: x.ori || '', lm: x.hm || '', web: '', wp: '', de: '', ac: '', pr: r[8] || '', cc: '', oc: 0, mo: '', vias: [], x,
+      zn: '', nv: x.nv || 0, gmin: x.gmin || '', gmax: x.gmax || '', c: r[9] ?? 5, es: x.es || (r[4] === 'b' ? 'b' : ''), ro: x.ro || '', ori: x.ori || '', lm: x.hm || '', web: '', wp: '', de: '', ac: '', pr: r[8] || '', cc: '', oc: x.oc ? 1 : 0, mo: x.mo || '', vias: [], x,
       wesc: x.web || '', cq: x.cq || '', og: x.or || '', reg: x.reg || '', pk: x.pk || null, ap: x.ap || '', ne: x.ne || '', gap: x.gap || '', nva: x.nva || 0});
       const y = nuevos[nuevos.length - 1], i = y.pr.indexOf(' · ⚠ '); if (i >= 0) { if (!y.reg) y.reg = y.pr.slice(i + 5); y.pr = y.pr.slice(0, i); } }); }   // v3.38: datos de escalador; la regulación que venía pegada a la zona, aparte   // v3.28: otras fuentes de escalada (lote del jueves 2026-12-10)
     else if (k === 'n') j.rows.forEach((r, gi) => nuevos.push({gi, y: 'n', la: r[0], lo: r[1], osm: String(r[2]).split(';'), n: r[3], gg: r[4], tp: r[5], dif: r[6], c: r[7], web: r[8],
@@ -1092,6 +1093,7 @@ function fichaY(y) {
     const R = [['Tipo', y.tg === 'b' ? 'Zona de boulder (bloque)' : 'Escuela / sector de escalada'], ...ex.R, y.es ? ['Tipo de escalada', [...y.es].map(c => ZEST[c] || c).join(', ')] : null,
       y.ro ? ['Roca', zRo(y.ro)] : null, y.ori ? ['Orientación', y.ori] : null, y.nv ? ['Nº de vías', (y.nva ? '≈ ' : '') + y.nv + (y.nva ? ' (aproximado)' : '') + (obs && !d.web ? ' (según el Observatorio)' : '')] : null, gr ? ['Grados', (y.gap ? '≈ ' : '') + gr + (y.gap ? ' (aproximados, ' + y.gap + ')' : '')] : null,
       y.lm ? ['Altura / vía más larga', y.lm + ' m'] : null, y.pr ? ['Zona', y.pr] : null,
+      y.oc ? ['Oculta', y.mo || 'oculta'] : null,
       ['Ojo', d.web || d.cq ? 'Resumen de webs de escaladores: mira su web y el croquis, y comprueba accesos y restricciones (aves, propiedad) antes de ir.' : y.nv || y.gmax ? 'Datos resumidos de la fuente: mira sus enlaces (reseñas, croquis) y comprueba accesos y restricciones (aves, propiedad) antes de ir.' : 'De esta fuente solo tenemos el sitio y el nombre: mira sus enlaces (reseñas, croquis) y el mapa de origen, y comprueba accesos y restricciones (aves, propiedad) antes de ir.']];
     const bt = zBot(d) + ggLn(lc), ori = [x.pos ? [x.pos[1] || d.web || '#', 'posición: ' + x.pos[0]] : null, d.og ? [d.og, 'portal oficial'] : null, ...fs.filter(f => f[2] !== 'esc').map(f => [f[1], f[2] === 'mm' ? 'mapa de origen' : f[0].split(' (')[0].split(' — ')[0]]), ...lo.filter(u => u !== d.og).map(u => [u, ''])];   // v3.41: fuente de la posición (theCrag / 27crags…)
     return `<div class="pop"><b>${esc(d.ne && !/\(/.test(y.n || '') ? d.ne : y.n || 'Zona de escalada')}</b>${zReg(d)}${bt ? `<div class="fts">${bt}</div>` : ''}${tabla(R)}${ex.pk}${zOri(ori)}
@@ -2255,7 +2257,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.47';
+const APP_V = 'v3.48';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
