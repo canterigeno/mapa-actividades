@@ -2,6 +2,7 @@
 # Una tarea por fuente en paralelo (cada una con su límite de tiempo); OpenStreetMap rota 1/4 por semana (cada elemento, una vez al mes).
 # Al final se juntan foto e informes en la rama «verificador-estado» (un solo commit que se rehace: no engorda el repositorio).
 # Las webs que bloquean servidores (Deandar, Park4Night, Wikiloc) las comprueba el PC agente con --modo pc.
+# Al final, Espeleoíndex: verificador/espeleoindex.py sincroniza las cavidades de Cataluña desde cavitats.json (commit de datos.json).
 name: Verificador de fuentes
 on:
   schedule: [{cron: '17 1 * * 1'}]
@@ -57,4 +58,12 @@ jobs:
           python3 verificador/enlaces.py est/informe/incidencias.csv enlaces-fuente.json
           python3 verificador/aplica_enlaces.py   # v3.19: arreglo en los DATOS, no solo en la lista
           git add -A enlaces-fuente.json datos.json capas.json escalada.json invierno.json eu escalada-eu; git commit -qm "Enlaces arreglados en los datos $(date -u +%F) (verificador)" || exit 0
+          git pull -q --rebase origin main && git push -q origin HEAD:main
+      - name: Espeleoíndex — sincroniza las cavidades de Cataluña con cavitats.json (permiso de Espeleoíndex, 2026-12-10)
+        if: always()
+        run: |
+          git config user.name "verificador-cantermaps"; git config user.email "verificador@cantermaps.com"
+          git pull -q --rebase origin main
+          python3 verificador/espeleoindex.py   # nombre, datos, enlace y coordenadas; añade las nuevas; aplica espeleoindex-aprox.json
+          git add datos.json; git commit -qm "Espeleoíndex sincronizado $(date -u +%F) (verificador)" || exit 0
           git pull -q --rebase origin main && git push -q origin HEAD:main
