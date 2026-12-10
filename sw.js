@@ -5,7 +5,7 @@
 // Service worker — escalada integración (2026-12-10): caché datos-v206; propuestas de escalada aplicadas
 // Service worker — datos (agente-deportista, 2026-12-10 14:21): caché datos-v205; Galicia (deportista local gal) — campings de Cíes y Ons: autorización del Parque Nacional das Illas Atlánticas en temporada alta (cupos diarios)
 // Service worker — datos (agente-deportista, 2026-12-10 14:19): caché datos-v204; Asturias (deportista local gal) — Monumentos Naturales kársticos de Picos de Europa (Torca de Urriellu, Sistema del Jitu, Red de Toneyu, Sistema del Trave): entrada a la cavidad solo con autorización expresa (PRUG, Anexo XX)
-// Service worker — CanterMaps v3.45 (2026-12-10 14:17, chat CanterMaps jueves): aviso de parking de abajo que falta en barrancos con combinación; SHELL = 'cm-app-v265' → +1
+// Service worker — CanterMaps v3.45 (2026-12-10 14:17, chat CanterMaps jueves): aviso de parking de abajo que falta en barrancos con combinación; SHELL = 'cm-app-v263' → +1
 // Service worker — datos (chat CanterMaps jueves, 2026-12-10 14:17): caché datos-v203; parkings de barrancos con combinación: combinación marcada en 14 barrancos (navette de Descente-Canyon) y 5 fichas de Descente-Canyon enlazadas
 // Service worker — datos (agente-deportista, 2026-12-10 14:14): caché datos-v202; Noroeste (deportista local gal) — sin cambios en la tabla: faltan-gal.json, propuestas de escalada que ya están en el mapa (añadidas después por otros agentes) marcadas «YA ESTÁ EN EL MAPA» para quitarlas tras comprobar
 // Service worker — datos (chat CanterMaps jueves, 2026-12-10 14:13): caché datos-v201; parkings de barrancos de Aragón
