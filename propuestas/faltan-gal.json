@@ -1,5 +1,5 @@
 {
-"version": "2026-12-10 12:44 (deportista local gal: +87 topónimos de cueva de Asturias sin datos deportivos (no van al mapa))",
+"version": "2026-12-10 12:49 (deportista local gal: +21 zonas de escalada de Cantabria de theCrag que no están en el mapa)",
 "nota": "Sitios que un deportista local de Galicia, Asturias, Cantabria y León echa en falta en CanterMaps y que SOLO aparecen en fuentes con derechos (guías, webs, apps) sin coordenadas reutilizables: aquí solo nombre, actividad, municipio/zona y enlace a su ficha, para revisión. No se copian textos, fotos, topos ni coordenadas de esas fuentes. Si se confirma la posición con una fuente abierta (OSM, datos oficiales) o con permiso, se pueden pasar al mapa.",
 "cols": [
 "nombre",
@@ -1270,6 +1270,330 @@
 "https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D57675&outFields=*&returnGeometry=true&outSR=4326&f=html",
 "Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
 "sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Los Espejos de la Reina",
+"escalada",
+"Boca de Huérgano (León)",
+"León",
+"https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6413028249",
+"theCrag (contenido con derechos; solo enlace)",
+"12 vías según theCrag"
+],
+[
+"Fragas del Sil",
+"escalada",
+"El Bierzo (León)",
+"León",
+"https://www.thecrag.com/es/escalar/spain/fragas-de-sil",
+"theCrag (contenido con derechos; solo enlace)",
+"sin vías listadas en theCrag"
+],
+[
+"Fragas del Boeza",
+"escalada",
+"El Bierzo (León)",
+"León",
+"https://www.thecrag.com/es/escalar/spain/fragas-del-boeza",
+"theCrag (contenido con derechos; solo enlace)",
+"sin vías listadas en theCrag"
+],
+[
+"Pena Abelleira",
+"escalada",
+"sin dato (theCrag no lo da en el listado)",
+"León",
+"https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6588651792",
+"theCrag (contenido con derechos; solo enlace)",
+"37 vías según theCrag"
+],
+[
+"Barrios de Luna / Cuatrovalles",
+"escalada",
+"Barrios de Luna (León)",
+"León",
+"https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/5428503864",
+"theCrag (contenido con derechos; solo enlace)",
+"391 vías según theCrag"
+],
+[
+"Genicera",
+"escalada",
+"Cármenes (León)",
+"León",
+"https://www.thecrag.com/es/escalar/spain/genicera",
+"theCrag (contenido con derechos; solo enlace)",
+"sin vías listadas en theCrag"
+],
+[
+"Cerulleda",
+"escalada",
+"Cármenes (León)",
+"León",
+"https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/2923448265",
+"theCrag (contenido con derechos; solo enlace)",
+"sin vías listadas en theCrag"
+],
+[
+"Redipollos",
+"escalada",
+"Puebla de Lillo (León)",
+"León",
+"https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/2923457736",
+"theCrag (contenido con derechos; solo enlace)",
+"36 vías según theCrag"
+],
+[
+"La Uña",
+"escalada",
+"Acebedo (León)",
+"León",
+"https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/2923450992",
+"theCrag (contenido con derechos; solo enlace)",
+"sin vías listadas en theCrag"
+],
+[
+"Aleje",
+"escalada",
+"Crémenes (León)",
+"León",
+"https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/2923390479",
+"theCrag (contenido con derechos; solo enlace)",
+"22 vías según theCrag"
+],
+[
+"Alejico",
+"escalada",
+"Crémenes (León)",
+"León",
+"https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/2923424685",
+"theCrag (contenido con derechos; solo enlace)",
+"15 vías según theCrag"
+],
+[
+"Olleros de Sabero",
+"escalada",
+"Sabero (León)",
+"León",
+"https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/2923431093",
+"theCrag (contenido con derechos; solo enlace)",
+"6 vías según theCrag"
+],
+[
+"Sabero / El Castillo",
+"escalada",
+"Sabero (León)",
+"León",
+"https://www.thecrag.com/es/escalar/spain/sabero",
+"theCrag (contenido con derechos; solo enlace)",
+"sin vías listadas en theCrag"
+],
+[
+"Llombera",
+"escalada",
+"La Pola de Gordón (León)",
+"León",
+"https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6565365030",
+"theCrag (contenido con derechos; solo enlace)",
+"92 vías según theCrag"
+],
+[
+"Arco de Valdeteja / Hoces de Valdeteja",
+"escalada",
+"Valdelugueros (León)",
+"León",
+"https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/8245711104",
+"theCrag (contenido con derechos; solo enlace)",
+"26 vías según theCrag"
+],
+[
+"Pico Gilbo",
+"escalada",
+"Riaño (León)",
+"León",
+"https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/11156720856",
+"theCrag (contenido con derechos; solo enlace)",
+"1 vías según theCrag"
+],
+[
+"Alto de San Cipriano",
+"escalada",
+"sin dato (theCrag no lo da en el listado)",
+"Cantabria",
+"https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/826207875",
+"theCrag (contenido con derechos; solo enlace)",
+"8 vías según theCrag"
+],
+[
+"Caldas de Besaya",
+"escalada",
+"Los Corrales de Buelna (Cantabria)",
+"Cantabria",
+"https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/4866267984",
+"theCrag (contenido con derechos; solo enlace)",
+"36 vías según theCrag"
+],
+[
+"Cueto Agero",
+"escalada",
+"sin dato (theCrag no lo da en el listado)",
+"Cantabria",
+"https://www.thecrag.com/es/escalar/spain/cueto-agero",
+"theCrag (contenido con derechos; solo enlace)",
+"41 vías según theCrag"
+],
+[
+"Desfiladero de la Hermida / La Hermida",
+"escalada",
+"Peñarrubia (Cantabria)",
+"Cantabria",
+"https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/725607744",
+"theCrag (contenido con derechos; solo enlace)",
+"651 vías según theCrag"
+],
+[
+"El Pozán / Jiso",
+"escalada",
+"sin dato (theCrag no lo da en el listado)",
+"Cantabria",
+"https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/6956225586",
+"theCrag (contenido con derechos; solo enlace)",
+"1 vías según theCrag"
+],
+[
+"Faro Santander / Cabo Mayor",
+"escalada",
+"Santander (Cantabria)",
+"Cantabria",
+"https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/727098546",
+"theCrag (contenido con derechos; solo enlace)",
+"8 vías según theCrag"
+],
+[
+"La Arnia",
+"escalada",
+"Piélagos (Cantabria)",
+"Cantabria",
+"https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/817848666",
+"theCrag (contenido con derechos; solo enlace)",
+"15 vías según theCrag"
+],
+[
+"Las Bárcenas",
+"escalada",
+"sin dato (theCrag no lo da en el listado)",
+"Cantabria",
+"https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/7948345887",
+"theCrag (contenido con derechos; solo enlace)",
+"sin vías listadas en theCrag"
+],
+[
+"Los Peños / La Milana",
+"escalada",
+"sin dato (theCrag no lo da en el listado)",
+"Cantabria",
+"https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/9482485911",
+"theCrag (contenido con derechos; solo enlace)",
+"10 vías según theCrag"
+],
+[
+"Los Llanos",
+"escalada",
+"Camaleño (Cantabria)",
+"Cantabria",
+"https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/6335906220",
+"theCrag (contenido con derechos; solo enlace)",
+"16 vías según theCrag"
+],
+[
+"Oriñón",
+"escalada",
+"Castro-Urdiales (Cantabria)",
+"Cantabria",
+"https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/14168905587",
+"theCrag (contenido con derechos; solo enlace)",
+"6 vías según theCrag"
+],
+[
+"Peña de Barrio",
+"escalada",
+"sin dato (theCrag no lo da en el listado)",
+"Cantabria",
+"https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/10905557997",
+"theCrag (contenido con derechos; solo enlace)",
+"sin vías listadas en theCrag"
+],
+[
+"Peña el Cigal",
+"escalada",
+"sin dato (theCrag no lo da en el listado)",
+"Cantabria",
+"https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/9482327334",
+"theCrag (contenido con derechos; solo enlace)",
+"sin vías listadas en theCrag"
+],
+[
+"Puente Hinojo",
+"escalada",
+"sin dato (theCrag no lo da en el listado)",
+"Cantabria",
+"https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/6336983139",
+"theCrag (contenido con derechos; solo enlace)",
+"21 vías según theCrag"
+],
+[
+"Puerto Calderón",
+"escalada",
+"sin dato (theCrag no lo da en el listado)",
+"Cantabria",
+"https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/9861340980",
+"theCrag (contenido con derechos; solo enlace)",
+"6 vías según theCrag"
+],
+[
+"Ranero",
+"escalada",
+"Karrantza (Bizkaia), límite con Cantabria",
+"Cantabria",
+"https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/8986956393",
+"theCrag (contenido con derechos; solo enlace)",
+"56 vías según theCrag"
+],
+[
+"Silió / Peña del Moro",
+"escalada",
+"Molledo (Cantabria)",
+"Cantabria",
+"https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/9481896153",
+"theCrag (contenido con derechos; solo enlace)",
+"48 vías según theCrag"
+],
+[
+"Somahoz",
+"escalada",
+"Los Corrales de Buelna (Cantabria)",
+"Cantabria",
+"https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/730977771",
+"theCrag (contenido con derechos; solo enlace)",
+"12 vías según theCrag"
+],
+[
+"Valle del Miera",
+"escalada",
+"Miera (Cantabria)",
+"Cantabria",
+"https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/10203160539",
+"theCrag (contenido con derechos; solo enlace)",
+"391 vías según theCrag"
+],
+[
+"Vendejo",
+"escalada",
+"Pesaguero (Cantabria)",
+"Cantabria",
+"https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/5223708603",
+"theCrag (contenido con derechos; solo enlace)",
+"12 vías según theCrag"
 ]
 ]
 }
