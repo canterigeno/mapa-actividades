@@ -1,6 +1,6 @@
 {
  "que": "Parkings APROXIMADOS o DEDUCIDOS de barrancos sin parking de Cataluña, Navarra, País Vasco y La Rioja. NO están en el mapa (regla v1.12: lo deducido no entra). Para que Rafael o un probador los confirme.",
- "actualizado": "2026-12-10 13:52 (Madrid)",
+ "actualizado": "2026-12-10 13:58 (Madrid)",
  "autor": "agente-parkings-cne (chat CanterMaps jueves)",
  "items": [
   {
@@ -101,6 +101,28 @@
    "fuente": "Descente-Canyon (CC BY-NC-SA)",
    "enlace": "https://www.descente-canyon.com/canyoning/canyon/23694/Riquerna.html",
    "motivo": "La ficha enlazada «Riqüerna superior» (23998) no tiene puntos; estos son de la ficha «Riqüerna» (tramo inferior, a 2,3–3,3 km): no sirven para el superior sin comprobar."
+  },
+  {
+   "id": "B-IB-0603",
+   "nombre": "Barranc del Boç",
+   "ccaa": "Cataluña",
+   "tipo_punto_fuente": "parking",
+   "lat": 42.376842,
+   "lon": 1.690513,
+   "fuente": "Descente-Canyon (CC BY-NC-SA)",
+   "enlace": "https://www.descente-canyon.com/canyoning/canyon/22209/Travesseres.html",
+   "motivo": "La ficha de Descente-Canyon a 9 m del punto se llama «Travesseres», no «Boç»: puede ser otro nombre del mismo barranco o uno vecino."
+  },
+  {
+   "id": "B-IB-1116",
+   "nombre": "Barranco de Romanyac",
+   "ccaa": "Cataluña",
+   "tipo_punto_fuente": "parking",
+   "lat": 42.301121,
+   "lon": 3.229654,
+   "fuente": "Descente-Canyon (CC BY-NC-SA)",
+   "enlace": "https://www.descente-canyon.com/canyoning/canyon/24097/Gorga.html",
+   "motivo": "La ficha de Descente-Canyon a 51 m del punto se llama «Gorga», no «Romanyac»: puede ser el mismo barranco con otro nombre o un tramo."
   }
  ]
 }
