@@ -1,12 +1,12 @@
 {
   "_LEEME": "Configuración del servidor de CanterMaps (Apps Script v5). El servidor la lee cada 10 minutos desde la web de pruebas. Cambiar aquí tipos de envío, campos, límites, lectura pública, avisos y dominios del proxy SIN tocar Apps Script. Lo que nunca se puede hacer público (correo, teléfono, móvil…) está fijado en el código. Para aplicarlo al momento: panel → g_config_recargar.",
-  "version": "2026-12-08a",
+  "version": "2026-12-10a",
   "mantenimiento": false,
   "publico": {
     "cuentas_visibles": false,
     "fuiste_por_servidor": true
   },
-  "proxy": ["api.openstreetmap.org", "nominatim.openstreetmap.org", "overpass-api.de", "www.wikidata.org"],
+  "proxy": [],
   "tipos": {
     "validacion": {
       "desc": "«¿Fuiste?» de las fichas (con estrellas y preguntas cortas)",
