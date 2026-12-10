@@ -1112,6 +1112,35 @@
    ],
    "archivo": "otras-fuentes-escalada.json",
    "cambio": "SIN CORREGIR, para revisar: «Patones» (enlace lazonasucia.wordpress.com/patones) está puesto en 42.4153, -1.3953 (Bardenas/Cinco Villas, Navarra-Aragón). Patones es una zona de Madrid: la posición del My Maps parece errónea."
+  },
+  {
+   "ids": [
+    "R-OSM-0960",
+    "R-OSM-1148",
+    "R-OSM-1325",
+    "R-OSM-1326",
+    "R-OSM-1812",
+    "R-OSM-1814",
+    "R-OSM-1962",
+    "R-OSM-1303",
+    "R-OSM-1431",
+    "R-OSM-1464"
+   ],
+   "archivo": "datos.json",
+   "cambio": "Refugios de OpenStreetMap con provincia «Navarra» por error: 7 están en Iparralde (Pyrénées-Atlantiques, Francia: Organbide, Orgambide, Prairie, Leispars, Gainekoborda, Arrano Xola, Ihizelai) y 3 en Gipuzkoa (Aralarko Adiskideak y Errenaga en Aralar, Aritxulegi Borda en Oiartzun)."
+  },
+  {
+   "ids": [
+    "B-OC-0042",
+    "R-OSM-1849",
+    "R-OSM-0636",
+    "B-IB-1466",
+    "B-IB-1467",
+    "B-IB-1468",
+    "B-IB-1469"
+   ],
+   "archivo": "datos.json",
+   "cambio": "SIN CORREGIR, para revisar: en la raya. Azeri (OpenCanyon, «Navarra») cae al norte de Larrun, probablemente en Lapurdi; Auntzetxe (Gipuzkoa) cae en Etxarri Aranatz (Navarra); San Bitores borda (Burgos) junto a Urduña; los barrancos del Zalama (Infobarrancos: zona «Bizkaia», provincia Burgos) caen en Karrantza y Soba."
   }
  ],
  "licencias_revisadas": [
