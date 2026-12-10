@@ -1,6 +1,6 @@
 {
  "zona": "Aragón, Navarra, País Vasco y La Rioja",
- "generado": "2026-12-10 13:24",
+ "generado": "2026-12-10 13:26",
  "nota": "Propuestas del escalador local arn (CanterMaps jueves). Solo datos factuales con palabras propias + enlaces; nada copiado (ni reseñas ni croquis). Campos null = sin dato verificado (no cambiar lo que haya). «origen» = enlace del portal oficial que dio el punto (no usar como enlace principal). Fichero «cc-by-sa/escuelas-camptocamp.json» = filas de Camptocamp que la web ya muestra (ids c…). Croquis «…/topos» de theCrag = página de croquis de la comunidad (gratis; puede tener pocos); los PDF de bizkaia.eus, GMF (Dropbox) y nafarmendi.org son croquis oficiales de Diputación o federación. Regulaciones: leer la fuente citada; las de Navarra son dinámicas (estado leído el 2026-12-10).",
  "items": [
   {
@@ -10506,6 +10506,68 @@
   {
    "ref": {
     "fichero": "nuevo",
+    "id": "tc-12463638264",
+    "nombre": "Cresta Vilet (Huesca)",
+    "lat": 42.01515,
+    "lon": 0.39712,
+    "coord_fuente": "posición publicada en la ficha de theCrag (https://www.thecrag.com/fr/grimper/spain/huesca-area/area/12463638264)"
+   },
+   "campos": {
+    "nombre": "Cresta Vilet",
+    "web_escaladores": "https://www.thecrag.com/fr/grimper/spain/huesca-area/area/12463638264",
+    "estilos": null,
+    "roca": "limestone",
+    "orient": null,
+    "nv": 24,
+    "gmin": "5a",
+    "gmax": "6c+",
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/fr/grimper/spain/huesca-area/area/12463638264",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/fr/grimper/spain/huesca-area/area/12463638264"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc-9745528197",
+    "nombre": "Txoritokieta (Errenteria/Astigarraga (Gipuzkoa))",
+    "lat": 43.29342,
+    "lon": -1.9245,
+    "coord_fuente": "posición publicada en la ficha de theCrag (https://www.thecrag.com/fr/grimper/spain/pamplona-vitoria-gasteiz-area/area/9745528197)"
+   },
+   "campos": {
+    "nombre": "Txoritokieta",
+    "web_escaladores": "https://www.thecrag.com/fr/grimper/spain/pamplona-vitoria-gasteiz-area/area/9745528197",
+    "estilos": null,
+    "roca": "limestone",
+    "orient": "N",
+    "nv": 28,
+    "gmin": "4b",
+    "gmax": "7b",
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/fr/grimper/spain/pamplona-vitoria-gasteiz-area/area/9745528197",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/fr/grimper/spain/pamplona-vitoria-gasteiz-area/area/9745528197"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
     "id": "bz-mugarra",
     "nombre": "Mugarra (Mañaria (Bizkaia))",
     "lat": 43.15247,
@@ -10570,12 +10632,6 @@
  ],
  "faltan": [
   {
-   "nombre": "Cresta Vilet",
-   "municipio": "Huesca",
-   "enlace": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/12463638264",
-   "vias_thecrag": 22
-  },
-  {
    "nombre": "Viaducto",
    "municipio": "Ribagorza (Huesca)",
    "enlace": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/5079347598",
@@ -10616,12 +10672,6 @@
    "municipio": "Gipuzkoa",
    "enlace": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/9593344650",
    "vias_thecrag": 39
-  },
-  {
-   "nombre": "Txoritokieta",
-   "municipio": "Errenteria/Astigarraga (Gipuzkoa)",
-   "enlace": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/9745528197",
-   "vias_thecrag": 28
   },
   {
    "nombre": "Autol",
