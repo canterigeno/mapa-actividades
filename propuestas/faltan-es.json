@@ -1,0 +1,260 @@
+{
+ "version": "faltan-es v1 (2026-12-10, deportista local es — CanterMaps jueves)",
+ "nota": "Sitios de Aragón, Comunitat Valenciana, Murcia, Andalucía y centro de España que faltan en CanterMaps o con dato a revisar, de fuentes con derechos o sin coordenadas reutilizables: SOLO nombre, actividad, municipio y enlace (nada copiado: ni textos, ni fotos, ni topos, ni coordenadas). Para revisión antes de añadir.",
+ "regulacion_escalada_cv": {
+  "fuente": "FEMECV (Federació d'Esports de Muntanya i Escalada de la Comunitat Valenciana) — fichas «Regulación» de zonas de escalada con la norma de la Generalitat que aplica (© FEMECV: aquí solo la restricción resumida con palabras propias como dato normativo y el enlace a la ficha). Leídas el 2026-12-10.",
+  "aviso": "Las fechas de cierre por nidificación las fija la Generalitat y pueden cambiar cada año: mirar la ficha antes de ir.",
+  "zonas": [
+   {
+    "zona": "Serra Gelada (sectores Pedrera, Punta Cavall y Ciutadella)",
+    "actividad": "escalada",
+    "municipio": "Benidorm / l'Alfàs del Pi (Alicante)",
+    "regulacion": "Parque Natural. Pedrera y Punta Cavall: sin autorización expresa pero avisando al parque por correo; Ciutadella (zona de especial protección): autorización previa y cerrada del 1 de enero al 30 de junio por nidificación. Máximo 4 personas a la vez por sector; prohibido abrir vías y escalar en la base del acantilado.",
+    "enlace": "https://www.femecv.com/sites/default/files/2025-10/REGULACI%C3%93N%20SIERRA%20GELADA.pdf",
+    "en_cantermaps": "no"
+   },
+   {
+    "zona": "Pared del Rabosero",
+    "actividad": "escalada",
+    "municipio": "Orihuela (Alicante)",
+    "regulacion": "Paraje Natural Municipal y microrreserva: vías cerradas del 1 de enero al 31 de julio; del 1 de agosto al 31 de diciembre con autorización previa; prohibido abrir vías nuevas.",
+    "enlace": "https://www.femecv.com/sites/default/files/2025-10/REGULACI%C3%93N%20Pared%20del%20Rabosero.pdf",
+    "en_cantermaps": "no"
+   },
+   {
+    "zona": "Petit Ponoig (Pequeño Ponoig, Sierra de Orihuela)",
+    "actividad": "escalada",
+    "municipio": "Orihuela (Alicante)",
+    "regulacion": "Prohibido escalar del 1 de diciembre al 30 de junio por nidificación (hay croquis de descenso alternativo en el documento).",
+    "enlace": "https://www.femecv.com/sites/default/files/2025-10/REGULACI%C3%93N%20petit%20ponoig.pdf",
+    "en_cantermaps": "no"
+   },
+   {
+    "zona": "Cabeçó d'Or (Racó del Caldero, Peña de Alicante, Muralla Roja)",
+    "actividad": "escalada",
+    "municipio": "Busot / Relleu (Alicante)",
+    "regulacion": "Racó del Caldero: restringida del 1 de enero al 30 de junio por nidificación (Medio Ambiente decide hacia marzo qué sectores se abren); sin vías nuevas en la Muralla Roja (microrreserva).",
+    "enlace": "https://www.femecv.com/sites/default/files/2025-10/REGULACI%C3%93N%20Cabe%C3%A7o.pdf",
+    "en_cantermaps": "sí (Cabezón de Oro, Camptocamp): añadir la restricción"
+   },
+   {
+    "zona": "Penyal d'Ifac (sector norte)",
+    "actividad": "escalada",
+    "municipio": "Calp (Alicante)",
+    "regulacion": "Parque Natural: escalada autorizada con reserva previa (como mucho 10 días antes); cerrada en abril, mayo y junio por cría del halcón peregrino.",
+    "enlace": "https://www.femecv.com/sites/default/files/2025-10/REGULACI%C3%93N%20Penyon%20de%20Ifach.pdf",
+    "en_cantermaps": "sí (Peñón de Ifach, OSM): añadir la restricción"
+   },
+   {
+    "zona": "Mascarat",
+    "actividad": "escalada",
+    "municipio": "Altea / Calp (Alicante)",
+    "regulacion": "Microrreserva: solo las vías autorizadas tal como están; se quitarán los elementos del resto de vías.",
+    "enlace": "https://www.femecv.com/sites/default/files/2025-10/REGULACI%C3%93N%20mascarat.pdf",
+    "en_cantermaps": "sí (Mascarat, Camptocamp): añadir la restricción"
+   },
+   {
+    "zona": "Aixortà — Els Arcs (sectores El Nevero, La Cueva, El Corral…)",
+    "actividad": "escalada",
+    "municipio": "Castell de Castells (Alicante)",
+    "regulacion": "Paraje Natural Municipal: prohibido instalar vías nuevas; escalada permitida en los sectores existentes.",
+    "enlace": "https://www.femecv.com/sites/default/files/2025-10/REGULACI%C3%93N%20els%20arcs.pdf",
+    "en_cantermaps": "no"
+   },
+   {
+    "zona": "Sierra del Frare / del Flare (sectores 1 a 7)",
+    "actividad": "escalada",
+    "municipio": "Biar (Alicante)",
+    "regulacion": "ZEPA Maigmó: sector 3 cerrado del 1 de enero al 30 de junio por nidificación; sector 7 prohibido escalar y abrir vías; se pide silencio en la pared 2. El documento da sectores y parkings.",
+    "enlace": "https://www.femecv.com/sites/default/files/2025-10/REGULACI%C3%93N%20BIAR_Sierra%20del%20Flare.pdf",
+    "en_cantermaps": "no"
+   },
+   {
+    "zona": "Racó Xolí (Barranc Xolí)",
+    "actividad": "escalada",
+    "municipio": "Petrer (Alicante)",
+    "regulacion": "ZEPA Maigmó: limitaciones en zonas de nidificación de águilas y búho real del 15 de febrero al 31 de julio (ver actualización).",
+    "enlace": "https://www.femecv.com/sites/default/files/2026-03/REGULACI%C3%93N%20RAC%C3%93%20XOL%C3%8D%20-%20PETRER%20Actualizaci%C3%B3n.pdf",
+    "en_cantermaps": "no"
+   },
+   {
+    "zona": "Barranco de Carcalín (sector Dique)",
+    "actividad": "escalada",
+    "municipio": "Buñol (Valencia)",
+    "regulacion": "Prohibido escalar del 1 de enero al 30 de junio por nidificación.",
+    "enlace": "https://www.femecv.com/sites/default/files/2025-06/REGULACIO%CC%81N%20BARRANCO%20DE%20CARCALI%CC%81N.pdf",
+    "en_cantermaps": "no"
+   },
+   {
+    "zona": "Penya Roja",
+    "actividad": "escalada",
+    "municipio": "Xàtiva (Valencia)",
+    "regulacion": "No se permite escalar del 1 de enero al 30 de junio (halcón peregrino).",
+    "enlace": "https://www.femecv.com/sites/default/files/2026-03/REGULACI%C3%93N%20PENYA%20ROJA_XATIVA%20.pdf",
+    "en_cantermaps": "dudoso (hay «Penya Roja» y «Xátiva» en OSM/otras fuentes): comprobar cuál es y añadir la restricción"
+   },
+   {
+    "zona": "El Atrafal (cañón del río Magro, sectores La Atalaya y Ácido Láctico)",
+    "actividad": "escalada",
+    "municipio": "Requena (Valencia)",
+    "regulacion": "No se permite escalar del 1 de enero al 30 de junio; vías desequipadas en La Atalaya.",
+    "enlace": "https://www.femecv.com/sites/default/files/2026-03/REGULACI%C3%93N%20EL%20ATRAFAL%20%28Ca%C3%B1%C3%B3n.%20del%20R%C3%ADo%20Magro%29_REQUENA%20.pdf",
+    "en_cantermaps": "no"
+   },
+   {
+    "zona": "Cerro de las Cabras (sectores Pere, Nacho y Tío Javier)",
+    "actividad": "escalada",
+    "municipio": "Andilla (Valencia)",
+    "regulacion": "Prohibido escalar del 1 de enero al 30 de junio en las vías cercanas al nido (lista de vías en el documento).",
+    "enlace": "https://www.femecv.com/sites/default/files/2025-10/REGULACI%C3%93N%20CERRO%20DE%20LAS%20CABRAS%20%28ANDILLA%29.pdf",
+    "en_cantermaps": "no"
+   },
+   {
+    "zona": "Penyes de Guaita (sector Penyes Altes)",
+    "actividad": "escalada",
+    "municipio": "Sagunt (Valencia)",
+    "regulacion": "Prohibido escalar del 1 de enero al 30 de junio en el sector Penyes Altes (lista de vías en el documento).",
+    "enlace": "https://www.femecv.com/sites/default/files/2025-10/REGULACI%C3%93N%20PARAJE%20PENYES%20DE%20GUAITA%20%28SAGUNTO%29.pdf",
+    "en_cantermaps": "no"
+   },
+   {
+    "zona": "Montanejos (Plaza de las Catedrales, Espolón de los Agujeros, Riscos del Morrón…)",
+    "actividad": "escalada",
+    "municipio": "Montanejos (Castellón)",
+    "regulacion": "Prohibido escalar en la microrreserva salvo autorización científica; cierre del 1 de enero al 30 de junio en los sectores por encima del muro de contención (nidificación).",
+    "enlace": "https://www.femecv.com/sites/default/files/2025-10/REGULACI%C3%93N%20Montanejos.pdf",
+    "en_cantermaps": "sí (Montanejos, OSM y Camptocamp): añadir la restricción"
+   },
+   {
+    "zona": "Penyagolosa",
+    "actividad": "escalada",
+    "municipio": "Vistabella del Maestrat / Xodos (Castellón)",
+    "regulacion": "El PORN no prohíbe la escalada, pero en parte de la zona está prohibida por no tener permiso de los propietarios.",
+    "enlace": "https://www.femecv.com/sites/default/files/2025-10/REGULACI%C3%93N%20PENYAGOLOSA.pdf",
+    "en_cantermaps": "no"
+   },
+   {
+    "zona": "Xeresa y Xeraco (Massís del Mondúver)",
+    "actividad": "escalada",
+    "municipio": "Xeresa / Xeraco (Valencia)",
+    "regulacion": "Resolución de 4 de febrero de 2025 que restringe la escalada (enlace a la resolución en la web de la FEMECV; no se pudo abrir el PDF desde aquí).",
+    "enlace": "https://femecv.com/sites/default/files/2025-04/Resoluci%C3%B3n_4_febrero_2025_RESTRICCI%C3%93N%20escalada%20XERESA%20y%20XERACO_.pdf",
+    "en_cantermaps": "no"
+   }
+  ]
+ },
+ "sitios": [
+  {
+   "nombre": "Vía ferrata de Benadalid",
+   "actividad": "vía ferrata",
+   "municipio": "Benadalid (Málaga)",
+   "enlace": "https://www.via-ferrata.de/klettersteige/topo/ferrata-de-benadalid",
+   "fuente": "via-ferrata.de (fichas con derechos; solo el enlace)",
+   "nota": ""
+  },
+  {
+   "nombre": "Vía ferrata Al Manzur",
+   "actividad": "vía ferrata",
+   "municipio": "Bedmar y Garcíez (Jaén)",
+   "enlace": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-al-manzur-bedmar-y-garciez",
+   "fuente": "via-ferrata.de (fichas con derechos; solo el enlace)",
+   "nota": ""
+  },
+  {
+   "nombre": "Vía ferrata Puerta del Agua",
+   "actividad": "vía ferrata",
+   "municipio": "Sierra de Tejeda, Axarquía (Málaga) — municipio por confirmar",
+   "enlace": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-puerta-del-agua",
+   "fuente": "via-ferrata.de (fichas con derechos; solo el enlace)",
+   "nota": ""
+  },
+  {
+   "nombre": "Vía cordata Tajo de la Mella (San Jorge)",
+   "actividad": "vía ferrata",
+   "municipio": "por confirmar (Andalucía)",
+   "enlace": "https://www.via-ferrata.de/klettersteige/topo/via-cordata-tajo-de-la-mella-o-san-jorge",
+   "fuente": "via-ferrata.de (fichas con derechos; solo el enlace)",
+   "nota": "vía cordata (más sencilla)"
+  },
+  {
+   "nombre": "Vía ferrata infantil Qaryat Al-Kantar",
+   "actividad": "vía ferrata",
+   "municipio": "por confirmar (Andalucía)",
+   "enlace": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-infantil-qaryat-al-kantar",
+   "fuente": "via-ferrata.de (fichas con derechos; solo el enlace)",
+   "nota": "infantil"
+  },
+  {
+   "nombre": "Vía ferrata Huerta de Rey",
+   "actividad": "vía ferrata",
+   "municipio": "Huerta de Rey (Burgos)",
+   "enlace": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-huerta-de-rey",
+   "fuente": "via-ferrata.de (fichas con derechos; solo el enlace)",
+   "nota": ""
+  },
+  {
+   "nombre": "Vía ferrata de Valdetorno",
+   "actividad": "vía ferrata",
+   "municipio": "Sahelices de Sabero, Sabero (León)",
+   "enlace": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-de-valdetorno-sahelices-de-sabero",
+   "fuente": "via-ferrata.de (fichas con derechos; solo el enlace)",
+   "nota": "puede ser la «Vía Ferrata de Sabero» que ya está: comprobar"
+  },
+  {
+   "nombre": "Vía ferrata Sierra Oliva",
+   "actividad": "vía ferrata",
+   "municipio": "Caudete (Albacete)",
+   "enlace": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-sierra-oliva-caudete",
+   "fuente": "via-ferrata.de (fichas con derechos; solo el enlace)",
+   "nota": ""
+  },
+  {
+   "nombre": "Vía ferrata Cañón de Almadenes y Barranco de la Higuerica",
+   "actividad": "vía ferrata",
+   "municipio": "Cieza / Calasparra (Murcia)",
+   "enlace": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-canon-de-almadenes-y-barranco-de-la-higuerica",
+   "fuente": "via-ferrata.de (fichas con derechos; solo el enlace)",
+   "nota": ""
+  },
+  {
+   "nombre": "Vía ferrata El Pesebre dels Corbs",
+   "actividad": "vía ferrata",
+   "municipio": "Moixent (Valencia)",
+   "enlace": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-el-pesebre-del-corbs-moixent",
+   "fuente": "via-ferrata.de (fichas con derechos; solo el enlace)",
+   "nota": ""
+  },
+  {
+   "nombre": "Vía ferrata El Remedio",
+   "actividad": "vía ferrata",
+   "municipio": "por confirmar (Comunitat Valenciana)",
+   "enlace": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-el-remedio",
+   "fuente": "via-ferrata.de (fichas con derechos; solo el enlace)",
+   "nota": ""
+  },
+  {
+   "nombre": "Vía ferrata El Monje y su Desafío",
+   "actividad": "vía ferrata",
+   "municipio": "por confirmar (Comunitat Valenciana)",
+   "enlace": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-el-monje-y-su-desafio",
+   "fuente": "via-ferrata.de (fichas con derechos; solo el enlace)",
+   "nota": ""
+  },
+  {
+   "nombre": "Vía ferrata de Peña Roya",
+   "actividad": "vía ferrata",
+   "municipio": "Losa del Obispo (Valencia)",
+   "enlace": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-de-pena-roya-losa-del-obispo",
+   "fuente": "via-ferrata.de (fichas con derechos; solo el enlace)",
+   "nota": ""
+  },
+  {
+   "nombre": "Vía cordata y barranco de la Atalaya",
+   "actividad": "vía ferrata",
+   "municipio": "Onil (Alicante)",
+   "enlace": "https://www.via-ferrata.de/klettersteige/topo/via-cordata-y-barranco-atalaya-onil",
+   "fuente": "via-ferrata.de (fichas con derechos; solo el enlace)",
+   "nota": "vía cordata"
+  }
+ ]
+}
