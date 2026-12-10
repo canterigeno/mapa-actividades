@@ -9,6 +9,9 @@ try { if (location.hostname === 'canterigeno.github.io' && location.pathname.ind
 // con Aprobar / Rechazar / Editar (Codigo.gs v3) y la CSP del panel deja leer los archivos de la propia web (era el «Failed to fetch» de Ediciones).
 // Todo pasa por el servidor Apps Script (la contraseña se comprueba allí; aquí solo se guarda el token de sesión en este navegador).
 'use strict';
+// Seguridad 2026-12-10: el panel NUNCA funciona dentro de un marco (otra web podría taparlo y hacer pulsar «Aprobar» sin querer: clickjacking).
+// La cabecera buena (X-Frame-Options / frame-ancestors) la tiene que mandar Cloudflare; mientras, aquí se para todo antes de enseñar nada.
+if (window.top !== window.self) { document.documentElement.textContent = ''; throw new Error('El panel no se abre dentro de un marco.'); }
 const SRV_PUBLICO = 'https://script.google.com/macros/s/AKfycbzKEltiFqBZ60kk1MdQVbBKVBOhJsHX_cXuf0GC-DbXZCMBag7_Yn4fQSq-IttKFRyTrQ/exec';   // URL /exec del Apps Script (se pone al publicar, cuando Rafael la dé)
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);

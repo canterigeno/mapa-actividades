@@ -22,10 +22,32 @@ try { if (location.hostname === 'canterigeno.github.io') document.addEventListen
     if (/\.translate\.goog$/.test(location.hostname) || location.protocol === 'file:') return;
     var m = document.createElement('meta');
     m.httpEquiv = 'Content-Security-Policy';
-    m.content = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://tile.openstreetmap.org https://*.goatcounter.com https://docs.google.com https://script.google.com https://script.googleusercontent.com https://cantermaps.com https://www.cantermaps.com https://canterigeno.github.io; worker-src 'self'; manifest-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com; frame-src 'none'";
+    m.content = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://tile.openstreetmap.org https://mapa-actividades.goatcounter.com https://docs.google.com https://script.google.com https://script.googleusercontent.com https://cantermaps.com https://www.cantermaps.com https://canterigeno.github.io; worker-src 'self'; manifest-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com; frame-src 'none'";
     document.head.appendChild(m);
+    // Seguridad 2026-12-10: (1) las estadísticas solo pueden ir a NUESTRO sitio de GoatCounter (antes valía cualquier *.goatcounter.com);
+    // (2) al salir a otra web solo se manda el origen (https://cantermaps.com/), nunca la ruta ni lo buscado;
+    // (3) la web no se deja meter dentro de un marco de OTRA web (clickjacking): la cabecera buena (frame-ancestors) no se puede poner
+    //     por <meta>, así que hasta que Cloudflare la mande, aquí se tapa la página y se ofrece abrirla fuera del marco.
+    if (!document.querySelector('meta[name="referrer"]')) { var rf = document.createElement('meta'); rf.name = 'referrer'; rf.content = 'strict-origin-when-cross-origin'; document.head.appendChild(rf); }
+    antiMarco();
     document.addEventListener('DOMContentLoaded', cfDeteccion);
   } catch (e) {}
+  function antiMarco() {
+    try {
+      if (window.top === window.self) return;
+      var mismo = false; try { mismo = window.top.location.origin === location.origin; } catch (e) {}   // otra web: leer su dirección da error
+      if (mismo) return;
+      document.documentElement.style.display = 'none';
+      document.addEventListener('DOMContentLoaded', function () {
+        try {
+          document.body.textContent = '';
+          var a = document.createElement('a'); a.href = location.href; a.target = '_top'; a.rel = 'noopener'; a.textContent = 'Abrir CanterMaps en su propia pestaña';
+          a.style.cssText = 'display:block;margin:20px;font:16px system-ui,sans-serif';
+          document.body.appendChild(a); document.documentElement.style.display = '';
+        } catch (e) {}
+      });
+    } catch (e) {}
+  }
   function cfDeteccion() {
     try {
       var ss = document.querySelectorAll('script:not([src])'), t = '';

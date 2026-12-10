@@ -130,7 +130,7 @@ const LV = ['I','II','III','IV','V','VI'], LVC = {I:'verde',II:'verde',III:'azul
 const KS = ['K1','K2','K3','K4','K5','K6',''], KC = {K1:'verde',K2:'verde',K3:'azul',K4:'rojo',K5:'morado',K6:'negro','':'gris'};
 const CSVMAP = {tipo:'t',zona_provincia:'zona',parking_lat:'plat',parking_lon:'plon',compromiso_I_VI:'lv',t_aprox_min:'ta',t_actividad_min:'td',t_retorno_min:'tr',combinacion_coches:'comb',restricciones:'restr',pernocta_tipo:'pt',pago:'pg',descripcion:'desc',provincia:'prov',comunidad:'ccaa',parking_nota:'pnota',parking_fuente:'pfu',enlace_fuente:'url',enlace_caudales:'caudal'};
 const $ = id => document.getElementById(id);
-const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));   // seguridad 2026-12-10: también la comilla simple
 const encA = (...a) => esc(JSON.stringify(a));   // v2.20: argumentos de data-a (JSON escapado para atributo)
 const num = v => { if (v == null || v === '') return null; const n = parseFloat(String(v).replace(',', '.')); return isNaN(n) ? null : n; };
 
@@ -545,7 +545,7 @@ function ficha(p) {
   return `<div class="pop"><b>${esc(p.n || '(sin nombre)')}</b>${p.nd ? `<div class="ndav">⚠️ <b>Sin interés deportivo</b>: ${esc(p.nd)}. Sale porque has desmarcado «Solo interés deportivo» (para investigación o exploración).</div>` : ''}${fichaFuentes(p)}<table>${R.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>${fichaEnlaces(p)}${fichaMZ(p)}${p.t === 'b' || p.t === 'f' || p.t === 'r' || p.t === 'c' ? fichaParkings(p) : ''}${urls}
   
   ${p.t === 'b' || p.t === 'f' ? ` · <a href="https://www.google.com/search?q=${encodeURIComponent('site:wikiloc.com ' + (p.n || '') + ' ' + (p.pr || ''))}" target="_blank" rel="noopener">${wikilocs(p).length ? 'Otras rutas en Wikiloc' : 'Buscar en Wikiloc'}</a>` : ''}
-  ${p.t === 'b' || p.t === 'f' || p.t === 'r' ? '' : ` · <a href="https://www.google.com/maps/dir/?api=1&destination=${p.la},${p.lo}" target="_blank" rel="noopener" class="gps" title="Cómo llegar (GPS)" aria-label="Cómo llegar (GPS)">${GPSI} GPS</a>`}
+  ${p.t === 'b' || p.t === 'f' || p.t === 'r' ? '' : ` · <a href="https://www.google.com/maps/dir/?api=1&destination=${+p.la},${+p.lo}" target="_blank" rel="noopener" class="gps" title="Cómo llegar (GPS)" aria-label="Cómo llegar (GPS)">${GPSI} GPS</a>`}
   ${p.t === 'p' ? ` · <a href="#" data-on="corrigePernocta" data-a="${encA(p.id)}">✏ Proponer corrección de este sitio</a>` : ''}
   · <a href="#" data-on="alrededor" data-a="${encA(p.la, p.lo, String(p.n || 'este punto').replace(/'/g, ''))}">Buscar alrededor</a></div>`;
 }
@@ -598,7 +598,7 @@ const icoP = (k, uno) => L.divIcon({className: 'pk', html: `<span style="backgro
 const pkUno = p => !!p && (!!p.ps !== !!p.pi) && !(p.t === 'b' && String(p.comb || '').startsWith('s'));
 // v2.55 (Rafael 2026-12-08 00:39): «Cómo llegar» pasa a ser un símbolo de GPS (flecha de navegación) con «GPS»; el texto completo queda en title/aria-label.
 const GPSI = '<span class="gpsi" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 2 4.5 20.3l.7.7L12 18l6.8 3 .7-.7z"/></svg></span>';
-const ir = (la, lo) => `https://www.google.com/maps/dir/?api=1&destination=${la},${lo}`;
+const ir = (la, lo) => `https://www.google.com/maps/dir/?api=1&destination=${+la},${+lo}`;   // seguridad 2026-12-10: siempre números
 function origen(fu) { const u = (String(fu).match(/https?:\/\/\S+/) || [''])[0]; const t = String(fu).replace(/\s*·?\s*https?:\/\/\S+/, '');
   return esc(t || 'sin dato') + (u ? ` · <a href="${esc(u)}" target="_blank" rel="noopener">ver ficha</a>` : ''); }
 function fichaParkings(p) {
@@ -629,7 +629,7 @@ function pintaPoliMZ(vis) {
   if (!lista.length) return;
   if (!POLMZ) { cargaPoliMZ(); return; }
   lista.forEach(p => { const pl = POLMZ[p.id]; if (!pl) return; const s = p === ab;
-    L.polyline(pl, {color: s ? '#ff1744' : '#6d4c41', weight: s ? 3 : 2, opacity: .85}).bindTooltip('Poligonal de «' + p.n + '» · © Matienzo Caves Project', {sticky: true})
+    L.polyline(pl, {color: s ? '#ff1744' : '#6d4c41', weight: s ? 3 : 2, opacity: .85}).bindTooltip('Poligonal de «' + esc(p.n) + '» · © Matienzo Caves Project', {sticky: true})
       .on('click', () => fichaDe(p)).addTo(capaMZ); });
 }
 function fichaMZ(p) {
@@ -783,8 +783,8 @@ function fichaX(x) {
     x.k === 'v' || x.k === 'd' ? ['Pago', {g: 'Gratis (según OSM)', p: 'De pago', '?': 'Sin dato'}[x.pg] || 'Sin dato'] : null,
     fl.length ? ['Tiene', fl.join(', ')] : null, /^[A-Z]{2,3}$/.test(x.cc || '') ? ['País', x.pr] : ['Provincia', x.pr + (x.cc ? ' (' + x.cc + ')' : '')],   // v1.95: duchas de Europa
     ['Ojo', x.k === 'x' ? 'OpenStreetMap no dice si es potable: no la bebas sin comprobarlo.' : x.k === 'v' ? 'Es un punto de servicio, NO un sitio de pernocta: mira las señales y la ordenanza municipal.' : x.k === 'h' ? (ex.length > 11 ? 'Polideportivo: con la entrada de un día se usan el vestuario y la ducha. Llama antes para confirmar el horario y que te dejen entrar solo a ducharte.' : duN && /Repsol/.test(ex[8]) ? 'Dato del buscador de Repsol (servicio «Duchas»): pregunta precio y horario en la tienda; puede haber cambiado.' : duN && ex[6] === 'y' ? 'Ducha de playa al aire libre (agua fría): sirve para quitarse la arena, no para asearse; suele cerrarse fuera de temporada.' : 'Dato de OpenStreetMap: puede estar cerrada fuera de temporada o haber cambiado.') + (duN && ex[7] && ex[7][0] === '≈' ? ' El precio con «≈» es una ESTIMACIÓN por tipo de sitio, no un dato del sitio.' : '') : 'Dato de OpenStreetMap: puede estar seco, cerrado o haber cambiado.']].filter(Boolean);
-  return `<div class="pop"><b>${esc(x.n || s.n)}</b><div class="fts">${osm ? `<a class="ft" href="${osm}" target="_blank" rel="noopener">OpenStreetMap</a>` : ''}${ex9 ? `<a class="ft" href="${esc(ex9)}" target="_blank" rel="noopener">${esc(ex[12] || 'Repsol')}</a>` : ''}</div><table>${R.map(r => `<tr><td>${esc(r[0])}</td><td>${r[0] === 'Teléfono' && ex[11] ? `<a class="tel" href="tel:${esc(ex[11].replace(/[^\d+]/g, ''))}">📞 ${esc(ex[11])}</a>` : esc(r[1])}</td></tr>`).join('')}</table>
-  <a href="https://www.google.com/maps/dir/?api=1&destination=${x.la},${x.lo}" target="_blank" rel="noopener" class="gps" title="Cómo llegar (GPS)" aria-label="Cómo llegar (GPS)">${GPSI} GPS</a> · <a href="#" data-on="alrededor" data-a="${encA(x.la, x.lo, String(x.n || s.n).replace(/'/g, ''))}">Buscar alrededor</a></div>`;
+  return `<div class="pop"><b>${esc(x.n || s.n)}</b><div class="fts">${osm ? `<a class="ft" href="${esc(osm)}" target="_blank" rel="noopener">OpenStreetMap</a>` : ''}${ex9 ? `<a class="ft" href="${esc(ex9)}" target="_blank" rel="noopener">${esc(ex[12] || 'Repsol')}</a>` : ''}</div><table>${R.map(r => `<tr><td>${esc(r[0])}</td><td>${r[0] === 'Teléfono' && ex[11] ? `<a class="tel" href="tel:${esc(ex[11].replace(/[^\d+]/g, ''))}">📞 ${esc(ex[11])}</a>` : esc(r[1])}</td></tr>`).join('')}</table>
+  <a href="https://www.google.com/maps/dir/?api=1&destination=${+x.la},${+x.lo}" target="_blank" rel="noopener" class="gps" title="Cómo llegar (GPS)" aria-label="Cómo llegar (GPS)">${GPSI} GPS</a> · <a href="#" data-on="alrededor" data-a="${encA(x.la, x.lo, String(x.n || s.n).replace(/'/g, ''))}">Buscar alrededor</a></div>`;
 }
 document.querySelectorAll('.cap').forEach(e => e.addEventListener('change', () => { if (e.checked) cargaCapas().then(ok => { if (ok) aplicar(); }); }));
 
@@ -929,19 +929,19 @@ function cargaY(k) {
   return YCARGA[k];
 }
 function fichaY(y) {
-  const gm = `<a href="https://www.google.com/maps/dir/?api=1&destination=${y.la},${y.lo}" target="_blank" rel="noopener" class="gps" title="Cómo llegar (GPS)" aria-label="Cómo llegar (GPS)">${GPSI} GPS</a> · <a href="#" data-on="alrededor" data-a="${encA(y.la, y.lo, String(y.n ?? '').replace(/'/g, ''))}">Buscar alrededor</a>`;
+  const gm = `<a href="https://www.google.com/maps/dir/?api=1&destination=${+y.la},${+y.lo}" target="_blank" rel="noopener" class="gps" title="Cómo llegar (GPS)" aria-label="Cómo llegar (GPS)">${GPSI} GPS</a> · <a href="#" data-on="alrededor" data-a="${encA(y.la, y.lo, String(y.n ?? '').replace(/'/g, ''))}">Buscar alrededor</a>`;
   const tabla = R => `<table>${R.filter(Boolean).map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>`;
   if (y.y === 'b') {   // E-114b: barranco de OpenCanyon (CC BY-NC-SA 4.0)
     const u = `https://www.opencanyon.org/es/canyon/${y.id}`, mn = v => v == null ? null : v === 0 ? 'inmediato' : v >= 60 ? (Math.floor(v / 60) + ' h' + (v % 60 ? ' ' + v % 60 + ' min' : '')) : v + ' min';
-    const gm2 = p => `<a href="https://www.google.com/maps/dir/?api=1&destination=${p[0]},${p[1]}" target="_blank" rel="noopener" class="gps" title="Cómo llegar (GPS)" aria-label="Cómo llegar (GPS)">${GPSI} GPS</a>`;
+    const gm2 = p => `<a href="https://www.google.com/maps/dir/?api=1&destination=${+p[0]},${+p[1]}" target="_blank" rel="noopener" class="gps" title="Cómo llegar (GPS)" aria-label="Cómo llegar (GPS)">${GPSI} GPS</a>`;
     const R = [['Tipo', 'Barranco (OpenCanyon)'], ['Graduación', `V${y.V ?? '?'} A${y.A ?? '?'} ${y.lv || ''}`.trim()], y.lv ? ['Compromiso', y.lv] : null,
       mn(y.ta) ? ['Aproximación', mn(y.ta)] : null, mn(y.td) ? ['Descenso', mn(y.td)] : null, mn(y.tr) ? ['Retorno', mn(y.tr)] : null,
       y.rm ? ['Rápel máx.', y.rm + ' m'] : null, y.val ? ['Valoración', y.val + ' ⭐ (OpenCanyon)'] : null,
       y.ni ? ['Informes', y.ni + (y.ult ? ' (último ' + y.ult.split('-').reverse().join('-') + ')' : '')] : null,
       ['País', y.cc + (y.pr ? ' · ' + y.pr : '')], ['Ojo', 'Datos resumidos de OpenCanyon: lee la reseña completa, los informes recientes y el caudal antes de ir.']];
     const pk = [y.ps ? `🅿️↑ Parking superior: ${gm2(y.ps)}` : '', y.pi ? `🅿️↓ Parking inferior: ${gm2(y.pi)}` : '', y.ini ? `Inicio del barranco: ${gm2(y.ini)}` : '', y.fin ? `Fin del barranco: ${gm2(y.fin)}` : ''].filter(Boolean);
-    return `<div class="pop"><b>${esc(y.n || 'Barranco')}</b><div class="fts"><a class="ft" href="${u}" target="_blank" rel="noopener">OpenCanyon</a></div>${tabla(R)}${pk.length ? `<div class="pks">${pk.join('<br>')}</div>` : ''}
-    ${gm}<p class="yat"><small>Fuente: <a href="${u}" target="_blank" rel="noopener">OpenCanyon.org</a> · © sus autores · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> (resumen; uso no comercial)</small></p></div>`;
+    return `<div class="pop"><b>${esc(y.n || 'Barranco')}</b><div class="fts"><a class="ft" href="${esc(u)}" target="_blank" rel="noopener">OpenCanyon</a></div>${tabla(R)}${pk.length ? `<div class="pks">${pk.join('<br>')}</div>` : ''}
+    ${gm}<p class="yat"><small>Fuente: <a href="${esc(u)}" target="_blank" rel="noopener">OpenCanyon.org</a> · © sus autores · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> (resumen; uso no comercial)</small></p></div>`;
   }
   if (y.y === 'z' && y.mmg) {   // v3.28: escalada o boulder de otras fuentes (My Maps públicos, Observatorio de la Montaña de Aragón)
     const gr = y.gmin && y.gmax ? (y.gmin === y.gmax ? y.gmin : y.gmin + ' a ' + y.gmax) : (y.gmax || y.gmin || ''), fs = (y.fu || []).map(i => GGF[i]).filter(Boolean);
@@ -960,8 +960,8 @@ function fichaY(y) {
       x.alt ? ['Altitud', x.alt + ' m'] : null, x.me ? ['Mejores meses', x.me] : null, x.ni ? ['Con niños', x.ni] : null, x.ll ? ['Lluvia', x.ll] : null, ['País', y.pr],
       y.oc ? ['Ojo', 'Ficha de Camptocamp sin vías, grados ni descripción'] : null,
       ['Ojo', 'Datos resumidos de Camptocamp: mira su ficha (sectores, croquis, accesos y restricciones de aves o propiedad) antes de ir.']];
-    return `<div class="pop"><b>${esc(y.n || 'Escuela de escalada')}</b><div class="fts"><a class="ft" href="${u}" target="_blank" rel="noopener">Camptocamp</a></div>${y.de ? `<p class="yrs">${esc(y.de)}</p>` : ''}${tabla(R)}${ggHtml(y)}
-    ${gm}<p class="yat"><small>Fuente: <a href="${u}" target="_blank" rel="noopener">Camptocamp.org</a> · © sus colaboradores (autores en el historial de la ficha) · <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" target="_blank" rel="noopener">CC BY-SA 3.0</a> · descripción redactada por el mapa con sus datos</small></p></div>`;
+    return `<div class="pop"><b>${esc(y.n || 'Escuela de escalada')}</b><div class="fts"><a class="ft" href="${esc(u)}" target="_blank" rel="noopener">Camptocamp</a></div>${y.de ? `<p class="yrs">${esc(y.de)}</p>` : ''}${tabla(R)}${ggHtml(y)}
+    ${gm}<p class="yat"><small>Fuente: <a href="${esc(u)}" target="_blank" rel="noopener">Camptocamp.org</a> · © sus colaboradores (autores en el historial de la ficha) · <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" target="_blank" rel="noopener">CC BY-SA 3.0</a> · descripción redactada por el mapa con sus datos</small></p></div>`;
   }
   if (y.y === 'z') {   // E-114 v1.84: zona de escalada de OpenStreetMap (ODbL)
     const t = ({n: 'node', w: 'way', r: 'relation'})[y.osm[0]], u = `https://www.openstreetmap.org/${t}/${y.osm.slice(1)}`, oc = `https://openclimbing.org/${t}/${y.osm.slice(1)}`;
@@ -973,7 +973,7 @@ function fichaY(y) {
       ['Ojo', 'Datos de OpenStreetMap: comprueba la reseña, el estado del equipamiento y las restricciones (aves, propiedad) antes de ir.']];
     const V = y.vias.length ? `<details class="zvias"><summary>${y.vias.length} vías (OpenStreetMap)</summary><table>${y.vias.map(v => `<tr><td>${esc(v[0] || '(sin nombre)')}</td><td>${esc([v[1], v[2] ? v[2] + (/m$/.test(v[2]) ? '' : ' m') : '', v[3] ? v[3] + ' chapas' : '', v[4] ? v[4] + ' largos' : ''].filter(Boolean).join(' · '))}</td></tr>`).join('')}</table></details>` : '';
     const ws = [y.web ? `<a class="ft" href="${esc(y.web)}" target="_blank" rel="noopener">Web</a>` : '', y.wp ? `<a class="ft" href="https://es.wikipedia.org/wiki/${encodeURIComponent(y.wp.replace(/^[a-z]{2}:/, ''))}" target="_blank" rel="noopener">Wikipedia</a>` : ''].join('');
-    return `<div class="pop"><b>${esc(y.n || y.zn || 'Zona de escalada')}</b><div class="fts"><a class="ft" href="${oc}" target="_blank" rel="noopener">OpenClimbing (croquis)</a><a class="ft" href="${u}" target="_blank" rel="noopener">OpenStreetMap</a>${ws}</div>${y.de ? `<p class="yrs">${esc(y.de)}</p>` : ''}${tabla(R)}${V}${c2Html(y)}${ggHtml(y)}
+    return `<div class="pop"><b>${esc(y.n || y.zn || 'Zona de escalada')}</b><div class="fts"><a class="ft" href="${esc(oc)}" target="_blank" rel="noopener">OpenClimbing (croquis)</a><a class="ft" href="${esc(u)}" target="_blank" rel="noopener">OpenStreetMap</a>${ws}</div>${y.de ? `<p class="yrs">${esc(y.de)}</p>` : ''}${tabla(R)}${V}${c2Html(y)}${ggHtml(y)}
     ${gm}<p class="yat"><small>Fuente: © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL) · vías cartografiadas a menudo con <a href="https://openclimbing.org" target="_blank" rel="noopener">OpenClimbing.org</a></small></p></div>`;
   }
   if (y.y === 'n') {   // E-114 v1.86: ruta de invierno de OpenStreetMap (ODbL)
@@ -981,8 +981,8 @@ function fichaY(y) {
     const R = [['Tipo', y.tp[0].toUpperCase() + y.tp.slice(1) + ' (OpenStreetMap)'], ['Dificultad', y.dif ? y.dif + ' (según OSM)' : 'sin dato en OSM'],
       /^[A-Z]{2,3}$/.test(y.cc) ? ['País', y.pr] : [y.cc === y.pr ? 'Zona' : 'Provincia', y.pr + (y.cc && y.cc !== y.pr ? ' (' + y.cc + ')' : '')],   // v1.94: Europa
       ['Ojo', 'El punto es el inicio o el centro del trazado de OpenStreetMap: mira el trazado completo, una reseña y las condiciones de nieve antes de salir.']];
-    const av = y.av >= 0 ? `<div class="alud"><b>⚠ Nieve: boletín de peligro de aludes</b><br>${ALUD[y.av].map(a => `<a href="${a[1]}" target="_blank" rel="noopener">${esc(a[0])}</a>`).join('<br>')}<br><small>Solo enlace: el peligro del día se consulta en la web oficial (temporada: diciembre–mayo).</small></div>` : '';
-    const ws = y.osm.slice(0, 3).map((k, i) => `<a class="ft" href="${url(k)}" target="_blank" rel="noopener">OpenStreetMap${y.osm.length > 1 ? ' ' + (i + 1) : ''}</a>`).join('') + (y.web ? `<a class="ft" href="${esc(y.web)}" target="_blank" rel="noopener">Web</a>` : '');
+    const av = y.av >= 0 ? `<div class="alud"><b>⚠ Nieve: boletín de peligro de aludes</b><br>${ALUD[y.av].map(a => `<a href="${esc(a[1])}" target="_blank" rel="noopener">${esc(a[0])}</a>`).join('<br>')}<br><small>Solo enlace: el peligro del día se consulta en la web oficial (temporada: diciembre–mayo).</small></div>` : '';
+    const ws = y.osm.slice(0, 3).map((k, i) => `<a class="ft" href="${esc(url(k))}" target="_blank" rel="noopener">OpenStreetMap${y.osm.length > 1 ? ' ' + (i + 1) : ''}</a>`).join('') + (y.web ? `<a class="ft" href="${esc(y.web)}" target="_blank" rel="noopener">Web</a>` : '');
     return `<div class="pop"><b>${esc(y.n || 'Ruta de invierno')}</b><div class="fts">${ws}</div>${tabla(R)}${av}
     ${gm}<p class="yat"><small>Fuente: © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL)</small></p></div>`;
   }
@@ -992,9 +992,9 @@ function fichaY(y) {
       y.dn ? ['Desnivel', '+' + y.dn + ' m'] : null, y.am ? ['Altitud máx.', y.am + ' m'] : null, y.or ? ['Orientación', y.or] : null,
       y.du ? ['Duración', y.du + (y.du === '1' ? ' día' : ' días')] : null, y.ma ? ['Macizo', y.ma] : null, [y.eu ? 'Zona' : 'Provincia', (y.pr ? y.pr + ' ' : '') + (y.cc ? '(' + y.cc + ')' : '')],
       ['Ojo', 'El punto es el que da Camptocamp (a menudo la cumbre o el inicio): mira la reseña, la traza y las condiciones antes de salir.']];
-    const av = y.av >= 0 ? `<div class="alud"><b>⚠ Nieve: boletín de peligro de aludes</b><br>${ALUD[y.av].map(a => `<a href="${a[1]}" target="_blank" rel="noopener">${esc(a[0])}</a>`).join('<br>')}<br><small>Solo enlace: el peligro del día se consulta en la web oficial (temporada: diciembre–mayo).</small></div>` : '';
-    return `<div class="pop"><b>${esc(y.n || 'Itinerario')}</b><div class="fts"><a class="ft" href="${u}" target="_blank" rel="noopener">Camptocamp</a></div>${y.rs ? `<p class="yrs">${esc(y.rs)}</p>` : ''}${tabla(R)}${av}
-    ${gm}<p class="yat"><small>Fuente: <a href="${u}" target="_blank" rel="noopener">Camptocamp.org</a> · © <a href="${hist}" target="_blank" rel="noopener">sus autores</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" target="_blank" rel="noopener">CC BY-SA 3.0</a> (resumen recortado)</small></p></div>`;
+    const av = y.av >= 0 ? `<div class="alud"><b>⚠ Nieve: boletín de peligro de aludes</b><br>${ALUD[y.av].map(a => `<a href="${esc(a[1])}" target="_blank" rel="noopener">${esc(a[0])}</a>`).join('<br>')}<br><small>Solo enlace: el peligro del día se consulta en la web oficial (temporada: diciembre–mayo).</small></div>` : '';
+    return `<div class="pop"><b>${esc(y.n || 'Itinerario')}</b><div class="fts"><a class="ft" href="${esc(u)}" target="_blank" rel="noopener">Camptocamp</a></div>${y.rs ? `<p class="yrs">${esc(y.rs)}</p>` : ''}${tabla(R)}${av}
+    ${gm}<p class="yat"><small>Fuente: <a href="${esc(u)}" target="_blank" rel="noopener">Camptocamp.org</a> · © <a href="${esc(hist)}" target="_blank" rel="noopener">sus autores</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" target="_blank" rel="noopener">CC BY-SA 3.0</a> (resumen recortado)</small></p></div>`;
   }
   const fl = [...y.fl].map(c => RFL[c]).filter(Boolean);
   const R = [['Tipo', (RTP[y.tp] || 'Refugio libre / cabaña no guardada') + ' (Refuges.info)'], y.pl != null ? ['Plazas para dormir', y.pl === 0 ? '0 (solo abrigo)' : y.pl] : null, y.al ? ['Altitud', y.al + ' m'] : null,
@@ -1073,7 +1073,7 @@ function c2Une() {
 function c2Html(y) {
   if (!y.c2) return '';
   return `<div class="zc2"><b>🧗 Camptocamp (segunda fuente)</b>${y.c2.map(e => { const g = e[3] && e[4] ? (e[3] === e[4] ? e[3] : e[3] + ' a ' + e[4]) : (e[4] || e[3] || ''), u = 'https://www.camptocamp.org/waypoints/' + e[0];
-    return `<p><a href="${u}" target="_blank" rel="noopener">${esc(e[1])}</a>: ${e[2] ? e[2] + ' vías' : 'sin número de vías'}${g ? ' · ' + esc(g) : ''}<br><small>${esc(e[6])}</small></p>`; }).join('')}`
+    return `<p><a href="${esc(u)}" target="_blank" rel="noopener">${esc(e[1])}</a>: ${e[2] ? esc(e[2]) + ' vías' : 'sin número de vías'}${g ? ' · ' + esc(g) : ''}<br><small>${esc(e[6])}</small></p>`; }).join('')}`
     + `<small>© colaboradores de Camptocamp.org · <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" target="_blank" rel="noopener">CC BY-SA 3.0</a></small></div>`;
 }
 function ggUne() {   // v3.28: segunda fuente (My Maps / Observatorio de Aragón) en zonas y escuelas que ya estaban en el mapa
@@ -1090,7 +1090,7 @@ function ggCred(fis) {
 function ggHtml(y) {
   if (!y.gg2) return '';
   return `<div class="zc2"><b>🧗 Otras fuentes</b>${y.gg2.map(e => { const f = GGF[e[0]] || ['', '', ''], x = e[3] || {}, g = x.gmin && x.gmax ? x.gmin + ' a ' + x.gmax : (x.gmax || x.gmin || '');
-    return `<p><a href="${esc(f[1])}" target="_blank" rel="noopener">${esc(f[0])}</a>: ${esc(e[1])}${x.nv ? ' · ' + x.nv + ' vías' : ''}${g ? ' · ' + esc(g) : ''}${(e[2] || []).length ? '<br>' + ggLn(e[2]) : ''}</p>`; }).join('')}<small>${ggCred(y.gg2.map(e => e[0]))}</small></div>`;
+    return `<p><a href="${esc(f[1])}" target="_blank" rel="noopener">${esc(f[0])}</a>: ${esc(e[1])}${x.nv ? ' · ' + esc(x.nv) + ' vías' : ''}${g ? ' · ' + esc(g) : ''}${(e[2] || []).length ? '<br>' + ggLn(e[2]) : ''}</p>`; }).join('')}<small>${ggCred(y.gg2.map(e => e[0]))}</small></div>`;
 }
 const ZEU = {idx: null, p: null, pv: [], celdas: {}};
 function zeuIdx() { if (ZEU.idx) return Promise.resolve(ZEU.idx);
@@ -1374,7 +1374,7 @@ function fichaEU(f) {
       ? 'Dato de OpenStreetMap: puede estar seco o cortado.' : 'Dato de OpenStreetMap: puede estar cerrado o haber cambiado; mira las señales.']];
   return `<div class="pop"><b>${esc(n || EUT[t])}</b>${t === 'c' && euND(f) ? `<div class="ndav">⚠️ <b>Sin interés deportivo conocido</b>: ${esc(euND(f))}. Sale porque has desmarcado «Solo interés deportivo» (para investigación o exploración).</div>` : ''}<div class="fts"><a class="ft" href="${esc(u)}" target="_blank" rel="noopener">${MMA ? 'My Maps de Mapareas' : DEA ? 'Ficha en deandar.com' : BR ? 'CANIE (ICMBio/CECAV)' : IE ? 'GSI Karst (Irlanda)' : SA ? 'Catasto Sardegna (SIRA)' : ER ? 'Catasto Emilia-Romagna' : VE ? 'Catasto Veneto' : LI ? 'Catasto Liguria' : PL ? 'Jaskinie Polski' : LZ ? 'Catasto Lazio' : CZ ? 'JESO (AOPK ČR)' : BE ? 'Atlas du Karst Wallon' : TN ? 'Catasto Trento' : FVG ? 'Catasto FVG' : 'OpenStreetMap'}</a>${web && !CAT ? ` <a class="ft" href="${esc(web)}" target="_blank" rel="noopener">Web</a>` : ''}${wiki ? ` <a class="ft" href="${esc(wiki)}" target="_blank" rel="noopener">${/wikidata/.test(wiki) ? 'Wikidata' : 'Wikipedia'}</a>` : ''}${X16.mm && !MMA ? ` <a class="ft" href="https://www.google.com/maps/d/viewer?mid=1ILN1xN19tqlpMTOK8KVzivgIFnp4ibM" target="_blank" rel="noopener">My Maps de Mapareas</a>` : ''}${X16.dea && /^https:\/\/deandar\.com\//.test(X16.dea) ? ` <a class="ft" href="${esc(X16.dea)}" target="_blank" rel="noopener">Ficha en deandar.com</a>` : ''}</div>${desc ? `<p class="yrs">${esc(desc)}</p>` : ''}
   <table>${R.filter(Boolean).map(r => `<tr><td>${esc(r[0])}</td><td>${esc(String(r[1]))}</td></tr>`).join('')}</table>
-  <a href="https://www.google.com/maps/dir/?api=1&destination=${la},${lo}" target="_blank" rel="noopener" class="gps" title="Cómo llegar (GPS)" aria-label="Cómo llegar (GPS)">${GPSI} GPS</a> · <a href="#" data-on="alrededor" data-a="${encA(la, lo, String(n || EUT[t]).replace(/'/g, ''))}">Buscar alrededor</a>
+  <a href="https://www.google.com/maps/dir/?api=1&destination=${+la},${+lo}" target="_blank" rel="noopener" class="gps" title="Cómo llegar (GPS)" aria-label="Cómo llegar (GPS)">${GPSI} GPS</a> · <a href="#" data-on="alrededor" data-a="${encA(la, lo, String(n || EUT[t]).replace(/'/g, ''))}">Buscar alrededor</a>
   <p class="yat"><small>Fuera de España · ${MMA ? `Fuente: <a href="https://www.google.com/maps/d/viewer?mid=1ILN1xN19tqlpMTOK8KVzivgIFnp4ibM" target="_blank" rel="noopener">My Maps «mapa areas gratis y de pago»</a> (Mapareas, de Francisco Bueno); solo el punto, el nombre y gratis/pago, descripción propia` : DEA ? `Fuente: <a href="${esc(web)}" target="_blank" rel="noopener">Deandar</a> (punto, nombre y grado K; sus textos, fotos y tracks no se copian)` : BR ? `Fuente: <a href="${esc(web)}" target="_blank" rel="noopener">Cadastro Nacional de Informações Espeleológicas (CANIE)</a>, ICMBio/CECAV (uso permitido citando la fuente; vía el servicio público de INFRA S.A.; datos resumidos y traducidos)` : IE ? `Datos: <a href="https://www.gsi.ie/en-ie/programmes-and-projects/groundwater/activities/understanding-irish-karst/Pages/default.aspx" target="_blank" rel="noopener">Geological Survey Ireland, base de datos de karst</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>; datos resumidos y traducidos)` : SA ? `Datos: <a href="https://portal.sardegnasira.it" target="_blank" rel="noopener">Regione Autonoma della Sardegna (SIRA), catastro de cuevas y planimetrías</a> (datos de la Federazione Speleologica Sarda; <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>; datos resumidos y traducidos)` : ER ? `Datos: <a href="https://ambiente.regione.emilia-romagna.it/it/geologia" target="_blank" rel="noopener">Regione Emilia-Romagna, «Catasto cavità naturali»</a> (censo de la Federazione Speleologica Regionale dell'Emilia-Romagna; <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>; datos resumidos y traducidos)` : VE ? `Datos: <a href="https://idt2.regione.veneto.it" target="_blank" rel="noopener">Regione del Veneto, catastro de cuevas «Grotte. PTRC 2020»</a> (<a href="https://www.dati.gov.it/content/italian-open-data-license-v20" target="_blank" rel="noopener">IODL 2.0</a>; datos resumidos y traducidos)` : LI ? `Datos: <a href="https://geoportal.regione.liguria.it" target="_blank" rel="noopener">Regione Liguria, Catasto Speleologico</a> (L.R. 39/09; Delegazione Speleologica Ligure; capa «Grotte sc. 1:25000»; <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>; datos resumidos y traducidos)` : PL ? `Datos: <a href="https://jaskinie.pgi.gov.pl" target="_blank" rel="noopener">Polish Geological Institute – NRI (Państwowy Instytut Geologiczny – PIB), Jaskinie Polski</a> — https://jaskinie.pgi.gov.pl (inventario de PTPNoZ; datos procesados)` : LZ ? `Datos: <a href="${esc(web)}" target="_blank" rel="noopener">Regione Lazio, Catasto delle cavità naturali del Lazio</a> (catastro de la Federazione Speleologica del Lazio; <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>; datos resumidos y traducidos)` : CZ ? `Datos: <a href="${esc(web)}" target="_blank" rel="noopener">© AOPK ČR, Jednotná evidence speleologických objektů (JESO)</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>; datos resumidos y traducidos)` : BE ? `Datos: <a href="${esc(web)}" target="_blank" rel="noopener">Service public de Wallonie, Atlas du Karst Wallon</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>; datos resumidos y traducidos)` : TN ? `Datos: <a href="${esc(web)}" target="_blank" rel="noopener">Provincia autonoma di Trento, Servizio Geologico, Catasto delle grotte</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>)` : FVG ? `Datos © sus autores y <a href="${esc(web)}" target="_blank" rel="noopener">Regione Autonoma Friuli Venezia Giulia, Servizio geologico, Catasto Speleologico Regionale</a> (<a href="https://www.dati.gov.it/content/italian-open-data-license-v20" target="_blank" rel="noopener">IODL 2.0</a>)` : `Datos © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores de OpenStreetMap</a> (ODbL)`}</small></p></div>`;
 }
 // Buscador: nombres de fuera de España (se bajan la primera vez que se busca; sin cobertura, la copia guardada).
@@ -2813,19 +2813,22 @@ fetch('validaciones.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null
 //    distinto (hasta +2); +1 si sus sitios están a más de 50 km entre sí (+0,5 si a más de 10 km); con 5 o más sitios todos en menos
 //    de 5 km (solo su zona) pesa la mitad; +0,5 a los votos con foto. Un voto nuevo cuenta siempre.
 function notasCalcula(filas) {
-  const ult = {}, hist = {};
-  for (const f of filas || []) { const d = f.d; if (!d || !Array.isArray(f.items)) continue;
-    for (const it of f.items) { const id = String(it && it.id || ''); if (!id) continue; const h = hist[d] || (hist[d] = {});
+  // seguridad 2026-12-10: lo que llega del servidor lo escribe cualquiera; tablas SIN prototipo y fuera «__proto__», «constructor» y «prototype»
+  // (un envío con id o móvil «__proto__» metía claves en Object.prototype y podía estropear la web a todos los que la abrieran).
+  const O = () => Object.create(null), MALA = /^(__proto__|constructor|prototype)$/;
+  const ult = O(), hist = O();
+  for (const f of filas || []) { if (!f || typeof f !== 'object') continue; const d = typeof f.d === 'string' ? f.d : ''; if (!d || MALA.test(d) || !Array.isArray(f.items)) continue;
+    for (const it of f.items) { const id = String(it && it.id || ''); if (!id || MALA.test(id)) continue; const h = hist[d] || (hist[d] = O());
       if (!h[id]) h[id] = isFinite(it.la) && isFinite(it.lo) && it.la !== null ? [+it.la, +it.lo] : null;
       const n = +it.nota; if (n >= 1 && n <= 5 && Math.round(n) === n) ult[d + '|' + id] = {n, foto: !!(it.foto || f.foto)}; } }
-  const peso = {};
+  const peso = O();
   for (const d in hist) { const ids = Object.keys(hist[d]), pts = ids.map(x => hist[d][x]).filter(Boolean); let ext = 0;
     for (let a = 0; a < pts.length; a++) for (let b = a + 1; b < pts.length; b++) { const dy = (pts[a][0] - pts[b][0]) * 111, dx = (pts[a][1] - pts[b][1]) * 111 * Math.cos(pts[a][0] * Math.PI / 180); ext = Math.max(ext, Math.hypot(dx, dy)); }
     let w = 1 + Math.min(2, (ids.length - 1) * 0.1) + (ext > 50 ? 1 : ext > 10 ? 0.5 : 0); if (ids.length >= 5 && pts.length >= 5 && ext < 5) w *= 0.5; peso[d] = w; }
-  const sum = {};
+  const sum = O();
   for (const k in ult) { const d = k.slice(0, k.indexOf('|')), id = k.slice(k.indexOf('|') + 1), w = (peso[d] || 1) + (ult[k].foto ? 0.5 : 0);
     const s = sum[id] || (sum[id] = [0, 0, 0]); s[0] += ult[k].n * w; s[1] += w; s[2]++; }
-  const out = {}; for (const id in sum) out[id] = [Math.round(sum[id][0] / sum[id][1] * 10) / 10, sum[id][2]]; return out; }
+  const out = O(); for (const id in sum) out[id] = [Math.round(sum[id][0] / sum[id][1] * 10) / 10, sum[id][2]]; return out; }
 addEventListener('load', () => setTimeout(() => { try { const u = window.CM_EDICION && window.CM_EDICION.srv; if (!u) return;
   // v3.25: junta lo del formulario antiguo (?a=datos) y lo del servidor v5 (?a=leer); el móvil sale cifrado igual en los dos
   const lee = q => fetch(u + q, {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).catch(() => null);
