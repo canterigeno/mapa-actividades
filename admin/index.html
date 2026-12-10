@@ -56,12 +56,12 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:12px;background:#0b141b
   <button data-t="int">☕ Interacción</button><button data-t="edi">✏️ Ediciones<span class="n" id="nPend">0</span></button><button data-t="his">🕘 Historial</button><button data-t="buz">📬 Buzón</button><button data-t="fal">🐞 Fallos</button>
 </nav>
 <main>
-  <section id="t-res"><div class="kpis" id="kpis"></div><div class="tar"><h2>Visitas por día (30 días)</h2><div id="graf"></div></div><p id="resErr" class="mut"></p></section>
-  <section id="t-pai" hidden><div class="tar"><h2>Países</h2><div id="paises"></div></div><div class="tar"><h2>Idiomas (navegador y elegido en el mapa)</h2><div id="idiomas"></div></div>
-    <div class="tar"><h2>Dispositivos</h2><div id="sistemas"></div></div><div class="tar"><h2>De dónde llegan</h2><div id="refs"></div></div></section>
-  <section id="t-mir" hidden><div class="tar"><h2>Tipos de ficha abiertos</h2><div id="tipos"></div></div><div class="tar"><h2>Zonas más miradas (celdas de 5°)</h2><div id="zonasMapa" class="mini" style="height:260px"></div><div id="zonas"></div></div>
-    <div class="tar"><h2>Filtros más usados</h2><div id="filtros"></div></div><div class="tar"><h2>Búsquedas</h2><div id="busquedas"></div></div></section>
-  <section id="t-int" hidden><div class="tar"><h2>Interacción</h2><div id="inter"></div></div></section>
+  <section id="t-res"><div class="kpis" id="kpis"></div><div class="tar"><h2>Visitas por día — últimos 30 días</h2><p class="mut">Visitas a páginas (sin eventos) de las rutas que entran en el top 100 de GoatCounter: es orientativo; las cifras de arriba salen del total y son las buenas.</p><div id="graf"></div></div><p id="resErr" class="mut"></p></section>
+  <section id="t-pai" hidden><div class="tar"><h2>Países — últimos 30 días</h2><div id="paises"></div></div><div class="tar"><h2>Idiomas (navegador y elegido en el mapa) — últimos 30 días</h2><p class="mut">Desde la v3.29, una vez por persona y día.</p><div id="idiomas"></div></div>
+    <div class="tar"><h2>Dispositivos — últimos 30 días</h2><div id="sistemas"></div></div><div class="tar"><h2>De dónde llegan — últimos 30 días</h2><div id="refs"></div></div></section>
+  <section id="t-mir" hidden><div class="tar"><h2>Tipos de ficha abiertos — últimos 30 días</h2><div id="tipos"></div></div><div class="tar"><h2>Zonas más miradas (celdas de 5°) — últimos 30 días</h2><div id="zonasMapa" class="mini" style="height:260px"></div><div id="zonas"></div></div>
+    <div class="tar"><h2>Filtros más usados — últimos 30 días</h2><div id="filtros"></div></div><div class="tar"><h2>Búsquedas — últimos 30 días</h2><div id="busquedas"></div></div></section>
+  <section id="t-int" hidden><div class="tar"><h2>Interacción — últimos 30 días</h2><div id="inter"></div></div></section>
   <section id="t-edi" hidden><div id="ediciones"></div></section>
   <section id="t-his" hidden><div class="tar"><h2>Cambios aprobados, rechazados y deshechos</h2><div id="historial"></div></div></section>
   <section id="t-buz" hidden><div id="buzon"></div></section>
@@ -69,6 +69,6 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:12px;background:#0b141b
 </main>
 </div>
 <script src="../vendor/leaflet.min.js"></script>
-<script src="panel.js?v=2.57"></script>
+<script src="panel.js?v=3.29"></script>
 </body>
 </html>

@@ -592,7 +592,10 @@ function fichaWikiloc(p) {
 }
 // ---------- dos parkings: superior (inicio) e inferior (salida / coche de la combinación) — E-065 ----------
 const PK = {s: {t: 'Parking superior', sub: 'inicio, aproximación', col: '#1565c0', ic: 'P↑'}, i: {t: 'Parking inferior', sub: 'salida, coche de la combinación', col: '#2e7d32', ic: 'P↓'}};
-const icoP = k => L.divIcon({className: 'pk', html: `<span style="background:${PK[k].col}">${PK[k].ic}</span>`, iconSize: [30, 20], iconAnchor: [15, 10]});
+const icoP = (k, uno) => L.divIcon({className: 'pk', html: `<span style="background:${PK[k].col}">${uno ? 'P' : PK[k].ic}</span>`, iconSize: [30, 20], iconAnchor: [15, 10]});
+// v3.29 (lote de comentarios de los probadores): si el punto tiene UN SOLO parking (y no es un barranco con combinación de coches,
+// que necesita el de salida), se llama simplemente «Parking», sin «superior / inferior / de inicio», en la ficha y en el mapa.
+const pkUno = p => !!p && (!!p.ps !== !!p.pi) && !(p.t === 'b' && String(p.comb || '').startsWith('s'));
 // v2.55 (Rafael 2026-12-08 00:39): «Cómo llegar» pasa a ser un símbolo de GPS (flecha de navegación) con «GPS»; el texto completo queda en title/aria-label.
 const GPSI = '<span class="gpsi" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 2 4.5 20.3l.7.7L12 18l6.8 3 .7-.7z"/></svg></span>';
 const ir = (la, lo) => `https://www.google.com/maps/dir/?api=1&destination=${la},${lo}`;
@@ -600,14 +603,15 @@ function origen(fu) { const u = (String(fu).match(/https?:\/\/\S+/) || [''])[0];
   return esc(t || 'sin dato') + (u ? ` · <a href="${esc(u)}" target="_blank" rel="noopener">ver ficha</a>` : ''); }
 function fichaParkings(p) {
   const comb = p.comb.startsWith('s'), kinds = p.t === 'b' || p.t === 'f' ? ['s', 'i'] : ['s'];   // E-079 (v1.48): ferratas con parking de inicio y de fin
-  const fila = k => { const x = p[k === 's' ? 'ps' : 'pi'], nom = p.t === 'b' ? PK[k].t : (p.t === 'r' || p.t === 'c') ? 'Parking / inicio a pie' : p.t === 'f' ? (k === 's' ? 'Parking de inicio' : 'Parking de fin') : 'Parking';
-    const marca = `<br><span class="pkbt"><button type="button" data-on="marcaParking" data-a="${encA(p.id, k)}">📍 ${x ? 'Corregir' : 'Marcar'} ${nomPk(p, k)}</button></span>` + (MIOS[p.id] && MIOS[p.id][k] ? (yaPropuesto(p.id, k) ? ' <small>📤 propuesto</small>' : ` <button type="button" data-on="proponParking" data-a="${encA(p.id, k)}">📤 Enviar propuesta</button>`) + ` <a href="#" data-on="quitaParking" data-a="${encA(p.id, k)}">Quitar el mío</a>` : '');
+  const uno = pkUno(p);
+  const fila = k => { const x = p[k === 's' ? 'ps' : 'pi'], nom = uno && x ? 'Parking' : p.t === 'b' ? PK[k].t : (p.t === 'r' || p.t === 'c') ? 'Parking / inicio a pie' : p.t === 'f' ? (k === 's' ? 'Parking de inicio' : 'Parking de fin') : 'Parking';
+    const marca = `<br><span class="pkbt"><button type="button" data-on="marcaParking" data-a="${encA(p.id, k)}">📍 ${x ? 'Corregir' : 'Marcar'} ${uno && x ? 'parking' : nomPk(p, k)}</button></span>` + (MIOS[p.id] && MIOS[p.id][k] ? (yaPropuesto(p.id, k) ? ' <small>📤 propuesto</small>' : ` <button type="button" data-on="proponParking" data-a="${encA(p.id, k)}">📤 Enviar propuesta</button>`) + ` <a href="#" data-on="quitaParking" data-a="${encA(p.id, k)}">Quitar el mío</a>` : '');
     if (!x && k === 'i' && p.t === 'f') return `<div class="pkr"><span class="pkb" style="background:${PK[k].col}">${PK[k].ic}</span> <b>${nom}</b> <small>(solo si es distinto del de inicio)</small> · ${marca}</div>`;
     // v2.77 (Rafael 2026-12-08 11:52): sin parking inferior conocido ya no se pinta como un segundo parking (P↓ «sin dato» parecía que había dos)
     if (!x && k === 'i' && p.t === 'b' && !comb) return `<div class="pkr pkno"><small>Combinación de coches: ${p.comb ? 'no hace falta' : 'sin dato'}${p.comb ? '' : ' (si la hay, puedes marcar el parking de salida)'}</small>${p.comb ? '' : marca}</div>`;
     if (!x) return false ? ''
       : `<div class="pkr"><span class="pkb" style="background:${PK[k].col}">${PK[k].ic}</span> <b>${nom}</b> <small>(${PK[k].sub})</small>: sin verificar — mira la reseña o Wikiloc · ${marca}</div>`;
-    return `<div class="pkr"><span class="pkb" style="background:${PK[k].col}">${PK[k].ic}</span> <b>${nom}</b> <small>(${PK[k].sub})</small><br><a class="navb" href="${ir(x.la, x.lo)}" target="_blank" rel="noopener" title="Cómo llegar a este parking (GPS)" aria-label="Cómo llegar a este parking (GPS)">${GPSI} GPS</a> <button type="button" class="pkmap" data-on="verPk" data-a="${encA(p.id, k)}">🗺 Mapa</button> · ${marca}<br><small>Origen: ${origen(x.fu)}</small></div>`; };
+    return `<div class="pkr"><span class="pkb" style="background:${PK[k].col}">${uno ? 'P' : PK[k].ic}</span> <b>${nom}</b>${uno ? '' : ` <small>(${PK[k].sub})</small>`}<br><a class="navb" href="${ir(x.la, x.lo)}" target="_blank" rel="noopener" title="Cómo llegar a este parking (GPS)" aria-label="Cómo llegar a este parking (GPS)">${GPSI} GPS</a> <button type="button" class="pkmap" data-on="verPk" data-a="${encA(p.id, k)}">🗺 Mapa</button> · ${marca}<br><small>Origen: ${origen(x.fu)}</small></div>`; };
   return `<div class="pks">${kinds.map(fila).join('')}<a class="navb navaviso" href="${ir(p.la, p.lo)}" target="_blank" rel="noopener" title="Cómo llegar al punto del mapa (GPS)" aria-label="Cómo llegar al punto del mapa (GPS)">${GPSI} GPS al punto del mapa</a> <button type="button" class="pkmap" data-on="verPk" data-a="${encA(p.id, 'a')}">🗺 Mapa</button> <small>(puede que no sea el parking)</small></div>`;
 }
 const capaP = L.layerGroup().addTo(map);
@@ -640,7 +644,8 @@ function pintaParkings(visibles) {
   if (FICHA && (FICHA.ps || FICHA.pi)) lista.unshift(FICHA);   // v2.74 (Rafael 11:42): los parkings de la ficha abierta no desaparecen al acercarse aunque el punto quede fuera de la pantalla
   lista.slice(0, 400).forEach(p => ['s', 'i'].forEach(k => { const x = p[k === 's' ? 'ps' : 'pi']; if (!x) return;
     L.polyline([[p.la, p.lo], [x.la, x.lo]], {color: PK[k].col, weight: 2, dashArray: '4 6', opacity: .8, interactive: false}).addTo(capaP);
-    L.marker([x.la, x.lo], {icon: icoP(k), title: PK[k].t + ' — ' + p.n}).on('click', () => abreFicha(`<div class="pop"><b>${PK[k].t}</b> <small>(${PK[k].sub})</small><br>${esc(p.n)}<br><a href="${ir(x.la, x.lo)}" target="_blank" rel="noopener" class="gps" title="Cómo llegar (GPS)" aria-label="Cómo llegar (GPS)">${GPSI} GPS</a><br><small>Origen: ${origen(x.fu)}</small><br><a href="#" data-on="verFicha" data-a="${encA(p.id)}">← Ficha de «${esc(p.n)}»</a></div>`, [x.la, x.lo], p)).addTo(capaP); }));
+    const uno = pkUno(p);
+    L.marker([x.la, x.lo], {icon: icoP(k, uno), title: (uno ? 'Parking' : PK[k].t) + ' — ' + p.n}).on('click', () => abreFicha(`<div class="pop"><b>${uno ? 'Parking' : PK[k].t}</b>${uno ? '' : ` <small>(${PK[k].sub})</small>`}<br>${esc(p.n)}<br><a href="${ir(x.la, x.lo)}" target="_blank" rel="noopener" class="gps" title="Cómo llegar (GPS)" aria-label="Cómo llegar (GPS)">${GPSI} GPS</a><br><small>Origen: ${origen(x.fu)}</small><br><a href="#" data-on="verFicha" data-a="${encA(p.id)}">← Ficha de «${esc(p.n)}»</a></div>`, [x.la, x.lo], p)).addTo(capaP); }));
 }
 // ---------- v2.49 (Rafael 2026-12-07 23:29): «🗺 Mapa» junto a cada parking de la ficha ----------
 // Centra el mapa en ESE parking (o en el punto de la actividad) en la parte que deja libre la ficha, con zoom para que se vean
@@ -1994,7 +1999,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.28';
+const APP_V = 'v3.29';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
@@ -2241,7 +2246,7 @@ pintaMisProps();
 const BIEN_KEY = 'e110-bienvenida-v2';   // E-110: clave nueva → la bienvenida nueva sale una vez también a quien ya vio la anterior
 function pintaVisitas() {   // E-114 v1.82: número de visitas (GoatCounter); si no se puede leer, el último leído en este navegador
   const el = $('visitas'); if (!el) return;
-  const pon = (u, viejo) => { if (!u || !u.n) return; el.textContent = 'Visitas: ' + u.n + (viejo && u.f ? ' (dato del ' + u.f + ')' : ''); el.hidden = false; };
+  const pon = (u, viejo) => { if (!u || !u.n) return; el.textContent = 'Visitas desde el inicio: ' + u.n + (viejo && u.f ? ' (dato del ' + u.f + ')' : '');   /* v3.29: solo páginas, con su periodo */ el.hidden = false; };
   try { if (!window.GC || !GC.activo) return; pon(GC.ultimo(), true);
     GC.total().then(n => { if (n) pon({n}, false); }).catch(() => {}); } catch (e) {}
 }
@@ -2276,9 +2281,13 @@ function idiomaActual() { try { return new URLSearchParams(location.search).get(
 function urlIdioma(tl) {
   const u = new URL(location.href);
   for (const k of [...u.searchParams.keys()]) if (k.startsWith('_x_tr_')) u.searchParams.delete(k);
-  if (tl === 'es') { u.hostname = ORIG_HOST; u.protocol = 'https:'; u.port = ''; return u.toString(); }
+  if (tl === 'es') { u.hostname = ORIG_HOST; u.protocol = 'https:'; u.port = ''; return conSel(u); }
   u.hostname = TR_HOST; u.protocol = 'https:'; u.port = '';
   u.searchParams.set('_x_tr_sl', 'es'); u.searchParams.set('_x_tr_tl', tl); u.searchParams.set('_x_tr_hl', tl); u.searchParams.set('_x_tr_pto', 'wapp');
+  return conSel(u);
+}
+function conSel(u) {   // v3.29: la selección de capas y filtros viaja al otro sitio (traducción ↔ original) en el «#»
+  try { selGuarda(); const t = localStorage.getItem(SEL_K); if (t && t.length < 6000) u.hash = 'sel=' + mudB64(t); } catch (e) {}
   return u.toString();
 }
 function irIdioma(tl) {
@@ -2340,7 +2349,10 @@ function abreGuardar() {
     + '<button type="button" class="ginst" id="gOrig">Abrir el mapa original</button>';
   else if (pl === 'instalable') h = '<p>Se guarda como una app: icono en la pantalla de inicio (o en el escritorio), se abre a pantalla completa y funciona sin cobertura.</p>'
     + '<button type="button" class="ginst" id="gInst">📲 Instalar el mapa</button>';
-  else if (pl === 'iphone') h = '<p>En iPhone o iPad, en ' + (G_IOS_OTRO ? 'este navegador' : 'Safari') + ':</p><ol><li>Toca el botón <b>Compartir</b> <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M7 10H5v11h14V10h-2"/></svg> (el cuadrado con la flecha hacia arriba' + (G_IOS_OTRO ? ', arriba a la derecha' : ', abajo') + ').</li>'
+  else if (pl === 'iphone') h = '<p>En iPhone o iPad, en ' + (G_IOS_OTRO ? 'este navegador' : 'Safari') + ':</p><ol><li>' + (G_IOS_OTRO
+      ? 'Toca el botón <b>Compartir</b> <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M7 10H5v11h14V10h-2"/></svg> (el cuadrado con la flecha hacia arriba, arriba a la derecha).'
+      : 'Toca <b>···</b> (los tres puntos de la barra de Safari) y después <b>Compartir</b> <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M7 10H5v11h14V10h-2"/></svg>. <small>En Safari antiguo o en iPad no hay «···»: el botón Compartir (el cuadrado con la flecha hacia arriba) está directamente en la barra.</small>')   // v3.29: Safari nuevo con «···»
+    + '</li>'
     + '<li>Baja y elige <b>«Añadir a pantalla de inicio»</b>.</li><li>Pulsa <b>«Añadir»</b>. Ya tienes el icono «CanterMaps».</li></ol>'
     + (G_IOS_OTRO ? '<p class="actu">Si no te sale esa opción, abre el enlace en Safari y hazlo allí.</p>' : '');
   else if (pl === 'dentro-de-app') h = '<p>Lo estás viendo dentro de otra app (WhatsApp, Instagram, Telegram…) y desde ahí no se puede guardar.</p>'
@@ -2535,23 +2547,48 @@ function selGeoNombres() {   // v2.63: {ps: [ISO], rs: [[ISO, región]], ms: [[I
   if (!GS) return null; const iso = r => L0.paises[L0.regiones[r][0]][0];
   return {ps: [...GSEL.p].map(i => L0.paises[i][0]), rs: [...GSEL.r].map(r => [iso(r), L0.regiones[r][1]]), ms: [...GSEL.m].map(m => { const r = L0.municipios[m][0]; return [iso(r), L0.regiones[r][1], L0.municipios[m][1]]; })};
 }
-function selGuarda() {
+// v3.29 (lote de comentarios de los probadores: «las casillas de barrancos/cuevas/ferratas vuelven a marcarse aunque las desmarque»).
+// Causas encontradas y arreglos:
+//  · Lo que se tocaba ANTES de cargar los datos no se guardaba (SEL_LISTO falso) y después selRestaura / filActiva (1.ª vez) lo pisaban
+//    con lo guardado o con «todo encendido» → ahora se apunta qué casillas tocó la persona (SEL_TOCADAS) y la restauración no las toca.
+//  · selGuarda escribía en CADA aplicar() (se llama desde 35 sitios: capas que terminan de bajar, lugar…), así que otra pestaña o la app
+//    instalada abierta en segundo plano con la selección vieja volvía a escribir la suya y deshacía el cambio → ahora solo se escribe si la
+//    selección de ESTA página ha cambiado desde lo último que leyó o escribió (SEL_ULT), y se escucha «storage» para seguir a las demás.
+//  · Se guarda también al cambiar cualquier casilla (aunque falle aplicar) y al salir (pagehide / pestaña oculta).
+//  · Al cambiar de idioma (Google Traductor = otro sitio con otro almacén) la selección viaja en el enlace (#sel=…) y se recoge al llegar.
+//  · Se pide almacenamiento persistente (navigator.storage.persist) para que el navegador no lo borre por falta de espacio.
+//  Siguen pudiendo «volver» (no es fallo del código): Safari borra los datos de una web que no se abre en 7 días (salvo instalada en la
+//  pantalla de inicio), cantermaps.com y canterigeno.github.io guardan aparte, y el reinicio de capas cada FIL_DIAS días (orden de Rafael).
+let SEL_ULT = null;
+const SEL_TOCADAS = new Set();
+function selTexto() { const o = {v: 1, c: {}}; selCampos().forEach(e => { o.c[selClave(e)] = e.type === 'checkbox' ? (e.checked ? 1 : 0) : e.value; });
+  const g = selGeoNombres(); if (g) o.g = g; return JSON.stringify(o); }
+function selGuarda(forzar) {
   if (!SEL_LISTO || SEL_FUERA) return;
-  const o = {v: 1, c: {}}; selCampos().forEach(e => { o.c[selClave(e)] = e.type === 'checkbox' ? (e.checked ? 1 : 0) : e.value; });
-  const g = selGeoNombres(); if (g) o.g = g;
-  try { localStorage.setItem(SEL_K, JSON.stringify(o)); } catch (e) {}
+  let t; try { t = selTexto(); } catch (e) { return; }
+  if (!forzar && t === SEL_ULT) return;   // nada cambió en esta página: no pisar lo que otra pestaña haya guardado
+  SEL_ULT = t; try { localStorage.setItem(SEL_K, t); } catch (e) {}
 }
 function selRestaura() {   // una vez, con los datos ya cargados y antes del primer aplicar()
   if (SEL_LISTO) return; const v = selLee(); selMigra(v && v.c);
-  if (v && v.c) selCampos().forEach(e => { const k = selClave(e); if (!(k in v.c)) return;
+  if (v && v.c) selCampos().forEach(e => { const k = selClave(e); if (!(k in v.c) || SEL_TOCADAS.has(e)) return;
     if (e.type === 'checkbox') { const on = !!v.c[k]; if (e.checked === on) return; e.checked = on;
       if (e.classList.contains('cap') || e.classList.contains('cy') || e.classList.contains('act')) e.dispatchEvent(new Event('change')); }   // sin burbuja: solo baja la capa; aplicar() va después
     else if (!e.options) { if (typeof v.c[k] === 'string' && /^\d{0,3}$/.test(v.c[k])) e.value = v.c[k]; }   // v2.32: rápel desde/hasta
     else if ([...e.options].some(o => o.value === v.c[k])) e.value = v.c[k]; });
   if (FIL_TOCA) filActiva();   // v2.16
   SEL_LISTO = true; try { estadoGratis(); } catch (e) {}
-  if (FIL_TOCA) { selGuarda(); if (FIL_TOCA === 2) setTimeout(filAbre, 600); }
+  try { SEL_ULT = localStorage.getItem(SEL_K); } catch (e) {}
+  if (FIL_TOCA || SEL_TOCADAS.size) selGuarda(true);
+  if (FIL_TOCA === 2) setTimeout(filAbre, 600);
 }
+// v3.29: guardar al cambiar (y apuntar lo tocado antes de cargar), al salir, y seguir lo que guarden otras pestañas
+$('side').addEventListener('change', ev => { const e = ev.target; if (!e || !e.matches || !e.matches('input,select')) return;
+  if (!SEL_LISTO) SEL_TOCADAS.add(e); else selGuarda(); }, true);
+addEventListener('pagehide', () => selGuarda());
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') selGuarda(); });
+addEventListener('storage', ev => { if (ev.key === SEL_K) SEL_ULT = ev.newValue; });   // la otra pestaña manda: esta no la pisa si no cambia nada
+try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(p => { if (!p) navigator.storage.persist().catch(() => {}); }).catch(() => {}); } catch (e) {}
 function selGeoIni() {   // lugar guardado (formato v2.63 o el antiguo {p, r, m, px}), en cuanto está lugares-admin.json
   const v = selLee(), g = v && v.g, L0 = GEO.L; if (!g || !L0 || GS) return;
   const ip = c => L0.paises.findIndex(p => p[0] === c && p[2]), ir = (c, n) => { const p = ip(c); return L0.regiones.findIndex(r => r[0] === p && r[1] === n && r[2]); };
@@ -2567,6 +2604,14 @@ function selGeoIni() {   // lugar guardado (formato v2.63 o el antiguo {p, r, m,
 }
 if ($('selReset')) $('selReset').onclick = () => { SEL_FUERA = true; try { localStorage.removeItem(SEL_K); } catch (e) {} location.reload(); };
 
+// v3.29: al cambiar de idioma (Google Traductor es otro sitio y otro almacén) la selección llega en «#sel=…»: se guarda aquí antes de nada
+// (y cuenta como visita ya hecha, para que no salte el «todo encendido» de la primera vez).
+(() => { try { const h = location.hash || ''; if (!h.startsWith('#sel=')) return;
+  const t = mudDeB64(h.slice(5)); const o = JSON.parse(t);
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  if (!o || o.v !== 1 || typeof o.c !== 'object') return;
+  localStorage.setItem(SEL_K, t); if (localStorage.getItem('e114-filtros-reinicio') === null) localStorage.setItem('e114-filtros-reinicio', String(Date.now()));
+} catch (e) {} })();
 // ---------- E-114 v2.16 (ORDEN de Rafael 2026-12-05 09:46): CADA FIL_DIAS DÍAS SE VUELVEN A MOSTRAR TODAS LAS CAPAS ----------
 // Para que nadie se olvide de las duchas, el agua, la pernocta… La primera vez (sin selección guardada) se encienden todas sin aviso.
 // Después, cuando pasan FIL_DIAS días desde el último reinicio: se guarda la selección anterior (e114-filtros-anteriores), se vuelve a la de
@@ -2614,7 +2659,7 @@ let VMAP_MIA = VMAP_INI !== 'enlace';
     try { localStorage.setItem(VMAP_K, JSON.stringify({la: +c.lat.toFixed(5), lo: +c.lng.toFixed(5), z: map.getZoom()})); } catch (e) {} }, 400); }); }
 function filHoy() { try { return localStorage.getItem(FIL_AVISO) === valDia(Date.now()); } catch (e) { return false; } }
 function filActiva() {   // dentro de selRestaura, antes del primer aplicar()
-  selCampos().filter(e => e.type === 'checkbox' && e.matches(FIL_CAPAS) && !e.checked).forEach(e => {
+  selCampos().filter(e => e.type === 'checkbox' && e.matches(FIL_CAPAS) && !e.checked && !SEL_TOCADAS.has(e)).forEach(e => {   // v3.29: lo que la persona ya tocó, se respeta
     e.checked = true; if (!e.classList.contains('t')) e.dispatchEvent(new Event('change')); });
 }
 function filAbre() {
@@ -2840,7 +2885,7 @@ async function valManda() {   // v3.24: devuelve true si salió todo; lo que fal
     if (!x.uid) x.uid = 'v' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
     let hecho = false;
     if (v5) { try {
-      const r = await fetch(srv, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify({a: 'guardar', t: 'validacion', uid: x.uid, disp: x.disp, abierto_ms: 60000,
+      const r = await (window.CM_FETCH || fetch)(srv, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify({a: 'guardar', t: 'validacion', uid: x.uid, disp: x.disp, abierto_ms: 60000,
         datos: {items: x.items, app: x.app, fecha: x.fecha, v: x.v, tipo: x.tipo}})});
       const j = await r.json(); if (j && j.ok && j.id) hecho = true;
       else if (j && ['campos', 'tipo', 'uid', 'disp'].indexOf(j.error) < 0) { quedan.push(x); continue; }   // límite, mantenimiento…: se reintenta
@@ -2848,11 +2893,14 @@ async function valManda() {   // v3.24: devuelve true si salió todo; lo que fal
     if (!hecho) { try { await fetch(FORM_URL, {method: 'POST', mode: 'no-cors', body: new URLSearchParams({[FORM_CAMPO]: JSON.stringify(x)})}); } catch (e) { quedan.push(x); } }
   }
   try { localStorage.setItem(VAL_COLA, JSON.stringify(quedan)); } catch (e) {}
+  if (quedan.length) { clearTimeout(VAL_MANDA_T); VAL_MANDA_T = setTimeout(valManda, 120000); }   // v3.29: la cola se reintenta sola cada 2 min (uid: sin duplicados)
   return !quedan.length;
 }
+var VAL_MANDA_T = null;
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && valColaLee().length) valManda(); });
 let SRV_V5 = null;
 async function srvV5(u) { if (SRV_V5 !== null) return SRV_V5;
-  try { const j = await (await fetch(u + '?a=ping', {cache: 'no-cache'})).json(); SRV_V5 = !!(j && j.ok && j.v >= 5); } catch (e) { return false; }
+  try { const j = await (await (window.CM_FETCH || fetch)(u + '?a=ping', {cache: 'no-cache'})).json(); SRV_V5 = !!(j && j.ok && j.v >= 5); } catch (e) { return false; }
   return SRV_V5; }
 addEventListener('online', valManda);
 function valAbre(L) {
@@ -3078,17 +3126,29 @@ document.addEventListener('click', e => { const a = e.target.closest && e.target
 // iOS no tiene botón de instalar: se hace en Safari con Compartir → «Añadir a pantalla de inicio» → «Añadir». Esta pantalla lo explica con dos
 // pasos grandes y una animación en bucle (6 fotogramas de 1,7 s, SVG + CSS, sin vídeo ni red) sincronizada con el paso resaltado.
 const IOS_IPAD = /iPad/.test(UAg) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-let IOS_T = null, IOS_F = 1;
+// v3.29 (lote de comentarios de los probadores): en el Safari NUEVO del iPhone (iOS 26) «Compartir» está dentro del menú «···» (tres puntos)
+// de la barra: pasos «···» → Compartir → «Añadir a pantalla de inicio», con un fotograma más en la animación (el menú, data-f='m').
+// Es lo que sale por defecto en el iPhone con Safari; «¿No ves los tres puntos? Pasos de Safari antiguo» vuelve a la guía anterior
+// (Compartir directamente en la barra), que sigue siendo la de iPad y la de Chrome/Firefox/Edge de iPhone.
+let IOS_T = null, IOS_F = 1, IOS_NVO = false;
+const iosSec = () => IOS_NVO ? [1, 2, 'm', 3, 4, 5, 6] : [1, 2, 3, 4, 5, 6];
 function iosPinta() {
   const s = $('iosAnim'); if (!s) return; s.setAttribute('data-f', String(IOS_F));
-  $('iosP1').classList.toggle('on', IOS_F <= 2); $('iosP2').classList.toggle('on', IOS_F === 3 || IOS_F === 4); $('iosP3').classList.toggle('on', IOS_F >= 5);
+  $('iosP1').classList.toggle('on', IOS_F === 'm' || IOS_F <= 2); $('iosP2').classList.toggle('on', IOS_F === 3 || IOS_F === 4); $('iosP3').classList.toggle('on', IOS_F >= 5);
 }
 function iosPara() { if (IOS_T) clearInterval(IOS_T); IOS_T = null; $('iosPausa').textContent = '▶ Seguir'; }
-function iosSigue() { if (IOS_T) clearInterval(IOS_T); IOS_T = setInterval(() => { IOS_F = IOS_F % 6 + 1; iosPinta(); }, 1700); $('iosPausa').textContent = '⏸ Pausa'; }
-function abreIOS() {
-  const otro = /CriOS|FxiOS|EdgiOS/.test(UAg), arriba = IOS_IPAD || otro;
-  $('iosAnim').setAttribute('class', arriba ? 'ipd' : 'iph');
+function iosSigue() { if (IOS_T) clearInterval(IOS_T); IOS_T = setInterval(() => { const q = iosSec(); IOS_F = q[(q.indexOf(IOS_F) + 1) % q.length]; iosPinta(); }, 1700); $('iosPausa').textContent = '⏸ Pausa'; }
+function iosModo(nvo) {
+  const otro = /CriOS|FxiOS|EdgiOS/.test(UAg), arriba = IOS_IPAD || otro; IOS_NVO = !!nvo && !arriba;
+  $('iosAnim').setAttribute('class', (arriba ? 'ipd' : 'iph') + (IOS_NVO ? ' nvo' : ''));
+  $('iosD').classList.toggle('viejo', !IOS_NVO);
   $('iosDonde').textContent = otro ? 'arriba a la derecha, junto a la dirección' : IOS_IPAD ? 'arriba, en la barra de Safari' : 'abajo, en la barra de Safari';
+  const b = $('iosModo'); b.hidden = arriba;
+  b.textContent = IOS_NVO ? '¿No ves los tres puntos ···? Pasos de Safari antiguo' : '¿Tu Safari tiene los tres puntos ··· en la barra? Pasos de Safari nuevo';
+}
+function abreIOS() {
+  const otro = /CriOS|FxiOS|EdgiOS/.test(UAg);
+  iosModo(!otro && !IOS_IPAD);
   $('iosApp').hidden = !G_APP;
   IOS_F = 1; iosPinta(); $('iosD').hidden = false; iosSigue();
   gEvento('abre-ios' + (G_APP ? '-app' : otro ? '-otro' : IOS_IPAD ? '-ipad' : ''));
@@ -3098,6 +3158,7 @@ function cierraIOS() { iosPara(); $('iosD').hidden = true; }
 $('iosX').addEventListener('click', cierraIOS);
 $('iosPausa').addEventListener('click', () => { if (IOS_T) iosPara(); else iosSigue(); });
 $('iosRep').addEventListener('click', () => { IOS_F = 1; iosPinta(); iosSigue(); });
+$('iosModo').addEventListener('click', () => { iosModo(!IOS_NVO); IOS_F = 1; iosPinta(); iosSigue(); });
 $('iosCopia').addEventListener('click', async () => { let ok = false; try { await navigator.clipboard.writeText(urlMapa()); ok = true; } catch (e) {}
   aviso(ok ? 'Enlace copiado: pégalo en Safari' : 'Copia este enlace: ' + urlMapa(), ok ? 2600 : 9000); gEvento('copia-ios'); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('iosD').hidden) cierraIOS(); });
@@ -3123,6 +3184,17 @@ function faGrupo(e) {
   const d = e.closest('details'); if (d) { const s = d.querySelector(':scope>summary'); if (s) return s.textContent.replace(/\s+/g, ' ').trim(); }
   return 'Otros filtros';
 }
+// v3.29 (lote de comentarios de los probadores): la línea saltaba al DESMARCAR una actividad (barrancos, cuevas…) o una capa, y eso no
+// es un filtro: no oculta nada de lo que se está mirando. Ahora solo avisa de lo que RESTRINGE (dificultad, K, tipo, precio, lugar, texto,
+// números, «Ocultar…», «Solo…»). Casillas: marcada de fábrica y quitada = restringe, salvo las que AMPLÍAN al quitarlas; desmarcada de
+// fábrica y puesta = amplía (enseña más), salvo las que RESTRINGEN al marcarlas.
+const FA_AMPLIA_QUITAR = new Set(['soloDep', 'ydup', 'verP']);
+const FA_RESTRINGE_MARCAR = new Set(['rSin', 'sinComb', 'conComb', 'soloTopo', 'cprS', 'cdeS', 'cpzS', 'ccuS', 'cagS', 'cpeS', 'ctoS', 'ctvS']);
+function faRestringe(e, v0, v) {
+  if (e.matches(FIL_CAPAS)) return false;   // actividades y capas (Barrancos, Cuevas, Ferratas, Escalada, Agua…): encender/apagar no es filtrar
+  if (v0 && !v) return !FA_AMPLIA_QUITAR.has(e.id);
+  return FA_RESTRINGE_MARCAR.has(e.id);
+}
 function faLista() {   // [{g, items: [texto], quita()}]
   const G = new Map(), add = (g, t, f) => { if (!G.has(g)) G.set(g, {g, items: [], fs: []}); const o = G.get(g); o.items.push(t); o.fs.push(f); };
   try { if (GS) add('📍 Lugar', geoNombres() || 'el lugar elegido', () => $('geoX').click()); } catch (e) {}
@@ -3130,6 +3202,7 @@ function faLista() {   // [{g, items: [texto], quita()}]
   const q = $('q'); if (q && q.value.trim()) add('🔤 Texto', '«' + q.value.trim() + '»', () => { q.value = ''; q.dispatchEvent(new Event('input')); });
   FA_FAB.forEach((v0, e) => {
     if (!e.isConnected) return; const v = e.type === 'checkbox' ? e.checked : e.value; if (v === v0) return;
+    if (e.type === 'checkbox' && !faRestringe(e, v0, v)) return;   // v3.29: solo lo que RESTRINGE (no actividades ni capas desmarcadas)
     let t; if (e.type === 'checkbox') t = (v ? '' : 'sin ') + faTxt(e);
     else if (e.options) { const o = e.options[e.selectedIndex]; t = faTxt(e) + ': ' + (o ? o.textContent.trim() : v); }
     else t = faTxt(e) + ' ' + (v === '' ? '(vacío)' : v + ' m');

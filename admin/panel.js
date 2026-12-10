@@ -17,14 +17,77 @@ const SES_KEY = 'cm-admin-sesion';
 let SES = null; try { SES = JSON.parse(localStorage.getItem(SES_KEY) || 'null'); if (SES && SES.caduca < Date.now()) SES = null; } catch (e) { SES = null; }
 let ESQ = null, PEND = [], TODAS = [];
 
-async function api(a, extra) {
+// v3.29 (Rafael 2026-12-10 08:14: en el móvil «Failed to fetch» intermitente; desde el PC tarda ~10 s). Todas las llamadas al Apps Script:
+//  · hasta API_INTENTOS intentos con espera creciente (1, 2, 4 s) y un tiempo límite por intento; reintenta solo fallos de RED (sin respuesta,
+//    tiempo agotado, HTTP 5xx o respuesta que no es JSON), nunca una respuesta del servidor con ok:false;
+//  · mientras reintenta, abajo sale «Reintentando… (n/4)» en vez de «Failed to fetch»;
+//  · LECTURAS: la última respuesta buena de cada una se guarda en este navegador (localStorage, try/catch) y se enseña AL INSTANTE con
+//    «datos de hace X min» mientras llega la nueva; al llegar, se repinta la pestaña. Sin red del todo: error con botón «Reintentar»;
+//  · ESCRITURAS (aprobar, rechazar, deshacer, pasar del buzón…): mismos reintentos, sin caché; si falla del todo devuelven
+//    {ok:false, error:'sin_conexion'} (no se pierde nada: la tarjeta sigue ahí para repetir). El servidor ya protege las repeticiones
+//    (buzon_pasar → ya_pasada; deshacer → no_aprobada; decidir solo reescribe el mismo estado).
+const API_INTENTOS = 4, API_ESPERA = [1000, 2000, 4000, 8000], API_LIMITE = 30000;
+const LECTURAS = new Set(['stats', 'pendientes', 'lista', 'historial', 'buzon', 'fallos', 'foto', 'fallo_foto']);
+const API_MEM = {}, API_VUELO = {}, API_TABS = {}, CACHE_PRE = 'cm-admin-c-';
+let TAB_ACT = 'res';
+function redEstado(txt) { let el = $('redEst'); if (!el) { el = document.createElement('div'); el.id = 'redEst'; el.setAttribute('role', 'status');
+    el.style.cssText = 'position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:50;background:#263238;color:#fff;border:1px solid #fbc02d;border-radius:18px;padding:6px 14px;font-size:14px;box-shadow:0 2px 8px #0008'; document.body.appendChild(el); }
+  el.textContent = txt || ''; el.hidden = !txt; }
+let RED_N = 0;
+async function apiRed(a, extra) {   // una llamada con reintentos; lanza Error(e.red = true) si no hay manera
   if (!SRV) throw new Error('El servidor aún no está configurado (falta la URL del Apps Script).');
-  const r = await fetch(SRV, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(Object.assign({a, token: SES && SES.token}, extra || {}))});
-  const j = await r.json();
-  if (!j.ok && j.error === 'sesion') { salir(); throw new Error('La sesión ha caducado: vuelve a entrar.'); }
-  return j;
+  const cuerpo = JSON.stringify(Object.assign({a, token: SES && SES.token}, extra || {}));
+  let ult = null;
+  for (let n = 1; n <= API_INTENTOS; n++) {
+    if (n > 1) { RED_N++; redEstado('Reintentando… (' + n + '/' + API_INTENTOS + ')'); await new Promise(r => setTimeout(r, API_ESPERA[n - 2])); }
+    const ctl = typeof AbortController === 'function' ? new AbortController() : null, tm = ctl ? setTimeout(() => ctl.abort(), API_LIMITE) : null;
+    try {
+      const r = await fetch(SRV, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: cuerpo, signal: ctl ? ctl.signal : undefined});
+      if (r.status >= 500) throw new Error('HTTP ' + r.status);
+      const j = await r.json();   // si no es JSON (página de error de Google), también se reintenta
+      if (n > 1 && --RED_N <= 0) { RED_N = 0; redEstado(''); }
+      return j;
+    } catch (e) { ult = e; if (n > 1 && --RED_N <= 0) { RED_N = 0; redEstado(''); } }
+    finally { if (tm) clearTimeout(tm); }
+  }
+  const e = new Error('Sin conexión con el servidor (' + API_INTENTOS + ' intentos' + (ult && ult.name === 'AbortError' ? ', tardaba demasiado' : '') + ').'); e.red = true; throw e;
 }
-function salir() { try { if (SES) api('salir').catch(() => {}); } catch (e) {} SES = null; try { localStorage.removeItem(SES_KEY); } catch (e) {} $('app').hidden = true; $('login').hidden = false; }
+function cacheLee(k) { try { return JSON.parse(localStorage.getItem(CACHE_PRE + k) || 'null'); } catch (e) { return null; } }
+function cacheGuarda(k, j) { try { localStorage.setItem(CACHE_PRE + k, JSON.stringify({t: Date.now(), j})); } catch (e) {} }
+function cacheBorra() { try { Object.keys(localStorage).filter(k => k.indexOf(CACHE_PRE) === 0).forEach(k => localStorage.removeItem(k)); } catch (e) {} }
+const haceTxt = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'hace menos de 1 min' : m < 90 ? 'hace ' + m + ' min' : m < 48 * 60 ? 'hace ' + Math.round(m / 60) + ' h' : 'hace ' + Math.round(m / 1440) + ' días'; };
+const VIEJO = {};   // pestaña → fecha más antigua de los datos guardados que enseña
+async function api(a, extra) {
+  if (!LECTURAS.has(a)) {   // escrituras y login
+    try { const j = await apiRed(a, extra); if (!j.ok && j.error === 'sesion') { salir(); throw new Error('La sesión ha caducado: vuelve a entrar.'); } return j; }
+    catch (e) { if (e.red) return {ok: false, error: 'sin_conexion'}; throw e; }
+  }
+  const k = a + JSON.stringify(extra || {}), tab = TAB_ACT;
+  (API_TABS[k] = API_TABS[k] || new Set()).add(tab);
+  if (API_MEM[k]) return API_MEM[k];
+  const fresca = () => API_VUELO[k] || (API_VUELO[k] = apiRed(a, extra).then(j => {
+    if (!j.ok && j.error === 'sesion') { salir(); throw new Error('La sesión ha caducado: vuelve a entrar.'); }
+    API_MEM[k] = j; if (j.ok !== false) cacheGuarda(k, j); return j; }).finally(() => { delete API_VUELO[k]; }));
+  const c = cacheLee(k);
+  if (c && c.j) {   // al instante lo guardado; la nueva, por detrás → repintar
+    VIEJO[tab] = Math.min(VIEJO[tab] || Infinity, c.t);
+    fresca().then(() => repinta(k)).catch(e => avisaViejo(tab, e));
+    return c.j;
+  }
+  return fresca();
+}
+let REPINTA_T = null; const REPINTA = new Set();
+function repinta(k) { (API_TABS[k] || []).forEach(t => REPINTA.add(t)); clearTimeout(REPINTA_T); REPINTA_T = setTimeout(() => {
+  const vis = document.querySelector('#tabs .on') && document.querySelector('#tabs .on').dataset.t;
+  REPINTA.forEach(t => { delete CARGA[t]; if (t === 'res') STATS = {}; }); const ya = REPINTA.has(vis); REPINTA.clear();
+  if (ya) { STATS = {}; limpiaSec(vis); abreTab(vis); } }, 400); }
+function limpiaSec(t) { const s = $('t-' + t); if (s) s.querySelectorAll('.aviso,.errst,p.err,.viejo').forEach(x => x.remove()); }
+function notaViejo(t) {   // tras pintar con datos guardados
+  const s = $('t-' + t); if (!s || !VIEJO[t]) return; const p = s.querySelector('.viejo') || document.createElement('p');
+  p.className = 'mut viejo'; p.innerHTML = '🕘 Datos guardados en este dispositivo, de ' + esc(haceTxt(VIEJO[t])) + ' · actualizando…'; s.prepend(p); }
+function avisaViejo(t, e) { const s = $('t-' + t); if (!s) return; const p = s.querySelector('.viejo'); if (!p) return;
+  p.innerHTML = '🕘 Datos de ' + esc(haceTxt(VIEJO[t] || Date.now())) + ' · <span class="err">no se pudo actualizar (' + esc(e && e.message || e) + ')</span> <button type="button" class="btn gris" data-a="reintenta" data-t="' + t + '">Reintentar</button>'; }
+function salir() { try { if (SES) api('salir').catch(() => {}); } catch (e) {} SES = null; try { localStorage.removeItem(SES_KEY); } catch (e) {} cacheBorra(); $('app').hidden = true; $('login').hidden = false; }
 
 // ---------- entrar ----------
 async function entrar() {
@@ -45,11 +108,12 @@ document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => abreTab
 function abreTab(t) {
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
   document.querySelectorAll('main section').forEach(s => s.hidden = s.id !== 't-' + t);
-  if (!CARGA[t]) { CARGA[t] = 1; ({res: resumen, pai: paises, mir: miran, int: interaccion, edi: ediciones, his: historial, buz: buzon, fal: fallos})[t]().catch(e => avisa(t, e)); }
+  if (!CARGA[t]) { CARGA[t] = 1; TAB_ACT = t; delete VIEJO[t];
+    ({res: resumen, pai: paises, mir: miran, int: interaccion, edi: ediciones, his: historial, buz: buzon, fal: fallos})[t]().then(() => notaViejo(t)).catch(e => { delete CARGA[t]; avisa(t, e); }); }
   if (t === 'mir' && ZMAP) setTimeout(() => ZMAP.invalidateSize(), 50);
 }
-function avisa(t, e) { const s = $('t-' + t); s.insertAdjacentHTML('afterbegin', `<p class="err">${esc(e.message || e)}</p>`); }
-$('recargar').onclick = () => { for (const k in CARGA) delete CARGA[k]; STATS = {}; SIN_TOKEN = false; document.querySelectorAll('main .aviso, main .errst, main section > p.err').forEach(x => x.remove()); const t = document.querySelector('#tabs .on').dataset.t; contarPend(); abreTab(t); };
+function avisa(t, e) { const s = $('t-' + t); s.insertAdjacentHTML('afterbegin', `<p class="err">${esc(e.message || e)} <button type="button" class="btn gris" data-a="reintenta" data-t="${esc(t)}">Reintentar</button></p>`); }   // v3.29: con «Reintentar»
+$('recargar').onclick = () => { for (const k in CARGA) delete CARGA[k]; for (const k in API_MEM) delete API_MEM[k]; STATS = {}; SIN_TOKEN = false; document.querySelectorAll('main .aviso, main .errst, main section > p.err').forEach(x => x.remove()); const t = document.querySelector('#tabs .on').dataset.t; contarPend(); abreTab(t); };
 
 // ---------- gráficos sencillos ----------
 function barras(el, filas, max) {
@@ -77,35 +141,62 @@ const AVISO_TOKEN = `<div class="tar aviso"><h2>📈 Faltan las estadísticas de
   <li>Abre el Apps Script del panel (script.google.com) → ⚙️ <b>Configuración del proyecto</b> → <b>Propiedades del script</b> → <b>Añadir propiedad</b>: nombre <code>GOAT_TOKEN</code>, valor = el código copiado → Guardar.</li>
   <li>Vuelve aquí y pulsa <b>↻</b>. No hace falta volver a publicar el Apps Script.</li></ol>
   <p class="mut">La llave solo permite leer estadísticas; no da acceso a nada más. Guárdala también en tu documento de credenciales.</p></div>`;
-async function st(que) {
-  if (!STATS[que]) { const j = await api('stats', {que});
+async function st(que, extra) {   // v3.29: extra = {desde, hasta, paginas} (el servidor ya acepta desde/hasta; «paginas» lo ignora hasta la versión propuesta)
+  const k = que + (extra ? JSON.stringify(extra) : '');
+  if (!STATS[k] || STATS[k] instanceof Promise) { const j = await api('stats', Object.assign({que}, extra || {}));
     if (!j.ok) { if (j.error === 'sin_token') { SIN_TOKEN = true; const e = new Error('sin_token'); e.sinToken = true; throw e; } throw new Error('No se pudieron leer las estadísticas (GoatCounter: ' + j.error + ').'); }
-    STATS[que] = j.datos; }
-  return STATS[que];
+    STATS[k] = j.datos; }
+  return STATS[k];
 }
 function avisaStats(sec, e) {   // en la pestaña de estadísticas: el aviso del token o el error, arriba
   const s = $('t-' + sec); if (s.querySelector('.aviso,.errst')) return;
   s.insertAdjacentHTML('afterbegin', e && e.sinToken ? AVISO_TOKEN : `<p class="err errst">${esc(e && e.message || e)}</p>`);
 }
 async function hits() { const d = await st('hits'); return (d && d.hits) || []; }
+async function hitsPag() { const d = await st('hits', {paginas: 1}); return ((d && d.hits) || []).filter(h => !h.event); }   // v3.29: con el servidor propuesto, solo rutas de páginas
 const sumaDias = h => (h.stats || []).reduce((a, s) => a + (s.daily || 0), 0);
+// v3.29 (lote de comentarios de los probadores): las cifras de visitas salían de SUMAR la lista de las 100 rutas principales (stats/hits,
+// limit=100), y cuando los eventos (fichas, filtros, zonas…) llenaban ese top 100 las rutas de páginas se quedaban fuera y el número BAJABA.
+// Ahora salen del TOTAL de GoatCounter (stats/total, ya permitido por el servidor con desde/hasta): visitas a páginas = total − total_events.
+// Cada cifra lleva su periodo. Fechas en UTC, como el servidor y GoatCounter.
+const INICIO_WEB = '2026-11-01';   // antes de empezar a contar (GoatCounter desde 2026-11-29): «desde el inicio»
+const diaUTC = n => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
+async function paginas(desde) {   // visitas a páginas (sin eventos) desde esa fecha (UTC) hasta hoy; null si no se puede
+  const d = await st('total', desde ? {desde} : null);
+  if (!d || typeof d.total !== 'number') return null;
+  return Math.max(0, d.total - (d.total_events || 0));
+}
+// v3.29 (Rafael 08:14): el resumen se pinta YA con «…» y cada tarjeta se rellena por su cuenta (lo esencial —ediciones, buzón, fallos,
+// versión, puntos— no espera a GoatCounter, y si un bloque falla los demás siguen). Las visitas salen del total (sin eventos).
 async function resumen() {
-  let hs = null; try { hs = await hits(); } catch (e) { avisaStats('res', e); }
-  const porDia = {};
-  for (const h of (hs || []).filter(h => !h.event)) for (const s of h.stats || []) porDia[s.day] = (porDia[s.day] || 0) + (s.daily || 0);
-  const dias = Object.keys(porDia).sort().map(d => [d, porDia[d]]), hoy = new Date().toISOString().slice(0, 10);
-  const ult = n => dias.slice(-n).reduce((a, d) => a + d[1], 0);
-  let ver = '?', puntos = '?', buz = '…', fal = '…';
-  try { const sw = await (await fetch('../sw.js', {cache: 'no-store'})).text(); ver = (/const VERSION = '([^']+)'/.exec(sw) || [])[1] || '?'; } catch (e) {}
-  try { const n = await (await fetch('../novedades.json', {cache: 'no-store'})).json(); puntos = (n.total || 0).toLocaleString('es-ES'); } catch (e) {}
-  // datos que NO dependen de GoatCounter (vienen de la hoja del servidor)
-  try { const b = await api('buzon'); BUZ = b.filas || []; BUZ_V = b.v || 2; buz = BUZ.filter(x => !x.estado || x.estado === 'pasada').length; } catch (e) { buz = '?'; }
-  try { const f = await api('fallos'); fal = f.ok ? (f.fallos || []).filter(x => x.estado === 'nuevo').length : '?'; } catch (e) { fal = '?'; }
-  const vis = x => hs ? x : '—';   // sin estadísticas: «—», no un cero que engaña
-  const k = [['Visitas hoy', vis(porDia[hoy] || 0)], ['Visitas 7 días', vis(ult(7))], ['Visitas 30 días', vis(ult(30))], ['Ediciones pendientes', PEND.length],
-    ['Buzón sin revisar', buz], ['Fallos nuevos', fal], ['Versión publicada', ver], ['Puntos del mapa', puntos]];
-  $('kpis').innerHTML = k.map(x => `<div class="kpi"><b>${esc(typeof x[1] === 'number' ? x[1].toLocaleString('es-ES') : x[1])}</b><span>${esc(x[0])}</span></div>`).join('');
-  if (hs) grafDias($('graf'), dias); else $('graf').innerHTML = '<p class="vacio">Sin estadísticas de visitas hasta poner la llave de GoatCounter (ver arriba).</p>';
+  const K = [['pend', 'Ediciones pendientes'], ['buz', 'Buzón sin revisar'], ['fal', 'Fallos nuevos'], ['hoy', 'Visitas hoy (UTC)'], ['d7', 'Visitas últimos 7 días'],
+    ['d30', 'Visitas últimos 30 días'], ['ini', 'Visitas totales (desde el inicio)'], ['ver', 'Versión publicada'], ['pts', 'Puntos del mapa']];
+  $('kpis').innerHTML = K.map(([id, t]) => `<div class="kpi"><b id="kpi-${id}">…</b><span>${esc(t)}</span></div>`).join('');
+  $('resErr').textContent = ''; $('graf').innerHTML = '<p class="vacio">Cargando…</p>';
+  const pon = (id, v) => { const el = $('kpi-' + id); if (el) el.textContent = typeof v === 'number' ? v.toLocaleString('es-ES') : String(v); };
+  const tarea = (id, fn) => fn().then(v => pon(id, v)).catch(() => pon(id, '?'));
+  const hoy = new Date().toISOString().slice(0, 10);
+  const T = [
+    tarea('pend', async () => { await contarPend(); return PEND.length; }),
+    tarea('buz', async () => { const b = await api('buzon'); BUZ = b.filas || []; BUZ_V = b.v || 2; return BUZ.filter(x => !x.estado || x.estado === 'pasada').length; }),
+    tarea('fal', async () => { const f = await api('fallos'); return f.ok ? (f.fallos || []).filter(x => x.estado === 'nuevo').length : '?'; }),
+    tarea('ver', async () => { const sw = await (await fetch('../sw.js', {cache: 'no-store'})).text(); return (/const VERSION = '([^']+)'/.exec(sw) || [])[1] || '?'; }),
+    tarea('pts', async () => { const n = await (await fetch('../novedades.json', {cache: 'no-store'})).json(); return n.total || 0; })];
+  // estadísticas (más lentas): cada cifra por separado; si el total no llega, la suma de la lista marcada con «*»
+  let sinTot = false, sinStats = false;
+  const tot = ([id, d]) => tarea(id, async () => { try { const v = await paginas(d); if (v != null) return v; } catch (e) { if (e.sinToken) { sinStats = true; avisaStats('res', e); return '—'; } }
+    sinTot = true; const hs = await hitsPag(), porDia = {};
+    for (const h of hs) for (const s of h.stats || []) porDia[s.day] = (porDia[s.day] || 0) + (s.daily || 0);
+    const dias = Object.keys(porDia).sort(); if (id === 'ini') return '?'; if (id === 'hoy') return (porDia[hoy] || 0) + ' *';
+    return dias.slice(id === 'd7' ? -7 : -30).reduce((a, x) => a + porDia[x], 0) + ' *'; });
+  T.push(...[['hoy', hoy], ['d7', diaUTC(6)], ['d30', null], ['ini', INICIO_WEB]].map(tot));
+  T.push(hitsPag().then(hs => { const porDia = {};
+    for (const h of hs) for (const s of h.stats || []) porDia[s.day] = (porDia[s.day] || 0) + (s.daily || 0);
+    grafDias($('graf'), Object.keys(porDia).sort().map(d => [d, porDia[d]])); })
+    .catch(e => { if (e.sinToken) { avisaStats('res', e); $('graf').innerHTML = '<p class="vacio">Sin estadísticas de visitas hasta poner la llave de GoatCounter (ver arriba).</p>'; }
+      else $('graf').innerHTML = `<p class="err">No se pudo cargar la gráfica (${esc(e.message || e)}). <button type="button" class="btn gris" data-a="reintenta" data-t="res">Reintentar</button></p>`; }));
+  await Promise.all(T);
+  if (sinTot && !sinStats) $('resErr').textContent = '* Sin el total de GoatCounter: suma de la lista de las 100 rutas principales (puede quedarse corta).';
 }
 const evs = (hs, pre) => { const m = {}; for (const h of hs) if (h.event && h.path.indexOf(pre) === 0) { const k = h.path.slice(pre.length); m[k] = (m[k] || 0) + (h.count || sumaDias(h)); } return Object.entries(m).sort((a, b) => b[1] - a[1]); };
 const lista = d => ((d && d.stats) || []).map(s => [s.name || s.id || '?', s.count || 0]);
@@ -125,6 +216,7 @@ async function miran() {
   $('zonasMapa').hidden = false;
   barras($('tipos'), evs(hs, 'tipo/'), 15); barras($('filtros'), evs(hs, 'filtro/'), 20); barras($('busquedas'), evs(hs, 'buscado/'), 25);
   const z = evs(hs, 'zona/'); barras($('zonas'), z.map(([k, n]) => [k.replace('_', '°N ') + '°E', n]), 12);
+  if (ZMAP) { try { ZMAP.remove(); } catch (e) {} ZMAP = null; }   // v3.29: al repintar con los datos nuevos
   ZMAP = L.map('zonasMapa', {attributionControl: true}).setView([40, -3], 3);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 8, referrerPolicy: 'strict-origin', attribution: '© OpenStreetMap'}).addTo(ZMAP);
   const m = Math.max(1, ...z.map(x => x[1]));
@@ -378,6 +470,7 @@ async function faEst(i, b) { const j = await api('fallo_estado', {id: FALLOS[i].
 document.addEventListener('click', ev => { const b = ev.target.closest && ev.target.closest('[data-a]'); if (!b) return; const i = +b.dataset.i;
   ({foto: () => verFoto(i), aprobar: () => decide(i, 'aprobar'), rechazar: () => decide(i, 'rechazar'), editar: () => editaAntes(i), hist: () => verHist(i),
     aprobarEd: () => apruebaEditado(i), deshacer: () => deshaz(b.dataset.id, b), faFoto: () => faFoto(i, b), faEst: () => faEst(i, b),
+    reintenta: () => { const t = b.dataset.t; delete CARGA[t]; Object.keys(API_MEM).forEach(k => { if (API_TABS[k] && API_TABS[k].has(t)) delete API_MEM[k]; }); STATS = {}; limpiaSec(t); abreTab(t); },
     bzAprobar: () => bzPasar(i, true, b), bzEditar: () => bzPasar(i, false, b), bzRechazar: () => bzEstado(i, 'rechazada', b), bzHecha: () => bzEstado(i, 'hecha', b), bzArchivar: () => bzEstado(i, 'archivada', b)})[b.dataset.a]();
 });
 // ---------- arranque ----------

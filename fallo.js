@@ -4,8 +4,21 @@
 // respuesta). Se adjuntan solos: versión, dispositivo/navegador (userAgent y pantalla), lo que había abierto (ficha o pantalla) y los últimos errores.
 // Va al MISMO Apps Script de las ediciones (acción «fallo», con la misma protección: trampa, tiempo mínimo, límite por dispositivo y día) y se ve
 // en el panel privado, pestaña «Fallos». Si el servidor aún no sabe recibir fallos (ping v < 2), el botón NO sale. Sin Telegram.
+// v3.29 (Rafael 2026-12-10 08:14: «Failed to fetch» intermitente con el Apps Script): CM_FETCH = fetch con REINTENTOS (3 intentos, espera
+// 1 s y 2 s, límite de tiempo por intento) para los envíos al servidor de toda la web (fallos, ediciones, «¿Fuiste?» y estrellas). Solo
+// reintenta fallos de red (sin respuesta, tiempo agotado, HTTP 5xx); una respuesta del servidor con ok:false no se repite.
+window.CM_FETCH = async function (url, opt, conf) {
+  const n = (conf && conf.intentos) || 3, lim = (conf && conf.limite) || 25000, esp = [1000, 2000, 4000, 8000]; let ult = null;
+  for (let i = 1; i <= n; i++) {
+    if (i > 1) { if (conf && conf.alReintentar) try { conf.alReintentar(i, n); } catch (e) {} await new Promise(r => setTimeout(r, esp[i - 2])); }
+    const ctl = typeof AbortController === 'function' ? new AbortController() : null, tm = ctl ? setTimeout(() => ctl.abort(), lim) : null;
+    try { const r = await fetch(url, Object.assign({}, opt || {}, ctl ? {signal: ctl.signal} : {})); if (r.status >= 500) throw new Error('HTTP ' + r.status); return r; }
+    catch (e) { ult = e; if (navigator.onLine === false) break; } finally { if (tm) clearTimeout(tm); }
+  }
+  throw ult || new Error('red');
+};
 (() => {
-const ERRS = [];
+const ERRS = [], BORR_K = 'e114-fallo-borrador';
 // v2.64 (Rafael 2026-12-08 10:20): REGISTRO PEQUEÑO GUARDADO EN EL MÓVIL (sobrevive a cerrar la web): últimos errores y últimos toques
 // (qué botón o casilla, sin textos escritos ni posición), como mucho 60 entradas y ~8 KB. Se adjunta solo al enviar un fallo con 🐞.
 const REG_K = 'e114-registro', REG_MAX = 60;
@@ -66,6 +79,7 @@ function abre() {
     <details><summary><small>Se adjunta solo (nada personal; incluye lo que buscaste)</small></summary><small>Versión ${x.version} · ${x.pantalla} · ${x.instalada ? 'app instalada' : 'navegador'}${x.abierto.punto ? ' · ficha «' + x.abierto.punto.replace(/[<>&"]/g, '') + '»' : ''} · ${x.errores.length} error(es) interno(s) recientes · registro de los últimos ${x.registro.length} pasos (qué se tocó y lo que buscaste en el buscador) · navegador y sistema</small></details>
     <p id="fa_est" class="actu"></p>
     <div class="edacc"><button type="button" id="fa_no">Cancelar</button> <button type="button" id="fa_si" class="pri">Enviar aviso</button></div></div>`;
+  try { const b = JSON.parse(localStorage.getItem(BORR_K) || 'null'); if (b && b.t) { $f('fa_txt').value = b.t; $f('fa_mail').value = b.m || ''; $f('fa_est').textContent = 'Recuperado lo que escribiste y no se llegó a enviar.'; } } catch (e) {}   // v3.29
   d.hidden = false; ABIERTO = Date.now(); setTimeout(() => { try { $f('fa_txt').focus(); } catch (e) {} }, 30);
   $f('fa_no').addEventListener('click', cierra); $f('fa_si').addEventListener('click', envia);
   try { window.GC && GC.evento && GC.evento('fallo/abre', 'Avisar de un fallo'); } catch (e) {}
@@ -78,13 +92,15 @@ async function envia() {
   ENVIANDO = true; $f('fa_si').disabled = true; est.textContent = 'Enviando…';
   try {
     let img = null; try { img = await captura(); } catch (e) { img = null; }
-    const r = await (await fetch(srv(), {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'},
-      body: JSON.stringify({a: 'fallo', disp: disp(), abierto_ms: Date.now() - ABIERTO, trampa: $f('fa_web').value || '', texto: txt, correo: mail, datos: datos(), foto: img})})).json();
-    if (r && r.ok) { try { const K = 'e114-mis-fallos', L0 = JSON.parse(localStorage.getItem(K) || '[]'); L0.push({f: new Date().toISOString(), t: txt.slice(0, 140), id: r.id || ''});   // v2.80: «Mis propuestas» enseña también los avisos de fallo enviados
+    try { localStorage.setItem(BORR_K, JSON.stringify({t: txt, m: mail})); } catch (e) {}   // v3.29: lo escrito no se pierde si falla
+    const r = await (await window.CM_FETCH(srv(), {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'},
+      body: JSON.stringify({a: 'fallo', disp: disp(), abierto_ms: Date.now() - ABIERTO, trampa: $f('fa_web').value || '', texto: txt, correo: mail, datos: datos(), foto: img})},
+      {intentos: 3, limite: 40000, alReintentar: (i, n) => { est.textContent = 'Reintentando… (' + i + '/' + n + ')'; }})).json();
+    if (r && r.ok) { try { localStorage.removeItem(BORR_K); } catch (e) {} try { const K = 'e114-mis-fallos', L0 = JSON.parse(localStorage.getItem(K) || '[]'); L0.push({f: new Date().toISOString(), t: txt.slice(0, 140), id: r.id || ''});   // v2.80: «Mis propuestas» enseña también los avisos de fallo enviados
         localStorage.setItem(K, JSON.stringify(L0.slice(-50))); dispatchEvent(new Event('e114-fallo-enviado')); } catch (e) {}
       est.textContent = '✅ ¡Gracias! Aviso enviado.' + (mail ? ' Te contestaremos a tu correo.' : ''); setTimeout(cierra, 1800); }
     else est.textContent = ({rapido: 'Espera unos segundos y vuelve a enviarlo.', limite: 'Has enviado muchos avisos hoy; prueba mañana.', grande: 'La captura es demasiado grande.'})[r && r.error] || 'No se ha podido enviar. Prueba más tarde.';
-  } catch (e) { est.textContent = '📴 Sin conexión: no se ha podido enviar. Prueba cuando tengas cobertura.'; }
+  } catch (e) { est.textContent = '📴 No se ha podido enviar (sin conexión con el servidor). Lo que has escrito queda guardado: pulsa «Enviar aviso» otra vez cuando tengas cobertura.'; }
   finally { ENVIANDO = false; const b = $f('fa_si'); if (b) b.disabled = false; }
 }
 async function activa() {   // solo si el servidor ya sabe recibir fallos (ping v ≥ 2)

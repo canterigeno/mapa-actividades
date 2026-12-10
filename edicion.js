@@ -28,7 +28,7 @@ const guarda = () => { try { localStorage.setItem(KEY, JSON.stringify(MIAS.slice
 const ev = (r, t) => { try { window.GC && window.GC.activo && window.GC.evento && window.GC.evento(r, t); } catch (e) {} };
 async function esquema() { if (!ESQ) ESQ = await (await fetch('esquema-edicion.json', {cache: 'no-cache'})).json(); return ESQ; }
 const camposDe = capa => ESQ.comun.concat((ESQ.capas[capa] || {c: []}).c);
-async function post(o) { const r = await fetch(SRV_URL, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(o)}); return r.json(); }
+async function post(o) { const r = await (window.CM_FETCH || fetch)(SRV_URL, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(o)}); return r.json(); }   // v3.29: con reintentos (fallo.js)
 const dist = (a, b, c, d) => map.distance([a, b], [c, d]);
 
 // ---------- valores actuales de un punto (para rellenar el formulario) ----------
@@ -223,8 +223,11 @@ async function manda() {
       if (j.ok) { r.estado = 'enviada'; r.id = j.id; } else if (j.error === 'limite' || j.error === 'limite_global') break; else { r.estado = 'error'; r.error = j.error; }
     } catch (e) { break; } }
   } finally { MANDANDO = false; guarda(); }
+  if (MIAS.some(r => r.estado === 'cola')) { clearTimeout(MANDA_T); MANDA_T = setTimeout(manda, 120000); }   // v3.29: lo que queda en cola se reintenta solo cada 2 min
 }
+var MANDA_T = null;
 addEventListener('online', manda);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && MIAS.some(r => r.estado === 'cola')) manda(); });
 
 // ---------- al abrir: aprobadas para todos + estado de lo mío ----------
 async function sincroniza() {
