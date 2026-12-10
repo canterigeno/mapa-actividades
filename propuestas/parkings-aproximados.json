@@ -1,5 +1,5 @@
 {
- "version": "2026-12-10 13:54 (parkings 2: +25 parkings de la FCME y de Descente-Canyon que no se pueden atribuir con seguridad a un barranco sin parking)",
+ "version": "2026-12-10 14:13 (parkings 2: +45 posibles parkings deducidos de puntos sin tipo de OpenCanyon que caen sobre carretera, pista o aparcamiento) · antes: 2026-12-10 13:54 (parkings 2: +25 parkings de la FCME y de Descente-Canyon que no se pueden atribuir con seguridad a un barranco sin parking)",
  "nota": "Parkings de barrancos que NO entran en el mapa porque la posición es deducida o aproximada, o porque la fuente no dice claramente que sea de ese barranco. Para que Rafael los revise: si vale, se pasa a datos.json con su origen y enlace. «via_osm_m» = distancia (m) y tipo de la vía o aparcamiento de OpenStreetMap más cercano (solo comprobación).",
  "propuestas": [
   {
@@ -451,6 +451,816 @@
    "motivo": "A 3,3 km del Salt des Mirador des Pi: nombre distinto.",
    "agente": "parkings 2 (barrancos sin combinación)",
    "fecha": "2026-12-10 13:54"
+  },
+  {
+   "id": "B-IB-0171",
+   "nombre": "Barranco de las Tabernillas",
+   "ccaa": "Andalucía",
+   "parking": "superior",
+   "lat": 37.838207,
+   "lon": -2.773327,
+   "fuente": "OpenCanyon (CC BY-NC-SA 4.0): punto de tipo «Desconocido» de la ficha (sin decir que sea parking)",
+   "enlace": "https://www.opencanyon.org/es/canyon/a79d41b9-077f-4ee2-94ac-d847044cf169",
+   "distancia_km": 1.56,
+   "via_osm_m": [
+    4,
+    "service"
+   ],
+   "motivo": "DEDUCIDO: punto sin tipo de OpenCanyon que cae a 4 m de una vía (service) de OSM, a 1.56 km del inicio y 1.56 km del final. Puede ser el parking o solo un cruce con la carretera: comprobar en la ficha.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 14:13"
+  },
+  {
+   "id": "B-IB-0226",
+   "nombre": "Barranco de Guadalmina",
+   "ccaa": "Andalucía",
+   "parking": "superior",
+   "lat": 36.518035,
+   "lon": -5.043529,
+   "fuente": "OpenCanyon (CC BY-NC-SA 4.0): punto de tipo «Desconocido» de la ficha (sin decir que sea parking)",
+   "enlace": "https://www.opencanyon.org/es/canyon/6c488a23-7091-4ea2-810c-a78e1e378b9c",
+   "distancia_km": 0.3,
+   "via_osm_m": [
+    0,
+    "parking"
+   ],
+   "motivo": "DEDUCIDO: punto sin tipo de OpenCanyon que cae a 0 m de un aparcamiento de OSM, a 0.3 km del inicio. Puede ser el parking o solo un cruce con la carretera: comprobar en la ficha.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 14:13"
+  },
+  {
+   "id": "B-IB-0488",
+   "nombre": "Forcas do Fial",
+   "ccaa": "Galicia",
+   "parking": "superior",
+   "lat": 42.6244,
+   "lon": -7.223986,
+   "fuente": "OpenCanyon (CC BY-NC-SA 4.0): punto de tipo «Desconocido» de la ficha (sin decir que sea parking)",
+   "enlace": "https://www.opencanyon.org/es/canyon/badf0384-8fcf-423d-af5a-da1fc050c817",
+   "distancia_km": 0.14,
+   "via_osm_m": [
+    0,
+    "parking"
+   ],
+   "motivo": "DEDUCIDO: punto sin tipo de OpenCanyon que cae a 0 m de un aparcamiento de OSM, a 0.14 km del inicio y 0.14 km del final. Puede ser el parking o solo un cruce con la carretera: comprobar en la ficha.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 14:13"
+  },
+  {
+   "id": "B-IB-0488",
+   "nombre": "Forcas do Fial",
+   "ccaa": "Galicia",
+   "parking": "superior",
+   "lat": 42.625115,
+   "lon": -7.223804,
+   "fuente": "OpenCanyon (CC BY-NC-SA 4.0): punto de tipo «Desconocido» de la ficha (sin decir que sea parking)",
+   "enlace": "https://www.opencanyon.org/es/canyon/badf0384-8fcf-423d-af5a-da1fc050c817",
+   "distancia_km": 0.16,
+   "via_osm_m": [
+    4,
+    "track"
+   ],
+   "motivo": "DEDUCIDO: punto sin tipo de OpenCanyon que cae a 4 m de una vía (track) de OSM, a 0.16 km del inicio y 0.16 km del final. Puede ser el parking o solo un cruce con la carretera: comprobar en la ficha.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 14:13"
+  },
+  {
+   "id": "B-IB-0535",
+   "nombre": "Barranco de Fiais",
+   "ccaa": "Galicia",
+   "parking": "superior",
+   "lat": 42.454909,
+   "lon": -7.152822,
+   "fuente": "OpenCanyon (CC BY-NC-SA 4.0): punto de tipo «Desconocido» de la ficha (sin decir que sea parking)",
+   "enlace": "https://www.opencanyon.org/es/canyon/17560a5b-39a2-4a3b-a378-3c5e2ad1dcd3",
+   "distancia_km": 0.13,
+   "via_osm_m": [
+    3,
+    "track"
+   ],
+   "motivo": "DEDUCIDO: punto sin tipo de OpenCanyon que cae a 3 m de una vía (track) de OSM, a 0.13 km del inicio y 3.16 km del final. Puede ser el parking o solo un cruce con la carretera: comprobar en la ficha.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 14:13"
+  },
+  {
+   "id": "B-IB-1059",
+   "nombre": "Barranco de la Higuerica",
+   "ccaa": "C. Valenciana",
+   "parking": "superior",
+   "lat": 38.107712,
+   "lon": -0.991316,
+   "fuente": "OpenCanyon (CC BY-NC-SA 4.0): punto de tipo «Desconocido» de la ficha (sin decir que sea parking)",
+   "enlace": "https://www.opencanyon.org/es/canyon/c8d4d708-1b59-45c7-8c6b-f7bbb36cbe54",
+   "distancia_km": 1.09,
+   "via_osm_m": [
+    12,
+    "track"
+   ],
+   "motivo": "DEDUCIDO: punto sin tipo de OpenCanyon que cae a 12 m de una vía (track) de OSM, a 1.09 km del inicio y 1.09 km del final. Puede ser el parking o solo un cruce con la carretera: comprobar en la ficha.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 14:13"
+  },
+  {
+   "id": "B-IB-1067",
+   "nombre": "Barranco de Sierra Cortina",
+   "ccaa": "C. Valenciana",
+   "parking": "superior",
+   "lat": 38.55188,
+   "lon": -0.186324,
+   "fuente": "OpenCanyon (CC BY-NC-SA 4.0): punto de tipo «Desconocido» de la ficha (sin decir que sea parking)",
+   "enlace": "https://www.opencanyon.org/es/canyon/48b71064-2fe2-482e-88dc-a33c6e204409",
+   "distancia_km": 0.33,
+   "via_osm_m": [
+    6,
+    "residential"
+   ],
+   "motivo": "DEDUCIDO: punto sin tipo de OpenCanyon que cae a 6 m de una vía (residential) de OSM, a 0.33 km del inicio y 0.33 km del final. Puede ser el parking o solo un cruce con la carretera: comprobar en la ficha.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 14:13"
+  },
+  {
+   "id": "B-IB-1086",
+   "nombre": "Barranco de les Revoltes",
+   "ccaa": "C. Valenciana",
+   "parking": "inferior",
+   "lat": 38.645213,
+   "lon": -0.049127,
+   "fuente": "OpenCanyon (CC BY-NC-SA 4.0): punto de tipo «Desconocido» de la ficha (sin decir que sea parking)",
+   "enlace": "https://www.opencanyon.org/es/canyon/bf7a457c-d0e7-4d85-9bed-d53a7df4cbc3",
+   "distancia_km": 0.28,
+   "via_osm_m": [
+    3,
+    "service"
+   ],
+   "motivo": "DEDUCIDO: punto sin tipo de OpenCanyon que cae a 3 m de una vía (service) de OSM, a 0.3 km del inicio y 0.28 km del final. Puede ser el parking o solo un cruce con la carretera: comprobar en la ficha.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 14:13"
+  },
+  {
+   "id": "B-IB-1100",
+   "nombre": "Barranco de Robles",
+   "ccaa": "C. Valenciana",
+   "parking": "inferior",
+   "lat": 39.185037,
+   "lon": -1.15069,
+   "fuente": "OpenCanyon (CC BY-NC-SA 4.0): punto de tipo «Desconocido» de la ficha (sin decir que sea parking)",
+   "enlace": "https://www.opencanyon.org/es/canyon/08d6d685-e44e-4db5-9479-3eebe5c867c8",
+   "distancia_km": 0.46,
+   "via_osm_m": [
+    10,
+    "track"
+   ],
+   "motivo": "DEDUCIDO: punto sin tipo de OpenCanyon que cae a 10 m de una vía (track) de OSM, a 0.48 km del inicio y 0.46 km del final. Puede ser el parking o solo un cruce con la carretera: comprobar en la ficha.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 14:13"
+  },
+  {
+   "id": "B-IB-1259",
+   "nombre": "Barranco del Tesoro",
+   "ccaa": "C. Valenciana",
+   "parking": "superior",
+   "lat": 39.652623,
+   "lon": -0.893193,
+   "fuente": "OpenCanyon (CC BY-NC-SA 4.0): punto de tipo «Desconocido» de la ficha (sin decir que sea parking)",
+   "enlace": "https://www.opencanyon.org/es/canyon/86bba139-36c2-4a62-bf83-a7ac4ee43f73",
+   "distancia_km": 0.14,
+   "via_osm_m": [
+    3,
+    "track"
+   ],
+   "motivo": "DEDUCIDO: punto sin tipo de OpenCanyon que cae a 3 m de una vía (track) de OSM, a 0.14 km del inicio y 0.14 km del final. Puede ser el parking o solo un cruce con la carretera: comprobar en la ficha.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 14:13"
+  },
+  {
+   "id": "B-IB-1426",
+   "nombre": "Barranco de Setal Inferior",
+   "ccaa": "Cantabria",
+   "parking": "inferior",
+   "lat": 43.167721,
+   "lon": -3.51556,
+   "fuente": "OpenCanyon (CC BY-NC-SA 4.0): punto de tipo «Desconocido» de la ficha (sin decir que sea parking)",
+   "enlace": "https://www.opencanyon.org/es/canyon/3e6a24d6-da09-402f-9856-460876f3dd19",
+   "distancia_km": 0.04,
+   "via_osm_m": [
+    3,
+    "track"
+   ],
+   "motivo": "DEDUCIDO: punto sin tipo de OpenCanyon que cae a 3 m de una vía (track) de OSM, a 0.05 km del inicio y 0.04 km del final. Puede ser el parking o solo un cruce con la carretera: comprobar en la ficha.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 14:13"
+  },
+  {
+   "id": "B-IB-1428",
+   "nombre": "Barranco del Baulalastras Inferior",
+   "ccaa": "Cantabria",
+   "parking": "superior",
+   "lat": 43.159948,
+   "lon": -3.504888,
+   "fuente": "OpenCanyon (CC BY-NC-SA 4.0): punto de tipo «Desconocido» de la ficha (sin decir que sea parking)",
+   "enlace": "https://www.opencanyon.org/es/canyon/6fb7c4b0-690a-455b-9867-a16d2b87ae7d",
+   "distancia_km": 0.06,
+   "via_osm_m": [
+    3,
+    "track"
+   ],
+   "motivo": "DEDUCIDO: punto sin tipo de OpenCanyon que cae a 3 m de una vía (track) de OSM, a 0.06 km del inicio y 1.25 km del final. Puede ser el parking o solo un cruce con la carretera: comprobar en la ficha.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 14:13"
+  },
+  {
+   "id": "B-IB-1428",
+   "nombre": "Barranco del Baulalastras Inferior",
+   "ccaa": "Cantabria",
+   "parking": "superior",
+   "lat": 43.16412,
+   "lon": -3.507773,
+   "fuente": "OpenCanyon (CC BY-NC-SA 4.0): punto de tipo «Desconocido» de la ficha (sin decir que sea parking)",
+   "enlace": "https://www.opencanyon.org/es/canyon/6fb7c4b0-690a-455b-9867-a16d2b87ae7d",
+   "distancia_km": 0.48,
+   "via_osm_m": [
+    10,
+    "track"
+   ],
+   "motivo": "DEDUCIDO: punto sin tipo de OpenCanyon que cae a 10 m de una vía (track) de OSM, a 0.48 km del inicio y 0.73 km del final. Puede ser el parking o solo un cruce con la carretera: comprobar en la ficha.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 14:13"
+  },
+  {
+   "id": "B-IB-1429",
+   "nombre": "Barranco del Baulalastras Superior",
+   "ccaa": "Cantabria",
+   "parking": "inferior",
+   "lat": 43.156022,
+   "lon": -3.50198,
+   "fuente": "OpenCanyon (CC BY-NC-SA 4.0): punto de tipo «Desconocido» de la ficha (sin decir que sea parking)",
+   "enlace": "https://www.opencanyon.org/es/canyon/5285868f-76a7-4c85-bc1a-c814cc0d7018",
+   "distancia_km": 0.42,
+   "via_osm_m": [
+    0,
+    "track"
+   ],
+   "motivo": "DEDUCIDO: punto sin tipo de OpenCanyon que cae a 0 m de una vía (track) de OSM, a 1.72 km del inicio y 0.42 km del final. Puede ser el parking o solo un cruce con la carretera: comprobar en la ficha.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 14:13"
+  },
+  {
+   "id": "B-IB-1429",
+   "nombre": "Barranco del Baulalastras Superior",
+   "ccaa": "Cantabria",
+   "parking": "inferior",
+   "lat": 43.15001,
+   "lon": -3.50637,
+   "fuente": "OpenCanyon (CC BY-NC-SA 4.0): punto de tipo «Desconocido» de la ficha (sin decir que sea parking)",
+   "enlace": "https://www.opencanyon.org/es/canyon/5285868f-76a7-4c85-bc1a-c814cc0d7018",
+   "distancia_km": 0.41,
+   "via_osm_m": [
+    1,
+    "track"
+   ],
+   "motivo": "DEDUCIDO: punto sin tipo de OpenCanyon que cae a 1 m de una vía (track) de OSM, a 2.21 km del inicio y 0.41 km del final. Puede ser el parking o solo un cruce con la carretera: comprobar en la ficha.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 14:13"
+  },
+  {
+   "id": "B-IB-1436",
+   "nombre": "Canal de Punvieja",
+   "ccaa": "Cantabria",
+   "parking": "superior",
+   "lat": 43.155584,
+   "lon": -4.251752,
+   "fuente": "OpenCanyon (CC BY-NC-SA 4.0): punto de tipo «Desconocido» de la ficha (sin decir que sea parking)",
+   "enlace": "https://www.opencanyon.org/es/canyon/4c857287-2b18-4cdc-99fd-423deb30617b",
+   "distancia_km": 0.24,
+   "via_osm_m": [
+    1,
+    "residential"
+   ],
+   "motivo": "DEDUCIDO: punto sin tipo de OpenCanyon que cae a 1 m de una vía (residential) de OSM, a 0.24 km del inicio y 0.65 km del final. Puede ser el parking o solo un cruce con la carretera: comprobar en la ficha.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 14:13"
+  },
+  {
+   "id": "B-IB-1440",
+   "nombre": "Barranco de Fuente Provedo",
+   "ccaa": "Cantabria",
+   "parking": "superior",
+   "lat": 43.161652,
+   "lon": -3.463543,
+   "fuente": "OpenCanyon (CC BY-NC-SA 4.0): punto de tipo «Desconocido» de la ficha (sin decir que sea parking)",
+   "enlace": "https://www.opencanyon.org/es/canyon/8179aef4-ba7e-4754-9534-82508af405d6",
+   "distancia_km": 0.38,
+   "via_osm_m": [
+    3,
+    "unclassified"
+   ],
+   "motivo": "DEDUCIDO: punto sin tipo de OpenCanyon que cae a 3 m de una vía (unclassified) de OSM, a 0.38 km del inicio y 0.44 km del final. Puede ser el parking o solo un cruce con la carretera: comprobar en la ficha.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 14:13"
+  },
+  {
+   "id": "B-IB-1441",
+   "nombre": "Barranco de Rovente",
+   "ccaa": "Cantabria",
+   "parking": "superior",
+   "lat": 43.152422,
+   "lon": -3.469854,
+   "fuente": "OpenCanyon (CC BY-NC-SA 4.0): punto de tipo «Desconocido» de la ficha (sin decir que sea parking)",
+   "enlace": "https://www.opencanyon.org/es/canyon/a030e555-90e8-41bf-a8a0-b6958b798d43",
+   "distancia_km": 0.84,
+   "via_osm_m": [
+    12,
+    "track"
+   ],
+   "motivo": "DEDUCIDO: punto sin tipo de OpenCanyon que cae a 12 m de una vía (track) de OSM, a 0.84 km del inicio y 2.07 km del final. Puede ser el parking o solo un cruce con la carretera: comprobar en la ficha.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 14:13"
+  },
+  {
+   "id": "B-IB-1441",
+   "nombre": "Barranco de Rovente",
+   "ccaa": "Cantabria",
+   "parking": "inferior",
+   "lat": 43.164872,
+   "lon": -3.480265,
+   "fuente": "OpenCanyon (CC BY-NC-SA 4.0): punto de tipo «Desconocido» de la ficha (sin decir que sea parking)",
+   "enlace": "https://www.opencanyon.org/es/canyon/a030e555-90e8-41bf-a8a0-b6958b798d43",
+   "distancia_km": 0.46,
+   "via_osm_m": [
+    5,
+    "track"
+   ],
+   "motivo": "DEDUCIDO: punto sin tipo de OpenCanyon que cae a 5 m de una vía (track) de OSM, a 0.86 km del inicio y 0.46 km del final. Puede ser el parking o solo un cruce con la carretera: comprobar en la ficha.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 14:13"
+  },
+  {
+   "id": "B-IB-1562",
+   "nombre": "Barranco Rego de Rodeiro",
+   "ccaa": "Galicia",
+   "parking": "superior",
+   "lat": 42.369071,
+   "lon": -8.309097,
+   "fuente": "OpenCanyon (CC BY-NC-SA 4.0): punto de tipo «Desconocido» de la ficha (sin decir que sea parking)",
+   "enlace": "https://www.opencanyon.org/es/canyon/cf0b0420-c22e-4cdb-a8b1-054f6fe6d5f1",
+   "distancia_km": 0.65,
+   "via_osm_m": [
+    2,
+    "unclassified"
+   ],
+   "motivo": "DEDUCIDO: punto sin tipo de OpenCanyon que cae a 2 m de una vía (unclassified) de OSM, a 0.65 km del inicio y 0.65 km del final. Puede ser el parking o solo un cruce con la carretera: comprobar en la ficha.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 14:13"
+  },
+  {
+   "id": "B-IB-1616",
+   "nombre": "Cañón de Santa María",
+   "ccaa": "Castilla-La Mancha",
+   "parking": "superior",
+   "lat": 40.224667,
+   "lon": -2.05892,
+   "fuente": "OpenCanyon (CC BY-NC-SA 4.0): punto de tipo «Desconocido» de la ficha (sin decir que sea parking)",
+   "enlace": "https://www.opencanyon.org/es/canyon/656775bf-01e0-4561-8a8c-8eeb321a089d",
+   "distancia_km": 1.24,
+   "via_osm_m": [
+    10,
+    "track"
+   ],
+   "motivo": "DEDUCIDO: punto sin tipo de OpenCanyon que cae a 10 m de una vía (track) de OSM, a 1.24 km del inicio y 1.24 km del final. Puede ser el parking o solo un cruce con la carretera: comprobar en la ficha.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 14:13"
+  },
+  {
+   "id": "B-IB-1616",
+   "nombre": "Cañón de Santa María",
+   "ccaa": "Castilla-La Mancha",
+   "parking": "superior",
+   "lat": 40.223443,
+   "lon": -2.060373,
+   "fuente": "OpenCanyon (CC BY-NC-SA 4.0): punto de tipo «Desconocido» de la ficha (sin decir que sea parking)",
+   "enlace": "https://www.opencanyon.org/es/canyon/656775bf-01e0-4561-8a8c-8eeb321a089d",
+   "distancia_km": 1.25,
+   "via_osm_m": [
+    5,
+    "track"
+   ],
+   "motivo": "DEDUCIDO: punto sin tipo de OpenCanyon que cae a 5 m de una vía (track) de OSM, a 1.25 km del inicio y 1.25 km del final. Puede ser el parking o solo un cruce con la carretera: comprobar en la ficha.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 14:13"
+  },
+  {
+   "id": "B-IB-1620",
+   "nombre": "Barranco de la Era",
+   "ccaa": "Andalucía",
+   "parking": "superior",
+   "lat": 36.798762,
+   "lon": -3.186872,
+   "fuente": "OpenCanyon (CC BY-NC-SA 4.0): punto de tipo «Desconocido» de la ficha (sin decir que sea parking)",
+   "enlace": "https://www.opencanyon.org/es/canyon/36c23021-72bd-417b-b1a7-9fe77f2e6322",
+   "distancia_km": 0.64,
+   "via_osm_m": [
+    2,
+    "track"
+   ],
+   "motivo": "DEDUCIDO: punto sin tipo de OpenCanyon que cae a 2 m de una vía (track) de OSM, a 0.64 km del inicio y 0.64 km del final. Puede ser el parking o solo un cruce con la carretera: comprobar en la ficha.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 14:13"
+  },
+  {
+   "id": "B-IB-1620",
+   "nombre": "Barranco de la Era",
+   "ccaa": "Andalucía",
+   "parking": "superior",
+   "lat": 36.801767,
+   "lon": -3.182578,
+   "fuente": "OpenCanyon (CC BY-NC-SA 4.0): punto de tipo «Desconocido» de la ficha (sin decir que sea parking)",
+   "enlace": "https://www.opencanyon.org/es/canyon/36c23021-72bd-417b-b1a7-9fe77f2e6322",
+   "distancia_km": 1.15,
+   "via_osm_m": [
+    3,
+    "track"
+   ],
+   "motivo": "DEDUCIDO: punto sin tipo de OpenCanyon que cae a 3 m de una vía (track) de OSM, a 1.15 km del inicio y 1.15 km del final. Puede ser el parking o solo un cruce con la carretera: comprobar en la ficha.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 14:13"
+  },
+  {
+   "id": "B-IB-1659",
+   "nombre": "Barranco del Arroyo de la Miel",
+   "ccaa": "Andalucía",
+   "parking": "superior",
+   "lat": 36.448097,
+   "lon": -5.194038,
+   "fuente": "OpenCanyon (CC BY-NC-SA 4.0): punto de tipo «Desconocido» de la ficha (sin decir que sea parking)",
+   "enlace": "https://www.opencanyon.org/es/canyon/2402ff37-4b30-4ffe-a5d4-a2bccc46d807",
+   "distancia_km": 0.19,
+   "via_osm_m": [
+    0,
+    "unclassified"
+   ],
+   "motivo": "DEDUCIDO: punto sin tipo de OpenCanyon que cae a 0 m de una vía (unclassified) de OSM, a 0.19 km del inicio y 0.2 km del final. Puede ser el parking o solo un cruce con la carretera: comprobar en la ficha.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 14:13"
+  },
+  {
+   "id": "B-IB-1660",
+   "nombre": "Barranco del Arroyo de los Chivos",
+   "ccaa": "Andalucía",
+   "parking": "superior",
+   "lat": 36.448195,
+   "lon": -5.19046,
+   "fuente": "OpenCanyon (CC BY-NC-SA 4.0): punto de tipo «Desconocido» de la ficha (sin decir que sea parking)",
+   "enlace": "https://www.opencanyon.org/es/canyon/d6cbd351-a207-4cf5-a086-d7c31d9aff6c",
+   "distancia_km": 0.38,
+   "via_osm_m": [
+    2,
+    "unclassified"
+   ],
+   "motivo": "DEDUCIDO: punto sin tipo de OpenCanyon que cae a 2 m de una vía (unclassified) de OSM, a 0.38 km del inicio y 0.38 km del final. Puede ser el parking o solo un cruce con la carretera: comprobar en la ficha.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 14:13"
+  },
+  {
+   "id": "B-IB-1660",
+   "nombre": "Barranco del Arroyo de los Chivos",
+   "ccaa": "Andalucía",
+   "parking": "superior",
+   "lat": 36.457328,
+   "lon": -5.191636,
+   "fuente": "OpenCanyon (CC BY-NC-SA 4.0): punto de tipo «Desconocido» de la ficha (sin decir que sea parking)",
+   "enlace": "https://www.opencanyon.org/es/canyon/d6cbd351-a207-4cf5-a086-d7c31d9aff6c",
+   "distancia_km": 1.15,
+   "via_osm_m": [
+    7,
+    "track"
+   ],
+   "motivo": "DEDUCIDO: punto sin tipo de OpenCanyon que cae a 7 m de una vía (track) de OSM, a 1.15 km del inicio y 1.15 km del final. Puede ser el parking o solo un cruce con la carretera: comprobar en la ficha.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 14:13"
+  },
+  {
+   "id": "B-IB-1667",
+   "nombre": "Barranco Tajo Colorao",
+   "ccaa": "Andalucía",
+   "parking": "superior",
+   "lat": 37.237653,
+   "lon": -3.71563,
+   "fuente": "OpenCanyon (CC BY-NC-SA 4.0): punto de tipo «Waypoint» de la ficha (sin decir que sea parking)",
+   "enlace": "https://www.opencanyon.org/es/canyon/cad1e472-2833-49e5-8d61-1c92180f1a4b",
+   "distancia_km": 0.11,
+   "via_osm_m": [
+    2,
+    "track"
+   ],
+   "motivo": "DEDUCIDO: punto sin tipo de OpenCanyon que cae a 2 m de una vía (track) de OSM, a 0.11 km del inicio y 0.28 km del final. Puede ser el parking o solo un cruce con la carretera: comprobar en la ficha.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 14:13"
+  },
+  {
+   "id": "B-IB-1670",
+   "nombre": "Barranco de Dílar",
+   "ccaa": "Andalucía",
+   "parking": "superior",
+   "lat": 37.067154,
+   "lon": -3.549072,
+   "fuente": "OpenCanyon (CC BY-NC-SA 4.0): punto de tipo «Desconocido» de la ficha (sin decir que sea parking)",
+   "enlace": "https://www.opencanyon.org/es/canyon/8d68915b-3a07-4720-93ae-30fa3ca467fd",
+   "distancia_km": 0.77,
+   "via_osm_m": [
+    7,
+    "track"
+   ],
+   "motivo": "DEDUCIDO: punto sin tipo de OpenCanyon que cae a 7 m de una vía (track) de OSM, a 0.77 km del inicio y 0.96 km del final. Puede ser el parking o solo un cruce con la carretera: comprobar en la ficha.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 14:13"
+  },
+  {
+   "id": "B-IB-1686",
+   "nombre": "Barranco de Aguadulce",
+   "ccaa": "Andalucía",
+   "parking": "superior",
+   "lat": 36.820041,
+   "lon": -2.56882,
+   "fuente": "OpenCanyon (CC BY-NC-SA 4.0): punto de tipo «Desconocido» de la ficha (sin decir que sea parking)",
+   "enlace": "https://www.opencanyon.org/es/canyon/05c29710-a9c0-4ef9-a7ad-cd1fec7628dd",
+   "distancia_km": 0.46,
+   "via_osm_m": [
+    9,
+    "residential"
+   ],
+   "motivo": "DEDUCIDO: punto sin tipo de OpenCanyon que cae a 9 m de una vía (residential) de OSM, a 0.46 km del inicio y 0.47 km del final. Puede ser el parking o solo un cruce con la carretera: comprobar en la ficha.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 14:13"
+  },
+  {
+   "id": "B-IB-1691",
+   "nombre": "Garganta Perdida",
+   "ccaa": "Extremadura",
+   "parking": "inferior",
+   "lat": 40.171707,
+   "lon": -6.001518,
+   "fuente": "OpenCanyon (CC BY-NC-SA 4.0): punto de tipo «Desconocido» de la ficha (sin decir que sea parking)",
+   "enlace": "https://www.opencanyon.org/es/canyon/e6cdf534-1c9d-423f-b916-52ecfce89819",
+   "distancia_km": 0.06,
+   "via_osm_m": [
+    2,
+    "residential"
+   ],
+   "motivo": "DEDUCIDO: punto sin tipo de OpenCanyon que cae a 2 m de una vía (residential) de OSM, a 0.08 km del inicio y 0.06 km del final. Puede ser el parking o solo un cruce con la carretera: comprobar en la ficha.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 14:13"
+  },
+  {
+   "id": "B-IB-1691",
+   "nombre": "Garganta Perdida",
+   "ccaa": "Extremadura",
+   "parking": "inferior",
+   "lat": 40.171016,
+   "lon": -6.000325,
+   "fuente": "OpenCanyon (CC BY-NC-SA 4.0): punto de tipo «Desconocido» de la ficha (sin decir que sea parking)",
+   "enlace": "https://www.opencanyon.org/es/canyon/e6cdf534-1c9d-423f-b916-52ecfce89819",
+   "distancia_km": 0.13,
+   "via_osm_m": [
+    4,
+    "track"
+   ],
+   "motivo": "DEDUCIDO: punto sin tipo de OpenCanyon que cae a 4 m de una vía (track) de OSM, a 0.18 km del inicio y 0.13 km del final. Puede ser el parking o solo un cruce con la carretera: comprobar en la ficha.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 14:13"
+  },
+  {
+   "id": "B-IB-1714",
+   "nombre": "Barranco de los Pisaderos",
+   "ccaa": "C. Valenciana",
+   "parking": "inferior",
+   "lat": 40.074575,
+   "lon": -0.421665,
+   "fuente": "OpenCanyon (CC BY-NC-SA 4.0): punto de tipo «Desconocido» de la ficha (sin decir que sea parking)",
+   "enlace": "https://www.opencanyon.org/es/canyon/9959c28c-d40d-403a-8b86-872e102590a7",
+   "distancia_km": 0.4,
+   "via_osm_m": [
+    0,
+    "track"
+   ],
+   "motivo": "DEDUCIDO: punto sin tipo de OpenCanyon que cae a 0 m de una vía (track) de OSM, a 1.04 km del inicio y 0.4 km del final. Puede ser el parking o solo un cruce con la carretera: comprobar en la ficha.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 14:13"
+  },
+  {
+   "id": "B-IB-1741",
+   "nombre": "Gargantilla del Topo",
+   "ccaa": "Castilla y León",
+   "parking": "inferior",
+   "lat": 40.310312,
+   "lon": -4.855283,
+   "fuente": "OpenCanyon (CC BY-NC-SA 4.0): punto de tipo «Desconocido» de la ficha (sin decir que sea parking)",
+   "enlace": "https://www.opencanyon.org/es/canyon/4dcfa668-b8a3-422a-80eb-9cec71899a43",
+   "distancia_km": 0.16,
+   "via_osm_m": [
+    0,
+    "track"
+   ],
+   "motivo": "DEDUCIDO: punto sin tipo de OpenCanyon que cae a 0 m de una vía (track) de OSM, a 1.57 km del inicio y 0.16 km del final. Puede ser el parking o solo un cruce con la carretera: comprobar en la ficha.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 14:13"
+  },
+  {
+   "id": "B-IB-1775",
+   "nombre": "Barranco de las Ánimas",
+   "ccaa": "Castilla-La Mancha",
+   "parking": "superior",
+   "lat": 38.51789,
+   "lon": -2.286107,
+   "fuente": "OpenCanyon (CC BY-NC-SA 4.0): punto de tipo «Desconocido» de la ficha (sin decir que sea parking)",
+   "enlace": "https://www.opencanyon.org/es/canyon/070b2d6b-5bdf-4cfa-beab-3d07afa3fe69",
+   "distancia_km": 0.23,
+   "via_osm_m": [
+    1,
+    "track"
+   ],
+   "motivo": "DEDUCIDO: punto sin tipo de OpenCanyon que cae a 1 m de una vía (track) de OSM, a 0.23 km del inicio y 0.23 km del final. Puede ser el parking o solo un cruce con la carretera: comprobar en la ficha.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 14:13"
+  },
+  {
+   "id": "B-IB-1775",
+   "nombre": "Barranco de las Ánimas",
+   "ccaa": "Castilla-La Mancha",
+   "parking": "superior",
+   "lat": 38.515164,
+   "lon": -2.291741,
+   "fuente": "OpenCanyon (CC BY-NC-SA 4.0): punto de tipo «Desconocido» de la ficha (sin decir que sea parking)",
+   "enlace": "https://www.opencanyon.org/es/canyon/070b2d6b-5bdf-4cfa-beab-3d07afa3fe69",
+   "distancia_km": 0.78,
+   "via_osm_m": [
+    2,
+    "track"
+   ],
+   "motivo": "DEDUCIDO: punto sin tipo de OpenCanyon que cae a 2 m de una vía (track) de OSM, a 0.78 km del inicio y 0.78 km del final. Puede ser el parking o solo un cruce con la carretera: comprobar en la ficha.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 14:13"
+  },
+  {
+   "id": "B-IB-1794",
+   "nombre": "Barranco de los Toneleros",
+   "ccaa": "Canarias",
+   "parking": "superior",
+   "lat": 28.539615,
+   "lon": -16.266432,
+   "fuente": "OpenCanyon (CC BY-NC-SA 4.0): punto de tipo «Desconocido» de la ficha (sin decir que sea parking)",
+   "enlace": "https://www.opencanyon.org/es/canyon/5092cdfe-a023-4418-88e1-9b5cac8ad85a",
+   "distancia_km": 0.06,
+   "via_osm_m": [
+    2,
+    "track"
+   ],
+   "motivo": "DEDUCIDO: punto sin tipo de OpenCanyon que cae a 2 m de una vía (track) de OSM, a 0.06 km del inicio y 0.51 km del final. Puede ser el parking o solo un cruce con la carretera: comprobar en la ficha.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 14:13"
+  },
+  {
+   "id": "B-IB-1794",
+   "nombre": "Barranco de los Toneleros",
+   "ccaa": "Canarias",
+   "parking": "superior",
+   "lat": 28.539776,
+   "lon": -16.266393,
+   "fuente": "OpenCanyon (CC BY-NC-SA 4.0): punto de tipo «Desconocido» de la ficha (sin decir que sea parking)",
+   "enlace": "https://www.opencanyon.org/es/canyon/5092cdfe-a023-4418-88e1-9b5cac8ad85a",
+   "distancia_km": 0.07,
+   "via_osm_m": [
+    7,
+    "track"
+   ],
+   "motivo": "DEDUCIDO: punto sin tipo de OpenCanyon que cae a 7 m de una vía (track) de OSM, a 0.07 km del inicio y 0.49 km del final. Puede ser el parking o solo un cruce con la carretera: comprobar en la ficha.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 14:13"
+  },
+  {
+   "id": "B-IB-1795",
+   "nombre": "Barranc del Pla dels Domenges",
+   "ccaa": "C. Valenciana",
+   "parking": "superior",
+   "lat": 40.627203,
+   "lon": 0.171742,
+   "fuente": "OpenCanyon (CC BY-NC-SA 4.0): punto de tipo «Desconocido» de la ficha (sin decir que sea parking)",
+   "enlace": "https://www.opencanyon.org/es/canyon/fc6e6460-ea92-4278-9df2-cae60bc30ace",
+   "distancia_km": 0.22,
+   "via_osm_m": [
+    0,
+    "track"
+   ],
+   "motivo": "DEDUCIDO: punto sin tipo de OpenCanyon que cae a 0 m de una vía (track) de OSM, a 0.22 km del inicio y 0.22 km del final. Puede ser el parking o solo un cruce con la carretera: comprobar en la ficha.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 14:13"
+  },
+  {
+   "id": "B-IB-1795",
+   "nombre": "Barranc del Pla dels Domenges",
+   "ccaa": "C. Valenciana",
+   "parking": "superior",
+   "lat": 40.631048,
+   "lon": 0.176783,
+   "fuente": "OpenCanyon (CC BY-NC-SA 4.0): punto de tipo «Desconocido» de la ficha (sin decir que sea parking)",
+   "enlace": "https://www.opencanyon.org/es/canyon/fc6e6460-ea92-4278-9df2-cae60bc30ace",
+   "distancia_km": 0.79,
+   "via_osm_m": [
+    4,
+    "track"
+   ],
+   "motivo": "DEDUCIDO: punto sin tipo de OpenCanyon que cae a 4 m de una vía (track) de OSM, a 0.79 km del inicio y 0.79 km del final. Puede ser el parking o solo un cruce con la carretera: comprobar en la ficha.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 14:13"
+  },
+  {
+   "id": "B-IB-1816",
+   "nombre": "Barranco de Lere",
+   "ccaa": "Canarias",
+   "parking": "superior",
+   "lat": 28.409412,
+   "lon": -16.412798,
+   "fuente": "OpenCanyon (CC BY-NC-SA 4.0): punto de tipo «Desconocido» de la ficha (sin decir que sea parking)",
+   "enlace": "https://www.opencanyon.org/es/canyon/bfbedf84-fe50-4351-8455-a5969b9ee373",
+   "distancia_km": 0.04,
+   "via_osm_m": [
+    5,
+    "track"
+   ],
+   "motivo": "DEDUCIDO: punto sin tipo de OpenCanyon que cae a 5 m de una vía (track) de OSM, a 0.04 km del inicio y 0.69 km del final. Puede ser el parking o solo un cruce con la carretera: comprobar en la ficha.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 14:13"
+  },
+  {
+   "id": "B-IB-1816",
+   "nombre": "Barranco de Lere",
+   "ccaa": "Canarias",
+   "parking": "superior",
+   "lat": 28.406293,
+   "lon": -16.417335,
+   "fuente": "OpenCanyon (CC BY-NC-SA 4.0): punto de tipo «Desconocido» de la ficha (sin decir que sea parking)",
+   "enlace": "https://www.opencanyon.org/es/canyon/bfbedf84-fe50-4351-8455-a5969b9ee373",
+   "distancia_km": 0.6,
+   "via_osm_m": [
+    0,
+    "track"
+   ],
+   "motivo": "DEDUCIDO: punto sin tipo de OpenCanyon que cae a 0 m de una vía (track) de OSM, a 0.6 km del inicio y 1.25 km del final. Puede ser el parking o solo un cruce con la carretera: comprobar en la ficha.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 14:13"
+  },
+  {
+   "id": "B-IB-1886",
+   "nombre": "Barranco el Altillo",
+   "ccaa": "Canarias",
+   "parking": "inferior",
+   "lat": 28.142929,
+   "lon": -15.561589,
+   "fuente": "OpenCanyon (CC BY-NC-SA 4.0): punto de tipo «Desconocido» de la ficha (sin decir que sea parking)",
+   "enlace": "https://www.opencanyon.org/es/canyon/9f7d2e98-1e41-4ea6-b777-80cc183bfcc1",
+   "distancia_km": 0.33,
+   "via_osm_m": [
+    1,
+    "track"
+   ],
+   "motivo": "DEDUCIDO: punto sin tipo de OpenCanyon que cae a 1 m de una vía (track) de OSM, a 0.34 km del inicio y 0.33 km del final. Puede ser el parking o solo un cruce con la carretera: comprobar en la ficha.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 14:13"
+  },
+  {
+   "id": "B-IB-1992",
+   "nombre": "Barranco Fte de Alcoy",
+   "ccaa": "C. Valenciana",
+   "parking": "inferior",
+   "lat": 39.186917,
+   "lon": -0.667207,
+   "fuente": "OpenCanyon (CC BY-NC-SA 4.0): punto de tipo «Desconocido» de la ficha (sin decir que sea parking)",
+   "enlace": "https://www.opencanyon.org/es/canyon/1831a73d-21a9-41c3-a972-1ebcdc2a16e2",
+   "distancia_km": 1.04,
+   "via_osm_m": [
+    6,
+    "track"
+   ],
+   "motivo": "DEDUCIDO: punto sin tipo de OpenCanyon que cae a 6 m de una vía (track) de OSM, a 1.05 km del inicio y 1.04 km del final. Puede ser el parking o solo un cruce con la carretera: comprobar en la ficha.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 14:13"
+  },
+  {
+   "id": "B-IB-1992",
+   "nombre": "Barranco Fte de Alcoy",
+   "ccaa": "C. Valenciana",
+   "parking": "inferior",
+   "lat": 39.18038,
+   "lon": -0.674858,
+   "fuente": "OpenCanyon (CC BY-NC-SA 4.0): punto de tipo «Desconocido» de la ficha (sin decir que sea parking)",
+   "enlace": "https://www.opencanyon.org/es/canyon/1831a73d-21a9-41c3-a972-1ebcdc2a16e2",
+   "distancia_km": 2.02,
+   "via_osm_m": [
+    1,
+    "track"
+   ],
+   "motivo": "DEDUCIDO: punto sin tipo de OpenCanyon que cae a 1 m de una vía (track) de OSM, a 2.03 km del inicio y 2.02 km del final. Puede ser el parking o solo un cruce con la carretera: comprobar en la ficha.",
+   "agente": "parkings 2 (barrancos sin combinación)",
+   "fecha": "2026-12-10 14:13"
   }
  ]
 }
