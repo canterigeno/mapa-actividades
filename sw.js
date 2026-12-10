@@ -1,4 +1,4 @@
-// Service worker — datos (chat CanterMaps jueves, 2026-12-10 21:00): caché datos-v214; escalada: My Maps #LetsGuide cruzado entero y enlaces/croquis de La Zona Sucia
+// Service worker — datos (chat CanterMaps jueves, 2026-12-10 20:20): caché datos-v214; escalada: My Maps #LetsGuide cruzado entero y enlaces/croquis de La Zona Sucia
 // Service worker — escalada integración (2026-12-10): caché datos-v212; escalada: bloque sin datos de escuela
 // Service worker — escalada integración (2026-12-10): caché datos-v211; CanterMaps v3.48: SHELL subido (en el commit anterior no cambió: duplicados de escalada)
 // Service worker — escalada integración (2026-12-10): caché datos-v210; CanterMaps v3.48: duplicados de escalada unidos (ocultos, reversibles)
