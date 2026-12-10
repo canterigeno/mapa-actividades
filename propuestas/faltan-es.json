@@ -1,5 +1,5 @@
 {
- "version": "faltan-es v4 (2026-12-10 13:36, deportista local es — CanterMaps jueves): + 80 zonas de escalada de zonasdeescalada.com que faltan (solo enlace) · antes: faltan-es v3 (2026-12-10 13:01, deportista local es — CanterMaps jueves): + filas con provincia o posición a revisar · antes: faltan-es v2 (2026-12-10 14:15, deportista local es — CanterMaps jueves): + regulación temporal de Aragón (FAM)",
+ "version": "faltan-es v5 (2026-12-10 13:38, deportista local es — CanterMaps jueves): + 5 áreas de pernocta registradas de la CV sin posición · antes: faltan-es v4 (2026-12-10 13:36, deportista local es — CanterMaps jueves): + 80 zonas de escalada de zonasdeescalada.com que faltan (solo enlace) · antes: faltan-es v3 (2026-12-10 13:01, deportista local es — CanterMaps jueves): + filas con provincia o posición a revisar · antes: faltan-es v2 (2026-12-10 14:15, deportista local es — CanterMaps jueves): + regulación temporal de Aragón (FAM)",
  "nota": "Sitios de Aragón, Comunitat Valenciana, Murcia, Andalucía y centro de España que faltan en CanterMaps o con dato a revisar, de fuentes con derechos o sin coordenadas reutilizables: SOLO nombre, actividad, municipio y enlace (nada copiado: ni textos, ni fotos, ni topos, ni coordenadas). Para revisión antes de añadir.",
  "regulacion_escalada_cv": {
   "fuente": "FEMECV (Federació d'Esports de Muntanya i Escalada de la Comunitat Valenciana) — fichas «Regulación» de zonas de escalada con la norma de la Generalitat que aplica (© FEMECV: aquí solo la restricción resumida con palabras propias como dato normativo y el enlace a la ficha). Leídas el 2026-12-10.",
@@ -1866,6 +1866,56 @@
     "actividad": "escalada",
     "lugar": "Salamanca · Castilla y León",
     "enlace": "https://www.zonasdeescalada.com/zona/venteadero-o-ventorro-de-pelayo-bejar/"
+   }
+  ]
+ },
+ "areas_pernocta_cv_sin_posicion": {
+  "fuente": "Registro de Turismo de la Comunitat Valenciana — áreas de pernocta de autocaravanas (dadesobertes.gva.es, CC BY 4.0). Sin coordenadas en la fuente y sin portal que CartoCiudad encuentre (dirección en polígono/parcela o camino): se dejan aquí con su dirección para ubicarlas a mano.",
+  "areas": [
+   {
+    "nombre": "Park Terra Natura",
+    "actividad": "pernocta (área de autocaravanas registrada)",
+    "municipio": "Benidorm",
+    "direccion": "C FOIA DEL VERDADER 1",
+    "registro": "CV-ARP000002-A",
+    "web": "http://camperareapark.terranatura.com",
+    "enlace": "https://dadesobertes.gva.es/es/dataset/tur-gestur-ap"
+   },
+   {
+    "nombre": "Rio Grande",
+    "actividad": "pernocta (área de autocaravanas registrada)",
+    "municipio": "Quesa",
+    "direccion": "PE CORBERA  POL 17 PARCELAS 23 Y 27 S/N",
+    "registro": "CV-ARP000002-V",
+    "web": "",
+    "enlace": "https://dadesobertes.gva.es/es/dataset/tur-gestur-ap"
+   },
+   {
+    "nombre": "Ohana Camper Tavernes",
+    "actividad": "pernocta (área de autocaravanas registrada)",
+    "municipio": "Tavernes de la Valldigna",
+    "direccion": "POLÍGONO 14, PARCELAS 1 y 120",
+    "registro": "CV-ARP000004-V",
+    "web": "",
+    "enlace": "https://dadesobertes.gva.es/es/dataset/tur-gestur-ap"
+   },
+   {
+    "nombre": "Sunbeach Campark",
+    "actividad": "pernocta (área de autocaravanas registrada)",
+    "municipio": "Finestrat",
+    "direccion": "C 9 D'Octubre 48",
+    "registro": "CV-ARP000005-A",
+    "web": "",
+    "enlace": "https://dadesobertes.gva.es/es/dataset/tur-gestur-ap"
+   },
+   {
+    "nombre": "Alfafara Camper Park",
+    "actividad": "pernocta (área de autocaravanas registrada)",
+    "municipio": "Alfafara",
+    "direccion": "CAMINO DE LA VIA, S/N",
+    "registro": "CV-ARP000014-A",
+    "web": "",
+    "enlace": "https://dadesobertes.gva.es/es/dataset/tur-gestur-ap"
    }
   ]
  }
