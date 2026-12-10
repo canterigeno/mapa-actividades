@@ -1,0 +1,29 @@
+{
+ "nota": "Sitios de Alpes franceses, Jura, Provenza y Macizo Central que faltan en CanterMaps pero solo aparecen en fuentes con derechos (sin coordenadas reutilizables): nombre, actividad, municipio y enlace, para revisión. Agente «deportista local fral», 2026-12-10.",
+ "sitios": [
+  {
+   "nombre": "La Gorge du Cé",
+   "actividad": "vía ferrata",
+   "municipio": "Mont-Saxonnex (Haute-Savoie)",
+   "enlace": "https://www.viaferrata-fr.net/via-ferrata-220-La-Gorge-du-C%E9-Mont-Saxonnex-Haute-Savoie.html",
+   "fuente": "viaferrata-fr.net",
+   "nota": "(AD ou D)"
+  },
+  {
+   "nombre": "Chaos de Montpellier-le-Vieux",
+   "actividad": "vía ferrata",
+   "municipio": "Montpellier-le-Vieux (Aveyron)",
+   "enlace": "https://www.viaferrata-fr.net/via-ferrata-158-Chaos-de-Montpellier-le-Vieux-Montpellier-le-Vieux-Aveyron.html",
+   "fuente": "viaferrata-fr.net",
+   "nota": "(2 parcours (PD et TD-))"
+  },
+  {
+   "nombre": "Mini via ferrata",
+   "actividad": "vía ferrata",
+   "municipio": "Saint-Jean-d\\'Aulps (Haute-Savoie)",
+   "enlace": "https://www.viaferrata-fr.net/via-ferrata-170-Mini-via-ferrata-Saint-Jean-d%27Aulps-Haute-Savoie.html",
+   "fuente": "viaferrata-fr.net",
+   "nota": "(Facile)"
+  }
+ ]
+}
