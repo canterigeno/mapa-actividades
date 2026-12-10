@@ -1,0 +1,106 @@
+{
+ "que": "Parkings APROXIMADOS o DEDUCIDOS de barrancos sin parking de Cataluña, Navarra, País Vasco y La Rioja. NO están en el mapa (regla v1.12: lo deducido no entra). Para que Rafael o un probador los confirme.",
+ "actualizado": "2026-12-10 13:52 (Madrid)",
+ "autor": "agente-parkings-cne (chat CanterMaps jueves)",
+ "items": [
+  {
+   "id": "B-IB-0426",
+   "nombre": "Barranco Rasa de Saltant Superior",
+   "ccaa": "Cataluña",
+   "tipo_punto_fuente": "parking_amont",
+   "lat": 42.196114,
+   "lon": 1.57333,
+   "fuente": "Descente-Canyon (CC BY-NC-SA)",
+   "enlace": "https://www.descente-canyon.com/canyoning/canyon/21246/Saltant.html",
+   "motivo": "La ficha de Descente-Canyon es «Saltant» entero; aquí es la «Rasa de Saltant Superior»: no está claro qué parking sirve a este tramo."
+  },
+  {
+   "id": "B-IB-0426",
+   "nombre": "Barranco Rasa de Saltant Superior",
+   "ccaa": "Cataluña",
+   "tipo_punto_fuente": "parking_aval",
+   "lat": 42.187782,
+   "lon": 1.580744,
+   "fuente": "Descente-Canyon (CC BY-NC-SA)",
+   "enlace": "https://www.descente-canyon.com/canyoning/canyon/21246/Saltant.html",
+   "motivo": "La ficha de Descente-Canyon es «Saltant» entero; aquí es la «Rasa de Saltant Superior»: no está claro qué parking sirve a este tramo."
+  },
+  {
+   "id": "B-IB-1455",
+   "nombre": "Barranco de la Colgada del Nervión",
+   "ccaa": "País Vasco",
+   "tipo_punto_fuente": "parking_amont",
+   "lat": 42.942558,
+   "lon": -3.001344,
+   "fuente": "Descente-Canyon (CC BY-NC-SA)",
+   "enlace": "https://www.descente-canyon.com/canyoning/canyon/23604/Nervion.html",
+   "motivo": "Ficha «Nervion» de Descente-Canyon (inicio a 218 m del punto); parkings a 1,9 y 3,4 km; no está claro que sea el mismo tramo que la «Colgada del Nervión»."
+  },
+  {
+   "id": "B-IB-1455",
+   "nombre": "Barranco de la Colgada del Nervión",
+   "ccaa": "País Vasco",
+   "tipo_punto_fuente": "parking",
+   "lat": 42.96788,
+   "lon": -2.987327,
+   "fuente": "Descente-Canyon (CC BY-NC-SA)",
+   "enlace": "https://www.descente-canyon.com/canyoning/canyon/23604/Nervion.html",
+   "motivo": "Ficha «Nervion» de Descente-Canyon (inicio a 218 m del punto); parkings a 1,9 y 3,4 km; no está claro que sea el mismo tramo que la «Colgada del Nervión»."
+  },
+  {
+   "id": "B-IB-1458",
+   "nombre": "Barranco del Mirador del Nervión",
+   "ccaa": "País Vasco",
+   "tipo_punto_fuente": "parking_amont",
+   "lat": 42.942558,
+   "lon": -3.001344,
+   "fuente": "Descente-Canyon (CC BY-NC-SA)",
+   "enlace": "https://www.descente-canyon.com/canyoning/canyon/23604/Nervion.html",
+   "motivo": "Ficha «Nervion» de Descente-Canyon (inicio a 130 m del punto); parkings a 1,7 y 3,1 km; no está claro que sea el mismo tramo que el «Mirador del Nervión»."
+  },
+  {
+   "id": "B-IB-1458",
+   "nombre": "Barranco del Mirador del Nervión",
+   "ccaa": "País Vasco",
+   "tipo_punto_fuente": "parking",
+   "lat": 42.96788,
+   "lon": -2.987327,
+   "fuente": "Descente-Canyon (CC BY-NC-SA)",
+   "enlace": "https://www.descente-canyon.com/canyoning/canyon/23604/Nervion.html",
+   "motivo": "Ficha «Nervion» de Descente-Canyon (inicio a 130 m del punto); parkings a 1,7 y 3,1 km; no está claro que sea el mismo tramo que el «Mirador del Nervión»."
+  },
+  {
+   "id": "B-OC-0299",
+   "nombre": "Diable (Lerida)",
+   "ccaa": "Cataluña",
+   "tipo_punto_fuente": "parking_amont",
+   "lat": 42.358578,
+   "lon": 0.937111,
+   "fuente": "Descente-Canyon (CC BY-NC-SA)",
+   "enlace": "https://www.descente-canyon.com/canyoning/canyon/24110/Llenguadera-y-del-Diable.html",
+   "motivo": "Ficha «Llenguadera y del Diable» (inicio a 3,4 km del punto de OpenCanyon): puede ser otro tramo o un barranco combinado."
+  },
+  {
+   "id": "B-OC-0299",
+   "nombre": "Diable (Lerida)",
+   "ccaa": "Cataluña",
+   "tipo_punto_fuente": "parking_aval",
+   "lat": 42.334995,
+   "lon": 0.948014,
+   "fuente": "Descente-Canyon (CC BY-NC-SA)",
+   "enlace": "https://www.descente-canyon.com/canyoning/canyon/24110/Llenguadera-y-del-Diable.html",
+   "motivo": "Ficha «Llenguadera y del Diable» (inicio a 3,4 km del punto de OpenCanyon): puede ser otro tramo o un barranco combinado."
+  },
+  {
+   "id": "B-IB-1271",
+   "nombre": "Barranc de Riqüerna Superior",
+   "ccaa": "Cataluña",
+   "tipo_punto_fuente": "parking",
+   "lat": 42.473934,
+   "lon": 0.992323,
+   "fuente": "Descente-Canyon (CC BY-NC-SA)",
+   "enlace": "https://www.descente-canyon.com/canyoning/canyon/23694/Riquerna.html",
+   "motivo": "La ficha enlazada «Riqüerna superior» (23998) no tiene puntos; estos son de la ficha «Riqüerna» (tramo inferior, a 2,3–3,3 km): no sirven para el superior sin comprobar."
+  }
+ ]
+}
