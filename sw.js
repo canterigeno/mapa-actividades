@@ -1,4 +1,4 @@
-// Service worker — CanterMaps v3.34 (2026-12-10 12:05, agente-deportista invierno; cachés cm-app-v253/datos-v103; ficha de rutas de invierno con fuente y licencia por punto; 72 raquetas de Data ES en invierno.json; 15 itinerarios de esquí nuevos de Camptocamp en su capa).
+// Service worker — CanterMaps v3.34 (2026-12-10 11:33, agente-deportista invierno; cachés cm-app-v253/datos-v103; ficha de rutas de invierno con fuente y licencia por punto; 72 raquetas de Data ES en invierno.json; 15 itinerarios de esquí nuevos de Camptocamp en su capa).
 // Service worker — datos (agente-deportista, 2026-12-10 11:32): caché datos-v102; cuevas del NGBE (IGN)
 // Service worker — CanterMaps v3.33 (cachés cm-app-v252/datos-v101; «¿Fuiste?» con «ⓘ Más información» por sitio —qué es, zona, fecha de «Cómo llegar», coordenadas, fuente, «Ver en el mapa»— y «ⓘ» de qué significa cada pregunta).
 // Service worker — CanterMaps v3.32 (cachés cm-app-v251/datos-v101; comentarios de usuarios en la ficha con «Denunciar»; panel /admin con «Comentarios para revisar»; requiere servidor v5.3).

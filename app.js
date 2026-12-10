@@ -1,4 +1,4 @@
-// CanterMaps v3.34 (2026-12-10 12:05, agente-deportista invierno: la ficha de las RUTAS DE INVIERNO dice la fuente y licencia de cada punto —OpenStreetMap, Data ES o Camptocamp— con su enlace; + 72 itinerarios de raquetas del censo oficial Data ES de Francia; + 15 itinerarios de esquí de montaña nuevos de Camptocamp en su capa).
+// CanterMaps v3.34 (2026-12-10 11:33, agente-deportista invierno: la ficha de las RUTAS DE INVIERNO dice la fuente y licencia de cada punto —OpenStreetMap, Data ES o Camptocamp— con su enlace; + 72 itinerarios de raquetas del censo oficial Data ES de Francia; + 15 itinerarios de esquí de montaña nuevos de Camptocamp en su capa).
 // CanterMaps v3.33 (2026-12-10, Rafael 11:25: el «¿Fuiste?» también se arma al pasar a < 300 m con la ubicación ya encendida, al copiar
 // coordenadas o compartir la ficha, al abrir la ficha en 2 o más días y con «📍 Estuve aquí» —abre ya sus preguntas—; cada sitio guarda y enseña su motivo.
 // Rafael 11:15 y 11:20: «¿Fuiste?» con «ⓘ Más información» en cada sitio —qué es, zona, cuándo pulsaste «Cómo llegar», coordenadas,
