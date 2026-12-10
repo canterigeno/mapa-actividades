@@ -1,0 +1,1096 @@
+{
+ "version": "parkings-combinacion v1 (2026-12-10 14:36, chat CanterMaps jueves)",
+ "nota": "Barrancos de España CON combinación de coches a los que les falta el parking superior (P↑) o el inferior (P↓). Descente-Canyon y OpenCanyon ya están volcados enteros en la tabla y no tienen más parkings para ellos; los oficiales y las webs de barranquistas consultadas tampoco publican la posición (o prohíben a Claude en su robots.txt: docuwiki de Infobarrancos, Ropewiki; Wikiloc tiene bloqueo Cloudflare). Los puntos de aquí son APROXIMADOS, derivados del inicio/final del barranco a la carretera, pista o aparcamiento de OpenStreetMap más cercano: NO entran en el mapa como parking (decisión de Rafael en la v1.12). Solo para que Rafael los revise.",
+ "faltan": [
+  {
+   "id": "B-DC-0022",
+   "nombre": "Hospital",
+   "comunidad": "Aragón",
+   "provincia": "Huesca",
+   "combinacion": "sí (4.0 km)",
+   "falta": "P↑",
+   "enlaces": "https://www.descente-canyon.com/canyoning/canyon/21920/Hospital.html ; https://www.opencanyon.org/es/canyon/58bd2aef-6893-4cf0-91e6-e04a1f6388a7 ; http://ropewiki.com/Hospital",
+   "propuestas": [
+    {
+     "parking": "P↑ superior",
+     "aproximado": true,
+     "lat": 42.76533,
+     "lon": -0.767096,
+     "nota": "APROXIMADO (derivado, NO publicado como parking por ninguna fuente): punto de carretera/pista de OpenStreetMap más cercano (highway=track), a 111 m del inicio del barranco en Descente-Canyon (https://www.descente-canyon.com/canyoning/canyon-carte/21920/carte.html).",
+     "osm": "https://www.openstreetmap.org/way/58772216",
+     "distancia_al_punto_del_mapa_m": 111
+    }
+   ]
+  },
+  {
+   "id": "B-DC-0035",
+   "nombre": "Pecotanas",
+   "comunidad": "Aragón",
+   "provincia": "Huesca",
+   "combinacion": "sí (20.0 km)",
+   "falta": "P↓",
+   "enlaces": "https://www.descente-canyon.com/canyoning/canyon/21951/Pecotanas.html",
+   "propuestas": [
+    {
+     "parking": "P↓ inferior",
+     "aproximado": true,
+     "lat": 42.519073,
+     "lon": 0.242467,
+     "nota": "APROXIMADO (derivado, NO publicado como parking por ninguna fuente): punto de carretera/pista de OpenStreetMap más cercano (highway=track), a 796 m del final del barranco en Descente-Canyon (https://www.descente-canyon.com/canyoning/canyon-carte/21951/carte.html).",
+     "osm": "https://www.openstreetmap.org/way/374100428",
+     "distancia_al_punto_del_mapa_m": 1722
+    }
+   ]
+  },
+  {
+   "id": "B-DC-0038",
+   "nombre": "Puerto",
+   "comunidad": "Aragón",
+   "provincia": "Huesca",
+   "combinacion": "sí (2.5 km)",
+   "falta": "P↑",
+   "enlaces": "https://www.descente-canyon.com/canyoning/canyon/21574/Puerto.html ; https://www.opencanyon.org/es/canyon/f12159ea-2de2-4e91-aa68-abcd6545f454",
+   "propuestas": [
+    {
+     "parking": "P↑ superior",
+     "aproximado": true,
+     "lat": null,
+     "lon": null,
+     "nota": "Sin carretera, pista ni aparcamiento en OpenStreetMap a menos de 1,5 km del inicio del barranco en Descente-Canyon (https://www.descente-canyon.com/canyoning/canyon-carte/21574/carte.html)"
+    }
+   ]
+  },
+  {
+   "id": "B-IB-0051",
+   "nombre": "Barranco del Furco",
+   "comunidad": "Aragón",
+   "provincia": "Huesca",
+   "combinacion": "sí (2.0 km)",
+   "falta": "P↑",
+   "enlaces": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:huesca:furco ; https://www.opencanyon.org/es/canyon/10f19f78-32a3-460e-b4c9-e92d0af15436 ; http://ropewiki.com/Furco",
+   "propuestas": [
+    {
+     "parking": "P↑ superior",
+     "aproximado": true,
+     "lat": 42.598112,
+     "lon": -0.117377,
+     "nota": "APROXIMADO (derivado, NO publicado como parking por ninguna fuente): aparcamiento de OpenStreetMap (amenity=parking) más cercano, a 481 m del inicio del barranco en Descente-Canyon (https://www.descente-canyon.com/canyoning/canyon-carte/21051/carte.html).",
+     "osm": "https://www.openstreetmap.org/node/12331542424",
+     "distancia_al_punto_del_mapa_m": 595,
+     "descartado": "cae a 12 m del P↓ que ya tiene: no sirve como segundo parking"
+    }
+   ]
+  },
+  {
+   "id": "B-IB-0064",
+   "nombre": "Garganta de Mirabal",
+   "comunidad": "Aragón",
+   "provincia": "Huesca",
+   "combinacion": "sí (7.0 km)",
+   "falta": "P↓",
+   "enlaces": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:huesca:mirabal ; https://www.opencanyon.org/es/canyon/a96ee32e-4949-40d5-8db0-73e7a3b17bf4 ; https://www.descente-canyon.com/canyoning/canyon/2961/",
+   "propuestas": [
+    {
+     "parking": "P↓ inferior",
+     "aproximado": true,
+     "lat": 42.54451,
+     "lon": 0.159619,
+     "nota": "APROXIMADO (derivado, NO publicado como parking por ninguna fuente): aparcamiento de OpenStreetMap (amenity=parking) más cercano, a 788 m del final del barranco en Descente-Canyon (https://www.descente-canyon.com/canyoning/canyon-carte/2961/carte.html).",
+     "osm": "https://www.openstreetmap.org/node/12072905243",
+     "distancia_al_punto_del_mapa_m": 490
+    }
+   ]
+  },
+  {
+   "id": "B-IB-0071",
+   "nombre": "Barranco de Liri o de las Doce Cascadas",
+   "comunidad": "Aragón",
+   "provincia": "Huesca",
+   "combinacion": "sí (4.2 km)",
+   "falta": "P↓ distinto (P↑ y P↓ a menos de 300 m: es el mismo parking)",
+   "enlaces": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:huesca:doce_cascadas_liri",
+   "propuestas": [
+    {
+     "parking": "P↓ inferior",
+     "aproximado": true,
+     "lat": 42.527074,
+     "lon": 0.496658,
+     "nota": "APROXIMADO (derivado, NO publicado como parking por ninguna fuente): punto de carretera/pista de OpenStreetMap más cercano (highway=track), a 127 m del final del barranco en Descente-Canyon (https://www.descente-canyon.com/canyoning/canyon-carte/2769/carte.html).",
+     "osm": "https://www.openstreetmap.org/way/228460623",
+     "distancia_al_punto_del_mapa_m": 289
+    }
+   ]
+  },
+  {
+   "id": "B-IB-0850",
+   "nombre": "Barranco de la Garona",
+   "comunidad": "Aragón",
+   "provincia": "Zaragoza",
+   "combinacion": "sí (8.0 km)",
+   "falta": "P↑ y P↓",
+   "enlaces": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:zaragoza:garona ; https://www.opencanyon.org/es/canyon/127620ee-a439-40de-8477-39ba4628668b ; https://www.descente-canyon.com/canyoning/canyon/21818/Garona.html",
+   "propuestas": [
+    {
+     "parking": "P↑ superior",
+     "aproximado": true,
+     "lat": 42.664159,
+     "lon": -1.038954,
+     "nota": "APROXIMADO (derivado, NO publicado como parking por ninguna fuente): punto de carretera/pista de OpenStreetMap más cercano (highway=track), a 34 m del inicio del barranco en Descente-Canyon (https://www.descente-canyon.com/canyoning/canyon-carte/21818/carte.html).",
+     "osm": "https://www.openstreetmap.org/way/107738270",
+     "distancia_al_punto_del_mapa_m": 1401
+    },
+    {
+     "parking": "P↓ inferior",
+     "aproximado": true,
+     "lat": 42.655948,
+     "lon": -1.016048,
+     "nota": "APROXIMADO (derivado, NO publicado como parking por ninguna fuente): punto de carretera/pista de OpenStreetMap más cercano (highway=primary), a 9 m del final del barranco en OpenCanyon (https://www.opencanyon.org/es/canyon/127620ee-a439-40de-8477-39ba4628668b).",
+     "osm": "https://www.openstreetmap.org/way/1336607978",
+     "distancia_al_punto_del_mapa_m": 689
+    }
+   ]
+  },
+  {
+   "id": "B-IB-0878",
+   "nombre": "Barranco Loma de Güerga",
+   "comunidad": "Aragón",
+   "provincia": "Huesca",
+   "combinacion": "sí (8.0 km)",
+   "falta": "P↑ y P↓",
+   "enlaces": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:huesca:loma_guega; https://www.opencanyon.org/es/canyon/90d05a43-7f17-46d2-b6c0-94a1dc7a34a7 ; https://instalacionesdeportivasdearagon.es/instalacion/512 ; https://www.descente-canyon.com/canyoning/canyon/21041/Loma-de-Guega.html",
+   "propuestas": [
+    {
+     "parking": "P↑ superior",
+     "aproximado": true,
+     "lat": 42.202379,
+     "lon": -0.067195,
+     "nota": "APROXIMADO (derivado, NO publicado como parking por ninguna fuente): punto de carretera/pista de OpenStreetMap más cercano (highway=track), a 629 m del inicio del barranco en Descente-Canyon (https://www.descente-canyon.com/canyoning/canyon-carte/21041/carte.html).",
+     "osm": "https://www.openstreetmap.org/way/129972588",
+     "distancia_al_punto_del_mapa_m": 865
+    },
+    {
+     "parking": "P↓ inferior",
+     "aproximado": true,
+     "lat": 42.198642,
+     "lon": -0.082014,
+     "nota": "APROXIMADO (derivado, NO publicado como parking por ninguna fuente): punto de carretera/pista de OpenStreetMap más cercano (highway=track), a 500 m del final del barranco en Descente-Canyon (https://www.descente-canyon.com/canyoning/canyon-carte/21041/carte.html).",
+     "osm": "https://www.openstreetmap.org/way/129972588",
+     "distancia_al_punto_del_mapa_m": 758
+    }
+   ]
+  },
+  {
+   "id": "B-IB-0879",
+   "nombre": "Barranco San Juan",
+   "comunidad": "Aragón",
+   "provincia": "Huesca",
+   "combinacion": "sí (13.0 km)",
+   "falta": "P↓",
+   "enlaces": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:huesca:san_juan ; https://www.opencanyon.org/es/canyon/bafc477d-b7a7-4090-b4c5-b1869512090b ; https://instalacionesdeportivasdearagon.es/instalacion/511 ; https://www.descente-canyon.com/canyoning/canyon/21344/",
+   "propuestas": [
+    {
+     "parking": "P↓ inferior",
+     "aproximado": true,
+     "lat": 42.208115,
+     "lon": -0.091195,
+     "nota": "APROXIMADO (derivado, NO publicado como parking por ninguna fuente): punto de carretera/pista de OpenStreetMap más cercano (highway=track), a 623 m del final del barranco en Descente-Canyon (https://www.descente-canyon.com/canyoning/canyon-carte/21344/carte.html).",
+     "osm": "https://www.openstreetmap.org/way/129715889",
+     "distancia_al_punto_del_mapa_m": 1491
+    }
+   ]
+  },
+  {
+   "id": "B-IB-0889",
+   "nombre": "Barranco Estrecho",
+   "comunidad": "Aragón",
+   "provincia": "Huesca",
+   "combinacion": "sí (16.0 km)",
+   "falta": "P↑",
+   "enlaces": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:huesca:estrecho ; https://www.opencanyon.org/es/canyon/60e77fc4-7cf5-4a69-9ad9-5a7dac518f2a",
+   "propuestas": [
+    {
+     "parking": "P↑ superior",
+     "aproximado": true,
+     "lat": 42.245149,
+     "lon": -0.052706,
+     "nota": "APROXIMADO (derivado, NO publicado como parking por ninguna fuente): punto de carretera/pista de OpenStreetMap más cercano (highway=track), a 560 m del inicio del barranco en Descente-Canyon (https://www.descente-canyon.com/canyoning/canyon-carte/2807/carte.html).",
+     "osm": "https://www.openstreetmap.org/way/131532529",
+     "distancia_al_punto_del_mapa_m": 975
+    }
+   ]
+  },
+  {
+   "id": "B-IB-1394",
+   "nombre": "Barranco de la Bañera",
+   "comunidad": "Aragón",
+   "provincia": "Huesca",
+   "combinacion": "sí (3.0 km)",
+   "falta": "P↑",
+   "enlaces": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:huesca:banera ; https://www.opencanyon.org/es/canyon/9496584e-65af-45c7-9ff5-6bc8c4c1d6aa",
+   "propuestas": [
+    {
+     "parking": "P↑ superior",
+     "aproximado": true,
+     "lat": 42.43666,
+     "lon": 0.039571,
+     "nota": "APROXIMADO (derivado, NO publicado como parking por ninguna fuente): punto de carretera/pista de OpenStreetMap más cercano (highway=secondary), a 92 m del inicio del barranco en Descente-Canyon (https://www.descente-canyon.com/canyoning/canyon-carte/21783/carte.html).",
+     "osm": "https://www.openstreetmap.org/way/488233462",
+     "distancia_al_punto_del_mapa_m": 467
+    }
+   ]
+  },
+  {
+   "id": "B-OC-0009",
+   "nombre": "Estrechos de Balces",
+   "comunidad": "Aragón",
+   "provincia": "Huesca",
+   "combinacion": "sí (16.0 km)",
+   "falta": "P↓",
+   "enlaces": "https://www.opencanyon.org/es/canyon/a59c35d4-e96b-4f0b-9a06-31054a59e546 ; https://www.descente-canyon.com/canyoning/canyon/2807/",
+   "propuestas": [
+    {
+     "parking": "P↓ inferior",
+     "aproximado": true,
+     "lat": 42.235777,
+     "lon": -0.062475,
+     "nota": "APROXIMADO (derivado, NO publicado como parking por ninguna fuente): punto de carretera/pista de OpenStreetMap más cercano (highway=track), a 823 m del final del barranco en Descente-Canyon (https://www.descente-canyon.com/canyoning/canyon-carte/2807/carte.html).",
+     "osm": "https://www.openstreetmap.org/way/127773813",
+     "distancia_al_punto_del_mapa_m": 823
+    }
+   ]
+  },
+  {
+   "id": "B-OC-0030",
+   "nombre": "Loma de Guega",
+   "comunidad": "Aragón",
+   "provincia": "Huesca",
+   "combinacion": "sí (8.0 km)",
+   "falta": "P↓",
+   "enlaces": "https://www.opencanyon.org/es/canyon/f5cc0b84-c9c7-403e-96b3-4d3ab14c9ddb ; https://www.descente-canyon.com/canyoning/canyon/21041/",
+   "propuestas": [
+    {
+     "parking": "P↓ inferior",
+     "aproximado": true,
+     "lat": 42.198642,
+     "lon": -0.082014,
+     "nota": "APROXIMADO (derivado, NO publicado como parking por ninguna fuente): punto de carretera/pista de OpenStreetMap más cercano (highway=track), a 500 m del final del barranco en Descente-Canyon (https://www.descente-canyon.com/canyoning/canyon-carte/21041/carte.html).",
+     "osm": "https://www.openstreetmap.org/way/129972588",
+     "distancia_al_punto_del_mapa_m": 1087
+    }
+   ]
+  },
+  {
+   "id": "B-IB-0198",
+   "nombre": "Foz o Cañón del Vibolí",
+   "comunidad": "Asturias",
+   "provincia": "Asturias",
+   "combinacion": "sí (3.0 km)",
+   "falta": "P↑ y P↓",
+   "enlaces": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:asturias:viboli ; https://www.opencanyon.org/es/canyon/fb61121e-2fa9-497a-aba4-5e71801b41de ; https://www.descente-canyon.com/canyoning/canyon/21534/Viboli.html",
+   "propuestas": [
+    {
+     "parking": "P↑ superior",
+     "aproximado": true,
+     "lat": 43.182635,
+     "lon": -5.106128,
+     "nota": "APROXIMADO (derivado, NO publicado como parking por ninguna fuente): aparcamiento de OpenStreetMap (amenity=parking) más cercano, a 633 m del inicio del barranco en Descente-Canyon (https://www.descente-canyon.com/canyoning/canyon-carte/21534/carte.html).",
+     "osm": "https://www.openstreetmap.org/way/702195151",
+     "distancia_al_punto_del_mapa_m": 1584
+    },
+    {
+     "parking": "P↓ inferior",
+     "aproximado": true,
+     "lat": 43.18784,
+     "lon": -5.078041,
+     "nota": "APROXIMADO (derivado, NO publicado como parking por ninguna fuente): aparcamiento de OpenStreetMap (amenity=parking) más cercano, a 160 m del final del barranco en Descente-Canyon (https://www.descente-canyon.com/canyoning/canyon-carte/21534/carte.html).",
+     "osm": "https://www.openstreetmap.org/way/702281687",
+     "distancia_al_punto_del_mapa_m": 871
+    }
+   ]
+  },
+  {
+   "id": "B-IB-0240",
+   "nombre": "Barranco de Centenario o Zucaina",
+   "comunidad": "C. Valenciana",
+   "provincia": "Castelló/Castellón",
+   "combinacion": "sí (según OpenCanyon: parking de salida distinto)",
+   "falta": "P↑",
+   "enlaces": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:castellon:centenario ; https://www.opencanyon.org/es/canyon/942772ce-9c6c-4586-8f7f-3003af671cf1",
+   "propuestas": [
+    {
+     "parking": "P↑ superior",
+     "aproximado": true,
+     "lat": 40.135034,
+     "lon": -0.401667,
+     "nota": "APROXIMADO (derivado, NO publicado como parking por ninguna fuente): aparcamiento de OpenStreetMap (amenity=parking) más cercano, a 501 m del inicio del barranco en OpenCanyon (https://www.opencanyon.org/es/canyon/942772ce-9c6c-4586-8f7f-3003af671cf1).",
+     "osm": "https://www.openstreetmap.org/node/13681533713",
+     "distancia_al_punto_del_mapa_m": 501,
+     "descartado": "cae a 6 m del P↓ que ya tiene: no sirve como segundo parking"
+    }
+   ]
+  },
+  {
+   "id": "B-IB-0334",
+   "nombre": "Barranco de Otonel",
+   "comunidad": "C. Valenciana",
+   "provincia": "València/Valencia",
+   "combinacion": "sí (3.1 km)",
+   "falta": "P↑ y P↓",
+   "enlaces": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:valencia:otonel ; https://www.opencanyon.org/es/canyon/cc5ded1c-afe2-40b9-9c86-f3d057284dc9 ; https://www.descente-canyon.com/canyoning/canyon/21273/Otonel.html",
+   "propuestas": [
+    {
+     "parking": "P↑ superior",
+     "aproximado": true,
+     "lat": 39.267691,
+     "lon": -0.826671,
+     "nota": "APROXIMADO (derivado, NO publicado como parking por ninguna fuente): aparcamiento de OpenStreetMap (amenity=parking) más cercano, a 558 m del inicio del barranco en OpenCanyon (https://www.opencanyon.org/es/canyon/cc5ded1c-afe2-40b9-9c86-f3d057284dc9).",
+     "osm": "https://www.openstreetmap.org/node/11500804379",
+     "distancia_al_punto_del_mapa_m": 558
+    },
+    {
+     "parking": "P↓ inferior",
+     "aproximado": true,
+     "lat": null,
+     "lon": null,
+     "nota": "Ni Descente-Canyon ni OpenCanyon marcan el final del barranco: no se puede derivar. Que lo marque quien lo conozca."
+    }
+   ]
+  },
+  {
+   "id": "B-IB-0403",
+   "nombre": "Barranco Mela o Abdet",
+   "comunidad": "C. Valenciana",
+   "provincia": "Alacant/Alicante",
+   "combinacion": "sí (0.7 km)",
+   "falta": "P↑ y P↓",
+   "enlaces": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:alicante:mela_o_abdet ; https://www.opencanyon.org/es/canyon/a84056e3-10e4-40ec-8765-fd19508a4248 ; https://www.descente-canyon.com/canyoning/canyon/21265/Mela.html",
+   "propuestas": [
+    {
+     "parking": "P↑ superior",
+     "aproximado": true,
+     "lat": 38.694605,
+     "lon": -0.257058,
+     "nota": "APROXIMADO (derivado, NO publicado como parking por ninguna fuente): aparcamiento de OpenStreetMap (amenity=parking) más cercano, a 900 m del inicio del barranco en OpenCanyon (https://www.opencanyon.org/es/canyon/a84056e3-10e4-40ec-8765-fd19508a4248).",
+     "osm": "https://www.openstreetmap.org/way/235690157",
+     "distancia_al_punto_del_mapa_m": 695
+    },
+    {
+     "parking": "P↓ inferior",
+     "aproximado": true,
+     "lat": null,
+     "lon": null,
+     "nota": "Ni Descente-Canyon ni OpenCanyon marcan el final del barranco: no se puede derivar. Que lo marque quien lo conozca."
+    }
+   ]
+  },
+  {
+   "id": "B-IB-0997",
+   "nombre": "Barranco de Carcalín",
+   "comunidad": "C. Valenciana",
+   "provincia": "València/Valencia",
+   "combinacion": "sí (según OpenCanyon: parking de salida distinto)",
+   "falta": "P↓ distinto (P↑ y P↓ a menos de 300 m: es el mismo parking)",
+   "enlaces": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:valencia:carcalin ; https://www.opencanyon.org/es/canyon/7fc91f4a-159d-4554-b9f9-c0f72d6e5262 ; https://www.descente-canyon.com/canyoning/canyon/21279/Carcalin.html",
+   "propuestas": [
+    {
+     "parking": "P↓ inferior",
+     "aproximado": true,
+     "lat": null,
+     "lon": null,
+     "nota": "Ni Descente-Canyon ni OpenCanyon marcan el final del barranco: no se puede derivar. Que lo marque quien lo conozca."
+    }
+   ]
+  },
+  {
+   "id": "B-IB-1074",
+   "nombre": "Barranc del Sord o del Sant",
+   "comunidad": "C. Valenciana",
+   "provincia": "Alacant/Alicante",
+   "combinacion": "sí (1.5 km)",
+   "falta": "P↑ y P↓",
+   "enlaces": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:alicante:sord ; https://www.descente-canyon.com/canyoning/canyon/21264/Sant.html",
+   "propuestas": [
+    {
+     "parking": "P↑ superior",
+     "aproximado": true,
+     "lat": null,
+     "lon": null,
+     "nota": "Ni Descente-Canyon ni OpenCanyon marcan el inicio del barranco: no se puede derivar. Que lo marque quien lo conozca."
+    },
+    {
+     "parking": "P↓ inferior",
+     "aproximado": true,
+     "lat": null,
+     "lon": null,
+     "nota": "Ni Descente-Canyon ni OpenCanyon marcan el final del barranco: no se puede derivar. Que lo marque quien lo conozca."
+    }
+   ]
+  },
+  {
+   "id": "B-IB-1081",
+   "nombre": "Barranc del Pas Tancat y Torrent de Garx",
+   "comunidad": "C. Valenciana",
+   "provincia": "Alacant/Alicante",
+   "combinacion": "sí (2.2 km)",
+   "falta": "P↑ y P↓",
+   "enlaces": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:alicante:pas_tancat ; https://www.opencanyon.org/es/canyon/a569bb79-69b8-4f87-879c-77cd1dd5fe90 ; https://www.descente-canyon.com/canyoning/canyon/21262/Pas-Tancat.html",
+   "propuestas": [
+    {
+     "parking": "P↑ superior",
+     "aproximado": true,
+     "lat": 38.694067,
+     "lon": -0.127958,
+     "nota": "APROXIMADO (derivado, NO publicado como parking por ninguna fuente): aparcamiento de OpenStreetMap (amenity=parking) más cercano, a 668 m del inicio del barranco en OpenCanyon (https://www.opencanyon.org/es/canyon/a569bb79-69b8-4f87-879c-77cd1dd5fe90).",
+     "osm": "https://www.openstreetmap.org/node/2196247973",
+     "distancia_al_punto_del_mapa_m": 668
+    },
+    {
+     "parking": "P↓ inferior",
+     "aproximado": true,
+     "lat": null,
+     "lon": null,
+     "nota": "Ni Descente-Canyon ni OpenCanyon marcan el final del barranco: no se puede derivar. Que lo marque quien lo conozca."
+    }
+   ]
+  },
+  {
+   "id": "B-IB-1704",
+   "nombre": "Barranco de los Poleos",
+   "comunidad": "Canarias",
+   "provincia": "Santa Cruz de Tenerife",
+   "combinacion": "sí (23.0 km)",
+   "falta": "P↑",
+   "enlaces": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:canarias:poleos",
+   "propuestas": [
+    {
+     "parking": "P↑ superior",
+     "aproximado": true,
+     "lat": null,
+     "lon": null,
+     "nota": "Ni Descente-Canyon ni OpenCanyon marcan el inicio del barranco: no se puede derivar. Que lo marque quien lo conozca."
+    }
+   ]
+  },
+  {
+   "id": "B-OC-0114",
+   "nombre": "Poleo",
+   "comunidad": "Canarias",
+   "provincia": "Santa Cruz de Tenerife",
+   "combinacion": "sí (23.0 km)",
+   "falta": "P↑",
+   "enlaces": "https://www.opencanyon.org/es/canyon/24406993-b8b8-415d-9c02-70fc236e67cf ; https://www.descente-canyon.com/canyoning/canyon/22192/Poleo.html",
+   "propuestas": [
+    {
+     "parking": "P↑ superior",
+     "aproximado": true,
+     "lat": 28.347643,
+     "lon": -16.912283,
+     "nota": "APROXIMADO (derivado, NO publicado como parking por ninguna fuente): punto de carretera/pista de OpenStreetMap más cercano (highway=track), a 433 m del inicio del barranco en OpenCanyon (https://www.opencanyon.org/es/canyon/24406993-b8b8-415d-9c02-70fc236e67cf).",
+     "osm": "https://www.openstreetmap.org/way/164016090",
+     "distancia_al_punto_del_mapa_m": 433
+    }
+   ]
+  },
+  {
+   "id": "B-IB-0010",
+   "nombre": "Hoz del Jucar",
+   "comunidad": "Castilla-La Mancha",
+   "provincia": "Cuenca",
+   "combinacion": "sí (11.5 km)",
+   "falta": "P↓ distinto (P↑ y P↓ a menos de 300 m: es el mismo parking)",
+   "enlaces": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:cuenca:hoz_del_jucar ; https://www.opencanyon.org/es/canyon/e2dd1f25-0ee0-4ef0-bee9-71eb622c7c7b ; https://www.opencanyon.org/es/canyon/7acf2dea-fada-4138-be9b-8ce67abd28c7",
+   "propuestas": [
+    {
+     "parking": "P↓ inferior",
+     "aproximado": true,
+     "lat": 40.236864,
+     "lon": -2.071359,
+     "nota": "APROXIMADO (derivado, NO publicado como parking por ninguna fuente): aparcamiento de OpenStreetMap (amenity=parking) más cercano, a 569 m del final del barranco en Descente-Canyon (https://www.descente-canyon.com/canyoning/canyon-carte/21667/carte.html).",
+     "osm": "https://www.openstreetmap.org/way/178875677",
+     "distancia_al_punto_del_mapa_m": 924,
+     "descartado": "cae a 148 m del P↑ que ya tiene: no sirve como segundo parking"
+    }
+   ]
+  },
+  {
+   "id": "B-DC-0020",
+   "nombre": "Gorga",
+   "comunidad": "Cataluña",
+   "provincia": "Girona",
+   "combinacion": "sí (2.0 km)",
+   "falta": "P↓",
+   "enlaces": "https://www.descente-canyon.com/canyoning/canyon/24097/Gorga.html ; https://www.opencanyon.org/es/canyon/315ab460-ba01-4ad5-ad61-9a0271fd9968",
+   "propuestas": [
+    {
+     "parking": "P↓ inferior",
+     "aproximado": true,
+     "lat": 42.302354,
+     "lon": 3.228881,
+     "nota": "APROXIMADO (derivado, NO publicado como parking por ninguna fuente): punto de carretera/pista de OpenStreetMap más cercano (highway=tertiary), a 105 m del final del barranco en Descente-Canyon (https://www.descente-canyon.com/canyoning/canyon-carte/24097/carte.html).",
+     "osm": "https://www.openstreetmap.org/way/221887023",
+     "distancia_al_punto_del_mapa_m": 127,
+     "descartado": "cae a 151 m del P↑ que ya tiene: no sirve como segundo parking"
+    }
+   ]
+  },
+  {
+   "id": "B-IB-0061",
+   "nombre": "Viu de Llevata",
+   "comunidad": "Cataluña",
+   "provincia": "Lleida",
+   "combinacion": "sí (2.0 km)",
+   "falta": "P↓",
+   "enlaces": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:lleida:viu_de_llevata ; https://www.opencanyon.org/es/canyon/228de39d-1a4b-49ca-a6aa-be805a747bf8",
+   "propuestas": [
+    {
+     "parking": "P↓ inferior",
+     "aproximado": true,
+     "lat": 42.373559,
+     "lon": 0.803693,
+     "nota": "APROXIMADO (derivado, NO publicado como parking por ninguna fuente): aparcamiento de OpenStreetMap (amenity=parking) más cercano, a 533 m del final del barranco en Descente-Canyon (https://www.descente-canyon.com/canyoning/canyon-carte/2754/carte.html).",
+     "osm": "https://www.openstreetmap.org/way/428134925",
+     "distancia_al_punto_del_mapa_m": 1127
+    }
+   ]
+  },
+  {
+   "id": "B-IB-0542",
+   "nombre": "Barranc del Toll",
+   "comunidad": "Cataluña",
+   "provincia": "Girona",
+   "combinacion": "sí (28.0 km)",
+   "falta": "P↑ y P↓",
+   "enlaces": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:girona:toll ; https://www.opencanyon.org/es/canyon/9b1fc280-87c7-42c6-986b-5e6d1eed150b ; https://www.descente-canyon.com/canyoning/canyon/24035/Toll.html",
+   "propuestas": [
+    {
+     "parking": "P↑ superior",
+     "aproximado": true,
+     "lat": 42.324145,
+     "lon": 2.565315,
+     "nota": "APROXIMADO (derivado, NO publicado como parking por ninguna fuente): punto de carretera/pista de OpenStreetMap más cercano (highway=track), a 1435 m del inicio del barranco en Descente-Canyon (https://www.descente-canyon.com/canyoning/canyon-carte/24035/carte.html).",
+     "osm": "https://www.openstreetmap.org/way/240709245",
+     "distancia_al_punto_del_mapa_m": 1352
+    },
+    {
+     "parking": "P↓ inferior",
+     "aproximado": true,
+     "lat": 42.300531,
+     "lon": 2.540284,
+     "nota": "APROXIMADO (derivado, NO publicado como parking por ninguna fuente): punto de carretera/pista de OpenStreetMap más cercano (highway=track), a 154 m del final del barranco en Descente-Canyon (https://www.descente-canyon.com/canyoning/canyon-carte/24035/carte.html).",
+     "osm": "https://www.openstreetmap.org/way/204138102",
+     "distancia_al_punto_del_mapa_m": 2069
+    }
+   ]
+  },
+  {
+   "id": "B-IB-0561",
+   "nombre": "Torrent de Monars / les Valls",
+   "comunidad": "Cataluña",
+   "provincia": "Girona",
+   "combinacion": "sí (10.0 km)",
+   "falta": "P↑ y P↓",
+   "enlaces": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:girona:monars ; https://www.opencanyon.org/es/canyon/104d3468-adf0-479e-b663-cf6a009113be; https://www.opencanyon.org/es/canyon/bae20d63-0761-4c49-a8c6-350467ba18da ; https://www.descente-canyon.com/canyoning/canyon/24034/Valls.html",
+   "propuestas": [
+    {
+     "parking": "P↑ superior",
+     "aproximado": true,
+     "lat": null,
+     "lon": null,
+     "nota": "Sin carretera, pista ni aparcamiento en OpenStreetMap a menos de 1,5 km del inicio del barranco en Descente-Canyon (https://www.descente-canyon.com/canyoning/canyon-carte/24034/carte.html)"
+    },
+    {
+     "parking": "P↓ inferior",
+     "aproximado": true,
+     "lat": 42.298847,
+     "lon": 2.528631,
+     "nota": "APROXIMADO (derivado, NO publicado como parking por ninguna fuente): punto de carretera/pista de OpenStreetMap más cercano (highway=track), a 690 m del final del barranco en Descente-Canyon (https://www.descente-canyon.com/canyoning/canyon-carte/24034/carte.html).",
+     "osm": "https://www.openstreetmap.org/way/492253986",
+     "distancia_al_punto_del_mapa_m": 2687
+    }
+   ]
+  },
+  {
+   "id": "B-IB-0567",
+   "nombre": "Barranc d Erta o Massivert",
+   "comunidad": "Cataluña",
+   "provincia": "Lleida",
+   "combinacion": "sí (7.0 km)",
+   "falta": "P↑ y P↓",
+   "enlaces": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:lleida:erta ; https://www.opencanyon.org/es/canyon/063466a2-03a6-488f-8a49-5649b1ba1872 ; https://www.descente-canyon.com/canyoning/canyon/23958/Erta.html",
+   "propuestas": [
+    {
+     "parking": "P↑ superior",
+     "aproximado": true,
+     "lat": null,
+     "lon": null,
+     "nota": "Sin carretera, pista ni aparcamiento en OpenStreetMap a menos de 1,5 km del inicio del barranco en OpenCanyon (https://www.opencanyon.org/es/canyon/063466a2-03a6-488f-8a49-5649b1ba1872)"
+    },
+    {
+     "parking": "P↓ inferior",
+     "aproximado": true,
+     "lat": null,
+     "lon": null,
+     "nota": "Ni Descente-Canyon ni OpenCanyon marcan el final del barranco: no se puede derivar. Que lo marque quien lo conozca."
+    }
+   ]
+  },
+  {
+   "id": "B-IB-0588",
+   "nombre": "Barranco Rasa de Coll del Port",
+   "comunidad": "Cataluña",
+   "provincia": "Lleida",
+   "combinacion": "sí (2.6 km)",
+   "falta": "P↓ distinto (P↑ y P↓ a menos de 300 m: es el mismo parking)",
+   "enlaces": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:lleida:rasa_de_coll_del_port ; https://www.opencanyon.org/es/canyon/d848f704-deae-4997-acf2-89b5d28b5241",
+   "propuestas": [
+    {
+     "parking": "P↓ inferior",
+     "aproximado": true,
+     "lat": 42.187451,
+     "lon": 1.580675,
+     "nota": "APROXIMADO (derivado, NO publicado como parking por ninguna fuente): aparcamiento de OpenStreetMap (amenity=parking) más cercano, a 680 m del final del barranco en Descente-Canyon (https://www.descente-canyon.com/canyoning/canyon-carte/21245/carte.html).",
+     "osm": "https://www.openstreetmap.org/way/1372042051",
+     "distancia_al_punto_del_mapa_m": 731
+    }
+   ]
+  },
+  {
+   "id": "B-IB-0601",
+   "nombre": "Barranc de Sant Pere de Rúbies",
+   "comunidad": "Cataluña",
+   "provincia": "Lleida",
+   "combinacion": "sí (25.0 km)",
+   "falta": "P↑",
+   "enlaces": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:lleida:santpererubies ; https://www.opencanyon.org/es/canyon/8f2162e4-def0-44e8-9796-2a7530245cc7",
+   "propuestas": [
+    {
+     "parking": "P↑ superior",
+     "aproximado": true,
+     "lat": 41.992843,
+     "lon": 0.919119,
+     "nota": "APROXIMADO (derivado, NO publicado como parking por ninguna fuente): aparcamiento de OpenStreetMap (amenity=parking) más cercano, a 5 m del inicio del barranco en OpenCanyon (https://www.opencanyon.org/es/canyon/8f2162e4-def0-44e8-9796-2a7530245cc7).",
+     "osm": "https://www.openstreetmap.org/way/503222048",
+     "distancia_al_punto_del_mapa_m": 2241,
+     "descartado": "cae a 3 m del P↓ que ya tiene: no sirve como segundo parking"
+    }
+   ]
+  },
+  {
+   "id": "B-IB-1354",
+   "nombre": "Canal d Orió",
+   "comunidad": "Cataluña",
+   "provincia": "Tarragona",
+   "combinacion": "sí (según OpenCanyon: parking de salida distinto)",
+   "falta": "P↑",
+   "enlaces": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:tarragona:canal_orio ; https://www.opencanyon.org/es/canyon/9ada7d0e-e00a-437c-9f96-7902e59fe086",
+   "propuestas": [
+    {
+     "parking": "P↑ superior",
+     "aproximado": true,
+     "lat": 40.769512,
+     "lon": 0.336411,
+     "nota": "APROXIMADO (derivado, NO publicado como parking por ninguna fuente): punto de carretera/pista de OpenStreetMap más cercano (highway=track), a 227 m del inicio del barranco en OpenCanyon (https://www.opencanyon.org/es/canyon/9ada7d0e-e00a-437c-9f96-7902e59fe086).",
+     "osm": "https://www.openstreetmap.org/way/282161627",
+     "distancia_al_punto_del_mapa_m": 1123
+    }
+   ]
+  },
+  {
+   "id": "B-OC-0253",
+   "nombre": "Portella (Montserrat)",
+   "comunidad": "Cataluña",
+   "provincia": "Barcelona",
+   "combinacion": "sí (5.7 km)",
+   "falta": "P↓",
+   "enlaces": "https://www.opencanyon.org/es/canyon/87a5c62e-d040-4885-8e1f-779cae05577a ; https://www.descente-canyon.com/canyoning/canyon/24005/",
+   "propuestas": [
+    {
+     "parking": "P↓ inferior",
+     "aproximado": true,
+     "lat": null,
+     "lon": null,
+     "nota": "Ni Descente-Canyon ni OpenCanyon marcan el final del barranco: no se puede derivar. Que lo marque quien lo conozca."
+    }
+   ]
+  },
+  {
+   "id": "B-IB-0351",
+   "nombre": "Barranco del río Fecha",
+   "comunidad": "Galicia",
+   "provincia": "Ourense",
+   "combinacion": "sí (6.7 km)",
+   "falta": "P↓ distinto (P↑ y P↓ a menos de 300 m: es el mismo parking)",
+   "enlaces": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:ourense:fecha ; https://www.opencanyon.org/es/canyon/3f8c5758-2632-4dc4-a0cb-0ed959c598c3 ; https://patrimonionatural.xunta.gal/sites/default/files/parques/DECRETO_24_2022_modificacion_PORN_e_publicacion_PRUX_BL-SX_cas.pdf",
+   "propuestas": [
+    {
+     "parking": "P↓ inferior",
+     "aproximado": true,
+     "lat": 41.847136,
+     "lon": -8.111177,
+     "nota": "APROXIMADO (derivado, NO publicado como parking por ninguna fuente): punto de carretera/pista de OpenStreetMap más cercano (highway=track), a 40 m del final del barranco en Descente-Canyon (https://www.descente-canyon.com/canyoning/canyon-carte/21558/carte.html).",
+     "osm": "https://www.openstreetmap.org/way/395195105",
+     "distancia_al_punto_del_mapa_m": 289
+    }
+   ]
+  },
+  {
+   "id": "B-IB-2005",
+   "nombre": "Barranco de Binifaldó",
+   "comunidad": "Illes Balears",
+   "provincia": "Illes Balears",
+   "combinacion": "sí (4.0 km)",
+   "falta": "P↑ y P↓",
+   "enlaces": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:mallorca:binifaldo ; https://www.opencanyon.org/es/canyon/8221c2a3-8d1b-4d86-ab9d-bd20fd49bdbb ; https://www.descente-canyon.com/canyoning/canyon/22649/Binifaldo.html",
+   "propuestas": [
+    {
+     "parking": "P↑ superior",
+     "aproximado": true,
+     "lat": 39.839031,
+     "lon": 2.896577,
+     "nota": "APROXIMADO (derivado, NO publicado como parking por ninguna fuente): aparcamiento de OpenStreetMap (amenity=parking) más cercano, a 887 m del inicio del barranco en OpenCanyon (https://www.opencanyon.org/es/canyon/8221c2a3-8d1b-4d86-ab9d-bd20fd49bdbb).",
+     "osm": "https://www.openstreetmap.org/node/13640957577",
+     "distancia_al_punto_del_mapa_m": 1001
+    },
+    {
+     "parking": "P↓ inferior",
+     "aproximado": true,
+     "lat": null,
+     "lon": null,
+     "nota": "Ni Descente-Canyon ni OpenCanyon marcan el final del barranco: no se puede derivar. Que lo marque quien lo conozca."
+    }
+   ]
+  },
+  {
+   "id": "B-IB-2006",
+   "nombre": "Torrent de L Assarell",
+   "comunidad": "Illes Balears",
+   "provincia": "Illes Balears",
+   "combinacion": "sí (según OpenCanyon: parking de salida distinto)",
+   "falta": "P↑",
+   "enlaces": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:mallorca:assarell ; https://www.opencanyon.org/es/canyon/a66481d9-4997-43af-8544-b6aed690546b",
+   "propuestas": [
+    {
+     "parking": "P↑ superior",
+     "aproximado": true,
+     "lat": 39.847714,
+     "lon": 2.979087,
+     "nota": "APROXIMADO (derivado, NO publicado como parking por ninguna fuente): punto de carretera/pista de OpenStreetMap más cercano (highway=track), a 5 m del inicio del barranco en OpenCanyon (https://www.opencanyon.org/es/canyon/a66481d9-4997-43af-8544-b6aed690546b).",
+     "osm": "https://www.openstreetmap.org/way/280716720",
+     "distancia_al_punto_del_mapa_m": 694
+    }
+   ]
+  },
+  {
+   "id": "B-IB-0319",
+   "nombre": "Barranco de Jordan y Arrako",
+   "comunidad": "Navarra",
+   "provincia": "Navarra",
+   "combinacion": "sí (4.5 km)",
+   "falta": "P↓",
+   "enlaces": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:navarra:jordan_y_arrako ; https://www.opencanyon.org/es/canyon/76c21b43-afa7-487a-b0bc-cc02bde231f9 ; https://www.descente-canyon.com/canyoning/canyon/23571/Jordan-y-Arrako.html",
+   "propuestas": [
+    {
+     "parking": "P↓ inferior",
+     "aproximado": true,
+     "lat": null,
+     "lon": null,
+     "nota": "Ni Descente-Canyon ni OpenCanyon marcan el final del barranco: no se puede derivar. Que lo marque quien lo conozca."
+    }
+   ]
+  },
+  {
+   "id": "B-IB-0398",
+   "nombre": "Barranco de Licebar",
+   "comunidad": "Navarra",
+   "provincia": "Navarra",
+   "combinacion": "sí (11.0 km)",
+   "falta": "P↓",
+   "enlaces": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:navarra:licebar ; https://www.opencanyon.org/es/canyon/6f95b458-c44a-4084-a383-7295c0e5344f",
+   "propuestas": [
+    {
+     "parking": "P↓ inferior",
+     "aproximado": true,
+     "lat": 42.837669,
+     "lon": -1.880097,
+     "nota": "APROXIMADO (derivado, NO publicado como parking por ninguna fuente): aparcamiento de OpenStreetMap (amenity=parking) más cercano, a 540 m del final del barranco en Descente-Canyon (https://www.descente-canyon.com/canyoning/canyon-carte/2956/carte.html).",
+     "osm": "https://www.openstreetmap.org/node/4781476027",
+     "distancia_al_punto_del_mapa_m": 707
+    }
+   ]
+  }
+ ],
+ "posible_combinacion_sin_confirmar": [
+  {
+   "id": "B-IB-0212",
+   "nombre": "Barranco de la Ermita Bodijar",
+   "comunidad": "Andalucía",
+   "distancia_P↑_P↓_m": 799,
+   "navette_Descente-Canyon": "??",
+   "origen_P↑": "Descente-Canyon (puesto por usuarios) · https://www.descente-canyon.com/canyoning/canyon/23095/Ermita-de-Bodijar.html",
+   "origen_P↓": "Descente-Canyon (puesto por usuarios) · https://www.descente-canyon.com/canyoning/canyon/23095/Ermita-de-Bodijar.html",
+   "nota": "Tiene P↑ y P↓ publicados por la fuente a más de 300 m, pero la fuente no dice si hace falta combinación de coches («??» o sin dato): no se marca; revisar."
+  },
+  {
+   "id": "B-IB-1629",
+   "nombre": "Barranco del Grajo",
+   "comunidad": "Andalucía",
+   "distancia_P↑_P↓_m": 1483,
+   "navette_Descente-Canyon": "??",
+   "origen_P↑": "Descente-Canyon (puesto por usuarios) · https://www.descente-canyon.com/canyoning/canyon/23515/Grajo.html",
+   "origen_P↓": "Descente-Canyon (puesto por usuarios) · https://www.descente-canyon.com/canyoning/canyon/23515/Grajo.html",
+   "nota": "Tiene P↑ y P↓ publicados por la fuente a más de 300 m, pero la fuente no dice si hace falta combinación de coches («??» o sin dato): no se marca; revisar."
+  },
+  {
+   "id": "B-IB-0490",
+   "nombre": "Gargantas de Valiri o rio Baliera",
+   "comunidad": "Aragón",
+   "distancia_P↑_P↓_m": 1853,
+   "navette_Descente-Canyon": "??",
+   "origen_P↑": "Descente-Canyon (puesto por usuarios) · https://www.descente-canyon.com/canyoning/canyon/22077/Valiri.html",
+   "origen_P↓": "Descente-Canyon (puesto por usuarios) · https://www.descente-canyon.com/canyoning/canyon/22077/Valiri.html",
+   "nota": "Tiene P↑ y P↓ publicados por la fuente a más de 300 m, pero la fuente no dice si hace falta combinación de coches («??» o sin dato): no se marca; revisar."
+  },
+  {
+   "id": "B-IB-0779",
+   "nombre": "Barranco de Trigás",
+   "comunidad": "Aragón",
+   "distancia_P↑_P↓_m": 2730,
+   "navette_Descente-Canyon": "??",
+   "origen_P↑": "Descente-Canyon (puesto por usuarios) · https://www.descente-canyon.com/canyoning/canyon/22589/Trigas.html",
+   "origen_P↓": "Descente-Canyon (puesto por usuarios) · https://www.descente-canyon.com/canyoning/canyon/22589/Trigas.html",
+   "nota": "Tiene P↑ y P↓ publicados por la fuente a más de 300 m, pero la fuente no dice si hace falta combinación de coches («??» o sin dato): no se marca; revisar."
+  },
+  {
+   "id": "B-IB-0794",
+   "nombre": "Barranco Sante u Omprio inf",
+   "comunidad": "Aragón",
+   "distancia_P↑_P↓_m": 834,
+   "navette_Descente-Canyon": "??",
+   "origen_P↑": "Descente-Canyon (puesto por usuarios) · https://www.descente-canyon.com/canyoning/canyon/22930/Omprio-inferieur.html",
+   "origen_P↓": "Descente-Canyon (puesto por usuarios) · https://www.descente-canyon.com/canyoning/canyon/22930/Omprio-inferieur.html",
+   "nota": "Tiene P↑ y P↓ publicados por la fuente a más de 300 m, pero la fuente no dice si hace falta combinación de coches («??» o sin dato): no se marca; revisar."
+  },
+  {
+   "id": "B-DC-0005",
+   "nombre": "Cantacuc",
+   "comunidad": "C. Valenciana",
+   "distancia_P↑_P↓_m": 798,
+   "navette_Descente-Canyon": "??",
+   "origen_P↑": "Descente-Canyon (puesto por usuarios) · https://www.descente-canyon.com/canyoning/canyon/22981/Cantacuc.html",
+   "origen_P↓": "Descente-Canyon (puesto por usuarios) · https://www.descente-canyon.com/canyoning/canyon/22981/Cantacuc.html",
+   "nota": "Tiene P↑ y P↓ publicados por la fuente a más de 300 m, pero la fuente no dice si hace falta combinación de coches («??» o sin dato): no se marca; revisar."
+  },
+  {
+   "id": "B-IB-1065",
+   "nombre": "Barranco de Relleu",
+   "comunidad": "C. Valenciana",
+   "distancia_P↑_P↓_m": 2079,
+   "navette_Descente-Canyon": "??",
+   "origen_P↑": "Descente-Canyon (puesto por usuarios) · https://www.descente-canyon.com/canyoning/canyon/23016/Relleu.html",
+   "origen_P↓": "Descente-Canyon (puesto por usuarios) · https://www.descente-canyon.com/canyoning/canyon/23016/Relleu.html",
+   "nota": "Tiene P↑ y P↓ publicados por la fuente a más de 300 m, pero la fuente no dice si hace falta combinación de coches («??» o sin dato): no se marca; revisar."
+  },
+  {
+   "id": "B-IB-1073",
+   "nombre": "Barranco de Cova Pinar",
+   "comunidad": "C. Valenciana",
+   "distancia_P↑_P↓_m": 893,
+   "navette_Descente-Canyon": "??",
+   "origen_P↑": "Descente-Canyon (puesto por usuarios) · https://www.descente-canyon.com/canyoning/canyon/22995/Del-Pinar.html",
+   "origen_P↓": "Descente-Canyon (puesto por usuarios) · https://www.descente-canyon.com/canyoning/canyon/22995/Del-Pinar.html",
+   "nota": "Tiene P↑ y P↓ publicados por la fuente a más de 300 m, pero la fuente no dice si hace falta combinación de coches («??» o sin dato): no se marca; revisar."
+  },
+  {
+   "id": "B-IB-1075",
+   "nombre": "Barranco Fanalic",
+   "comunidad": "C. Valenciana",
+   "distancia_P↑_P↓_m": 920,
+   "navette_Descente-Canyon": "??",
+   "origen_P↑": "Descente-Canyon (puesto por usuarios) · https://www.descente-canyon.com/canyoning/canyon/23003/Fanali.html",
+   "origen_P↓": "Descente-Canyon (puesto por usuarios) · https://www.descente-canyon.com/canyoning/canyon/23003/Fanali.html",
+   "nota": "Tiene P↑ y P↓ publicados por la fuente a más de 300 m, pero la fuente no dice si hace falta combinación de coches («??» o sin dato): no se marca; revisar."
+  },
+  {
+   "id": "B-DC-0033",
+   "nombre": "Niñas",
+   "comunidad": "Canarias",
+   "distancia_P↑_P↓_m": 2005,
+   "navette_Descente-Canyon": "??",
+   "origen_P↑": "Descente-Canyon (puesto por usuarios) · https://www.descente-canyon.com/canyoning/canyon/22163/Ninas.html",
+   "origen_P↓": "Descente-Canyon (puesto por usuarios) · https://www.descente-canyon.com/canyoning/canyon/22163/Ninas.html",
+   "nota": "Tiene P↑ y P↓ publicados por la fuente a más de 300 m, pero la fuente no dice si hace falta combinación de coches («??» o sin dato): no se marca; revisar."
+  },
+  {
+   "id": "B-DC-0053",
+   "nombre": "Vica",
+   "comunidad": "Canarias",
+   "distancia_P↑_P↓_m": 1189,
+   "navette_Descente-Canyon": "??",
+   "origen_P↑": "Descente-Canyon (puesto por usuarios) · https://www.descente-canyon.com/canyoning/canyon/22285/Vica.html",
+   "origen_P↓": "Descente-Canyon (puesto por usuarios) · https://www.descente-canyon.com/canyoning/canyon/22285/Vica.html",
+   "nota": "Tiene P↑ y P↓ publicados por la fuente a más de 300 m, pero la fuente no dice si hace falta combinación de coches («??» o sin dato): no se marca; revisar."
+  },
+  {
+   "id": "B-IB-1652",
+   "nombre": "Cañón de Arure",
+   "comunidad": "Canarias",
+   "distancia_P↑_P↓_m": 2885,
+   "navette_Descente-Canyon": "??",
+   "origen_P↑": "Descente-Canyon (puesto por usuarios) · https://www.descente-canyon.com/canyoning/canyon/22286/Arure.html",
+   "origen_P↓": "Descente-Canyon (puesto por usuarios) · https://www.descente-canyon.com/canyoning/canyon/22286/Arure.html",
+   "nota": "Tiene P↑ y P↓ publicados por la fuente a más de 300 m, pero la fuente no dice si hace falta combinación de coches («??» o sin dato): no se marca; revisar."
+  },
+  {
+   "id": "B-IB-1663",
+   "nombre": "Barranco Garañones",
+   "comunidad": "Canarias",
+   "distancia_P↑_P↓_m": 827,
+   "navette_Descente-Canyon": "??",
+   "origen_P↑": "Descente-Canyon (parking de arriba (amont) marcado en su mapa; CC BY-NC-SA) · https://www.descente-canyon.com/canyoning/canyon/23409/Garanones-Gomera.html",
+   "origen_P↓": "Descente-Canyon (parking de abajo (aval) marcado en su mapa; CC BY-NC-SA) · https://www.descente-canyon.com/canyoning/canyon/23409/Garanones-Gomera.html",
+   "nota": "Tiene P↑ y P↓ publicados por la fuente a más de 300 m, pero la fuente no dice si hace falta combinación de coches («??» o sin dato): no se marca; revisar."
+  },
+  {
+   "id": "B-IB-1668",
+   "nombre": "Barranco de Erque",
+   "comunidad": "Canarias",
+   "distancia_P↑_P↓_m": 1164,
+   "navette_Descente-Canyon": "??",
+   "origen_P↑": "Descente-Canyon (parking de arriba (amont) marcado en su mapa; CC BY-NC-SA) · https://www.descente-canyon.com/canyoning/canyon/23416/Erque.html",
+   "origen_P↓": "Descente-Canyon (parking de abajo (aval) marcado en su mapa; CC BY-NC-SA) · https://www.descente-canyon.com/canyoning/canyon/23416/Erque.html",
+   "nota": "Tiene P↑ y P↓ publicados por la fuente a más de 300 m, pero la fuente no dice si hace falta combinación de coches («??» o sin dato): no se marca; revisar."
+  },
+  {
+   "id": "B-IB-1669",
+   "nombre": "Barranco del Agua",
+   "comunidad": "Canarias",
+   "distancia_P↑_P↓_m": 1765,
+   "navette_Descente-Canyon": "??",
+   "origen_P↑": "Descente-Canyon (puesto por usuarios) · https://www.descente-canyon.com/canyoning/canyon/22288/Agua.html",
+   "origen_P↓": "Descente-Canyon (puesto por usuarios) · https://www.descente-canyon.com/canyoning/canyon/22288/Agua.html",
+   "nota": "Tiene P↑ y P↓ publicados por la fuente a más de 300 m, pero la fuente no dice si hace falta combinación de coches («??» o sin dato): no se marca; revisar."
+  },
+  {
+   "id": "B-IB-1671",
+   "nombre": "Barranco de Igualero",
+   "comunidad": "Canarias",
+   "distancia_P↑_P↓_m": 1380,
+   "navette_Descente-Canyon": "??",
+   "origen_P↑": "Descente-Canyon (parking de arriba (amont) marcado en su mapa; CC BY-NC-SA) · https://www.descente-canyon.com/canyoning/canyon/23410/Igualero.html",
+   "origen_P↓": "Descente-Canyon (parking de abajo (aval) marcado en su mapa; CC BY-NC-SA) · https://www.descente-canyon.com/canyoning/canyon/23410/Igualero.html",
+   "nota": "Tiene P↑ y P↓ publicados por la fuente a más de 300 m, pero la fuente no dice si hace falta combinación de coches («??» o sin dato): no se marca; revisar."
+  },
+  {
+   "id": "B-IB-1677",
+   "nombre": "Barranco de Lepe",
+   "comunidad": "Canarias",
+   "distancia_P↑_P↓_m": 872,
+   "navette_Descente-Canyon": "??",
+   "origen_P↑": "Descente-Canyon (parking de arriba (amont) marcado en su mapa; CC BY-NC-SA) · https://www.descente-canyon.com/canyoning/canyon/23411/Lepe.html",
+   "origen_P↓": "Descente-Canyon (parking de abajo (aval) marcado en su mapa; CC BY-NC-SA) · https://www.descente-canyon.com/canyoning/canyon/23411/Lepe.html",
+   "nota": "Tiene P↑ y P↓ publicados por la fuente a más de 300 m, pero la fuente no dice si hace falta combinación de coches («??» o sin dato): no se marca; revisar."
+  },
+  {
+   "id": "B-IB-1684",
+   "nombre": "Barranco de Liria",
+   "comunidad": "Canarias",
+   "distancia_P↑_P↓_m": 2722,
+   "navette_Descente-Canyon": "??",
+   "origen_P↑": "Descente-Canyon (parking de arriba (amont) marcado en su mapa; CC BY-NC-SA) · https://www.descente-canyon.com/canyoning/canyon/23412/Liria.html",
+   "origen_P↓": "Descente-Canyon (parking de abajo (aval) marcado en su mapa; CC BY-NC-SA) · https://www.descente-canyon.com/canyoning/canyon/23412/Liria.html",
+   "nota": "Tiene P↑ y P↓ publicados por la fuente a más de 300 m, pero la fuente no dice si hace falta combinación de coches («??» o sin dato): no se marca; revisar."
+  },
+  {
+   "id": "B-IB-1724",
+   "nombre": "Barranco de La Torre",
+   "comunidad": "Canarias",
+   "distancia_P↑_P↓_m": 1693,
+   "navette_Descente-Canyon": "??",
+   "origen_P↑": "Descente-Canyon (puesto por usuarios) · https://www.descente-canyon.com/canyoning/canyon/22540/Torre.html",
+   "origen_P↓": "Descente-Canyon (puesto por usuarios) · https://www.descente-canyon.com/canyoning/canyon/22540/Torre.html",
+   "nota": "Tiene P↑ y P↓ publicados por la fuente a más de 300 m, pero la fuente no dice si hace falta combinación de coches («??» o sin dato): no se marca; revisar."
+  },
+  {
+   "id": "B-IB-0583",
+   "nombre": "Barranco de Aveller",
+   "comunidad": "Cataluña",
+   "distancia_P↑_P↓_m": 3348,
+   "navette_Descente-Canyon": "??",
+   "origen_P↑": "Descente-Canyon (puesto por usuarios) · https://www.descente-canyon.com/canyoning/canyon/21579/Aveller.html",
+   "origen_P↓": "Descente-Canyon (puesto por usuarios) · https://www.descente-canyon.com/canyoning/canyon/21579/Aveller.html",
+   "nota": "Tiene P↑ y P↓ publicados por la fuente a más de 300 m, pero la fuente no dice si hace falta combinación de coches («??» o sin dato): no se marca; revisar."
+  },
+  {
+   "id": "B-IB-0340",
+   "nombre": "Barranco del río Xallas",
+   "comunidad": "Galicia",
+   "distancia_P↑_P↓_m": 1420,
+   "navette_Descente-Canyon": "??",
+   "origen_P↑": "Descente-Canyon (puesto por usuarios) · https://www.descente-canyon.com/canyoning/canyon/21645/Xallas.html",
+   "origen_P↓": "Descente-Canyon (puesto por usuarios) · https://www.descente-canyon.com/canyoning/canyon/21645/Xallas.html",
+   "nota": "Tiene P↑ y P↓ publicados por la fuente a más de 300 m, pero la fuente no dice si hace falta combinación de coches («??» o sin dato): no se marca; revisar."
+  },
+  {
+   "id": "B-IB-1130",
+   "nombre": "Barranco Olimpo Vertical del Xallas",
+   "comunidad": "Galicia",
+   "distancia_P↑_P↓_m": 1420,
+   "navette_Descente-Canyon": "??",
+   "origen_P↑": "Descente-Canyon (parking de arriba (amont) marcado en su mapa; CC BY-NC-SA) · https://www.descente-canyon.com/canyoning/canyon/21645/Xallas.html",
+   "origen_P↓": "Descente-Canyon (parking de abajo (aval) marcado en su mapa; CC BY-NC-SA) · https://www.descente-canyon.com/canyoning/canyon/21645/Xallas.html",
+   "nota": "Tiene P↑ y P↓ publicados por la fuente a más de 300 m, pero la fuente no dice si hace falta combinación de coches («??» o sin dato): no se marca; revisar."
+  }
+ ],
+ "otros_puntos_publicados_a_revisar": [
+  {
+   "id": "B-DC-0016",
+   "nombre": "Faminosa",
+   "nota": "Descente-Canyon marca un segundo «parking aval» (42.087234, -0.107632, 07 fév 2011) distinto del P↓ que ya tiene; la tabla solo guarda un P↓. Publicado por la fuente, no aproximado.",
+   "enlace": "https://www.descente-canyon.com/canyoning/canyon-carte/21989/carte.html"
+  },
+  {
+   "id": "B-DC-0031",
+   "nombre": "Miraval",
+   "nota": "Descente-Canyon marca un segundo «parking aval» (42.547642, 0.163911, 08 août 2016) distinto del P↓ que ya tiene. Publicado por la fuente, no aproximado.",
+   "enlace": "https://www.descente-canyon.com/canyoning/canyon-carte/2961/carte.html"
+  },
+  {
+   "id": "B-IB-0889",
+   "nombre": "Barranco Estrecho (= Estrechos de Balces, B-OC-0009, duplicado)",
+   "nota": "OpenCanyon «Balcez (supérieur)» marca parking_start en 42.3404, -0.002682 (≈11 km del punto) y parking_end en 42.24, -0.063279 (el P↓ que ya tiene). Ese P↑ es del Balcés superior: no se usa como P↑ del Estrecho sin confirmarlo.",
+   "enlace": "https://www.opencanyon.org/es/canyon/700d4799-5571-40e3-8147-593e427e5e93"
+  }
+ ],
+ "posibles_duplicados": [
+  [
+   "B-IB-0889",
+   "B-OC-0009",
+   "Estrecho / Estrechos de Balces (DC 2807)"
+  ],
+  [
+   "B-IB-1704",
+   "B-OC-0114",
+   "Poleos / Poleo (DC 22192)"
+  ],
+  [
+   "B-IB-0878",
+   "B-OC-0030",
+   "Loma de Güerga / Loma de Guega (DC 21041)"
+  ],
+  [
+   "B-IB-0880",
+   "B-OC-0019",
+   "Pequeño Mascún / Mascún Últimos Estrechos (DC 2812)"
+  ],
+  [
+   "B-IB-0531",
+   "B-OC-0253",
+   "Pou de la Portella / Portella (DC 24005)"
+  ],
+  [
+   "B-IB-0064",
+   "B-DC-0031",
+   "Garganta de Mirabal / Miraval (DC 2961)"
+  ]
+ ]
+}
