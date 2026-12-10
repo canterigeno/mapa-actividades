@@ -1,6 +1,6 @@
 {
  "zona": "Comunitat Valenciana, Región de Murcia e Islas Baleares",
- "generado": "2026-12-10 13:10",
+ "generado": "2026-12-10 13:12",
  "nota": "Propuestas del agente «escalada lev» para el integrador. Datos factuales resumidos con palabras propias (nº de vías, grados, roca, orientación, altura); nada copiado: textos, croquis e imágenes solo por ENLACE. estilos con los códigos de escalada.json (d deportiva, c clásica, b bloque, t top-rope, l varios largos, x mixta, h hielo, w psicobloc), roca en castellano. Coordenadas de ref: las de la fila existente; en filas «nuevo», coordenadas publicadas abiertamente en la ficha de la FEMECV (punto de la zona/aparcamiento según la ficha). «parking» solo si la fuente lo da. Las regulaciones cambian cada año: el enlace manda.",
  "items": [
   {
@@ -3163,6 +3163,259 @@
     "https://www.femecv.com/escalada/penas-de-marin"
    ],
    "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-82",
+    "nombre": "Vilafames",
+    "lat": 40.104402,
+    "lon": -0.059652
+   },
+   "campos": {
+    "nombre": "Vilafamés (bloque)",
+    "estilos": "b",
+    "roca": "arenisca",
+    "orient": null,
+    "nv": 194,
+    "gmin": "3B+",
+    "gmax": "7B+",
+    "long_max": null,
+    "acceso": "Cuatro aparcamientos según sector; a los P2–P4 se llega por calles muy estrechas del pueblo (theCrag)",
+    "parking": [
+     40.1131522,
+     -0.0578273
+    ],
+    "web": "https://www.thecrag.com/en/climbing/spain/castellon/area/2936631069",
+    "croquis": "https://www.thecrag.com/en/climbing/spain/castellon/area/2936631069",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Vilafamés (Castellón)",
+    "nota": "theCrag: Fundación 37, Vilabloc 33, Castillo 31, Trisiola 30, Camino Viejo 29, Sr. Bloque 22…; la roca es frágil mojada"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/castellon/area/2936631069"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n12346140103",
+    "nombre": "Placas abanico",
+    "lat": 40.11165,
+    "lon": -0.05515
+   },
+   "campos": {
+    "nombre": "Vilafamés — Placas Abanico",
+    "estilos": "b",
+    "roca": "arenisca",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/castellon/area/2936631069",
+    "croquis": "https://www.thecrag.com/en/climbing/spain/castellon/area/2936631069",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Vilafamés (Castellón)",
+    "nota": "Bloques OSM ocultos junto a la zona de bloque de Vilafamés (theCrag no usa estos nombres)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/castellon/area/2936631069"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n12346140104",
+    "nombre": "Abanico",
+    "lat": 40.11171,
+    "lon": -0.05525
+   },
+   "campos": {
+    "nombre": "Vilafamés — Abanico",
+    "estilos": "b",
+    "roca": "arenisca",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/castellon/area/2936631069",
+    "croquis": "https://www.thecrag.com/en/climbing/spain/castellon/area/2936631069",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Vilafamés (Castellón)",
+    "nota": "Bloques OSM ocultos junto a la zona de bloque de Vilafamés (theCrag no usa estos nombres)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/castellon/area/2936631069"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n12346104644",
+    "nombre": "Placa de la concha",
+    "lat": 40.1118,
+    "lon": -0.05588
+   },
+   "campos": {
+    "nombre": "Vilafamés — Placa de la Concha",
+    "estilos": "b",
+    "roca": "arenisca",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/castellon/area/2936631069",
+    "croquis": "https://www.thecrag.com/en/climbing/spain/castellon/area/2936631069",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Vilafamés (Castellón)",
+    "nota": "Bloques OSM ocultos junto a la zona de bloque de Vilafamés (theCrag no usa estos nombres)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/castellon/area/2936631069"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n12346084881",
+    "nombre": "New era",
+    "lat": 40.11164,
+    "lon": -0.05602
+   },
+   "campos": {
+    "nombre": "Vilafamés — New Era",
+    "estilos": "b",
+    "roca": "arenisca",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/castellon/area/2936631069",
+    "croquis": "https://www.thecrag.com/en/climbing/spain/castellon/area/2936631069",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Vilafamés (Castellón)",
+    "nota": "Bloques OSM ocultos junto a la zona de bloque de Vilafamés (theCrag no usa estos nombres)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/castellon/area/2936631069"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-79",
+    "nombre": "Cervera del Maestre",
+    "lat": 40.452899,
+    "lon": 0.270474
+   },
+   "campos": {
+    "nombre": "Cervera del Maestre",
+    "estilos": "db",
+    "roca": "caliza",
+    "orient": null,
+    "nv": 88,
+    "gmin": "3a",
+    "gmax": "8a+",
+    "long_max": 16,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/castellon/area/5500817667",
+    "croquis": "https://www.thecrag.com/en/climbing/spain/castellon/area/5500817667",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Cervera del Maestre (Castellón)",
+    "nota": "theCrag: La Rambla 43 bloques; deportiva en Morral de l'Àngel 26 y Els Apartats/Racó de Víctor 19"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/castellon/area/5500817667"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-107",
+    "nombre": "Navajas",
+    "lat": 39.874241,
+    "lon": -0.499921
+   },
+   "campos": {
+    "nombre": "Navajas — Salto de la Novia (bloque)",
+    "estilos": "b",
+    "roca": "caliza",
+    "orient": null,
+    "nv": 36,
+    "gmin": "4B",
+    "gmax": "7C",
+    "long_max": null,
+    "acceso": null,
+    "parking": [
+     39.878549,
+     -0.503564
+    ],
+    "web": "https://www.thecrag.com/en/climbing/spain/castellon/area/3295246863",
+    "croquis": "https://www.thecrag.com/en/climbing/spain/castellon/area/3295246863",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Navajas (Castellón)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/castellon/area/3295246863"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-101",
+    "nombre": "Les Coves de Vinromà",
+    "lat": 40.304174,
+    "lon": 0.122416
+   },
+   "campos": {
+    "nombre": "Les Coves de Vinromà (bloque)",
+    "estilos": "b",
+    "roca": null,
+    "orient": null,
+    "nv": 26,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/castellon/area/3329800506",
+    "croquis": "https://www.thecrag.com/en/climbing/spain/castellon/area/3329800506",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Les Coves de Vinromà (Castellón)",
+    "nota": "Además hay zona de deportiva «Murs / Coves de Vinromà» (103 vías) que no está en el mapa"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/castellon/area/13512691464"
+   ],
+   "confianza": "media"
   }
  ],
  "faltan": [
@@ -3505,6 +3758,111 @@
    "nombre": "Es Sòtil (51 vías)",
    "municipio": "Menorca",
    "enlace": "https://www.thecrag.com/en/climbing/spain/menorca/es-sotil"
+  },
+  {
+   "nombre": "Jérica (deportiva, Pared de la Torre y Pared de Enfrente; theCrag la cuenta con 287 vías en Alto Palancia)",
+   "municipio": "Jérica (Castellón)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/jerica"
+  },
+  {
+   "nombre": "Morella / Forcall (231 vías)",
+   "municipio": "Morella / Forcall (Castellón)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/castellon/area/13512018966"
+  },
+  {
+   "nombre": "El Castellet (138 vías)",
+   "municipio": "Plana Alta (Castellón)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/castellon/area/9055549041"
+  },
+  {
+   "nombre": "Murs / Coves de Vinromà (103 vías)",
+   "municipio": "Les Coves de Vinromà (Castellón)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/castellon/area/2407858719"
+  },
+  {
+   "nombre": "Cucala (94 vías)",
+   "municipio": "Plana Alta (Castellón)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/castellon/area/1450866186"
+  },
+  {
+   "nombre": "La Serratella (91 vías)",
+   "municipio": "Alt Maestrat (Castellón)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/castellon/area/2941506921"
+  },
+  {
+   "nombre": "Atzeneta del Maestrat (91 vías)",
+   "municipio": "Atzeneta del Maestrat (Castellón)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/castellon/area/2525102856"
+  },
+  {
+   "nombre": "Xert (89 vías)",
+   "municipio": "Xert (Castellón)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/castellon/area/814481898"
+  },
+  {
+   "nombre": "Orpesa / El Dorado (88 vías)",
+   "municipio": "Orpesa (Castellón)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/castellon/area/3846072153"
+  },
+  {
+   "nombre": "Serra d'en Galceran (77 vías; quizá relacionada con la fila visible n8311004563)",
+   "municipio": "La Serra d'en Galceran (Castellón)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/castellon/area/6042584169"
+  },
+  {
+   "nombre": "Altura / Mesilla (73 vías)",
+   "municipio": "Altura (Castellón)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/castellon/area/782524281"
+  },
+  {
+   "nombre": "La Botalària (69 vías)",
+   "municipio": "Plana Alta (Castellón)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/castellon/area/9497266290"
+  },
+  {
+   "nombre": "Mas de Domingo / Roca de l'Assester (65 vías)",
+   "municipio": "Plana Alta (Castellón)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/castellon/area/2541264936"
+  },
+  {
+   "nombre": "Los Rosildos / Barranc de la Roca Roja (65 bloques; quizá la fila oculta «Zona d'escalada de la Roca Roja» n9446046950)",
+   "municipio": "Plana Alta (Castellón)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/castellon/area/3915770334"
+  },
+  {
+   "nombre": "Borriol / Racó de Farol (62 vías)",
+   "municipio": "Borriol (Castellón)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/castellon/area/260449173"
+  },
+  {
+   "nombre": "Vilafranca (47 vías)",
+   "municipio": "Vilafranca (Castellón)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/castellon/area/4436551707"
+  },
+  {
+   "nombre": "Culla (42 vías)",
+   "municipio": "Culla (Castellón)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/castellon/area/3845984433"
+  },
+  {
+   "nombre": "Vallibona (37 vías)",
+   "municipio": "Vallibona (Castellón)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/castellon/area/5700094926"
+  },
+  {
+   "nombre": "Les Costes (35 vías)",
+   "municipio": "Plana Alta (Castellón)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/castellon/area/12845001924"
+  },
+  {
+   "nombre": "Peníscola (34 vías)",
+   "municipio": "Peníscola (Castellón)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/castellon/area/5892930909"
+  },
+  {
+   "nombre": "Teresa (30 vías)",
+   "municipio": "Teresa (Castellón)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/castellon/area/4781199819"
   }
  ]
 }
