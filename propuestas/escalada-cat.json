@@ -1,6 +1,6 @@
 {
  "zona": "Cataluña y Andorra",
- "generado": "2026-12-10 14:46",
+ "generado": "2026-12-10 15:48",
  "nota": "Propuestas del escalador local cat para el integrador. Solo datos factuales en palabras propias (roca, estilo, nº de vías aproximado, grados, altura) y ENLACES; no se copia ninguna reseña, croquis ni imagen. Formatos como en escalada.json: estilos con las letras de la web (d deportiva, c clásica, b bloque, l varios largos, w psicobloc, t top-rope, x mixta, h hielo); roca en inglés como OSM (limestone, conglomerate, granite…); orient con puntos cardinales (N, S, E, O, NE…; «todas» si la fuente dice todas). «origen» = portal oficial del que salió el punto (se conserva solo como origen). Un campo que no está es que no hay fuente fiable para él.",
  "items": [
   {
@@ -3199,14 +3199,21 @@
     "estilos": "dcl",
     "roca": "conglomerate",
     "regulacion": "Parc Natural de Sant Llorenç del Munt i l'Obac (acuerdo FEEC–Diputació, 2001): zonas donde se escala todo el año; Fogueroses, Roca Mur (paredes bajas), Cavall Bernat de la Vall, Emprius, Falconera/Sabatera y Roca Petanta cerradas del 1-ene al 31-jul; prohibido todo el año en la serra de l'Obac al oeste de la BV-1221 (salvo Morral del Llop, Placa Sibarit, Pola–coll de Tres Creus, Foradades y Pedritxes), en los riscos del norte de Sant Llorenç (de la cova del Drac a la Vall, salvo los Òbits) y en la vertiente este del camí de la Senyora (Cova Roja, Castellassa del Dalmau). https://montanaregulada.org/area/sant-llorenc-del-munt-i-l-obac",
-    "origen": "https://equipaments.esport.gencat.cat/ceeree/equipaments/30467"
+    "origen": "https://equipaments.esport.gencat.cat/ceeree/equipaments/30467",
+    "nv": 800,
+    "gmin": "2a",
+    "gmax": "8c",
+    "long_max": 58,
+    "web": "https://www.thecrag.com/es/escalar/spain/sant-llorenc-de-munt",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/sant-llorenc-de-munt"
    },
    "fuentes": [
     "https://montanaregulada.org/area/sant-llorenc-del-munt-i-l-obac",
-    "https://naciodigital.cat/esports/aquestes-son-les-zones-del-parc-natural-de-sant-llorenc-del-munt-i-lobac-on-lescalada-esta-prohibida-.html"
+    "https://naciodigital.cat/esports/aquestes-son-les-zones-del-parc-natural-de-sant-llorenc-del-munt-i-lobac-on-lescalada-esta-prohibida-.html",
+    "https://www.thecrag.com/es/escalar/spain/sant-llorenc-de-munt"
    ],
    "confianza": "media",
-   "nota": "Roca y estilos: conglomerado como Montserrat (dato general de la sierra; sin ficha de escuela comprobada)."
+   "nota": "Roca y estilos: conglomerado como Montserrat (dato general de la sierra; sin ficha de escuela comprobada). Datos de la escuela según theCrag (https://www.thecrag.com/es/escalar/spain/sant-llorenc-de-munt): nv 800, gmin 2a, gmax 8c, long_max 58."
   },
   {
    "ref": {
@@ -4865,26 +4872,799 @@
    ],
    "confianza": "media",
    "nota": "OJO: Visit Andorra publica el Roc d'Esquers como VÍA FERRATA; revisar si este punto de escalada es en realidad la ferrata (¿mover a ferratas u ocultar?)."
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": null,
+    "nombre": "Tivissa",
+    "lat": 41.017623,
+    "lon": 0.734027
+   },
+   "campos": {
+    "zona": "Tivissa (Ribera d'Ebre)",
+    "estilos": "dc",
+    "roca": "limestone",
+    "nv": 507,
+    "gmin": "4b",
+    "gmax": "8b",
+    "long_max": 69,
+    "web": "https://www.thecrag.com/es/escalar/spain/tivissa",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/tivissa",
+    "nombre": "Tivissa",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/tivissa"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/tivissa"
+   ],
+   "confianza": "media",
+   "nota": "Zona que faltaba: posición publicada por theCrag (decisión de Rafael 13:16), citada como fuente. Fila más cercana del mapa a 10.2 km (Zona de escalada sin nombre)."
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": null,
+    "nombre": "Serra del Montsià",
+    "lat": 40.606928,
+    "lon": 0.518783
+   },
+   "campos": {
+    "zona": "Serra del Montsià (Montsià)",
+    "estilos": "d",
+    "nv": 340,
+    "gmin": "2a",
+    "gmax": "7c",
+    "long_max": 38,
+    "web": "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/13361160390",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/13361160390",
+    "nombre": "Serra del Montsià",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/13361160390"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/13361160390"
+   ],
+   "confianza": "media",
+   "nota": "Zona que faltaba: posición publicada por theCrag (decisión de Rafael 13:16), citada como fuente. Fila más cercana del mapa a 23.3 km (Canal Amunt)."
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": null,
+    "nombre": "Abella de la Conca",
+    "lat": 42.180058,
+    "lon": 1.110118
+   },
+   "campos": {
+    "zona": "Abella de la Conca (Pallars Jussà)",
+    "estilos": "dcl",
+    "nv": 327,
+    "gmin": "3a",
+    "gmax": "9b",
+    "long_max": 270,
+    "web": "https://www.thecrag.com/es/escalar/spain/abella-de-la-conca",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/abella-de-la-conca",
+    "nombre": "Abella de la Conca",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/abella-de-la-conca"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/abella-de-la-conca"
+   ],
+   "confianza": "media",
+   "nota": "Zona que faltaba: posición publicada por theCrag (decisión de Rafael 13:16), citada como fuente. Fila más cercana del mapa a 13.5 km (Zona de escalada sin nombre)."
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": null,
+    "nombre": "Collegats",
+    "lat": 42.279377,
+    "lon": 0.996214
+   },
+   "campos": {
+    "zona": "Collegats (Pallars Jussà)",
+    "estilos": "dcl",
+    "nv": 299,
+    "gmin": "4a",
+    "gmax": "8c",
+    "web": "https://www.thecrag.com/es/escalar/spain/collegats",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/collegats",
+    "nombre": "Collegats",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/collegats"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/collegats"
+   ],
+   "confianza": "media",
+   "nota": "Zona que faltaba: posición publicada por theCrag (decisión de Rafael 13:16), citada como fuente. Fila más cercana del mapa a 5.0 km (Zona de escalada sin nombre)."
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": null,
+    "nombre": "Fígols i Alinyà (Roca Narieda)",
+    "lat": 42.211116,
+    "lon": 1.376724
+   },
+   "campos": {
+    "zona": "Fígols i Alinyà (Alt Urgell)",
+    "estilos": "dcl",
+    "nv": 269,
+    "gmin": "4b+",
+    "gmax": "9a",
+    "long_max": 240,
+    "web": "https://www.thecrag.com/es/escalar/spain/lleida-area/area/3742097316",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/lleida-area/area/3742097316",
+    "nombre": "Fígols i Alinyà (Roca Narieda)",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/lleida-area/area/3742097316"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/lleida-area/area/3742097316"
+   ],
+   "confianza": "media",
+   "nota": "Zona que faltaba: posición publicada por theCrag (decisión de Rafael 13:16), citada como fuente. Fila más cercana del mapa a 3.7 km (Organyà)."
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": null,
+    "nombre": "El Penitent (Montblanc)",
+    "lat": 41.374397,
+    "lon": 1.149869
+   },
+   "campos": {
+    "zona": "Montblanc (Conca de Barberà)",
+    "estilos": "d",
+    "nv": 259,
+    "gmin": "4a",
+    "gmax": "8a+",
+    "long_max": 21,
+    "web": "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/1239663042",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/1239663042",
+    "nombre": "El Penitent (Montblanc)",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/1239663042"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/1239663042"
+   ],
+   "confianza": "media",
+   "nota": "Zona que faltaba: posición publicada por theCrag (decisión de Rafael 13:16), citada como fuente. Fila más cercana del mapa a 5.9 km (La Conxinxina)."
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": null,
+    "nombre": "Perles",
+    "lat": 42.179643,
+    "lon": 1.382585
+   },
+   "campos": {
+    "zona": "Perles (Fígols i Alinyà, Alt Urgell)",
+    "estilos": "dl",
+    "roca": "limestone",
+    "nv": 188,
+    "gmin": "3b+",
+    "gmax": "9a",
+    "long_max": 150,
+    "web": "https://www.thecrag.com/es/escalar/spain/perles",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/perles",
+    "nombre": "Perles",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/perles"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/perles"
+   ],
+   "confianza": "media",
+   "nota": "Zona que faltaba: posición publicada por theCrag (decisión de Rafael 13:16), citada como fuente. Fila más cercana del mapa a 5.9 km (Zona de escalada sin nombre)."
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-119",
+    "nombre": "Cogullons",
+    "lat": 41.332386,
+    "lon": 1.081982
+   },
+   "campos": {
+    "zona": "Cogullons (Conca de Barberà)",
+    "estilos": "dc",
+    "nv": 205,
+    "gmin": "3c",
+    "gmax": "8b+",
+    "long_max": 110,
+    "web": "https://www.thecrag.com/es/escalar/spain/collugons",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/collugons"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/collugons"
+   ],
+   "confianza": "media",
+   "nota": "El punto de theCrag «Cogullons» está a 1.4 km de esta fila: se le dan los datos de la escuela. Datos de la escuela según theCrag (https://www.thecrag.com/es/escalar/spain/collugons): nv 205, gmin 3c, gmax 8b+, long_max 110."
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": null,
+    "nombre": "Parets d'Àger",
+    "lat": 42.003179,
+    "lon": 0.737992
+   },
+   "campos": {
+    "zona": "Àger (Noguera)",
+    "estilos": "dcl",
+    "nv": 188,
+    "gmin": "3c",
+    "gmax": "8b+",
+    "long_max": 300,
+    "web": "https://www.thecrag.com/es/escalar/spain/parets-dager",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/parets-dager",
+    "nombre": "Parets d'Àger",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/parets-dager"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/parets-dager"
+   ],
+   "confianza": "media",
+   "nota": "Zona que faltaba: posición publicada por theCrag (decisión de Rafael 13:16), citada como fuente. Fila más cercana del mapa a 3.3 km (Climbing site)."
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": null,
+    "nombre": "Tres Ponts",
+    "lat": 42.243142,
+    "lon": 1.346066
+   },
+   "campos": {
+    "zona": "Tres Ponts (Organyà, Alt Urgell)",
+    "estilos": "d",
+    "roca": "limestone",
+    "nv": 181,
+    "gmin": "4a",
+    "gmax": "8c",
+    "long_max": 36,
+    "web": "https://www.thecrag.com/es/escalar/spain/lleida-area/area/288561993",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/lleida-area/area/288561993",
+    "nombre": "Tres Ponts",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/lleida-area/area/288561993"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/lleida-area/area/288561993"
+   ],
+   "confianza": "media",
+   "nota": "Zona que faltaba: posición publicada por theCrag (decisión de Rafael 13:16), citada como fuente. Fila más cercana del mapa a 1.8 km (Organyà)."
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": null,
+    "nombre": "Pratdip (Llaveria)",
+    "lat": 41.054116,
+    "lon": 0.880647
+   },
+   "campos": {
+    "zona": "Pratdip (Baix Camp)",
+    "estilos": "d",
+    "roca": "limestone",
+    "nv": 176,
+    "gmin": "4c+",
+    "gmax": "8c",
+    "long_max": 36,
+    "web": "https://www.thecrag.com/es/escalar/spain/llaveria",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/llaveria",
+    "nombre": "Pratdip (Llaveria)",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/llaveria"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/llaveria"
+   ],
+   "confianza": "media",
+   "nota": "Zona que faltaba: posición publicada por theCrag (decisión de Rafael 13:16), citada como fuente. Fila más cercana del mapa a 99.0 km (Mont Roig del Camp)."
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": null,
+    "nombre": "El Pla de Manlleu",
+    "lat": 41.379129,
+    "lon": 1.486941
+   },
+   "campos": {
+    "zona": "El Pla de Manlleu (Aiguamúrcia, Alt Camp)",
+    "estilos": "d",
+    "nv": 164,
+    "gmin": "4a",
+    "gmax": "7c",
+    "long_max": 25,
+    "web": "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/1797630486",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/1797630486",
+    "nombre": "El Pla de Manlleu",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/1797630486"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/1797630486"
+   ],
+   "confianza": "media",
+   "nota": "Zona que faltaba: posición publicada por theCrag (decisión de Rafael 13:16), citada como fuente. Fila más cercana del mapa a 10.2 km (La llacuna)."
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch1-497",
+    "nombre": "Mont-Roig del camp",
+    "lat": 41.085562,
+    "lon": 0.953064
+   },
+   "campos": {
+    "zona": "Mont-roig del Camp (Baix Camp)",
+    "estilos": "b",
+    "nv": 137,
+    "gmin": "3A",
+    "gmax": "8B",
+    "web": "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/10637350206",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/10637350206"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/10637350206"
+   ],
+   "confianza": "media",
+   "nota": "El punto de theCrag «Mont-roig del Camp (bloque)» está a 2.0 km de esta fila: se le dan los datos de la escuela. Datos de la escuela según theCrag (https://www.thecrag.com/es/escalar/spain/costa-daurada/area/10637350206): nv 137, gmin 3A, gmax 8B."
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": null,
+    "nombre": "Vall de Lord",
+    "lat": 42.14499,
+    "lon": 1.606968
+   },
+   "campos": {
+    "zona": "Vall de Lord (Solsonès)",
+    "estilos": "dl",
+    "nv": 136,
+    "gmin": "3a",
+    "gmax": "8a",
+    "long_max": 150,
+    "web": "https://www.thecrag.com/es/escalar/spain/vall-de-lord",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/vall-de-lord",
+    "nombre": "Vall de Lord",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/vall-de-lord"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/vall-de-lord"
+   ],
+   "confianza": "media",
+   "nota": "Zona que faltaba: posición publicada por theCrag (decisión de Rafael 13:16), citada como fuente. Fila más cercana del mapa a 12.6 km (Saldes)."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w401750108",
+    "nombre": "Les Casetes de Muntaner (est)",
+    "lat": 41.38086,
+    "lon": 1.91681
+   },
+   "campos": {
+    "zona": "Vallirana (Baix Llobregat)",
+    "estilos": "d",
+    "nv": 455,
+    "gmin": "4a",
+    "gmax": "7c",
+    "long_max": 19,
+    "web": "https://www.thecrag.com/es/escalar/spain/barcelona-area/area/328983036",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/barcelona-area/area/328983036"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/barcelona-area/area/328983036"
+   ],
+   "confianza": "media",
+   "nota": "El punto de theCrag «Vallirana» está a 0.8 km de esta fila: se le dan los datos de la escuela. Datos de la escuela según theCrag (https://www.thecrag.com/es/escalar/spain/barcelona-area/area/328983036): nv 455, gmin 4a, gmax 7c, long_max 19."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n13353082001",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 41.75957,
+    "lon": 2.23113
+   },
+   "campos": {
+    "zona": "Grau dels Matxos (Centelles, Osona)",
+    "estilos": "dc",
+    "roca": "sandstone",
+    "nv": 204,
+    "gmin": "5",
+    "gmax": "8b+",
+    "long_max": 30,
+    "web": "https://www.thecrag.com/es/escalar/spain/barcelona-area/area/347804847",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/barcelona-area/area/347804847"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/barcelona-area/area/347804847"
+   ],
+   "confianza": "media",
+   "nota": "El punto de theCrag «Grau dels Matxos» está a 0.7 km de esta fila: se le dan los datos de la escuela. Datos de la escuela según theCrag (https://www.thecrag.com/es/escalar/spain/barcelona-area/area/347804847): nv 204, gmin 5, gmax 8b+, long_max 30."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n459278686",
+    "nombre": "Salt del Prat",
+    "lat": 41.72648,
+    "lon": 2.24986
+   },
+   "campos": {
+    "zona": "Figaró-Montmany (Vallès Oriental)",
+    "estilos": "d",
+    "roca": "limestone",
+    "nv": 226,
+    "gmin": "2a",
+    "gmax": "8a",
+    "long_max": 19,
+    "web": "https://www.thecrag.com/es/escalar/spain/barcelona-area/area/6891524721",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/barcelona-area/area/6891524721"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/barcelona-area/area/6891524721"
+   ],
+   "confianza": "media",
+   "nota": "El punto de theCrag «Figaró (Sot del Bac)» está a 0.6 km de esta fila: se le dan los datos de la escuela. Datos de la escuela según theCrag (https://www.thecrag.com/es/escalar/spain/barcelona-area/area/6891524721): nv 226, gmin 2a, gmax 8a, long_max 19."
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": null,
+    "nombre": "Sant Feliu de Guíxols",
+    "lat": 41.78129,
+    "lon": 3.001597
+   },
+   "campos": {
+    "zona": "Sant Feliu de Guíxols (Baix Empordà)",
+    "estilos": "bdw",
+    "nv": 383,
+    "gmin": "2A",
+    "gmax": "7C+",
+    "long_max": 25,
+    "web": "https://www.thecrag.com/es/escalar/spain/area/431776134",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/area/431776134",
+    "nombre": "Sant Feliu de Guíxols",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/431776134"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/area/431776134"
+   ],
+   "confianza": "media",
+   "nota": "Zona que faltaba: posición publicada por theCrag (decisión de Rafael 13:16), citada como fuente. Fila más cercana del mapa a 4.9 km (Zona de escalada sin nombre)."
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": null,
+    "nombre": "Berga (Queralt, Vallcebre, Rasos de Peguera…)",
+    "lat": 42.156482,
+    "lon": 1.796329
+   },
+   "campos": {
+    "zona": "Berga (Berguedà)",
+    "estilos": "d",
+    "nv": 713,
+    "gmin": "3a",
+    "gmax": "9a",
+    "long_max": 82,
+    "web": "https://www.thecrag.com/es/escalar/spain/area/1838877780",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/area/1838877780",
+    "nombre": "Berga (Queralt, Vallcebre, Rasos de Peguera…)",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/1838877780"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/area/1838877780"
+   ],
+   "confianza": "media",
+   "nota": "Zona que faltaba: posición publicada por theCrag (decisión de Rafael 13:16), citada como fuente. Fila más cercana del mapa a 2.6 km (El Corral)."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w431777904",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 42.24368,
+    "lon": 2.71137
+   },
+   "campos": {
+    "zona": "Beuda (Garrotxa)",
+    "estilos": "dt",
+    "roca": "limestone",
+    "nv": 111,
+    "gmin": "2a",
+    "gmax": "7b",
+    "long_max": 50,
+    "web": "https://www.thecrag.com/es/escalar/spain/beuda",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/beuda"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/beuda"
+   ],
+   "confianza": "media",
+   "nota": "El punto de theCrag «Beuda» está a 0.1 km de esta fila: se le dan los datos de la escuela. Datos de la escuela según theCrag (https://www.thecrag.com/es/escalar/spain/beuda): nv 111, gmin 2a, gmax 7b, long_max 50."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n8435954617",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 41.55765,
+    "lon": 2.33997
+   },
+   "campos": {
+    "zona": "Céllecs (Vallès Oriental / Maresme)",
+    "estilos": "d",
+    "roca": "granite",
+    "nv": 146,
+    "gmin": "3b+",
+    "gmax": "8a",
+    "long_max": 14,
+    "web": "https://www.thecrag.com/es/escalar/spain/cellecs",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/cellecs"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/cellecs"
+   ],
+   "confianza": "media",
+   "nota": "El punto de theCrag «Céllecs» está a 0.1 km de esta fila: se le dan los datos de la escuela. Datos de la escuela según theCrag (https://www.thecrag.com/es/escalar/spain/cellecs): nv 146, gmin 3b+, gmax 8a, long_max 14."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w978762158",
+    "nombre": "Puntal de l'Ós",
+    "lat": 41.03741,
+    "lon": 0.48871
+   },
+   "campos": {
+    "zona": "El Pinell de Brai (Terra Alta)",
+    "web": "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/6623069457",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/6623069457"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/6623069457"
+   ],
+   "confianza": "media",
+   "nota": "Grupo de sectores a 41,04 N 0,49 E; Punta Gaspar sale en theCrag dentro de «Pinell de Brai» (847 vías). Solo zona y enlace: la ficha de theCrag no se pudo leer hoy."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "r19096705",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 41.03766,
+    "lon": 0.48521
+   },
+   "campos": {
+    "zona": "El Pinell de Brai (Terra Alta)",
+    "web": "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/6623069457",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/6623069457"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/6623069457"
+   ],
+   "confianza": "media",
+   "nota": "Grupo de sectores a 41,04 N 0,49 E; Punta Gaspar sale en theCrag dentro de «Pinell de Brai» (847 vías). Solo zona y enlace: la ficha de theCrag no se pudo leer hoy."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n11888950256",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 41.03769,
+    "lon": 0.48698
+   },
+   "campos": {
+    "zona": "El Pinell de Brai (Terra Alta)",
+    "web": "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/6623069457",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/6623069457"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/6623069457"
+   ],
+   "confianza": "media",
+   "nota": "Grupo de sectores a 41,04 N 0,49 E; Punta Gaspar sale en theCrag dentro de «Pinell de Brai» (847 vías). Solo zona y enlace: la ficha de theCrag no se pudo leer hoy."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w491899706",
+    "nombre": "Pared de la Por",
+    "lat": 41.03792,
+    "lon": 0.48352
+   },
+   "campos": {
+    "zona": "El Pinell de Brai (Terra Alta)",
+    "web": "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/6623069457",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/6623069457"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/6623069457"
+   ],
+   "confianza": "media",
+   "nota": "Grupo de sectores a 41,04 N 0,49 E; Punta Gaspar sale en theCrag dentro de «Pinell de Brai» (847 vías). Solo zona y enlace: la ficha de theCrag no se pudo leer hoy."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1278101643",
+    "nombre": "Pared del Diedres",
+    "lat": 41.0383,
+    "lon": 0.49175
+   },
+   "campos": {
+    "zona": "El Pinell de Brai (Terra Alta)",
+    "web": "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/6623069457",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/6623069457"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/6623069457"
+   ],
+   "confianza": "media",
+   "nota": "Grupo de sectores a 41,04 N 0,49 E; Punta Gaspar sale en theCrag dentro de «Pinell de Brai» (847 vías). Solo zona y enlace: la ficha de theCrag no se pudo leer hoy."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1279567959",
+    "nombre": "Punta Gaspar",
+    "lat": 41.03921,
+    "lon": 0.49178
+   },
+   "campos": {
+    "zona": "El Pinell de Brai (Terra Alta)",
+    "web": "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/6623069457",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/6623069457"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/6623069457"
+   ],
+   "confianza": "media",
+   "nota": "Grupo de sectores a 41,04 N 0,49 E; Punta Gaspar sale en theCrag dentro de «Pinell de Brai» (847 vías). Solo zona y enlace: la ficha de theCrag no se pudo leer hoy."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1279567960",
+    "nombre": "Al-la",
+    "lat": 41.03935,
+    "lon": 0.4917
+   },
+   "campos": {
+    "zona": "El Pinell de Brai (Terra Alta)",
+    "web": "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/6623069457",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/6623069457"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/6623069457"
+   ],
+   "confianza": "media",
+   "nota": "Grupo de sectores a 41,04 N 0,49 E; Punta Gaspar sale en theCrag dentro de «Pinell de Brai» (847 vías). Solo zona y enlace: la ficha de theCrag no se pudo leer hoy."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "r19096704",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 41.04001,
+    "lon": 0.49125
+   },
+   "campos": {
+    "zona": "El Pinell de Brai (Terra Alta)",
+    "web": "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/6623069457",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/6623069457"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/6623069457"
+   ],
+   "confianza": "media",
+   "nota": "Grupo de sectores a 41,04 N 0,49 E; Punta Gaspar sale en theCrag dentro de «Pinell de Brai» (847 vías). Solo zona y enlace: la ficha de theCrag no se pudo leer hoy."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1279568565",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 41.04002,
+    "lon": 0.49206
+   },
+   "campos": {
+    "zona": "El Pinell de Brai (Terra Alta)",
+    "web": "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/6623069457",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/6623069457"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/6623069457"
+   ],
+   "confianza": "media",
+   "nota": "Grupo de sectores a 41,04 N 0,49 E; Punta Gaspar sale en theCrag dentro de «Pinell de Brai» (847 vías). Solo zona y enlace: la ficha de theCrag no se pudo leer hoy."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1279567387",
+    "nombre": "Mirador",
+    "lat": 41.04003,
+    "lon": 0.4891
+   },
+   "campos": {
+    "zona": "El Pinell de Brai (Terra Alta)",
+    "web": "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/6623069457",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/6623069457"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/6623069457"
+   ],
+   "confianza": "media",
+   "nota": "Grupo de sectores a 41,04 N 0,49 E; Punta Gaspar sale en theCrag dentro de «Pinell de Brai» (847 vías). Solo zona y enlace: la ficha de theCrag no se pudo leer hoy."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1279568566",
+    "nombre": "Parvulari estrep",
+    "lat": 41.04019,
+    "lon": 0.49167
+   },
+   "campos": {
+    "zona": "El Pinell de Brai (Terra Alta)",
+    "web": "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/6623069457",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/6623069457"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/6623069457"
+   ],
+   "confianza": "media",
+   "nota": "Grupo de sectores a 41,04 N 0,49 E; Punta Gaspar sale en theCrag dentro de «Pinell de Brai» (847 vías). Solo zona y enlace: la ficha de theCrag no se pudo leer hoy."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1279567386",
+    "nombre": "Fantasia",
+    "lat": 41.04092,
+    "lon": 0.49018
+   },
+   "campos": {
+    "zona": "El Pinell de Brai (Terra Alta)",
+    "web": "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/6623069457",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/6623069457"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/6623069457"
+   ],
+   "confianza": "media",
+   "nota": "Grupo de sectores a 41,04 N 0,49 E; Punta Gaspar sale en theCrag dentro de «Pinell de Brai» (847 vías). Solo zona y enlace: la ficha de theCrag no se pudo leer hoy."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1278101641",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 41.04208,
+    "lon": 0.49179
+   },
+   "campos": {
+    "zona": "El Pinell de Brai (Terra Alta)",
+    "web": "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/6623069457",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/6623069457"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/6623069457"
+   ],
+   "confianza": "media",
+   "nota": "Grupo de sectores a 41,04 N 0,49 E; Punta Gaspar sale en theCrag dentro de «Pinell de Brai» (847 vías). Solo zona y enlace: la ficha de theCrag no se pudo leer hoy."
   }
  ],
  "faltan": [
-  {
-   "nombre": "Collegats",
-   "municipio": "la Pobla de Segur / Baix Pallars (Lleida)",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/collegats",
-   "nota": "theCrag: 299 vías, 4a–8c, mayoría deportiva con algo de clásica; paredes de hasta 330 m (Paret del Pessó). Sin punto de escalada en OSM: el congost está en OSM como natural=gorge (42.2824, 1.0382) pero no es la pared."
-  },
   {
    "nombre": "Calders",
    "municipio": "Calders (Moianès, Barcelona)",
    "enlace": "https://www.thecrag.com/es/escalar/spain/barcelona-area/area/454584318",
    "nota": "Escuela deportiva (sectores La Balma Gran, El Cargolaire, El Meandre…); sin punto en el mapa."
-  },
-  {
-   "nombre": "Roca Narieda",
-   "municipio": "Organyà / Fígols i Alinyà (Alt Urgell)",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/roca-narieda-organya",
-   "nota": "Pared de vías largas (deportivas, clásicas y artificial; la más larga 590 m), unos 20 min desde el aparcamiento al pie (theCrag). La fila «Organyà» (n2416792705) puede ser otra pared: no se ha unido."
   },
   {
    "nombre": "Moià",
@@ -4915,6 +5695,102 @@
    "municipio": "Vilanova de Meià (Noguera, Lleida)",
    "enlace": "https://www.thecrag.com/es/escalar/spain/vilanova-de-meia",
    "nota": "Vías largas clásicas y de artificial (hasta ~270 m en theCrag) y algo de deportiva. Hay un punto OSM sin nombre a ~4,6 km del pueblo que puede ser parte: no se ha unido."
+  },
+  {
+   "nombre": "Ermita d'Ulldecona",
+   "municipio": "Ulldecona (Montsià)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/11823932115",
+   "nota": "theCrag: 164 vías. Ficha no legible hoy: sin posición."
+  },
+  {
+   "nombre": "Mediona / Alt Mediona",
+   "municipio": "Mediona (Alt Penedès)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/barcelona-area/area/2890604514",
+   "nota": "theCrag: 193 vías. Sin posición (ficha no legible hoy)."
+  },
+  {
+   "nombre": "Bellavista",
+   "municipio": "Alta Garrotxa (Girona)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/bellavista",
+   "nota": "theCrag: 153 vías. Regulación del Consorci de l'Alta Garrotxa: El Corral y La Calma prohibidos todo el año; Bellavista Baix (La Cova) solo 15-ago a 15-ene; Bellavista Dalt solo 15-ago a 15-mar (https://montanaregulada.org/area/bellavista)."
+  },
+  {
+   "nombre": "Castellot",
+   "municipio": "Alta Garrotxa (Girona)",
+   "enlace": "https://montanaregulada.org/area/castellot",
+   "nota": "Regulación del Consorci de l'Alta Garrotxa: varios sectores solo del 15-jul al 15-feb."
+  },
+  {
+   "nombre": "Capolat",
+   "municipio": "Capolat (Berguedà)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/area/2356206138",
+   "nota": "theCrag: 183 vías. Sin posición (ficha no legible hoy)."
+  },
+  {
+   "nombre": "Olesa",
+   "municipio": "Olesa de Montserrat (Baix Llobregat)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/barcelona-area/area/2863684521",
+   "nota": "theCrag: 130 vías."
+  },
+  {
+   "nombre": "Vall d'Olèrdola",
+   "municipio": "Olèrdola (Alt Penedès)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vall-dolerdola",
+   "nota": "theCrag: 107 vías. Parc d'Olèrdola: Can Ximet prohibido todo el año por yacimientos (https://montanaregulada.org/area/can-ximet)."
+  },
+  {
+   "nombre": "Coma de Vaca",
+   "municipio": "Queralbs (Ripollès)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/coma-de-vaca",
+   "nota": "theCrag: 128 vías."
+  },
+  {
+   "nombre": "Gombrèn",
+   "municipio": "Gombrèn (Ripollès)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/gombren",
+   "nota": "theCrag: 124 vías."
+  },
+  {
+   "nombre": "Les Coves de Ribes",
+   "municipio": "Ribes de Freser (Ripollès)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/area/160059864",
+   "nota": "theCrag: 123 vías."
+  },
+  {
+   "nombre": "Roca Roja de Corones",
+   "municipio": "Ripollès",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/roca-roja-de-corones",
+   "nota": "theCrag: 119 vías."
+  },
+  {
+   "nombre": "Vilada / Castell de l'Areny",
+   "municipio": "Vilada (Berguedà)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/area/8052676209",
+   "nota": "theCrag: 111 vías."
+  },
+  {
+   "nombre": "Viuet",
+   "municipio": "Alta Ribagorça",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/viuet",
+   "nota": "theCrag: 99 vías."
+  },
+  {
+   "nombre": "Coll de Merola",
+   "municipio": "Ripollès / Berguedà",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/coll-de-merola",
+   "nota": "theCrag: 95 vías."
+  },
+  {
+   "nombre": "Colomina",
+   "municipio": "Pallars Jussà",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/colomina",
+   "nota": "theCrag: 109 vías (ficha sin descripción ni posición)."
+  },
+  {
+   "nombre": "Pinell de Brai — ficha general",
+   "municipio": "El Pinell de Brai (Terra Alta)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/costa-daurada/area/6623069457",
+   "nota": "theCrag: 847 vías; en el mapa hay ~13 puntos OSM de sus sectores (se les ha puesto la zona)."
   }
  ]
 }
