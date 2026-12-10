@@ -34,6 +34,10 @@ Si tu script busca una fila por id para cambiarla, búscala también en `datos-e
 - `datos.json`: 27.605 filas, 21 MB. `datos-extra/`: 55.715 filas en 33 ficheros, 39 MB; el mayor, `C-GCF.json`, 10,6 MB.
 - Si un fichero de `datos-extra/` pasa de ~40 MB, hay que partirlo (por ejemplo, por zona); `datos.json` igual.
 
+## Parkings deducidos («posible parking», desde v3.47)
+
+Si un parking no es un punto que la fuente marque para ESE barranco (por ejemplo, la reseña dice «se aparca en el parking de X» y la posición es el punto «parking» de X), solo entra si Rafael lo aprueba, y entonces `ps_fu` / `pi_fu` empieza por `[deducido]` o `[deducido: texto]` (p. ej. `[deducido: de la reseña de Descente-Canyon] Descente-Canyon (…) · URL`). La web lo pinta en naranja como «Posible parking (deducido …)». `partir_datos.py` pasa la marca a la base de los trozos (`ps_d` / `pi_d`). Lo deducido sin aprobar va a `propuestas/`.
+
 ## Notas
 
 - Los trozos llevan el municipio de cada fila (`_g`). La web ya no descarga `geo/T.json` cuando hay trozos.

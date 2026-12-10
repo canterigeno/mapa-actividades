@@ -82,7 +82,8 @@ def genera():
             si = 1 if TB.sin_info(g, SI) else 0
             nt = sum(1 for x in topo.split(' ‖ ') if len(x.split('|')) >= 3 and re.match(r'https?:', x.split('|')[2]))   # = enl(topo).length
             geo = (Ti[pos] if pos < len(Ti) else None) if nombre == 'datos' else G.indice(g('geo'))
-            vals = [g(k) for k in base_c] + [g('desc') if t in PERNOCTA else None, si, nt, geo]
+            ded = lambda k: 1 if re.match(r'\s*\[deducido', str(g(k) or ''), re.I) else None   # v3.46: parking deducido (ps_fu/pi_fu empieza por «[deducido…]»): la base lo lleva para pintar el icono naranja sin esperar al detalle
+            vals = [g(k) for k in base_c] + [g('desc') if t in PERNOCTA else None, si, nt, geo, ded('ps_fu'), ded('pi_fu')]
             dr = [pos] + [g(k) for k in det_c]
             while len(dr) > 1 and dr[-1] in (None, ''): dr.pop()
             if TB.oculta_web(g, SI):   # = app.js aplicar(): p.si sin «Cuevas sin información», o p.nd con «Solo interés deportivo»
@@ -95,7 +96,7 @@ def genera():
                 if len(dr) > 1: det.setdefault((nombre, pos // FILAS_TROZO if nombre == 'datos' else None), []).append(dr)
     g0de = {n: g0 for n, g0, _, _ in fuentes}
     archivos = {}
-    bcols = base_c + ['desc', '_si', '_nt', '_g']
+    bcols = base_c + ['desc', '_si', '_nt', '_g', 'ps_d', 'pi_d']
     def por_columnas(filas):   # gi en saltos desde la anterior; la 1.ª, desde -1
         gis = [f[0] for f in filas]
         return js({'n': len(filas), 'gi': [b - a for a, b in zip([-1] + gis, gis)],
