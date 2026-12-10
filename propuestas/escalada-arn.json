@@ -1,6 +1,6 @@
 {
  "zona": "Aragón, Navarra, País Vasco y La Rioja",
- "generado": "2026-12-10 13:10",
+ "generado": "2026-12-10 13:12",
  "nota": "Propuestas del escalador local arn (CanterMaps jueves). Solo datos factuales con palabras propias + enlaces; nada copiado (ni reseñas ni croquis). Campos null = sin dato verificado (no cambiar lo que haya). «origen» = enlace del portal oficial que dio el punto (no usar como enlace principal). Fichero «cc-by-sa/escuelas-camptocamp.json» = filas de Camptocamp que la web ya muestra (ids c…).",
  "items": [
   {
@@ -6677,6 +6677,1851 @@
     "https://www.thecrag.com/es/escalar/spain/roques-del-mas-mut"
    ],
    "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n13144227266",
+    "nombre": "Egino",
+    "lat": 42.87685,
+    "lon": -2.25873
+   },
+   "campos": {
+    "nombre": "Egino / Eguino (PN Aizkorri-Aratz)",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/eguino",
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Parque Natural Aizkorri-Aratz (Decreto 75/2006): la escuela de Egino es la excepción permitida en zona de reserva; prohibido del 1/2 al 31/7 en el Ojo de Búho / Ventana de la Leze y del 1/4 al 31/8 en los sectores La Paloma y Pared Roja (señalizado en el sitio): https://montanaregulada.org/area/egino"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/eguino",
+    "https://montanaregulada.org/area/egino"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1103286824",
+    "nombre": "Atauri",
+    "lat": 42.72442,
+    "lon": -2.41938
+   },
+   "campos": {
+    "nombre": "Atauri",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/atauri",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/atauri"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n13147914255",
+    "nombre": "Oro",
+    "lat": 42.93057,
+    "lon": -2.82629
+   },
+   "campos": {
+    "nombre": "Oro (Zuia)",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/oro",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/oro"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n13411544684",
+    "nombre": "Atxorrotx",
+    "lat": 43.00051,
+    "lon": -2.54069
+   },
+   "campos": {
+    "nombre": "Atxorrotx (Eskoriatza)",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8404511082",
+    "croquis": "https://goiena.tok-md.com/pdfak/WEB_ATXORROTZ_FEB2020.pdf",
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8404511082",
+    "https://goiena.tok-md.com/pdfak/WEB_ATXORROTZ_FEB2020.pdf"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n10865023850",
+    "nombre": "Arkale",
+    "lat": 43.31385,
+    "lon": -1.84612
+   },
+   "campos": {
+    "nombre": "Arkale (Oiartzun)",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/6467874750",
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Sector Fuertia: escalada prohibida provisionalmente por patrimonio arqueológico: https://montanaregulada.org/area/arkale"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/6467874750",
+    "https://montanaregulada.org/area/arkale"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n11948614277",
+    "nombre": "Putakio Eskalada",
+    "lat": 43.33523,
+    "lon": -1.94
+   },
+   "campos": {
+    "nombre": "Putakio / Arrantzales",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8405099013",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8405099013"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n7932324426",
+    "nombre": "Santa Barbara",
+    "lat": 43.26234,
+    "lon": -1.99299
+   },
+   "campos": {
+    "nombre": "Santa Bárbara (Hernani)",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/santa-barbara",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/santa-barbara"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w520835686",
+    "nombre": "Santa Barbara",
+    "lat": 43.26305,
+    "lon": -1.99227
+   },
+   "campos": {
+    "nombre": "Santa Bárbara (Hernani)",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/santa-barbara",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/santa-barbara"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-100",
+    "nombre": "Jaizkibel",
+    "lat": 43.364783,
+    "lon": -1.838794
+   },
+   "campos": {
+    "nombre": "Jaizkibel (bloque)",
+    "estilos": "b",
+    "roca": "sandstone",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/5602058844",
+    "croquis": "http://blokejaizkibel.blogspot.com",
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/5602058844",
+    "https://www.camptocamp.org/waypoints/1083477"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n10870395153",
+    "nombre": "Las Olas, Jaizkibel",
+    "lat": 43.3365,
+    "lon": -1.8981
+   },
+   "campos": {
+    "nombre": "Jaizkibel — Las Olas",
+    "estilos": "b",
+    "roca": "sandstone",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/5602058844",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/5602058844"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n10870392048",
+    "nombre": "Origenes Jaizkibel",
+    "lat": 43.33496,
+    "lon": -1.90123
+   },
+   "campos": {
+    "nombre": "Jaizkibel — Orígenes",
+    "estilos": "b",
+    "roca": "sandstone",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/5602058844",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/5602058844"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-152",
+    "nombre": "Zazpi-Iturri (Amezketa)",
+    "lat": 43.036446,
+    "lon": -2.083824
+   },
+   "campos": {
+    "nombre": "Zazpiturri (Amezketa)",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/5535097929",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/5535097929"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-153",
+    "nombre": "Villanueva de Valdegovía",
+    "lat": 42.850611,
+    "lon": -3.097919
+   },
+   "campos": {
+    "nombre": "Villanueva de Valdegovía",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/1280927361",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/1280927361"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n11802169966",
+    "nombre": "Ongoetako eskalada eskola",
+    "lat": 43.10001,
+    "lon": -2.5323
+   },
+   "campos": {
+    "nombre": "Minas de Ongoeta (Ongoetako Meategia)",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8066102463",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8066102463"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "euscid58142401",
+    "nombre": "Aizkorri (Berastegi/Elduain)",
+    "lat": 43.189158,
+    "lon": -1.958227
+   },
+   "campos": {
+    "nombre": "Aizkorri",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8404995078",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8404995078"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-90",
+    "nombre": "Zumaia",
+    "lat": 43.310518,
+    "lon": -2.227135
+   },
+   "campos": {
+    "nombre": "Zumaia (bloque)",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": null,
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Posible prohibición en Joxemite/Mariantonaitz por la Orden Foral 0404/LI/2021 (sin confirmar): https://montanaregulada.org/area/joxemite-zumaia"
+   },
+   "fuentes": [
+    "https://montanaregulada.org/area/joxemite-zumaia"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1524601318",
+    "nombre": "Los Agujeros",
+    "lat": 42.62074,
+    "lon": -2.89708
+   },
+   "campos": {
+    "nombre": "Los Agujeros (Villalba de Rioja)",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/agujeros-rioja",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/agujeros-rioja"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-114",
+    "nombre": "Biota",
+    "lat": 42.285945,
+    "lon": -1.209869
+   },
+   "campos": {
+    "nombre": "Biota (bloque)",
+    "estilos": "b",
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/aragon/area/8264543628",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/aragon/area/8264543628"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n2506301689",
+    "nombre": "Flaps-Potamo",
+    "lat": 42.42981,
+    "lon": 0.62085
+   },
+   "campos": {
+    "nombre": "Valle de Isábena",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/valle-de-isabena",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/valle-de-isabena"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch1-8",
+    "nombre": "Albarracin",
+    "lat": 40.371659,
+    "lon": -1.377754
+   },
+   "campos": {
+    "nombre": "Albarracín (bloque)",
+    "estilos": "b",
+    "roca": "sandstone",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/valencia-cuenca-area/albarracin",
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Sectores prohibidos por arte rupestre y propiedad privada (ver ficha principal de Albarracín): https://montanaregulada.org/area/albarracin-pinares-de-rodeno"
+   },
+   "fuentes": [
+    "https://montanaregulada.org/area/albarracin-pinares-de-rodeno"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "r18455393",
+    "nombre": "Jaulin",
+    "lat": 41.45279,
+    "lon": -0.97904
+   },
+   "campos": {
+    "nombre": "Jaulín — Jaulin",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/jaulin",
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Según Montaña Regulada, escalada solo permitida a personas federadas: https://montanaregulada.org/area/jaulin"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/jaulin",
+    "https://montanaregulada.org/area/jaulin"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "r18459644",
+    "nombre": "Las Torcas de Chodes",
+    "lat": 41.49924,
+    "lon": -1.46174
+   },
+   "campos": {
+    "nombre": "Morata de Jalón — Las Torcas de Chodes",
+    "estilos": null,
+    "roca": "limestone",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/morata-de-jalon",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/morata-de-jalon/topos",
+    "origen": null,
+    "regulacion": "Prohibido acampar en las zonas de escalada (según theCrag)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/morata-de-jalon"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1154036917",
+    "nombre": "Aguja negra",
+    "lat": 41.492,
+    "lon": -1.46197
+   },
+   "campos": {
+    "nombre": "Morata de Jalón — Aguja negra",
+    "estilos": null,
+    "roca": "limestone",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/morata-de-jalon",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/morata-de-jalon/topos",
+    "origen": null,
+    "regulacion": "Prohibido acampar en las zonas de escalada (según theCrag)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/morata-de-jalon"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1154036922",
+    "nombre": "Pared del túnel",
+    "lat": 41.49557,
+    "lon": -1.46126
+   },
+   "campos": {
+    "nombre": "Morata de Jalón — Pared del túnel",
+    "estilos": null,
+    "roca": "limestone",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/morata-de-jalon",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/morata-de-jalon/topos",
+    "origen": null,
+    "regulacion": "Prohibido acampar en las zonas de escalada (según theCrag)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/morata-de-jalon"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n13294265707",
+    "nombre": "Ermita",
+    "lat": 42.29123,
+    "lon": -0.07825
+   },
+   "campos": {
+    "nombre": "Rodellar — Ermita",
+    "estilos": null,
+    "roca": "limestone",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/rodellar",
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Rodellar es sector permitido todo el año para escalada deportiva dentro del Parque Natural de Guara. Parque Natural de la Sierra y Cañones de Guara: escalada regulada por la Orden de 28-12-2015 (BOA 8-2-2016), con sectores permitidos, periodos y zonas de tranquilidad; consultar el folleto oficial: https://www.aragon.es/documents/20127/674325/GUARA.pdf/ff4b6fed-9196-86f8-0f96-fe467cef81ef"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/rodellar",
+    "https://www.aragon.es/documents/20127/674325/GUARA.pdf/ff4b6fed-9196-86f8-0f96-fe467cef81ef"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n4470655653",
+    "nombre": "El Mirador",
+    "lat": 41.45068,
+    "lon": -0.97529
+   },
+   "campos": {
+    "nombre": "Jaulín — El Mirador",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/jaulin",
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Según Montaña Regulada, escalada solo permitida a personas federadas: https://montanaregulada.org/area/jaulin"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/jaulin",
+    "https://montanaregulada.org/area/jaulin"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1360991842",
+    "nombre": "Jardin de las musas",
+    "lat": 40.12584,
+    "lon": -0.68096
+   },
+   "campos": {
+    "nombre": "Alto Mijares – Olba — Jardin de las musas",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/alto-mijares",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/alto-mijares"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1154036920",
+    "nombre": "Tocho del Camino",
+    "lat": 41.49295,
+    "lon": -1.46187
+   },
+   "campos": {
+    "nombre": "Morata de Jalón — Tocho del Camino",
+    "estilos": null,
+    "roca": "limestone",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/morata-de-jalon",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/morata-de-jalon/topos",
+    "origen": null,
+    "regulacion": "Prohibido acampar en las zonas de escalada (según theCrag)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/morata-de-jalon"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n4453192844",
+    "nombre": "La Pared Perdida",
+    "lat": 41.49007,
+    "lon": -1.45988
+   },
+   "campos": {
+    "nombre": "Morata de Jalón — La Pared Perdida",
+    "estilos": null,
+    "roca": "limestone",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/morata-de-jalon",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/morata-de-jalon/topos",
+    "origen": null,
+    "regulacion": "Prohibido acampar en las zonas de escalada (según theCrag)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/morata-de-jalon"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n4470655652",
+    "nombre": "El Mirador",
+    "lat": 41.45094,
+    "lon": -0.97544
+   },
+   "campos": {
+    "nombre": "Jaulín — El Mirador",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/jaulin",
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Según Montaña Regulada, escalada solo permitida a personas federadas: https://montanaregulada.org/area/jaulin"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/jaulin",
+    "https://montanaregulada.org/area/jaulin"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1378180246",
+    "nombre": "Soñar con ...",
+    "lat": 40.13335,
+    "lon": -0.67203
+   },
+   "campos": {
+    "nombre": "Alto Mijares – Olba — Soñar con ...",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/alto-mijares",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/alto-mijares"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1154036918",
+    "nombre": "Puente de Roca",
+    "lat": 41.49415,
+    "lon": -1.46044
+   },
+   "campos": {
+    "nombre": "Morata de Jalón — Puente de Roca",
+    "estilos": null,
+    "roca": "limestone",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/morata-de-jalon",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/morata-de-jalon/topos",
+    "origen": null,
+    "regulacion": "Prohibido acampar en las zonas de escalada (según theCrag)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/morata-de-jalon"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w971357343",
+    "nombre": "El paraiso",
+    "lat": 40.12792,
+    "lon": -0.68579
+   },
+   "campos": {
+    "nombre": "Alto Mijares – Olba — El paraiso",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/alto-mijares",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/alto-mijares"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1273898235",
+    "nombre": "Más allá",
+    "lat": 40.1341,
+    "lon": -0.67394
+   },
+   "campos": {
+    "nombre": "Alto Mijares – Olba — Más allá",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/alto-mijares",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/alto-mijares"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n2519616735",
+    "nombre": "Crestas de la Cruz",
+    "lat": 42.10621,
+    "lon": 0.2631
+   },
+   "campos": {
+    "nombre": "Olvena — Crestas de la Cruz",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/olvena",
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Hubo limitación por alimoche en la pared de la Peña del Santo Cristo (zona de «Axterix», «Frixis» y «Duquesa Esmeralda», 1/4–31/8) que terminó en 2025; la Cresta de la Cruz y la ferrata no estaban afectadas: https://montanaregulada.org/area/olvena"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/olvena",
+    "https://montanaregulada.org/area/olvena"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1154036921",
+    "nombre": "La gran Placa",
+    "lat": 41.49439,
+    "lon": -1.45976
+   },
+   "campos": {
+    "nombre": "Morata de Jalón — La gran Placa",
+    "estilos": null,
+    "roca": "limestone",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/morata-de-jalon",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/morata-de-jalon/topos",
+    "origen": null,
+    "regulacion": "Prohibido acampar en las zonas de escalada (según theCrag)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/morata-de-jalon"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n2519616736",
+    "nombre": "Pared del Santo Cristo",
+    "lat": 42.10597,
+    "lon": 0.26219
+   },
+   "campos": {
+    "nombre": "Olvena — Pared del Santo Cristo",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/olvena",
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Hubo limitación por alimoche en la pared de la Peña del Santo Cristo (zona de «Axterix», «Frixis» y «Duquesa Esmeralda», 1/4–31/8) que terminó en 2025; la Cresta de la Cruz y la ferrata no estaban afectadas: https://montanaregulada.org/area/olvena"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/olvena",
+    "https://montanaregulada.org/area/olvena"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n4453252004",
+    "nombre": "Pared de las Torcas",
+    "lat": 41.4988,
+    "lon": -1.4621
+   },
+   "campos": {
+    "nombre": "Morata de Jalón — Pared de las Torcas",
+    "estilos": null,
+    "roca": "limestone",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/morata-de-jalon",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/morata-de-jalon/topos",
+    "origen": null,
+    "regulacion": "Prohibido acampar en las zonas de escalada (según theCrag)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/morata-de-jalon"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w589511900",
+    "nombre": "El Delfín",
+    "lat": 42.28947,
+    "lon": -0.08073
+   },
+   "campos": {
+    "nombre": "Rodellar — El Delfín",
+    "estilos": null,
+    "roca": "limestone",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/rodellar",
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Rodellar es sector permitido todo el año para escalada deportiva dentro del Parque Natural de Guara. Parque Natural de la Sierra y Cañones de Guara: escalada regulada por la Orden de 28-12-2015 (BOA 8-2-2016), con sectores permitidos, periodos y zonas de tranquilidad; consultar el folleto oficial: https://www.aragon.es/documents/20127/674325/GUARA.pdf/ff4b6fed-9196-86f8-0f96-fe467cef81ef"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/rodellar",
+    "https://www.aragon.es/documents/20127/674325/GUARA.pdf/ff4b6fed-9196-86f8-0f96-fe467cef81ef"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n4470637331",
+    "nombre": "Peñarroya",
+    "lat": 41.45148,
+    "lon": -0.97723
+   },
+   "campos": {
+    "nombre": "Jaulín — Peñarroya",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/jaulin",
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Según Montaña Regulada, escalada solo permitida a personas federadas: https://montanaregulada.org/area/jaulin"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/jaulin",
+    "https://montanaregulada.org/area/jaulin"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1154038612",
+    "nombre": "Macizo del Alí",
+    "lat": 41.4929,
+    "lon": -1.45674
+   },
+   "campos": {
+    "nombre": "Morata de Jalón — Macizo del Alí",
+    "estilos": null,
+    "roca": "limestone",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/morata-de-jalon",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/morata-de-jalon/topos",
+    "origen": null,
+    "regulacion": "Prohibido acampar en las zonas de escalada (según theCrag)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/morata-de-jalon"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n2526731174",
+    "nombre": "Sector Lunera (escalada)",
+    "lat": 42.1037,
+    "lon": 0.27173
+   },
+   "campos": {
+    "nombre": "Olvena — Lunera",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/olvena",
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Hubo limitación por alimoche en la pared de la Peña del Santo Cristo (zona de «Axterix», «Frixis» y «Duquesa Esmeralda», 1/4–31/8) que terminó en 2025; la Cresta de la Cruz y la ferrata no estaban afectadas: https://montanaregulada.org/area/olvena"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/olvena",
+    "https://montanaregulada.org/area/olvena"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w971357341",
+    "nombre": "Sombra perpetua / Tubo",
+    "lat": 40.12743,
+    "lon": -0.68415
+   },
+   "campos": {
+    "nombre": "Alto Mijares – Olba — Sombra perpetua / Tubo",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/alto-mijares",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/alto-mijares"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1378180251",
+    "nombre": "El cielo nocturno",
+    "lat": 40.13236,
+    "lon": -0.67356
+   },
+   "campos": {
+    "nombre": "Alto Mijares – Olba — El cielo nocturno",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/alto-mijares",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/alto-mijares"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n4453252005",
+    "nombre": "Aguja del Paraíso",
+    "lat": 41.49932,
+    "lon": -1.4618
+   },
+   "campos": {
+    "nombre": "Morata de Jalón — Aguja del Paraíso",
+    "estilos": null,
+    "roca": "limestone",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/morata-de-jalon",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/morata-de-jalon/topos",
+    "origen": null,
+    "regulacion": "Prohibido acampar en las zonas de escalada (según theCrag)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/morata-de-jalon"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1154036924",
+    "nombre": "Aguja coñeriza",
+    "lat": 41.49123,
+    "lon": -1.46211
+   },
+   "campos": {
+    "nombre": "Morata de Jalón — Aguja coñeriza",
+    "estilos": null,
+    "roca": "limestone",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/morata-de-jalon",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/morata-de-jalon/topos",
+    "origen": null,
+    "regulacion": "Prohibido acampar en las zonas de escalada (según theCrag)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/morata-de-jalon"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n10781179787",
+    "nombre": "Gran Bóveda",
+    "lat": 42.28603,
+    "lon": -0.08294
+   },
+   "campos": {
+    "nombre": "Rodellar — Gran Bóveda",
+    "estilos": null,
+    "roca": "limestone",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/rodellar",
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Rodellar es sector permitido todo el año para escalada deportiva dentro del Parque Natural de Guara. Parque Natural de la Sierra y Cañones de Guara: escalada regulada por la Orden de 28-12-2015 (BOA 8-2-2016), con sectores permitidos, periodos y zonas de tranquilidad; consultar el folleto oficial: https://www.aragon.es/documents/20127/674325/GUARA.pdf/ff4b6fed-9196-86f8-0f96-fe467cef81ef"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/rodellar",
+    "https://www.aragon.es/documents/20127/674325/GUARA.pdf/ff4b6fed-9196-86f8-0f96-fe467cef81ef"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1154038610",
+    "nombre": "El Almendro",
+    "lat": 41.49264,
+    "lon": -1.45733
+   },
+   "campos": {
+    "nombre": "Morata de Jalón — El Almendro",
+    "estilos": null,
+    "roca": "limestone",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/morata-de-jalon",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/morata-de-jalon/topos",
+    "origen": null,
+    "regulacion": "Prohibido acampar en las zonas de escalada (según theCrag)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/morata-de-jalon"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1378180249",
+    "nombre": "Sol de invierno",
+    "lat": 40.13353,
+    "lon": -0.6751
+   },
+   "campos": {
+    "nombre": "Alto Mijares – Olba — Sol de invierno",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/alto-mijares",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/alto-mijares"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n4451964818",
+    "nombre": "Sector Sol",
+    "lat": 41.45459,
+    "lon": -0.98203
+   },
+   "campos": {
+    "nombre": "Jaulín — Sol",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/jaulin",
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Según Montaña Regulada, escalada solo permitida a personas federadas: https://montanaregulada.org/area/jaulin"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/jaulin",
+    "https://montanaregulada.org/area/jaulin"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1154038609",
+    "nombre": "Placa del Búho",
+    "lat": 41.49432,
+    "lon": -1.45721
+   },
+   "campos": {
+    "nombre": "Morata de Jalón — Placa del Búho",
+    "estilos": null,
+    "roca": "limestone",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/morata-de-jalon",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/morata-de-jalon/topos",
+    "origen": null,
+    "regulacion": "Prohibido acampar en las zonas de escalada (según theCrag)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/morata-de-jalon"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w237306407",
+    "nombre": "Casucho",
+    "lat": 40.12955,
+    "lon": -0.67348
+   },
+   "campos": {
+    "nombre": "Alto Mijares – Olba — Casucho",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/alto-mijares",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/alto-mijares"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1378180253",
+    "nombre": "Olimpo",
+    "lat": 40.13181,
+    "lon": -0.6747
+   },
+   "campos": {
+    "nombre": "Alto Mijares – Olba — Olimpo",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/alto-mijares",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/alto-mijares"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n4470637330",
+    "nombre": "Peñarroya",
+    "lat": 41.4516,
+    "lon": -0.97756
+   },
+   "campos": {
+    "nombre": "Jaulín — Peñarroya",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/jaulin",
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Según Montaña Regulada, escalada solo permitida a personas federadas: https://montanaregulada.org/area/jaulin"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/jaulin",
+    "https://montanaregulada.org/area/jaulin"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n4451964819",
+    "nombre": "Sector Boulder",
+    "lat": 41.45472,
+    "lon": -0.98235
+   },
+   "campos": {
+    "nombre": "Jaulín — Boulder",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/jaulin",
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Según Montaña Regulada, escalada solo permitida a personas federadas: https://montanaregulada.org/area/jaulin"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/jaulin",
+    "https://montanaregulada.org/area/jaulin"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1378180243",
+    "nombre": "Imperio del sol",
+    "lat": 40.12955,
+    "lon": -0.68224
+   },
+   "campos": {
+    "nombre": "Alto Mijares – Olba — Imperio del sol",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/alto-mijares",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/alto-mijares"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1360991844",
+    "nombre": "El mirador",
+    "lat": 40.12477,
+    "lon": -0.67828
+   },
+   "campos": {
+    "nombre": "Alto Mijares – Olba — El mirador",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/alto-mijares",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/alto-mijares"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w971357340",
+    "nombre": "Obras selectas",
+    "lat": 40.12747,
+    "lon": -0.68358
+   },
+   "campos": {
+    "nombre": "Alto Mijares – Olba — Obras selectas",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/alto-mijares",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/alto-mijares"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w971357339",
+    "nombre": "Central park",
+    "lat": 40.12718,
+    "lon": -0.68332
+   },
+   "campos": {
+    "nombre": "Alto Mijares – Olba — Central park",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/alto-mijares",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/alto-mijares"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1154036919",
+    "nombre": "la Boina",
+    "lat": 41.49553,
+    "lon": -1.46158
+   },
+   "campos": {
+    "nombre": "Morata de Jalón — la Boina",
+    "estilos": null,
+    "roca": "limestone",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/morata-de-jalon",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/morata-de-jalon/topos",
+    "origen": null,
+    "regulacion": "Prohibido acampar en las zonas de escalada (según theCrag)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/morata-de-jalon"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1378180245",
+    "nombre": "Bastion",
+    "lat": 40.1298,
+    "lon": -0.68197
+   },
+   "campos": {
+    "nombre": "Alto Mijares – Olba — Bastion",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/alto-mijares",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/alto-mijares"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n4493434791",
+    "nombre": "Sector Tocho",
+    "lat": 41.45443,
+    "lon": -0.98043
+   },
+   "campos": {
+    "nombre": "Jaulín — Tocho",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/jaulin",
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Según Montaña Regulada, escalada solo permitida a personas federadas: https://montanaregulada.org/area/jaulin"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/jaulin",
+    "https://montanaregulada.org/area/jaulin"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n4453252006",
+    "nombre": "El Jardín del Edén",
+    "lat": 41.49958,
+    "lon": -1.46133
+   },
+   "campos": {
+    "nombre": "Morata de Jalón — El Jardín del Edén",
+    "estilos": null,
+    "roca": "limestone",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/morata-de-jalon",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/morata-de-jalon/topos",
+    "origen": null,
+    "regulacion": "Prohibido acampar en las zonas de escalada (según theCrag)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/morata-de-jalon"
+   ],
+   "confianza": "media"
   }
  ],
  "faltan": []
