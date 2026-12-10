@@ -1,6 +1,6 @@
 {
  "zona": "Galicia, Asturias y Cantabria",
- "generado": "2026-12-10 13:08",
+ "generado": "2026-12-10 13:10",
  "nota": "Propuesta del agente «escalada nor» para el integrador. Solo datos factuales en pocas palabras y ENLACES (fichas, croquis gratuitos, normativa); no se copian descripciones, reseñas ni croquis. «parking» solo cuando una fuente lo publica. Estilos con los códigos de escalada.json (d deportiva, c clásica, b bloque, t top-rope, l varios largos, x mixta, h hielo, w psicobloc); roca con los valores de OSM de escalada.json; orientación en castellano (N, NE, E, SE, S, SO, O, NO; «todas»). nv/gmin/gmax/long_max: los de la fuente citada (si es un intervalo, valor aproximado y se dice en «nota»). «origen» = enlace al portal/dato oficial u OSM del que viene el punto, que ya no debe ser el enlace principal. Faltan del mapa: además de «faltan» aquí, ver propuestas/faltan-gal.json (theCrag de Galicia, León y Cantabria, ya recogidos por otro agente; no se repiten).",
  "items": [
   {
@@ -246,8 +246,12 @@
     "web": "https://rocaverdeclimbing.com/villa-de-sub-pdf-valles-de-trubia/",
     "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2021/05/Villa-de-Sub_ES_EN_30052021.pdf",
     "regulacion": "Asturias, Resolución de 15-11-2022 (BOPA n.º 229, 29-11-2022, cód. 2022-08823) por nidificación de rapaces: alimoche, prohibido en Entresierras, Lachepa, Pie de las Tejas y Peña Blanca del 1-mar al 31-ago. Mapa oficial en SITPA-IDEAS. https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf",
-    "nota": "Cresta con varios espolones de placa vertical o tumbada, mayoría hasta 6º medio; algún largo extra en Peña Blanca; solana (mucho calor en verano).",
-    "origen": "https://www.openstreetmap.org/node/9788822517"
+    "nota": "Cresta con varios espolones de placa vertical o tumbada, mayoría hasta 6º medio; algún largo extra en Peña Blanca; solana (mucho calor en verano). nv y grados contados del croquis gratuito de Roca Verde (puede no incluir todos los sectores).",
+    "origen": "https://www.openstreetmap.org/node/9788822517",
+    "nv": 26,
+    "gmin": "V",
+    "gmax": "7c+",
+    "long_max": 35
    },
    "fuentes": [
     "https://rocaverdeclimbing.com/villa-de-sub-pdf-valles-de-trubia/",
@@ -494,8 +498,12 @@
     "web": "https://rocaverdeclimbing.com/valle-de-lago-pdf-valles-de-trubia/",
     "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2021/04/Valle-de-Lago-ES_EN_19042021.pdf",
     "regulacion": "Parque Natural de Somiedo (Reserva de la Biosfera): consultar normas del parque antes de ir.",
-    "nota": "Croquis gratis de Roca Verde (2021) con los sectores de Valle de Lago.",
-    "parking": null
+    "nota": "Croquis gratis de Roca Verde (2021) con los sectores de Valle de Lago. nv y grados contados del croquis gratuito de Roca Verde (puede no incluir todos los sectores).",
+    "parking": null,
+    "nv": 11,
+    "gmin": "IV+",
+    "gmax": "7a+",
+    "long_max": 30
    },
    "fuentes": [
     "https://rocaverdeclimbing.com/valle-de-lago-pdf-valles-de-trubia/"
@@ -563,8 +571,12 @@
     "web": "https://rocaverdeclimbing.com/mergullo-corto-y-desplomado-pdf-mergullo-short-steep-pdf/",
     "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2021/03/Mergullo-PDF-08032021.pdf",
     "regulacion": "Asturias, Resolución de 15-11-2022 (BOPA n.º 229, 29-11-2022, cód. 2022-08823) por nidificación de rapaces: alimoche y halcón: prohibida la escalada en toda la escuela (sector Mergullo) del 1-mar al 31-ago. Mapa oficial en SITPA-IDEAS. https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf",
-    "nota": "Vías cortas y desplomadas en caliza compacta (Roca Verde).",
-    "origen": "https://sigvisor.asturias.es/SITPA3D/?webscene=984667c413794b03afb571568c3c7faf"
+    "nota": "Vías cortas y desplomadas en caliza compacta (Roca Verde). nv y grados contados del croquis gratuito de Roca Verde (puede no incluir todos los sectores).",
+    "origen": "https://sigvisor.asturias.es/SITPA3D/?webscene=984667c413794b03afb571568c3c7faf",
+    "nv": 16,
+    "gmin": "6b+",
+    "gmax": "8a",
+    "long_max": 20
    },
    "fuentes": [
     "https://rocaverdeclimbing.com/mergullo-corto-y-desplomado-pdf-mergullo-short-steep-pdf/",
@@ -723,7 +735,12 @@
     "web": "https://rocaverdeclimbing.com/",
     "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2021/03/Pena-Miel-ES_EN-27032021.pdf",
     "regulacion": "Asturias, Resolución de 15-11-2022 (BOPA n.º 229, 29-11-2022, cód. 2022-08823) por nidificación de rapaces: alimoche y buitre: prohibido en el sector Peña Miel del 15-dic al 31-ago. Mapa oficial en SITPA-IDEAS. https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf",
-    "origen": "https://sigvisor.asturias.es/SITPA3D/?webscene=e78d15bd98a84daeb32e08e1ba94d0a5"
+    "origen": "https://sigvisor.asturias.es/SITPA3D/?webscene=e78d15bd98a84daeb32e08e1ba94d0a5",
+    "nv": 16,
+    "gmin": "6c",
+    "gmax": "7c+",
+    "long_max": 30,
+    "nota": "nv y grados contados del croquis gratuito de Roca Verde (puede no incluir todos los sectores)."
    },
    "fuentes": [
     "https://rocaverdeclimbing.com/wp-content/uploads/2021/03/Pena-Miel-ES_EN-27032021.pdf",
@@ -1126,8 +1143,11 @@
     "web": "https://rocaverdeclimbing.com/seguenco-pdf-asturias-oriente/",
     "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2021/04/Seguenco_ES_EN_19042021.pdf",
     "regulacion": "Asturias, Resolución de 15-11-2022 (BOPA n.º 229, 29-11-2022, cód. 2022-08823) por nidificación de rapaces: alimoche: prohibida en toda la zona del 1-mar al 31-ago. Mapa oficial en SITPA-IDEAS. https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf",
-    "nota": "Cuatro muros pequeños de caliza; lo mejor entre 6b y 6c (sector El Picón, vía de 35 m); sombra casi todo el día.",
-    "origen": "https://sigvisor.asturias.es/SITPA3D/?webscene=2a0a0bbca7e14be9bd2332e093e2228d"
+    "nota": "Cuatro muros pequeños de caliza; lo mejor entre 6b y 6c (sector El Picón, vía de 35 m); sombra casi todo el día. nv y grados contados del croquis gratuito de Roca Verde (puede no incluir todos los sectores).",
+    "origen": "https://sigvisor.asturias.es/SITPA3D/?webscene=2a0a0bbca7e14be9bd2332e093e2228d",
+    "nv": 18,
+    "gmin": "IV+",
+    "gmax": "7a+"
    },
    "fuentes": [
     "https://rocaverdeclimbing.com/seguenco-pdf-asturias-oriente/",
@@ -2441,7 +2461,1531 @@
     "https://www.camptocamp.org/waypoints/189220"
    ],
    "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-4",
+    "nombre": "Cabo Prior",
+    "lat": 43.561486,
+    "lon": -8.315277
+   },
+   "campos": {
+    "nombre": "Cabo Prior (Ferrol)",
+    "nv": 263,
+    "web": "https://www.thecrag.com/es/escalar/spain/cabo-prior",
+    "croquis": "https://lazonasucia.wordpress.com/cabo-prior-ferrol-la-coruna/",
+    "estilos": "dc",
+    "roca": "granite",
+    "nota": "263 vías en theCrag; acantilado marino: ojo a mareas y mar.",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/cabo-prior",
+    "https://lazonasucia.wordpress.com/cabo-prior-ferrol-la-coruna/"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-117",
+    "nombre": "Cabo Prioriño",
+    "lat": 43.473851,
+    "lon": -8.335876
+   },
+   "campos": {
+    "nombre": "Cabo Prioriño (Ferrol)",
+    "nv": 56,
+    "web": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6656162511",
+    "croquis": "https://lazonasucia.wordpress.com/cabo-priorino/",
+    "estilos": "dc",
+    "roca": "granite",
+    "orient": "todas",
+    "long_max": 15,
+    "acceso": "5–10 min y rápel de acceso",
+    "nota": "56 vías en theCrag; acceso con rápel y pendiente de las mareas.",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6656162511",
+    "https://lazonasucia.wordpress.com/cabo-priorino/",
+    "https://climbingaway.fr/en/climbing-areas/cabo-priorino"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-29",
+    "nombre": "Prioriño",
+    "lat": 43.471359,
+    "lon": -8.324203
+   },
+   "campos": {
+    "nombre": "Prioriño (bloque, Ferrol)",
+    "web": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6656162511",
+    "croquis": "https://lazonasucia.wordpress.com/cabo-priorino/",
+    "estilos": "b",
+    "roca": "granite",
+    "nota": "Bloque junto a la escuela de Cabo Prioriño.",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6656162511",
+    "https://lazonasucia.wordpress.com/cabo-priorino/"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-0",
+    "nombre": "Acantilados de Chanteiro",
+    "lat": 43.443089,
+    "lon": -8.315449
+   },
+   "campos": {
+    "nombre": "Acantilados de Chanteiro (Ares)",
+    "nv": 60,
+    "web": "https://www.thecrag.com/es/escalar/spain/acantilados-de-chanteiro",
+    "croquis": "https://lazonasucia.wordpress.com/acantalidados-de-chanteiro-la-coruna/",
+    "estilos": "d",
+    "roca": "granite",
+    "nota": "60 vías en theCrag; acantilado marino.",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/acantilados-de-chanteiro",
+    "https://lazonasucia.wordpress.com/acantalidados-de-chanteiro-la-coruna/"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n3757608099",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 43.45045,
+    "lon": -8.3096
+   },
+   "campos": {
+    "nombre": "Zona de escalada sin nombre (Ares, junto a Chanteiro)",
+    "web": "https://www.thecrag.com/es/escalar/spain/acantilados-de-chanteiro",
+    "croquis": "https://lazonasucia.wordpress.com/acantalidados-de-chanteiro-la-coruna/",
+    "nota": "Punto OSM a ~1 km de los acantilados de Chanteiro: probable sector de Chanteiro.",
+    "parking": null,
+    "origen": "https://www.openstreetmap.org/node/3757608099"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/acantilados-de-chanteiro",
+    "https://lazonasucia.wordpress.com/acantalidados-de-chanteiro-la-coruna/"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-47",
+    "nombre": "Campelo",
+    "lat": 43.571188,
+    "lon": -8.219147
+   },
+   "campos": {
+    "nombre": "Campelo (Narón)",
+    "nv": 14,
+    "web": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/9639622431",
+    "estilos": "b",
+    "roca": "granite",
+    "nota": "14 vías/problemas en theCrag.",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/9639622431"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n14113135622",
+    "nombre": "O Cravadoiro",
+    "lat": 43.7086,
+    "lon": -7.90121
+   },
+   "campos": {
+    "nombre": "O Cravadoiro (Cariño)",
+    "nv": 38,
+    "web": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6588735414",
+    "nota": "38 vías en theCrag.",
+    "parking": null,
+    "origen": "https://www.openstreetmap.org/node/14113135622"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6588735414"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n10052309750",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 43.70782,
+    "lon": -7.9757
+   },
+   "campos": {
+    "nombre": "Zona de escalada (Cedeira, Serra da Capelada)",
+    "nv": 1,
+    "web": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/12819279552",
+    "nota": "OSM: 1 vía suelta; theCrag tiene «Serra da Capelada» con 1 vía.",
+    "parking": null,
+    "origen": "https://www.openstreetmap.org/node/10052309750"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/12819279552"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-16",
+    "nombre": "Eume",
+    "lat": 43.409942,
+    "lon": -8.00869
+   },
+   "campos": {
+    "nombre": "Eume (Presa do Eume)",
+    "nv": 136,
+    "web": "https://www.thecrag.com/es/escalar/spain/presa-do-eume",
+    "croquis": "https://lazonasucia.wordpress.com/eume-a-coruna/",
+    "estilos": "d",
+    "roca": "granite",
+    "regulacion": "Dentro del Parque Natural Fragas do Eume: sus usos los regula el PRUX (Decreto 21/2023); no se ha comprobado qué dice de la escalada: consultar antes. https://patrimonionatural.xunta.gal/sites/default/files/parques/Decreto_21_2023_de_2_de%20marzo_PRUX_EUME_cas.pdf",
+    "nota": "136 vías en theCrag.",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/presa-do-eume",
+    "https://lazonasucia.wordpress.com/eume-a-coruna/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-118",
+    "nombre": "Acantilados de Suevos",
+    "lat": 43.345779,
+    "lon": -8.498096
+   },
+   "campos": {
+    "nombre": "Acantilados de Suevos (Arteixo)",
+    "web": "https://www.thecrag.com/es/escalar/spain/acantilados-de-suevos",
+    "croquis": "https://lazonasucia.wordpress.com/acantilados-de-suevos/",
+    "estilos": "d",
+    "roca": "granite",
+    "regulacion": "theCrag marca la zona como «Cerrado»: comprobar si se puede escalar. https://www.thecrag.com/es/escalar/spain/acantilados-de-suevos",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/acantilados-de-suevos",
+    "https://lazonasucia.wordpress.com/acantilados-de-suevos/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-45",
+    "nombre": "Xermaña",
+    "lat": 43.316966,
+    "lon": -8.581524
+   },
+   "campos": {
+    "nombre": "Xermaña / Sorrizo (Arteixo)",
+    "nv": 30,
+    "web": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/1276754601",
+    "croquis": "https://lazonasucia.wordpress.com/xermania-a-coruna/",
+    "estilos": "d",
+    "roca": "granite",
+    "orient": "NO",
+    "gmin": "4c",
+    "gmax": "7b",
+    "long_max": 30,
+    "acceso": "unos 2 min, bajada fuerte",
+    "parking": [
+     43.31694,
+     -8.58139
+    ],
+    "regulacion": "Aviso de ClimbingAway: muchas chapas en mal estado (las de maillón rojo, peligrosas); casco recomendable; ojo a mareas. https://climbingaway.fr/en/climbing-areas/xermana",
+    "nota": "30 vías en theCrag."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/1276754601",
+    "https://lazonasucia.wordpress.com/xermania-a-coruna/",
+    "https://climbingaway.fr/en/climbing-areas/xermana"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n9748721703",
+    "nombre": "O Petón",
+    "lat": 43.23127,
+    "lon": -8.41088
+   },
+   "campos": {
+    "nombre": "O Petón / Petón do Xalo (Culleredo)",
+    "nv": 236,
+    "web": "https://www.thecrag.com/es/escalar/spain/peton-de-xalo",
+    "estilos": "d",
+    "roca": "granite",
+    "nota": "236 vías en theCrag para Petón do Xalo; comprobar que el punto OSM «O Petón» es esa escuela.",
+    "parking": null,
+    "origen": "https://www.openstreetmap.org/node/9748721703"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/peton-de-xalo"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n10931320542",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 43.24476,
+    "lon": -8.40166
+   },
+   "campos": {
+    "nombre": "Zona de escalada sin nombre (Culleredo)",
+    "web": "https://www.thecrag.com/es/escalar/spain/peton-de-xalo",
+    "nota": "Punto OSM a ~1,5 km de O Petón; posible sector de Xalo o de Celas (97 vías en theCrag).",
+    "parking": null,
+    "origen": "https://www.openstreetmap.org/node/10931320542"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/peton-de-xalo",
+    "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6593231607"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch1-374",
+    "nombre": "Los rosales",
+    "lat": 43.373112,
+    "lon": -8.404541
+   },
+   "campos": {
+    "nombre": "Los Rosales (bloque, A Coruña)",
+    "estilos": "b",
+    "roca": "granite",
+    "nota": "Bloque urbano; sin ficha ni croquis localizados.",
+    "parking": null
+   },
+   "fuentes": [],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-17",
+    "nombre": "Figueiras",
+    "lat": 42.901496,
+    "lon": -8.588991
+   },
+   "campos": {
+    "nombre": "Figueiras (Santiago)",
+    "nv": 34,
+    "web": "https://www.thecrag.com/es/escalar/spain/figueiras",
+    "croquis": "https://lazonasucia.wordpress.com/figueiras-santiago/",
+    "estilos": "d",
+    "roca": "granite",
+    "orient": "todas",
+    "gmin": "3c",
+    "gmax": "7a",
+    "long_max": 16,
+    "acceso": "5–10 min en llano",
+    "nota": "34 vías en theCrag; buena para iniciación.",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/figueiras",
+    "https://lazonasucia.wordpress.com/figueiras-santiago/",
+    "https://climbingaway.fr/en/climbing-areas/figueiras"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-5",
+    "nombre": "Carcacia o Herbón",
+    "lat": 42.744806,
+    "lon": -8.622036
+   },
+   "campos": {
+    "nombre": "Carcacia / Herbón (Padrón)",
+    "croquis": "https://lazonasucia.wordpress.com/carcacia-o-de-herbon-concello-de-padron-a-coruna/",
+    "estilos": "d",
+    "roca": "granite",
+    "parking": null
+   },
+   "fuentes": [
+    "https://lazonasucia.wordpress.com/carcacia-o-de-herbon-concello-de-padron-a-coruna/"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-7",
+    "nombre": "Castro de Baroña",
+    "lat": 42.697009,
+    "lon": -9.030762
+   },
+   "campos": {
+    "nombre": "Castro de Baroña (Porto do Son)",
+    "nv": 61,
+    "web": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6624074469",
+    "croquis": "https://lazonasucia.wordpress.com/castro-de-barona-a-coruna/",
+    "estilos": "d",
+    "roca": "granite",
+    "nota": "61 vías en theCrag; junto al castro (yacimiento arqueológico): respetar el BIC.",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6624074469",
+    "https://lazonasucia.wordpress.com/castro-de-barona-a-coruna/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n11962345697",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 42.98498,
+    "lon": -9.0084
+   },
+   "campos": {
+    "nombre": "Zona de escalada sin nombre (Mazaricos)",
+    "web": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/3780659055",
+    "nota": "Punto OSM sin nombre; ¿Pedra Serpal (35 vías en theCrag)? Sin confirmar.",
+    "parking": null,
+    "origen": "https://www.openstreetmap.org/node/11962345697"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/3780659055"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-48",
+    "nombre": "Punta Nariga",
+    "lat": 43.320182,
+    "lon": -8.90974
+   },
+   "campos": {
+    "nombre": "Punta Nariga / Mens (Malpica)",
+    "nv": 348,
+    "web": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/1276754301",
+    "estilos": "b",
+    "roca": "granite",
+    "nota": "Zona de bloque «Mens – Punta Nariga»: 348 problemas en theCrag.",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/1276754301"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-49",
+    "nombre": "Corme",
+    "lat": 43.270144,
+    "lon": -8.97686
+   },
+   "campos": {
+    "nombre": "Corme (Ponteceso)",
+    "nv": 261,
+    "web": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/1276754361",
+    "estilos": "b",
+    "roca": "granite",
+    "nota": "261 problemas de bloque en theCrag.",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/1276754361"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-50",
+    "nombre": "Traba",
+    "lat": 43.16819,
+    "lon": -9.041061
+   },
+   "campos": {
+    "nombre": "Traba – Recesindes (Laxe)",
+    "nv": 101,
+    "web": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6588692220",
+    "estilos": "b",
+    "roca": "granite",
+    "nota": "101 problemas en theCrag.",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6588692220"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-144",
+    "nombre": "Santa Mariña",
+    "lat": 43.190003,
+    "lon": -9.097753
+   },
+   "campos": {
+    "nombre": "Santa Mariña (Camariñas)",
+    "nv": 33,
+    "web": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6588705777",
+    "estilos": "b",
+    "roca": "granite",
+    "nota": "33 problemas en theCrag.",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6588705777"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-160",
+    "nombre": "Cintolo",
+    "lat": 43.406045,
+    "lon": -7.358437
+   },
+   "campos": {
+    "nombre": "Cova do Rei Cintolo (Mondoñedo)",
+    "nv": 16,
+    "web": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6588655872",
+    "croquis": "https://lazonasucia.wordpress.com/cintolo/",
+    "estilos": "d",
+    "roca": "limestone",
+    "nota": "16 vías en theCrag.",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6588655872",
+    "https://lazonasucia.wordpress.com/cintolo/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-30",
+    "nombre": "Barredo",
+    "lat": 43.044304,
+    "lon": -7.406158
+   },
+   "campos": {
+    "nombre": "Barredo (Castroverde)",
+    "nv": 40,
+    "web": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6647152950",
+    "estilos": "b",
+    "nota": "40 problemas/vías en theCrag.",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6647152950"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-59",
+    "nombre": "Guitiriz",
+    "lat": 43.223316,
+    "lon": -7.903461
+   },
+   "campos": {
+    "nombre": "Guitiriz",
+    "nv": 7,
+    "web": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/9639194223",
+    "estilos": "b",
+    "nota": "7 en theCrag.",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/9639194223"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-58",
+    "nombre": "Bloques del embalse, Francos",
+    "lat": 42.876467,
+    "lon": -7.536621
+   },
+   "campos": {
+    "nombre": "Bloques del embalse (Francos, Guntín)",
+    "estilos": "b",
+    "nota": "Sin ficha localizada.",
+    "parking": null
+   },
+   "fuentes": [],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-15",
+    "nombre": "Visuña",
+    "lat": 42.602315,
+    "lon": -7.065389
+   },
+   "campos": {
+    "nombre": "Visuña (Folgoso do Courel)",
+    "nv": 26,
+    "web": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/1295015925",
+    "croquis": "https://lazonasucia.wordpress.com/escuela-de-escalada-de-visuna-a-rua-ourense/",
+    "estilos": "d",
+    "roca": "limestone",
+    "regulacion": "Dentro de la Serra do Courel (ZEC/Geoparque Montañas do Courel): consultar normas de la zona protegida.",
+    "nota": "26 vías en theCrag.",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/1295015925",
+    "https://lazonasucia.wordpress.com/escuela-de-escalada-de-visuna-a-rua-ourense/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1011345473",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 42.99029,
+    "lon": -7.63151
+   },
+   "campos": {
+    "nombre": "Zona de escalada sin nombre (Lugo)",
+    "nota": "Punto OSM sin nombre cerca de Lugo capital; sin identificar.",
+    "parking": null,
+    "origen": "https://www.openstreetmap.org/way/1011345473"
+   },
+   "fuentes": [],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n7899799157",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 43.00126,
+    "lon": -7.60404
+   },
+   "campos": {
+    "nombre": "Zona de escalada sin nombre (Lugo)",
+    "nota": "Punto OSM sin nombre cerca de Lugo capital; sin identificar.",
+    "parking": null,
+    "origen": "https://www.openstreetmap.org/node/7899799157"
+   },
+   "fuentes": [],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1013208527",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 43.57314,
+    "lon": -7.25249
+   },
+   "campos": {
+    "nombre": "Zona de escalada sin nombre (Foz)",
+    "nota": "Punto OSM sin nombre; sin identificar.",
+    "parking": null,
+    "origen": "https://www.openstreetmap.org/way/1013208527"
+   },
+   "fuentes": [],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n2333474404",
+    "nombre": "Canóns do Sil",
+    "lat": 42.43473,
+    "lon": -7.70433
+   },
+   "campos": {
+    "nombre": "Canóns do Sil (Ribeira Sacra)",
+    "nv": 170,
+    "web": "https://www.thecrag.com/es/escalar/spain/canon-del-sil",
+    "estilos": "d",
+    "roca": "granite",
+    "regulacion": "Dentro del Parque Natural / ZEC Canón do Sil: consultar normas de uso del espacio.",
+    "nota": "170 vías en theCrag para el Cañón del Sil.",
+    "parking": null,
+    "origen": "https://www.openstreetmap.org/node/2333474404"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/canon-del-sil"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-57",
+    "nombre": "Pena Corneira",
+    "lat": 42.372496,
+    "lon": -8.179836
+   },
+   "campos": {
+    "nombre": "Pena Corneira (bloque, Leiro)",
+    "nv": 531,
+    "web": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/1276754421",
+    "estilos": "b",
+    "roca": "granite",
+    "nota": "Zona de bloque de referencia en Galicia: 531 problemas en theCrag.",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/1276754421",
+    "http://penacorneira.blogspot.com/"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch1-375",
+    "nombre": "Pena Corneira",
+    "lat": 42.382894,
+    "lon": -8.206787
+   },
+   "campos": {
+    "nombre": "Pena Corneira (bloque, Leiro)",
+    "nv": 531,
+    "web": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/1276754421",
+    "estilos": "b",
+    "roca": "granite",
+    "nota": "Duplicado de gch2-57 (~2,5 km): fusionar.",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/1276754421",
+    "http://penacorneira.blogspot.com/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-127",
+    "nombre": "Manzaneda",
+    "lat": 42.253331,
+    "lon": -7.292519
+   },
+   "campos": {
+    "nombre": "Cabeza de Manzaneda / Aguilladas",
+    "nv": 14,
+    "web": "https://www.thecrag.com/es/escalar/spain/manzeneda",
+    "croquis": "https://lazonasucia.wordpress.com/manzaneda/",
+    "estilos": "d",
+    "roca": "granite",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/manzeneda",
+    "https://lazonasucia.wordpress.com/manzaneda/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-128",
+    "nombre": "Penedos de Oulego",
+    "lat": 42.513994,
+    "lon": -6.92379
+   },
+   "campos": {
+    "nombre": "Penedos de Oulego (Rubiá)",
+    "web": "https://www.thecrag.com/es/escalar/spain/penedos-de-oulego",
+    "croquis": "https://lazonasucia.wordpress.com/penedos-de-oulego/",
+    "estilos": "d",
+    "roca": "limestone",
+    "orient": "SO;S",
+    "gmin": "5c",
+    "gmax": "8a",
+    "long_max": 30,
+    "acceso": "unos 7 min de subida",
+    "regulacion": "theCrag marca la zona como «Cerrado»; está en el Parque Natural Serra da Encina da Lastra (PRUX, Decreto 101/2019): comprobar antes de ir. https://www.thecrag.com/es/escalar/spain/penedos-de-oulego",
+    "nota": "Caliza dolomítica; ClimbingAway: 25–50 vías.",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/penedos-de-oulego",
+    "https://lazonasucia.wordpress.com/penedos-de-oulego/",
+    "https://climbingaway.fr/en/climbing-areas/penedos-de-oulego"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-129",
+    "nombre": "Covas",
+    "lat": 42.487131,
+    "lon": -6.844482
+   },
+   "campos": {
+    "nombre": "Covas (Rubiá)",
+    "nv": 116,
+    "web": "https://www.thecrag.com/es/escalar/spain/covas",
+    "croquis": "https://lazonasucia.wordpress.com/covas/",
+    "estilos": "dcl",
+    "roca": "limestone",
+    "orient": "todas",
+    "gmin": "3c",
+    "gmax": "8a",
+    "long_max": 150,
+    "acceso": "10–40 min de subida",
+    "regulacion": "En el Parque Natural Serra da Encina da Lastra (PRUX, Decreto 101/2019): consultar normas del parque. https://patrimonionatural.xunta.gal/sites/default/files/parques/DECRETO_101_2019%20_PRUX_Lastra_gl.pdf",
+    "nota": "116 vías en theCrag; uno y varios largos, deportiva y clásica.",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/covas",
+    "https://lazonasucia.wordpress.com/covas/",
+    "https://climbingaway.fr/en/climbing-areas/covas"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "osmgr16795466",
+    "nombre": "Fraga de Anamão",
+    "lat": 42.00934,
+    "lon": -8.128587
+   },
+   "campos": {
+    "nombre": "Fraga de Anamão (Entrimo)",
+    "estilos": "d",
+    "gmin": "6b+",
+    "gmax": "7a",
+    "nota": "Junto a la frontera portuguesa (Parque Natural Baixa Limia–Serra do Xurés); grados de OSM.",
+    "parking": null,
+    "origen": "https://www.openstreetmap.org/relation/16795466"
+   },
+   "fuentes": [],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n2314202805",
+    "nombre": "O Galiñeiro",
+    "lat": 42.1421,
+    "lon": -8.70804
+   },
+   "campos": {
+    "nombre": "Monte Galiñeiro (Gondomar)",
+    "nv": 449,
+    "web": "https://www.thecrag.com/es/escalar/spain/monte-galineiro",
+    "estilos": "d",
+    "roca": "gneiss",
+    "orient": "NO;O;SO",
+    "gmin": "4c",
+    "gmax": "8a",
+    "long_max": 35,
+    "acceso": "unos 10 min de subida",
+    "parking": [
+     42.1425,
+     -8.7124
+    ],
+    "nota": "Escuela de referencia del sur de Galicia: 449 vías en theCrag.",
+    "origen": "https://www.openstreetmap.org/node/2314202805"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/monte-galineiro",
+    "https://climbingaway.fr/en/climbing-areas/monte-galineiro"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-123",
+    "nombre": "Faro de Budiño",
+    "lat": 42.129803,
+    "lon": -8.586931
+   },
+   "campos": {
+    "nombre": "Faro de Budiño (O Porriño)",
+    "nv": 443,
+    "web": "https://www.thecrag.com/es/escalar/spain/faro-de-budino",
+    "croquis": "https://lazonasucia.wordpress.com/faro-de-budino/",
+    "estilos": "d",
+    "roca": "granite",
+    "nota": "443 vías en theCrag.",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/faro-de-budino",
+    "https://lazonasucia.wordpress.com/faro-de-budino/"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-124",
+    "nombre": "San Cibrán",
+    "lat": 42.147719,
+    "lon": -8.58264
+   },
+   "campos": {
+    "nombre": "San Cibrán / Picoña (O Porriño)",
+    "nv": 133,
+    "web": "https://www.thecrag.com/es/escalar/spain/san-cibran",
+    "croquis": "https://lazonasucia.wordpress.com/san-cibran/",
+    "estilos": "d",
+    "roca": "granite",
+    "orient": "todas",
+    "gmin": "5c",
+    "gmax": "8a",
+    "long_max": 27,
+    "acceso": "unos 2 min en llano",
+    "parking": [
+     42.1426,
+     -8.56091
+    ],
+    "nota": "133 vías en theCrag."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/san-cibran",
+    "https://lazonasucia.wordpress.com/san-cibran/",
+    "https://climbingaway.fr/en/climbing-areas/san-cibran"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-125",
+    "nombre": "Baixo Miño",
+    "lat": 41.979145,
+    "lon": -8.875408
+   },
+   "campos": {
+    "nombre": "Baixo Miño (Oia)",
+    "web": "https://www.thecrag.com/es/escalar/spain/baixo-mino",
+    "croquis": "https://lazonasucia.wordpress.com/baixo-mino/",
+    "estilos": "d",
+    "roca": "granite",
+    "gmin": "4c",
+    "gmax": "7a",
+    "long_max": 22,
+    "parking": [
+     41.9729,
+     -8.8685
+    ],
+    "nota": "ClimbingAway: más de 200 vías en varios sectores (theCrag solo lista 15 en «Baixo Miño» y 94 en «Oia»)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/baixo-mino",
+    "https://lazonasucia.wordpress.com/baixo-mino/",
+    "https://climbingaway.fr/en/climbing-areas/baixo-mino",
+    "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/4889649423"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n2324405895",
+    "nombre": "Sector Monasterio",
+    "lat": 41.98946,
+    "lon": -8.86617
+   },
+   "campos": {
+    "nombre": "San Xián de Oia – Sector Monasterio",
+    "web": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/4889649423",
+    "croquis": "https://lazonasucia.wordpress.com/baixo-mino/",
+    "estilos": "d",
+    "roca": "granite",
+    "orient": "SO",
+    "gmin": "4c",
+    "gmax": "7b",
+    "long_max": 25,
+    "acceso": "unos 10 min",
+    "parking": [
+     41.9898,
+     -8.85765
+    ],
+    "nota": "Cuarzo y granito; ClimbingAway: 10–25 vías.",
+    "origen": "https://www.openstreetmap.org/node/2324405895"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/4889649423",
+    "https://lazonasucia.wordpress.com/baixo-mino/",
+    "https://climbingaway.fr/en/climbing-areas/san-xian-oia-sector-monasterio"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n2324405894",
+    "nombre": "Sector La Fuente",
+    "lat": 41.97639,
+    "lon": -8.87474
+   },
+   "campos": {
+    "nombre": "Sector La Fuente (Baixo Miño, Oia)",
+    "web": "https://www.thecrag.com/es/escalar/spain/baixo-mino",
+    "croquis": "https://lazonasucia.wordpress.com/baixo-mino/",
+    "estilos": "d",
+    "roca": "granite",
+    "parking": null,
+    "origen": "https://www.openstreetmap.org/node/2324405894"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/baixo-mino",
+    "https://lazonasucia.wordpress.com/baixo-mino/",
+    "https://climbingaway.fr/en/climbing-areas/baixo-mino"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-56",
+    "nombre": "Mougás",
+    "lat": 42.06669,
+    "lon": -8.894978
+   },
+   "campos": {
+    "nombre": "Pedra Rubia / Portecelo / Mougás (Oia)",
+    "nv": 110,
+    "web": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6594560268",
+    "estilos": "b",
+    "roca": "granite",
+    "nota": "110 problemas en theCrag.",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6594560268"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n2324069354",
+    "nombre": "O Centolo",
+    "lat": 42.15601,
+    "lon": -8.84973
+   },
+   "campos": {
+    "nombre": "O Centolo (Nigrán)",
+    "estilos": "d",
+    "roca": "granite",
+    "nota": "Sin ficha propia localizada; cerca de Monteferro (67 vías en theCrag, https://www.thecrag.com/es/escalar/spain/monteferro).",
+    "parking": null,
+    "origen": "https://www.openstreetmap.org/node/2324069354"
+   },
+   "fuentes": [],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-120",
+    "nombre": "Hio",
+    "lat": 42.275467,
+    "lon": -8.852062
+   },
+   "campos": {
+    "nombre": "Hio (Cangas)",
+    "nv": 16,
+    "web": "https://www.thecrag.com/es/escalar/spain/hio",
+    "croquis": "https://lazonasucia.wordpress.com/hio/",
+    "estilos": "d",
+    "roca": "granite",
+    "nota": "16 vías en theCrag.",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/hio",
+    "https://lazonasucia.wordpress.com/hio/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-52",
+    "nombre": "Cabo Udra",
+    "lat": 42.338435,
+    "lon": -8.836699
+   },
+   "campos": {
+    "nombre": "Cabo Udra (Bueu) – bloque",
+    "estilos": "b",
+    "roca": "granite",
+    "nota": "Bloque costero de la península del Morrazo; sin ficha ni croquis gratuitos localizados.",
+    "parking": null
+   },
+   "fuentes": [],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-53",
+    "nombre": "Lagos",
+    "lat": 42.328172,
+    "lon": -8.827193
+   },
+   "campos": {
+    "nombre": "Lagos (Bueu) – bloque",
+    "estilos": "b",
+    "roca": "granite",
+    "nota": "Bloque costero de la península del Morrazo; sin ficha ni croquis gratuitos localizados.",
+    "parking": null
+   },
+   "fuentes": [],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-54",
+    "nombre": "Reventóns",
+    "lat": 42.307388,
+    "lon": -8.817258
+   },
+   "campos": {
+    "nombre": "Reventóns (Bueu) – bloque",
+    "estilos": "b",
+    "roca": "granite",
+    "nota": "Bloque costero de la península del Morrazo; sin ficha ni croquis gratuitos localizados.",
+    "parking": null
+   },
+   "fuentes": [],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-55",
+    "nombre": "Menduiña",
+    "lat": 42.30242,
+    "lon": -8.821528
+   },
+   "campos": {
+    "nombre": "Menduiña (Cangas) – bloque",
+    "estilos": "b",
+    "roca": "granite",
+    "nota": "Bloque costero de la península del Morrazo; sin ficha ni croquis gratuitos localizados.",
+    "parking": null
+   },
+   "fuentes": [],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-119",
+    "nombre": "Segad",
+    "lat": 42.606421,
+    "lon": -8.620148
+   },
+   "campos": {
+    "nombre": "Segade (Caldas de Reis)",
+    "nv": 29,
+    "web": "https://www.thecrag.com/es/escalar/spain/segad",
+    "croquis": "https://lazonasucia.wordpress.com/segad/",
+    "estilos": "d",
+    "roca": "granite",
+    "nota": "29 vías en theCrag.",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/segad",
+    "https://lazonasucia.wordpress.com/segad/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-51",
+    "nombre": "Caldas",
+    "lat": 42.597418,
+    "lon": -8.625727
+   },
+   "campos": {
+    "nombre": "Caldas (bloque)",
+    "web": "https://www.thecrag.com/es/escalar/spain/segad",
+    "estilos": "b",
+    "roca": "granite",
+    "nota": "Bloque cerca de Segade.",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/segad"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-234",
+    "nombre": "Escola Cervo, Vila Nova de Cerveira, Portugal",
+    "lat": 41.947322,
+    "lon": -8.728327
+   },
+   "campos": {
+    "nombre": "Escola Cervo (Vila Nova de Cerveira, Portugal)",
+    "croquis": "https://lazonasucia.wordpress.com/cervo-vila-nova-de-cerveira-portugal/",
+    "estilos": "d",
+    "roca": "granite",
+    "nota": "OJO: está en Portugal; el punto cae en el lado español (Tomiño). Revisar posición o moverlo a Portugal.",
+    "parking": null
+   },
+   "fuentes": [
+    "https://lazonasucia.wordpress.com/cervo-vila-nova-de-cerveira-portugal/"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-9",
+    "nombre": "Valdehuesa",
+    "lat": 42.928274,
+    "lon": -5.315924
+   },
+   "campos": {
+    "nombre": "Valdehuesa",
+    "zona": "Boñar (León)",
+    "croquis": "https://lazonasucia.wordpress.com/croquis-de-escalada-en-valdehuesa-leon/",
+    "web": "https://www.thecrag.com/es/escalar/spain/valdehuesa/area/776791989",
+    "parking": null,
+    "nota": "CORREGIR ZONA: en otras-fuentes figura «Asturias (Asturias)» pero el punto está en Boñar (León); queda fuera de Galicia/Asturias/Cantabria (pasarlo al agente de esa zona)."
+   },
+   "fuentes": [
+    "https://lazonasucia.wordpress.com/croquis-de-escalada-en-valdehuesa-leon/",
+    "https://www.thecrag.com/es/escalar/spain/valdehuesa/area/776791989"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-25",
+    "nombre": "la Cubilla",
+    "lat": 42.969935,
+    "lon": -4.341273
+   },
+   "campos": {
+    "nombre": "La Cubilla",
+    "zona": "Montaña Palentina (Palencia)",
+    "croquis": "https://lazonasucia.wordpress.com/guia-escalada-palencia/",
+    "parking": null,
+    "nota": "CORREGIR ZONA: en otras-fuentes figura «Cantabria (Cantabria)» pero el punto está en Montaña Palentina (Palencia); queda fuera de Galicia/Asturias/Cantabria (pasarlo al agente de esa zona)."
+   },
+   "fuentes": [
+    "https://lazonasucia.wordpress.com/guia-escalada-palencia/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-27",
+    "nombre": "Peñas Negras",
+    "lat": 42.889549,
+    "lon": -4.495811
+   },
+   "campos": {
+    "nombre": "Peñas Negras",
+    "zona": "Montaña Palentina (Palencia)",
+    "croquis": "https://lazonasucia.wordpress.com/guia-escalada-palencia/",
+    "parking": null,
+    "nota": "CORREGIR ZONA: en otras-fuentes figura «Cantabria (Cantabria)» pero el punto está en Montaña Palentina (Palencia); queda fuera de Galicia/Asturias/Cantabria (pasarlo al agente de esa zona)."
+   },
+   "fuentes": [
+    "https://lazonasucia.wordpress.com/guia-escalada-palencia/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-29",
+    "nombre": "La Hoz",
+    "lat": 43.029937,
+    "lon": -4.463024
+   },
+   "campos": {
+    "nombre": "La Hoz",
+    "zona": "Montaña Palentina (Palencia)",
+    "croquis": "https://lazonasucia.wordpress.com/guia-escalada-palencia/",
+    "parking": null,
+    "nota": "CORREGIR ZONA: en otras-fuentes figura «Cantabria (Cantabria)» pero el punto está en Montaña Palentina (Palencia); queda fuera de Galicia/Asturias/Cantabria (pasarlo al agente de esa zona)."
+   },
+   "fuentes": [
+    "https://lazonasucia.wordpress.com/guia-escalada-palencia/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-30",
+    "nombre": "Santibañez de Risoba",
+    "lat": 42.911409,
+    "lon": -4.614451
+   },
+   "campos": {
+    "nombre": "Santibáñez de Resoba",
+    "zona": "Montaña Palentina (Palencia)",
+    "croquis": "https://lazonasucia.wordpress.com/guia-escalada-palencia/",
+    "parking": null,
+    "nota": "CORREGIR ZONA: en otras-fuentes figura «Cantabria (Cantabria)» pero el punto está en Montaña Palentina (Palencia); queda fuera de Galicia/Asturias/Cantabria (pasarlo al agente de esa zona)."
+   },
+   "fuentes": [
+    "https://lazonasucia.wordpress.com/guia-escalada-palencia/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-31",
+    "nombre": "El Tejo",
+    "lat": 42.930097,
+    "lon": -4.758711
+   },
+   "campos": {
+    "nombre": "El Tejo",
+    "zona": "Montaña Palentina (Palencia)",
+    "croquis": "https://lazonasucia.wordpress.com/guia-escalada-palencia/",
+    "parking": null,
+    "nota": "CORREGIR ZONA: en otras-fuentes figura «Asturias (Asturias)» pero el punto está en Montaña Palentina (Palencia); queda fuera de Galicia/Asturias/Cantabria (pasarlo al agente de esa zona)."
+   },
+   "fuentes": [
+    "https://lazonasucia.wordpress.com/guia-escalada-palencia/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-34",
+    "nombre": "Camporredondo",
+    "lat": 42.900413,
+    "lon": -4.738069
+   },
+   "campos": {
+    "nombre": "Camporredondo",
+    "zona": "Velilla del Río Carrión (Palencia)",
+    "croquis": "https://lazonasucia.wordpress.com/guia-escalada-palencia/",
+    "parking": null,
+    "nota": "CORREGIR ZONA: en otras-fuentes figura «Asturias (Asturias)» pero el punto está en Velilla del Río Carrión (Palencia); queda fuera de Galicia/Asturias/Cantabria (pasarlo al agente de esa zona)."
+   },
+   "fuentes": [
+    "https://lazonasucia.wordpress.com/guia-escalada-palencia/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-44",
+    "nombre": "Villanueva de la Tercia",
+    "lat": 42.965373,
+    "lon": -5.661607
+   },
+   "campos": {
+    "nombre": "Villanueva de la Tercia",
+    "zona": "Villamanín (León)",
+    "croquis": "https://lazonasucia.wordpress.com/villanueva-de-la-tercia-leon/",
+    "parking": null,
+    "nota": "CORREGIR ZONA: en otras-fuentes figura «Asturias (Asturias)» pero el punto está en Villamanín (León); queda fuera de Galicia/Asturias/Cantabria (pasarlo al agente de esa zona)."
+   },
+   "fuentes": [
+    "https://lazonasucia.wordpress.com/villanueva-de-la-tercia-leon/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-154",
+    "nombre": "La Cueta",
+    "lat": 43.012932,
+    "lon": -6.185989
+   },
+   "campos": {
+    "nombre": "La Cueta",
+    "zona": "Cabrillanes (León)",
+    "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2021/04/La_Cueta_ES_EN_24042021.pdf",
+    "web": "https://rocaverdeclimbing.com/la-cueta-pdf-leon/",
+    "parking": null,
+    "nota": "CORREGIR ZONA: en otras-fuentes figura «Asturias (Asturias)» pero el punto está en Cabrillanes (León); queda fuera de Galicia/Asturias/Cantabria (pasarlo al agente de esa zona)."
+   },
+   "fuentes": [
+    "https://rocaverdeclimbing.com/wp-content/uploads/2021/04/La_Cueta_ES_EN_24042021.pdf",
+    "https://rocaverdeclimbing.com/la-cueta-pdf-leon/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-235",
+    "nombre": "Escola Penice, Caminha, Portugal",
+    "lat": 41.863584,
+    "lon": -8.711686
+   },
+   "campos": {
+    "nombre": "Escola Penice (Caminha)",
+    "zona": "Caminha (Portugal)",
+    "croquis": "https://lazonasucia.wordpress.com/penice-caminha-portugal/",
+    "parking": null,
+    "nota": "CORREGIR ZONA: en otras-fuentes figura «Pontevedra (Galicia)» pero el punto está en Caminha (Portugal); queda fuera de Galicia/Asturias/Cantabria (pasarlo al agente de esa zona)."
+   },
+   "fuentes": [
+    "https://lazonasucia.wordpress.com/penice-caminha-portugal/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-97",
+    "nombre": "Millaro",
+    "lat": 42.975642,
+    "lon": -5.648689
+   },
+   "campos": {
+    "nombre": "Millaro",
+    "zona": "La Pola de Gordón (León)",
+    "parking": null,
+    "nota": "CORREGIR ZONA: en otras-fuentes figura «Asturias (Asturias)» pero el punto está en La Pola de Gordón (León); queda fuera de Galicia/Asturias/Cantabria (pasarlo al agente de esa zona)."
+   },
+   "fuentes": [],
+   "confianza": "media"
   }
  ],
- "faltan": []
+ "faltan": [
+  {
+   "nombre": "Póo de Cabrales",
+   "municipio": "Cabrales (Asturias)",
+   "enlace": "https://climbingaway.fr/en/climbing-areas/poo-de-cabrales"
+  },
+  {
+   "nombre": "Panondres",
+   "municipio": "Valdés (Asturias)",
+   "enlace": "https://rocaverdeclimbing.com/panondres/",
+   "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2022/05/Panondres-PDF-Croquis_Topos-02032022-new.pdf"
+  },
+  {
+   "nombre": "Baiña",
+   "municipio": "Mieres (Asturias)",
+   "enlace": "https://rocaverdeclimbing.com/baina-02032022/",
+   "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2022/06/Baina_Croquis_Topos_15052022.pdf"
+  },
+  {
+   "nombre": "Navalones",
+   "municipio": "Oviedo / Langreo – Olloniego (Asturias)",
+   "enlace": "https://rocaverdeclimbing.com/navalones-pdf-asturias-centro/",
+   "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2021/04/Navalones-ES_EN-18042021-PDF.pdf"
+  },
+  {
+   "nombre": "Gamoniteiru / Rebequera",
+   "municipio": "Quirós (Asturias)",
+   "enlace": "https://rocaverdeclimbing.com/gamoniteiru-pdf-asturias-valles-de-trubia/",
+   "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2021/04/Gamoniteiru-ES_UK-IN-08032021.pdf"
+  },
+  {
+   "nombre": "Cueva del Mar (Valles del Trubia, no confundir con Cuevas del Mar de Llanes)",
+   "municipio": "Valles del Trubia (Asturias)",
+   "enlace": "https://rocaverdeclimbing.com/v-cueva-del-mar-valles-de-trubia/",
+   "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2024/05/Cueva-Del-Mar-PDF-2024.pdf"
+  },
+  {
+   "nombre": "Valdolayés",
+   "municipio": "Valles del Trubia (Asturias)",
+   "enlace": "https://rocaverdeclimbing.com/valdolayes-valles-del-trubia/",
+   "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2023/04/Valdolayes-16042023.pdf"
+  },
+  {
+   "nombre": "Trincherona y Fitu (cuarcita)",
+   "municipio": "Parres / Caravia (Asturias)",
+   "enlace": "https://rocaverdeclimbing.com/trincherona_fitu-pdf-asturias-oriente/",
+   "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2021/04/Trincherona_Fitu_ES_EN_28042021.pdf"
+  },
+  {
+   "nombre": "Pelúgano – El Paredón",
+   "municipio": "Aller (Asturias)",
+   "enlace": "https://rocaverdeclimbing.com/pelugano_paredon_pdf-valle-de-aller/",
+   "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2021/04/Pelúgano_Paredón_ES_EN_28042021.pdf"
+  },
+  {
+   "nombre": "Rioseco",
+   "municipio": "Sobrescobio (Asturias)",
+   "enlace": "https://climbingaway.fr/en/climbing-areas/rioseco"
+  },
+  {
+   "nombre": "Cerro Corona",
+   "municipio": "Oriente de Asturias",
+   "enlace": "https://rocaverdeclimbing.com/oriente-cerro-corona-vias-nuevas-0624/"
+  },
+  {
+   "nombre": "Catiusca (La Hermida)",
+   "municipio": "Peñarrubia (Cantabria)",
+   "enlace": "https://rocaverdeclimbing.com/desfiladero-de-la-hermida-destination-guide/"
+  },
+  {
+   "nombre": "Carcalosa (La Hermida)",
+   "municipio": "Peñarrubia (Cantabria)",
+   "enlace": "https://rocaverdeclimbing.com/desfiladero-de-la-hermida-destination-guide/"
+  },
+  {
+   "nombre": "El Infierno (La Hermida)",
+   "municipio": "Peñarrubia (Cantabria)",
+   "enlace": "https://rocaverdeclimbing.com/desfiladero-de-la-hermida-destination-guide/"
+  }
+ ]
 }
