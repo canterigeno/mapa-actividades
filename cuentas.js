@@ -1,0 +1,238 @@
+// CanterMaps — «HECHOS» y «FAVORITOS» con CUENTA OPCIONAL (rama «cuentas», 2026-12-10, chat CanterMaps jueves). SOLO EN PRUEBAS.
+// · Sin cuenta: ✔ Hecho y ★ Favorito se guardan en ESTE navegador (localStorage «e140-listas»), como el resto de cosas del mapa.
+// · Con cuenta (opcional, solo si el servidor la tiene encendida: config → cuentas.activas): se sincronizan entre dispositivos.
+//   Entrar: con Google (redirección OpenID Connect, ámbito «openid» solo: Google NO nos da ni el correo ni el nombre) o con un ENLACE
+//   MÁGICO por correo (el servidor no guarda el correo; manda un enlace de un solo uso que vale 30 min).
+// · El servidor da un código de sesión FIRMADO (HMAC) que caduca; se guarda solo en este navegador. «Cerrar sesión» lo anula en el servidor.
+// · Fusión local ↔ nube sin perder nada: cada sitio lleva, por lista, la HORA del último cambio (positiva = marcado, negativa = quitado);
+//   gana el cambio más reciente de cada lista. Lo quitado se recuerda 200 días para que no «resucite» desde otro dispositivo.
+// · Nada de esto cambia la web si el servidor no tiene las cuentas encendidas: solo sale el botón ★ con las listas de este navegador.
+(() => {
+  'use strict';
+  const LK = 'e140-listas', TK = 'e140-cuenta', GK = 'e140-google', SK = 'e140-sinc';
+  const NSH = 8, SH_MAX = 44000, BORRADOS_S = 200 * 86400, NOM_MAX = 80;
+  const ID_OK = /^[A-Za-z0-9_.:,@+-]{1,80}$/, MALO = /^(__proto__|constructor|prototype)$/;
+  const ahoraS = () => Math.floor(Date.now() / 1000);
+  const $$ = id => document.getElementById(id);
+  const escH = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
+  const srv = () => (window.CM_EDICION && window.CM_EDICION.srv) || '';
+  const avisa = (t, ms) => { try { aviso(t, ms || 3200); } catch (e) {} };
+
+  // ---------- almacén local ----------
+  // m[id] = [hecho, favorito, nombre, lat, lon, tipo]; hecho/favorito = segundos (+ marcado, − quitado, 0 nunca)
+  const limpia = (o) => { const m = Object.create(null); if (!o || typeof o !== 'object') return m;
+    for (const id of Object.keys(o)) { const x = o[id]; if (!ID_OK.test(id) || MALO.test(id) || !Array.isArray(x)) continue;
+      const h = Math.trunc(+x[0]) || 0, f = Math.trunc(+x[1]) || 0; if (!h && !f) continue;
+      const la = +x[3], lo = +x[4];
+      m[id] = [h, f, String(x[2] || '').slice(0, NOM_MAX), isFinite(la) ? +la.toFixed(5) : null, isFinite(lo) ? +lo.toFixed(5) : null, String(x[5] || '').slice(0, 4)]; }
+    return m; };
+  let L = (() => { try { const o = JSON.parse(localStorage.getItem(LK) || 'null'); if (o && o.v === 1) return limpia(o.m); } catch (e) {} return Object.create(null); })();
+  const guardaLocal = () => { try { localStorage.setItem(LK, JSON.stringify({v: 1, m: L})); } catch (e) { avisa('No se ha podido guardar en este navegador.'); } };
+  const esta = (id, i) => !!(L[id] && L[id][i] > 0);
+  const ultimo = x => Math.max(Math.abs(x[0]), Math.abs(x[1]));
+  // Fusión: por cada lista gana el cambio con la hora más reciente (empate: marcado). Los datos del sitio, del lado más reciente.
+  function fusiona(a, b) {
+    const r = Object.create(null);
+    for (const id of new Set(Object.keys(a).concat(Object.keys(b)))) {
+      const x = a[id], y = b[id]; if (!x || !y) { r[id] = (x || y).slice(); continue; }
+      const k = i => Math.abs(x[i]) !== Math.abs(y[i]) ? (Math.abs(x[i]) > Math.abs(y[i]) ? x[i] : y[i]) : Math.max(x[i], y[i]);
+      const base = ultimo(x) >= ultimo(y) ? x : y; r[id] = [k(0), k(1)].concat(base.slice(2));
+    }
+    return r;
+  }
+  function poda(m) { const lim = ahoraS() - BORRADOS_S; for (const id of Object.keys(m)) if (m[id][0] <= 0 && m[id][1] <= 0 && ultimo(m[id]) < lim) delete m[id]; return m; }
+  const trozo = id => { let h = 0; for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0; return h % NSH; };
+  function trozos(m) { const t = Array.from({length: NSH}, () => ({})); for (const id of Object.keys(m).sort()) t[trozo(id)][id] = m[id]; return t; }
+
+  // ---------- marcar desde la ficha ----------
+  function meta(id) {
+    let p = null; try { p = typeof FICHA !== 'undefined' && FICHA && FICHA.id === id ? FICHA : null; } catch (e) {}
+    let ll = null; try { ll = typeof FICHA_LL !== 'undefined' ? FICHA_LL : null; } catch (e) {}
+    const c0 = $$('fichaC0'), b = c0 && c0.querySelector('b');
+    return {n: p ? p.n : ((b && b.textContent) || 'Sitio').trim(), la: p ? p.la : ll && +ll[0], lo: p ? p.lo : ll && +ll[1], k: p ? 'P' + p.t : 'X'};
+  }
+  function cambia(id, i, on) {
+    if (!ID_OK.test(id) || MALO.test(id)) return;
+    const x = L[id] ? L[id].slice() : [0, 0, '', null, null, ''], t = Math.max(ahoraS(), Math.abs(x[i]) + 1), m = meta(id);
+    x[i] = on ? t : -t; x[2] = String(m.n || x[2]).slice(0, NOM_MAX); if (m.la != null && isFinite(m.la)) { x[3] = +(+m.la).toFixed(5); x[4] = +(+m.lo).toFixed(5); } x[5] = m.k || x[5];
+    L[id] = x; guardaLocal(); pintaFicha(); sincLuego();
+  }
+  function fichaHtml(ll, p) {
+    if (!ll) return ''; let id; try { id = notaId(ll, p); } catch (e) { return ''; }
+    if (!ID_OK.test(id) || MALO.test(id)) return '';
+    return `<div class="mlis" data-lid="${escH(id)}"><button type="button" data-li="0" class="${esta(id, 0) ? 'on' : ''}" aria-pressed="${esta(id, 0)}">${esta(id, 0) ? '✔ Hecho' : '☐ Hecho'}</button>` +
+      `<button type="button" data-li="1" class="${esta(id, 1) ? 'on' : ''}" aria-pressed="${esta(id, 1)}">${esta(id, 1) ? '★ Favorito' : '☆ Favorito'}</button></div>`;
+  }
+  function pintaFicha() { const box = document.querySelector('#fichaC0 .mlis'); if (!box) return; const id = box.dataset.lid;
+    box.querySelectorAll('[data-li]').forEach(b => { const i = +b.dataset.li, on = esta(id, i); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
+      b.textContent = i === 0 ? (on ? '✔ Hecho' : '☐ Hecho') : (on ? '★ Favorito' : '☆ Favorito'); }); }
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.mlis [data-li]'); if (!b) return; e.preventDefault();
+    const id = b.closest('.mlis').dataset.lid, i = +b.dataset.li, on = !esta(id, i); cambia(id, i, on);
+    avisa(i === 0 ? (on ? '✔ Apuntado en «Hechos».' : 'Quitado de «Hechos».') : (on ? '★ Añadido a «Favoritos».' : 'Quitado de «Favoritos».'), 1800); }, true);
+
+  // ---------- servidor ----------
+  let CFG = null;
+  async function config() { if (CFG) return CFG; const u = srv(); if (!u) return (CFG = {});
+    try { const j = await (await fetch(u + '?a=config', {cache: 'no-cache'})).json(); CFG = (j && j.ok && j.cuentas) || {}; } catch (e) { return {}; }
+    return CFG; }
+  async function post(o, reintentos) { const f = reintentos ? (window.CM_FETCH || fetch) : fetch;
+    const r = await f(srv(), {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(o)}); return r.json(); }
+  const sesion = () => { try { const s = JSON.parse(localStorage.getItem(TK) || 'null'); return s && /^[0-9a-f]{64}$/.test(s.t) && +s.cad > Date.now() ? s : null; } catch (e) { return null; } };
+  const ponSesion = (j) => { try { localStorage.setItem(TK, JSON.stringify({t: j.token, id: j.cuenta.id, prov: j.cuenta.proveedor, cad: j.caduca})); } catch (e) {} };
+  const quitaSesion = () => { try { localStorage.removeItem(TK); localStorage.removeItem(SK); } catch (e) {} };
+  const azar = n => { const a = new Uint8Array(n); crypto.getRandomValues(a); return Array.from(a, x => ('0' + x.toString(16)).slice(-2)).join(''); };
+
+  // Sincronizar: leer la nube, fusionar con lo de aquí, guardar aquí y subir SOLO los trozos que cambian (como mucho 8 por envío).
+  let SINC = null, SINC_T = null, SINC_OTRA = false;
+  function sincLuego(ms) { if (!sesion()) return; clearTimeout(SINC_T); SINC_T = setTimeout(sinc, ms == null ? 4000 : ms); }
+  async function sinc() {
+    const s = sesion(); if (!s || !srv()) return false; if (navigator.onLine === false) return false;
+    if (SINC) { SINC_OTRA = true; return SINC; }
+    SINC = (async () => {
+      try {
+        const r = await post({a: 'yo_leer', token: s.t}, true);
+        if (!r || !r.ok) { if (r && r.error === 'sesion_cuenta') { quitaSesion(); pintaPanel(); avisa('Tu sesión ha caducado: vuelve a entrar para sincronizar. Tus listas siguen en este navegador.', 5000); } return false; }
+        let nube = Object.create(null); const prev = {};
+        for (let i = 0; i < NSH; i++) { const d = r.datos && r.datos['listas.' + i]; const v = d && d.valor && d.valor.v === 1 ? limpia(d.valor.m) : Object.create(null);
+          prev[i] = JSON.stringify(trozos(v)[i]); nube = fusiona(nube, v); }
+        L = poda(fusiona(L, nube)); guardaLocal(); pintaFicha();
+        const t = trozos(L), varios = [];
+        for (let i = 0; i < NSH; i++) { const j = JSON.stringify(t[i]); if (j === prev[i]) continue;
+          if (j.length > SH_MAX) { avisa('Tus listas son demasiado grandes para guardarlas en la cuenta. Quita algunos sitios.', 5000); continue; }
+          varios.push({clave: 'listas.' + i, valor: {v: 1, m: t[i]}}); }
+        if (varios.length) { const w = await post({a: 'yo_guardar', token: s.t, varios}, true);
+          if (!w || !w.ok) { if (w && w.error === 'limite') avisa('Has hecho muchos cambios seguidos: se sincronizará más tarde.', 4000); return false; } }
+        try { localStorage.setItem(SK, String(Date.now())); } catch (e) {}
+        pintaPanel(); return true;
+      } catch (e) { return false; }
+      finally { SINC = null; if (SINC_OTRA) { SINC_OTRA = false; sincLuego(1500); } }
+    })();
+    return SINC;
+  }
+  addEventListener('online', () => sincLuego(1000));
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sincLuego(500); });
+
+  // ---------- entrar: vuelta de Google o del enlace mágico ----------
+  // La dirección de vuelta tiene que ser EXACTAMENTE una de las que admite el servidor (y la «URI de redirección» del cliente de Google).
+  function vuelta() {
+    if (location.hostname === 'cantermaps.com' || location.hostname === 'www.cantermaps.com') return 'https://cantermaps.com/';
+    if (location.hostname === 'canterigeno.github.io') return 'https://canterigeno.github.io/mapa-actividades/' + (/[?&]pruebas\b/.test(location.search) ? '?pruebas' : '');
+    return undefined;   // en local (pruebas): el servidor pone la suya
+  }
+  const redirGoogle = () => location.origin + location.pathname.replace(/index\.html$/, '');   // sin consulta: Google exige la dirección exacta registrada
+  async function trasEntrar(j, como) {
+    if (!j || !j.ok || !j.token) { const e = j && j.error; avisa(e === 'caducado' ? 'Ese enlace ya no vale (caduca a los 30 min y solo sirve una vez). Pide otro.' : e === 'desactivado' ? 'Las cuentas no están disponibles ahora.' : 'No se ha podido entrar. Prueba otra vez.', 5000); return; }
+    ponSesion(j); const n = Object.keys(L).length; await sinc();
+    avisa(`✅ Has entrado con ${como}.` + (n ? ' Tus listas de este navegador se han unido a las de tu cuenta.' : ''), 4500); abrePanel();
+  }
+  async function alVolver() {
+    const h = location.hash || ''; let m;
+    if ((m = /^#cuenta=([a-f0-9]{48})$/.exec(h))) {
+      history.replaceState(null, '', location.pathname + location.search);
+      try { await trasEntrar(await post({a: 'cuenta_enlace_ok', codigo: m[1]}), 'tu correo'); } catch (e) { avisa('Sin conexión: no se ha podido usar el enlace. Ábrelo otra vez con cobertura (vale 30 min).', 5000); }
+    } else if (/^#(id_token|error|state)=/.test(h) || /[#&](id_token|error)=/.test(h)) {
+      const q = new URLSearchParams(h.slice(1)); history.replaceState(null, '', location.pathname + location.search);
+      let g = null; try { g = JSON.parse(sessionStorage.getItem(GK) || 'null'); sessionStorage.removeItem(GK); } catch (e) {}
+      if (q.get('error')) { avisa('Has cancelado la entrada con Google.', 3000); return; }
+      if (!g || !q.get('state') || q.get('state') !== g.st || Date.now() - g.t > 10 * 60e3) { avisa('La entrada con Google no es válida o ha tardado demasiado. Prueba otra vez.', 4500); return; }
+      try { await trasEntrar(await post({a: 'cuenta_google', id_token: q.get('id_token') || '', nonce: g.n}), 'Google'); } catch (e) { avisa('No se ha podido entrar con Google. Prueba otra vez.', 4000); }
+    }
+  }
+  async function entraGoogle() {
+    const c = await config(); if (!c.google || !/^[0-9]+-[a-z0-9]+\.apps\.googleusercontent\.com$/.test(c.google_id || '')) { avisa('La entrada con Google aún no está preparada.'); return; }
+    const g = {n: azar(24), st: azar(16), t: Date.now()}; try { sessionStorage.setItem(GK, JSON.stringify(g)); } catch (e) { avisa('Este navegador no deja guardar la entrada. Prueba con el correo.'); return; }
+    location.assign('https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({client_id: c.google_id, response_type: 'id_token', scope: 'openid',
+      redirect_uri: redirGoogle(), nonce: g.n, state: g.st, prompt: 'select_account'}));
+  }
+  let ABIERTO = 0;
+  async function pideEnlace(correo, trampa) {
+    let disp = ''; try { disp = dispositivo(); } catch (e) {} if (!/^[a-z0-9]{6,16}$/.test(disp)) disp = azar(5);
+    const o = {a: 'cuenta_correo', correo: String(correo || '').trim(), disp, abierto_ms: Date.now() - ABIERTO, trampa: trampa || ''}; const v = vuelta(); if (v) o.vuelta = v;
+    let j; try { j = await post(o); } catch (e) { return 'Sin conexión: prueba otra vez con cobertura.'; }
+    if (j && j.ok) return '';
+    return ({correo: 'Esa dirección de correo no parece válida.', rapido: 'Espera un momento y vuelve a pulsar.', limite: 'Ya has pedido varios enlaces: mira tu correo (también en spam) o prueba más tarde.',
+      limite_global: 'Hoy se han mandado demasiados enlaces. Prueba mañana o entra con Google.', correo_sin_permiso: 'La entrada por correo aún no está preparada.', desactivado: 'Las cuentas no están disponibles ahora.'})[j && j.error] || 'No se ha podido mandar el enlace. Prueba más tarde.';
+  }
+
+  // ---------- panel «Mis sitios» ----------
+  let PEST = 1;
+  const CSS = '#misD{position:fixed;inset:0;z-index:1445;background:#000a;display:flex;align-items:center;justify-content:center;padding:16px}#misD[hidden]{display:none}' +
+    '#misD .bcj{position:relative;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:14px;width:min(440px,100%);max-height:calc(100% - 32px);overflow:auto;padding:16px 18px;box-shadow:0 8px 28px #0009;font-size:15px;line-height:1.4}' +
+    '#misD h2{margin:0 36px 8px 0;font-size:19px}#misD .mtab{display:flex;gap:6px;margin:0 0 8px}#misD .mtab button{flex:1;padding:8px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--fg);font-size:15px}#misD .mtab button.on{background:#e65100;border-color:#e65100;color:#fff;font-weight:700}' +
+    '#misD .mli{list-style:none;margin:0;padding:0;max-height:45vh;overflow:auto}#misD .mli li{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);padding:6px 0}#misD .mli li button.ir{flex:1;text-align:left;background:none;border:0;color:inherit;padding:2px 0;font-size:15px;cursor:pointer}#misD .mli small{display:block;opacity:.7}#misD .mli button.qx{flex:none;width:32px;height:32px;padding:0;border:1px solid var(--line);border-radius:50%;background:transparent;color:inherit}' +
+    '#misD .mcu{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}#misD .mcu button.mb{display:block;width:100%;margin:6px 0;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);font-size:15px}#misD .mcu button.mp{background:#1565c0;border-color:#1565c0;color:#fff;font-weight:700}' +
+    '#misD .mcu input[type=email]{display:block;width:100%;box-sizing:border-box;margin:6px 0;padding:9px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--fg);font-size:16px}#misD .mtr{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}#misD .mpeq{font-size:.85em;opacity:.8}#misD details summary{cursor:pointer;margin:6px 0}#misD .mrojo{color:#c62828;border-color:#c62828!important}' +
+    '.mlis{display:flex;gap:8px;margin:10px 0 4px}.mlis button{flex:1;padding:9px 6px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);font-size:15px;cursor:pointer}.mlis button.on{background:#2e7d32;border-color:#2e7d32;color:#fff;font-weight:700}.mlis button[data-li="1"].on{background:#f9a825;border-color:#f9a825;color:#3e2700}#btnMios{font-size:19px;color:#f9a825}';
+  function montaPanel() {
+    if ($$('misD')) return;
+    const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+    const d = document.createElement('div'); d.id = 'misD'; d.hidden = true; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'misT');
+    d.innerHTML = '<div class="bcj"><button type="button" class="cafex" id="misX" aria-label="Cerrar" title="Cerrar">✕</button><h2 id="misT">Mis sitios</h2>' +
+      '<div class="mtab" role="tablist"><button type="button" data-pe="1" role="tab">★ Favoritos <span id="misN1"></span></button><button type="button" data-pe="0" role="tab">✔ Hechos <span id="misN0"></span></button></div>' +
+      '<ul class="mli" id="misL"></ul><div class="mcu" id="misCu"></div></div>';
+    document.body.appendChild(d);
+    d.addEventListener('click', e => { if (e.target === d) cierraPanel(); });
+    $$('misX').onclick = cierraPanel;
+    d.querySelectorAll('[data-pe]').forEach(b => b.onclick = () => { PEST = +b.dataset.pe; pintaPanel(); });
+    $$('misL').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const li = b.closest('li'), id = li && li.dataset.id; if (!id || !L[id]) return;
+      if (b.classList.contains('qx')) { cambia(id, PEST, false); pintaPanel(); return; }
+      irA(id); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !d.hidden) cierraPanel(); });
+    const top = $$('btnInfo'); if (top && !$$('btnMios')) { const b = document.createElement('button'); b.id = 'btnMios'; b.type = 'button'; b.className = 'info'; b.title = 'Mis sitios: hechos y favoritos'; b.setAttribute('aria-label', 'Mis sitios: hechos y favoritos'); b.textContent = '★'; b.onclick = abrePanel; top.parentNode.insertBefore(b, top); }
+  }
+  function irA(id) {
+    const x = L[id]; cierraPanel(); let p = null; try { p = P.find(y => y.id === id); } catch (e) {}
+    try { if (p) { map.setView([p.la, p.lo], Math.max(map.getZoom(), 14)); fichaDe(p); return; }
+      if (x[3] != null) { map.setView([x[3], x[4]], Math.max(map.getZoom(), 15)); abreFicha(`<b>${escH(x[2] || 'Sitio')}</b><br><small>De tus listas. Toca el punto en el mapa para ver su ficha completa.</small>`, [x[3], x[4]], null); } } catch (e) {}
+  }
+  const fechaS = s => { try { return new Date(Math.abs(s) * 1000).toLocaleDateString('es-ES', {day: 'numeric', month: 'short', year: 'numeric'}); } catch (e) { return ''; } };
+  async function pintaPanel() {
+    const d = $$('misD'); if (!d || d.hidden) return;
+    const lista = i => Object.keys(L).filter(id => L[id][i] > 0).sort((a, b) => L[b][i] - L[a][i]);
+    $$('misN1').textContent = '(' + lista(1).length + ')'; $$('misN0').textContent = '(' + lista(0).length + ')';
+    d.querySelectorAll('[data-pe]').forEach(b => { b.classList.toggle('on', +b.dataset.pe === PEST); b.setAttribute('aria-selected', String(+b.dataset.pe === PEST)); });
+    const ids = lista(PEST), tipo = k => { try { return /^P/.test(k) && BNOM[k.slice(1)] ? BNOM[k.slice(1)] : ''; } catch (e) { return ''; } };
+    $$('misL').innerHTML = ids.length ? ids.map(id => { const x = L[id]; return `<li data-id="${escH(id)}"><button type="button" class="ir">${escH(x[2] || 'Sitio')}<small>${escH([tipo(x[5]), (PEST ? 'añadido el ' : 'hecho, apuntado el ') + fechaS(x[PEST])].filter(Boolean).join(' · '))}</small></button><button type="button" class="qx" title="Quitar" aria-label="Quitar ${escH(x[2] || 'sitio')} de la lista">✕</button></li>`; }).join('')
+      : `<li><small>${PEST ? 'Aún no tienes favoritos. En la ficha de cualquier sitio pulsa «☆ Favorito».' : 'Aún no has apuntado nada. En la ficha de un sitio donde ya has estado pulsa «☐ Hecho».'}</small></li>`;
+    const cu = $$('misCu'), s = sesion(), c = await config();
+    if (!c.activas) { cu.innerHTML = '<p class="mpeq">Se guardan en este navegador. Si borras los datos del navegador, se pierden.</p>'; return; }
+    if (s) { const u = +localStorage.getItem(SK) || 0;
+      cu.innerHTML = `<p>✅ Sesión iniciada (${s.prov === 'google' ? 'con Google' : 'con tu correo'}). Tus listas se sincronizan entre tus dispositivos.<br><span class="mpeq">${u ? 'Última sincronización: ' + new Date(u).toLocaleString('es-ES', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}) : 'Aún sin sincronizar.'}</span></p>` +
+        '<button type="button" class="mb" data-cu="sinc">🔄 Sincronizar ahora</button><button type="button" class="mb" data-cu="salir">Cerrar sesión en este dispositivo</button>' +
+        '<details><summary class="mpeq">Más opciones de la cuenta</summary><button type="button" class="mb" data-cu="todas">Cerrar sesión en todos mis dispositivos</button><button type="button" class="mb" data-cu="exportar">⬇ Descargar todos mis datos</button><button type="button" class="mb mrojo" data-cu="borrar">Borrar mi cuenta</button>' +
+        '<p class="mpeq">No guardamos tu nombre, tu correo ni ninguna contraseña: solo una huella del identificador con el que entras y tus listas.</p></details>';
+    } else {
+      cu.innerHTML = '<p class="mpeq">Ahora se guardan solo en este navegador. <b>Opcional:</b> entra para tenerlos en todos tus dispositivos y no perderlos. No hace falta contraseña y no guardamos tu nombre ni tu correo.</p>' +
+        (c.google ? '<button type="button" class="mb mp" data-cu="google">Entrar con Google</button>' : '') +
+        (c.correo ? '<details><summary>Entrar con un enlace por correo</summary><form id="misF"><input type="email" id="misE" required maxlength="120" autocomplete="email" placeholder="tu@correo.com" aria-label="Tu correo"><input class="mtr" id="misTr" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit" class="mb">Mandarme el enlace</button><p class="mpeq" id="misFm">Te llega un enlace que vale 30 minutos y una sola vez. Tu correo solo se usa para mandarlo: no se guarda.</p></form></details>' : '') +
+        (!c.google && !c.correo ? '<p class="mpeq">La entrada con cuenta aún no está preparada.</p>' : '');
+      const f = $$('misF'); if (f) f.onsubmit = async e => { e.preventDefault(); const b = f.querySelector('button'); b.disabled = true; $$('misFm').textContent = 'Mandando…';
+        const err = await pideEnlace($$('misE').value, $$('misTr').value); b.disabled = false;
+        $$('misFm').textContent = err || '📧 Enlace enviado. Mira tu correo (también en spam) y ábrelo en ESTE navegador. Vale 30 minutos.'; };
+    }
+    cu.querySelectorAll('[data-cu]').forEach(b => b.onclick = () => accion(b.dataset.cu, b));
+  }
+  async function accion(a, b) {
+    const s = sesion();
+    if (a === 'google') return entraGoogle();
+    if (!s) return pintaPanel();
+    b.disabled = true;
+    try {
+      if (a === 'sinc') { avisa(await sinc() ? '🔄 Sincronizado.' : 'No se ha podido sincronizar ahora.', 2500); }
+      else if (a === 'salir' || a === 'todas') { if (a === 'todas' && !confirm('¿Cerrar la sesión en TODOS tus dispositivos?')) return; await sinc();
+        try { await post({a: a === 'todas' ? 'cuenta_salir_todas' : 'cuenta_salir', token: s.t}); } catch (e) {}
+        quitaSesion(); avisa('Sesión cerrada. Tus listas se quedan en este navegador.', 3500); }
+      else if (a === 'exportar') { const j = await post({a: 'cuenta_exportar', token: s.t}, true); if (!j || !j.ok) { avisa('No se han podido descargar tus datos ahora.'); return; }
+        const el = document.createElement('a'); el.href = URL.createObjectURL(new Blob([JSON.stringify(j, null, 2)], {type: 'application/json'})); el.download = 'cantermaps-mis-datos-' + new Date().toISOString().slice(0, 10) + '.json'; el.click(); setTimeout(() => URL.revokeObjectURL(el.href), 3000); }
+      else if (a === 'borrar') { if (!confirm('¿Borrar tu cuenta y todo lo guardado en ella? No se puede deshacer. Tus listas se quedan solo en este navegador.')) return;
+        const j = await post({a: 'cuenta_borrar', token: s.t}); if (!j || !j.ok) { avisa('No se ha podido borrar ahora. Prueba más tarde.'); return; } quitaSesion(); avisa('Cuenta borrada. En el servidor no queda nada tuyo.', 4000); }
+    } finally { b.disabled = false; pintaPanel(); }
+  }
+  function abrePanel() { montaPanel(); ABIERTO = Date.now(); $$('misD').hidden = false; pintaPanel(); sincLuego(300); }
+  function cierraPanel() { const d = $$('misD'); if (d) d.hidden = true; }
+
+  window.CM_LISTAS = {fichaHtml, abrePanel, sinc, fusiona, _L: () => L};
+  const arranca = () => { montaPanel(); alVolver(); if (sesion()) sincLuego(2500); };
+  addEventListener('hashchange', alVolver);   // enlace abierto en una pestaña donde el mapa ya estaba abierto
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arranca); else arranca();
+})();
