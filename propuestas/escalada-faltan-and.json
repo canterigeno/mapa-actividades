@@ -1,0 +1,519 @@
+{
+ "zona": "Andalucía y Canarias",
+ "generado": "2026-12-10 14:05",
+ "nota": "Agente «escalada faltan» (CanterMaps jueves, web de PRUEBAS). Decisión de Rafael 13:16: posiciones de theCrag/27crags citando la fuente. NO se han podido usar: theCrag responde 403 (Cloudflare) desde aquí; 27crags/thetopo.com prohíbe expresamente en su robots.txt a los agentes de Claude (Claude-User, ClaudeBot, anthropic-ai: «Disallow: /»), así que no se ha leído; climbing-history.org pide no extraer datos (ofrece extracto por correo: data@climbing-history.org); UKClimbing y planetmountain bloquean (Cloudflare); climbingaway.fr y sectorescalada.com no son accesibles desde aquí; OpenBeta apenas tiene España; Camptocamp y OSM ya estaban integrados. Por eso las posiciones nuevas salen de OpenStreetMap (ODbL): elementos sport=climbing que faltaban (confianza media) o, en pocos casos inequívocos, el topónimo del cabo/monte donde theCrag sitúa la zona (confianza baja, marcado en «nota»). Los enlaces a theCrag/27crags se dan solo como enlace. Sin duplicados: comprobado contra escalada.json, otras-fuentes-escalada.json, cc-by-sa/escuelas-camptocamp.json y propuestas/escalada-{and,nor,lev}.json (nombre y < 500 m).",
+ "items": [
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "n2687406046",
+    "nombre": "Cueva del Moro",
+    "lat": 37.10855,
+    "lon": -3.57168
+   },
+   "campos": {
+    "nombre": "Cueva del Moro",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": null,
+    "croquis": null,
+    "origen": null,
+    "regulacion": null,
+    "zona": "Granada (Sierra Nevada, vertiente de Monachil/Dílar)",
+    "nota": "Posición de OpenStreetMap (ODbL), elemento etiquetado sport=climbing que no estaba en escalada.json; en OSM es una boca de cueva con sport=climbing"
+   },
+   "fuentes": [
+    "https://www.openstreetmap.org/node/2687406046"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "n9511743738",
+    "nombre": "Cueva del Aqua",
+    "lat": 28.00995,
+    "lon": -16.63164
+   },
+   "campos": {
+    "nombre": "Cueva del Aqua",
+    "estilos": "b",
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": null,
+    "croquis": null,
+    "origen": null,
+    "regulacion": null,
+    "zona": "Tenerife (Arona/Adeje)",
+    "nota": "Posición de OpenStreetMap (ODbL), elemento etiquetado sport=climbing que no estaba en escalada.json (climbing=boulder)"
+   },
+   "fuentes": [
+    "https://www.openstreetmap.org/node/9511743738"
+   ],
+   "confianza": "media"
+  }
+ ],
+ "faltan": [
+  {
+   "nombre": "PlayaTorviscas beach - Bouldering",
+   "municipio": "provincia orientativa: Santa Cruz de Tenerife",
+   "enlace": "https://27crags.com/crags/playatorviscas-beach",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Martianez",
+   "municipio": "provincia orientativa: Santa Cruz de Tenerife",
+   "enlace": "https://27crags.com/crags/martianez",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Contador",
+   "municipio": "provincia orientativa: Santa Cruz de Tenerife",
+   "enlace": "https://27crags.com/crags/contador",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "La Bóveda",
+   "municipio": "provincia orientativa: Santa Cruz de Tenerife",
+   "enlace": "https://27crags.com/crags/bovedon-de-crystal",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Tamadaba",
+   "municipio": "provincia orientativa: Las Palmas",
+   "enlace": "https://27crags.com/crags/tamadaba",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Tabares",
+   "municipio": "provincia orientativa: Santa Cruz de Tenerife",
+   "enlace": "https://27crags.com/crags/tabares",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Montaña Amarilla",
+   "municipio": "provincia orientativa: Santa Cruz de Tenerife",
+   "enlace": "https://27crags.com/crags/montana-amarilla",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Pico del Teide",
+   "municipio": "provincia orientativa: Santa Cruz de Tenerife",
+   "enlace": "https://27crags.com/crags/pico-del-teide",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "La Cala",
+   "municipio": "provincia orientativa: Santa Cruz de Tenerife",
+   "enlace": "https://27crags.com/crags/la-cala",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Teno",
+   "municipio": "provincia orientativa: Santa Cruz de Tenerife",
+   "enlace": "https://27crags.com/crags/teno",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Huevos del Teide",
+   "municipio": "provincia orientativa: Santa Cruz de Tenerife",
+   "enlace": "https://27crags.com/crags/huevos-del-teide",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Criterio canario",
+   "municipio": "provincia orientativa: Las Palmas",
+   "enlace": "https://27crags.com/crags/criterio-canario",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Los roques",
+   "municipio": "provincia orientativa: Santa Cruz de Tenerife",
+   "enlace": "https://27crags.com/crags/los-roques",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Dolce bouldering",
+   "municipio": "provincia orientativa: Santa Cruz de Tenerife",
+   "enlace": "https://27crags.com/crags/bouldering-dolce-spiaggia",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Tunel de guimar",
+   "municipio": "provincia orientativa: Santa Cruz de Tenerife",
+   "enlace": "https://27crags.com/crags/tunel-de-guimar-28154",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Palm-mar cueva",
+   "municipio": "provincia orientativa: Santa Cruz de Tenerife",
+   "enlace": "https://27crags.com/crags/palm-mar-cueva",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Charco La Vaca",
+   "municipio": "provincia orientativa: Santa Cruz de Tenerife",
+   "enlace": "https://27crags.com/crags/charco-la-vaca",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "La Pancheta",
+   "municipio": "provincia orientativa: Santa Cruz de Tenerife",
+   "enlace": "https://27crags.com/crags/la-pancheta",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Church",
+   "municipio": "provincia orientativa: Santa Cruz de Tenerife",
+   "enlace": "https://27crags.com/crags/church-46081",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Samarin",
+   "municipio": "provincia orientativa: Las Palmas",
+   "enlace": "https://27crags.com/crags/samarin",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "El Confital",
+   "municipio": "provincia orientativa: Las Palmas",
+   "enlace": "https://27crags.com/crags/turrumantico",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Guitarrilla",
+   "municipio": "provincia orientativa: Las Palmas",
+   "enlace": "https://27crags.com/crags/guitarrilla",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Lomo pedro afonso",
+   "municipio": "provincia orientativa: Las Palmas",
+   "enlace": "https://27crags.com/crags/lomo-pedro-afonso",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "La negra",
+   "municipio": "provincia orientativa: Las Palmas",
+   "enlace": "https://27crags.com/crags/la-negra",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Las Nubes",
+   "municipio": "provincia orientativa: Málaga",
+   "enlace": "https://27crags.com/crags/las-nubes",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Gran Atun",
+   "municipio": "provincia orientativa: Málaga",
+   "enlace": "https://27crags.com/crags/gran-atun",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "la larga y sombria hora del Te",
+   "municipio": "provincia orientativa: Málaga",
+   "enlace": "https://27crags.com/crags/la-larga-y-sombria-hora-del-te",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Restaurante al borde del universo",
+   "municipio": "provincia orientativa: Málaga",
+   "enlace": "https://27crags.com/crags/restaurante-al-borde-del-universo",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Casabermeja",
+   "municipio": "provincia orientativa: Málaga",
+   "enlace": "https://27crags.com/crags/casabermeja",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "La pechuga del pollo",
+   "municipio": "provincia orientativa: Málaga",
+   "enlace": "https://27crags.com/crags/la-pechuga-del-pollo",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "El Torcalito",
+   "municipio": "provincia orientativa: Málaga",
+   "enlace": "https://27crags.com/crags/el-torcalito",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "La piedra",
+   "municipio": "provincia orientativa: Málaga",
+   "enlace": "https://27crags.com/crags/la-piedra",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Cártama",
+   "municipio": "provincia orientativa: Málaga",
+   "enlace": "https://27crags.com/crags/cartama",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "La Reserva",
+   "municipio": "provincia orientativa: Málaga",
+   "enlace": "https://27crags.com/crags/la-reserva-32616",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Casares",
+   "municipio": "provincia orientativa: Málaga",
+   "enlace": "https://27crags.com/crags/casares",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Boulder Rojo",
+   "municipio": "provincia orientativa: Málaga",
+   "enlace": "https://27crags.com/crags/boulder-rojo",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Bacinete",
+   "municipio": "provincia orientativa: Cádiz",
+   "enlace": "https://27crags.com/crags/bacinete",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Castellar de la frontera",
+   "municipio": "provincia orientativa: Cádiz",
+   "enlace": "https://27crags.com/crags/castellar-de-la-frontera",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Playa los Alemanes",
+   "municipio": "provincia orientativa: Cádiz",
+   "enlace": "https://27crags.com/crags/playa-los-alemanes",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Peña Juan del Valle (Huelma,Jaén)",
+   "municipio": "",
+   "enlace": "https://27crags.com/crags/pena-juan-del-valle-huelma-jaen",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Norte (Castillo de Sta Catalina)",
+   "municipio": "",
+   "enlace": "https://27crags.com/crags/norte-castillo-de-sta-catalina",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Cuatro picos",
+   "municipio": "",
+   "enlace": "https://27crags.com/crags/cuatro-picos",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Pegalajar - Iniciación",
+   "municipio": "",
+   "enlace": "https://27crags.com/crags/pegalajar-iniciacion",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "La pechuga delñ pollo",
+   "municipio": "",
+   "enlace": "https://27crags.com/crags/la-pechuga-deln-pollo",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Piñar",
+   "municipio": "provincia orientativa: Granada",
+   "enlace": "https://27crags.com/crags/pinar",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Zuheros",
+   "municipio": "",
+   "enlace": "https://27crags.com/crags/zuheros-21939",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Depuradoras",
+   "municipio": "",
+   "enlace": "https://27crags.com/crags/depuradoras",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Las cimbras",
+   "municipio": "provincia orientativa: Granada",
+   "enlace": "https://27crags.com/crags/las-cimbras",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "La Fuensanta del Valle",
+   "municipio": "",
+   "enlace": "https://27crags.com/crags/la-fuensanta-del-valle-39631",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Nerja beach",
+   "municipio": "provincia orientativa: Málaga",
+   "enlace": "https://27crags.com/crags/nerja-beach",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Lanjaron",
+   "municipio": "provincia orientativa: Granada",
+   "enlace": "https://27crags.com/crags/lanjaron",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Orgiva (El Castillejo)",
+   "municipio": "provincia orientativa: Granada",
+   "enlace": "https://27crags.com/crags/orgiva-el-castillejo",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Embarcadero Calahonda",
+   "municipio": "provincia orientativa: Granada",
+   "enlace": "https://27crags.com/crags/embarcadero-calahonda",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Burriana",
+   "municipio": "provincia orientativa: Málaga",
+   "enlace": "https://27crags.com/crags/nerja-beach-east",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Cañuelo",
+   "municipio": "provincia orientativa: Málaga",
+   "enlace": "https://27crags.com/crags/canuelo",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Torre del Pino",
+   "municipio": "provincia orientativa: Málaga",
+   "enlace": "https://27crags.com/crags/dwayne-the-rock",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "The joker",
+   "municipio": "provincia orientativa: Granada",
+   "enlace": "https://27crags.com/crags/the-wet-joker-38104",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Zwischenstopp",
+   "municipio": "provincia orientativa: Granada",
+   "enlace": "https://27crags.com/crags/zwischenstopp",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Piedra de Tarzan",
+   "municipio": "provincia orientativa: Málaga",
+   "enlace": "https://27crags.com/crags/piedra-de-tarzan",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Playa de las Malvas",
+   "municipio": "provincia orientativa: Las Palmas",
+   "enlace": "https://27crags.com/crags/playa-de-las-malvas-lanzarote",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Tenesar",
+   "municipio": "provincia orientativa: Las Palmas",
+   "enlace": "https://27crags.com/crags/tenesar",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Caleta del Mariscadero",
+   "municipio": "provincia orientativa: Las Palmas",
+   "enlace": "https://27crags.com/crags/caleta-del-mariscadero",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "El regalito",
+   "municipio": "provincia orientativa: Las Palmas",
+   "enlace": "https://27crags.com/crags/el-regalito",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  },
+  {
+   "nombre": "Fuerteventura Las Peñitas",
+   "municipio": "",
+   "enlace": "https://27crags.com/crags/fuerteventura-las-penitas",
+   "motivo": "solo en 27crags, cuyo robots.txt prohíbe a los agentes de Claude: sin posición abierta",
+   "origen": "escalada-and.json"
+  }
+ ]
+}

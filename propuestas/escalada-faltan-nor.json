@@ -1,0 +1,863 @@
+{
+ "zona": "Galicia, Asturias y Cantabria (más León de faltan-gal)",
+ "generado": "2026-12-10 14:05",
+ "nota": "Agente «escalada faltan» (CanterMaps jueves, web de PRUEBAS). Decisión de Rafael 13:16: posiciones de theCrag/27crags citando la fuente. NO se han podido usar: theCrag responde 403 (Cloudflare) desde aquí; 27crags/thetopo.com prohíbe expresamente en su robots.txt a los agentes de Claude (Claude-User, ClaudeBot, anthropic-ai: «Disallow: /»), así que no se ha leído; climbing-history.org pide no extraer datos (ofrece extracto por correo: data@climbing-history.org); UKClimbing y planetmountain bloquean (Cloudflare); climbingaway.fr y sectorescalada.com no son accesibles desde aquí; OpenBeta apenas tiene España; Camptocamp y OSM ya estaban integrados. Por eso las posiciones nuevas salen de OpenStreetMap (ODbL): elementos sport=climbing que faltaban (confianza media) o, en pocos casos inequívocos, el topónimo del cabo/monte donde theCrag sitúa la zona (confianza baja, marcado en «nota»). Los enlaces a theCrag/27crags se dan solo como enlace. Sin duplicados: comprobado contra escalada.json, otras-fuentes-escalada.json, cc-by-sa/escuelas-camptocamp.json y propuestas/escalada-{and,nor,lev}.json (nombre y < 500 m).",
+ "items": [
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "n31661420",
+    "nombre": "Cabo Ortegal / Torre de A Lonxa",
+    "lat": 43.77367,
+    "lon": -7.86853
+   },
+   "campos": {
+    "nombre": "Cabo Ortegal / Torre de A Lonxa",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": 12,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/1294920336",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null,
+    "zona": "Cariño (A Coruña)",
+    "nota": "Posición del TOPÓNIMO en OpenStreetMap (ODbL), no del sector: la zona de escalada está en ese cabo/monte según theCrag; ajustar al integrar si hay mejor fuente"
+   },
+   "fuentes": [
+    "https://www.openstreetmap.org/node/31661420",
+    "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/1294920336"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "n6305630240",
+    "nombre": "Punta do Limo",
+    "lat": 43.76812,
+    "lon": -7.90413
+   },
+   "campos": {
+    "nombre": "Punta do Limo",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": 5,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/7792161195",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null,
+    "zona": "Cariño (A Coruña)",
+    "nota": "Posición del TOPÓNIMO en OpenStreetMap (ODbL), no del sector: la zona de escalada está en ese cabo/monte según theCrag; ajustar al integrar si hay mejor fuente"
+   },
+   "fuentes": [
+    "https://www.openstreetmap.org/node/6305630240",
+    "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/7792161195"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "n11152340006",
+    "nombre": "Cabo Vilán",
+    "lat": 43.16174,
+    "lon": -9.21401
+   },
+   "campos": {
+    "nombre": "Cabo Vilán",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": 34,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6588675165",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null,
+    "zona": "Camariñas (A Coruña)",
+    "nota": "Posición del TOPÓNIMO en OpenStreetMap (ODbL), no del sector: la zona de escalada está en ese cabo/monte según theCrag; ajustar al integrar si hay mejor fuente"
+   },
+   "fuentes": [
+    "https://www.openstreetmap.org/node/11152340006",
+    "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6588675165"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "n13807013498",
+    "nombre": "Monteferro",
+    "lat": 42.15378,
+    "lon": -8.84419
+   },
+   "campos": {
+    "nombre": "Monteferro",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": 67,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/monteferro",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null,
+    "zona": "Nigrán (Pontevedra)",
+    "nota": "Posición del TOPÓNIMO en OpenStreetMap (ODbL), no del sector: la zona de escalada está en ese cabo/monte según theCrag; ajustar al integrar si hay mejor fuente"
+   },
+   "fuentes": [
+    "https://www.openstreetmap.org/node/13807013498",
+    "https://www.thecrag.com/es/escalar/spain/monteferro"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "n3170281798",
+    "nombre": "Monte Aloia",
+    "lat": 42.08187,
+    "lon": -8.68083
+   },
+   "campos": {
+    "nombre": "Monte Aloia",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": 70,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/9637799226",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null,
+    "zona": "Tui (Pontevedra)",
+    "nota": "Posición del TOPÓNIMO en OpenStreetMap (ODbL), no del sector: la zona de escalada está en ese cabo/monte según theCrag; ajustar al integrar si hay mejor fuente"
+   },
+   "fuentes": [
+    "https://www.openstreetmap.org/node/3170281798",
+    "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/9637799226"
+   ],
+   "confianza": "baja"
+  }
+ ],
+ "faltan": [
+  {
+   "nombre": "Póo de Cabrales",
+   "municipio": "Cabrales (Asturias)",
+   "enlace": "https://climbingaway.fr/en/climbing-areas/poo-de-cabrales",
+   "motivo": "la fuente no publica coordenadas y no hay elemento inequívoco en OSM",
+   "origen": "escalada-nor.json"
+  },
+  {
+   "nombre": "Panondres",
+   "municipio": "Valdés (Asturias)",
+   "enlace": "https://rocaverdeclimbing.com/panondres/",
+   "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2022/05/Panondres-PDF-Croquis_Topos-02032022-new.pdf",
+   "motivo": "la fuente no publica coordenadas y no hay elemento inequívoco en OSM",
+   "origen": "escalada-nor.json"
+  },
+  {
+   "nombre": "Baiña",
+   "municipio": "Mieres (Asturias)",
+   "enlace": "https://rocaverdeclimbing.com/baina-02032022/",
+   "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2022/06/Baina_Croquis_Topos_15052022.pdf",
+   "motivo": "la fuente no publica coordenadas y no hay elemento inequívoco en OSM",
+   "origen": "escalada-nor.json"
+  },
+  {
+   "nombre": "Navalones",
+   "municipio": "Oviedo / Langreo – Olloniego (Asturias)",
+   "enlace": "https://rocaverdeclimbing.com/navalones-pdf-asturias-centro/",
+   "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2021/04/Navalones-ES_EN-18042021-PDF.pdf",
+   "motivo": "la fuente no publica coordenadas y no hay elemento inequívoco en OSM",
+   "origen": "escalada-nor.json"
+  },
+  {
+   "nombre": "Gamoniteiru / Rebequera",
+   "municipio": "Quirós (Asturias)",
+   "enlace": "https://rocaverdeclimbing.com/gamoniteiru-pdf-asturias-valles-de-trubia/",
+   "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2021/04/Gamoniteiru-ES_UK-IN-08032021.pdf",
+   "motivo": "la fuente no publica coordenadas y no hay elemento inequívoco en OSM",
+   "origen": "escalada-nor.json"
+  },
+  {
+   "nombre": "Cueva del Mar (Valles del Trubia, no confundir con Cuevas del Mar de Llanes)",
+   "municipio": "Valles del Trubia (Asturias)",
+   "enlace": "https://rocaverdeclimbing.com/v-cueva-del-mar-valles-de-trubia/",
+   "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2024/05/Cueva-Del-Mar-PDF-2024.pdf",
+   "motivo": "la fuente no publica coordenadas y no hay elemento inequívoco en OSM",
+   "origen": "escalada-nor.json"
+  },
+  {
+   "nombre": "Valdolayés",
+   "municipio": "Valles del Trubia (Asturias)",
+   "enlace": "https://rocaverdeclimbing.com/valdolayes-valles-del-trubia/",
+   "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2023/04/Valdolayes-16042023.pdf",
+   "motivo": "la fuente no publica coordenadas y no hay elemento inequívoco en OSM",
+   "origen": "escalada-nor.json"
+  },
+  {
+   "nombre": "Trincherona y Fitu (cuarcita)",
+   "municipio": "Parres / Caravia (Asturias)",
+   "enlace": "https://rocaverdeclimbing.com/trincherona_fitu-pdf-asturias-oriente/",
+   "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2021/04/Trincherona_Fitu_ES_EN_28042021.pdf",
+   "motivo": "la fuente no publica coordenadas y no hay elemento inequívoco en OSM",
+   "origen": "escalada-nor.json"
+  },
+  {
+   "nombre": "Pelúgano – El Paredón",
+   "municipio": "Aller (Asturias)",
+   "enlace": "https://rocaverdeclimbing.com/pelugano_paredon_pdf-valle-de-aller/",
+   "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2021/04/Pelúgano_Paredón_ES_EN_28042021.pdf",
+   "motivo": "la fuente no publica coordenadas y no hay elemento inequívoco en OSM",
+   "origen": "escalada-nor.json"
+  },
+  {
+   "nombre": "Rioseco",
+   "municipio": "Sobrescobio (Asturias)",
+   "enlace": "https://climbingaway.fr/en/climbing-areas/rioseco",
+   "motivo": "la fuente no publica coordenadas y no hay elemento inequívoco en OSM",
+   "origen": "escalada-nor.json"
+  },
+  {
+   "nombre": "Cerro Corona",
+   "municipio": "Oriente de Asturias",
+   "enlace": "https://rocaverdeclimbing.com/oriente-cerro-corona-vias-nuevas-0624/",
+   "motivo": "la fuente no publica coordenadas y no hay elemento inequívoco en OSM",
+   "origen": "escalada-nor.json"
+  },
+  {
+   "nombre": "Catiusca (La Hermida)",
+   "municipio": "Peñarrubia (Cantabria)",
+   "enlace": "https://rocaverdeclimbing.com/desfiladero-de-la-hermida-destination-guide/",
+   "motivo": "la fuente no publica coordenadas y no hay elemento inequívoco en OSM",
+   "origen": "escalada-nor.json"
+  },
+  {
+   "nombre": "Carcalosa (La Hermida)",
+   "municipio": "Peñarrubia (Cantabria)",
+   "enlace": "https://rocaverdeclimbing.com/desfiladero-de-la-hermida-destination-guide/",
+   "motivo": "la fuente no publica coordenadas y no hay elemento inequívoco en OSM",
+   "origen": "escalada-nor.json"
+  },
+  {
+   "nombre": "El Infierno (La Hermida)",
+   "municipio": "Peñarrubia (Cantabria)",
+   "enlace": "https://rocaverdeclimbing.com/desfiladero-de-la-hermida-destination-guide/",
+   "motivo": "la fuente no publica coordenadas y no hay elemento inequívoco en OSM",
+   "origen": "escalada-nor.json"
+  },
+  {
+   "nombre": "Serra da Capelada",
+   "municipio": "Cariño / Cedeira (A Coruña)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/12819279552",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Lobadiz",
+   "municipio": "Ferrol (A Coruña)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6588329148",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "A Calliqueira",
+   "municipio": "Ferrol (A Coruña)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/11025453297",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Cheiván - As Pontes",
+   "municipio": "As Pontes de García Rodríguez (A Coruña)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/9048982584",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Forgoselo",
+   "municipio": "A Capela / As Pontes (A Coruña)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/9639231900",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "O Carazo - Igrexafeita / Penas do Rei Mouro",
+   "municipio": "San Sadurniño (A Coruña)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/3028471863",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Mera",
+   "municipio": "Oleiros (A Coruña)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/3685490019",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "A Coruña - Paseo Marítimo",
+   "municipio": "A Coruña",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6588720717",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Nostián",
+   "municipio": "A Coruña",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6588693438",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Meirama - Encrobas",
+   "municipio": "Cerceda (A Coruña)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/8597040885",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Bregua",
+   "municipio": "Culleredo (A Coruña)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/8597083035",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Boedo",
+   "municipio": "sin dato (theCrag no lo da en el listado)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6593372367",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Celas",
+   "municipio": "Culleredo (A Coruña)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6593231607",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Cerceda",
+   "municipio": "Cerceda (A Coruña)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/9048990834",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Parga",
+   "municipio": "Guitiriz (Lugo)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6588695271",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Vilalba / Penalba",
+   "municipio": "Vilalba (Lugo)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/9639207780",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Xistral",
+   "municipio": "Serra do Xistral (Lugo)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6588701379",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Monte Castelo / Castelo",
+   "municipio": "sin dato (theCrag no lo da en el listado)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/4951547997",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Monte Frouxeira",
+   "municipio": "sin dato (theCrag no lo da en el listado)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/1295001828",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Monte Pombeiro",
+   "municipio": "sin dato (theCrag no lo da en el listado)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/8245831065",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Baleira",
+   "municipio": "Baleira (Lugo)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/11127115497",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "O Veral",
+   "municipio": "sin dato (theCrag no lo da en el listado)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6588659016",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Baralla",
+   "municipio": "Baralla (Lugo)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/9639240702",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Portomarín",
+   "municipio": "Portomarín (Lugo)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/9639240756",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Buxán / O Incio",
+   "municipio": "O Incio (Lugo)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6605127456",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Playa Niñons",
+   "municipio": "Ponteceso (A Coruña)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/1277531508",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Camelle",
+   "municipio": "Camariñas (A Coruña)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6588703464",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Vimianzo",
+   "municipio": "Vimianzo (A Coruña)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/9049062336",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Treos - Baio",
+   "municipio": "Vimianzo / Zas (A Coruña)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/9639724449",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Baíñas",
+   "municipio": "Vimianzo (A Coruña)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/9639724503",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Torea",
+   "municipio": "sin dato (theCrag no lo da en el listado)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/9639724557",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Pedra Serpal",
+   "municipio": "sin dato (theCrag no lo da en el listado)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/3780659055",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Tambre",
+   "municipio": "río Tambre (A Coruña)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/3780651567",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Portomeiro",
+   "municipio": "sin dato (theCrag no lo da en el listado)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6605131368",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Santiago de Compostela",
+   "municipio": "Santiago de Compostela (A Coruña)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/9049013694",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Carnota - Bico do Santo",
+   "municipio": "Carnota (A Coruña)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/9639755502",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "O Pindo",
+   "municipio": "Carnota (A Coruña)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/1294938087",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "A Illa de Arousa",
+   "municipio": "A Illa de Arousa (Pontevedra)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6309822897",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Verdugo",
+   "municipio": "sin dato (theCrag no lo da en el listado)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6588657192",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Sanxenxo / Punta Faxilda",
+   "municipio": "Sanxenxo (Pontevedra)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/8101670313",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "A Picaraña",
+   "municipio": "sin dato (theCrag no lo da en el listado)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/9691730985",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Oia",
+   "municipio": "Oia (Pontevedra)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/4889649423",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Penedo do Garabullo",
+   "municipio": "sin dato (theCrag no lo da en el listado)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/8245831119",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Montealegre - La Cruz",
+   "municipio": "sin dato (theCrag no lo da en el listado)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/8058374820",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Cañón del Sil",
+   "municipio": "Ribeira Sacra (Ourense / Lugo)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/canon-del-sil",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "A Rúa: Roblido y Seadur",
+   "municipio": "A Rúa (Ourense)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6588702693",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Aguioncha",
+   "municipio": "sin dato (theCrag no lo da en el listado)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6594567705",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Loira",
+   "municipio": "sin dato (theCrag no lo da en el listado)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/12817819941",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Los Espejos de la Reina",
+   "municipio": "Boca de Huérgano (León)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6413028249",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Fragas del Sil",
+   "municipio": "El Bierzo (León)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/fragas-de-sil",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Fragas del Boeza",
+   "municipio": "El Bierzo (León)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/fragas-del-boeza",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Pena Abelleira",
+   "municipio": "sin dato (theCrag no lo da en el listado)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6588651792",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Barrios de Luna / Cuatrovalles",
+   "municipio": "Barrios de Luna (León)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/5428503864",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Genicera",
+   "municipio": "Cármenes (León)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/genicera",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Cerulleda",
+   "municipio": "Cármenes (León)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/2923448265",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Redipollos",
+   "municipio": "Puebla de Lillo (León)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/2923457736",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "La Uña",
+   "municipio": "Acebedo (León)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/2923450992",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Aleje",
+   "municipio": "Crémenes (León)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/2923390479",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Alejico",
+   "municipio": "Crémenes (León)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/2923424685",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Olleros de Sabero",
+   "municipio": "Sabero (León)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/2923431093",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Sabero / El Castillo",
+   "municipio": "Sabero (León)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/sabero",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Llombera",
+   "municipio": "La Pola de Gordón (León)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6565365030",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Arco de Valdeteja / Hoces de Valdeteja",
+   "municipio": "Valdelugueros (León)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/8245711104",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Pico Gilbo",
+   "municipio": "Riaño (León)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/11156720856",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Alto de San Cipriano",
+   "municipio": "sin dato (theCrag no lo da en el listado)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/826207875",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Caldas de Besaya",
+   "municipio": "Los Corrales de Buelna (Cantabria)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/4866267984",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Cueto Agero",
+   "municipio": "sin dato (theCrag no lo da en el listado)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/cueto-agero",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Desfiladero de la Hermida / La Hermida",
+   "municipio": "Peñarrubia (Cantabria)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/725607744",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "El Pozán / Jiso",
+   "municipio": "sin dato (theCrag no lo da en el listado)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/6956225586",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Faro Santander / Cabo Mayor",
+   "municipio": "Santander (Cantabria)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/727098546",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "La Arnia",
+   "municipio": "Piélagos (Cantabria)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/817848666",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Las Bárcenas",
+   "municipio": "sin dato (theCrag no lo da en el listado)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/7948345887",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Los Peños / La Milana",
+   "municipio": "sin dato (theCrag no lo da en el listado)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/9482485911",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Los Llanos",
+   "municipio": "Camaleño (Cantabria)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/6335906220",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Oriñón",
+   "municipio": "Castro-Urdiales (Cantabria)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/14168905587",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Peña de Barrio",
+   "municipio": "sin dato (theCrag no lo da en el listado)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/10905557997",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Peña el Cigal",
+   "municipio": "sin dato (theCrag no lo da en el listado)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/9482327334",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Puente Hinojo",
+   "municipio": "sin dato (theCrag no lo da en el listado)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/6336983139",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Puerto Calderón",
+   "municipio": "sin dato (theCrag no lo da en el listado)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/9861340980",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Ranero",
+   "municipio": "Karrantza (Bizkaia), límite con Cantabria",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/8986956393",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Silió / Peña del Moro",
+   "municipio": "Molledo (Cantabria)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/9481896153",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Somahoz",
+   "municipio": "Los Corrales de Buelna (Cantabria)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/730977771",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Valle del Miera",
+   "municipio": "Miera (Cantabria)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/10203160539",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  },
+  {
+   "nombre": "Vendejo",
+   "municipio": "Pesaguero (Cantabria)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/5223708603",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "faltan-gal.json"
+  }
+ ]
+}

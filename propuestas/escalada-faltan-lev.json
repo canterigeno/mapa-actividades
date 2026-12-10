@@ -1,0 +1,1065 @@
+{
+ "zona": "Comunitat Valenciana, Región de Murcia e Islas Baleares",
+ "generado": "2026-12-10 14:05",
+ "nota": "Agente «escalada faltan» (CanterMaps jueves, web de PRUEBAS). Decisión de Rafael 13:16: posiciones de theCrag/27crags citando la fuente. NO se han podido usar: theCrag responde 403 (Cloudflare) desde aquí; 27crags/thetopo.com prohíbe expresamente en su robots.txt a los agentes de Claude (Claude-User, ClaudeBot, anthropic-ai: «Disallow: /»), así que no se ha leído; climbing-history.org pide no extraer datos (ofrece extracto por correo: data@climbing-history.org); UKClimbing y planetmountain bloquean (Cloudflare); climbingaway.fr y sectorescalada.com no son accesibles desde aquí; OpenBeta apenas tiene España; Camptocamp y OSM ya estaban integrados. Por eso las posiciones nuevas salen de OpenStreetMap (ODbL): elementos sport=climbing que faltaban (confianza media) o, en pocos casos inequívocos, el topónimo del cabo/monte donde theCrag sitúa la zona (confianza baja, marcado en «nota»). Los enlaces a theCrag/27crags se dan solo como enlace. Sin duplicados: comprobado contra escalada.json, otras-fuentes-escalada.json, cc-by-sa/escuelas-camptocamp.json y propuestas/escalada-{and,nor,lev}.json (nombre y < 500 m).",
+ "items": [
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "n702865700",
+    "nombre": "Gorg Blau",
+    "lat": 39.81411,
+    "lon": 2.82608
+   },
+   "campos": {
+    "nombre": "Gorg Blau",
+    "estilos": "d",
+    "roca": null,
+    "orient": null,
+    "nv": 60,
+    "gmin": "4a",
+    "gmax": "8c",
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/mallorca/gorg-blau",
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Según theCrag la escalada está en teoría prohibida y las chapas oxidadas no se reponen; Paraje Natural Serra de Tramuntana: https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/",
+    "zona": "Escorca (Mallorca)",
+    "nota": "Posición de OpenStreetMap (ODbL), elemento etiquetado sport=climbing que no estaba en escalada.json; nº de vías y grados según el listado de theCrag ya anotado por el agente lev"
+   },
+   "fuentes": [
+    "https://www.openstreetmap.org/node/702865700",
+    "https://www.thecrag.com/es/escalar/spain/mallorca/gorg-blau"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "n702784662",
+    "nombre": "Ca'n Nyic",
+    "lat": 39.79158,
+    "lon": 2.77644
+   },
+   "campos": {
+    "nombre": "Ca'n Nyic",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": null,
+    "croquis": null,
+    "origen": null,
+    "regulacion": null,
+    "zona": "Escorca / Lluc (Mallorca)",
+    "nota": "Posición de OpenStreetMap (ODbL), elemento etiquetado sport=climbing que no estaba en escalada.json"
+   },
+   "fuentes": [
+    "https://www.openstreetmap.org/node/702784662"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "w1466522406",
+    "nombre": "Racó de Farol",
+    "lat": 40.04962,
+    "lon": -0.02022
+   },
+   "campos": {
+    "nombre": "Racó de Farol",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": 62,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/castellon/area/260449173",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null,
+    "zona": "Borriol (Castellón)",
+    "nota": "Posición de OpenStreetMap (ODbL), elemento etiquetado sport=climbing que no estaba en escalada.json; 62 vías es el total de la zona Borriol/Racó de Farol en theCrag"
+   },
+   "fuentes": [
+    "https://www.openstreetmap.org/way/1466522406",
+    "https://www.thecrag.com/en/climbing/spain/castellon/area/260449173"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "w1466522407",
+    "nombre": "Roca del Migdia",
+    "lat": 40.03773,
+    "lon": -0.02619
+   },
+   "campos": {
+    "nombre": "Roca del Migdia",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": null,
+    "croquis": null,
+    "origen": null,
+    "regulacion": null,
+    "zona": "Borriol (Castellón)",
+    "nota": "Posición de OpenStreetMap (ODbL), elemento etiquetado sport=climbing que no estaba en escalada.json; sector de la zona de Borriol"
+   },
+   "fuentes": [
+    "https://www.openstreetmap.org/way/1466522407"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "n5316473295",
+    "nombre": "Barranquet del Ferri",
+    "lat": 38.70543,
+    "lon": -0.49893
+   },
+   "campos": {
+    "nombre": "Barranquet del Ferri",
+    "estilos": "dt",
+    "roca": "caliza",
+    "orient": "E/O",
+    "nv": 45,
+    "gmin": "4",
+    "gmax": "8a",
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": null,
+    "croquis": null,
+    "origen": null,
+    "regulacion": null,
+    "zona": "Alcoi (l'Alcoià, Alicante)",
+    "nota": "Posición de OpenStreetMap (ODbL), elemento etiquetado sport=climbing que no estaba en escalada.json; datos (vías, grados, roca, orientación) de las etiquetas climbing:* de OSM"
+   },
+   "fuentes": [
+    "https://www.openstreetmap.org/node/5316473295"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "n8308758629",
+    "nombre": "Serra de Bastany",
+    "lat": 38.39462,
+    "lon": -0.93564
+   },
+   "campos": {
+    "nombre": "Serra de Bastany",
+    "estilos": "d",
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": null,
+    "croquis": null,
+    "origen": null,
+    "regulacion": null,
+    "zona": "Monòver / Novelda (Alicante)",
+    "nota": "Posición de OpenStreetMap (ODbL), elemento etiquetado sport=climbing que no estaba en escalada.json"
+   },
+   "fuentes": [
+    "https://www.openstreetmap.org/node/8308758629"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "n7136174895",
+    "nombre": "Barranc Blanc",
+    "lat": 38.93373,
+    "lon": -0.27062
+   },
+   "campos": {
+    "nombre": "Barranc Blanc",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": null,
+    "croquis": null,
+    "origen": null,
+    "regulacion": null,
+    "zona": "La Safor (Valencia)",
+    "nota": "Posición de OpenStreetMap (ODbL), elemento etiquetado sport=climbing que no estaba en escalada.json (en OSM «Sector Barranc Balnc», errata)"
+   },
+   "fuentes": [
+    "https://www.openstreetmap.org/node/7136174895"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "n7304220790",
+    "nombre": "Búlder La Serreta",
+    "lat": 38.42122,
+    "lon": -0.74648
+   },
+   "campos": {
+    "nombre": "Búlder La Serreta",
+    "estilos": "b",
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": null,
+    "croquis": null,
+    "origen": null,
+    "regulacion": null,
+    "zona": "Crevillent / Elx (Alicante)",
+    "nota": "Posición de OpenStreetMap (ODbL), elemento etiquetado sport=climbing que no estaba en escalada.json"
+   },
+   "fuentes": [
+    "https://www.openstreetmap.org/node/7304220790"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "n11742840337",
+    "nombre": "El Pinet",
+    "lat": 40.28971,
+    "lon": -0.29877
+   },
+   "campos": {
+    "nombre": "El Pinet",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": null,
+    "croquis": null,
+    "origen": null,
+    "regulacion": null,
+    "zona": "Alt Maestrat / Alcalatén (Castellón)",
+    "nota": "Posición de OpenStreetMap (ODbL), elemento etiquetado sport=climbing que no estaba en escalada.json"
+   },
+   "fuentes": [
+    "https://www.openstreetmap.org/node/11742840337"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "n9048937552",
+    "nombre": "Vías de escalada (sin nombre de zona en OSM)",
+    "lat": 40.52519,
+    "lon": -0.39391
+   },
+   "campos": {
+    "nombre": "Vías de escalada (sin nombre de zona en OSM)",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": null,
+    "croquis": null,
+    "origen": null,
+    "regulacion": null,
+    "zona": "Els Ports (Castellón), cerca de Morella",
+    "nota": "Posición de OpenStreetMap (ODbL), elemento etiquetado sport=climbing que no estaba en escalada.json; sin nombre propio en OSM: comprobar si es un sector de Morella/Forcall (faltan)"
+   },
+   "fuentes": [
+    "https://www.openstreetmap.org/node/9048937552"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "n7490623307",
+    "nombre": "Mula — sector Fisuras",
+    "lat": 38.07457,
+    "lon": -1.5057
+   },
+   "campos": {
+    "nombre": "Mula — sector Fisuras",
+    "estilos": "d",
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": null,
+    "croquis": null,
+    "origen": null,
+    "regulacion": null,
+    "zona": "Mula (Murcia)",
+    "nota": "Posición de OpenStreetMap (ODbL), elemento etiquetado sport=climbing que no estaba en escalada.json; sector de la escuela de Mula (el punto «Mula» del mapa está a ~1 km)"
+   },
+   "fuentes": [
+    "https://www.openstreetmap.org/node/7490623307"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "n7490623308",
+    "nombre": "Mula — sector Gruyer",
+    "lat": 38.07498,
+    "lon": -1.50592
+   },
+   "campos": {
+    "nombre": "Mula — sector Gruyer",
+    "estilos": "d",
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": null,
+    "croquis": null,
+    "origen": null,
+    "regulacion": null,
+    "zona": "Mula (Murcia)",
+    "nota": "Posición de OpenStreetMap (ODbL), elemento etiquetado sport=climbing que no estaba en escalada.json; sector de la escuela de Mula"
+   },
+   "fuentes": [
+    "https://www.openstreetmap.org/node/7490623308"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "n7490623348",
+    "nombre": "Mula — sector Ferrari",
+    "lat": 38.07227,
+    "lon": -1.50221
+   },
+   "campos": {
+    "nombre": "Mula — sector Ferrari",
+    "estilos": "d",
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": null,
+    "croquis": null,
+    "origen": null,
+    "regulacion": null,
+    "zona": "Mula (Murcia)",
+    "nota": "Posición de OpenStreetMap (ODbL), elemento etiquetado sport=climbing que no estaba en escalada.json; sector de la escuela de Mula"
+   },
+   "fuentes": [
+    "https://www.openstreetmap.org/node/7490623348"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "n10964359950",
+    "nombre": "Mula — sector El Abuelo",
+    "lat": 38.07362,
+    "lon": -1.50389
+   },
+   "campos": {
+    "nombre": "Mula — sector El Abuelo",
+    "estilos": "d",
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": null,
+    "croquis": null,
+    "origen": null,
+    "regulacion": null,
+    "zona": "Mula (Murcia)",
+    "nota": "Posición de OpenStreetMap (ODbL), elemento etiquetado sport=climbing que no estaba en escalada.json; sector de la escuela de Mula"
+   },
+   "fuentes": [
+    "https://www.openstreetmap.org/node/10964359950"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "n926827316",
+    "nombre": "Cabezo de la Fuente / Los Belones",
+    "lat": 37.60349,
+    "lon": -0.77128
+   },
+   "campos": {
+    "nombre": "Cabezo de la Fuente / Los Belones",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": 92,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/pico-del-aguila",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null,
+    "zona": "Cartagena (Murcia)",
+    "nota": "Posición del TOPÓNIMO en OpenStreetMap (ODbL), no del sector: la zona de escalada está en ese cabo/monte según theCrag; ajustar al integrar si hay mejor fuente"
+   },
+   "fuentes": [
+    "https://www.openstreetmap.org/node/926827316",
+    "https://www.thecrag.com/es/escalar/spain/pico-del-aguila"
+   ],
+   "confianza": "baja"
+  }
+ ],
+ "faltan": [
+  {
+   "nombre": "Castell d'Alaró (sectores salvo Castell Alaró Nord y Paret de sa Porta prohibidos feb–jul por nidificación)",
+   "municipio": "Alaró (Mallorca)",
+   "enlace": "https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/archivopub.do?ctrl=MCRST15886ZI493179&id=493179",
+   "motivo": "la fuente no publica coordenadas y no hay elemento inequívoco en OSM",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Sa Mola de na Bastida (sector na Bastida y Sa Cova Major restringidos por nidificación)",
+   "municipio": "Alaró (Mallorca)",
+   "enlace": "https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/archivopub.do?ctrl=MCRST15886ZI493179&id=493179",
+   "motivo": "la fuente no publica coordenadas y no hay elemento inequívoco en OSM",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Grau des Ruc (todos los sectores restringidos salvo Belladona y Es Salt Nord, nidificación del águila calzada)",
+   "municipio": "Selva (Mallorca)",
+   "enlace": "https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/archivopub.do?ctrl=MCRST15886ZI493179&id=493179",
+   "motivo": "la fuente no publica coordenadas y no hay elemento inequívoco en OSM",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Tossals Verds (mitad norte restringida mar–ago según lista anterior)",
+   "municipio": "Lloseta (Mallorca)",
+   "enlace": "https://res.cloudinary.com/montanaregulada/image/upload/v1619366061/Llistat_zones_escalada_prohibides_cat_cast_ang_i_alem_vdlsw0.pdf",
+   "motivo": "la fuente no publica coordenadas y no hay elemento inequívoco en OSM",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "S'Alcadena (prohibida todo el año según lista anterior)",
+   "municipio": "Alaró (Mallorca)",
+   "enlace": "https://res.cloudinary.com/montanaregulada/image/upload/v1619366061/Llistat_zones_escalada_prohibides_cat_cast_ang_i_alem_vdlsw0.pdf",
+   "motivo": "la fuente no publica coordenadas y no hay elemento inequívoco en OSM",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Agulla des Frare, cara NE (prohibida todo el año según lista anterior)",
+   "municipio": "Escorca (Mallorca)",
+   "enlace": "https://res.cloudinary.com/montanaregulada/image/upload/v1619366061/Llistat_zones_escalada_prohibides_cat_cast_ang_i_alem_vdlsw0.pdf",
+   "motivo": "la fuente no publica coordenadas y no hay elemento inequívoco en OSM",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Coma Fosca i Morro d'en Pelut (prohibida todo el año según lista anterior)",
+   "municipio": "Escorca (Mallorca)",
+   "enlace": "https://res.cloudinary.com/montanaregulada/image/upload/v1619366061/Llistat_zones_escalada_prohibides_cat_cast_ang_i_alem_vdlsw0.pdf",
+   "motivo": "la fuente no publica coordenadas y no hay elemento inequívoco en OSM",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "La Graja (192 vías, 4b–8a+, caliza; vías largas cerradas en época de nidificación)",
+   "municipio": "Jumilla (Murcia)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/la-graja",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Cieza (115 vías deportivas, 4b–7c)",
+   "municipio": "Cieza (Murcia)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/area/5234757069",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "El Cuenco — CERRADO: propiedad privada vallada, escalada no permitida (theCrag)",
+   "municipio": "Manacor (Mallorca)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/mallorca/el-cuenco",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Castell de Santueri — marcado CERRADO en theCrag (29 vías)",
+   "municipio": "Felanitx (Mallorca)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/mallorca/area/123205566",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Cala Serena (126 vías, psicobloc; cerca hay filas OSM ocultas Illuminati Wall y Rich Bitch Cave que podrían ser sus sectores)",
+   "municipio": "Felanitx (Mallorca)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/mallorca/area/123206214",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Torre d'en Bèu (88 vías)",
+   "municipio": "Santanyí (Mallorca)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/mallorca/area/3030903801",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Ermita de Betlem (67 vías)",
+   "municipio": "Artà (Mallorca)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/mallorca/area/554259156",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Es Parral (33 vías)",
+   "municipio": "Mallorca (Llevant)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/mallorca/area/7837862331",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "El Caló de Betlem (28 vías)",
+   "municipio": "Artà (Mallorca)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/mallorca/betlem",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Porto Colom (28 vías, psicobloc)",
+   "municipio": "Felanitx (Mallorca)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/mallorca/area/123205998",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Cala Sa Nau (27 vías, psicobloc)",
+   "municipio": "Felanitx (Mallorca)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/mallorca/area/123206070",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Serra Gelada (Pedrera, Punta Cavall; Ciutadella cerrada 1-ene a 30-jun) — Parque Natural",
+   "municipio": "Benidorm / l'Alfàs del Pi (Alicante)",
+   "enlace": "https://www.femecv.com/sites/default/files/2025-10/REGULACI%C3%93N%20SIERRA%20GELADA.pdf",
+   "motivo": "la fuente no publica coordenadas y no hay elemento inequívoco en OSM",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Pared del Rabosero (cerrada 1-ene a 31-jul; resto con autorización)",
+   "municipio": "Orihuela (Alicante)",
+   "enlace": "https://www.femecv.com/sites/default/files/2025-10/REGULACI%C3%93N%20Pared%20del%20Rabosero.pdf",
+   "motivo": "la fuente no publica coordenadas y no hay elemento inequívoco en OSM",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Petit Ponoig, Sierra de Orihuela (prohibido 1-dic a 30-jun)",
+   "municipio": "Orihuela (Alicante)",
+   "enlace": "https://www.femecv.com/sites/default/files/2025-10/REGULACI%C3%93N%20petit%20ponoig.pdf",
+   "motivo": "la fuente no publica coordenadas y no hay elemento inequívoco en OSM",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Aixortà — Els Arcs (65 vías en theCrag; sin vías nuevas, Paraje Natural Municipal)",
+   "municipio": "Castell de Castells (Alicante)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/1214969460",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Sierra del Frare / Biar (48 vías en theCrag; sector 3 cerrado 1-ene a 30-jun, sector 7 prohibido)",
+   "municipio": "Biar (Alicante)",
+   "enlace": "https://www.femecv.com/sites/default/files/2025-10/REGULACI%C3%93N%20BIAR_Sierra%20del%20Flare.pdf",
+   "motivo": "la fuente no publica coordenadas y no hay elemento inequívoco en OSM",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Racó Xolí (regulación de la Generalitat)",
+   "municipio": "Petrer (Alicante)",
+   "enlace": "https://www.femecv.com/sites/default/files/2026-03/REGULACI%C3%93N%20RAC%C3%93%20XOL%C3%8D%20-%20PETRER%20Actualizaci%C3%B3n.pdf",
+   "motivo": "la fuente no publica coordenadas y no hay elemento inequívoco en OSM",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "El Atrafal, cañón del río Magro (La Atalaya, Ácido Láctico; regulada)",
+   "municipio": "Requena (Valencia)",
+   "enlace": "https://www.femecv.com/sites/default/files/2026-03/REGULACI%C3%93N%20EL%20ATRAFAL%20%28Ca%C3%B1%C3%B3n.%20del%20R%C3%ADo%20Magro%29_REQUENA%20.pdf",
+   "motivo": "la fuente no publica coordenadas y no hay elemento inequívoco en OSM",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Cerro de las Cabras (sectores Pere, Nacho, Tío Javier; regulada)",
+   "municipio": "Andilla (Valencia)",
+   "enlace": "https://www.femecv.com/sites/default/files/2025-10/REGULACI%C3%93N%20CERRO%20DE%20LAS%20CABRAS%20%28ANDILLA%29.pdf",
+   "motivo": "la fuente no publica coordenadas y no hay elemento inequívoco en OSM",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Penyes de Guaita (Penyes Altes; regulada)",
+   "municipio": "Sagunt (Valencia)",
+   "enlace": "https://www.femecv.com/sites/default/files/2025-10/REGULACI%C3%93N%20PARAJE%20PENYES%20DE%20GUAITA%20%28SAGUNTO%29.pdf",
+   "motivo": "la fuente no publica coordenadas y no hay elemento inequívoco en OSM",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Penyagolosa (regulada)",
+   "municipio": "Vistabella del Maestrat / Xodos (Castellón)",
+   "enlace": "https://www.femecv.com/sites/default/files/2025-10/REGULACI%C3%93N%20PENYAGOLOSA.pdf",
+   "motivo": "la fuente no publica coordenadas y no hay elemento inequívoco en OSM",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Xeresa y Xeraco, macizo del Mondúver (51 vías en theCrag Xeresa; restricción de 2025)",
+   "municipio": "Xeresa / Xeraco (Valencia)",
+   "enlace": "https://femecv.com/sites/default/files/2025-04/Resoluci%C3%B3n_4_febrero_2025_RESTRICCI%C3%93N%20escalada%20XERESA%20y%20XERACO_.pdf",
+   "motivo": "la fuente no publica coordenadas y no hay elemento inequívoco en OSM",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Penya Roja de Xàtiva (regulada; comprobar si es alguna fila «Penya Roja» del mapa)",
+   "municipio": "Xàtiva (Valencia)",
+   "enlace": "https://www.femecv.com/sites/default/files/2026-03/REGULACI%C3%93N%20PENYA%20ROJA_XATIVA%20.pdf",
+   "motivo": "la fuente no publica coordenadas y no hay elemento inequívoco en OSM",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Alzira (250 vías)",
+   "municipio": "Alzira (Valencia)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/valencia",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Corbera (167 vías)",
+   "municipio": "Corbera (Valencia)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/valencia",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Chiva (126 vías)",
+   "municipio": "Chiva (Valencia)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/valencia",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Moixent (114 vías)",
+   "municipio": "Moixent (Valencia)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/valencia",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Utiel (85 vías)",
+   "municipio": "Utiel (Valencia)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/valencia",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Llaurí (50 vías)",
+   "municipio": "Llaurí (Valencia)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/valencia",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Murla / Vall de Pop (72 vías)",
+   "municipio": "Murla (Alicante)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/jalon-valley",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Millena (41 vías)",
+   "municipio": "Millena (Alicante)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/7837164816",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Penya Roc (34 vías)",
+   "municipio": "Alicante (Marina Alta)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/5602218255",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Serra de Segaria (41 vías)",
+   "municipio": "Beniarbeig / Ondara (Alicante)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/5662174617",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Tàrbena (102 vías)",
+   "municipio": "Tàrbena (Alicante)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/1125817314",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Almorchón (109 vías)",
+   "municipio": "Cieza (Murcia)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/almorchon",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Castellar de Bullas (53 vías)",
+   "municipio": "Bullas (Murcia)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/area/7865275293",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Castillo de la Asomada / Cabezo del Puerto (51 vías)",
+   "municipio": "Cartagena (Murcia)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/area/7862882880",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "La Magdalena (81 vías)",
+   "municipio": "Cartagena (Murcia)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/la-magdalena",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Monte Ope (34 vías)",
+   "municipio": "Archena (Murcia)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/area/12357197226",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Llano del Beal (32 vías)",
+   "municipio": "Cartagena (Murcia)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/area/13791630624",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Benizar (106 vías)",
+   "municipio": "Moratalla (Murcia)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/area/3163086408",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "El Buey (108 vías; ubicación sin comprobar)",
+   "municipio": "Región de Murcia",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/el-buey",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Ricote (122 vías; comprobar si «La Víbora» w800555319 es un sector)",
+   "municipio": "Ricote (Murcia)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/area/8104952058",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "La Vall Verda — CERRADA (theCrag)",
+   "municipio": "Mallorca (Serra de Tramuntana SO)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/mallorca/area/123205134",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Galilea — CERRADA (theCrag)",
+   "municipio": "Puigpunyent (Mallorca)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/mallorca/area/123205206",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Es Capdellà (73 vías)",
+   "municipio": "Calvià (Mallorca)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/mallorca/area/2107815135",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Mont Port / Puig de Migdia (62 vías)",
+   "municipio": "Andratx (Mallorca)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/mallorca/area/2107807371",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Penyal de Ca'n Fil (55 vías)",
+   "municipio": "Bunyola (Mallorca)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/mallorca/area/3032034069",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Ca'n Torrat (46 vías)",
+   "municipio": "Bunyola (Mallorca)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/mallorca/can-torrat",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Cala Llamp (35 vías)",
+   "municipio": "Andratx (Mallorca)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/mallorca/area/1001793954",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Penyal d'es Grau (33 vías)",
+   "municipio": "Valldemossa (Mallorca)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/mallorca/area/815980881",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Cala Tuent y Sa Calobra (28 vías)",
+   "municipio": "Escorca (Mallorca)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/mallorca/cala-tuent-sa-calobra",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "El Fumat (26 vías)",
+   "municipio": "Pollença (Mallorca)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/mallorca/el-fumat",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Pared de Buda (157 vías; aviso activo en theCrag)",
+   "municipio": "Ibiza",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/ibiza/buda",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Penyal de l'Àguila (107 vías)",
+   "municipio": "Ibiza",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/ibiza/area/1680395598",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Egagropilas (75 vías)",
+   "municipio": "Ibiza",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/ibiza/egagropilas-tree",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Punta Xarraca (68 bloques)",
+   "municipio": "Sant Joan de Labritja (Ibiza)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/ibiza/area/4469379342",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Punta Aubarca (54 vías)",
+   "municipio": "Sant Joan de Labritja (Ibiza)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/ibiza/punta-aubarca",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Es Sòtil (51 vías)",
+   "municipio": "Menorca",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/menorca/es-sotil",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Morella / Forcall (231 vías)",
+   "municipio": "Morella / Forcall (Castellón)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/castellon/area/13512018966",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "El Castellet (138 vías)",
+   "municipio": "Plana Alta (Castellón)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/castellon/area/9055549041",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Murs / Coves de Vinromà (103 vías)",
+   "municipio": "Les Coves de Vinromà (Castellón)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/castellon/area/2407858719",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Cucala (94 vías)",
+   "municipio": "Plana Alta (Castellón)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/castellon/area/1450866186",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "La Serratella (91 vías)",
+   "municipio": "Alt Maestrat (Castellón)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/castellon/area/2941506921",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Atzeneta del Maestrat (91 vías)",
+   "municipio": "Atzeneta del Maestrat (Castellón)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/castellon/area/2525102856",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Xert (89 vías)",
+   "municipio": "Xert (Castellón)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/castellon/area/814481898",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Orpesa / El Dorado (88 vías)",
+   "municipio": "Orpesa (Castellón)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/castellon/area/3846072153",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Serra d'en Galceran (77 vías; quizá relacionada con la fila visible n8311004563)",
+   "municipio": "La Serra d'en Galceran (Castellón)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/castellon/area/6042584169",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Altura / Mesilla (73 vías)",
+   "municipio": "Altura (Castellón)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/castellon/area/782524281",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "La Botalària (69 vías)",
+   "municipio": "Plana Alta (Castellón)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/castellon/area/9497266290",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Mas de Domingo / Roca de l'Assester (65 vías)",
+   "municipio": "Plana Alta (Castellón)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/castellon/area/2541264936",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Vilafranca (47 vías)",
+   "municipio": "Vilafranca (Castellón)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/castellon/area/4436551707",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Culla (42 vías)",
+   "municipio": "Culla (Castellón)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/castellon/area/3845984433",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Vallibona (37 vías)",
+   "municipio": "Vallibona (Castellón)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/castellon/area/5700094926",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Les Costes (35 vías)",
+   "municipio": "Plana Alta (Castellón)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/castellon/area/12845001924",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Peníscola (34 vías)",
+   "municipio": "Peníscola (Castellón)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/castellon/area/5892930909",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  },
+  {
+   "nombre": "Teresa (30 vías)",
+   "municipio": "Teresa (Castellón)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/castellon/area/4781199819",
+   "motivo": "solo en theCrag (403 desde aquí) y sin elemento inequívoco en OSM: sin posición abierta",
+   "origen": "escalada-lev.json"
+  }
+ ]
+}
