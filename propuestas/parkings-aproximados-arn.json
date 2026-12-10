@@ -1,5 +1,5 @@
 {
- "version": "parkings-aproximados-arn v4 (2026-12-10, chat CanterMaps jueves): quitados los 4 que pasan al mapa en la tanda 3; nota de combinación en Argatín sup. · antes: parkings-aproximados-arn v3 (2026-12-10, chat CanterMaps jueves): + parking más cercano de otro barranco de Descente-Canyon (deducido) y Parrizal (oficial, sin coordenadas) · antes: parkings-aproximados-arn v2 (2026-12-10, chat CanterMaps jueves): + parkings compartidos de barrancos vecinos y nombres dudosos · antes: parkings-aproximados-arn v1 (2026-12-10 14:03, chat CanterMaps jueves)",
+ "version": "parkings-aproximados-arn v5 (2026-12-10, chat CanterMaps jueves): quitado Barranco de la Virgen (pasa al mapa en la tanda 4) · antes: parkings-aproximados-arn v4 (2026-12-10, chat CanterMaps jueves): quitados los 4 que pasan al mapa en la tanda 3; nota de combinación en Argatín sup. · antes: parkings-aproximados-arn v3 (2026-12-10, chat CanterMaps jueves): + parking más cercano de otro barranco de Descente-Canyon (deducido) y Parrizal (oficial, sin coordenadas) · antes: parkings-aproximados-arn v2 (2026-12-10, chat CanterMaps jueves): + parkings compartidos de barrancos vecinos y nombres dudosos · antes: parkings-aproximados-arn v1 (2026-12-10 14:03, chat CanterMaps jueves)",
  "nota": "Parkings de barrancos de Aragón (sin combinación de coches) que NO entran al mapa: la posición es de una fuente, pero no está claro que sea el mismo barranco o el mismo tramo, o es deducida. Revisar a mano antes de aplicar. Solo posición y enlace a la fuente.",
  "filas": [
   {
@@ -199,15 +199,6 @@
    "lo": -0.251055,
    "fuente": "Descente-Canyon (parking de «Huevo», Santa Eulalia la Mayor) · https://www.descente-canyon.com/canyoning/canyon/2815/Huevo.html",
    "motivo": "Deducido: parking del barranco vecino (a ~2 km); Descente-Canyon no da parking de Cuevas de la Reina."
-  },
-  {
-   "id": "B-IB-0057",
-   "nombre": "Barranco de la Virgen",
-   "k": "ps",
-   "la": 42.282326,
-   "lo": -0.077795,
-   "fuente": "Descente-Canyon (parking «parking_amont» de «Mascùn [Final del]») · https://www.descente-canyon.com/canyoning/canyon/2812/Mascun-Final-del.html",
-   "motivo": "Deducido: es el parking más cercano de OTRO barranco de Descente-Canyon, a 1.0 km del punto del mapa; puede servir o no."
   },
   {
    "id": "B-IB-0121",
