@@ -1,6 +1,6 @@
 {
  "zona": "Cataluña y Andorra",
- "generado": "2026-12-10 15:48",
+ "generado": "2026-12-10 16:17",
  "nota": "Propuestas del escalador local cat para el integrador. Solo datos factuales en palabras propias (roca, estilo, nº de vías aproximado, grados, altura) y ENLACES; no se copia ninguna reseña, croquis ni imagen. Formatos como en escalada.json: estilos con las letras de la web (d deportiva, c clásica, b bloque, l varios largos, w psicobloc, t top-rope, x mixta, h hielo); roca en inglés como OSM (limestone, conglomerate, granite…); orient con puntos cardinales (N, S, E, O, NE…; «todas» si la fuente dice todas). «origen» = portal oficial del que salió el punto (se conserva solo como origen). Un campo que no está es que no hay fuente fiable para él.",
  "items": [
   {
@@ -4950,15 +4950,15 @@
     "https://www.thecrag.com/es/escalar/spain/abella-de-la-conca"
    ],
    "confianza": "media",
-   "nota": "Zona que faltaba: posición publicada por theCrag (decisión de Rafael 13:16), citada como fuente. Fila más cercana del mapa a 13.5 km (Zona de escalada sin nombre)."
+   "nota": "Zona que faltaba: posición publicada por theCrag (decisión de Rafael 13:16), citada como fuente. Fila más cercana del mapa a 2.8 km (Abella de la Conca - El forat dels lladres / Les Arches)."
   },
   {
    "ref": {
-    "fichero": "nuevo",
-    "id": null,
-    "nombre": "Collegats",
-    "lat": 42.279377,
-    "lon": 0.996214
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c355541",
+    "nombre": "Collegats - Gramuntill",
+    "lat": 42.27123,
+    "lon": 1.00153
    },
    "campos": {
     "zona": "Collegats (Pallars Jussà)",
@@ -4967,15 +4967,13 @@
     "gmin": "4a",
     "gmax": "8c",
     "web": "https://www.thecrag.com/es/escalar/spain/collegats",
-    "croquis": "https://www.thecrag.com/es/escalar/spain/collegats",
-    "nombre": "Collegats",
-    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/collegats"
+    "croquis": "https://www.thecrag.com/es/escalar/spain/collegats"
    },
    "fuentes": [
     "https://www.thecrag.com/es/escalar/spain/collegats"
    ],
    "confianza": "media",
-   "nota": "Zona que faltaba: posición publicada por theCrag (decisión de Rafael 13:16), citada como fuente. Fila más cercana del mapa a 5.0 km (Zona de escalada sin nombre)."
+   "nota": "El punto de theCrag «Collegats» está a 1.0 km de esta fila: se le dan los datos de la escuela. Datos de la escuela según theCrag (https://www.thecrag.com/es/escalar/spain/collegats): nv 299, gmin 4a, gmax 8c."
   },
   {
    "ref": {
@@ -5001,7 +4999,7 @@
     "https://www.thecrag.com/es/escalar/spain/lleida-area/area/3742097316"
    ],
    "confianza": "media",
-   "nota": "Zona que faltaba: posición publicada por theCrag (decisión de Rafael 13:16), citada como fuente. Fila más cercana del mapa a 3.7 km (Organyà)."
+   "nota": "Zona que faltaba: posición publicada por theCrag (decisión de Rafael 13:16), citada como fuente. Fila más cercana del mapa a 3.6 km (Perles - Roc d'en Solà)."
   },
   {
    "ref": {
@@ -5031,11 +5029,11 @@
   },
   {
    "ref": {
-    "fichero": "nuevo",
-    "id": null,
-    "nombre": "Perles",
-    "lat": 42.179643,
-    "lon": 1.382585
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c628123",
+    "nombre": "Perles - Roc d'en Solà",
+    "lat": 42.17975,
+    "lon": 1.3862
    },
    "campos": {
     "zona": "Perles (Fígols i Alinyà, Alt Urgell)",
@@ -5046,15 +5044,13 @@
     "gmax": "9a",
     "long_max": 150,
     "web": "https://www.thecrag.com/es/escalar/spain/perles",
-    "croquis": "https://www.thecrag.com/es/escalar/spain/perles",
-    "nombre": "Perles",
-    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/perles"
+    "croquis": "https://www.thecrag.com/es/escalar/spain/perles"
    },
    "fuentes": [
     "https://www.thecrag.com/es/escalar/spain/perles"
    ],
    "confianza": "media",
-   "nota": "Zona que faltaba: posición publicada por theCrag (decisión de Rafael 13:16), citada como fuente. Fila más cercana del mapa a 5.9 km (Zona de escalada sin nombre)."
+   "nota": "El punto de theCrag «Perles» está a 0.3 km de esta fila: se le dan los datos de la escuela. Datos de la escuela según theCrag (https://www.thecrag.com/es/escalar/spain/perles): nv 188, gmin 3b+, gmax 9a, long_max 150."
   },
   {
    "ref": {
@@ -5108,11 +5104,11 @@
   },
   {
    "ref": {
-    "fichero": "nuevo",
-    "id": null,
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c1533237",
     "nombre": "Tres Ponts",
-    "lat": 42.243142,
-    "lon": 1.346066
+    "lat": 42.25325,
+    "lon": 1.34703
    },
    "campos": {
     "zona": "Tres Ponts (Organyà, Alt Urgell)",
@@ -5123,15 +5119,13 @@
     "gmax": "8c",
     "long_max": 36,
     "web": "https://www.thecrag.com/es/escalar/spain/lleida-area/area/288561993",
-    "croquis": "https://www.thecrag.com/es/escalar/spain/lleida-area/area/288561993",
-    "nombre": "Tres Ponts",
-    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/lleida-area/area/288561993"
+    "croquis": "https://www.thecrag.com/es/escalar/spain/lleida-area/area/288561993"
    },
    "fuentes": [
     "https://www.thecrag.com/es/escalar/spain/lleida-area/area/288561993"
    ],
    "confianza": "media",
-   "nota": "Zona que faltaba: posición publicada por theCrag (decisión de Rafael 13:16), citada como fuente. Fila más cercana del mapa a 1.8 km (Organyà)."
+   "nota": "El punto de theCrag «Tres Ponts» está a 1.1 km de esta fila: se le dan los datos de la escuela. Datos de la escuela según theCrag (https://www.thecrag.com/es/escalar/spain/lleida-area/area/288561993): nv 181, gmin 4a, gmax 8c, long_max 36."
   },
   {
    "ref": {
@@ -5233,7 +5227,7 @@
     "https://www.thecrag.com/es/escalar/spain/vall-de-lord"
    ],
    "confianza": "media",
-   "nota": "Zona que faltaba: posición publicada por theCrag (decisión de Rafael 13:16), citada como fuente. Fila más cercana del mapa a 12.6 km (Saldes)."
+   "nota": "Zona que faltaba: posición publicada por theCrag (decisión de Rafael 13:16), citada como fuente. Fila más cercana del mapa a 11.7 km (Roca Gran de Ferrús )."
   },
   {
    "ref": {
@@ -5410,6 +5404,57 @@
    ],
    "confianza": "media",
    "nota": "El punto de theCrag «Céllecs» está a 0.1 km de esta fila: se le dan los datos de la escuela. Datos de la escuela según theCrag (https://www.thecrag.com/es/escalar/spain/cellecs): nv 146, gmin 3b+, gmax 8a, long_max 14."
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": null,
+    "nombre": "Capmany (bloque)",
+    "lat": 42.37426,
+    "lon": 2.91656
+   },
+   "campos": {
+    "zona": "Capmany (Alt Empordà)",
+    "estilos": "b",
+    "roca": "granite",
+    "nv": 195,
+    "gmin": "3A",
+    "gmax": "7A",
+    "regulacion": "Terreno privado y permisos pendientes (hoy accesible); prohibido hacer fuego todo el año y acampar (theCrag).",
+    "web": "https://www.thecrag.com/es/escalar/spain/area/5734809261",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/area/5734809261",
+    "nombre": "Capmany (bloque)",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/5734809261"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/area/5734809261"
+   ],
+   "confianza": "media",
+   "nota": "Zona que faltaba: posición publicada por theCrag (decisión de Rafael 13:16), citada como fuente. Fila más cercana del mapa a 9.9 km (Dalles du Llobregat, rocher des cascades)."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n13876710225",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 41.24898,
+    "lon": 1.89061
+   },
+   "campos": {
+    "zona": "Garraf (Sitges, Garraf)",
+    "estilos": "dc",
+    "nv": 142,
+    "gmin": "4b+",
+    "gmax": "8a+",
+    "long_max": 91,
+    "web": "https://www.thecrag.com/es/escalar/spain/barcelona-area/area/1706220834",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/barcelona-area/area/1706220834"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/barcelona-area/area/1706220834"
+   ],
+   "confianza": "media",
+   "nota": "El punto de theCrag «Garraf» está a 0.2 km de esta fila: se le dan los datos de la escuela. Datos de la escuela según theCrag (https://www.thecrag.com/es/escalar/spain/barcelona-area/area/1706220834): nv 142, gmin 4b+, gmax 8a+, long_max 91."
   },
   {
    "ref": {
@@ -5670,7 +5715,7 @@
    "nombre": "Moià",
    "municipio": "Moià (Moianès, Barcelona)",
    "enlace": "https://www.thecrag.com/es/escalar/spain/moia",
-   "nota": "Escuela deportiva; sin punto en el mapa."
+   "nota": "Escuela deportiva; sin punto en el mapa. Ya hay una escuela de Camptocamp en el mapa: c347794 «Moià - Montbrú» (capa de Camptocamp); no es una zona que falte del todo."
   },
   {
    "nombre": "Alòs de Balaguer",
@@ -5694,7 +5739,7 @@
    "nombre": "Vilanova de Meià (Montsec)",
    "municipio": "Vilanova de Meià (Noguera, Lleida)",
    "enlace": "https://www.thecrag.com/es/escalar/spain/vilanova-de-meia",
-   "nota": "Vías largas clásicas y de artificial (hasta ~270 m en theCrag) y algo de deportiva. Hay un punto OSM sin nombre a ~4,6 km del pueblo que puede ser parte: no se ha unido."
+   "nota": "Vías largas clásicas y de artificial (hasta ~270 m en theCrag) y algo de deportiva. Hay un punto OSM sin nombre a ~4,6 km del pueblo que puede ser parte: no se ha unido. Ya hay escuelas de Camptocamp en el mapa: c41409 «Vilanova de Meià - Roca dels Arcs» y c142360 (Pilar del Segre)."
   },
   {
    "nombre": "Ermita d'Ulldecona",
