@@ -1,5 +1,5 @@
 {
- "version": "parkings-aproximados-arn v3 (2026-12-10, chat CanterMaps jueves): + parking más cercano de otro barranco de Descente-Canyon (deducido) y Parrizal (oficial, sin coordenadas) · antes: parkings-aproximados-arn v2 (2026-12-10, chat CanterMaps jueves): + parkings compartidos de barrancos vecinos y nombres dudosos · antes: parkings-aproximados-arn v1 (2026-12-10 14:03, chat CanterMaps jueves)",
+ "version": "parkings-aproximados-arn v4 (2026-12-10, chat CanterMaps jueves): quitados los 4 que pasan al mapa en la tanda 3; nota de combinación en Argatín sup. · antes: parkings-aproximados-arn v3 (2026-12-10, chat CanterMaps jueves): + parking más cercano de otro barranco de Descente-Canyon (deducido) y Parrizal (oficial, sin coordenadas) · antes: parkings-aproximados-arn v2 (2026-12-10, chat CanterMaps jueves): + parkings compartidos de barrancos vecinos y nombres dudosos · antes: parkings-aproximados-arn v1 (2026-12-10 14:03, chat CanterMaps jueves)",
  "nota": "Parkings de barrancos de Aragón (sin combinación de coches) que NO entran al mapa: la posición es de una fuente, pero no está claro que sea el mismo barranco o el mismo tramo, o es deducida. Revisar a mano antes de aplicar. Solo posición y enlace a la fuente.",
  "filas": [
   {
@@ -54,7 +54,7 @@
    "la": 42.21965,
    "lo": 0.045383,
    "fuente": "Descente-Canyon (parking de «Argatìn (inferior)») · https://www.descente-canyon.com/canyoning/canyon/2823/Argatin-inferior-.html",
-   "motivo": "Es el parking del tramo inferior (a ~0,6 km); el superior de Descente-Canyon (22694) no tiene parking."
+   "motivo": "Es el parking del tramo inferior (a ~0,6 km); el superior de Descente-Canyon (22694) no tiene parking. Además, la reseña de Descente-Canyon de Argatín superior dice que se deja un coche en el parking del río Vero y otro en el inicio del Fornocal: parece de combinación de coches (comb vacío en la tabla)."
   },
   {
    "id": "B-OC-0218",
@@ -300,15 +300,6 @@
    "motivo": "Deducido: es el parking más cercano de OTRO barranco de Descente-Canyon, a 0.9 km del punto del mapa; puede servir o no."
   },
   {
-   "id": "B-IB-0879",
-   "nombre": "Barranco San Juan",
-   "k": "ps",
-   "la": 42.212929,
-   "lo": -0.061283,
-   "fuente": "Descente-Canyon (parking «parking» de «Alborzeral») · https://www.descente-canyon.com/canyoning/canyon/2821/Alborzeral.html",
-   "motivo": "Deducido: es el parking más cercano de OTRO barranco de Descente-Canyon, a 1.1 km del punto del mapa; puede servir o no."
-  },
-  {
    "id": "B-IB-0897",
    "nombre": "Barranco de Los Paules",
    "k": "ps",
@@ -396,15 +387,6 @@
    "la": 42.701088,
    "lo": 0.182381,
    "fuente": "Descente-Canyon (parking «parking» de «Los Corners») · https://www.descente-canyon.com/canyoning/canyon/23465/Los-Corners.html",
-   "motivo": "Deducido: es el parking más cercano de OTRO barranco de Descente-Canyon, a 1.3 km del punto del mapa; puede servir o no."
-  },
-  {
-   "id": "B-OC-0030",
-   "nombre": "Loma de Guega",
-   "k": "ps",
-   "la": 42.212929,
-   "lo": -0.061283,
-   "fuente": "Descente-Canyon (parking «parking» de «Alborzeral») · https://www.descente-canyon.com/canyoning/canyon/2821/Alborzeral.html",
    "motivo": "Deducido: es el parking más cercano de OTRO barranco de Descente-Canyon, a 1.3 km del punto del mapa; puede servir o no."
   },
   {
