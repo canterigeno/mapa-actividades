@@ -1,6 +1,6 @@
 {
  "zona": "Galicia, Asturias y Cantabria",
- "generado": "2026-12-10 13:07",
+ "generado": "2026-12-10 13:08",
  "nota": "Propuesta del agente «escalada nor» para el integrador. Solo datos factuales en pocas palabras y ENLACES (fichas, croquis gratuitos, normativa); no se copian descripciones, reseñas ni croquis. «parking» solo cuando una fuente lo publica. Estilos con los códigos de escalada.json (d deportiva, c clásica, b bloque, t top-rope, l varios largos, x mixta, h hielo, w psicobloc); roca con los valores de OSM de escalada.json; orientación en castellano (N, NE, E, SE, S, SO, O, NO; «todas»). nv/gmin/gmax/long_max: los de la fuente citada (si es un intervalo, valor aproximado y se dice en «nota»). «origen» = enlace al portal/dato oficial u OSM del que viene el punto, que ya no debe ser el enlace principal. Faltan del mapa: además de «faltan» aquí, ver propuestas/faltan-gal.json (theCrag de Galicia, León y Cantabria, ya recogidos por otro agente; no se repiten).",
  "items": [
   {
@@ -1535,6 +1535,910 @@
    },
    "fuentes": [
     "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/725607744"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-174",
+    "nombre": "Urdon",
+    "lat": 43.267425,
+    "lon": -4.631789
+   },
+   "campos": {
+    "nombre": "Urdón (La Hermida)",
+    "estilos": "d",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/725607744",
+    "croquis": "https://lazonasucia.wordpress.com/urdon/",
+    "nota": "Sector del desfiladero de La Hermida (más de 50 escuelas; 651 vías en theCrag para todo el desfiladero). nv no desglosado.",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/725607744",
+    "https://lazonasucia.wordpress.com/urdon/",
+    "https://rocaverdeclimbing.com/desfiladero-de-la-hermida-destination-guide/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-173",
+    "nombre": "el Salmón",
+    "lat": 43.264269,
+    "lon": -4.61989
+   },
+   "campos": {
+    "nombre": "El Salmón (La Hermida)",
+    "estilos": "d",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/725607744",
+    "croquis": "https://lazonasucia.wordpress.com/el-salmon/",
+    "nota": "Sector del desfiladero de La Hermida; nv no desglosado.",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/725607744",
+    "https://lazonasucia.wordpress.com/el-salmon/",
+    "https://rocaverdeclimbing.com/desfiladero-de-la-hermida-destination-guide/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-175",
+    "nombre": "El Gallinero de la Hermida",
+    "lat": 43.255752,
+    "lon": -4.616468
+   },
+   "campos": {
+    "nombre": "El Gallinero – Cueva del Ribero (La Hermida)",
+    "estilos": "d",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/725607744",
+    "croquis": "https://lazonasucia.wordpress.com/el-gallinero-cueva-del-ribero/",
+    "nota": "Sector del desfiladero de La Hermida; Roca Verde publica gratis una página de muestra de «Cueva del Corazón» (La Hermida).",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/725607744",
+    "https://lazonasucia.wordpress.com/el-gallinero-cueva-del-ribero/",
+    "https://rocaverdeclimbing.com/desfiladero-de-la-hermida-destination-guide/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-169",
+    "nombre": "Los Pegotes del rio Cicera",
+    "lat": 43.236136,
+    "lon": -4.577436
+   },
+   "campos": {
+    "nombre": "Los Pegotes del río Cicera (La Hermida)",
+    "estilos": "d",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/725607744",
+    "croquis": "https://lazonasucia.wordpress.com/los-pegotes-del-rio-cicera/",
+    "nota": "Cicera es de las escuelas destacadas de La Hermida según Roca Verde.",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/725607744",
+    "https://lazonasucia.wordpress.com/los-pegotes-del-rio-cicera/",
+    "https://rocaverdeclimbing.com/desfiladero-de-la-hermida-destination-guide/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-167",
+    "nombre": "Cabañes",
+    "lat": 43.211745,
+    "lon": -4.626789
+   },
+   "campos": {
+    "nombre": "Cabañes (La Hermida)",
+    "estilos": "d",
+    "roca": "limestone",
+    "nv": 36,
+    "gmin": "V",
+    "gmax": "8a",
+    "long_max": 26,
+    "web": "https://rocaverdeclimbing.com/cabanes-pdf-sectores/",
+    "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2021/04/Cabañes_Sectores_ES_EN_24042021.pdf",
+    "nota": "Vías y grados contados del croquis gratuito de Roca Verde (2021); otro croquis en La Zona Sucia.",
+    "parking": null
+   },
+   "fuentes": [
+    "https://rocaverdeclimbing.com/cabanes-pdf-sectores/",
+    "https://lazonasucia.wordpress.com/cabanes/",
+    "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/725607744"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1303045169",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 43.24596,
+    "lon": -4.64323
+   },
+   "campos": {
+    "nombre": "Sector de La Hermida (sin identificar)",
+    "estilos": "d",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/725607744",
+    "nota": "Punto OSM sin nombre en el desfiladero de La Hermida; sector concreto sin confirmar.",
+    "parking": null,
+    "origen": "https://www.openstreetmap.org/way/1303045169"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/725607744",
+    "https://rocaverdeclimbing.com/desfiladero-de-la-hermida-destination-guide/"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n12074161098",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 43.24828,
+    "lon": -4.63275
+   },
+   "campos": {
+    "nombre": "Sector de La Hermida (sin identificar)",
+    "estilos": "d",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/725607744",
+    "nota": "Punto OSM sin nombre en el desfiladero de La Hermida; sector concreto sin confirmar.",
+    "parking": null,
+    "origen": "https://www.openstreetmap.org/node/12074161098"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/725607744",
+    "https://rocaverdeclimbing.com/desfiladero-de-la-hermida-destination-guide/"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n12074146456",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 43.25232,
+    "lon": -4.63079
+   },
+   "campos": {
+    "nombre": "Sector de La Hermida (sin identificar)",
+    "estilos": "d",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/725607744",
+    "nota": "Punto OSM sin nombre en el desfiladero de La Hermida; sector concreto sin confirmar.",
+    "parking": null,
+    "origen": "https://www.openstreetmap.org/node/12074146456"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/725607744",
+    "https://rocaverdeclimbing.com/desfiladero-de-la-hermida-destination-guide/"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n12077473206",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 43.22367,
+    "lon": -4.59817
+   },
+   "campos": {
+    "nombre": "Sector de La Hermida (sin identificar)",
+    "estilos": "d",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/725607744",
+    "nota": "Punto OSM sin nombre en el desfiladero de La Hermida; sector concreto sin confirmar.",
+    "parking": null,
+    "origen": "https://www.openstreetmap.org/node/12077473206"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/725607744",
+    "https://rocaverdeclimbing.com/desfiladero-de-la-hermida-destination-guide/"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-199",
+    "nombre": "Pechón",
+    "lat": 43.390517,
+    "lon": -4.472702
+   },
+   "campos": {
+    "nombre": "Pechón",
+    "estilos": "d",
+    "roca": "limestone",
+    "orient": "SE",
+    "nv": 33,
+    "gmin": "6a",
+    "gmax": "7c",
+    "long_max": 25,
+    "acceso": "unos 5 min de bajada",
+    "parking": [
+     43.3921,
+     -4.47512
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/2747713392",
+    "croquis": "https://lazonasucia.wordpress.com/pechon/",
+    "nota": "Casi un acantilado marino; poca cosa por debajo de 7a (Roca Verde). 33 vías en theCrag; sectores Tinas Menor y Pasarela."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/2747713392",
+    "https://climbingaway.fr/en/climbing-areas/pechon",
+    "https://rocaverdeclimbing.com/desfiladero-de-la-hermida-destination-guide/",
+    "https://lazonasucia.wordpress.com/pechon/"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-187",
+    "nombre": "Mirador de Cofria",
+    "lat": 43.340442,
+    "lon": -4.489267
+   },
+   "campos": {
+    "nombre": "Mirador de Cofría",
+    "estilos": "d",
+    "roca": "limestone",
+    "nv": 21,
+    "web": "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/6335927940",
+    "croquis": "https://lazonasucia.wordpress.com/mirador-de-cofria/",
+    "nota": "21 vías en theCrag (su listado lo sitúa en otro municipio: comprobar).",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/6335927940",
+    "https://lazonasucia.wordpress.com/mirador-de-cofria/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-188",
+    "nombre": "La Vueltona",
+    "lat": 43.169818,
+    "lon": -4.816282
+   },
+   "campos": {
+    "nombre": "La Vueltona (Fuente Dé, Picos de Europa)",
+    "estilos": "cl",
+    "roca": "limestone",
+    "croquis": "https://lazonasucia.wordpress.com/la-vueltona/",
+    "nota": "Paredes de alta montaña sobre Fuente Dé (macizo central).",
+    "regulacion": "Parque Nacional de los Picos de Europa: escalada clásica libre salvo Zona de Reserva y sectores/épocas restringidos del PRUG (anexo VI); sin nuevas vías equipadas salvo autorización. https://transparencia.jcyl.es/huellanormativa/FYM/Decreto%20PRUG%20Picos%20de%20Europa/4.1%20Proyecto%20Decreto%20PRUG%20Picos%20de%20Europa.pdf",
+    "parking": null
+   },
+   "fuentes": [
+    "https://lazonasucia.wordpress.com/la-vueltona/"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-170",
+    "nombre": "Cosgaya",
+    "lat": 43.099009,
+    "lon": -4.734635
+   },
+   "campos": {
+    "nombre": "Cosgaya",
+    "estilos": "d",
+    "roca": "limestone",
+    "nv": 11,
+    "web": "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/1844707155",
+    "croquis": "https://lazonasucia.wordpress.com/cosgaya/",
+    "regulacion": "Parque Nacional de los Picos de Europa: escalada clásica libre salvo Zona de Reserva y sectores/épocas restringidos del PRUG (anexo VI); sin nuevas vías equipadas salvo autorización. https://transparencia.jcyl.es/huellanormativa/FYM/Decreto%20PRUG%20Picos%20de%20Europa/4.1%20Proyecto%20Decreto%20PRUG%20Picos%20de%20Europa.pdf",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/1844707155",
+    "https://lazonasucia.wordpress.com/cosgaya/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-163",
+    "nombre": "Abiada",
+    "lat": 43.018957,
+    "lon": -4.30016
+   },
+   "campos": {
+    "nombre": "Abiada",
+    "estilos": "d",
+    "roca": "limestone",
+    "nv": 15,
+    "web": "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/9482418096",
+    "croquis": "https://lazonasucia.wordpress.com/abiada/",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/9482418096",
+    "https://lazonasucia.wordpress.com/abiada/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-200",
+    "nombre": "Argüeso",
+    "lat": 43.030702,
+    "lon": -4.20337
+   },
+   "campos": {
+    "nombre": "Argüeso",
+    "estilos": "d",
+    "roca": "limestone",
+    "nv": 6,
+    "web": "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/9482418036",
+    "croquis": "https://lazonasucia.wordpress.com/argueso/",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/9482418036",
+    "https://lazonasucia.wordpress.com/argueso/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-190",
+    "nombre": "Palo de Ibio",
+    "lat": 43.294622,
+    "lon": -4.191949
+   },
+   "campos": {
+    "nombre": "Palo de Ibio",
+    "estilos": "d",
+    "roca": "limestone",
+    "croquis": "https://lazonasucia.wordpress.com/palo-de-ibio/",
+    "parking": null
+   },
+   "fuentes": [
+    "https://lazonasucia.wordpress.com/palo-de-ibio/"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-168",
+    "nombre": "Casar de Periedo",
+    "lat": 43.337602,
+    "lon": -4.18077
+   },
+   "campos": {
+    "nombre": "Casar de Periedo",
+    "estilos": "d",
+    "roca": "limestone",
+    "nv": 12,
+    "web": "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/9482295036",
+    "croquis": "https://lazonasucia.wordpress.com/casar-de-periedo/",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/9482295036",
+    "https://lazonasucia.wordpress.com/casar-de-periedo/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-189",
+    "nombre": "Torina",
+    "lat": 43.116194,
+    "lon": -4.038956
+   },
+   "campos": {
+    "nombre": "Torina",
+    "estilos": "d",
+    "roca": "limestone",
+    "nv": 26,
+    "web": "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/9477934128",
+    "croquis": "https://lazonasucia.wordpress.com/torina/",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/9477934128",
+    "https://lazonasucia.wordpress.com/torina/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-164",
+    "nombre": "Alsa",
+    "lat": 43.108753,
+    "lon": -4.011726
+   },
+   "campos": {
+    "nombre": "Alsa",
+    "estilos": "d",
+    "roca": "limestone",
+    "nv": 26,
+    "web": "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/9861251244",
+    "croquis": "https://lazonasucia.wordpress.com/alsa/",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/9861251244",
+    "https://lazonasucia.wordpress.com/alsa/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-185",
+    "nombre": "Los Cantos",
+    "lat": 43.418718,
+    "lon": -4.032304
+   },
+   "campos": {
+    "nombre": "Los Cantos (Suances)",
+    "estilos": "d",
+    "roca": "limestone",
+    "nv": 45,
+    "web": "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/6119274582",
+    "croquis": "https://lazonasucia.wordpress.com/los-cantos/",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/6119274582",
+    "https://lazonasucia.wordpress.com/los-cantos/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-171",
+    "nombre": "Escobedo",
+    "lat": 43.398406,
+    "lon": -3.902657
+   },
+   "campos": {
+    "nombre": "Escobedo (Camargo)",
+    "estilos": "d",
+    "roca": "limestone",
+    "nv": 10,
+    "web": "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/827669850",
+    "croquis": "https://lazonasucia.wordpress.com/escobedo/",
+    "nota": "theCrag solo lista la «Cantera de Escobedo» (10 vías); en Camargo hay más sectores (p. ej. el rocódromo Treparriscos).",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/827669850",
+    "https://lazonasucia.wordpress.com/escobedo/"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-172",
+    "nombre": "Faro Nueva",
+    "lat": 43.491818,
+    "lon": -3.792515
+   },
+   "campos": {
+    "nombre": "Faro de Santander / Cabo Mayor",
+    "estilos": "d",
+    "roca": "limestone",
+    "nv": 8,
+    "web": "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/727098546",
+    "croquis": "https://lazonasucia.wordpress.com/faro-nueva/",
+    "nota": "Acantilado urbano; otro croquis en lazonasucia.wordpress.com/el-faro/.",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/727098546",
+    "https://lazonasucia.wordpress.com/faro-nueva/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-204",
+    "nombre": "Peligros",
+    "lat": 43.468903,
+    "lon": -3.776287
+   },
+   "campos": {
+    "nombre": "Los Peligros (Santander)",
+    "estilos": "d",
+    "roca": "limestone",
+    "nv": 7,
+    "web": "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/727099557",
+    "croquis": "https://lazonasucia.wordpress.com/peligros/",
+    "nota": "Muro de la playa de Los Peligros.",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/727099557",
+    "https://lazonasucia.wordpress.com/peligros/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-179",
+    "nombre": "Peña Cabarga",
+    "lat": 43.368636,
+    "lon": -3.779447
+   },
+   "campos": {
+    "nombre": "Peña Cabarga",
+    "estilos": "d",
+    "roca": "limestone",
+    "croquis": "https://lazonasucia.wordpress.com/pena-cabarga/",
+    "parking": null
+   },
+   "fuentes": [
+    "https://lazonasucia.wordpress.com/pena-cabarga/"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-177",
+    "nombre": "Lierganes",
+    "lat": 43.313188,
+    "lon": -3.705697
+   },
+   "campos": {
+    "nombre": "Liérganes (Valle del Miera)",
+    "estilos": "d",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/10203160539",
+    "croquis": "https://lazonasucia.wordpress.com/lieganes/",
+    "nota": "Enlace web: Valle del Miera en theCrag (391 vías en todo el valle).",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/10203160539",
+    "https://lazonasucia.wordpress.com/lieganes/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-201",
+    "nombre": "Berzosa",
+    "lat": 43.31247,
+    "lon": -3.712789
+   },
+   "campos": {
+    "nombre": "Berzosa (Valle del Miera)",
+    "estilos": "d",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/10203160539",
+    "croquis": "https://lazonasucia.wordpress.com/brezosa/",
+    "nota": "Enlace web: Valle del Miera en theCrag (391 vías en todo el valle).",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/10203160539",
+    "https://lazonasucia.wordpress.com/brezosa/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-184",
+    "nombre": "Socueva",
+    "lat": 43.265722,
+    "lon": -3.614631
+   },
+   "campos": {
+    "nombre": "Socueva (Arredondo)",
+    "estilos": "d",
+    "roca": "limestone",
+    "nv": 19,
+    "web": "https://www.thecrag.com/es/escalar/spain/socueva",
+    "croquis": "https://lazonasucia.wordpress.com/socueva/",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/socueva",
+    "https://lazonasucia.wordpress.com/socueva/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-178",
+    "nombre": "Matienzo",
+    "lat": 43.317435,
+    "lon": -3.603859
+   },
+   "campos": {
+    "nombre": "Matienzo (Ruesga)",
+    "estilos": "d",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/9482619663",
+    "croquis": "https://lazonasucia.wordpress.com/matienzo-2/",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/9482619663",
+    "https://lazonasucia.wordpress.com/matienzo-2/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-166",
+    "nombre": "Ason",
+    "lat": 43.206802,
+    "lon": -3.577509
+   },
+   "campos": {
+    "nombre": "Asón (Soba)",
+    "estilos": "d",
+    "roca": "limestone",
+    "nv": 45,
+    "web": "https://www.thecrag.com/es/escalar/spain/ason",
+    "croquis": "https://lazonasucia.wordpress.com/ason/",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/ason",
+    "https://lazonasucia.wordpress.com/ason/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-176",
+    "nombre": "Liendo",
+    "lat": 43.399762,
+    "lon": -3.356924
+   },
+   "campos": {
+    "nombre": "Liendo",
+    "estilos": "d",
+    "roca": "limestone",
+    "orient": "O",
+    "nv": 69,
+    "gmin": "5a",
+    "gmax": "8a",
+    "long_max": 45,
+    "acceso": "unos 5 min de subida suave",
+    "parking": [
+     43.3972,
+     -3.35773
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/liendo",
+    "croquis": "https://lazonasucia.wordpress.com/liendo/",
+    "regulacion": "ClimbingAway indica «prohibida la escalada del 1 de marzo al 1 de septiembre» (nidificación); no se ha localizado la norma oficial: comprobar en el lugar. https://climbingaway.fr/en/climbing-areas/liendo"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/liendo",
+    "https://climbingaway.fr/en/climbing-areas/liendo",
+    "https://lazonasucia.wordpress.com/liendo/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n12061109945",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 43.40193,
+    "lon": -3.32626
+   },
+   "campos": {
+    "nombre": "Zona de escalada sin nombre (Castro-Urdiales, cerca de Liendo)",
+    "estilos": "d",
+    "roca": "limestone",
+    "nota": "Punto OSM a ~2,5 km al E de Liendo; ¿Oriñón? (theCrag: 6 vías en Oriñón). Sin confirmar.",
+    "web": "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/14168905587",
+    "parking": null,
+    "origen": "https://www.openstreetmap.org/node/12061109945"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/14168905587"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n12061098061",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 43.40615,
+    "lon": -3.32626
+   },
+   "campos": {
+    "nombre": "Zona de escalada sin nombre (Castro-Urdiales, cerca de Liendo)",
+    "estilos": "d",
+    "roca": "limestone",
+    "nota": "Punto OSM a ~2,5 km al E de Liendo; ¿Oriñón? (theCrag: 6 vías en Oriñón). Sin confirmar.",
+    "web": "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/14168905587",
+    "parking": null,
+    "origen": "https://www.openstreetmap.org/node/12061098061"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/14168905587"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c1109193",
+    "nombre": "Ramales de la Victoria - Pared del Eco",
+    "lat": 43.24374,
+    "lon": -3.44993
+   },
+   "campos": {
+    "nombre": "Ramales de la Victoria – Pared del Eco",
+    "estilos": "dl",
+    "roca": "limestone",
+    "orient": "SO",
+    "gmin": "6c",
+    "gmax": "8c",
+    "long_max": 150,
+    "web": "https://www.thecrag.com/es/escalar/spain/pared-del-eco",
+    "nota": "Gran desplome de varios largos; Ramales tiene 185 vías en theCrag.",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/pared-del-eco",
+    "https://www.thecrag.com/es/escalar/spain/ramales-de-la-victoria",
+    "https://www.camptocamp.org/waypoints/1109193"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c1109156",
+    "nombre": "Ramales de la Victoria - Pirámide",
+    "lat": 43.24576,
+    "lon": -3.45291
+   },
+   "campos": {
+    "nombre": "Ramales de la Victoria – Pirámide",
+    "estilos": "dl",
+    "roca": "limestone",
+    "orient": "S",
+    "nv": 12,
+    "gmin": "5c",
+    "gmax": "7a",
+    "long_max": 80,
+    "web": "https://www.thecrag.com/es/escalar/spain/ramales-de-la-victoria",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/ramales-de-la-victoria",
+    "https://www.camptocamp.org/waypoints/1109156"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-83",
+    "nombre": "Resconorio",
+    "lat": 43.09459,
+    "lon": -3.844357
+   },
+   "campos": {
+    "nombre": "Resconorio (bloque)",
+    "estilos": "b",
+    "roca": "sandstone",
+    "orient": "todas",
+    "nv": 52,
+    "gmin": "5c",
+    "gmax": "7b",
+    "long_max": 5,
+    "acceso": "5–15 min en llano",
+    "parking": [
+     43.1144,
+     -3.84504
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/547171002",
+    "nota": "Bloque en arenisca; 52 problemas en theCrag (ClimbingAway: 25–50)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/547171002",
+    "https://climbingaway.fr/en/climbing-areas/resconorio"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c176915",
+    "nombre": "Aguja de las Gaviotas",
+    "lat": 43.47165,
+    "lon": -3.92753
+   },
+   "campos": {
+    "nombre": "Aguja de las Gaviotas (Liencres)",
+    "estilos": "cl",
+    "web": "https://www.camptocamp.org/waypoints/176915",
+    "nota": "Aguja marina de la costa de Liencres; clásica.",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.camptocamp.org/waypoints/176915"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n12109732808",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 43.41239,
+    "lon": -4.13171
+   },
+   "campos": {
+    "nombre": "Bloque equipado (Alfoz de Lloredo)",
+    "estilos": "d",
+    "nv": 5,
+    "nota": "OSM: 5 vías equipadas en un bloque; sin más datos.",
+    "parking": null,
+    "origen": "https://www.openstreetmap.org/node/12109732808"
+   },
+   "fuentes": [],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c189220",
+    "nombre": "Villanueva de Valdegovía",
+    "lat": 42.85,
+    "lon": -3.98
+   },
+   "campos": {
+    "nombre": "Villanueva de Valdegovía",
+    "estilos": "d",
+    "nv": 60,
+    "nota": "OJO: Villanueva de Valdegovía está en Álava; la posición de Camptocamp (42.85, -3.98, redondeada) cae en Valderredible (Cantabria): corregir posición o asignarlo a País Vasco.",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.camptocamp.org/waypoints/189220"
    ],
    "confianza": "baja"
   }
