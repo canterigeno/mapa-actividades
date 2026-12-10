@@ -1141,6 +1141,28 @@
    ],
    "archivo": "datos.json",
    "cambio": "SIN CORREGIR, para revisar: en la raya. Azeri (OpenCanyon, «Navarra») cae al norte de Larrun, probablemente en Lapurdi; Auntzetxe (Gipuzkoa) cae en Etxarri Aranatz (Navarra); San Bitores borda (Burgos) junto a Urduña; los barrancos del Zalama (Infobarrancos: zona «Bizkaia», provincia Burgos) caen en Karrantza y Soba."
+  },
+  {
+   "ids": [
+    "C-OSM-0712",
+    "C-OSM-1272",
+    "C-WD-2871",
+    "C-WD-2875",
+    "C-WD-2880",
+    "P-OSM-3443",
+    "C-WD-2905",
+    "C-WD-2907"
+   ],
+   "archivo": "datos.json",
+   "cambio": "Provincia corregida: Grottes de Sare, Harpea (Estérençuby), Gorritxu, Berrollar, Bortzerreketa y un parking de Bidart están en Iparralde (Francia), no en Navarra; Pozalagua y Torca del Carlista están en Karrantza (Bizkaia), no en Cantabria."
+  },
+  {
+   "ids": [
+    "C-GI-*",
+    "R-GI-*"
+   ],
+   "archivo": "datos.json",
+   "cambio": "Mis filas de Gipuzkoa: la provincia se toma ahora del municipio (geo/T.json) con el nombre que usa el resto del mapa («Gipuzkoa/Guipúzcoa»); el catálogo de Aranzadi incluye cuevas de la parte navarra de Aralar, Araitz y Sakana, que pasan a Navarra."
   }
  ],
  "licencias_revisadas": [
