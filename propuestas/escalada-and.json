@@ -1,7 +1,7 @@
 {
  "zona": "Andalucía, Canarias, Ceuta y Melilla",
- "generado": "2026-12-10 13:10",
- "nota": "Agente escalador local (and), CanterMaps PRUEBAS. Datos factuales en palabras propias; sin copiar reseñas ni croquis: solo enlaces. «web» de 27crags/The Topo: ficha con nº de vías, estilos y grados por escuela; «croquis» solo cuando el croquis es gratuito (27crags sin Premium, blogs/clubes) . nv/gmin/gmax/estilos de 27crags solo se proponen cuando la fila de CanterMaps es la misma escuela/sector y no tenía ese dato. Coordenadas de «nuevo»: publicadas en la ficha de 27crags (confianza media).",
+ "generado": "2026-12-10 13:11",
+ "nota": "Agente escalador local (and), CanterMaps PRUEBAS. Datos factuales en palabras propias; sin copiar reseñas ni croquis: solo enlaces. «web» de 27crags/The Topo: ficha con nº de vías, estilos y grados por escuela; «croquis» solo cuando el croquis es gratuito: 27crags sin Premium, blog La Zona Sucia (Jaén, croquis incrustados) o theCrag (topos online gratuitos) para El Chorro, Los Vados, Loja y Villanueva del Rosario. nv/gmin/gmax/estilos de 27crags solo se proponen cuando la fila de CanterMaps es la misma escuela/sector y no tenía ese dato. Coordenadas de «nuevo»: publicadas en la ficha de 27crags (confianza media).",
  "items": [
   {
    "ref": {
@@ -37,6 +37,7 @@
    "campos": {
     "web": "https://27crags.com/crags/frontales",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
    },
@@ -59,6 +60,7 @@
    "campos": {
     "web": "https://27crags.com/crags/rinconcito-ye-ye",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
    },
@@ -83,6 +85,7 @@
     "roca": "caliza",
     "orient": "NO–N",
     "acceso": "Aproximación 5–20 min de subida (ClimbingAway); parking junto al 3.er embalse (Guadalhorce) según 27crags",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "web": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "parking": null
    },
@@ -124,6 +127,7 @@
    "campos": {
     "web": "https://27crags.com/crags/caliza",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
    },
@@ -164,6 +168,7 @@
    "campos": {
     "web": "https://27crags.com/crags/escalera-arabe",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
    },
@@ -186,6 +191,7 @@
    "campos": {
     "web": "https://27crags.com/crags/frontales",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
    },
@@ -208,6 +214,7 @@
    "campos": {
     "web": "https://27crags.com/crags/frontales",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
    },
@@ -230,6 +237,7 @@
    "campos": {
     "web": "https://27crags.com/crags/escalera-arabe",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
    },
@@ -252,6 +260,7 @@
    "campos": {
     "web": "https://27crags.com/crags/sector-rocabella",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
    },
@@ -275,6 +284,7 @@
     "web": "https://27crags.com/crags/serena",
     "roca": "caliza",
     "acceso": "Aproximación 15 min (según 27crags/The Topo)",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
    },
@@ -338,6 +348,7 @@
    "campos": {
     "web": "https://27crags.com/crags/frontales",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
    },
@@ -383,6 +394,7 @@
    "campos": {
     "web": "https://27crags.com/crags/cocina-caliente",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
    },
@@ -405,6 +417,7 @@
    "campos": {
     "web": "https://27crags.com/crags/frontales",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
    },
@@ -427,6 +440,7 @@
    "campos": {
     "web": "https://27crags.com/crags/makinodromo",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
    },
@@ -490,6 +504,7 @@
    "campos": {
     "web": "https://27crags.com/crags/frontales",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
    },
@@ -512,6 +527,7 @@
    "campos": {
     "web": "https://27crags.com/crags/makinodromo",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
    },
@@ -534,6 +550,7 @@
    "campos": {
     "web": "https://27crags.com/crags/cocina-caliente",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
    },
@@ -556,6 +573,7 @@
    "campos": {
     "web": "https://27crags.com/crags/frontales",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
    },
@@ -601,6 +619,7 @@
    "campos": {
     "web": "https://27crags.com/crags/escalera-arabe",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
    },
@@ -646,6 +665,7 @@
    "campos": {
     "web": "https://27crags.com/crags/desplomilandia",
     "acceso": "Aproximación 5–20 min de subida (ClimbingAway); parking junto al 3.er embalse (Guadalhorce) según 27crags",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
    },
@@ -671,6 +691,7 @@
     "acceso": "Aproximación 75 min (según 27crags/The Topo)",
     "regulacion": "Prohibido acceder por la vía del tren (según 27crags): https://27crags.com/crags/makinodromo · La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "parking": null
    },
    "fuentes": [
@@ -692,6 +713,7 @@
    "campos": {
     "web": "https://27crags.com/crags/boulder-cave-el-chorro",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
    },
@@ -714,6 +736,7 @@
    "campos": {
     "web": "https://27crags.com/crags/desplomilandia",
     "acceso": "Aproximación 5–20 min de subida (ClimbingAway); parking junto al 3.er embalse (Guadalhorce) según 27crags",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
    },
@@ -760,6 +783,7 @@
    "campos": {
     "web": "https://27crags.com/crags/desplomilandia",
     "acceso": "Aproximación 5–20 min de subida (ClimbingAway); parking junto al 3.er embalse (Guadalhorce) según 27crags",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
    },
@@ -783,6 +807,7 @@
    "campos": {
     "web": "https://27crags.com/crags/cocina-caliente",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
    },
@@ -828,6 +853,7 @@
    "campos": {
     "web": "https://27crags.com/crags/frontales",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
    },
@@ -851,6 +877,7 @@
     "web": "https://27crags.com/crags/makinodromo",
     "regulacion": "Prohibido acceder por la vía del tren (según 27crags): https://27crags.com/crags/makinodromo · La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "parking": null
    },
    "fuentes": [
@@ -872,6 +899,7 @@
    "campos": {
     "web": "https://27crags.com/crags/cocina-caliente",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
    },
@@ -896,6 +924,7 @@
     "orient": "S",
     "roca": "caliza",
     "regulacion": "Terreno privado: aparcar con cuidado, sin perros y sin ruido (según 27crags): https://27crags.com/crags/las-encantadas · La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "parking": null
    },
    "fuentes": [
@@ -964,6 +993,7 @@
     "roca": "caliza",
     "orient": "NO–N",
     "acceso": "Aproximación 5–20 min de subida (ClimbingAway); parking junto al 3.er embalse (Guadalhorce) según 27crags",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
    },
@@ -987,6 +1017,7 @@
    "campos": {
     "web": "https://27crags.com/crags/escalera-arabe",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
    },
@@ -1028,6 +1059,7 @@
     "web": "https://27crags.com/crags/las-encantadas",
     "regulacion": "Terreno privado: aparcar con cuidado, sin perros y sin ruido (según 27crags): https://27crags.com/crags/las-encantadas · La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "parking": null
    },
    "fuentes": [
@@ -1072,6 +1104,7 @@
    "campos": {
     "web": "https://27crags.com/crags/frontales",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
    },
@@ -1112,6 +1145,7 @@
    "campos": {
     "web": "https://27crags.com/crags/frontales",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
    },
@@ -1134,6 +1168,7 @@
    "campos": {
     "web": "https://27crags.com/crags/frontales",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
    },
@@ -1173,6 +1208,7 @@
    "campos": {
     "web": "https://27crags.com/crags/desplomilandia",
     "acceso": "Aproximación 5–20 min de subida (ClimbingAway); parking junto al 3.er embalse (Guadalhorce) según 27crags",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
    },
@@ -1196,6 +1232,7 @@
    "campos": {
     "web": "https://27crags.com/crags/desplomilandia",
     "acceso": "Aproximación 5–20 min de subida (ClimbingAway); parking junto al 3.er embalse (Guadalhorce) según 27crags",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
    },
@@ -1219,6 +1256,7 @@
    "campos": {
     "web": "https://27crags.com/crags/olivios",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
    },
@@ -1244,6 +1282,7 @@
     "orient": "NO–N",
     "long_max": 35,
     "acceso": "Aproximación 5–20 min de subida (ClimbingAway); parking junto al 3.er embalse (Guadalhorce) según 27crags",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "web": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "parking": null
    },
@@ -1267,6 +1306,7 @@
    "campos": {
     "web": "https://27crags.com/crags/frontales",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
    },
@@ -1312,6 +1352,7 @@
    "campos": {
     "web": "https://27crags.com/crags/frontales",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
    },
@@ -1342,6 +1383,7 @@
     "roca": "caliza",
     "long_max": 35,
     "acceso": "Aproximación 5–20 min de subida (ClimbingAway); parking junto al 3.er embalse (Guadalhorce) según 27crags",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "parking": null
    },
    "fuentes": [
@@ -1381,6 +1423,7 @@
    "campos": {
     "web": "https://27crags.com/crags/escalera-arabe",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
    },
@@ -1443,6 +1486,7 @@
    "campos": {
     "web": "https://27crags.com/crags/desplomilandia",
     "acceso": "Aproximación 5–20 min de subida (ClimbingAway); parking junto al 3.er embalse (Guadalhorce) según 27crags",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
    },
@@ -1466,6 +1510,7 @@
    "campos": {
     "web": "https://27crags.com/crags/makinodromo",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
    },
@@ -1532,6 +1577,7 @@
    },
    "campos": {
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "web": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
@@ -1577,6 +1623,7 @@
     "gmax": "7b",
     "nombre": "El Corralito",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
    },
@@ -1733,6 +1780,7 @@
    "campos": {
     "web": "https://27crags.com/crags/olivios",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
    },
@@ -1842,6 +1890,7 @@
    "campos": {
     "web": "https://27crags.com/crags/frontales",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
    },
@@ -1979,6 +2028,25 @@
   {
    "ref": {
     "fichero": "escalada.json",
+    "id": "n10652433405",
+    "nombre": "Corral",
+    "lat": 36.97931,
+    "lon": -4.34242
+   },
+   "campos": {
+    "croquis": "https://www.thecrag.com/es/escalar/spain/area/1035075288",
+    "web": "https://www.thecrag.com/es/escalar/spain/area/1035075288",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/area/1035075288",
+    "https://27crags.com/crags/villanueva-del-rosario"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
     "id": "n6885757178",
     "nombre": "El Rosario",
     "lat": 36.98279,
@@ -1986,10 +2054,12 @@
    },
    "campos": {
     "web": "https://27crags.com/crags/villanueva-del-rosario",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/area/1035075288",
     "parking": null
    },
    "fuentes": [
-    "https://27crags.com/crags/villanueva-del-rosario"
+    "https://27crags.com/crags/villanueva-del-rosario",
+    "https://www.thecrag.com/es/escalar/spain/area/1035075288"
    ],
    "confianza": "media"
   },
@@ -2008,6 +2078,25 @@
    },
    "fuentes": [
     "https://27crags.com/crags/caballitos-del-rey"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n10652420602",
+    "nombre": "Callejón",
+    "lat": 36.97935,
+    "lon": -4.34411
+   },
+   "campos": {
+    "croquis": "https://www.thecrag.com/es/escalar/spain/area/1035075288",
+    "web": "https://www.thecrag.com/es/escalar/spain/area/1035075288",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/area/1035075288",
+    "https://27crags.com/crags/villanueva-del-rosario"
    ],
    "confianza": "baja"
   },
@@ -2058,13 +2147,15 @@
     "roca": "caliza",
     "long_max": 250,
     "acceso": "Aproximación 5–45 min de subida según sector (ClimbingAway)",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/los-vados",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 149 de 2024, Tajo de los Vados; según ClimbingAway, en la época de nidificación solo quedan abiertos algunos sectores); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2024/149/48729",
     "parking": null
    },
    "fuentes": [
     "https://27crags.com/crags/los-vados",
     "https://climbingaway.fr/en/climbing-areas/los-vados",
-    "https://www.juntadeandalucia.es/boja/2024/149/48729"
+    "https://www.juntadeandalucia.es/boja/2024/149/48729",
+    "https://www.thecrag.com/es/escalar/spain/los-vados"
    ],
    "confianza": "media"
   },
@@ -2140,6 +2231,44 @@
   {
    "ref": {
     "fichero": "escalada.json",
+    "id": "n10652420603",
+    "nombre": "La Ventana",
+    "lat": 36.98026,
+    "lon": -4.3417
+   },
+   "campos": {
+    "croquis": "https://www.thecrag.com/es/escalar/spain/area/1035075288",
+    "web": "https://www.thecrag.com/es/escalar/spain/area/1035075288",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/area/1035075288",
+    "https://27crags.com/crags/villanueva-del-rosario"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1144401995",
+    "nombre": "El triangulo",
+    "lat": 36.98866,
+    "lon": -4.31085
+   },
+   "campos": {
+    "croquis": "https://www.thecrag.com/es/escalar/spain/area/1035075288",
+    "web": "https://www.thecrag.com/es/escalar/spain/area/1035075288",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/area/1035075288",
+    "https://27crags.com/crags/villanueva-del-rosario"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
     "id": "w1515387025",
     "nombre": "Tajo de los Rojos",
     "lat": 36.99064,
@@ -2194,6 +2323,7 @@
    "campos": {
     "web": "https://27crags.com/crags/cocina-caliente",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
    },
@@ -2220,6 +2350,25 @@
    },
    "fuentes": [
     "https://27crags.com/crags/valle-de-abdalajis"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n10652420601",
+    "nombre": "Madrevieja",
+    "lat": 36.9809,
+    "lon": -4.34798
+   },
+   "campos": {
+    "croquis": "https://www.thecrag.com/es/escalar/spain/area/1035075288",
+    "web": "https://www.thecrag.com/es/escalar/spain/area/1035075288",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/area/1035075288",
+    "https://27crags.com/crags/villanueva-del-rosario"
    ],
    "confianza": "baja"
   },
@@ -2436,6 +2585,25 @@
   {
    "ref": {
     "fichero": "escalada.json",
+    "id": "n10652399737",
+    "nombre": "Cueva del Chamizo",
+    "lat": 36.98367,
+    "lon": -4.31709
+   },
+   "campos": {
+    "croquis": "https://www.thecrag.com/es/escalar/spain/area/1035075288",
+    "web": "https://www.thecrag.com/es/escalar/spain/area/1035075288",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/area/1035075288",
+    "https://27crags.com/crags/villanueva-del-rosario"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
     "id": "w385045695",
     "nombre": "La ballena",
     "lat": 37.25966,
@@ -2470,6 +2638,25 @@
   {
    "ref": {
     "fichero": "escalada.json",
+    "id": "w1144444697",
+    "nombre": "Placa del Chamizo",
+    "lat": 36.98382,
+    "lon": -4.31834
+   },
+   "campos": {
+    "croquis": "https://www.thecrag.com/es/escalar/spain/area/1035075288",
+    "web": "https://www.thecrag.com/es/escalar/spain/area/1035075288",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/area/1035075288",
+    "https://27crags.com/crags/villanueva-del-rosario"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
     "id": "w977801547",
     "nombre": "El Corral",
     "lat": 36.91128,
@@ -2483,6 +2670,7 @@
     "gmax": "7b+",
     "regulacion": "Cerrado del 1 de marzo al 30 de septiembre por nidificación; terreno privado: acercarse solo por el norte, no desde la carretera (según 27crags): https://27crags.com/crags/el-corral-east-side · La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "parking": null
    },
    "fuentes": [
@@ -5085,7 +5273,8 @@
     "https://27crags.com/crags/los-vados",
     "http://lazonasucia.wordpress.com/los-vados/",
     "https://climbingaway.fr/en/climbing-areas/los-vados",
-    "https://www.juntadeandalucia.es/boja/2024/149/48729"
+    "https://www.juntadeandalucia.es/boja/2024/149/48729",
+    "https://www.thecrag.com/es/escalar/spain/los-vados"
    ],
    "confianza": "media"
   },
@@ -5123,12 +5312,13 @@
     "gmin": "4",
     "gmax": "8a+",
     "regulacion": "Sector Las Zorreras: no se permite escalar del 1 de enero al 30 de junio; Zorreras Bajas en finca privada, prohibido y mayormente desequipado (según 27crags): https://27crags.com/crags/loja",
-    "croquis": "http://lazonasucia.wordpress.com/loja/",
+    "croquis": "https://www.thecrag.com/en/climbing/spain/loja",
     "parking": null
    },
    "fuentes": [
     "https://27crags.com/crags/loja",
-    "http://lazonasucia.wordpress.com/loja/"
+    "http://lazonasucia.wordpress.com/loja/",
+    "https://www.thecrag.com/en/climbing/spain/loja"
    ],
    "confianza": "media"
   },
@@ -5527,7 +5717,8 @@
     "https://27crags.com/crags/los-vados",
     "http://lazonasucia.wordpress.com/los-vados/",
     "https://climbingaway.fr/en/climbing-areas/los-vados",
-    "https://www.juntadeandalucia.es/boja/2024/149/48729"
+    "https://www.juntadeandalucia.es/boja/2024/149/48729",
+    "https://www.thecrag.com/es/escalar/spain/los-vados"
    ],
    "confianza": "media"
   },
@@ -5553,7 +5744,8 @@
     "https://27crags.com/crags/los-vados",
     "http://lazonasucia.wordpress.com/los-vados/",
     "https://climbingaway.fr/en/climbing-areas/los-vados",
-    "https://www.juntadeandalucia.es/boja/2024/149/48729"
+    "https://www.juntadeandalucia.es/boja/2024/149/48729",
+    "https://www.thecrag.com/es/escalar/spain/los-vados"
    ],
    "confianza": "media"
   },
@@ -5571,13 +5763,15 @@
     "roca": "caliza",
     "long_max": 250,
     "acceso": "Aproximación 5–45 min de subida según sector (ClimbingAway)",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/los-vados",
     "origen": "https://www.juntadeandalucia.es/boja/2024/149/48729",
     "parking": null
    },
    "fuentes": [
     "https://27crags.com/crags/los-vados",
     "https://climbingaway.fr/en/climbing-areas/los-vados",
-    "https://www.juntadeandalucia.es/boja/2024/149/48729"
+    "https://www.juntadeandalucia.es/boja/2024/149/48729",
+    "https://www.thecrag.com/es/escalar/spain/los-vados"
    ],
    "confianza": "media"
   },
@@ -5595,13 +5789,15 @@
     "roca": "caliza",
     "long_max": 250,
     "acceso": "Aproximación 5–45 min de subida según sector (ClimbingAway)",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/los-vados",
     "origen": "https://www.juntadeandalucia.es/boja/2024/149/48729",
     "parking": null
    },
    "fuentes": [
     "https://27crags.com/crags/los-vados",
     "https://climbingaway.fr/en/climbing-areas/los-vados",
-    "https://www.juntadeandalucia.es/boja/2024/149/48729"
+    "https://www.juntadeandalucia.es/boja/2024/149/48729",
+    "https://www.thecrag.com/es/escalar/spain/los-vados"
    ],
    "confianza": "media"
   },
@@ -5619,13 +5815,15 @@
     "roca": "caliza",
     "long_max": 250,
     "acceso": "Aproximación 5–45 min de subida según sector (ClimbingAway)",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/los-vados",
     "origen": "https://www.juntadeandalucia.es/boja/2024/149/48729",
     "parking": null
    },
    "fuentes": [
     "https://27crags.com/crags/los-vados",
     "https://climbingaway.fr/en/climbing-areas/los-vados",
-    "https://www.juntadeandalucia.es/boja/2024/149/48729"
+    "https://www.juntadeandalucia.es/boja/2024/149/48729",
+    "https://www.thecrag.com/es/escalar/spain/los-vados"
    ],
    "confianza": "media"
   },
@@ -5651,7 +5849,8 @@
     "https://27crags.com/crags/los-vados",
     "http://lazonasucia.wordpress.com/los-vados/",
     "https://climbingaway.fr/en/climbing-areas/los-vados",
-    "https://www.juntadeandalucia.es/boja/2024/149/48729"
+    "https://www.juntadeandalucia.es/boja/2024/149/48729",
+    "https://www.thecrag.com/es/escalar/spain/los-vados"
    ],
    "confianza": "media"
   },
@@ -5669,13 +5868,15 @@
     "roca": "caliza",
     "long_max": 250,
     "acceso": "Aproximación 5–45 min de subida según sector (ClimbingAway)",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/los-vados",
     "origen": "https://www.juntadeandalucia.es/boja/2024/149/48729",
     "parking": null
    },
    "fuentes": [
     "https://27crags.com/crags/los-vados",
     "https://climbingaway.fr/en/climbing-areas/los-vados",
-    "https://www.juntadeandalucia.es/boja/2024/149/48729"
+    "https://www.juntadeandalucia.es/boja/2024/149/48729",
+    "https://www.thecrag.com/es/escalar/spain/los-vados"
    ],
    "confianza": "media"
   },
@@ -5693,13 +5894,15 @@
     "roca": "caliza",
     "long_max": 250,
     "acceso": "Aproximación 5–45 min de subida según sector (ClimbingAway)",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/los-vados",
     "origen": "https://www.juntadeandalucia.es/boja/2024/149/48729",
     "parking": null
    },
    "fuentes": [
     "https://27crags.com/crags/los-vados",
     "https://climbingaway.fr/en/climbing-areas/los-vados",
-    "https://www.juntadeandalucia.es/boja/2024/149/48729"
+    "https://www.juntadeandalucia.es/boja/2024/149/48729",
+    "https://www.thecrag.com/es/escalar/spain/los-vados"
    ],
    "confianza": "media"
   },
@@ -5717,13 +5920,15 @@
     "roca": "caliza",
     "long_max": 250,
     "acceso": "Aproximación 5–45 min de subida según sector (ClimbingAway)",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/los-vados",
     "origen": "https://www.juntadeandalucia.es/boja/2024/149/48729",
     "parking": null
    },
    "fuentes": [
     "https://27crags.com/crags/los-vados",
     "https://climbingaway.fr/en/climbing-areas/los-vados",
-    "https://www.juntadeandalucia.es/boja/2024/149/48729"
+    "https://www.juntadeandalucia.es/boja/2024/149/48729",
+    "https://www.thecrag.com/es/escalar/spain/los-vados"
    ],
    "confianza": "media"
   },
@@ -5741,13 +5946,15 @@
     "roca": "caliza",
     "long_max": 250,
     "acceso": "Aproximación 5–45 min de subida según sector (ClimbingAway)",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/los-vados",
     "origen": "https://www.juntadeandalucia.es/boja/2024/149/48729",
     "parking": null
    },
    "fuentes": [
     "https://27crags.com/crags/los-vados",
     "https://climbingaway.fr/en/climbing-areas/los-vados",
-    "https://www.juntadeandalucia.es/boja/2024/149/48729"
+    "https://www.juntadeandalucia.es/boja/2024/149/48729",
+    "https://www.thecrag.com/es/escalar/spain/los-vados"
    ],
    "confianza": "media"
   },
@@ -5765,13 +5972,15 @@
     "roca": "caliza",
     "long_max": 250,
     "acceso": "Aproximación 5–45 min de subida según sector (ClimbingAway)",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/los-vados",
     "origen": "https://www.juntadeandalucia.es/boja/2024/149/48729",
     "parking": null
    },
    "fuentes": [
     "https://27crags.com/crags/los-vados",
     "https://climbingaway.fr/en/climbing-areas/los-vados",
-    "https://www.juntadeandalucia.es/boja/2024/149/48729"
+    "https://www.juntadeandalucia.es/boja/2024/149/48729",
+    "https://www.thecrag.com/es/escalar/spain/los-vados"
    ],
    "confianza": "media"
   },
@@ -5789,13 +5998,15 @@
     "roca": "caliza",
     "long_max": 250,
     "acceso": "Aproximación 5–45 min de subida según sector (ClimbingAway)",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/los-vados",
     "origen": "https://www.juntadeandalucia.es/boja/2024/149/48729",
     "parking": null
    },
    "fuentes": [
     "https://27crags.com/crags/los-vados",
     "https://climbingaway.fr/en/climbing-areas/los-vados",
-    "https://www.juntadeandalucia.es/boja/2024/149/48729"
+    "https://www.juntadeandalucia.es/boja/2024/149/48729",
+    "https://www.thecrag.com/es/escalar/spain/los-vados"
    ],
    "confianza": "media"
   },
@@ -5813,13 +6024,15 @@
     "roca": "caliza",
     "long_max": 250,
     "acceso": "Aproximación 5–45 min de subida según sector (ClimbingAway)",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/los-vados",
     "origen": "https://www.juntadeandalucia.es/boja/2024/149/48729",
     "parking": null
    },
    "fuentes": [
     "https://27crags.com/crags/los-vados",
     "https://climbingaway.fr/en/climbing-areas/los-vados",
-    "https://www.juntadeandalucia.es/boja/2024/149/48729"
+    "https://www.juntadeandalucia.es/boja/2024/149/48729",
+    "https://www.thecrag.com/es/escalar/spain/los-vados"
    ],
    "confianza": "media"
   },
@@ -5837,13 +6050,15 @@
     "roca": "caliza",
     "long_max": 250,
     "acceso": "Aproximación 5–45 min de subida según sector (ClimbingAway)",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/los-vados",
     "origen": "https://www.juntadeandalucia.es/boja/2024/149/48729",
     "parking": null
    },
    "fuentes": [
     "https://27crags.com/crags/los-vados",
     "https://climbingaway.fr/en/climbing-areas/los-vados",
-    "https://www.juntadeandalucia.es/boja/2024/149/48729"
+    "https://www.juntadeandalucia.es/boja/2024/149/48729",
+    "https://www.thecrag.com/es/escalar/spain/los-vados"
    ],
    "confianza": "media"
   },
@@ -5861,13 +6076,15 @@
     "roca": "caliza",
     "long_max": 250,
     "acceso": "Aproximación 5–45 min de subida según sector (ClimbingAway)",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/los-vados",
     "origen": "https://www.juntadeandalucia.es/boja/2024/149/48729",
     "parking": null
    },
    "fuentes": [
     "https://27crags.com/crags/los-vados",
     "https://climbingaway.fr/en/climbing-areas/los-vados",
-    "https://www.juntadeandalucia.es/boja/2024/149/48729"
+    "https://www.juntadeandalucia.es/boja/2024/149/48729",
+    "https://www.thecrag.com/es/escalar/spain/los-vados"
    ],
    "confianza": "media"
   },
@@ -5885,13 +6102,15 @@
     "roca": "caliza",
     "long_max": 250,
     "acceso": "Aproximación 5–45 min de subida según sector (ClimbingAway)",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/los-vados",
     "origen": "https://www.juntadeandalucia.es/boja/2024/149/48729",
     "parking": null
    },
    "fuentes": [
     "https://27crags.com/crags/los-vados",
     "https://climbingaway.fr/en/climbing-areas/los-vados",
-    "https://www.juntadeandalucia.es/boja/2024/149/48729"
+    "https://www.juntadeandalucia.es/boja/2024/149/48729",
+    "https://www.thecrag.com/es/escalar/spain/los-vados"
    ],
    "confianza": "media"
   },
@@ -5909,13 +6128,15 @@
     "roca": "caliza",
     "long_max": 250,
     "acceso": "Aproximación 5–45 min de subida según sector (ClimbingAway)",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/los-vados",
     "origen": "https://www.juntadeandalucia.es/boja/2024/149/48729",
     "parking": null
    },
    "fuentes": [
     "https://27crags.com/crags/los-vados",
     "https://climbingaway.fr/en/climbing-areas/los-vados",
-    "https://www.juntadeandalucia.es/boja/2024/149/48729"
+    "https://www.juntadeandalucia.es/boja/2024/149/48729",
+    "https://www.thecrag.com/es/escalar/spain/los-vados"
    ],
    "confianza": "media"
   },
@@ -5933,13 +6154,15 @@
     "roca": "caliza",
     "long_max": 250,
     "acceso": "Aproximación 5–45 min de subida según sector (ClimbingAway)",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/los-vados",
     "origen": "https://www.juntadeandalucia.es/boja/2024/149/48729",
     "parking": null
    },
    "fuentes": [
     "https://27crags.com/crags/los-vados",
     "https://climbingaway.fr/en/climbing-areas/los-vados",
-    "https://www.juntadeandalucia.es/boja/2024/149/48729"
+    "https://www.juntadeandalucia.es/boja/2024/149/48729",
+    "https://www.thecrag.com/es/escalar/spain/los-vados"
    ],
    "confianza": "media"
   },
@@ -5957,13 +6180,15 @@
     "roca": "caliza",
     "long_max": 250,
     "acceso": "Aproximación 5–45 min de subida según sector (ClimbingAway)",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/los-vados",
     "origen": "https://www.juntadeandalucia.es/boja/2024/149/48729",
     "parking": null
    },
    "fuentes": [
     "https://27crags.com/crags/los-vados",
     "https://climbingaway.fr/en/climbing-areas/los-vados",
-    "https://www.juntadeandalucia.es/boja/2024/149/48729"
+    "https://www.juntadeandalucia.es/boja/2024/149/48729",
+    "https://www.thecrag.com/es/escalar/spain/los-vados"
    ],
    "confianza": "media"
   },
@@ -5981,13 +6206,15 @@
     "roca": "caliza",
     "long_max": 250,
     "acceso": "Aproximación 5–45 min de subida según sector (ClimbingAway)",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/los-vados",
     "origen": "https://www.juntadeandalucia.es/boja/2024/149/48729",
     "parking": null
    },
    "fuentes": [
     "https://27crags.com/crags/los-vados",
     "https://climbingaway.fr/en/climbing-areas/los-vados",
-    "https://www.juntadeandalucia.es/boja/2024/149/48729"
+    "https://www.juntadeandalucia.es/boja/2024/149/48729",
+    "https://www.thecrag.com/es/escalar/spain/los-vados"
    ],
    "confianza": "media"
   },
@@ -6005,13 +6232,15 @@
     "roca": "caliza",
     "long_max": 250,
     "acceso": "Aproximación 5–45 min de subida según sector (ClimbingAway)",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/los-vados",
     "origen": "https://www.juntadeandalucia.es/boja/2024/149/48729",
     "parking": null
    },
    "fuentes": [
     "https://27crags.com/crags/los-vados",
     "https://climbingaway.fr/en/climbing-areas/los-vados",
-    "https://www.juntadeandalucia.es/boja/2024/149/48729"
+    "https://www.juntadeandalucia.es/boja/2024/149/48729",
+    "https://www.thecrag.com/es/escalar/spain/los-vados"
    ],
    "confianza": "media"
   },
@@ -6029,13 +6258,15 @@
     "roca": "caliza",
     "long_max": 250,
     "acceso": "Aproximación 5–45 min de subida según sector (ClimbingAway)",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/los-vados",
     "origen": "https://www.juntadeandalucia.es/boja/2024/149/48729",
     "parking": null
    },
    "fuentes": [
     "https://27crags.com/crags/los-vados",
     "https://climbingaway.fr/en/climbing-areas/los-vados",
-    "https://www.juntadeandalucia.es/boja/2024/149/48729"
+    "https://www.juntadeandalucia.es/boja/2024/149/48729",
+    "https://www.thecrag.com/es/escalar/spain/los-vados"
    ],
    "confianza": "media"
   },
@@ -6053,13 +6284,15 @@
     "roca": "caliza",
     "long_max": 250,
     "acceso": "Aproximación 5–45 min de subida según sector (ClimbingAway)",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/los-vados",
     "origen": "https://www.juntadeandalucia.es/boja/2024/149/48729",
     "parking": null
    },
    "fuentes": [
     "https://27crags.com/crags/los-vados",
     "https://climbingaway.fr/en/climbing-areas/los-vados",
-    "https://www.juntadeandalucia.es/boja/2024/149/48729"
+    "https://www.juntadeandalucia.es/boja/2024/149/48729",
+    "https://www.thecrag.com/es/escalar/spain/los-vados"
    ],
    "confianza": "media"
   },
@@ -6077,13 +6310,15 @@
     "roca": "caliza",
     "long_max": 250,
     "acceso": "Aproximación 5–45 min de subida según sector (ClimbingAway)",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/los-vados",
     "origen": "https://www.juntadeandalucia.es/boja/2024/149/48729",
     "parking": null
    },
    "fuentes": [
     "https://27crags.com/crags/los-vados",
     "https://climbingaway.fr/en/climbing-areas/los-vados",
-    "https://www.juntadeandalucia.es/boja/2024/149/48729"
+    "https://www.juntadeandalucia.es/boja/2024/149/48729",
+    "https://www.thecrag.com/es/escalar/spain/los-vados"
    ],
    "confianza": "media"
   },
@@ -6101,13 +6336,15 @@
     "roca": "caliza",
     "long_max": 250,
     "acceso": "Aproximación 5–45 min de subida según sector (ClimbingAway)",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/los-vados",
     "origen": "https://www.juntadeandalucia.es/boja/2024/149/48729",
     "parking": null
    },
    "fuentes": [
     "https://27crags.com/crags/los-vados",
     "https://climbingaway.fr/en/climbing-areas/los-vados",
-    "https://www.juntadeandalucia.es/boja/2024/149/48729"
+    "https://www.juntadeandalucia.es/boja/2024/149/48729",
+    "https://www.thecrag.com/es/escalar/spain/los-vados"
    ],
    "confianza": "media"
   },
@@ -6500,6 +6737,7 @@
    "campos": {
     "web": "https://27crags.com/crags/las-gradas",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "origen": "https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
@@ -6523,6 +6761,7 @@
    "campos": {
     "web": "https://27crags.com/crags/boulder-cave-el-chorro",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "origen": "https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
@@ -6546,6 +6785,7 @@
    "campos": {
     "web": "https://27crags.com/crags/frontales",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "origen": "https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
@@ -6569,6 +6809,7 @@
    "campos": {
     "web": "https://27crags.com/crags/serena",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "origen": "https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
@@ -6813,6 +7054,7 @@
     "web": "https://27crags.com/crags/el-corral-east-side",
     "regulacion": "Cerrado del 1 de marzo al 30 de septiembre por nidificación; terreno privado: acercarse solo por el norte, no desde la carretera (según 27crags): https://27crags.com/crags/el-corral-east-side · La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "origen": "https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
    },
@@ -6835,6 +7077,7 @@
    "campos": {
     "web": "https://27crags.com/crags/sector-rocabella",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "origen": "https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
@@ -6857,6 +7100,7 @@
    },
    "campos": {
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "web": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "origen": "https://www.juntadeandalucia.es/boja/2018/136/12",
@@ -6992,6 +7236,7 @@
    "campos": {
     "web": "https://27crags.com/crags/boulder-cave-el-chorro",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "origen": "https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
@@ -7039,6 +7284,7 @@
    "campos": {
     "web": "https://27crags.com/crags/el-polvorin",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "origen": "https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
@@ -7062,6 +7308,7 @@
    "campos": {
     "web": "https://27crags.com/crags/makinodromo",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "origen": "https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
@@ -7085,6 +7332,7 @@
    "campos": {
     "web": "https://27crags.com/crags/las-gradas",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "origen": "https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
@@ -7108,6 +7356,7 @@
    "campos": {
     "web": "https://27crags.com/crags/makinodromo",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "origen": "https://www.juntadeandalucia.es/boja/2018/136/12",
     "parking": null
@@ -7379,6 +7628,7 @@
    "campos": {
     "regulacion": "Tajo del Cabrero y Metecaña: escalada prohibida del 15 de enero al 31 de julio por nidificación (Junta de Andalucía, BOJA 159/2014; también lo indica 27crags): https://www.juntadeandalucia.es/boja/2014/159/2 · La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
     "roca": "caliza",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "web": "https://www.thecrag.com/es/escalar/spain/el-chorro",
     "origen": "https://www.juntadeandalucia.es/boja/2014/159/2",
     "parking": null
@@ -8056,7 +8306,8 @@
     "web": "https://27crags.com/crags/perdio",
     "parking": null,
     "roca": "caliza",
-    "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12"
+    "regulacion": "La Junta de Andalucía regula la escalada en esta zona (BOJA n.º 136 de 2018, Desfiladero de los Gaitanes); comprueba en la resolución si este sector tiene limitaciones: https://www.juntadeandalucia.es/boja/2018/136/12",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-chorro"
    },
    "fuentes": [
     "https://27crags.com/crags/perdio"
