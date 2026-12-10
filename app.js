@@ -1,3 +1,7 @@
+// CanterMaps v3.33 (2026-12-10, Rafael 11:25: el «¿Fuiste?» también se arma al pasar a < 300 m con la ubicación ya encendida, al copiar
+// coordenadas o compartir la ficha, al abrir la ficha en 2 o más días y con «📍 Estuve aquí» —abre ya sus preguntas—; cada sitio guarda y enseña su motivo.
+// Rafael 11:15 y 11:20: «¿Fuiste?» con «ⓘ Más información» en cada sitio —qué es, zona, cuándo pulsaste «Cómo llegar», coordenadas,
+// fuente, qué significa cada pregunta y «Ver en el mapa» con botón para volver— y «ⓘ» junto a cada pregunta corta; textos «pulsaste Cómo llegar»). Antes:
 // CanterMaps v3.32 (2026-12-10, Rafael 09:13: COMENTARIOS de otros usuarios en la ficha —los de «¿Fuiste?», ya filtrados por el servidor v5.3— con botón
 // «Denunciar» junto a cada uno: una denuncia por dispositivo y comentario; con 2 el servidor lo oculta y pasa a revisión en el panel). Antes:
 // CanterMaps v2.57 (2026-12-08, E-114 cola 14:19: burbujas que se quedaban invisibles al cambiar filtros varias veces; ver «E-114 v2.57» abajo).
@@ -1691,6 +1695,7 @@ function yoBien(pos) {
   // mientras el círculo de búsqueda seguía en el centro. Ahora no mueve el mapa ni quita la búsqueda hasta tener una buena (≤ 3 km)
   // o hasta 25 s (entonces se usa la que haya).
   if (!YO_N && acc > 3000 && Date.now() - YO_T0 < 25000) { YO_ULT = {ll, acc, t: Date.now()}; return; }
+  try { valCerca(c.latitude, c.longitude, acc); } catch (e) {}   // v3.33: «¿Fuiste?» al pasar cerca (solo en el móvil)
   const pri = !YO_N++; yoBuscaFuera();
   yoPinta(ll, acc);
   if (pri) { estado(''); if ($('app').classList.contains('m-filtros')) ponModo('normal', false);
@@ -2016,7 +2021,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.32';
+const APP_V = 'v3.33';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
@@ -2889,31 +2894,94 @@ function valIdX(x) { return x.osm || (x.k + '@' + x.la + ',' + x.lo); }
 function valIdEU(f) { return f[4] || (f[2] + '@' + f[0] + ',' + f[1]); }
 function valLee() { try { return JSON.parse(localStorage.getItem(VAL_VISTOS) || '{}') || {}; } catch (e) { return {}; } }
 function valGuarda(V) { try { localStorage.setItem(VAL_VISTOS, JSON.stringify(V)); } catch (e) {} }
-function valMira(id, k, n, tp, la, lo) {
-  if (!id || valNunca().has(id)) return; const V = valLee(), ahora = Date.now();   // v2.33: «nunca más» por ese punto
+// v3.33 (Rafael 2026-12-10 11:25): m = motivo por el que se arma: llegar («Cómo llegar»), cerca (pasó a < 300 m con su ubicación ya
+// encendida), coord (copió las coordenadas), comp (compartió la ficha), dias (abrió la ficha en 2 o más días), aqui («Estuve aquí»).
+// Los automáticos (cerca, coord, comp, dias) NO mueven un aviso que ya está esperando (ni su repregunta): un sitio, un aviso.
+const VAL_MOT = {llegar: 'pulsaste «Cómo llegar»', cerca: 'pasaste cerca', coord: 'copiaste sus coordenadas', comp: 'compartiste el sitio', dias: 'abriste su ficha varios días', aqui: 'pulsaste «Estuve aquí»'};
+function valMotivo(v) { return VAL_MOT[v && v.m] || VAL_MOT.llegar; }
+function valMira(id, k, n, tp, la, lo, m) {
+  m = VAL_MOT[m] ? m : 'llegar';
+  if (!id) return; if (valNunca().has(id)) { if (m !== 'aqui') return; try { localStorage.setItem(VAL_NUNCA, JSON.stringify([...valNunca()].filter(x => x !== id))); } catch (e) {} }   // v2.33: «nunca más» por ese punto (salvo «Estuve aquí»)
+  const V = valLee(), ahora = Date.now();
   for (const [i, v] of Object.entries(V)) if (!valViva(v, ahora)) delete V[i];   // se olvida lo viejo (salvo repregunta pendiente)
-  V[id] = Object.assign(V[id] || {}, {k, n: n || '', tp: tp || '', la, lo, t: ahora});
+  const o = V[id]; if (o && m !== 'llegar' && m !== 'aqui' && (o.ra || (o.t && o.rt !== o.t && ahora - o.t < VAL_DIAS * 864e5))) return false;
+  V[id] = Object.assign(V[id] || {}, {k, n: n || '', tp: tp || '', la, lo, t: ahora, m}); if (m === 'aqui') delete V[id].ra;
   const ks = Object.keys(V); if (ks.length > 200) ks.sort((a, b) => V[a].t - V[b].t).slice(0, ks.length - 200).forEach(i => delete V[i]);
-  valGuarda(V);
+  valGuarda(V); return true;
 }
 // v2.53 (Rafael 2026-12-08 00:40): el «¿Fuiste?» ya NO se arma al abrir la ficha, sino al pulsar «Cómo llegar» (a ese sitio o a uno de sus
 // parkings) dentro de la ficha; sale a las VAL_HORAS (48 h). La ficha abierta deja su candidato; el clic lo confirma si sigue siendo esa ficha.
 let VALCAND = null;
-function valCand(id, k, n, tp, la, lo) { VALCAND = {a: [id, k, n, tp, la, lo], la, lo}; setTimeout(() => { try { comPinta(); } catch (e) {} }, 0);   /* v3.32: comentarios de la ficha */ }
+function valCand(id, k, n, tp, la, lo) { VALCAND = {a: [id, k, n, tp, la, lo], la, lo}; setTimeout(() => { try { comPinta(); } catch (e) {} try { valFichaBotones(); } catch (e) {} }, 0);   /* v3.32: comentarios de la ficha; v3.33: «Estuve aquí» */
+  try { valDias(id, VALCAND.a); } catch (e) {} }
+// ---------- v3.33 (Rafael 2026-12-10 11:25): más formas de armar el «¿Fuiste?» (misma espera de 48 h, una vez al día, repregunta a 15 días) ----------
+const VAL_FD = 'cm-ficha-dias-v1', VAL_CERCA_KM = 0.3;
+function valDias(id, a) {   // (3) ficha del mismo sitio abierta en 2 o más días distintos (solo en este móvil)
+  let M = {}; try { M = JSON.parse(localStorage.getItem(VAL_FD) || '{}') || {}; } catch (e) {}
+  if (/^(__proto__|constructor|prototype)$/.test(id)) return; const d = valDia(Date.now()), L = (Array.isArray(M[id]) ? M[id] : []).filter(x => x !== d); L.push(d); M[id] = L.slice(-5);
+  const ks = Object.keys(M); if (ks.length > 400) ks.sort((x, y) => String(M[x].slice(-1)).localeCompare(String(M[y].slice(-1)))).slice(0, ks.length - 400).forEach(k => delete M[k]);
+  try { localStorage.setItem(VAL_FD, JSON.stringify(M)); } catch (e) {}
+  if (M[id].length >= 2) valMira(...a, 'dias');
+}
+let VAL_CERCA_T = 0, VAL_CERCA_LL = null;
+function valCerca(la, lo, acc) {   // (1) con la ubicación YA encendida por el usuario: a menos de 300 m de un sitio. La posición no sale del móvil.
+  if (!(acc <= 300) || !isFinite(la) || typeof P === 'undefined' || !P.length) return; const ahora = Date.now();
+  if (VAL_CERCA_LL && ahora - VAL_CERCA_T < 20000 && distKm(la, lo, VAL_CERCA_LL[0], VAL_CERCA_LL[1]) < 0.1) return;
+  VAL_CERCA_T = ahora; VAL_CERCA_LL = [la, lo];
+  const dla = VAL_CERCA_KM / 111 * 1.2, dlo = dla / Math.max(0.2, Math.cos(la * Math.PI / 180));
+  for (const p of P) { if (!p.id || !VQ[p.t] || p.la == null || Math.abs(p.la - la) > dla || Math.abs(p.lo - lo) > dlo) continue;
+    if (distKm(la, lo, p.la, p.lo) <= VAL_CERCA_KM) valMira(p.id, 'P' + p.t, p.n, VQ_T[p.t], p.la, p.lo, 'cerca'); }
+}
+function valCandOk() {   // ¿la ficha abierta es la del último valCand? (también con uno de sus parkings abierto)
+  if (!VALCAND || !FICHA_LL || !$('ficha') || $('ficha').hidden) return false;
+  if (Math.abs(FICHA_LL[0] - VALCAND.la) > 1e-6 || Math.abs(FICHA_LL[1] - VALCAND.lo) > 1e-6) return !!(FICHA && FICHA.la === VALCAND.la && FICHA.lo === VALCAND.lo);
+  return true;
+}
+function valFichaBotones() {   // (4) «Estuve aquí» y (2) «Copiar coordenadas» en la ficha
+  const cuerpo = $('fichaC0'); if (!cuerpo) return; const vie = cuerpo.querySelector('.vaqui'); if (vie) vie.remove(); if (!valCandOk()) return;
+  const d = document.createElement('p'); d.className = 'vaqui';
+  d.innerHTML = '<button type="button" data-vaqui="1" title="Contestar ya las preguntas de este sitio">📍 Estuve aquí</button><button type="button" data-vcoord="1" title="Copiar la latitud y la longitud">📋 Copiar coordenadas</button>';
+  const buz = cuerpo.querySelector('.ucom') || cuerpo.querySelector('.fbuz'); if (buz) cuerpo.insertBefore(d, buz); else cuerpo.appendChild(d);
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest && e.target.closest('[data-vaqui],[data-vcoord]'); if (!b || !valCandOk()) return; const a = VALCAND.a;
+  if (b.dataset.vcoord) { const ll = FICHA_LL || [VALCAND.la, VALCAND.lo], t = (+ll[0]).toFixed(6) + ', ' + (+ll[1]).toFixed(6);
+    const ok = await copia(t); aviso(ok ? 'Coordenadas copiadas: ' + t : 'Coordenadas: ' + t, ok ? 2600 : 9000); valMira(...a, 'coord'); return; }
+  valMira(...a, 'aqui'); const V = valLee(); if (V[a[0]]) valAbre([[a[0], V[a[0]]]], true);
+});
+document.addEventListener('copy', () => { try { const s = getSelection(); if (s && s.anchorNode && $('ficha').contains(s.anchorNode) && String(s).trim() && valCandOk()) valMira(...VALCAND.a, 'coord'); } catch (e) {} });
+if ($('fichaSh')) $('fichaSh').addEventListener('click', () => { try { if (valCandOk()) valMira(...VALCAND.a, 'comp'); } catch (e) {} }, true);   // (2) compartir desde la ficha
 document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href*="google.com/maps/dir"]'); if (!a || !a.closest('#ficha') || !VALCAND) return;
   const ll = FICHA_LL; if (!ll || Math.abs(ll[0] - VALCAND.la) > 1e-6 || Math.abs(ll[1] - VALCAND.lo) > 1e-6) { if (!FICHA || FICHA.la !== VALCAND.la || FICHA.lo !== VALCAND.lo) return; }
-  valMira(...VALCAND.a); }, true);
+  valMira(...VALCAND.a, 'llegar'); }, true);
 const VAL_MINV = 1;   // v3.05: en la web de PRUEBAS desde 1 voto (Rafael 14:39); en la estable sigue en 3 — NO copiar este valor al pasar a cantermaps.com
 // v2.39 preguntas cortas (tabla generada desde E-114-FUI2\preguntas.py): {tipo: [[código, pregunta, [respuestas]]]}
 const VQ = {"b": [["avance", "¿Se avanza bien?", ["Sin problema", "Algo de maleza", "Cuesta mucho", "Zarzal infernal"]], ["agua", "¿Llevaba agua?", ["Seco", "Charcos", "Poca", "Mucha"]], ["equipo", "Equipamiento", ["Bien", "Regular", "Mal"]], ["recom", "¿Lo recomiendas?", ["Sí", "No"]]], "c": [["aguac", "¿Agua dentro?", ["Seco", "Charcos", "Hay que mojarse", "Sifones"]], ["estrechos", "Pasos estrechos", ["Ninguno", "Alguno", "Muchos"]], ["instal", "Instalaciones o equipamiento", ["Bien", "Regular", "Mal", "No hay"]], ["acceso", "¿Acceso abierto?", ["Libre", "Cerrado", "Con permiso"]]], "f": [["cable", "Estado del cable", ["Bien", "Regular", "Mal"]], ["gente", "Gente", ["Tranquilo", "Normal", "Masificado"]], ["recom", "¿Lo recomiendas?", ["Sí", "No"]]], "p": [["cobertura", "Cobertura móvil", ["Buena", "Regular", "Sin cobertura"]], ["servicios", "Bares o servicios cerca", ["Al lado", "A menos de 1 km", "Lejos"]], ["aguap", "Punto de agua", ["Potable", "No potable", "No hay"]], ["grises", "Descarga de grises", ["Sí", "No"]], ["dormir", "¿Se pudo dormir?", ["Sí, tranquilo", "Con ruido", "Nos echaron", "Prohibido"]], ["llano", "Llano", ["Plano", "Algo inclinado", "Muy inclinado"]], ["limpieza", "Limpieza", ["Limpio", "Normal", "Sucio"]], ["gentep", "Gente", ["Solos", "Algunos", "Lleno"]]]};
+// v3.33 (Rafael 2026-12-10 11:15 y 11:20): qué significa cada pregunta corta (se despliega con «ⓘ» junto a la pregunta y en «Más información»)
+const VQ_EXP = {avance: 'Si se avanza con facilidad por el cauce y la aproximación, o si la maleza, las zarzas o los bloques frenan mucho.',
+  agua: 'Cuánta agua bajaba por el barranco el día que fuiste (el caudal).', equipo: 'Estado de las instalaciones fijas: anclajes, reuniones y pasamanos.',
+  recom: 'Si se lo aconsejarías a otras personas que buscan una actividad así.',
+  aguac: 'Si dentro hay agua: charcos, tramos en los que hay que mojarse o sifones (pasos inundados que cortan el paso).',
+  estrechos: 'Gateras o pasos estrechos por los que hay que arrastrarse o pasar muy justo.',
+  instal: 'Lo instalado para avanzar: anclajes, cuerdas fijas, escalas, pasamanos (en cuevas turísticas, pasarelas y luz). «No hay» si no tiene nada.',
+  acceso: 'Si la entrada estaba libre para cualquiera, cerrada (verja, candado) o hay que pedir permiso.',
+  cable: 'Estado de la línea de vida (el cable), las grapas y los peldaños.', gente: 'Cuánta gente había en la vía.',
+  cobertura: 'Si había señal en el móvil para llamar o usar datos.', servicios: 'Si hay bares, tiendas o restaurantes cerca del sitio.',
+  aguap: 'Si hay un sitio para coger agua y si se puede beber.',
+  grises: 'Si hay un sitio para vaciar las aguas grises (las del fregadero y la ducha) de la furgoneta o autocaravana.',
+  dormir: 'Si se pudo pasar la noche sin problemas, con ruido, si os echaron o si hay señal de prohibido pernoctar.',
+  llano: 'Si el suelo es plano para aparcar y dormir sin calzos.', limpieza: 'Cómo estaba de limpio el sitio (basura, restos).', gentep: 'Cuántos vehículos o personas había.'};
 const VQ_T = {"b": "Barranco", "c": "Cueva", "f": "Vía ferrata", "p": "Pernocta"};
 function vqPinta(el) {   // una pregunta cada vez; el._q = respuestas; el._i = pregunta actual
   const L = VQ[el.dataset.t] || [], i = el._i || 0;
   if (i >= L.length) { const n = Object.keys(el._q || {}).length; el.innerHTML = `<div class="vqf">${n ? '✅ ¡Gracias! ' + n + ' respuesta' + (n === 1 ? '' : 's') + '. Pulsa «Enviar».' : 'Sin respuestas: no pasa nada. Pulsa «Enviar».'}</div>`; return; }
   const [c, t, o] = L[i];
-  el.innerHTML = `<small class="vqn">${i + 1}/${L.length}</small><b>${esc(t)}</b><div class="vqo">${o.map(r => `<button type="button" data-vq="${esc(c)}" data-r="${esc(r)}">${esc(r)}</button>`).join('')}</div><button type="button" class="vqs" data-vqs="1">Saltar</button>`;
+  const ex = VQ_EXP[c] || '';
+  el.innerHTML = `<small class="vqn">${i + 1}/${L.length}</small><b>${esc(t)}${ex ? ` <button type="button" class="vqi" data-vqi="1" aria-expanded="false" aria-label="Qué significa" title="Qué significa">ⓘ</button>` : ''}</b>${ex ? `<small class="vqe" hidden>${esc(ex)}</small>` : ''}<div class="vqo">${o.map(r => `<button type="button" data-vq="${esc(c)}" data-r="${esc(r)}">${esc(r)}</button>`).join('')}</div><button type="button" class="vqs" data-vqs="1">Saltar</button>`;
 }
 function vqClick(e) {
+  const bi = e.target.closest && e.target.closest('[data-vqi]');   // v3.33: «ⓘ» de la pregunta: despliega qué significa, sin pasar de pregunta
+  if (bi) { const x = bi.closest('.vq').querySelector('.vqe'); if (x) { x.hidden = !x.hidden; bi.setAttribute('aria-expanded', String(!x.hidden)); } return; }
   const b = e.target.closest && e.target.closest('[data-vq],[data-vqs]'); if (!b) return; const el = b.closest('.vq'); if (!el) return;
   if (b.dataset.vq) { el._q = el._q || {}; el._q[b.dataset.vq] = b.dataset.r; }
   el._i = (el._i || 0) + 1; vqPinta(el);
@@ -2967,9 +3035,10 @@ async function srvV5(u) { if (SRV_V5 !== null) return SRV_V5;
   try { const j = await (await (window.CM_FETCH || fetch)(u + '?a=ping', {cache: 'no-cache'})).json(); SRV_V5 = !!(j && j.ok && j.v >= 5); } catch (e) { return false; }
   return SRV_V5; }
 addEventListener('online', valManda);
-function valAbre(L) {
-  const d = $('validD'); if (!d || !L.length) return false;
-  $('validL').innerHTML = L.map(([id, v]) => `<div class="vit" data-id="${esc(id)}"><b>${esc(v.n || v.tp || 'Servicio')}</b><small>${esc(v.tp || '')} · lo miraste el ${esc(valFecha(valDia(v.t)))}${v.ra ? ' · te lo preguntamos otra vez (la última)' : ''}</small>
+function valAbre(L, manual) {   // v3.33: manual = «Estuve aquí» (no gasta el aviso del día)
+  const d = $('validD'); if (!d || !L.length) return false; valVolverQuita();
+  $('validL').innerHTML = L.map(([id, v]) => `<div class="vit" data-id="${esc(id)}"><b>${esc(v.n || v.tp || 'Servicio')}</b><small>${esc(v.tp || '')} · ${esc(valMotivo(v))} el ${esc(valFecha(valDia(v.t)))}${v.ra ? ' · te lo preguntamos otra vez (la última)' : ''}</small>
+    <button type="button" class="vinf" data-vinf="1" aria-expanded="false">ⓘ Más información</button><div class="vinfc" hidden>${valInfo(id, v)}</div>
     <div class="vbt" data-q="fue"><button type="button" data-v="si">Sí</button><button type="button" data-v="no">No fui</button><button type="button" data-v="td">Todavía no</button></div>
     <div class="vest" hidden>${/^P/.test(v.k) ? '' : `<small>¿Cómo estaba?</small><div class="vbt" data-q="est"><button type="button" data-v="bien">Bien</button><button type="button" data-v="regular">Regular</button><button type="button" data-v="cerrado">Cerrado o no existe</button><button type="button" data-v="precio">Precio distinto</button></div>`}
     <small>¿Qué nota le das? (opcional)</small><div class="vbt vnota" data-q="nota">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-v="${n}" aria-label="${n} de 5">${'★'.repeat(n)}</button>`).join('')}</div>
@@ -2980,10 +3049,48 @@ function valAbre(L) {
     const g = b.parentNode; g.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
     if (g.dataset.q === 'fue') g.parentNode.querySelector('.vest').hidden = b.dataset.v !== 'si';
   });
-  d.hidden = false; try { localStorage.setItem(VAL_DIA, valDia(Date.now())); } catch (e) {}   // una vez al día, aunque se cierre sin contestar
+  d.hidden = false; if (!manual) try { localStorage.setItem(VAL_DIA, valDia(Date.now())); } catch (e) {}   // una vez al día, aunque se cierre sin contestar
   return true;
 }
-function valCierra() { if ($('validD')) $('validD').hidden = true; }
+function valCierra() { if ($('validD')) $('validD').hidden = true; valVolverQuita(); }
+// v3.33 (Rafael 2026-12-10 11:15 y 11:20): «ⓘ Más información» en cada sitio del «¿Fuiste?»: qué tipo de sitio es, nombre, municipio/zona,
+// cuándo se pulsó «Cómo llegar», coordenadas, enlace a la fuente, qué significa cada pregunta y «Ver en el mapa» (abre su ficha; el diálogo
+// se esconde sin perder lo contestado y un botón «↩ Volver a ¿Fuiste?» lo trae de vuelta).
+const VAL_PT = {ac: 'Área de autocaravanas', cam: 'Camping', nat: 'Zona natural / acampada'};
+function valPunto(id, v) { return /^P/.test(v.k) && typeof P !== 'undefined' ? P.find(x => x.id === id) || null : null; }
+function valInfo(id, v) {
+  const p = valPunto(id, v), F = [];
+  const tipo = p ? (BNOM[p.t] || v.tp || '') + (p.t === 'p' && VAL_PT[p.pt] ? ' · ' + VAL_PT[p.pt] : '') : (v.tp || '');
+  F.push(['Qué es', (tipo ? tipo + ' · ' : '') + (v.n || (p && p.n) || '(sin nombre)')]);
+  if (p) { const mu = p.g != null && GEO.L ? geoTexto(p.g) : ''; if (p.z) F.push(['Zona', p.z]); if (mu) F.push(['Municipio', mu]);
+    if (p.pr && !String(p.z || '').includes(p.pr)) F.push(['Provincia', p.pr + (p.cc ? ' (' + p.cc + ')' : '')]); }
+  const d = new Date(v.t); F.push(['Por qué te lo preguntamos', valMotivo(v).replace(/^./, c => c.toUpperCase()) + ' el ' + valFecha(valDia(v.t)) + ' a las ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0')]);
+  if (v.ra) F.push(['Contestaste «No fui» o «Todavía no»', valFecha(valDia(v.ra))]);
+  const ll = isFinite(v.la) && isFinite(v.lo) ? (+v.la).toFixed(5) + ', ' + (+v.lo).toFixed(5) : '';
+  if (ll) F.push(['Coordenadas', ll]);
+  let fu = []; try { if (p) fu = enlacesFuente(p).slice(0, 3).map(x => [x.u, x.n]); } catch (e) {}
+  const osm = /^([nwr])(\d+)$/.exec(id); if (!fu.length && osm) fu = [['https://www.openstreetmap.org/' + {n: 'node', w: 'way', r: 'relation'}[osm[1]] + '/' + osm[2], 'OpenStreetMap']];
+  const Q = /^P/.test(v.k) ? VQ[v.k.slice(1)] || [] : [];
+  return `<table>${F.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>`
+    + (fu.length ? `<div class="vinff">Fuente: ${fu.map(([u, n]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(' · ')}</div>` : '')
+    + (Q.length ? `<details class="vinfq"><summary>Qué significa cada pregunta</summary><dl>${Q.map(([c, t]) => `<dt>${esc(t)}</dt><dd>${esc(VQ_EXP[c] || '')}</dd>`).join('')}</dl></details>` : '')
+    + (ll ? `<button type="button" class="vinfm" data-vmapa="${esc(id)}">🗺️ Ver en el mapa</button>` : '');
+}
+function valVolverQuita() { const b = $('validVolver'); if (b) b.hidden = true; }
+function valVerMapa(id) {
+  const v = valLee()[id]; if (!v || !isFinite(v.la)) return;
+  $('validD').hidden = true;   // se esconde sin borrar lo contestado
+  let b = $('validVolver');
+  if (!b) { b = document.createElement('button'); b.id = 'validVolver'; b.type = 'button'; b.textContent = '↩ Volver a «¿Fuiste?»';
+    b.onclick = () => { valVolverQuita(); $('validD').hidden = false; }; document.body.appendChild(b); }
+  b.hidden = false;
+  try { if ($('app').classList.contains('m-filtros')) ponModo('normal', false); } catch (e) {}
+  const c = [+v.la, +v.lo], p = valPunto(id, v);
+  if (p) { fichaDe(p); setTimeout(() => { map.invalidateSize(); map.setView([p.la, p.lo], Math.max(map.getZoom(), 14)); }, 120); return; }
+  const marca = () => { FICHA_LL = c; selMk.setLatLng(c); if (!map.hasLayer(selMk)) selMk.addTo(map); setTimeout(() => { map.invalidateSize(); map.setView(c, 16); }, 120); };
+  const osm = /^[nwr]\d+$/.test(id) ? id : '';
+  Promise.resolve(/^P/.test(v.k) ? false : abreLL(c, 'x', osm)).then(ok => ok || abreLL(c, '', osm)).then(ok => { if (!ok) marca(); }).catch(marca);
+}
 function valEnvia() {
   const V = valLee(), items = [];
   $('validL').querySelectorAll('.vit').forEach(el => {
@@ -3015,6 +3122,9 @@ if ($('validD')) {
   // (lo no enviado se puede volver a preguntar otro día). Antes (v2.39) cerrar también enviaba lo contestado.
   $('validOk').onclick = valEnvia; $('validX').onclick = valCierra; $('validNo').onclick = valCierra;
   $('validL').addEventListener('click', vqClick);   // v2.39: burbuja de preguntas
+  $('validL').addEventListener('click', e => {   // v3.33: «ⓘ Más información» y «Ver en el mapa»
+    const i = e.target.closest && e.target.closest('[data-vinf]'); if (i) { const c = i.nextElementSibling; c.hidden = !c.hidden; i.setAttribute('aria-expanded', String(!c.hidden)); return; }
+    const m = e.target.closest && e.target.closest('[data-vmapa]'); if (m) valVerMapa(m.dataset.vmapa); });
   $('validD').addEventListener('click', e => { if (e.target === $('validD')) valCierra(); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !$('validD').hidden) valCierra(); });
   setTimeout(valManda, 5000);
