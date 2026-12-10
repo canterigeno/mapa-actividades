@@ -1,6 +1,6 @@
 {
  "zona": "Cataluña y Andorra",
- "generado": "2026-12-10 14:28",
+ "generado": "2026-12-10 14:46",
  "nota": "Propuestas del escalador local cat para el integrador. Solo datos factuales en palabras propias (roca, estilo, nº de vías aproximado, grados, altura) y ENLACES; no se copia ninguna reseña, croquis ni imagen. Formatos como en escalada.json: estilos con las letras de la web (d deportiva, c clásica, b bloque, l varios largos, w psicobloc, t top-rope, x mixta, h hielo); roca en inglés como OSM (limestone, conglomerate, granite…); orient con puntos cardinales (N, S, E, O, NE…; «todas» si la fuente dice todas). «origen» = portal oficial del que salió el punto (se conserva solo como origen). Un campo que no está es que no hay fuente fiable para él.",
  "items": [
   {
@@ -3984,6 +3984,306 @@
    ],
    "confianza": "media",
    "nota": "theCrag solo registra unos pocos bloques (9–12, 5A–6B); los blogs que ya enlaza la fila son la fuente local. «Can Burguera» y «Can Bruguera» parecen el mismo sitio: revisar si se unen."
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC097",
+    "nombre": "Ráfales",
+    "lat": 40.833102,
+    "lon": -0.004795
+   },
+   "campos": {
+    "zona": "Teruel (Aragón)"
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/"
+   ],
+   "confianza": "alta",
+   "nota": "Solo corrige la zona: es un punto del Observatorio de la Montaña de Aragón en un municipio aragonés y la fila dice «Tarragona/Lleida (Cataluña)». Los datos de escalador de esta fila los da propuestas/escalada-arn.json."
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC098",
+    "nombre": "Beceite",
+    "lat": 40.831567,
+    "lon": 0.18052
+   },
+   "campos": {
+    "zona": "Teruel (Aragón)"
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/"
+   ],
+   "confianza": "alta",
+   "nota": "Solo corrige la zona: es un punto del Observatorio de la Montaña de Aragón en un municipio aragonés y la fila dice «Tarragona/Lleida (Cataluña)». Los datos de escalador de esta fila los da propuestas/escalada-arn.json."
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC099",
+    "nombre": "Monroyo",
+    "lat": 40.787528,
+    "lon": -0.032179
+   },
+   "campos": {
+    "zona": "Teruel (Aragón)"
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/"
+   ],
+   "confianza": "alta",
+   "nota": "Solo corrige la zona: es un punto del Observatorio de la Montaña de Aragón en un municipio aragonés y la fila dice «Tarragona/Lleida (Cataluña)». Los datos de escalador de esta fila los da propuestas/escalada-arn.json."
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC100",
+    "nombre": "Torre de Arcas",
+    "lat": 40.740682,
+    "lon": -0.050373
+   },
+   "campos": {
+    "zona": "Teruel (Aragón)"
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/"
+   ],
+   "confianza": "alta",
+   "nota": "Solo corrige la zona: es un punto del Observatorio de la Montaña de Aragón en un municipio aragonés y la fila dice «Tarragona/Lleida (Cataluña)». Los datos de escalador de esta fila los da propuestas/escalada-arn.json."
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC076",
+    "nombre": "Alcañiz",
+    "lat": 41.069002,
+    "lon": -0.083311
+   },
+   "campos": {
+    "zona": "Teruel (Aragón)"
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/"
+   ],
+   "confianza": "alta",
+   "nota": "Solo corrige la zona: es un punto del Observatorio de la Montaña de Aragón en un municipio aragonés y la fila dice «Tarragona/Lleida (Cataluña)». Los datos de escalador de esta fila los da propuestas/escalada-arn.json."
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC102",
+    "nombre": "Els Mollons",
+    "lat": 40.726187,
+    "lon": 0.044068
+   },
+   "campos": {
+    "zona": "Teruel (Aragón)"
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/"
+   ],
+   "confianza": "media",
+   "nota": "Solo corrige la zona: es un punto del Observatorio de la Montaña de Aragón en un municipio aragonés y la fila dice «Tarragona/Lleida (Cataluña)». Los datos de escalador de esta fila los da propuestas/escalada-arn.json. Els Mollons: por la posición, probablemente Peñarroya de Tastavins."
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC055",
+    "nombre": "Baldellou",
+    "lat": 41.938408,
+    "lon": 0.534138
+   },
+   "campos": {
+    "zona": "Huesca (Aragón)"
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/"
+   ],
+   "confianza": "alta",
+   "nota": "Solo corrige la zona: es un punto del Observatorio de la Montaña de Aragón en un municipio aragonés y la fila dice «Tarragona/Lleida (Cataluña)». Los datos de escalador de esta fila los da propuestas/escalada-arn.json."
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-141",
+    "nombre": "Rocamaura",
+    "lat": 42.053212,
+    "lon": 3.134365
+   },
+   "campos": {
+    "nombre": "Rocamaura",
+    "zona": "L'Estartit – Montgrí (Torroella de Montgrí, Baix Empordà)",
+    "estilos": "d",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/area/349484397",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/area/349484397"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/area/348273147",
+    "https://www.thecrag.com/es/escalar/spain/area/349484397"
+   ],
+   "confianza": "alta",
+   "nota": "Rocamaura es uno de los sectores (24 vías) de L'Estartit – Montgrí: 212 vías en total, sobre todo deportivas, 3a–8a+, caliza; aparcamiento escaso en el carrer Atlàntic (theCrag)."
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-142",
+    "nombre": "Ullá",
+    "lat": 42.058661,
+    "lon": 3.118229
+   },
+   "campos": {
+    "zona": "Montgrí (Ullà / Torroella de Montgrí, Baix Empordà)",
+    "estilos": "d",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/area/348273147",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/area/348273147"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/area/348273147"
+   ],
+   "confianza": "media",
+   "nota": "Punto «Ullà» del macizo del Montgrí; en theCrag la escalada del macizo está en L'Estartit – Montgrí (sectores Montplà, Cau del Duc, La Trona, Can Saliner…). No se sabe qué sector es."
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-139",
+    "nombre": "El Begis",
+    "lat": 41.866077,
+    "lon": 2.552776
+   },
+   "campos": {
+    "nombre": "Esqueis del Bàgis",
+    "zona": "Sant Miquel de Cladells (Santa Coloma de Farners, la Selva)",
+    "estilos": "dc",
+    "roca": "granite",
+    "nv": 75,
+    "gmin": "4b+",
+    "gmax": "8b+",
+    "long_max": 41,
+    "acceso": "Menos de 5 min desde el final de ~1 km de pista con barrera (theCrag).",
+    "web": "https://www.thecrag.com/es/escalar/spain/barcelona-area/area/431776188",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/barcelona-area/area/431776188",
+    "regulacion": "Camino privado con barrera al inicio de la pista (theCrag): respetar el acceso."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/barcelona-area/area/431776188"
+   ],
+   "confianza": "media",
+   "nota": "«El Begis» del My Maps parece los Esqueis del Bàgis de theCrag (misma zona de la Selva); comprobar antes de cambiar el nombre."
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-122",
+    "nombre": "Santa Coloma de Farnes",
+    "lat": 41.855082,
+    "lon": 2.644014
+   },
+   "campos": {
+    "zona": "Santa Coloma de Farners (la Selva)",
+    "estilos": "b",
+    "roca": "granite",
+    "web": "https://www.thecrag.com/es/escalar/spain/barcelona-area/area/431776080",
+    "croquis": "http://www.santablocona.nuspla.net/ressenyes.htm"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/barcelona-area/area/431776080",
+    "http://www.santablocona.nuspla.net/ressenyes.htm"
+   ],
+   "confianza": "media",
+   "nota": "Zona de bloque «Santa Blocona» en theCrag (sectores Font del Ferro, Roca de l'Avi…); la ficha de theCrag no se pudo leer hoy, el granito es de la zona. Croquis: reseñas del blog local que ya enlaza la fila (no comprobado que siga en línea)."
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-123",
+    "nombre": "Cubells",
+    "lat": 41.859845,
+    "lon": 0.953751
+   },
+   "campos": {
+    "zona": "Serra de Mània (Cubells, Noguera)",
+    "web": "https://www.thecrag.com/es/escalar/spain/serra-de-mania",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/serra-de-mania"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/serra-de-mania"
+   ],
+   "confianza": "media",
+   "nota": "En el My Maps de bloque; theCrag tiene en Cubells la escuela deportiva de la Serra de Mània (74 vías, 4b+–8a+). Puede ser bloque aparte: solo enlace."
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch1-34",
+    "nombre": "Orlu",
+    "lat": 42.700604,
+    "lon": 1.892395
+   },
+   "campos": {
+    "zona": "Orlu (Ariège, Francia)"
+   },
+   "fuentes": [
+    "https://www.openstreetmap.org/#map=13/42.700604/1.892395"
+   ],
+   "confianza": "alta",
+   "nota": "Solo corrige la zona: el punto está en Francia y la fila dice «Girona (Cataluña)»."
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch1-115",
+    "nombre": "Aulus",
+    "lat": 42.775243,
+    "lon": 1.332092
+   },
+   "campos": {
+    "zona": "Aulus-les-Bains (Ariège, Francia)"
+   },
+   "fuentes": [
+    "https://www.openstreetmap.org/#map=13/42.775243/1.332092"
+   ],
+   "confianza": "alta",
+   "nota": "Solo corrige la zona: el punto está en Francia y la fila dice «Andorra (Andorra)»."
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch1-128",
+    "nombre": "Roquefort-de-sault",
+    "lat": 42.737683,
+    "lon": 2.200356
+   },
+   "campos": {
+    "zona": "Roquefort-de-Sault (Aude, Francia)"
+   },
+   "fuentes": [
+    "https://www.openstreetmap.org/#map=13/42.737683/2.200356"
+   ],
+   "confianza": "alta",
+   "nota": "Solo corrige la zona: el punto está en Francia y la fila dice «Girona (Cataluña)»."
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch1-307",
+    "nombre": "La llagonne",
+    "lat": 42.536892,
+    "lon": 2.114868
+   },
+   "campos": {
+    "zona": "La Llagonne (Pyrénées-Orientales, Francia)"
+   },
+   "fuentes": [
+    "https://www.openstreetmap.org/#map=13/42.536892/2.114868"
+   ],
+   "confianza": "alta",
+   "nota": "Solo corrige la zona: el punto está en Francia y la fila dice «Girona (Cataluña)»."
   },
   {
    "ref": {
