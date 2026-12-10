@@ -1,6 +1,6 @@
 {
  "zona": "Aragón, Navarra, País Vasco y La Rioja",
- "generado": "2026-12-10 13:12",
+ "generado": "2026-12-10 13:13",
  "nota": "Propuestas del escalador local arn (CanterMaps jueves). Solo datos factuales con palabras propias + enlaces; nada copiado (ni reseñas ni croquis). Campos null = sin dato verificado (no cambiar lo que haya). «origen» = enlace del portal oficial que dio el punto (no usar como enlace principal). Fichero «cc-by-sa/escuelas-camptocamp.json» = filas de Camptocamp que la web ya muestra (ids c…).",
  "items": [
   {
@@ -8524,5 +8524,362 @@
    "confianza": "media"
   }
  ],
- "faltan": []
+ "faltan": [
+  {
+   "nombre": "Castillonroi",
+   "municipio": "Castillonroig (Huesca)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/803322864",
+   "vias_thecrag": 125
+  },
+  {
+   "nombre": "Gabasa",
+   "municipio": "Peralta de Calasanz (Huesca)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/8769660138",
+   "vias_thecrag": 50
+  },
+  {
+   "nombre": "Cresta Vilet",
+   "municipio": "Huesca",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/12463638264",
+   "vias_thecrag": 22
+  },
+  {
+   "nombre": "Pico del Águila",
+   "municipio": "Arguis (Huesca)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/4612293459",
+   "vias_thecrag": 25
+  },
+  {
+   "nombre": "Nueno",
+   "municipio": "Nueno (Huesca)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/4728390738",
+   "vias_thecrag": 31
+  },
+  {
+   "nombre": "Salvatierra",
+   "municipio": "Salvatierra de Esca (Zaragoza)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/1714023813",
+   "vias_thecrag": 20
+  },
+  {
+   "nombre": "El Escondite",
+   "municipio": "Ribagorza (Huesca)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/5593100007",
+   "vias_thecrag": 74
+  },
+  {
+   "nombre": "Montfalcó / Sector Rainer",
+   "municipio": "Ribagorza (Huesca)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/13410098493",
+   "vias_thecrag": 24
+  },
+  {
+   "nombre": "Sopeira / Escales",
+   "municipio": "Sopeira (Huesca)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/escales",
+   "vias_thecrag": 78
+  },
+  {
+   "nombre": "Viaducto",
+   "municipio": "Ribagorza (Huesca)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/5079347598",
+   "vias_thecrag": 23
+  },
+  {
+   "nombre": "Jurassic Wall",
+   "municipio": "Ribagorza (Huesca)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/5236491024",
+   "vias_thecrag": 41
+  },
+  {
+   "nombre": "Baserca",
+   "municipio": "Montanuy (Huesca)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/7859820204",
+   "vias_thecrag": 25
+  },
+  {
+   "nombre": "Alto Valle de Isábena (Alins)",
+   "municipio": "Isábena (Huesca)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/valle-de-isabena/alins",
+   "vias_thecrag": 112
+  },
+  {
+   "nombre": "Yeba",
+   "municipio": "Fiscal (Huesca)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/12354677010",
+   "vias_thecrag": 20
+  },
+  {
+   "nombre": "Túnel de Bielsa, boca sur",
+   "municipio": "Bielsa (Huesca)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/7319153223",
+   "vias_thecrag": 14
+  },
+  {
+   "nombre": "La Espluga / Rincón de Cecilia",
+   "municipio": "Sobrarbe (Huesca)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/6339846576",
+   "vias_thecrag": 36
+  },
+  {
+   "nombre": "Rincón de Sin",
+   "municipio": "Tella-Sin (Huesca)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/12355441236",
+   "vias_thecrag": 128
+  },
+  {
+   "nombre": "Super Devotas",
+   "municipio": "Sobrarbe (Huesca)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/1839321249",
+   "vias_thecrag": 15
+  },
+  {
+   "nombre": "Bal de Chistau",
+   "municipio": "Plan/Gistaín (Huesca)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/7313009766",
+   "vias_thecrag": 47
+  },
+  {
+   "nombre": "Raya de Lubierre",
+   "municipio": "Jacetania (Huesca)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/10410256539",
+   "vias_thecrag": 11
+  },
+  {
+   "nombre": "Caravacas",
+   "municipio": "Zaragoza",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/aragon/area/5544234627",
+   "vias_thecrag": 138
+  },
+  {
+   "nombre": "El Peñueco",
+   "municipio": "Zaragoza",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/aragon/area/6426547026",
+   "vias_thecrag": 18
+  },
+  {
+   "nombre": "Parque de las Delicias",
+   "municipio": "Zaragoza (ciudad)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/aragon/area/4025044797",
+   "vias_thecrag": 21
+  },
+  {
+   "nombre": "Prao de la Caridad",
+   "municipio": "Orihuela del Tremedal (Teruel)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/aragon/area/5222791662",
+   "vias_thecrag": 18
+  },
+  {
+   "nombre": "Aritxulegi",
+   "municipio": "Oiartzun (Gipuzkoa)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/5172569403",
+   "vias_thecrag": 102
+  },
+  {
+   "nombre": "Untzillaitz Sur",
+   "municipio": "Aramaio/Abadiño",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/5402929521",
+   "vias_thecrag": 355,
+   "regulacion": "Bizkaia (zona 41): Untzillatx S permitido; Untzillatx W-Fraileburu prohibido 1/2–15/9. https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
+  },
+  {
+   "nombre": "Sierra de Cantabria",
+   "municipio": "Álava/La Rioja",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/9507843798",
+   "vias_thecrag": 304
+  },
+  {
+   "nombre": "Jentilbaratza",
+   "municipio": "Ataun (Gipuzkoa)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/gentilbarzarta",
+   "vias_thecrag": 128
+  },
+  {
+   "nombre": "Trucios / Turtzioz",
+   "municipio": "Turtzioz (Bizkaia)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/7023330879",
+   "vias_thecrag": 126,
+   "regulacion": "Bizkaia (zona 39): Basinagre y Peñalba Arroila/Barranco prohibidos todo el año; Peña del Sol permitida. https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
+  },
+  {
+   "nombre": "Lizarrusti",
+   "municipio": "Ataun (Gipuzkoa)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/9483941457",
+   "vias_thecrag": 100
+  },
+  {
+   "nombre": "Apellániz / Los Piñones",
+   "municipio": "Arraia-Maeztu (Álava)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/apellaniz",
+   "vias_thecrag": 90,
+   "regulacion": "Parque Natural de Izki (Decreto 200/2000): la escalada solo se permite en los cortados sobre Apellániz. https://montanaregulada.org/area/apellaniz"
+  },
+  {
+   "nombre": "El Convento",
+   "municipio": "Santa Cruz de Campezo (Álava)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/el-convento",
+   "vias_thecrag": 57,
+   "regulacion": "Prohibido escalar del 1/3 al 15/8 en la escuela de El Convento. https://montanaregulada.org/area/el-convento-de-pierola"
+  },
+  {
+   "nombre": "Txindoki",
+   "municipio": "Abaltzisketa/Amezketa (Gipuzkoa)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/6432465450",
+   "vias_thecrag": 54
+  },
+  {
+   "nombre": "Mugarra",
+   "municipio": "Mañaria (Bizkaia)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/mugarra",
+   "vias_thecrag": 51,
+   "regulacion": "Bizkaia (zona 29): Pared principal prohibida todo el año; Extraplomo y cara N prohibido 1/1–31/8; Koabe 1/1–15/9; Extraplomo inferior y Cantera de mármol permitidos. https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
+  },
+  {
+   "nombre": "Ametzorbe",
+   "municipio": "Bizkaia",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/7998018255",
+   "vias_thecrag": 47,
+   "regulacion": "Bizkaia (zona 1): permitida. https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
+  },
+  {
+   "nombre": "Bitorikako Kantera / Balcón de Maritxu",
+   "municipio": "Gipuzkoa",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8168566725",
+   "vias_thecrag": 46
+  },
+  {
+   "nombre": "Lamindano / Illunbe",
+   "municipio": "Dima (Bizkaia)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/lamindano",
+   "vias_thecrag": 44
+  },
+  {
+   "nombre": "Amasola Leitzaran",
+   "municipio": "Andoain (Gipuzkoa)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/2957867187",
+   "vias_thecrag": 43
+  },
+  {
+   "nombre": "Atxuri",
+   "municipio": "Bizkaia",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8988187323",
+   "vias_thecrag": 43
+  },
+  {
+   "nombre": "Azpeitiko kantera",
+   "municipio": "Azpeitia (Gipuzkoa)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8057282325",
+   "vias_thecrag": 42
+  },
+  {
+   "nombre": "Sobrón",
+   "municipio": "Valdegovía (Álava)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/1713274737",
+   "vias_thecrag": 40
+  },
+  {
+   "nombre": "Haitzartea",
+   "municipio": "Gipuzkoa",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/9593344650",
+   "vias_thecrag": 39
+  },
+  {
+   "nombre": "Puntas",
+   "municipio": "Gipuzkoa",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/5586437064",
+   "vias_thecrag": 33
+  },
+  {
+   "nombre": "San Marcos / Atxipi",
+   "municipio": "Gipuzkoa",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/6004733394",
+   "vias_thecrag": 32
+  },
+  {
+   "nombre": "Bedartzandi",
+   "municipio": "Aulesti (Bizkaia)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/12424567245",
+   "vias_thecrag": 31
+  },
+  {
+   "nombre": "Alkiza",
+   "municipio": "Alkiza (Gipuzkoa)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/6578904945",
+   "vias_thecrag": 29,
+   "regulacion": "Gipuzkoa (Diputación y Federación Guipuzcoana): Endaitzburu prohibido todo el año; Hargorri prohibido 1/4–30/9; Belako haitza sin restricciones. https://montanaregulada.org/area/alkiza"
+  },
+  {
+   "nombre": "Txoritokieta",
+   "municipio": "Errenteria/Astigarraga (Gipuzkoa)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/9745528197",
+   "vias_thecrag": 28
+  },
+  {
+   "nombre": "Aguake",
+   "municipio": "Álava",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/aguake",
+   "vias_thecrag": 25
+  },
+  {
+   "nombre": "Besaide",
+   "municipio": "Arrasate (Gipuzkoa)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/6270651066",
+   "vias_thecrag": 23
+  },
+  {
+   "nombre": "Pikoketa",
+   "municipio": "Oiartzun (Gipuzkoa)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/2547022515",
+   "vias_thecrag": 23
+  },
+  {
+   "nombre": "Sastarraingo harrobia",
+   "municipio": "Gipuzkoa",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/9901061778",
+   "vias_thecrag": 22,
+   "regulacion": "Prohibido escalar de marzo a agosto por nidificación. https://montanaregulada.org/area/sastarrain-sastarrainen"
+  },
+  {
+   "nombre": "Ausa Gaztelu",
+   "municipio": "Gipuzkoa",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8404929150",
+   "vias_thecrag": 21
+  },
+  {
+   "nombre": "Clavijo",
+   "municipio": "Clavijo (La Rioja)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/clavijo",
+   "vias_thecrag": 135
+  },
+  {
+   "nombre": "Arnedillo",
+   "municipio": "Arnedillo (La Rioja)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/arnedillo",
+   "vias_thecrag": 112
+  },
+  {
+   "nombre": "Anguiano",
+   "municipio": "Anguiano (La Rioja)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/area/1849949205",
+   "vias_thecrag": 85
+  },
+  {
+   "nombre": "Nalda",
+   "municipio": "Nalda (La Rioja)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/area/1850140845",
+   "vias_thecrag": 80
+  },
+  {
+   "nombre": "Nieva de Cameros",
+   "municipio": "Nieva de Cameros (La Rioja)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/nieva-de-cameros",
+   "vias_thecrag": 21
+  },
+  {
+   "nombre": "Autol",
+   "municipio": "Autol (La Rioja)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/autol",
+   "vias_thecrag": 17
+  }
+ ]
 }
