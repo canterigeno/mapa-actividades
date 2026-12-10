@@ -1,3 +1,4 @@
+// CanterMaps v3.56 (2026-12-11 00:40, chat CanterMaps estado barrancos; encargo de Rafael 2026-12-10 23:25 y 23:28): ESTADO DE LAS FUENTES en la ficha del barranco, junto al «Último estado reportado» — observaciones de caudal con fecha de Descente-Canyon (estado-barrancos.json; > 2 años = antiguo) y «Caudal orientativo» de la estación de aforo del mismo río (caudal/, CEDEX ROEA) con gráficas por meses y por años; avisos oficiales (AEMET, Météo-France, ACA). Código en estado-barrancos.js.
 // CanterMaps v3.55 (2026-12-11 00:08, chat CanterMaps aludes y meteo; encargo de Rafael 2026-12-10 23:17): «❄️ Aludes y meteo en esta zona» en las fichas de invierno (esquí de travesía, raquetas, alpinismo, crestas, hielo y esquí nórdico) con las fuentes de SU zona ordenadas por fiabilidad (AEMET como una fuente más) y el NIVEL DE PELIGRO DEL DÍA (1–5, datos abiertos de EAWS) donde se publica; sección «❄️ Aludes y meteo de montaña» por zonas (botón del panel, #aludes-meteo) — aludes-meteo.js + aludes-zonas.json (microrregiones EAWS)
 // CanterMaps v3.54 (2026-12-10 23:53, chat CanterMaps avisos de material; encargo de Rafael 2026-12-10 23:14): sección «⚠️ Avisos de material» — avisos de seguridad y retiradas de material de montaña (solo fuentes oficiales) con buscador «Comprueba tu material», navegación por tipo y marca y los de los últimos 6 meses destacados (botón en el panel y línea en la bienvenida). Código en avisos-material.js; datos en avisos-material.json; propuestas en propuestas/avisos-material-nuevos.json.
 // CanterMaps v3.53 (2026-12-10 23:50, chat CanterMaps bienvenida y guías; Rafael 23:12): BIENVENIDA con el texto «¿Qué es CanterMaps?» y GUÍAS EN PAPEL — sección «📚 Guías en papel» en la ficha (título, autores, editorial, año y «dónde conseguirla») con guias-papel.json (cada guía con los ids de filas que cubre; cruces dudosos en propuestas/guias-papel-propuestas.json).
@@ -846,8 +847,8 @@ function abreFicha(html, ll, p) {   // E-056 v1.93: botón del buzón al final d
   const cuerpo = $('fichaC0');
   cuerpo.innerHTML = avisoFuente(html, p);
   cuerpo.append(fuente.content);
-  cuerpo.insertAdjacentHTML('beforeend', (p && ATF[p.t] ? atFicha(p, p.t) : '') + '<div id="guiasF"></div>' + notaHtml(ll, p, html) + '<p class="fbuz"><button type="button" id="fichaBuz">✉ Sugerir / informar de un error</button></p>'); $('ficha').hidden = false; $('ficha').scrollTop = 0;
-  guiasFicha(gk); FICHA_LL = ll; if (p !== FICHA) pkSel.remove(); FICHA = p; FICHA_X = null;   // p: la actividad (también al abrir uno de sus parkings) o null (agua/servicios)
+  cuerpo.insertAdjacentHTML('beforeend', (p && ATF[p.t] ? atFicha(p, p.t) : '') + (p && p.t === 'b' ? '<div id="estbF"></div>' : '') + '<div id="guiasF"></div>' + notaHtml(ll, p, html) + '<p class="fbuz"><button type="button" id="fichaBuz">✉ Sugerir / informar de un error</button></p>'); $('ficha').hidden = false; $('ficha').scrollTop = 0;
+  guiasFicha(gk); try { if (p && p.t === 'b' && window.CM_ESTB) window.CM_ESTB(p); } catch (e) {} /* v3.56: estado de las fuentes y caudal orientativo (estado-barrancos.js) */ FICHA_LL = ll; if (p !== FICHA) pkSel.remove(); FICHA = p; FICHA_X = null;   // p: la actividad (también al abrir uno de sus parkings) o null (agua/servicios)
   selMk.setLatLng(ll); if (!map.hasLayer(selMk)) selMk.addTo(map);
   pintaParkings(VIS);
 }
@@ -2292,7 +2293,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.55';
+const APP_V = 'v3.56';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);

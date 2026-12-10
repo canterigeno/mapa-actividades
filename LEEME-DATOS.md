@@ -48,3 +48,9 @@ Si un parking no es un punto que la fuente marque para ESE barranco (por ejemplo
 
 - `avisos-material.json`: avisos de seguridad y retiradas de material de montaña. SOLO fuentes oficiales (fabricante, Safety Gate, CPSC, organismos oficiales, UIAA); resumen con palabras propias + enlace; si un dato no está claro en la fuente, se deja vacío. `estado: "cerrado"` solo si la marca lo da por terminado. Lo pinta `avisos-material.js` (sección «⚠️ Avisos de material», `#avisos-material`).
 - `propuestas/avisos-material-nuevos.json`: «pendientes» (indicios sin fuente oficial leída) y «nuevos» (enlaces que encuentra cada lunes `herramientas/avisos_material.py` con el workflow «Avisos de material», que abre un issue si hay nuevos). Nada se publica solo: se lee el comunicado y se pasa a mano a `avisos-material.json` (subiendo la fecha `actualizado`); lo descartado va a «descartados» para que no vuelva a salir.
+
+## Estado de las fuentes y caudal orientativo de los barrancos (desde v3.56, 2026-12-11 00:40, chat CanterMaps estado barrancos)
+
+- `estado-barrancos.json`: observaciones de caudal de Descente-Canyon con fecha (`b.<id>.o = [fecha, nivel 1-6, 0 si no hizo el descenso]`, las 3 últimas). Solo el dato y el enlace, sin textos. Se sacó de sus páginas `canyon-debit/<n>/observations.html` (su robots.txt lo permite). En la ficha, lo que tiene más de 2 años sale como «antiguo».
+- `caudal/indice.json` + `caudal/e-<código>.json`: estación de aforo del MISMO río (≤ 15 km) y su histórico mensual y anual (CEDEX, Anuario de Aforos, ROEA). Solo como referencia: la ficha lo rotula «Caudal orientativo … puede no reflejar el barranco».
+- Lo pinta `estado-barrancos.js` (`#estbF`, junto al «Último estado reportado»); se descarga al abrir la ficha de un barranco.
