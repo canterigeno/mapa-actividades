@@ -1,3 +1,4 @@
+// CanterMaps v3.43 (2026-12-10 13:50, Rafael 13:31): FILTROS DE ESCALADA en el panel «🧗 Escalada»: tipo de escalada, grado desde/hasta, nº de vías mínimo, roca, orientación (sol/sombra), vía más larga / varios largos, regulación (ocultar prohibidas o con fechas / solo reguladas) y «solo con croquis»; valen para OSM, otras fuentes y Camptocamp; «Incluir las que no tienen el dato» marcada por defecto.
 // CanterMaps v3.42 (2026-12-10 13:35, coordinador): los grados que solo vienen de 27crags se marcan aproximados («≈ 6a a 7b+ (aproximados, 27crags)»); antes de crear una zona nueva se buscan duplicados también en las escuelas de Camptocamp.
 // CanterMaps v3.41 (2026-12-10 13:40, decisión de Rafael 13:16): las zonas de escalada que faltaban entran con la posición de theCrag o 27crags (u otra fuente), y la ficha lo dice en «Origen del punto: posición: theCrag/27crags» con su enlace.
 // CanterMaps v3.40 (2026-12-10 13:20, Rafael 13:04): AVISO DE REGULACIÓN DE ESCALADA visible en ficha, marcador (insignia ⛔/⚠) y lista: prohibido todo el año = rojo; por fechas = naranja con las fechas; resoluciones de zona (p. ej. BOJA) = aviso neutro; enlaces a la fuente oficial. Lo que no es escalar (acceso, acampada, equipar) no pone rojo. Datos de escalador también en las escuelas de Camptocamp; roca en castellano.
@@ -1244,6 +1245,41 @@ function zExtra(y, d) {   // filas y bloques comunes
   return {R: [d.ne && fold(d.ne) !== fold(y.n || '') ? ['Nombre entre escaladores', d.ne] : null, d.ap ? ['Aproximación', d.ap] : null], pk}; }
 const zOri = ls => { ls = ls.filter(l => l && /^https?:\/\//i.test(l[0]));   // v3.41: «posición: theCrag» va la primera
  return ls.length ? `<p class="zor"><small>Origen del punto: ${ls.map(l => `<a href="${esc(l[0])}" target="_blank" rel="noopener">${esc(l[1] || l[0].replace(/^https?:\/\/(www\.)?/i, '').split('/')[0])}</a>`).join(' · ')}</small></p>` : ''; };
+// v3.43 (Rafael 13:31): FILTROS DE ESCALADA — tipo, grado, nº de vías, roca, orientación, vía más larga / varios largos, regulación y croquis.
+// Valen para escalada.json (OSM), otras-fuentes-escalada.json y las escuelas de Camptocamp. Sin el dato: la zona sale salvo que se desmarque «Incluir…».
+const ZGR = ['3', '4', '5', '5+', '6a', '6a+', '6b', '6b+', '6c', '6c+', '7a', '7a+', '7b', '7b+', '7c', '7c+', '8a', '8a+', '8b', '8b+', '8c', '8c+', '9a', '9a+', '9b', '9b+', '9c'];
+const ZROM = {I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7};
+function zGn(g, alto) {   // grado → número comparable (6a = 60, 6a+ = 61, 6b = 63…); romanos UIAA aproximados; null si no se entiende
+  g = String(g || '').trim(); if (!g) return null;
+  const ps = g.split(/[\/\s–-]+/).filter(Boolean), p = alto ? ps[ps.length - 1] : ps[0];
+  let m = /^([3-9])([abc])?(\+)?/i.exec(p);
+  if (m) return +m[1] * 10 + (m[2] ? 'abc'.indexOf(m[2].toLowerCase()) * 3 : 0) + (m[3] ? 1 : 0);
+  m = /^(VII|VI|V|IV|III|II|I)(\+)?/.exec(p); if (m) { const n = ZROM[m[1]]; return n >= 6 ? 60 + (n - 6) * 6 : n * 10 + (m[2] ? 1 : 0); }
+  return null; }
+const ZORI = {N: 'N', NE: 'NE', E: 'E', SE: 'SE', S: 'S', SO: 'SO', SW: 'SO', O: 'O', W: 'O', NO: 'NO', NW: 'NO', NORTE: 'N', SUR: 'S', ESTE: 'E', OESTE: 'O'};
+function zOris(t) { t = String(t || '').toUpperCase(); if (!t) return null; if (/TODAS|ALL|VARIAS/.test(t)) return new Set(Object.values(ZORI));
+  const s = new Set(); t.split(/[^A-ZÑ]+/).forEach(w => { if (ZORI[w]) s.add(ZORI[w]); }); return s.size ? s : null; }
+function zFil() {
+  if (!$('zInc')) return null;
+  const es = vals('zes'), or = vals('zor'), d = $('zgD').value, h = $('zgH').value, nv = num($('zNv').value), lm = num($('zLm').value);
+  let gd = d ? zGn(d) : null, gh = h ? zGn(h, 1) : null; const mal = gd != null && gh != null && gd > gh; if ($('zfAviso')) $('zfAviso').hidden = !mal; if (mal) gd = gh = null;
+  const f = {es, or, gd, gh, nv: nv > 0 ? nv : null, lm: lm > 0 ? lm : null, vl: $('zVl').checked, ro: $('zRoca').value, rg: $('zReg').value, cq: $('zCq').checked, inc: $('zInc').checked};
+  return es.size || or.size || gd != null || gh != null || f.nv || f.lm || f.vl || f.ro || f.rg || f.cq ? f : null; }
+const zFsig = f => f ? [[...f.es], [...f.or], f.gd, f.gh, f.nv, f.lm, f.vl, f.ro, f.rg, f.cq, f.inc].join(',') : '';
+function zPasa(y, f) {
+  const sin = f.inc, ok = (hay, cond) => hay ? cond : sin;
+  if (f.es.size && !ok(y.es, [...String(y.es || '')].some(c => f.es.has(c)))) return false;
+  if (f.vl && !ok(y.es || y.lm, String(y.es || '').includes('l') || parseFloat(y.lm) >= 60)) return false;
+  if (f.gd != null || f.gh != null) { const a = zGn(y.gmin), b = zGn(y.gmax, 1) ?? a, a2 = a ?? b;
+    if (!ok(a2 != null, (f.gh == null || a2 <= f.gh) && (f.gd == null || b >= f.gd))) return false; }
+  if (f.nv && !ok(y.nv > 0, y.nv >= f.nv)) return false;
+  if (f.lm && !ok(parseFloat(y.lm) > 0, parseFloat(y.lm) >= f.lm)) return false;
+  if (f.ro) { const r = zRo(y.ro).toLowerCase(), re = f.ro === 'volcánica' ? /volc|basalt|toba|fonol|traqu|andes|riol/ : f.ro === 'gneis' ? /gneis|esquist|pizarr|metam/ : new RegExp(f.ro.slice(0, 5));
+    if (!ok(r, re.test(r))) return false; }
+  if (f.or.size) { const o = zOris(y.ori); if (!ok(o, [...o || []].some(x => f.or.has(x)))) return false; }
+  if (f.rg) { const k = zRegK(zDat(y).reg); if (f.rg === 'sin' ? k === 'r' || k === 'n' : !k) return false; }
+  if (f.cq && !zDat(y).cq) return false;
+  return true; }
 function c2Html(y) {
   if (!y.c2) return '';
   return `<div class="zc2"><b>🧗 Camptocamp (segunda fuente)</b>${y.c2.map(e => { const g = e[3] && e[4] ? (e[3] === e[4] ? e[3] : e[3] + ' a ' + e[4]) : (e[4] || e[3] || ''), u = 'https://www.camptocamp.org/waypoints/' + e[0];
@@ -1304,7 +1340,7 @@ function rlCerca(y) { if (!RLV) return false; const a = Math.floor(y.la * 100), 
 function aplicarY(CC, PR, q, R, cerca, nRL) {
   rlRejilla();
   NF_YB = [];   // v2.42: barrancos de Europa que pasan (para la lista del rápel)
-  const YS = vals('cy'), YG = vals('ym'), sinDup = $('ydup') && $('ydup').checked, onM = [], onR = [], onB = [], onZ = [], zSin = !!($('escSin') && $('escSin').checked);
+  const YS = vals('cy'), YG = vals('ym'), sinDup = $('ydup') && $('ydup').checked, onM = [], onR = [], onB = [], onZ = [], zSin = !!($('escSin') && $('escSin').checked); const ZF = zFil();   // v3.43
   // E-114b: barrancos de Europa de OpenCanyon con «Fuera de España» + tipo Barrancos y los mismos filtros de barrancos
   const OCB = !!(vals('t').has('b')), LVs = vals('lv'), inc = $('incSin').checked, sinComb = $('sinComb').checked || $('conComb').checked;
   const bf = ['vmax', 'amax', 'ret', 'apx', 'dsc'].map(k => num($(k).value)), okMax = (v, m) => m == null || (v == null ? inc : v <= m), okRet = (v, m) => m == null || (v == null ? inc : m === 0 ? v === 0 : v < m);
@@ -1316,6 +1352,7 @@ function aplicarY(CC, PR, q, R, cerca, nRL) {
     if ((y.y === 'm' || y.y === 'n') && ![...y.gg].some(g => g !== 'a' && YG.has(g)) && !alpPasa(y)) return;   // v3.10: alpinismo / crestas / hielo por separado
     if (y.y === 'r' && sinDup && (y.eu ? y.dup : rlCerca(y))) return;   // v3.37: en España, repetido = hay un refugio VISIBLE de la tabla a < 150 m (así nunca se quedan los dos ni ninguno)
     if (y.y === 'z' && y.oc && !zSin) return;   // v1.84: zonas de escalada sin datos, ocultas por defecto
+    if (y.y === 'z' && ZF && !zPasa(y, ZF)) return;   // v3.43: filtros de escalada
     if (GS && !geoOk(y.g)) return;   // E-114 v1.79
     if (q && !(y.n + ' ' + y.pr + ' ' + y.cc + ' ' + (y.ma || '') + (y.y === 'm' || y.y === 'n' ? [...y.gg].map(g => ' ' + YTL[g]).join('') : y.y === 'z' ? ' escalada ' + (y.zn || '') + ' ' + (y.ne || '') : ' refugio libre')).toLowerCase().includes(q)) return;
     if (CEN) { const d = distKm(CEN.lat, CEN.lng, y.la, y.lo); if (R != null && d > R) return; cerca.push([d, -1e6 - j]); }
@@ -1323,7 +1360,7 @@ function aplicarY(CC, PR, q, R, cerca, nRL) {
     if (y.y === 'b') NF_YB.push(j);   // v2.42
     (y.y === 'm' || y.y === 'n' ? onM : y.y === 'b' ? onB : y.y === 'z' ? onZ : onR).push(YMK[j]);
   });
-  const sig = [[...YS], [...YG], sinDup, VIS ? VIS.length : 0, nRL || 0, [...vals('t')].join(''), [...vals('re')].join(''), geoSig(), q, CEN ? [CEN.lat, CEN.lng, R] : '', Y.length, OCB, [...LVs], bf, inc, sinComb, zSin, $('rdesde').value, $('rhasta').value, $('rSin').checked].join('|');   // v2.26 / v2.32 rango
+  const sig = [[...YS], [...YG], sinDup, VIS ? VIS.length : 0, nRL || 0, [...vals('t')].join(''), [...vals('re')].join(''), geoSig(), q, CEN ? [CEN.lat, CEN.lng, R] : '', Y.length, OCB, [...LVs], bf, inc, sinComb, zSin, zFsig(ZF), $('rdesde').value, $('rhasta').value, $('rSin').checked].join('|');   // v2.26 / v2.32 rango
   Y_N = onM.length + onR.length + onB.length + onZ.length;   // v2.47: para «Ver mapa (N puntos)»
   if (sig !== YSIG) { YSIG = sig; clM.clearLayers(); clM.addLayers(onM); clR.clearLayers(); clR.addLayers(onR); clB.clearLayers(); clB.addLayers(onB); clZ.clearLayers(); clZ.addLayers(onZ); }
   const t = (YS.has('m') ? (Y.some(y => y.y === 'm') ? ` · ⛰ ${onM.length.toLocaleString('es-ES')} de montaña` : ' · cargando montaña…') : '') +
@@ -2106,7 +2143,8 @@ function busca(qr, lim = 12) {
     let s = 0; for (const t of nom) { const v = puntoPal(t, n.split(' ')); if (!v) return; s += v; } out.push({s: s - 1, k: 'x', j}); });
   const YS = vals('cy');   // E-101: montaña y refugios libres, solo si su capa está encendida
   const OCB = euOn() && vals('t').has('b');   // E-114b
-  if ((YS.size || OCB) && Y.length) Y.forEach((y, j) => { if (!y.n || (y.y === 'b' ? !OCB : !YS.has(y.y === 'n' ? 'm' : y.y)) || (y.y === 'z' && y.oc && !($('escSin') && $('escSin').checked))) return; const n = fold(y.n + ' ' + (y.ma || '') + (y.y === 'b' ? ' ' + y.cc : '') + (y.y === 'z' ? ' ' + (y.zn || '') + ' ' + (y.ne || '') : ''));
+  const ZF2 = zFil();   // v3.43: el buscador respeta los filtros de escalada
+  if ((YS.size || OCB) && Y.length) Y.forEach((y, j) => { if (!y.n || (y.y === 'b' ? !OCB : !YS.has(y.y === 'n' ? 'm' : y.y)) || (y.y === 'z' && y.oc && !($('escSin') && $('escSin').checked)) || (y.y === 'z' && ZF2 && !zPasa(y, ZF2))) return; const n = fold(y.n + ' ' + (y.ma || '') + (y.y === 'b' ? ' ' + y.cc : '') + (y.y === 'z' ? ' ' + (y.zn || '') + ' ' + (y.ne || '') : ''));
     if (!sinTipo && tip.some(t => !((y.y === 'r' && BTIPO[t] === 'r') || (y.y === 'b' && BTIPO[t] === 'b') || (y.y === 'z' && BTIPO[t] === 'z')))) return;
     let s = 0; for (const t of nom) { const v = puntoPal(t, n.split(' ')); if (!v) return; s += v; } out.push({s: s - 1, k: 'y', j}); });
   if (YEUN && YS.size && !GS) for (const e of YEUN) {   // E-115 F1b-2: montaña y refugios de fuera de España aún sin bajar
@@ -2200,7 +2238,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.42';
+const APP_V = 'v3.43';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
