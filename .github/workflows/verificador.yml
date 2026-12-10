@@ -65,5 +65,5 @@ jobs:
           git config user.name "verificador-cantermaps"; git config user.email "verificador@cantermaps.com"
           git pull -q --rebase origin main
           python3 verificador/espeleoindex.py   # nombre, datos, enlace y coordenadas; añade las nuevas; aplica espeleoindex-aprox.json
-          git add datos.json; git commit -qm "Espeleoíndex sincronizado $(date -u +%F) (verificador)" || exit 0
+          git add datos.json geo/T.json; git commit -qm "Espeleoíndex sincronizado $(date -u +%F) (verificador)" || exit 0
           git pull -q --rebase origin main && git push -q origin HEAD:main

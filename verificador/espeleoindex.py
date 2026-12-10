@@ -65,6 +65,37 @@ def metros(la1, lo1, la2, lo2):
     r = math.pi / 180; x = (lo2 - lo1) * r * math.cos((la1 + la2) / 2 * r); y = (la2 - la1) * r
     return 6371000 * math.hypot(x, y)
 
+def amplia_T(rows, I, n0):
+    """geo/T.json lleva el municipio de cada fila de datos.json POR POSICIÓN: se alarga con el de las filas nuevas.
+    Municipio = el de la cavidad de Espeleoíndex más cercana del mismo municipio (según Espeleoíndex); si no hay, el del
+    municipio de ese nombre en Cataluña (geo/lugares-admin.json); si tampoco, el del punto más cercano del mapa."""
+    ruta = os.path.join(RAIZ, 'geo', 'T.json')
+    if not os.path.exists(ruta): return
+    T = json.load(open(ruta, encoding='utf-8')); Ti = T['i']
+    if len(Ti) != n0: print(f'⚠ geo/T.json tiene {len(Ti)} filas y datos.json tenía {n0}: no se toca (regenerarlo)'); return
+    L = json.load(open(os.path.join(RAIZ, 'geo', 'lugares-admin.json'), encoding='utf-8'))
+    cat = {i for i, r in enumerate(L['regiones']) if r[1] in ('Barcelona', 'Girona', 'Lleida', 'Tarragona')}
+    nombre = {}
+    for g, m in enumerate(L['municipios']):
+        if m[0] in cat: nombre.setdefault(re.sub(r'[^a-z0-9]+', ' ', unicodedata.normalize('NFKD', m[1]).encode('ascii', 'ignore').decode().lower()).strip(), []).append(g)
+    def clave(z):   # «Morera de Montsant, La (Priorat)» → «la morera de montsant»
+        m = re.match(r'(.*) \(', z or ''); z = m.group(1) if m else (z or '')
+        m = re.match(r'(.*), (La|El|Les|Els|L\'|Sa|Es|Ses)$', z); z = (m.group(2) + ' ' + m.group(1)) if m else z
+        return re.sub(r'[^a-z0-9]+', ' ', unicodedata.normalize('NFKD', z).encode('ascii', 'ignore').decode().lower()).strip()
+    viejas = [(float(r[I['lat']]), float(r[I['lon']]), Ti[j], r[I['zona']], str(r[I['id']]).startswith('C-EI-'))
+              for j, r in enumerate(rows[:n0]) if r[I['lat']] not in (None, '') and Ti[j] is not None]
+    for r in rows[n0:]:
+        la, lo, z, g = float(r[I['lat']]), float(r[I['lon']]), r[I['zona']], None
+        mismos = [(metros(la, lo, a, b), t) for a, b, t, zz, ei in viejas if ei and zz == z and abs(a - la) < 0.3 and abs(b - lo) < 0.4]
+        if mismos: g = min(mismos)[1]
+        elif len(nombre.get(clave(z), [])) == 1: g = nombre[clave(z)][0]
+        else:
+            cerca = [(metros(la, lo, a, b), t) for a, b, t, zz, ei in viejas if abs(a - la) < 0.1 and abs(b - lo) < 0.14]
+            g = min(cerca)[1] if cerca else None
+        Ti.append(g)
+    with open(ruta, 'w', encoding='utf-8') as f: f.write(json.dumps(T, separators=(',', ':')))
+    print(f'geo/T.json: {len(rows) - n0} filas nuevas con municipio')
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--json'); ap.add_argument('--aprox', default=os.path.join(RAIZ, 'verificador', 'espeleoindex-aprox.json'))
@@ -154,7 +185,9 @@ def main():
     if not act and not nuevas and not ocultadas:
         print('Sin cambios.'); return
     if a.seco: print('(--seco: no se escribe)'); return
-    rows[ultimo + 1:ultimo + 1] = nuevas
+    # Las nuevas van AL FINAL: geo/T.json (municipio de cada punto para el filtro de lugar) va por posición de fila.
+    rows.extend(nuevas)
+    amplia_T(rows, I, len(rows) - len(nuevas))
     m = re.match(r'tabla v(\d+)', d['version']); nv = int(m.group(1)) + 1 if m else 0
     from zoneinfo import ZoneInfo
     hora = datetime.datetime.now(ZoneInfo('Europe/Madrid')).strftime('%Y-%m-%d %H:%M')
