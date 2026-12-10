@@ -1,0 +1,520 @@
+{
+ "version": "faltan-cat v1 (2026-12-10 12:46, deportista local cat)",
+ "nota": "Sitios de Cataluña y Andorra que faltan en CanterMaps y solo aparecen en fuentes con derechos o sin coordenadas reutilizables: NO se han puesto en el mapa; solo nombre, actividad, municipio y enlace, para revisión. Al final, posibles duplicados o datos dudosos vistos al revisar (no se han tocado filas ajenas).",
+ "faltan": [
+  {
+   "nombre": "Via ferrata Teresina",
+   "actividad": "vía ferrata",
+   "municipio": "Monistrol de Montserrat (Barcelona)",
+   "enlace": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-teresina-de-montserrat",
+   "fuente": "via-ferrata.de (web con derechos: solo nombre y enlace; sin coordenadas reutilizables)",
+   "estado": "no está en datos.json ni en las capas OSM/Camptocamp (comprobado por nombre 2026-12-10)"
+  },
+  {
+   "nombre": "Via ferrada Grau dels Avencs (la Febró)",
+   "actividad": "vía ferrata",
+   "municipio": "la Febró (Baix Camp, Tarragona)",
+   "enlace": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-grau-dels-avencs-de-a-febro",
+   "fuente": "via-ferrata.de (web con derechos: solo nombre y enlace; sin coordenadas reutilizables)",
+   "estado": "no está en datos.json ni en las capas OSM/Camptocamp (comprobado por nombre 2026-12-10)"
+  },
+  {
+   "nombre": "Via ferrata dels Pallaresos (K3/K6)",
+   "actividad": "vía ferrata",
+   "municipio": "sin confirmar (Cataluña)",
+   "enlace": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-pallaresos-k3-k6",
+   "fuente": "via-ferrata.de (web con derechos: solo nombre y enlace; sin coordenadas reutilizables)",
+   "estado": "no está en datos.json ni en las capas OSM/Camptocamp (comprobado por nombre 2026-12-10)"
+  },
+  {
+   "nombre": "Via ferrata Ivet la Rabiosa",
+   "actividad": "vía ferrata",
+   "municipio": "sin confirmar (Cataluña)",
+   "enlace": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-ivet-la-rabiosa",
+   "fuente": "via-ferrata.de (web con derechos: solo nombre y enlace; sin coordenadas reutilizables)",
+   "estado": "no está en datos.json ni en las capas OSM/Camptocamp (comprobado por nombre 2026-12-10)"
+  },
+  {
+   "nombre": "Directíssima del Roc del Quer",
+   "actividad": "vía ferrata",
+   "municipio": "Canillo (Andorra)",
+   "enlace": "https://www.via-ferrata.de/klettersteige/topo/directissima-del-roc-del-quer",
+   "fuente": "via-ferrata.de (web con derechos: solo nombre y enlace; sin coordenadas reutilizables)",
+   "estado": "no está en datos.json ni en las capas OSM/Camptocamp (comprobado por nombre 2026-12-10)"
+  },
+  {
+   "nombre": "Via ferrada del Clot de l'Aspra",
+   "actividad": "vía ferrata",
+   "municipio": "sin confirmar (Andorra)",
+   "enlace": "https://www.via-ferrata.de/klettersteige/topo/via-ferrada-del-clots-de-laspra",
+   "fuente": "via-ferrata.de (web con derechos: solo nombre y enlace; sin coordenadas reutilizables)",
+   "estado": "no está en datos.json ni en las capas OSM/Camptocamp (comprobado por nombre 2026-12-10)"
+  },
+  {
+   "nombre": "Via ferrada de la Canal de Mora",
+   "actividad": "vía ferrata",
+   "municipio": "sin confirmar (Andorra)",
+   "enlace": "https://www.via-ferrata.de/klettersteige/topo/via-ferrada-de-la-canal-de-mora",
+   "fuente": "via-ferrata.de (web con derechos: solo nombre y enlace; sin coordenadas reutilizables)",
+   "estado": "no está en datos.json ni en las capas OSM/Camptocamp (comprobado por nombre 2026-12-10)"
+  },
+  {
+   "nombre": "Coll d'Erta",
+   "actividad": "esquí de montaña (circuito señalizado en estación)",
+   "municipio": "estación de Boí Taüll (FGC)",
+   "enlace": "https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-circuits-esqui-de-muntanya/table/",
+   "fuente": "FGC — dades obertes (CC BY 4.0)",
+   "datos": {
+    "longitude": 2540,
+    "slope": 413,
+    "min_height": 2047,
+    "max_height": 2460,
+    "dificultad": "Mitjana"
+   },
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+  },
+  {
+   "nombre": "Les Mussoles",
+   "actividad": "esquí de montaña (circuito señalizado en estación)",
+   "municipio": "estación de Boí Taüll (FGC)",
+   "enlace": "https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-circuits-esqui-de-muntanya/table/",
+   "fuente": "FGC — dades obertes (CC BY 4.0)",
+   "datos": {
+    "longitude": 3224,
+    "slope": 713,
+    "min_height": 2047,
+    "max_height": 2751,
+    "dificultad": "Difícil"
+   },
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+  },
+  {
+   "nombre": "Torllussà",
+   "actividad": "esquí de montaña (circuito señalizado en estación)",
+   "municipio": "estación de Boí Taüll (FGC)",
+   "enlace": "https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-circuits-esqui-de-muntanya/table/",
+   "fuente": "FGC — dades obertes (CC BY 4.0)",
+   "datos": {
+    "longitude": 3000,
+    "slope": 713,
+    "min_height": 2047,
+    "max_height": 2751,
+    "dificultad": "Difícil"
+   },
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+  },
+  {
+   "nombre": "El Llop - La Pala",
+   "actividad": "esquí de montaña (circuito señalizado en estación)",
+   "municipio": "estación de Espot (FGC)",
+   "enlace": "https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-circuits-esqui-de-muntanya/table/",
+   "fuente": "FGC — dades obertes (CC BY 4.0)",
+   "datos": {
+    "longitude": 3730,
+    "slope": 771,
+    "min_height": 1515,
+    "max_height": 2286,
+    "dificultad": "Difícil"
+   },
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+  },
+  {
+   "nombre": "Creu de l'Eixol",
+   "actividad": "esquí de montaña (circuito señalizado en estación)",
+   "municipio": "estación de Espot (FGC)",
+   "enlace": "https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-circuits-esqui-de-muntanya/table/",
+   "fuente": "FGC — dades obertes (CC BY 4.0)",
+   "datos": {
+    "longitude": 2640,
+    "slope": 335,
+    "min_height": 1935,
+    "max_height": 2230,
+    "dificultad": "Fàcil"
+   },
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+  },
+  {
+   "nombre": "Les Creus",
+   "actividad": "esquí de montaña (circuito señalizado en estación)",
+   "municipio": "estación de Vall de Núria (FGC)",
+   "enlace": "https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-circuits-esqui-de-muntanya/table/",
+   "fuente": "FGC — dades obertes (CC BY 4.0)",
+   "datos": {
+    "longitude": 1850,
+    "slope": 290,
+    "min_height": 1964,
+    "max_height": 2254,
+    "dificultad": "Mitjana"
+   },
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+  },
+  {
+   "nombre": "Mosquera",
+   "actividad": "esquí de montaña (circuito señalizado en estación)",
+   "municipio": "estación de Espot (FGC)",
+   "enlace": "https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-circuits-esqui-de-muntanya/table/",
+   "fuente": "FGC — dades obertes (CC BY 4.0)",
+   "datos": {
+    "longitude": 2330,
+    "slope": 420,
+    "min_height": 1515,
+    "max_height": 1935,
+    "dificultad": "Mitjana"
+   },
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+  },
+  {
+   "nombre": "Clot de la Bassa",
+   "actividad": "esquí de montaña (circuito señalizado en estación)",
+   "municipio": "estación de Espot (FGC)",
+   "enlace": "https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-circuits-esqui-de-muntanya/table/",
+   "fuente": "FGC — dades obertes (CC BY 4.0)",
+   "datos": {
+    "longitude": 351,
+    "slope": 2840,
+    "min_height": 1935,
+    "max_height": 2286,
+    "dificultad": "Fàcil"
+   },
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+  },
+  {
+   "nombre": "Bassetes",
+   "actividad": "esquí de montaña (circuito señalizado en estación)",
+   "municipio": "estación de Boí Taüll (FGC)",
+   "enlace": "https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-circuits-esqui-de-muntanya/table/",
+   "fuente": "FGC — dades obertes (CC BY 4.0)",
+   "datos": {
+    "longitude": 3000,
+    "slope": 275,
+    "min_height": 2047,
+    "max_height": 2279,
+    "dificultad": "Fàcil"
+   },
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+  },
+  {
+   "nombre": "Mulleres",
+   "actividad": "esquí de montaña (circuito señalizado en estación)",
+   "municipio": "estación de Vall de Núria (FGC)",
+   "enlace": "https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-circuits-esqui-de-muntanya/table/",
+   "fuente": "FGC — dades obertes (CC BY 4.0)",
+   "datos": {
+    "longitude": 1130,
+    "slope": 290,
+    "min_height": 1964,
+    "max_height": 2254,
+    "dificultad": "Mitjana"
+   },
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+  },
+  {
+   "nombre": "Alabau - Torrent",
+   "actividad": "esquí de montaña (circuito señalizado en estación)",
+   "municipio": "estación de La Molina (FGC)",
+   "enlace": "https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-circuits-esqui-de-muntanya/table/",
+   "fuente": "FGC — dades obertes (CC BY 4.0)",
+   "datos": {
+    "longitude": 2650,
+    "slope": 447,
+    "min_height": 1830,
+    "max_height": 2199,
+    "dificultad": "Mitjana"
+   },
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+  },
+  {
+   "nombre": "Baixant del Bosc",
+   "actividad": "esquí de montaña (circuito señalizado en estación)",
+   "municipio": "estación de Port Ainé (FGC)",
+   "enlace": "https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-circuits-esqui-de-muntanya/table/",
+   "fuente": "FGC — dades obertes (CC BY 4.0)",
+   "datos": {
+    "longitude": 1080,
+    "slope": 290,
+    "min_height": 1680,
+    "max_height": 1970,
+    "dificultad": "Difícil"
+   },
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+  },
+  {
+   "nombre": "Kilòmetre Vertical Hivern",
+   "actividad": "esquí de montaña (circuito señalizado en estación)",
+   "municipio": "estación de Espot (FGC)",
+   "enlace": "https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-circuits-esqui-de-muntanya/table/",
+   "fuente": "FGC — dades obertes (CC BY 4.0)",
+   "datos": {
+    "longitude": 3610,
+    "slope": 800,
+    "min_height": 1510,
+    "max_height": 2310,
+    "dificultad": "Difícil"
+   },
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+  },
+  {
+   "nombre": "Comalforn",
+   "actividad": "esquí de montaña (circuito señalizado en estación)",
+   "municipio": "estación de Port Ainé (FGC)",
+   "enlace": "https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-circuits-esqui-de-muntanya/table/",
+   "fuente": "FGC — dades obertes (CC BY 4.0)",
+   "datos": {
+    "longitude": 2740,
+    "slope": 455,
+    "min_height": 1970,
+    "max_height": 2425,
+    "dificultad": "Mitjana"
+   },
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+  },
+  {
+   "nombre": "Rabasta",
+   "actividad": "esquí de montaña (circuito señalizado en estación)",
+   "municipio": "estación de Port Ainé (FGC)",
+   "enlace": "https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-circuits-esqui-de-muntanya/table/",
+   "fuente": "FGC — dades obertes (CC BY 4.0)",
+   "datos": {
+    "longitude": 3487,
+    "slope": 455,
+    "min_height": 1970,
+    "max_height": 2425,
+    "dificultad": "Fàcil"
+   },
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+  },
+  {
+   "nombre": "Vilalta",
+   "actividad": "esquí de montaña (circuito señalizado en estación)",
+   "municipio": "estación de La Molina (FGC)",
+   "enlace": "https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-circuits-esqui-de-muntanya/table/",
+   "fuente": "FGC — dades obertes (CC BY 4.0)",
+   "datos": {
+    "longitude": 2065,
+    "slope": 370,
+    "min_height": 1652,
+    "max_height": 2076,
+    "dificultad": "Difícil"
+   },
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+  },
+  {
+   "nombre": "La Tosa",
+   "actividad": "esquí de montaña (circuito señalizado en estación)",
+   "municipio": "estación de La Molina (FGC)",
+   "enlace": "https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-circuits-esqui-de-muntanya/table/",
+   "fuente": "FGC — dades obertes (CC BY 4.0)",
+   "datos": {
+    "longitude": 5660,
+    "slope": 826,
+    "min_height": 1652,
+    "max_height": 2525,
+    "dificultad": "Difícil"
+   },
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+  },
+  {
+   "nombre": "Itinerari de l'Orri",
+   "actividad": "raquetas (circuito señalizado en estación)",
+   "municipio": "estación de Espot (FGC)",
+   "enlace": "https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-circuits-amb-raquetes/table/",
+   "fuente": "FGC — dades obertes (CC BY 4.0)",
+   "datos": {
+    "longitude": 800,
+    "min_height": 1930,
+    "max_height": 1930
+   },
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+  },
+  {
+   "nombre": "Itinerari Creu de L'Eixol",
+   "actividad": "raquetas (circuito señalizado en estación)",
+   "municipio": "estación de Espot (FGC)",
+   "enlace": "https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-circuits-amb-raquetes/table/",
+   "fuente": "FGC — dades obertes (CC BY 4.0)",
+   "datos": {
+    "longitude": 900
+   },
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+  },
+  {
+   "nombre": "Itinerari Camí de Roní",
+   "actividad": "raquetas (circuito señalizado en estación)",
+   "municipio": "estación de Port Ainé (FGC)",
+   "enlace": "https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-circuits-amb-raquetes/table/",
+   "fuente": "FGC — dades obertes (CC BY 4.0)",
+   "datos": {
+    "longitude": 6150,
+    "max_height": 2000
+   },
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+  },
+  {
+   "nombre": "Itinerari Pic d l'Orri",
+   "actividad": "raquetas (circuito señalizado en estación)",
+   "municipio": "estación de Port Ainé (FGC)",
+   "enlace": "https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-circuits-amb-raquetes/table/",
+   "fuente": "FGC — dades obertes (CC BY 4.0)",
+   "datos": {
+    "longitude": 6800,
+    "slope": "440",
+    "min_height": 2000,
+    "max_height": 2440
+   },
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+  },
+  {
+   "nombre": "Itinerari Comes de Rubió",
+   "actividad": "raquetas (circuito señalizado en estación)",
+   "municipio": "estación de Port Ainé (FGC)",
+   "enlace": "https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-circuits-amb-raquetes/table/",
+   "fuente": "FGC — dades obertes (CC BY 4.0)",
+   "datos": {
+    "longitude": 9370,
+    "slope": "484",
+    "min_height": 1956,
+    "max_height": 2440
+   },
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+  },
+  {
+   "nombre": "Itinerari Picardes",
+   "actividad": "raquetas (circuito señalizado en estación)",
+   "municipio": "estación de Espot (FGC)",
+   "enlace": "https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-circuits-amb-raquetes/table/",
+   "fuente": "FGC — dades obertes (CC BY 4.0)",
+   "datos": {
+    "longitude": 3500
+   },
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+  },
+  {
+   "nombre": "Mirador del Canal",
+   "actividad": "raquetas (circuito señalizado en estación)",
+   "municipio": "estación de Vall de Núria (FGC)",
+   "enlace": "https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-circuits-amb-raquetes/table/",
+   "fuente": "FGC — dades obertes (CC BY 4.0)",
+   "datos": {
+    "longitude": 2300,
+    "slope": "200"
+   },
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+  },
+  {
+   "nombre": "Antic trampolí",
+   "actividad": "raquetas (circuito señalizado en estación)",
+   "municipio": "estación de Vall de Núria (FGC)",
+   "enlace": "https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-circuits-amb-raquetes/table/",
+   "fuente": "FGC — dades obertes (CC BY 4.0)",
+   "datos": {
+    "longitude": 360,
+    "slope": "68"
+   },
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+  },
+  {
+   "nombre": "Mirador del llac",
+   "actividad": "raquetas (circuito señalizado en estación)",
+   "municipio": "estación de Vall de Núria (FGC)",
+   "enlace": "https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-circuits-amb-raquetes/table/",
+   "fuente": "FGC — dades obertes (CC BY 4.0)",
+   "datos": {
+    "longitude": 1600,
+    "slope": "100"
+   },
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+  },
+  {
+   "nombre": "Pont Escudé",
+   "actividad": "raquetas (circuito señalizado en estación)",
+   "municipio": "estación de Vall de Núria (FGC)",
+   "enlace": "https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-circuits-amb-raquetes/table/",
+   "fuente": "FGC — dades obertes (CC BY 4.0)",
+   "datos": {
+    "longitude": 3500,
+    "slope": "260"
+   },
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+  },
+  {
+   "nombre": "Descoberta de la Fauna",
+   "actividad": "raquetas (circuito señalizado en estación)",
+   "municipio": "estación de La Molina (FGC)",
+   "enlace": "https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-circuits-amb-raquetes/table/",
+   "fuente": "FGC — dades obertes (CC BY 4.0)",
+   "datos": {
+    "longitude": 4400,
+    "slope": "167"
+   },
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+  },
+  {
+   "nombre": "Itinerari Port Ainé",
+   "actividad": "raquetas (circuito señalizado en estación)",
+   "municipio": "estación de Port Ainé (FGC)",
+   "enlace": "https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-circuits-amb-raquetes/table/",
+   "fuente": "FGC — dades obertes (CC BY 4.0)",
+   "datos": {
+    "longitude": 1840,
+    "slope": "100",
+    "min_height": 2000,
+    "max_height": 2100
+   },
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+  },
+  {
+   "nombre": "Circuit dels ponts",
+   "actividad": "raquetas (circuito señalizado en estación)",
+   "municipio": "estación de Vall de Núria (FGC)",
+   "enlace": "https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-circuits-amb-raquetes/table/",
+   "fuente": "FGC — dades obertes (CC BY 4.0)",
+   "datos": {
+    "longitude": 1100,
+    "slope": "25"
+   },
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m)"
+  }
+ ],
+ "revisar": [
+  {
+   "filas": "R-OSM-0873 «Refugi Caro UEC Pepito Anguera» y R-OSM-1045 «Refugi de Caro» (a 354 m)",
+   "nota": "probable mismo refugio"
+  },
+  {
+   "filas": "R-OSM-1398 «Refugi dera Artiga de Lin» y R-OSM-1496 «Cabana dera Artiga de Lin» (a 212 m)",
+   "nota": "revisar si son el mismo"
+  },
+  {
+   "filas": "R-OSM-1288 «Source de Tagnarede» y R-OSM-1311 «Refuge de la Tagnarède» (a 518 m)",
+   "nota": "la «Source» no es un refugio: revisar"
+  },
+  {
+   "filas": "R-OSM-1154/1270/1386 «Ermita de Sant Martí / Sant Antoni / Sant Salvador» como refugios",
+   "nota": "ermitas marcadas como refugio en OSM: revisar si sirven de abrigo"
+  },
+  {
+   "filas": "F-OSM-0039 «Teletubbies», F-OSM-0040 «Olmo Soler», F-OSM-0041 «Cast Urquiza Olmo» y F-OSM-0001 «Urquiza-Olmo» (Lleida, a <60 m entre sí)",
+   "nota": "son tramos/variantes del mismo complejo de ferratas: valorar agrupar"
+  },
+  {
+   "filas": "B-IB-1250 «Torrent de l Ullà» y B-IB-1264 «Torrent de la Solella de l Ulla» (a 419 m)",
+   "nota": "revisar si son el mismo barranco"
+  },
+  {
+   "filas": "B-IB-0501 «Barranco de Yer o Montanha de Delà» y B-OC-0032 «Yer» (a 320 m)",
+   "nota": "mismo barranco en dos fuentes sin unir"
+  },
+  {
+   "filas": "B-IB-0938 «Barranc de la Conca de les Anglesoles o Desferracavalls» y B-OC-0237 «Anglesoles» (a 469 m)",
+   "nota": "mismo barranco en dos fuentes sin unir"
+  },
+  {
+   "filas": "B-IB-0200 «Forat de Boixols» y B-DC-0004 «Boixols (par affluent RD)» (a 273 m)",
+   "nota": "revisar: puede ser el mismo o el afluente"
+  },
+  {
+   "filas": "B-IB-0502 «Santa Caterina Inf o Font Seca», B-OC-0247 «Font Seca» y B-OC-0227 «Santa Caterina»",
+   "nota": "mismo sistema en dos fuentes sin unir"
+  }
+ ]
+}
