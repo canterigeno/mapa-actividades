@@ -1,6 +1,6 @@
 {
  "zona": "Aragón, Navarra, País Vasco y La Rioja",
- "generado": "2026-12-10 13:09",
+ "generado": "2026-12-10 13:10",
  "nota": "Propuestas del escalador local arn (CanterMaps jueves). Solo datos factuales con palabras propias + enlaces; nada copiado (ni reseñas ni croquis). Campos null = sin dato verificado (no cambiar lo que haya). «origen» = enlace del portal oficial que dio el punto (no usar como enlace principal). Fichero «cc-by-sa/escuelas-camptocamp.json» = filas de Camptocamp que la web ya muestra (ids c…).",
  "items": [
   {
@@ -3754,6 +3754,2927 @@
    },
    "fuentes": [
     "https://inspire.navarra.es/services/roquedos/wfs"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC072",
+    "nombre": "Huesa del Común",
+    "lat": 41.007599,
+    "lon": -0.92042
+   },
+   "campos": {
+    "nombre": "Huesa del Común",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/aragon/area/4225344612",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/aragon/area/4225344612"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC073",
+    "nombre": "Cuatrineros - Montalbán",
+    "lat": 40.812259,
+    "lon": -0.782863
+   },
+   "campos": {
+    "nombre": "Cuatrineros - Montalbán",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/cuatrineros",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/cuatrineros"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC074",
+    "nombre": "Cirujeda",
+    "lat": 40.746399,
+    "lon": -0.681553
+   },
+   "campos": {
+    "nombre": "Cirujeda",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": null,
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC075",
+    "nombre": "Aliaga",
+    "lat": 40.680688,
+    "lon": -0.691359
+   },
+   "campos": {
+    "nombre": "Aliaga",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/aliaga",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/aliaga"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC077",
+    "nombre": "Calanda",
+    "lat": 40.918673,
+    "lon": -0.221173
+   },
+   "campos": {
+    "nombre": "Calanda",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": null,
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC078",
+    "nombre": "Peña Palomera",
+    "lat": 40.596018,
+    "lon": -1.203817
+   },
+   "campos": {
+    "nombre": "Peña Palomera",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/aragon/area/5222910438",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/aragon/area/5222910438"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC079",
+    "nombre": "Bco. Altabás - Alfambra",
+    "lat": 40.569543,
+    "lon": -1.015801
+   },
+   "campos": {
+    "nombre": "Bco. Altabás - Alfambra",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/aragon/area/8283321840",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/aragon/area/8283321840"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC080",
+    "nombre": "Pantano del Arquillo - San Blas",
+    "lat": 40.36493,
+    "lon": -1.204313
+   },
+   "campos": {
+    "nombre": "Pantano del Arquillo - San Blas",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/pantano-de-arquil-san-blas",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/pantano-de-arquil-san-blas"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC081",
+    "nombre": "Peña del Macho",
+    "lat": 40.357442,
+    "lon": -1.075222
+   },
+   "campos": {
+    "nombre": "Peña del Macho",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/pena-del-macho",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/pena-del-macho"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC082",
+    "nombre": "Sima de Valdecebro",
+    "lat": 40.365327,
+    "lon": -1.072296
+   },
+   "campos": {
+    "nombre": "Sima de Valdecebro",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/simas-de-valdecebro",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/simas-de-valdecebro"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC083",
+    "nombre": "El Tranco - Villel",
+    "lat": 40.244115,
+    "lon": -1.217593
+   },
+   "campos": {
+    "nombre": "El Tranco - Villel",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/el-tranko",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/el-tranko"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC084",
+    "nombre": "Nacimiento del río Mijares - Cedrillas",
+    "lat": 40.412732,
+    "lon": -0.82085
+   },
+   "campos": {
+    "nombre": "Nacimiento del río Mijares - Cedrillas",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/cedrillas",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/cedrillas"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC085",
+    "nombre": "Molinos",
+    "lat": 40.81937,
+    "lon": -0.451804
+   },
+   "campos": {
+    "nombre": "Molinos",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/aragon/area/7564069248",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/aragon/area/7564069248"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC086",
+    "nombre": "Castellote",
+    "lat": 40.79828,
+    "lon": -0.326003
+   },
+   "campos": {
+    "nombre": "Castellote",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/castellote",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/castellote"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC088",
+    "nombre": "Ladruñán",
+    "lat": 40.741167,
+    "lon": -0.40087
+   },
+   "campos": {
+    "nombre": "Ladruñán",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/ladronan",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/ladronan"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC092",
+    "nombre": "Barranco de la Hoz - Calomarde",
+    "lat": 40.371709,
+    "lon": -1.585233
+   },
+   "campos": {
+    "nombre": "Barranco de la Hoz - Calomarde",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/aragon/area/5222742555",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/aragon/area/5222742555"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC093",
+    "nombre": "Frías de Albarracín",
+    "lat": 40.340107,
+    "lon": -1.609007
+   },
+   "campos": {
+    "nombre": "Frías de Albarracín",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/aragon/area/5222484450",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/aragon/area/5222484450"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC094",
+    "nombre": "Bezas",
+    "lat": 40.336272,
+    "lon": -1.328943
+   },
+   "campos": {
+    "nombre": "Bezas",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/aragon/area/2794102500",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/aragon/area/2794102500"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC095",
+    "nombre": "Peñas de Santa Isabel",
+    "lat": 40.185394,
+    "lon": -0.62273
+   },
+   "campos": {
+    "nombre": "Peñas de Santa Isabel",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/alto-mijares/area/587113290",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/alto-mijares/area/587113290"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC097",
+    "nombre": "Ráfales",
+    "lat": 40.833102,
+    "lon": -0.004795
+   },
+   "campos": {
+    "nombre": "Ráfales",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": null,
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC098",
+    "nombre": "Beceite",
+    "lat": 40.831567,
+    "lon": 0.18052
+   },
+   "campos": {
+    "nombre": "Beceite",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/beceite-penya-galera",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/beceite-penya-galera"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC099",
+    "nombre": "Monroyo",
+    "lat": 40.787528,
+    "lon": -0.032179
+   },
+   "campos": {
+    "nombre": "Monroyo",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": null,
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC100",
+    "nombre": "Torre de Arcas",
+    "lat": 40.740682,
+    "lon": -0.050373
+   },
+   "campos": {
+    "nombre": "Torre de Arcas",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/aragon/area/12957694359",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/aragon/area/12957694359"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC076",
+    "nombre": "Alcañiz",
+    "lat": 41.069002,
+    "lon": -0.083311
+   },
+   "campos": {
+    "nombre": "Alcañiz",
+    "estilos": "b",
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/aragon/area/836165652",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": "Prohibido escalar martes, jueves, sábados, domingos y festivos del 18/10 al 9/2 por cacería en los sectores El Arenal, La Badina, La Jota, La Paridera, Mas de Botas, Family y Val de Sincesta (según Montaña Regulada): https://montanaregulada.org/area/alcaniz"
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/aragon/area/836165652",
+    "Prohibido"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC090",
+    "nombre": "Bronchales",
+    "lat": 40.496871,
+    "lon": -1.595846
+   },
+   "campos": {
+    "nombre": "Bronchales",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/aragon/area/6248114865",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/aragon/area/6248114865"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC102",
+    "nombre": "Els Mollons",
+    "lat": 40.726187,
+    "lon": 0.044068
+   },
+   "campos": {
+    "nombre": "Els Mollons",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": null,
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC057",
+    "nombre": "Torralba de los Frailes",
+    "lat": 41.027435,
+    "lon": -1.687951
+   },
+   "campos": {
+    "nombre": "Torralba de los Frailes",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/torralba-de-los-frailes",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/torralba-de-los-frailes"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC058",
+    "nombre": "Aldehuela de Liestos",
+    "lat": 41.047021,
+    "lon": -1.70455
+   },
+   "campos": {
+    "nombre": "Aldehuela de Liestos",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/aldehuela-de-liestos",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/aldehuela-de-liestos"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC059",
+    "nombre": "Jaraba",
+    "lat": 41.173604,
+    "lon": -1.894252
+   },
+   "campos": {
+    "nombre": "Jaraba",
+    "estilos": null,
+    "roca": "limestone",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/jaraba",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/jaraba/topos",
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": "Sector Albert Hall prohibido todo el año; hay además un polígono con prohibición permanente en los términos de Calmarza y Jaraba (resolución del Gobierno de Aragón): https://montanaregulada.org/area/jaraba · https://res.cloudinary.com/montanaregulada/image/upload/v1711215055/REGULACION_DE_ESCALADA_EN_CALMARZA_xluocp.pdf"
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/jaraba",
+    "Sector"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC061",
+    "nombre": "Illueca",
+    "lat": 41.535447,
+    "lon": -1.632664
+   },
+   "campos": {
+    "nombre": "Illueca",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/aragon/area/3802237296",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/aragon/area/3802237296"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC064",
+    "nombre": "Trasobares",
+    "lat": 41.642687,
+    "lon": -1.647209
+   },
+   "campos": {
+    "nombre": "Trasobares",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento para pernocta en el pueblo y camping municipal a la entrada (según theCrag).",
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/trasobares",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/trasobares/topos",
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/trasobares"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC065",
+    "nombre": "Calcena",
+    "lat": 41.649103,
+    "lon": -1.722763
+   },
+   "campos": {
+    "nombre": "Calcena",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "A unos 500 m del pueblo por la carretera de Oseja, en el barranco de la Ojosa.",
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/calcena",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/calcena/topos",
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": "Prohibido escalar del 1/4 al 31/8 en la Aguja de la Iglesia y la Aguja del Diablo (vías 54 a 66) por protección de aves: https://montanaregulada.org/area/calcena-1"
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/calcena",
+    "Prohibido"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC067",
+    "nombre": "El Buste",
+    "lat": 41.884633,
+    "lon": -1.601219
+   },
+   "campos": {
+    "nombre": "El Buste",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/el-buste",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/el-buste"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC068",
+    "nombre": "Mezalocha",
+    "lat": 41.423443,
+    "lon": -1.076405
+   },
+   "campos": {
+    "nombre": "Mezalocha",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/mezalocha",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": "Muralla izquierda y Peña Alta prohibidas todo el año; resto de sectores prohibido del 1/2 al 30/8 (salvo Barranco del Hocino): https://montanaregulada.org/area/mezalocha · resolución: https://res.cloudinary.com/montanaregulada/image/upload/v1711215055/REGULACION_DE_ESCALADA_EN_MEZALOCHA_k0bjha.pdf"
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/mezalocha",
+    "Muralla"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC070",
+    "nombre": "Foz de Zafrané",
+    "lat": 41.364749,
+    "lon": -0.866866
+   },
+   "campos": {
+    "nombre": "Foz de Zafrané (La Puebla de Albortón)",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aproximación llana de 5–10 min.",
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/la-pueble-de-alborton",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/la-pueble-de-alborton/topos",
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/la-pueble-de-alborton"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC041",
+    "nombre": "Frontón de Gratal",
+    "lat": 42.303854,
+    "lon": -0.46369
+   },
+   "campos": {
+    "nombre": "Frontón de Gratal",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/huesca-area/area/4035681660",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": "Diez vías concretas prohibidas del 1/4 al 31/8 por nidificación (lista en Montaña Regulada): https://montanaregulada.org/area/fronton-de-gratal"
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/huesca-area/area/4035681660",
+    "Diez"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC043",
+    "nombre": "Belsué",
+    "lat": 42.317462,
+    "lon": -0.308064
+   },
+   "campos": {
+    "nombre": "Belsué",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/huesca-area/area/2725050459",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/huesca-area/area/2725050459"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC039",
+    "nombre": "Foz de Escalete",
+    "lat": 42.373964,
+    "lon": -0.698807
+   },
+   "campos": {
+    "nombre": "Foz de Escalete",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/foz-de-escalete",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/foz-de-escalete"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC040",
+    "nombre": "Loarre",
+    "lat": 42.32878,
+    "lon": -0.609838
+   },
+   "campos": {
+    "nombre": "Loarre",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/loarre",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/loarre"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC042",
+    "nombre": "Arguis",
+    "lat": 42.321866,
+    "lon": -0.460052
+   },
+   "campos": {
+    "nombre": "Arguis",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/huesca-area/area/2312492025",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/huesca-area/area/2312492025"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC047",
+    "nombre": "Alquézar",
+    "lat": 42.172558,
+    "lon": 0.027999
+   },
+   "campos": {
+    "nombre": "Alquézar",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/alquezar",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": "No se puede escalar el primer tramo de la vía «Desmontando a Newton» (cueva cerrada por arte rupestre): https://montanaregulada.org/area/alquezar · Parque Natural de la Sierra y Cañones de Guara: escalada regulada por la Orden de 28-12-2015 (BOA 8-2-2016), con sectores permitidos, periodos y zonas de tranquilidad; consultar el folleto oficial: https://www.aragon.es/documents/20127/674325/GUARA.pdf/ff4b6fed-9196-86f8-0f96-fe467cef81ef"
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/alquezar",
+    "No"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC049",
+    "nombre": "Ligüerre de Cinca",
+    "lat": 42.28684,
+    "lon": 0.206927
+   },
+   "campos": {
+    "nombre": "Ligüerre de Cinca",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/liguerre-de-cinca",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/liguerre-de-cinca"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC052",
+    "nombre": "El Molino (Benabarre)",
+    "lat": 42.104295,
+    "lon": 0.48513
+   },
+   "campos": {
+    "nombre": "El Molino (Benabarre)",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/huesca-area/area/1273451298",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/huesca-area/area/1273451298"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC053",
+    "nombre": "Zurita",
+    "lat": 41.990433,
+    "lon": 0.441327
+   },
+   "campos": {
+    "nombre": "Zurita",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/huesca-area/area/4020422346",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/huesca-area/area/4020422346"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC055",
+    "nombre": "Baldellou",
+    "lat": 41.938408,
+    "lon": 0.534138
+   },
+   "campos": {
+    "nombre": "Baldellou",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/baldellou",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/baldellou"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC001",
+    "nombre": "Foz de Sigüés",
+    "lat": 42.652199,
+    "lon": -1.011246
+   },
+   "campos": {
+    "nombre": "Foz de Sigüés",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": null,
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC003",
+    "nombre": "Embún",
+    "lat": 42.634623,
+    "lon": -0.719308
+   },
+   "campos": {
+    "nombre": "Embún",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/embun",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/embun"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC005",
+    "nombre": "Rioseta (pico Tobazo)",
+    "lat": 42.770185,
+    "lon": -0.52097
+   },
+   "campos": {
+    "nombre": "Rioseta (pico Tobazo)",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": null,
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC008",
+    "nombre": "Canfranc",
+    "lat": 42.714671,
+    "lon": -0.535955
+   },
+   "campos": {
+    "nombre": "Canfranc",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/huesca-area/area/10372656171",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/huesca-area/area/10372656171"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC009",
+    "nombre": "Peñas Bajas",
+    "lat": 42.695675,
+    "lon": -0.528246
+   },
+   "campos": {
+    "nombre": "Peñas Bajas",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": null,
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC010",
+    "nombre": "Rapún",
+    "lat": 42.490827,
+    "lon": -0.380432
+   },
+   "campos": {
+    "nombre": "Rapún",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/rapun",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": "Sector La Solana prohibido del 1/4 al 31/10; La Raya de Rapún (vías 37 a 45) prohibido del 1/5 al 15/7 (posiblemente ya no en vigor): https://montanaregulada.org/area/rapun"
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/rapun",
+    "Sector"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC014",
+    "nombre": "Peña el Bubón",
+    "lat": 42.719891,
+    "lon": -0.318507
+   },
+   "campos": {
+    "nombre": "Peña el Bubón",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": null,
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC016",
+    "nombre": "Tozal del Mallo",
+    "lat": 42.660448,
+    "lon": -0.073394
+   },
+   "campos": {
+    "nombre": "Tozal del Mallo",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/ordessa",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/ordessa"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC017",
+    "nombre": "Oto",
+    "lat": 42.600995,
+    "lon": -0.126918
+   },
+   "campos": {
+    "nombre": "Oto",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/huesca-area/area/6521917776",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/huesca-area/area/6521917776"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC019",
+    "nombre": "Bielsa. Foz de la Canal",
+    "lat": 42.602885,
+    "lon": 0.242406
+   },
+   "campos": {
+    "nombre": "Bielsa. Foz de la Canal",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/bielsa",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/bielsa"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC022",
+    "nombre": "Tella",
+    "lat": 42.578474,
+    "lon": 0.196785
+   },
+   "campos": {
+    "nombre": "Tella",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/huesca-area/area/14303104416",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/huesca-area/area/14303104416"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC023",
+    "nombre": "Peña Montañesa",
+    "lat": 42.471779,
+    "lon": 0.210442
+   },
+   "campos": {
+    "nombre": "Peña Montañesa",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/pe-a-monta-esa",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/pe-a-monta-esa"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC024",
+    "nombre": "Fosado",
+    "lat": 42.458738,
+    "lon": 0.245784
+   },
+   "campos": {
+    "nombre": "Fosado",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/huesca-area/area/5497502439",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": "Hubo limitación por alimoche (vías entre «Enchufismo Laboral» y «Curcero por el río Yaugsthe», 1/4–31/8) que terminó en 2025; comprobar si se renueva: https://montanaregulada.org/area/fosado"
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/huesca-area/area/5497502439",
+    "Hubo"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC025",
+    "nombre": "Foradada del Toscar",
+    "lat": 42.412982,
+    "lon": 0.344347
+   },
+   "campos": {
+    "nombre": "Foradada del Toscar",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/forada-del-toscar",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": "Sector principal y zona de la vía ferrata prohibidos de abril a agosto (nidificación): https://montanaregulada.org/area/foradada-del-toscar"
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/forada-del-toscar",
+    "Sector"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC026",
+    "nombre": "Remuñe",
+    "lat": 42.686162,
+    "lon": 0.596717
+   },
+   "campos": {
+    "nombre": "Remuñe",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": null,
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC027",
+    "nombre": "Aigües Pases",
+    "lat": 42.67478,
+    "lon": 0.590166
+   },
+   "campos": {
+    "nombre": "Aigües Pases",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": null,
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC029",
+    "nombre": "Guayente",
+    "lat": 42.582983,
+    "lon": 0.470872
+   },
+   "campos": {
+    "nombre": "Guayente",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": null,
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC031",
+    "nombre": "Borda Arnaldet",
+    "lat": 42.563692,
+    "lon": 0.464376
+   },
+   "campos": {
+    "nombre": "Borda Arnaldet",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": null,
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC063",
+    "nombre": "Calatorao",
+    "lat": 41.527493,
+    "lon": -1.340067
+   },
+   "campos": {
+    "nombre": "Calatorao",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/aragon/area/3382141854",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/aragon/area/3382141854"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC060",
+    "nombre": "Embid de Ariza",
+    "lat": 41.382261,
+    "lon": -1.971022
+   },
+   "campos": {
+    "nombre": "Embid de Ariza",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/embid-de-ariza",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/embid-de-ariza"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC066",
+    "nombre": "Santuario del Moncayo",
+    "lat": 41.790364,
+    "lon": -1.818016
+   },
+   "campos": {
+    "nombre": "Santuario del Moncayo",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/aragon/area/3810864840",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/aragon/area/3810864840"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC071",
+    "nombre": "Almonacid de la Cuba",
+    "lat": 41.277656,
+    "lon": -0.791604
+   },
+   "campos": {
+    "nombre": "Almonacid de la Cuba",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/aragon/area/4318046349",
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/",
+    "https://www.thecrag.com/es/escalar/spain/aragon/area/4318046349"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gomaESC087",
+    "nombre": "Embalse de Santolea",
+    "lat": 40.768147,
+    "lon": -0.319102
+   },
+   "campos": {
+    "nombre": "Embalse de Santolea",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": null,
+    "croquis": null,
+    "origen": "https://idearagon.aragon.es/visor/",
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://idearagon.aragon.es/visor/"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c43230",
+    "nombre": "Mallos de Riglos - El Pison",
+    "lat": 42.35056,
+    "lon": -0.72811
+   },
+   "campos": {
+    "nombre": "Mallos de Riglos",
+    "estilos": "dl",
+    "roca": "conglomerate",
+    "orient": "S",
+    "nv": 271,
+    "gmin": "3a",
+    "gmax": "7c+",
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/riglos",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/riglos/topos",
+    "origen": null,
+    "regulacion": "Sin restricción vigente conocida: la última limitación del Gobierno de Aragón por buitre leonado (vías del Firé) ya no está en vigor según Montaña Regulada (actualizado 4-2-2025): https://montanaregulada.org/area/riglos"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/riglos",
+    "https://montanaregulada.org/area/riglos",
+    "https://www.camptocamp.org/waypoints/102627"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w589506994",
+    "nombre": "El Camino",
+    "lat": 42.28816,
+    "lon": -0.07904
+   },
+   "campos": {
+    "nombre": "Rodellar",
+    "estilos": "d",
+    "roca": "limestone",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Unos 10 min andando desde el pueblo hasta el cañón; aparcar en el pueblo sin cortar el paso a tractores.",
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/rodellar",
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Rodellar es sector permitido todo el año para escalada deportiva dentro del Parque Natural de Guara. Parque Natural de la Sierra y Cañones de Guara: escalada regulada por la Orden de 28-12-2015 (BOA 8-2-2016), con sectores permitidos, periodos y zonas de tranquilidad; consultar el folleto oficial: https://www.aragon.es/documents/20127/674325/GUARA.pdf/ff4b6fed-9196-86f8-0f96-fe467cef81ef"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/rodellar",
+    "https://www.aragon.es/documents/20127/674325/GUARA.pdf/ff4b6fed-9196-86f8-0f96-fe467cef81ef"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c154853",
+    "nombre": "Vadiello - Mallos de Liguerri",
+    "lat": 42.24346,
+    "lon": -0.28158
+   },
+   "campos": {
+    "nombre": "Vadiello",
+    "estilos": "dl",
+    "roca": "conglomerate",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/huesca-area/area/1845407394",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/huesca-area/area/1845407394/topos",
+    "origen": null,
+    "regulacion": "Parque Natural de Guara: la mayoría de sectores de Vadiello permitidos todo el año (deportiva); en la Pared de Entrenamiento, por encima del final de las clavijas de la Canal del Palomo, solo del 1/8 al 30/11; Paredes Rojas, Mallo Loco, Mallos de Ligüerri (este punto) y Macizo del Borón: solo clásica del 1/8 al 30/11. Prohibido acampar y bañarse en el embalse. Parque Natural de la Sierra y Cañones de Guara: escalada regulada por la Orden de 28-12-2015 (BOA 8-2-2016), con sectores permitidos, periodos y zonas de tranquilidad; consultar el folleto oficial: https://www.aragon.es/documents/20127/674325/GUARA.pdf/ff4b6fed-9196-86f8-0f96-fe467cef81ef · https://montanaregulada.org/area/vadiello"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/huesca-area/area/1845407394",
+    "https://www.aragon.es/documents/20127/674325/GUARA.pdf/ff4b6fed-9196-86f8-0f96-fe467cef81ef",
+    "https://montanaregulada.org/area/vadiello"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n13244978295",
+    "nombre": "Escuela de Escalada Las Torcas de Chodes",
+    "lat": 41.49378,
+    "lon": -1.46097
+   },
+   "campos": {
+    "nombre": "Morata de Jalón – Las Torcas de Chodes",
+    "estilos": "dl",
+    "roca": "limestone",
+    "orient": null,
+    "nv": 600,
+    "gmin": "3b+",
+    "gmax": "8b+",
+    "long_max": 100,
+    "acceso": "10–20 min, suave. Desde Chodes, primera calle a la derecha y pista hasta el aparcamiento señalizado (gratuito); respetar los huertos.",
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/morata-de-jalon",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/morata-de-jalon/topos",
+    "origen": null,
+    "regulacion": "Prohibido acampar en las zonas de escalada (según theCrag)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/morata-de-jalon"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n4451968801",
+    "nombre": "Higuera de la Peña o Sector Sombra",
+    "lat": 41.45385,
+    "lon": -0.982
+   },
+   "campos": {
+    "nombre": "Jaulín",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/jaulin",
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Según Montaña Regulada, escalada solo permitida a personas federadas: https://montanaregulada.org/area/jaulin"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/jaulin",
+    "https://montanaregulada.org/area/jaulin"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c1160100",
+    "nombre": "Mallos d'Agüero",
+    "lat": 42.3592,
+    "lon": -0.79598
+   },
+   "campos": {
+    "nombre": "Mallos de Agüero",
+    "estilos": "dl",
+    "roca": "conglomerate",
+    "orient": null,
+    "nv": 52,
+    "gmin": "4a",
+    "gmax": "8b",
+    "long_max": 160,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/aguero",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/aguero/topos",
+    "origen": null,
+    "regulacion": "Sector As Gargantas: solo escalada deportiva del 1/8 al 28/2 (prohibido 1/3–31/7); Cueva Os Chitanos y El Purgatorio podrían estar en zona de reserva: https://montanaregulada.org/area/mallos-de-agueero"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/aguero",
+    "https://montanaregulada.org/area/mallos-de-agueero"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c752246",
+    "nombre": "Peña Rueba - Cara S - Mallo la Mora",
+    "lat": 42.35594,
+    "lon": -0.761
+   },
+   "campos": {
+    "nombre": "Peña Rueba (Murillo de Gállego)",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/huesca-area/area/3186778356",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/huesca-area/area/3186778356"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w374480250",
+    "nombre": "Paredes de la Predicadera",
+    "lat": 42.25643,
+    "lon": -0.25317
+   },
+   "campos": {
+    "nombre": "Peña Predicadera",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/predicadera",
+    "croquis": null,
+    "origen": null,
+    "regulacion": "La Predicadera es sector permitido todo el año para escalada deportiva en el Parque Natural de Guara. Parque Natural de la Sierra y Cañones de Guara: escalada regulada por la Orden de 28-12-2015 (BOA 8-2-2016), con sectores permitidos, periodos y zonas de tranquilidad; consultar el folleto oficial: https://www.aragon.es/documents/20127/674325/GUARA.pdf/ff4b6fed-9196-86f8-0f96-fe467cef81ef"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/predicadera",
+    "https://www.aragon.es/documents/20127/674325/GUARA.pdf/ff4b6fed-9196-86f8-0f96-fe467cef81ef"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n13397592879",
+    "nombre": "Valcheladas",
+    "lat": 42.04258,
+    "lon": 0.04197
+   },
+   "campos": {
+    "nombre": "Valcheladas (Barbastro)",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/valcheladas",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/valcheladas"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n2518678086",
+    "nombre": "Pared del Santo Cristo",
+    "lat": 42.10557,
+    "lon": 0.2623
+   },
+   "campos": {
+    "nombre": "Olvena (Cresta de la Cruz / Peña del Santo Cristo)",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/olvena",
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Hubo limitación por alimoche en la pared de la Peña del Santo Cristo (zona de «Axterix», «Frixis» y «Duquesa Esmeralda», 1/4–31/8) que terminó en 2025; la Cresta de la Cruz y la ferrata no estaban afectadas: https://montanaregulada.org/area/olvena"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/olvena",
+    "https://montanaregulada.org/area/olvena"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n10240317221",
+    "nombre": "Alpargateros",
+    "lat": 42.06146,
+    "lon": 0.28447
+   },
+   "campos": {
+    "nombre": "Pared de los Alpargateros",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/huesca-area/area/5835818076",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/huesca-area/area/5835818076"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c1965622",
+    "nombre": "Santa Ana",
+    "lat": 41.8791,
+    "lon": 0.57879
+   },
+   "campos": {
+    "nombre": "Santa Ana (embalse de Santa Ana)",
+    "estilos": "d",
+    "roca": "limestone",
+    "orient": null,
+    "nv": 264,
+    "gmin": "4a",
+    "gmax": "9a+",
+    "long_max": 48,
+    "acceso": "Desde la N-230 seguir «Presa Santa Ana» y a la derecha en el cartel de escaladores.",
+    "parking": [
+     41.878056,
+     0.578889
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/santa-ana",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/santa-ana/topos",
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/santa-ana"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c189366",
+    "nombre": "Montrebei - Paroi d'Aragon",
+    "lat": 42.07444,
+    "lon": 0.67074
+   },
+   "campos": {
+    "nombre": "Congosto de Montrebei – Pared de Aragón",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/montrebei",
+    "croquis": null,
+    "origen": null,
+    "regulacion": "ZEPA Montsec: la restricción por quebrantahuesos (1/12–31/7) estuvo vigente hasta 2022; sin restricciones a enero de 2025 según Montaña Regulada (comprobar cada año): https://montanaregulada.org/area/montrebei-pared-de-aragon"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/montrebei",
+    "https://montanaregulada.org/area/montrebei-pared-de-aragon"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c688689",
+    "nombre": "Vallée d'Ansó - Tozal de la Espelunga",
+    "lat": 42.84682,
+    "lon": -0.82393
+   },
+   "campos": {
+    "nombre": "Valle de Ansó",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/valle-de-ans",
+    "croquis": null,
+    "origen": null,
+    "regulacion": "ZEPA Los Valles: la limitación por quebrantahuesos terminó en 2024 según Montaña Regulada; comprobar si se renueva: https://montanaregulada.org/area/anso"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/valle-de-ans",
+    "https://montanaregulada.org/area/anso"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c1064633",
+    "nombre": "Lízara - Pared de la Cueva",
+    "lat": 42.76365,
+    "lon": -0.63084
+   },
+   "campos": {
+    "nombre": "Lizara",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/huesca-area/area/4046114241",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/huesca-area/area/4046114241"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c1949758",
+    "nombre": "Piedras Rojas",
+    "lat": 42.7854,
+    "lon": -0.52132
+   },
+   "campos": {
+    "nombre": "Piedras Rojas (Candanchú)",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/candanchu",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/candanchu"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w763727147",
+    "nombre": "Coll de Ladrones",
+    "lat": 42.76375,
+    "lon": -0.50905
+   },
+   "campos": {
+    "nombre": "Coll de Ladrones (Canfranc)",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/coll-de-ladrones",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/coll-de-ladrones"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c565162",
+    "nombre": "Forronias",
+    "lat": 42.73173,
+    "lon": -0.26639
+   },
+   "campos": {
+    "nombre": "Forronías (Panticosa)",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/valle-de-tena/forronias-panticosa",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/valle-de-tena/forronias-panticosa"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n5267864661",
+    "nombre": "Escuela escalada y via ferrata Escarrilla",
+    "lat": 42.73847,
+    "lon": -0.31491
+   },
+   "campos": {
+    "nombre": "Escarrilla",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/valle-de-tena/escarilla",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/valle-de-tena/escarilla"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n11948611707",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 42.69594,
+    "lon": -0.10524
+   },
+   "campos": {
+    "nombre": "Bujaruelo",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/huesca-area/area/11948028642",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/huesca-area/area/11948028642"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c1712923",
+    "nombre": "Revilla - Secteur Village",
+    "lat": 42.59861,
+    "lon": 0.14364
+   },
+   "campos": {
+    "nombre": "Revilla",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/huesca-area/area/1382446578",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/huesca-area/area/1382446578"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c907741",
+    "nombre": "Las Devotas",
+    "lat": 42.56484,
+    "lon": 0.20363
+   },
+   "campos": {
+    "nombre": "Las Devotas",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/las-devotas",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/las-devotas"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c1117172",
+    "nombre": "Falaise de Sacs",
+    "lat": 42.62038,
+    "lon": 0.53141
+   },
+   "campos": {
+    "nombre": "Els Sacs (Benasque)",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/valle-de-benasque-cerler/els-sacs",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/valle-de-benasque-cerler/els-sacs"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n3647022966",
+    "nombre": "Ampriu Palestras",
+    "lat": 42.57342,
+    "lon": 0.56088
+   },
+   "campos": {
+    "nombre": "Palestras de l'Ampriu (Cerler)",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/valle-de-benasque-cerler/palestras-de-lampriu",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/valle-de-benasque-cerler/palestras-de-lampriu"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c580835",
+    "nombre": "Turbón pared SW",
+    "lat": 42.41511,
+    "lon": 0.47198
+   },
+   "campos": {
+    "nombre": "El Turbón",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": null,
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Vías «Erizón Wall» y «Akupuntura»: prohibido acceder y escalar del 1/4 al 31/7: https://montanaregulada.org/area/el-turbon"
+   },
+   "fuentes": [
+    "https://montanaregulada.org/area/el-turbon"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c486525",
+    "nombre": "Santorens",
+    "lat": 42.35384,
+    "lon": 0.72317
+   },
+   "campos": {
+    "nombre": "Santoréns",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/huesca-area/area/5332021185",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/huesca-area/area/5332021185"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c109500",
+    "nombre": "Los Pinares de Rodeno (Albarracin)",
+    "lat": 40.38988,
+    "lon": -1.40299
+   },
+   "campos": {
+    "nombre": "Albarracín – Pinares de Rodeno (bloque)",
+    "estilos": "b",
+    "roca": "sandstone",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/valencia-cuenca-area/albarracin",
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Prohibido escalar a menos de 30 m de abrigos con arte rupestre y en los bloques visibles desde la pista; sectores Acantilados, Península, Psicokiller y Mirador prohibidos; Masía y Sol en propiedad privada (prohibidos); parte alta de Valle de Madera prohibida (Paisaje Protegido de los Pinares de Rodeno). Resumen y enlaces: https://montanaregulada.org/area/albarracin-pinares-de-rodeno · https://escaladasosteniblealbarracin.blogspot.com/"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/valencia-cuenca-area/albarracin",
+    "https://montanaregulada.org/area/albarracin-pinares-de-rodeno"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w971357338",
+    "nombre": "Cueva",
+    "lat": 40.1266,
+    "lon": -0.6821
+   },
+   "campos": {
+    "nombre": "Alto Mijares – Olba",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/alto-mijares",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/alto-mijares"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c816816",
+    "nombre": "Organos de Montoro",
+    "lat": 40.68453,
+    "lon": -0.5615
+   },
+   "campos": {
+    "nombre": "Órganos de Montoro",
+    "estilos": "l",
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/organo-de-montoro",
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Prohibida cualquier actividad de enero a agosto (ambos incluidos) y no se pueden abrir vías nuevas: https://montanaregulada.org/area/organos-de-montoro"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/organo-de-montoro",
+    "https://montanaregulada.org/area/organos-de-montoro"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c1249963",
+    "nombre": "Peñas de Masmut",
+    "lat": 40.74728,
+    "lon": 0.06352
+   },
+   "campos": {
+    "nombre": "Roques del Mas Mut (Peñarroya de Tastavins)",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/roques-del-mas-mut",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/roques-del-mas-mut"
    ],
    "confianza": "baja"
   }
