@@ -1,3 +1,4 @@
+// CanterMaps v3.55 (2026-12-11 00:08, chat CanterMaps aludes y meteo; encargo de Rafael 2026-12-10 23:17): «❄️ Aludes y meteo en esta zona» en las fichas de invierno (esquí de travesía, raquetas, alpinismo, crestas, hielo y esquí nórdico) con las fuentes de SU zona ordenadas por fiabilidad (AEMET como una fuente más) y el NIVEL DE PELIGRO DEL DÍA (1–5, datos abiertos de EAWS) donde se publica; sección «❄️ Aludes y meteo de montaña» por zonas (botón del panel, #aludes-meteo) — aludes-meteo.js + aludes-zonas.json (microrregiones EAWS)
 // CanterMaps v3.54 (2026-12-10 23:53, chat CanterMaps avisos de material; encargo de Rafael 2026-12-10 23:14): sección «⚠️ Avisos de material» — avisos de seguridad y retiradas de material de montaña (solo fuentes oficiales) con buscador «Comprueba tu material», navegación por tipo y marca y los de los últimos 6 meses destacados (botón en el panel y línea en la bienvenida). Código en avisos-material.js; datos en avisos-material.json; propuestas en propuestas/avisos-material-nuevos.json.
 // CanterMaps v3.53 (2026-12-10 23:50, chat CanterMaps bienvenida y guías; Rafael 23:12): BIENVENIDA con el texto «¿Qué es CanterMaps?» y GUÍAS EN PAPEL — sección «📚 Guías en papel» en la ficha (título, autores, editorial, año y «dónde conseguirla») con guias-papel.json (cada guía con los ids de filas que cubre; cruces dudosos en propuestas/guias-papel-propuestas.json).
 // CanterMaps v3.52 (2026-12-10 23:55, Rafael 23:01 y 23:25, chat CanterMaps encuesta): ENCUESTAS en el «¿Fuiste?» — escalada (solo lo que falta o es estimado: tipo, roca, orientación, vías, grados, altura, equipada, parking, aproximación, restricciones, croquis) y barrancos (estado con fecha: acceso, salida, agua, mojarse, caudal, instalaciones + parkings, combinación y tiempos si faltan); «🌊 Último estado reportado» en la ficha del barranco, según usuarios y aparte de la fuente. Los datos van como propuesta (no cambian el mapa); el croquis espera en el móvil al tipo «encuesta» del servidor.
@@ -678,7 +679,7 @@ function ficha(p) {
     p.t === 'p' ? ['Calidad', ['0/5 negro', '1/5 morado', '2/5 rojo', '3/5 azul', '4/5 verde', '5/5 verde'][calidad(p)] + ' — servicios + gratis'] : null,
     p.t === 'p' && p.pn ? ['Parking', p.pn.replace(/\s*https?:\/\/\S+$/, '')] : null, p.ep ? ['Época', p.ep] : null, p.de ? ['Nota', p.de] : null, VQ[p.t] ? valFilaQ(p.id, p.t) : null].filter(Boolean);   // v2.39
   const urls = '<small>Enlaces de las fuentes: arriba</small>';
-  return `<div class="pop"><b>${esc(p.n || '(sin nombre)')}</b>${p.nd ? `<div class="ndav">⚠️ <b>Sin interés deportivo</b>: ${esc(p.nd)}. Sale porque has desmarcado «Solo interés deportivo» (para investigación o exploración).</div>` : ''}${fichaFuentes(p)}<table>${R.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>${fichaEnlaces(p)}${fichaMZ(p)}${p.t === 'b' || p.t === 'f' || p.t === 'r' || p.t === 'c' ? fichaParkings(p) : ''}${urls}
+  return `<div class="pop"><b>${esc(p.n || '(sin nombre)')}</b>${p.nd ? `<div class="ndav">⚠️ <b>Sin interés deportivo</b>: ${esc(p.nd)}. Sale porque has desmarcado «Solo interés deportivo» (para investigación o exploración).</div>` : ''}${fichaFuentes(p)}<table>${R.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>${fichaEnlaces(p)}${p.t === 'n' ? almFicha(p) : ''}${fichaMZ(p)}${p.t === 'b' || p.t === 'f' || p.t === 'r' || p.t === 'c' ? fichaParkings(p) : ''}${urls}
   
   ${p.t === 'b' || p.t === 'f' ? ` · <a href="https://www.google.com/search?q=${encodeURIComponent('site:wikiloc.com ' + (p.n || '') + ' ' + (p.pr || ''))}" target="_blank" rel="noopener">${wikilocs(p).length ? 'Otras rutas en Wikiloc' : 'Buscar en Wikiloc'}</a>` : ''}
   ${p.t === 'b' || p.t === 'f' || p.t === 'r' ? '' : ` · <a href="https://www.google.com/maps/dir/?api=1&destination=${p.la},${p.lo}" target="_blank" rel="noopener" class="gps" title="Cómo llegar (GPS)" aria-label="Cómo llegar (GPS)">${GPSI} GPS</a>`}
@@ -958,11 +959,14 @@ const YCOL = ['#2e9e4f', '#2f6fd0', '#d23a2f', '#8a3fc4', '#111', '#8a8f8c'];   
 const YGN = {e: 'Esquí de travesía', r: 'Raquetas', a: 'Alpinismo / crestas / hielo', s: 'Escalada', f: 'Vía ferrata'};
 const YGI = {e: '⛷', r: '🥾', a: '🏔', s: '🧗', f: '🪜'};
 const YTL = {e: 'esquí de travesía', r: 'raquetas', a: 'alpinismo', s: 'escalada', f: 'ferrata'};
+// v3.55 (2026-12-11, chat CanterMaps aludes y meteo): la sección de la ficha la pinta aludes-meteo.js (fuentes por zona y nivel del día de EAWS); ALUD queda de reserva si ese archivo no ha cargado.
+function almFicha(y) { if (window.cmAludes) return window.cmAludes.ficha(y.la, y.lo, y.cc); const a = ALUD[y.av >= 0 ? y.av : 0] || ALUD[0];
+  return `<div class="alud"><b>⚠ Nieve: boletín de peligro de aludes</b><br>${a.map(a => `<a href="${a[1]}" target="_blank" rel="noopener">${esc(a[0])}</a>`).join('<br>')}<br><small>Consulta siempre el boletín oficial completo antes de salir; el nivel puede cambiar a lo largo del día.</small></div>`; }
 // Boletín de peligro de aludes (solo ENLACE a la fuente oficial; el riesgo del día hay que leerlo allí).
 const AEMET_BPA = 'https://www.aemet.es/es/eltiempo/prediccion/montana/boletin_peligro_aludes', AEMET_DOC = 'https://www.aemet.es/documentos/es/eltiempo/prediccion/montana/boletin_peligro_aludes/';
 const ALUD = {
   0: [['AEMET — predicción de montaña (no hay boletín de aludes propio de esta zona)', 'https://www.aemet.es/es/eltiempo/prediccion/montana'], ['AEMET — boletines de peligro de aludes', AEMET_BPA]],
-  1: [['AEMET — BPA Pirineo navarro y aragonés', AEMET_DOC + 'BPA_Pirineo_Nav_Ara.pdf'], ['AEMET — todos los boletines', AEMET_BPA]],
+  1: [['AEMET — BPA Pirineo navarro', AEMET_DOC + 'BPA_Pirineo_Nav.pdf'], ['AEMET — todos los boletines', AEMET_BPA]],
   2: [['ICGC — Butlletí de perill d\'allaus (Pirineu de Catalunya)', 'https://bpa.icgc.cat/'], ['AEMET — BPA Pirineo catalán', AEMET_DOC + 'BPA_Pirineo_Cat.pdf']],
   3: [['Centre de Lauegi d\'Aran — boletín de aludes de Aran', 'https://lauegi.report/'], ['AEMET — BPA Pirineo catalán', AEMET_DOC + 'BPA_Pirineo_Cat.pdf']],
   4: [['AEMET — BPA P. N. de los Picos de Europa', AEMET_DOC + 'BPA_PN_Picos_Europa.pdf'], ['AEMET — todos los boletines', AEMET_BPA]],
@@ -1158,7 +1162,7 @@ function fichaY(y) {
       x.mu ? ['Inicio', x.mu + (x.dep ? ' (' + x.dep + ')' : '') + ' — el punto del mapa'] : null, x.ins && x.ins !== y.n ? ['Instalación', x.ins] : null,
       /^[A-Z]{2,3}$/.test(y.cc) ? ['País', y.pr] : [y.cc === y.pr ? 'Zona' : 'Provincia', y.pr + (y.cc && y.cc !== y.pr ? ' (' + y.cc + ')' : '')],   // v1.94: Europa
       ['Ojo', y.fu === 'o' ? 'Solo datos factuales de ' + (x.fn || 'la fuente') + ' (posición, dificultad, desnivel…): mira su ficha completa y las condiciones de nieve antes de salir.' : y.fu === 'd' ? 'Del censo oficial francés solo tenemos el punto (normalmente la salida), el nombre y el municipio: mira el trazado en la oficina de turismo o la estación y las condiciones de nieve antes de salir.' : FU ? 'Datos resumidos de ' + FU[0] + ': mira su ficha completa y las condiciones de nieve antes de salir.' : 'El punto es el inicio o el centro del trazado de OpenStreetMap: mira el trazado completo, una reseña y las condiciones de nieve antes de salir.']];
-    const av = y.av >= 0 ? `<div class="alud"><b>⚠ Nieve: boletín de peligro de aludes</b><br>${ALUD[y.av].map(a => `<a href="${a[1]}" target="_blank" rel="noopener">${esc(a[0])}</a>`).join('<br>')}<br><small>Solo enlace: el peligro del día se consulta en la web oficial (temporada: diciembre–mayo).</small></div>` : '';
+    const av = y.av >= 0 ? almFicha(y) : '';   // v3.55: «❄️ Aludes y meteo en esta zona» (aludes-meteo.js)
     const rg = regY(x);
     const ws = (FU ? `<a class="ft" href="${esc(FU[1])}" target="_blank" rel="noopener">${esc(FU[0])}</a>` + (x.fx || []).map(f => `<a class="ft" href="${esc(f[1])}" target="_blank" rel="noopener">${esc(f[0])}</a>`).join('') : y.osm.slice(0, 3).map((k, i) => `<a class="ft" href="${url(k)}" target="_blank" rel="noopener">OpenStreetMap${y.osm.length > 1 ? ' ' + (i + 1) : ''}</a>`).join('')) + (y.web ? `<a class="ft" href="${esc(y.web)}" target="_blank" rel="noopener">Web</a>` : '');
     const fte = y.fu === 'o' ? `Fuente: <a href="${esc(FU[1])}" target="_blank" rel="noopener">${esc(FU[2])}</a> · solo datos factuales, sin textos ni imágenes` + (x.pf ? ` · posición: ${esc(x.pf)}` : '') : FU ? `Fuente: <a href="${FU[1]}" target="_blank" rel="noopener">${esc(FU[2])}</a> · <a href="${FU[4]}" target="_blank" rel="noopener">${FU[3]}</a> (datos resumidos)` : 'Fuente: © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL)';
@@ -1171,7 +1175,7 @@ function fichaY(y) {
       y.dn ? ['Desnivel', '+' + y.dn + ' m'] : null, y.am ? ['Altitud máx.', y.am + ' m'] : null, y.or ? ['Orientación', y.or] : null,
       y.du ? ['Duración', y.du + (y.du === '1' ? ' día' : ' días')] : null, y.ma ? ['Macizo', y.ma] : null, [y.eu ? 'Zona' : 'Provincia', (y.pr ? y.pr + ' ' : '') + (y.cc ? '(' + y.cc + ')' : '')],
       ['Ojo', 'El punto es el que da Camptocamp (a menudo la cumbre o el inicio): mira la reseña, la traza y las condiciones antes de salir.']];
-    const av = y.av >= 0 ? `<div class="alud"><b>⚠ Nieve: boletín de peligro de aludes</b><br>${ALUD[y.av].map(a => `<a href="${a[1]}" target="_blank" rel="noopener">${esc(a[0])}</a>`).join('<br>')}<br><small>Solo enlace: el peligro del día se consulta en la web oficial (temporada: diciembre–mayo).</small></div>` : '';
+    const av = y.av >= 0 ? almFicha(y) : '';   // v3.55: «❄️ Aludes y meteo en esta zona» (aludes-meteo.js)
     return `<div class="pop"><b>${esc(y.n || 'Itinerario')}</b><div class="fts"><a class="ft" href="${u}" target="_blank" rel="noopener">Camptocamp</a></div>${y.rs ? `<p class="yrs">${esc(y.rs)}</p>` : ''}${tabla(R)}${regY(y.x)}${av}
     ${gm}<p class="yat"><small>Fuente: <a href="${u}" target="_blank" rel="noopener">Camptocamp.org</a> · © <a href="${hist}" target="_blank" rel="noopener">sus autores</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" target="_blank" rel="noopener">CC BY-SA 3.0</a> (resumen recortado)</small></p></div>`;
   }
@@ -2288,7 +2292,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.54';
+const APP_V = 'v3.55';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
