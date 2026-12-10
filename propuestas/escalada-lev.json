@@ -1,6 +1,6 @@
 {
  "zona": "Comunitat Valenciana, Región de Murcia e Islas Baleares",
- "generado": "2026-12-10 13:12",
+ "generado": "2026-12-10 13:13",
  "nota": "Propuestas del agente «escalada lev» para el integrador. Datos factuales resumidos con palabras propias (nº de vías, grados, roca, orientación, altura); nada copiado: textos, croquis e imágenes solo por ENLACE. estilos con los códigos de escalada.json (d deportiva, c clásica, b bloque, t top-rope, l varios largos, x mixta, h hielo, w psicobloc), roca en castellano. Coordenadas de ref: las de la fila existente; en filas «nuevo», coordenadas publicadas abiertamente en la ficha de la FEMECV (punto de la zona/aparcamiento según la ficha). «parking» solo si la fuente lo da. Las regulaciones cambian cada año: el enlace manda.",
  "items": [
   {
@@ -124,6 +124,7 @@
     "origen": null,
     "regulacion": "Gran parte dentro del Paraje Natural Municipal Los Calderones: equipar solo consultando con el forestal; acampada libre prohibida — https://www.femecv.com/escalada/chulilla",
     "zona": "Chulilla (Valencia)",
+    "oculta": 0,
     "nota": "theCrag: ~1.330 vías, sobre todo deportiva, muchas de más de 30 m; sectores Pantano, Pueblo/Boca de la Voz, Barranquillo-Falfiguera, Tabaira, Cherales"
    },
    "fuentes": [
@@ -3414,6 +3415,1173 @@
    },
    "fuentes": [
     "https://www.thecrag.com/en/climbing/spain/castellon/area/13512691464"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1231452014",
+    "nombre": "La Peneta",
+    "lat": 39.65518,
+    "lon": -0.89508
+   },
+   "campos": {
+    "nombre": "Chulilla — La Peneta",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/chulilla",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/chulilla",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Chulilla (Valencia)",
+    "nota": "Sector OSM oculto de Chulilla (theCrag: ~1.330 vías en total)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/chulilla"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1231847469",
+    "nombre": "Muro de las Lamentaciones",
+    "lat": 39.65913,
+    "lon": -0.89513
+   },
+   "campos": {
+    "nombre": "Chulilla — Muro de las Lamentaciones",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/chulilla",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/chulilla",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Chulilla (Valencia)",
+    "nota": "Sector OSM oculto de Chulilla (theCrag: ~1.330 vías en total)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/chulilla"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n14335746409",
+    "nombre": "La Ceguera",
+    "lat": 39.65905,
+    "lon": -0.89177
+   },
+   "campos": {
+    "nombre": "Chulilla — La Ceguera",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/chulilla",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/chulilla",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Chulilla (Valencia)",
+    "nota": "Sector OSM oculto de Chulilla (theCrag: ~1.330 vías en total)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/chulilla"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n14335718177",
+    "nombre": "Los Perros",
+    "lat": 39.65938,
+    "lon": -0.89169
+   },
+   "campos": {
+    "nombre": "Chulilla — Los Perros",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/chulilla",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/chulilla",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Chulilla (Valencia)",
+    "nota": "Sector OSM oculto de Chulilla (theCrag: ~1.330 vías en total)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/chulilla"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1256795706",
+    "nombre": "La Ley del Relampago",
+    "lat": 39.65259,
+    "lon": -0.89436
+   },
+   "campos": {
+    "nombre": "Chulilla — La Ley del Relampago",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/chulilla",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/chulilla",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Chulilla (Valencia)",
+    "nota": "Sector OSM oculto de Chulilla (theCrag: ~1.330 vías en total)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/chulilla"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1256795707",
+    "nombre": "Prehistorico",
+    "lat": 39.65235,
+    "lon": -0.89538
+   },
+   "campos": {
+    "nombre": "Chulilla — Prehistorico",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/chulilla",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/chulilla",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Chulilla (Valencia)",
+    "nota": "Sector OSM oculto de Chulilla (theCrag: ~1.330 vías en total)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/chulilla"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1136647902",
+    "nombre": "Frailecico",
+    "lat": 39.65198,
+    "lon": -0.89763
+   },
+   "campos": {
+    "nombre": "Chulilla — Frailecico",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/chulilla",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/chulilla",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Chulilla (Valencia)",
+    "nota": "Sector OSM oculto de Chulilla (theCrag: ~1.330 vías en total)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/chulilla"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w222484677",
+    "nombre": "El Peregri",
+    "lat": 39.65508,
+    "lon": -0.90157
+   },
+   "campos": {
+    "nombre": "Chulilla — El Peregri",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/chulilla",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/chulilla",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Chulilla (Valencia)",
+    "nota": "Sector OSM oculto de Chulilla (theCrag: ~1.330 vías en total)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/chulilla"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1257966624",
+    "nombre": "Pena del Reloj",
+    "lat": 39.65033,
+    "lon": -0.89753
+   },
+   "campos": {
+    "nombre": "Chulilla — Pena del Reloj",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/chulilla",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/chulilla",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Chulilla (Valencia)",
+    "nota": "Sector OSM oculto de Chulilla (theCrag: ~1.330 vías en total)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/chulilla"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1230167924",
+    "nombre": "Oasis",
+    "lat": 39.66231,
+    "lon": -0.90136
+   },
+   "campos": {
+    "nombre": "Chulilla — Oasis",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/chulilla",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/chulilla",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Chulilla (Valencia)",
+    "nota": "Sector OSM oculto de Chulilla (theCrag: ~1.330 vías en total)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/chulilla"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1237709083",
+    "nombre": "Nanopark",
+    "lat": 39.66428,
+    "lon": -0.89848
+   },
+   "campos": {
+    "nombre": "Chulilla — Nanopark",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/chulilla",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/chulilla",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Chulilla (Valencia)",
+    "nota": "Sector OSM oculto de Chulilla (theCrag: ~1.330 vías en total)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/chulilla"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1231847473",
+    "nombre": "Master",
+    "lat": 39.66183,
+    "lon": -0.9034
+   },
+   "campos": {
+    "nombre": "Chulilla — Master",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/chulilla",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/chulilla",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Chulilla (Valencia)",
+    "nota": "Sector OSM oculto de Chulilla (theCrag: ~1.330 vías en total)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/chulilla"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1237470516",
+    "nombre": "Ca Germa",
+    "lat": 39.66526,
+    "lon": -0.89668
+   },
+   "campos": {
+    "nombre": "Chulilla — Ca Germa",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/chulilla",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/chulilla",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Chulilla (Valencia)",
+    "nota": "Sector OSM oculto de Chulilla (theCrag: ~1.330 vías en total)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/chulilla"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1278723958",
+    "nombre": "Lorito azul",
+    "lat": 39.66179,
+    "lon": -0.90561
+   },
+   "campos": {
+    "nombre": "Chulilla — Lorito azul",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/chulilla",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/chulilla",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Chulilla (Valencia)",
+    "nota": "Sector OSM oculto de Chulilla (theCrag: ~1.330 vías en total)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/chulilla"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n14335679860",
+    "nombre": "Cañaveral",
+    "lat": 39.6679,
+    "lon": -0.89487
+   },
+   "campos": {
+    "nombre": "Chulilla — Cañaveral",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/chulilla",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/chulilla",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Chulilla (Valencia)",
+    "nota": "Sector OSM oculto de Chulilla (theCrag: ~1.330 vías en total)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/chulilla"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n14335743017",
+    "nombre": "Miguel Gómez",
+    "lat": 39.66818,
+    "lon": -0.89442
+   },
+   "campos": {
+    "nombre": "Chulilla — Miguel Gómez",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/chulilla",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/chulilla",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Chulilla (Valencia)",
+    "nota": "Sector OSM oculto de Chulilla (theCrag: ~1.330 vías en total)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/chulilla"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n5238819583",
+    "nombre": "Chulilla - Sector Cherales",
+    "lat": 39.61199,
+    "lon": -0.86824
+   },
+   "campos": {
+    "nombre": "Chulilla — Sector Cherales",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": 81,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/chulilla/area/3070323132",
+    "croquis": "https://www.thecrag.com/en/climbing/spain/chulilla/area/3070323132",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Chulilla (Valencia)",
+    "nota": "Sector Cherales de theCrag: 81 vías"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/chulilla"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1135674188",
+    "nombre": "Cherales Grande",
+    "lat": 39.61093,
+    "lon": -0.86685
+   },
+   "campos": {
+    "nombre": "Chulilla — Cherales Grande",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": 81,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/chulilla/area/3070323132",
+    "croquis": "https://www.thecrag.com/en/climbing/spain/chulilla/area/3070323132",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Chulilla (Valencia)",
+    "nota": "Sector Cherales de theCrag: 81 vías"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/chulilla"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1233981235",
+    "nombre": "Cherales Datil",
+    "lat": 39.6122,
+    "lon": -0.86851
+   },
+   "campos": {
+    "nombre": "Chulilla — Cherales Datil",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": 81,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/chulilla/area/3070323132",
+    "croquis": "https://www.thecrag.com/en/climbing/spain/chulilla/area/3070323132",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Chulilla (Valencia)",
+    "nota": "Sector Cherales de theCrag: 81 vías"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/chulilla"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n10686556422",
+    "nombre": "Pesadilla",
+    "lat": 39.63722,
+    "lon": -0.87774
+   },
+   "campos": {
+    "nombre": null,
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/chulilla",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null,
+    "zona": "Chulilla / Loriguilla / Gestalgar (Valencia)",
+    "nota": "Sector oculto a 2,5–5 km de Chulilla: comprobar en theCrag a qué zona pertenece (Chulilla, Gestalgar 159 vías o Loriguilla)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/chulilla"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n9410573733",
+    "nombre": "Fantasĺa",
+    "lat": 39.63701,
+    "lon": -0.87689
+   },
+   "campos": {
+    "nombre": null,
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/chulilla",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null,
+    "zona": "Chulilla / Loriguilla / Gestalgar (Valencia)",
+    "nota": "Sector oculto a 2,5–5 km de Chulilla: comprobar en theCrag a qué zona pertenece (Chulilla, Gestalgar 159 vías o Loriguilla)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/chulilla"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n10686556423",
+    "nombre": "Colmillo",
+    "lat": 39.63685,
+    "lon": -0.87714
+   },
+   "campos": {
+    "nombre": null,
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/chulilla",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null,
+    "zona": "Chulilla / Loriguilla / Gestalgar (Valencia)",
+    "nota": "Sector oculto a 2,5–5 km de Chulilla: comprobar en theCrag a qué zona pertenece (Chulilla, Gestalgar 159 vías o Loriguilla)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/chulilla"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n10686556420",
+    "nombre": "Peña Roya",
+    "lat": 39.63697,
+    "lon": -0.87486
+   },
+   "campos": {
+    "nombre": null,
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/chulilla",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null,
+    "zona": "Chulilla / Loriguilla / Gestalgar (Valencia)",
+    "nota": "Sector oculto a 2,5–5 km de Chulilla: comprobar en theCrag a qué zona pertenece (Chulilla, Gestalgar 159 vías o Loriguilla)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/chulilla"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1135669905",
+    "nombre": "Peña Roya",
+    "lat": 39.63679,
+    "lon": -0.87474
+   },
+   "campos": {
+    "nombre": null,
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/chulilla",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null,
+    "zona": "Chulilla / Loriguilla / Gestalgar (Valencia)",
+    "nota": "Sector oculto a 2,5–5 km de Chulilla: comprobar en theCrag a qué zona pertenece (Chulilla, Gestalgar 159 vías o Loriguilla)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/chulilla"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n10686556421",
+    "nombre": "Tragapo",
+    "lat": 39.63568,
+    "lon": -0.87489
+   },
+   "campos": {
+    "nombre": null,
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/chulilla",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null,
+    "zona": "Chulilla / Loriguilla / Gestalgar (Valencia)",
+    "nota": "Sector oculto a 2,5–5 km de Chulilla: comprobar en theCrag a qué zona pertenece (Chulilla, Gestalgar 159 vías o Loriguilla)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/chulilla"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1240691423",
+    "nombre": "La Pedriza de Loriguilla",
+    "lat": 39.65883,
+    "lon": -0.92446
+   },
+   "campos": {
+    "nombre": null,
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/chulilla",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null,
+    "zona": "Chulilla / Loriguilla / Gestalgar (Valencia)",
+    "nota": "Sector oculto a 2,5–5 km de Chulilla: comprobar en theCrag a qué zona pertenece (Chulilla, Gestalgar 159 vías o Loriguilla)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/chulilla"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1136745018",
+    "nombre": "los Tubos de Loriguilla",
+    "lat": 39.69249,
+    "lon": -0.92591
+   },
+   "campos": {
+    "nombre": null,
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/chulilla",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null,
+    "zona": "Chulilla / Loriguilla / Gestalgar (Valencia)",
+    "nota": "Sector oculto a 2,5–5 km de Chulilla: comprobar en theCrag a qué zona pertenece (Chulilla, Gestalgar 159 vías o Loriguilla)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/chulilla"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-97",
+    "nombre": "Mula",
+    "lat": 38.073771,
+    "lon": -1.493969
+   },
+   "campos": {
+    "nombre": "Mula",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/area/1035026718",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/area/1035026718",
+    "origen": null,
+    "regulacion": null,
+    "nota": "Zona de theCrag con 516 vías/bloques en total (puede mezclar deportiva y bloque: la fila es de una fuente de bloque o de Camptocamp)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/area/1035026718"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-146",
+    "nombre": "Cebezo Gordo",
+    "lat": 37.800154,
+    "lon": -0.896244
+   },
+   "campos": {
+    "nombre": "Cabezo Gordo",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/area/8091827157",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/area/8091827157",
+    "origen": null,
+    "regulacion": null,
+    "nota": "Zona de theCrag con 88 vías/bloques en total (puede mezclar deportiva y bloque: la fila es de una fuente de bloque o de Camptocamp)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/area/8091827157"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c1415497",
+    "nombre": "Pedreguer - Ocaive",
+    "lat": 38.77566,
+    "lon": 0.01247
+   },
+   "campos": {
+    "nombre": "Pedreguer — Ocaive",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/2725014903",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/2725014903",
+    "origen": null,
+    "regulacion": null,
+    "nota": "Zona de theCrag con 173 vías/bloques en total (puede mezclar deportiva y bloque: la fila es de una fuente de bloque o de Camptocamp)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/2725014903"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-109",
+    "nombre": "Racoó del Cortés",
+    "lat": 38.544037,
+    "lon": -0.291052
+   },
+   "campos": {
+    "nombre": "Racó de Cortés",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/2730420774",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/2730420774",
+    "origen": null,
+    "regulacion": null,
+    "nota": "Zona de theCrag con 60 vías/bloques en total (puede mezclar deportiva y bloque: la fila es de una fuente de bloque o de Camptocamp)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/2730420774"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-105",
+    "nombre": "Moraira",
+    "lat": 38.685778,
+    "lon": 0.151749
+   },
+   "campos": {
+    "nombre": "Moraira",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/3331856412",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/3331856412",
+    "origen": null,
+    "regulacion": null,
+    "nota": "Zona de theCrag con 61 vías/bloques en total (puede mezclar deportiva y bloque: la fila es de una fuente de bloque o de Camptocamp)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/3331856412"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-110",
+    "nombre": "Villajoyosa",
+    "lat": 38.515266,
+    "lon": -0.187368
+   },
+   "campos": {
+    "nombre": "Villajoyosa",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/4411325553",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/4411325553",
+    "origen": null,
+    "regulacion": null,
+    "nota": "Zona de theCrag con 42 vías/bloques en total (puede mezclar deportiva y bloque: la fila es de una fuente de bloque o de Camptocamp)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/4411325553"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-106",
+    "nombre": "Elche",
+    "lat": 38.309386,
+    "lon": -0.713747
+   },
+   "campos": {
+    "nombre": "Elche",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/4409286087",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/4409286087",
+    "origen": null,
+    "regulacion": null,
+    "nota": "Zona de theCrag con 270 vías/bloques en total (puede mezclar deportiva y bloque: la fila es de una fuente de bloque o de Camptocamp)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/4409286087"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-76",
+    "nombre": "Crevillente",
+    "lat": 38.272722,
+    "lon": -0.809383
+   },
+   "campos": {
+    "nombre": "Crevillent",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/4496149272",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/4496149272",
+    "origen": null,
+    "regulacion": null,
+    "nota": "Zona de theCrag con 212 vías/bloques en total (puede mezclar deportiva y bloque: la fila es de una fuente de bloque o de Camptocamp)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/4496149272"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c1913798",
+    "nombre": "Pared de la Sima",
+    "lat": 38.63264,
+    "lon": -0.67783
+   },
+   "campos": {
+    "nombre": "Onil — Pared de la Sima",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/6358652436",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/6358652436",
+    "origen": null,
+    "regulacion": null,
+    "nota": "Zona de theCrag con 107 vías/bloques en total (puede mezclar deportiva y bloque: la fila es de una fuente de bloque o de Camptocamp)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/6358652436"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-8",
+    "nombre": "Costa Blanca",
+    "lat": 38.962212,
+    "lon": -0.211616
+   },
+   "campos": {
+    "nombre": "Gandia — Marxuquera",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/gandia",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/gandia",
+    "origen": null,
+    "regulacion": null,
+    "nota": "Zona de theCrag con 500 vías/bloques en total (puede mezclar deportiva y bloque: la fila es de una fuente de bloque o de Camptocamp)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/gandia"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-102",
+    "nombre": "Denia",
+    "lat": 38.822758,
+    "lon": 0.159345
+   },
+   "campos": {
+    "nombre": "Dénia — Cala Les Rotes",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/4408586931",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/4408586931",
+    "origen": null,
+    "regulacion": null,
+    "nota": "Zona de theCrag con 47 vías/bloques en total (puede mezclar deportiva y bloque: la fila es de una fuente de bloque o de Camptocamp)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/4408586931"
    ],
    "confianza": "media"
   }
