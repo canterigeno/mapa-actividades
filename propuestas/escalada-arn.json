@@ -1,0 +1,669 @@
+{
+ "zona": "Aragón, Navarra, País Vasco y La Rioja",
+ "generado": "2026-12-10 13:08",
+ "nota": "Propuestas del escalador local arn (CanterMaps jueves). Solo datos factuales con palabras propias + enlaces; nada copiado (ni reseñas ni croquis). Campos null = sin dato verificado (no cambiar lo que haya). «origen» = enlace del portal oficial que dio el punto (no usar como enlace principal). Fichero «cc-by-sa/escuelas-camptocamp.json» = filas de Camptocamp que la web ya muestra (ids c…).",
+ "items": [
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "r17080146",
+    "nombre": "Peñas de Santa Marina (Urduliz)",
+    "lat": 43.37166,
+    "lon": -2.95899
+   },
+   "campos": {
+    "nombre": "Peñas de Santa Marina (Urduliz)",
+    "estilos": "d",
+    "roca": "sandstone",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.bizkaia.eus/kirolak/escalada/zona-escalada/-/asset_publisher/Jr1pkxIhZPnM/content/zona-urduliz/880303",
+    "croquis": "https://www.bizkaia.eus/documents/880303/13022728/Urduliz+listado+v%C3%ADas.pdf/2a9591d9-038c-6520-3b6a-4c177011fffb",
+    "origen": null,
+    "regulacion": "Peñas de Urduliz (zona 42): autorizada, con aviso oficial de que pueden ponerse restricciones locales para proteger flora amenazada. Montaña Regulada recoge además vías del sector Pared principal (Kaioa, Salamandra, Lasaiki) prohibidas del 1/3 al 30/6 (https://montanaregulada.org/area/urduliz). Regulación de la Diputación Foral de Bizkaia: en Bizkaia solo está autorizado escalar en las 44 zonas de su lista; fuera de ellas no se puede escalar, equipar ni abrir vías sin autorización. Las fechas pueden cambiar cada año (consultar a principios de año) y durante una restricción tampoco se permite rápel, barranquismo, slackline ni espeleología en ese sector. Fuente: https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
+   },
+   "fuentes": [
+    "https://www.bizkaia.eus/kirolak/escalada/zona-escalada/-/asset_publisher/Jr1pkxIhZPnM/content/zona-urduliz/880303",
+    "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+    "https://montanaregulada.org/area/urduliz"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "r19660860",
+    "nombre": "Pared principal",
+    "lat": 43.37224,
+    "lon": -2.95958
+   },
+   "campos": {
+    "nombre": "Urduliz — Pared principal",
+    "estilos": "d",
+    "roca": "sandstone",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.bizkaia.eus/kirolak/escalada/zona-escalada/-/asset_publisher/Jr1pkxIhZPnM/content/zona-urduliz/880303",
+    "croquis": "https://www.bizkaia.eus/documents/880303/13022728/Urduliz+listado+v%C3%ADas.pdf/2a9591d9-038c-6520-3b6a-4c177011fffb",
+    "origen": null,
+    "regulacion": "Peñas de Urduliz (zona 42): autorizada, con aviso oficial de que pueden ponerse restricciones locales para proteger flora amenazada. Montaña Regulada recoge además vías del sector Pared principal (Kaioa, Salamandra, Lasaiki) prohibidas del 1/3 al 30/6 (https://montanaregulada.org/area/urduliz). Regulación de la Diputación Foral de Bizkaia: en Bizkaia solo está autorizado escalar en las 44 zonas de su lista; fuera de ellas no se puede escalar, equipar ni abrir vías sin autorización. Las fechas pueden cambiar cada año (consultar a principios de año) y durante una restricción tampoco se permite rápel, barranquismo, slackline ni espeleología en ese sector. Fuente: https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
+   },
+   "fuentes": [
+    "https://www.bizkaia.eus/kirolak/escalada/zona-escalada/-/asset_publisher/Jr1pkxIhZPnM/content/zona-urduliz/880303",
+    "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "r19661064",
+    "nombre": "Moruatxa Sur",
+    "lat": 43.37135,
+    "lon": -2.95894
+   },
+   "campos": {
+    "nombre": "Urduliz — Moruatxa Sur",
+    "estilos": "d",
+    "roca": "sandstone",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.bizkaia.eus/kirolak/escalada/zona-escalada/-/asset_publisher/Jr1pkxIhZPnM/content/zona-urduliz/880303",
+    "croquis": "https://www.bizkaia.eus/documents/880303/13022728/moruatza_hegoaldea.pdf/dbb8febf-8413-a443-5716-0cd9df42088d",
+    "origen": null,
+    "regulacion": "Peñas de Urduliz (zona 42): autorizada, con aviso oficial de que pueden ponerse restricciones locales para proteger flora amenazada. Montaña Regulada recoge además vías del sector Pared principal (Kaioa, Salamandra, Lasaiki) prohibidas del 1/3 al 30/6 (https://montanaregulada.org/area/urduliz). Regulación de la Diputación Foral de Bizkaia: en Bizkaia solo está autorizado escalar en las 44 zonas de su lista; fuera de ellas no se puede escalar, equipar ni abrir vías sin autorización. Las fechas pueden cambiar cada año (consultar a principios de año) y durante una restricción tampoco se permite rápel, barranquismo, slackline ni espeleología en ese sector. Fuente: https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
+   },
+   "fuentes": [
+    "https://www.bizkaia.eus/kirolak/escalada/zona-escalada/-/asset_publisher/Jr1pkxIhZPnM/content/zona-urduliz/880303",
+    "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "r19665257",
+    "nombre": "Moruatxa Norte",
+    "lat": 43.3715,
+    "lon": -2.95864
+   },
+   "campos": {
+    "nombre": "Urduliz — Moruatxa Norte",
+    "estilos": "d",
+    "roca": "sandstone",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.bizkaia.eus/kirolak/escalada/zona-escalada/-/asset_publisher/Jr1pkxIhZPnM/content/zona-urduliz/880303",
+    "croquis": "https://www.bizkaia.eus/documents/880303/13022728/moruatza_iparraldea.pdf/3473478b-e88a-5f96-5b10-63ce09944418",
+    "origen": null,
+    "regulacion": "Peñas de Urduliz (zona 42): autorizada, con aviso oficial de que pueden ponerse restricciones locales para proteger flora amenazada. Montaña Regulada recoge además vías del sector Pared principal (Kaioa, Salamandra, Lasaiki) prohibidas del 1/3 al 30/6 (https://montanaregulada.org/area/urduliz). Regulación de la Diputación Foral de Bizkaia: en Bizkaia solo está autorizado escalar en las 44 zonas de su lista; fuera de ellas no se puede escalar, equipar ni abrir vías sin autorización. Las fechas pueden cambiar cada año (consultar a principios de año) y durante una restricción tampoco se permite rápel, barranquismo, slackline ni espeleología en ese sector. Fuente: https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
+   },
+   "fuentes": [
+    "https://www.bizkaia.eus/kirolak/escalada/zona-escalada/-/asset_publisher/Jr1pkxIhZPnM/content/zona-urduliz/880303",
+    "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "r19660869",
+    "nombre": "Ikurriña Sur",
+    "lat": 43.37189,
+    "lon": -2.95982
+   },
+   "campos": {
+    "nombre": "Urduliz — Ikurriña Sur",
+    "estilos": "d",
+    "roca": "sandstone",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.bizkaia.eus/kirolak/escalada/zona-escalada/-/asset_publisher/Jr1pkxIhZPnM/content/zona-urduliz/880303",
+    "croquis": "https://www.bizkaia.eus/documents/880303/13022728/ikurrina.pdf/40a6a732-244e-6c31-fedd-fbcfca525c33",
+    "origen": null,
+    "regulacion": "Peñas de Urduliz (zona 42): autorizada, con aviso oficial de que pueden ponerse restricciones locales para proteger flora amenazada. Montaña Regulada recoge además vías del sector Pared principal (Kaioa, Salamandra, Lasaiki) prohibidas del 1/3 al 30/6 (https://montanaregulada.org/area/urduliz). Regulación de la Diputación Foral de Bizkaia: en Bizkaia solo está autorizado escalar en las 44 zonas de su lista; fuera de ellas no se puede escalar, equipar ni abrir vías sin autorización. Las fechas pueden cambiar cada año (consultar a principios de año) y durante una restricción tampoco se permite rápel, barranquismo, slackline ni espeleología en ese sector. Fuente: https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
+   },
+   "fuentes": [
+    "https://www.bizkaia.eus/kirolak/escalada/zona-escalada/-/asset_publisher/Jr1pkxIhZPnM/content/zona-urduliz/880303",
+    "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "r19665259",
+    "nombre": "Hípica",
+    "lat": 43.37118,
+    "lon": -2.95724
+   },
+   "campos": {
+    "nombre": "Urduliz — Hípica",
+    "estilos": "d",
+    "roca": "sandstone",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.bizkaia.eus/kirolak/escalada/zona-escalada/-/asset_publisher/Jr1pkxIhZPnM/content/zona-urduliz/880303",
+    "croquis": "https://www.bizkaia.eus/documents/880303/13022728/hipica.pdf/dd5dbd28-4b5f-451b-fda6-be3e0075a103",
+    "origen": null,
+    "regulacion": "Peñas de Urduliz (zona 42): autorizada, con aviso oficial de que pueden ponerse restricciones locales para proteger flora amenazada. Montaña Regulada recoge además vías del sector Pared principal (Kaioa, Salamandra, Lasaiki) prohibidas del 1/3 al 30/6 (https://montanaregulada.org/area/urduliz). Regulación de la Diputación Foral de Bizkaia: en Bizkaia solo está autorizado escalar en las 44 zonas de su lista; fuera de ellas no se puede escalar, equipar ni abrir vías sin autorización. Las fechas pueden cambiar cada año (consultar a principios de año) y durante una restricción tampoco se permite rápel, barranquismo, slackline ni espeleología en ese sector. Fuente: https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
+   },
+   "fuentes": [
+    "https://www.bizkaia.eus/kirolak/escalada/zona-escalada/-/asset_publisher/Jr1pkxIhZPnM/content/zona-urduliz/880303",
+    "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "r19665248",
+    "nombre": "Pino",
+    "lat": 43.37124,
+    "lon": -2.95812
+   },
+   "campos": {
+    "nombre": "Urduliz — Pino",
+    "estilos": "d",
+    "roca": "sandstone",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.bizkaia.eus/kirolak/escalada/zona-escalada/-/asset_publisher/Jr1pkxIhZPnM/content/zona-urduliz/880303",
+    "croquis": "https://www.bizkaia.eus/documents/880303/13022728/pino.pdf/0f6254d9-bc00-bce1-dafe-0f45a9d1e6b6",
+    "origen": null,
+    "regulacion": "Peñas de Urduliz (zona 42): autorizada, con aviso oficial de que pueden ponerse restricciones locales para proteger flora amenazada. Montaña Regulada recoge además vías del sector Pared principal (Kaioa, Salamandra, Lasaiki) prohibidas del 1/3 al 30/6 (https://montanaregulada.org/area/urduliz). Regulación de la Diputación Foral de Bizkaia: en Bizkaia solo está autorizado escalar en las 44 zonas de su lista; fuera de ellas no se puede escalar, equipar ni abrir vías sin autorización. Las fechas pueden cambiar cada año (consultar a principios de año) y durante una restricción tampoco se permite rápel, barranquismo, slackline ni espeleología en ese sector. Fuente: https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
+   },
+   "fuentes": [
+    "https://www.bizkaia.eus/kirolak/escalada/zona-escalada/-/asset_publisher/Jr1pkxIhZPnM/content/zona-urduliz/880303",
+    "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "r19660891",
+    "nombre": "Ermita",
+    "lat": 43.37218,
+    "lon": -2.96001
+   },
+   "campos": {
+    "nombre": "Urduliz — Ermita",
+    "estilos": "d",
+    "roca": "sandstone",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.bizkaia.eus/kirolak/escalada/zona-escalada/-/asset_publisher/Jr1pkxIhZPnM/content/zona-urduliz/880303",
+    "croquis": "https://www.bizkaia.eus/documents/880303/13022728/ermita.pdf/976287a7-28ca-9e5a-e6d9-ebefe8f20cac",
+    "origen": null,
+    "regulacion": "Peñas de Urduliz (zona 42): autorizada, con aviso oficial de que pueden ponerse restricciones locales para proteger flora amenazada. Montaña Regulada recoge además vías del sector Pared principal (Kaioa, Salamandra, Lasaiki) prohibidas del 1/3 al 30/6 (https://montanaregulada.org/area/urduliz). Regulación de la Diputación Foral de Bizkaia: en Bizkaia solo está autorizado escalar en las 44 zonas de su lista; fuera de ellas no se puede escalar, equipar ni abrir vías sin autorización. Las fechas pueden cambiar cada año (consultar a principios de año) y durante una restricción tampoco se permite rápel, barranquismo, slackline ni espeleología en ese sector. Fuente: https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
+   },
+   "fuentes": [
+    "https://www.bizkaia.eus/kirolak/escalada/zona-escalada/-/asset_publisher/Jr1pkxIhZPnM/content/zona-urduliz/880303",
+    "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "r19665237",
+    "nombre": "Arista",
+    "lat": 43.3711,
+    "lon": -2.95839
+   },
+   "campos": {
+    "nombre": "Urduliz — Arista",
+    "estilos": "d",
+    "roca": "sandstone",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.bizkaia.eus/kirolak/escalada/zona-escalada/-/asset_publisher/Jr1pkxIhZPnM/content/zona-urduliz/880303",
+    "croquis": "https://www.bizkaia.eus/documents/880303/13022728/Urduliz+listado+v%C3%ADas.pdf/2a9591d9-038c-6520-3b6a-4c177011fffb",
+    "origen": null,
+    "regulacion": "Peñas de Urduliz (zona 42): autorizada, con aviso oficial de que pueden ponerse restricciones locales para proteger flora amenazada. Montaña Regulada recoge además vías del sector Pared principal (Kaioa, Salamandra, Lasaiki) prohibidas del 1/3 al 30/6 (https://montanaregulada.org/area/urduliz). Regulación de la Diputación Foral de Bizkaia: en Bizkaia solo está autorizado escalar en las 44 zonas de su lista; fuera de ellas no se puede escalar, equipar ni abrir vías sin autorización. Las fechas pueden cambiar cada año (consultar a principios de año) y durante una restricción tampoco se permite rápel, barranquismo, slackline ni espeleología en ese sector. Fuente: https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
+   },
+   "fuentes": [
+    "https://www.bizkaia.eus/kirolak/escalada/zona-escalada/-/asset_publisher/Jr1pkxIhZPnM/content/zona-urduliz/880303",
+    "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "r19660892",
+    "nombre": "Escaleras",
+    "lat": 43.37223,
+    "lon": -2.96018
+   },
+   "campos": {
+    "nombre": "Urduliz — Escaleras",
+    "estilos": "d",
+    "roca": "sandstone",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.bizkaia.eus/kirolak/escalada/zona-escalada/-/asset_publisher/Jr1pkxIhZPnM/content/zona-urduliz/880303",
+    "croquis": "https://www.bizkaia.eus/documents/880303/13022728/Urduliz+listado+v%C3%ADas.pdf/2a9591d9-038c-6520-3b6a-4c177011fffb",
+    "origen": null,
+    "regulacion": "Peñas de Urduliz (zona 42): autorizada, con aviso oficial de que pueden ponerse restricciones locales para proteger flora amenazada. Montaña Regulada recoge además vías del sector Pared principal (Kaioa, Salamandra, Lasaiki) prohibidas del 1/3 al 30/6 (https://montanaregulada.org/area/urduliz). Regulación de la Diputación Foral de Bizkaia: en Bizkaia solo está autorizado escalar en las 44 zonas de su lista; fuera de ellas no se puede escalar, equipar ni abrir vías sin autorización. Las fechas pueden cambiar cada año (consultar a principios de año) y durante una restricción tampoco se permite rápel, barranquismo, slackline ni espeleología en ese sector. Fuente: https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
+   },
+   "fuentes": [
+    "https://www.bizkaia.eus/kirolak/escalada/zona-escalada/-/asset_publisher/Jr1pkxIhZPnM/content/zona-urduliz/880303",
+    "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "r21274837",
+    "nombre": "La Arboleda",
+    "lat": 43.28686,
+    "lon": -3.05757
+   },
+   "campos": {
+    "nombre": "La Arboleda (Trapagaran)",
+    "estilos": "d",
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.bizkaia.eus/kirolak/escalada/zona-escalada/-/asset_publisher/Jr1pkxIhZPnM/content/escalada-arboleda/880303",
+    "croquis": "https://www.bizkaia.eus/documents/880303/17505587/arboledaNagusia.pdf/76270e57-80fc-1392-ccd5-5bb2a92cf8f2",
+    "origen": null,
+    "regulacion": "La Arboleda (zona 24, «Laberinto-Golf-Parkotxa»): permitida todo el año según la regulación foral. Regulación de la Diputación Foral de Bizkaia: en Bizkaia solo está autorizado escalar en las 44 zonas de su lista; fuera de ellas no se puede escalar, equipar ni abrir vías sin autorización. Las fechas pueden cambiar cada año (consultar a principios de año) y durante una restricción tampoco se permite rápel, barranquismo, slackline ni espeleología en ese sector. Fuente: https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
+   },
+   "fuentes": [
+    "https://www.bizkaia.eus/kirolak/escalada/zona-escalada/-/asset_publisher/Jr1pkxIhZPnM/content/escalada-arboleda/880303",
+    "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "r21274834",
+    "nombre": "Pared Principal",
+    "lat": 43.28719,
+    "lon": -3.05785
+   },
+   "campos": {
+    "nombre": "La Arboleda — Pared principal",
+    "estilos": "d",
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.bizkaia.eus/kirolak/escalada/zona-escalada/-/asset_publisher/Jr1pkxIhZPnM/content/escalada-arboleda/880303",
+    "croquis": "https://www.bizkaia.eus/documents/880303/17505587/arboledaNagusia.pdf/76270e57-80fc-1392-ccd5-5bb2a92cf8f2",
+    "origen": null,
+    "regulacion": "La Arboleda (zona 24, «Laberinto-Golf-Parkotxa»): permitida todo el año según la regulación foral. Regulación de la Diputación Foral de Bizkaia: en Bizkaia solo está autorizado escalar en las 44 zonas de su lista; fuera de ellas no se puede escalar, equipar ni abrir vías sin autorización. Las fechas pueden cambiar cada año (consultar a principios de año) y durante una restricción tampoco se permite rápel, barranquismo, slackline ni espeleología en ese sector. Fuente: https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
+   },
+   "fuentes": [
+    "https://www.bizkaia.eus/kirolak/escalada/zona-escalada/-/asset_publisher/Jr1pkxIhZPnM/content/escalada-arboleda/880303",
+    "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "r21274838",
+    "nombre": "Alicia",
+    "lat": 43.28653,
+    "lon": -3.05782
+   },
+   "campos": {
+    "nombre": "La Arboleda — Alicia",
+    "estilos": "d",
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.bizkaia.eus/kirolak/escalada/zona-escalada/-/asset_publisher/Jr1pkxIhZPnM/content/escalada-arboleda/880303",
+    "croquis": "https://www.bizkaia.eus/documents/880303/17505587/arboledaAlicia.pdf/b61f6dd3-20eb-56cb-62f5-5f18b246b971",
+    "origen": null,
+    "regulacion": "La Arboleda (zona 24, «Laberinto-Golf-Parkotxa»): permitida todo el año según la regulación foral. Regulación de la Diputación Foral de Bizkaia: en Bizkaia solo está autorizado escalar en las 44 zonas de su lista; fuera de ellas no se puede escalar, equipar ni abrir vías sin autorización. Las fechas pueden cambiar cada año (consultar a principios de año) y durante una restricción tampoco se permite rápel, barranquismo, slackline ni espeleología en ese sector. Fuente: https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
+   },
+   "fuentes": [
+    "https://www.bizkaia.eus/kirolak/escalada/zona-escalada/-/asset_publisher/Jr1pkxIhZPnM/content/escalada-arboleda/880303",
+    "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "r21274836",
+    "nombre": "Placas de atrás",
+    "lat": 43.28718,
+    "lon": -3.05747
+   },
+   "campos": {
+    "nombre": "La Arboleda — Placas de atrás",
+    "estilos": "d",
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.bizkaia.eus/kirolak/escalada/zona-escalada/-/asset_publisher/Jr1pkxIhZPnM/content/escalada-arboleda/880303",
+    "croquis": "https://www.bizkaia.eus/documents/880303/17505587/arboledaAtzekPlakak.pdf/b5ec9563-8a34-1f29-33a9-d61a84ef4092",
+    "origen": null,
+    "regulacion": "La Arboleda (zona 24, «Laberinto-Golf-Parkotxa»): permitida todo el año según la regulación foral. Regulación de la Diputación Foral de Bizkaia: en Bizkaia solo está autorizado escalar en las 44 zonas de su lista; fuera de ellas no se puede escalar, equipar ni abrir vías sin autorización. Las fechas pueden cambiar cada año (consultar a principios de año) y durante una restricción tampoco se permite rápel, barranquismo, slackline ni espeleología en ese sector. Fuente: https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
+   },
+   "fuentes": [
+    "https://www.bizkaia.eus/kirolak/escalada/zona-escalada/-/asset_publisher/Jr1pkxIhZPnM/content/escalada-arboleda/880303",
+    "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "r21274832",
+    "nombre": "Mapache",
+    "lat": 43.28629,
+    "lon": -3.05715
+   },
+   "campos": {
+    "nombre": "La Arboleda — Mapache",
+    "estilos": "d",
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.bizkaia.eus/kirolak/escalada/zona-escalada/-/asset_publisher/Jr1pkxIhZPnM/content/escalada-arboleda/880303",
+    "croquis": "https://www.bizkaia.eus/documents/880303/17505587/arboledaMapache.pdf/525925f5-a00d-eb07-74a1-80dd9e9ddb9e",
+    "origen": null,
+    "regulacion": "La Arboleda (zona 24, «Laberinto-Golf-Parkotxa»): permitida todo el año según la regulación foral. Regulación de la Diputación Foral de Bizkaia: en Bizkaia solo está autorizado escalar en las 44 zonas de su lista; fuera de ellas no se puede escalar, equipar ni abrir vías sin autorización. Las fechas pueden cambiar cada año (consultar a principios de año) y durante una restricción tampoco se permite rápel, barranquismo, slackline ni espeleología en ese sector. Fuente: https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
+   },
+   "fuentes": [
+    "https://www.bizkaia.eus/kirolak/escalada/zona-escalada/-/asset_publisher/Jr1pkxIhZPnM/content/escalada-arboleda/880303",
+    "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "r21274835",
+    "nombre": "Monolito",
+    "lat": 43.28713,
+    "lon": -3.05756
+   },
+   "campos": {
+    "nombre": "La Arboleda — Monolito",
+    "estilos": "d",
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.bizkaia.eus/kirolak/escalada/zona-escalada/-/asset_publisher/Jr1pkxIhZPnM/content/escalada-arboleda/880303",
+    "croquis": "https://www.bizkaia.eus/documents/880303/17505587/arboledaMonolito.pdf/73040d00-5ec4-2577-6c3a-3314cfbb1149",
+    "origen": null,
+    "regulacion": "La Arboleda (zona 24, «Laberinto-Golf-Parkotxa»): permitida todo el año según la regulación foral. Regulación de la Diputación Foral de Bizkaia: en Bizkaia solo está autorizado escalar en las 44 zonas de su lista; fuera de ellas no se puede escalar, equipar ni abrir vías sin autorización. Las fechas pueden cambiar cada año (consultar a principios de año) y durante una restricción tampoco se permite rápel, barranquismo, slackline ni espeleología en ese sector. Fuente: https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
+   },
+   "fuentes": [
+    "https://www.bizkaia.eus/kirolak/escalada/zona-escalada/-/asset_publisher/Jr1pkxIhZPnM/content/escalada-arboleda/880303",
+    "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-193",
+    "nombre": "Galdames",
+    "lat": 43.271175,
+    "lon": -3.101385
+   },
+   "campos": {
+    "nombre": "Galdames — La Escarpada",
+    "estilos": "d",
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.bizkaia.eus/kirolak/escalada/zona-escalada/-/asset_publisher/Jr1pkxIhZPnM/content/zona-galdames/880303",
+    "croquis": "https://www.bizkaia.eus/documents/880303/13022725/galdames_sortalde_vias.pdf/39336130-ae06-1996-4406-b773b9a28558",
+    "origen": null,
+    "regulacion": "Galdames (zona 15): Aranaga y La Escarpada (Corta) prohibidas del 1/2 al 15/9; La Escarpada (Sortalde-Sartalde) permitida todo el año. Croquis oficiales de Sortalde y Sartalde (este: https://www.bizkaia.eus/documents/880303/13022725/galdames_sartalde_vias.pdf/653bdb03-4214-b70a-cc08-d8f8c92dbc4e). Regulación de la Diputación Foral de Bizkaia: en Bizkaia solo está autorizado escalar en las 44 zonas de su lista; fuera de ellas no se puede escalar, equipar ni abrir vías sin autorización. Las fechas pueden cambiar cada año (consultar a principios de año) y durante una restricción tampoco se permite rápel, barranquismo, slackline ni espeleología en ese sector. Fuente: https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
+   },
+   "fuentes": [
+    "https://www.bizkaia.eus/kirolak/escalada/zona-escalada/-/asset_publisher/Jr1pkxIhZPnM/content/zona-galdames/880303",
+    "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c890220",
+    "nombre": "Atxarte",
+    "lat": 43.12168,
+    "lon": -2.63839
+   },
+   "campos": {
+    "nombre": "Atxarte (Abadiño, PN Urkiola)",
+    "estilos": "dl",
+    "roca": "limestone",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/atxarte",
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Atxarte (zona 9): Atxurtu-Espolones 4.º y 5.º prohibido del 1/1 al 15/9; Aurrekoatxa N prohibido todo el año; Sagastakoba prohibido del 1/3 al 30/6; resto de sectores permitido. Regulación de la Diputación Foral de Bizkaia: en Bizkaia solo está autorizado escalar en las 44 zonas de su lista; fuera de ellas no se puede escalar, equipar ni abrir vías sin autorización. Las fechas pueden cambiar cada año (consultar a principios de año) y durante una restricción tampoco se permite rápel, barranquismo, slackline ni espeleología en ese sector. Fuente: https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
+   },
+   "fuentes": [
+    "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+    "https://montanaregulada.org/area/atxarte",
+    "https://www.thecrag.com/es/escalar/spain/atxarte"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n13413913826",
+    "nombre": "Baltzola",
+    "lat": 43.12198,
+    "lon": -2.72589
+   },
+   "campos": {
+    "nombre": "Baltzola (Dima)",
+    "estilos": "d",
+    "roca": "limestone",
+    "orient": "S",
+    "nv": 69,
+    "gmin": "6b+",
+    "gmax": "9b+",
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/baltzola",
+    "croquis": "https://www.thecrag.com/en/climbing/spain/baltzola/topos",
+    "origen": null,
+    "regulacion": "Baltzola-Abaro-Indusi (zona 10): autorizada pero con «ver observaciones»: al ser cueva puede tener regulación adicional por patrimonio arqueológico y murciélagos. Regulación de la Diputación Foral de Bizkaia: en Bizkaia solo está autorizado escalar en las 44 zonas de su lista; fuera de ellas no se puede escalar, equipar ni abrir vías sin autorización. Las fechas pueden cambiar cada año (consultar a principios de año) y durante una restricción tampoco se permite rápel, barranquismo, slackline ni espeleología en ese sector. Fuente: https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
+   },
+   "fuentes": [
+    "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+    "https://www.thecrag.com/en/climbing/spain/baltzola"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c458519",
+    "nombre": "Cap Ogoño (Elantxobe)",
+    "lat": 43.41287,
+    "lon": -2.64994
+   },
+   "campos": {
+    "nombre": "Ogoño (Elantxobe)",
+    "estilos": "dl",
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.camptocamp.org/waypoints/458519",
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Ogoño (zona 31): Talaia superior prohibido del 1/3 al 15/9; Talaia inferior prohibido del 1/1 al 15/9; cara N-NE prohibida todo el año; Elantxobe Portua (puerto) permitido. Regulación de la Diputación Foral de Bizkaia: en Bizkaia solo está autorizado escalar en las 44 zonas de su lista; fuera de ellas no se puede escalar, equipar ni abrir vías sin autorización. Las fechas pueden cambiar cada año (consultar a principios de año) y durante una restricción tampoco se permite rápel, barranquismo, slackline ni espeleología en ese sector. Fuente: https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
+   },
+   "fuentes": [
+    "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+    "https://montanaregulada.org/area/ogono"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n14047419477",
+    "nombre": "Otoio Zirin",
+    "lat": 43.37343,
+    "lon": -2.52052
+   },
+   "campos": {
+    "nombre": "Otoio (Ea-Ispaster)",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://montanaregulada.org/area/otoio",
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Otoio (zona 34): prohibido escalar del 1/2 al 30/6. Regulación de la Diputación Foral de Bizkaia: en Bizkaia solo está autorizado escalar en las 44 zonas de su lista; fuera de ellas no se puede escalar, equipar ni abrir vías sin autorización. Las fechas pueden cambiar cada año (consultar a principios de año) y durante una restricción tampoco se permite rápel, barranquismo, slackline ni espeleología en ese sector. Fuente: https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
+   },
+   "fuentes": [
+    "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf",
+    "https://montanaregulada.org/area/otoio"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-194",
+    "nombre": "Pagasarri",
+    "lat": 43.216968,
+    "lon": -2.942791
+   },
+   "campos": {
+    "nombre": "Pagasarri (Bilbao)",
+    "estilos": "d",
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/pagasarri",
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Pagasarri (zona 35): permitido todo el año. Regulación de la Diputación Foral de Bizkaia: en Bizkaia solo está autorizado escalar en las 44 zonas de su lista; fuera de ellas no se puede escalar, equipar ni abrir vías sin autorización. Las fechas pueden cambiar cada año (consultar a principios de año) y durante una restricción tampoco se permite rápel, barranquismo, slackline ni espeleología en ese sector. Fuente: https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
+   },
+   "fuentes": [
+    "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
+   ],
+   "confianza": "alta"
+  }
+ ],
+ "faltan": []
+}
