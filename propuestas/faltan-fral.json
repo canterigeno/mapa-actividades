@@ -25,5 +25,49 @@
    "fuente": "viaferrata-fr.net",
    "nota": "(Facile)"
   }
+ ],
+ "avisos": [
+  {
+   "zona": "Valat de l'Hort de Dieu (canyon)",
+   "municipio": "Val-d'Aigoual",
+   "regla": "Canyoning interdit",
+   "periodo": "January, February, March, April, May, June, July, August, September, October, November, December",
+   "enlace": "https://www.cevennes-parcnational.fr/fr/le-parc-national-des-cevennes/la-reglementation-du-coeur/les-activites-de-pleine-nature-0#canyon",
+   "fuente": "Parc national des Cévennes, data_reglementation (ODbL)",
+   "barrancos_cercanos_capa_OpenCanyon": [
+    "Hort de Dieu"
+   ]
+  },
+  {
+   "zona": "Canyon du Rieutort",
+   "municipio": "Saint-Sauveur-Camprieu",
+   "regla": "Canyoning réglementé",
+   "periodo": "April, May, June, July, August, September, ",
+   "enlace": "https://www.cevennes-parcnational.fr/fr/le-parc-national-des-cevennes/la-reglementation-du-coeur/les-activites-de-pleine-nature-0#canyon",
+   "fuente": "Parc national des Cévennes, data_reglementation (ODbL)",
+   "barrancos_cercanos_capa_OpenCanyon": [
+    "Bonheur - Bramabiau"
+   ]
+  },
+  {
+   "zona": "Gorges du Tapoul",
+   "municipio": "Rousses",
+   "regla": "Canyoning réglementé",
+   "periodo": "January, February, March, April, October, November, December",
+   "enlace": "https://www.cevennes-parcnational.fr/fr/le-parc-national-des-cevennes/la-reglementation-du-coeur/les-activites-de-pleine-nature-0#canyon",
+   "fuente": "Parc national des Cévennes, data_reglementation (ODbL)",
+   "barrancos_cercanos_capa_OpenCanyon": [
+    "Gorges du Tapoul"
+   ]
+  },
+  {
+   "zona": "Canyon du Rieutort",
+   "municipio": "Vialas",
+   "regla": "Canyoning réglementé",
+   "periodo": "April, May, June, July, August, September, ",
+   "enlace": "https://www.cevennes-parcnational.fr/fr/le-parc-national-des-cevennes/la-reglementation-du-coeur/les-activites-de-pleine-nature-0#canyon",
+   "fuente": "Parc national des Cévennes, data_reglementation (ODbL)",
+   "barrancos_cercanos_capa_OpenCanyon": []
+  }
  ]
 }
