@@ -1,6 +1,6 @@
 {
  "zona": "Madrid, Castilla y León, Castilla-La Mancha y Extremadura",
- "generado": "2026-12-10 13:15",
+ "generado": "2026-12-10 13:27",
  "nota": "Propuestas del agente «escalada cen». Fuentes: theCrag (fichas por zona, leídas una a una), 27crags/TheTopo (nº de vías por tipo, rango de grados del histograma y posición publicada en la ficha), PDF del Ayto. de San Esteban del Valle (Torozo), BOCM (regulación La Pedriza), blog La Zona Sucia y Onbloc (croquis enlazados que ya estaban). Solo datos factuales y enlaces; sin copiar textos ni croquis. nv/estilos/long_max solo cuando la ficha corresponde a ese sector (no al área entera). roca y orient con las claves de escalada.json (granite, limestone…; N, S, E, W…). «origen» = enlace del portal oficial/OSM/My Maps que ya tenía el punto. Ítems con ref.fichero «nuevo»: coordenadas de la ficha pública de 27crags, revisar antes de publicar.",
  "items": [
   {
@@ -142,7 +142,8 @@
    },
    "fuentes": [
     "https://www.thecrag.com/es/escalar/spain/el-torozo",
-    "https://www.sanestebandelvalle.es/pdf/escalada_torozo.pdf"
+    "https://www.sanestebandelvalle.es/pdf/escalada_torozo.pdf",
+    "https://www.camptocamp.org/waypoints/653992"
    ],
    "confianza": "alta"
   },
@@ -347,10 +348,12 @@
     "web": "https://www.thecrag.com/es/escalar/spain/pancorbo",
     "croquis": "https://www.thecrag.com/es/escalar/spain/pancorbo",
     "origen": "https://www.openstreetmap.org/node/5001737354",
-    "parking": null
+    "parking": null,
+    "regulacion": "Pancorbo: del 1 de febrero al 31 de julio prohibido en la parte superior del muro; del 1 de agosto al 31 de diciembre, con autorización (Montaña Regulada, comprueba la vigente) https://montanaregulada.org/area/pancorbo"
    },
    "fuentes": [
-    "https://www.thecrag.com/es/escalar/spain/pancorbo"
+    "https://www.thecrag.com/es/escalar/spain/pancorbo",
+    "https://montanaregulada.org/area/pancorbo"
    ],
    "confianza": "media"
   },
@@ -369,10 +372,12 @@
     "web": "https://www.thecrag.com/es/escalar/spain/el-vell-n",
     "croquis": "https://www.thecrag.com/es/escalar/spain/el-vell-n",
     "origen": "https://www.openstreetmap.org/node/5502211694",
-    "parking": null
+    "parking": null,
+    "regulacion": "El Vellón: del 15 de enero al 30 de junio limitación (señalizada) en los sectores Alcores y Monódromo; placas y bloques sin problema (Montaña Regulada, comprueba la vigente) https://montanaregulada.org/area/los-alcores-el-vellon"
    },
    "fuentes": [
-    "https://www.thecrag.com/es/escalar/spain/el-vell-n"
+    "https://www.thecrag.com/es/escalar/spain/el-vell-n",
+    "https://montanaregulada.org/area/los-alcores-el-vellon"
    ],
    "confianza": "media"
   },
@@ -601,7 +606,8 @@
     "parking": null
    },
    "fuentes": [
-    "https://27crags.com/crags/quebrantaherraduras-inferior"
+    "https://27crags.com/crags/quebrantaherraduras-inferior",
+    "https://www.mountainproject.com/area/116564961/quebrantaherraduras-superior"
    ],
    "confianza": "media"
   },
@@ -931,15 +937,23 @@
    "campos": {
     "nv": 123,
     "estilos": "d",
-    "long_max": 16,
+    "long_max": 32,
     "zona": "Badajoz",
     "web": "https://www.thecrag.com/es/escalar/spain/area/1846882515",
     "croquis": "https://www.thecrag.com/es/escalar/spain/area/1846882515",
     "origen": "http://lazonasucia.wordpress.com/alange-badajoz/",
-    "parking": null
+    "parking": null,
+    "regulacion": "Alange: prohibido todo el año en los sectores Bélico y Callejón de los Frailes; del 1 de enero al 15 de junio en los sectores junto al aparcamiento (Aparcamiento, Azotea, Gotcha) (Montaña Regulada, comprueba la vigente) https://montanaregulada.org/area/castillo-de-alange",
+    "roca": "quartzite",
+    "orient": "SW",
+    "gmin": "4a",
+    "gmax": "7b",
+    "acceso": "Desde la A-66, salida de Alange hacia la presa; aparcamiento pasada la presa a la derecha; para los sectores del este, en el pueblo junto al camino del castillo (theCrag)."
    },
    "fuentes": [
-    "https://www.thecrag.com/es/escalar/spain/area/1846882515"
+    "https://www.thecrag.com/es/escalar/spain/area/1846882515",
+    "https://montanaregulada.org/area/castillo-de-alange",
+    "https://www.thecrag.com/en/climbing/spain/area/1846882515"
    ],
    "confianza": "media"
   },
@@ -1001,10 +1015,12 @@
     "web": "https://www.thecrag.com/es/escalar/spain/castello-de-bayuela",
     "croquis": "https://www.thecrag.com/es/escalar/spain/castello-de-bayuela",
     "origen": "http://lazonasucia.wordpress.com/castillo-de-bayuela-toledo/",
-    "parking": null
+    "parking": null,
+    "regulacion": "Castillo de Bayuela: sector Intuición cerrado indefinidamente (problemas de acceso con la propiedad); cierre temporal en otoño por caza (fechas variables cada año) (Montaña Regulada, comprueba la vigente) https://montanaregulada.org/area/castillo-de-bayuela"
    },
    "fuentes": [
-    "https://www.thecrag.com/es/escalar/spain/castello-de-bayuela"
+    "https://www.thecrag.com/es/escalar/spain/castello-de-bayuela",
+    "https://montanaregulada.org/area/castillo-de-bayuela"
    ],
    "confianza": "media"
   },
@@ -1024,10 +1040,12 @@
     "web": "https://www.thecrag.com/es/escalar/spain/valdehuesa",
     "croquis": "https://www.thecrag.com/es/escalar/spain/valdehuesa",
     "origen": "http://lazonasucia.wordpress.com/croquis-de-escalada-en-valdehuesa-leon/",
-    "parking": null
+    "parking": null,
+    "regulacion": "Valdehuesa: de abril a agosto prohibido en los sectores Nacido para volar, Celtas sin filtro, La Collada y Ojo crítico (Montaña Regulada, comprueba la vigente) https://montanaregulada.org/area/valdehuesa"
    },
    "fuentes": [
-    "https://www.thecrag.com/es/escalar/spain/valdehuesa"
+    "https://www.thecrag.com/es/escalar/spain/valdehuesa",
+    "https://montanaregulada.org/area/valdehuesa"
    ],
    "confianza": "media"
   },
@@ -1067,10 +1085,12 @@
     "web": "https://27crags.com/crags/valeria",
     "croquis": "https://27crags.com/crags/valeria/topos",
     "origen": "http://lazonasucia.wordpress.com/croquis-valeria-cuenca/",
-    "parking": null
+    "parking": null,
+    "regulacion": "Valeria (Hoz del río Gritos): prohibido del 15 de enero al 15 de agosto en el tramo central de la hoz (Montaña Regulada, comprueba la vigente) https://montanaregulada.org/area/valeria-hoz-del-rio-gritos"
    },
    "fuentes": [
-    "https://27crags.com/crags/valeria"
+    "https://27crags.com/crags/valeria",
+    "https://montanaregulada.org/area/valeria-hoz-del-rio-gritos"
    ],
    "confianza": "media"
   },
@@ -1328,10 +1348,12 @@
     "web": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/9904087812",
     "croquis": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/9904087812",
     "origen": "http://lazonasucia.wordpress.com/guia-escalada-palencia/",
-    "parking": null
+    "parking": null,
+    "regulacion": "Santibáñez de Béjar: finca privada, hay que pedir permiso a los propietarios (Montaña Regulada, comprueba la vigente) https://montanaregulada.org/area/santibanez-de-bejar"
    },
    "fuentes": [
-    "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/9904087812"
+    "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/9904087812",
+    "https://montanaregulada.org/area/santibanez-de-bejar"
    ],
    "confianza": "media"
   },
@@ -1370,10 +1392,17 @@
     "zona": "Palencia",
     "croquis": "http://lazonasucia.wordpress.com/guia-escalada-palencia/",
     "origen": "http://lazonasucia.wordpress.com/guia-escalada-palencia/",
-    "parking": null
+    "parking": null,
+    "estilos": "d",
+    "nv": 44,
+    "gmin": "4a",
+    "gmax": "7c",
+    "web": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6540594180",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6540594180"
    },
    "fuentes": [
-    "http://lazonasucia.wordpress.com/guia-escalada-palencia/"
+    "http://lazonasucia.wordpress.com/guia-escalada-palencia/",
+    "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6540594180"
    ],
    "confianza": "baja"
   },
@@ -1476,10 +1505,12 @@
     "zona": "Cuenca",
     "croquis": "http://lazonasucia.wordpress.com/rio-gritos-cuenca/",
     "origen": "http://lazonasucia.wordpress.com/rio-gritos-cuenca/",
-    "parking": null
+    "parking": null,
+    "regulacion": "Valeria (Hoz del río Gritos): prohibido del 15 de enero al 15 de agosto en el tramo central de la hoz (Montaña Regulada, comprueba la vigente) https://montanaregulada.org/area/valeria-hoz-del-rio-gritos"
    },
    "fuentes": [
-    "http://lazonasucia.wordpress.com/rio-gritos-cuenca/"
+    "http://lazonasucia.wordpress.com/rio-gritos-cuenca/",
+    "https://montanaregulada.org/area/valeria-hoz-del-rio-gritos"
    ],
    "confianza": "baja"
   },
@@ -1493,18 +1524,23 @@
    },
    "campos": {
     "nv": 452,
-    "estilos": "b",
-    "gmin": "3",
-    "gmax": "7c+",
+    "estilos": "dcb",
+    "gmin": "3a",
+    "gmax": "8b",
     "zona": "Madrid",
     "web": "https://www.thecrag.com/es/escalar/spain/la-cabrera",
     "croquis": "https://www.thecrag.com/es/escalar/spain/la-cabrera",
     "origen": "http://lazonasucia.wordpress.com/via-cabrero-caprivia-ezequielvia-espolon-del-manolin/",
-    "parking": null
+    "parking": null,
+    "regulacion": "La Cabrera: del 1 de enero al 31 de julio prohibido escalar en varios sectores por nidificación (Pico de la Miel —vías Ezequiel, Emilio y Bavaresa Blanca—, Aguja de la Pirámide, Alquimistas, Torre Michelle, Peña del Águila, El Pájaro/Cancho Largo, Cancho Gordo y otros) (Montaña Regulada, comprueba la vigente) https://montanaregulada.org/area/la-cabrera",
+    "roca": "granite",
+    "long_max": 130
    },
    "fuentes": [
     "https://www.thecrag.com/es/escalar/spain/la-cabrera",
-    "https://27crags.com/crags/la-cabrera"
+    "https://27crags.com/crags/la-cabrera",
+    "https://montanaregulada.org/area/la-cabrera",
+    "https://www.thecrag.com/en/climbing/spain/la-cabrera"
    ],
    "confianza": "media"
   },
@@ -1569,10 +1605,12 @@
     "web": "https://www.thecrag.com/es/escalar/spain/ayna",
     "croquis": "https://www.thecrag.com/es/escalar/spain/ayna",
     "origen": "http://lazonasucia.wordpress.com/ayna/",
-    "parking": null
+    "parking": null,
+    "regulacion": "Ayna: prohibido escalar de enero a junio en los sectores Canal, Inglaterra, Pared Naranja, Bajarse al moro, parte de Placa Gris y Túnel (Montaña Regulada, comprueba la vigente) https://montanaregulada.org/area/ayna"
    },
    "fuentes": [
-    "https://www.thecrag.com/es/escalar/spain/ayna"
+    "https://www.thecrag.com/es/escalar/spain/ayna",
+    "https://montanaregulada.org/area/ayna"
    ],
    "confianza": "media"
   },
@@ -1592,10 +1630,12 @@
     "web": "https://www.thecrag.com/es/escalar/spain/pedrosa",
     "croquis": "https://www.thecrag.com/es/escalar/spain/pedrosa",
     "origen": "http://lazonasucia.wordpress.com/valverdin-pedrosa/",
-    "parking": null
+    "parking": null,
+    "regulacion": "Valverdín-Pedrosa, Vega de Gordón y Santa Lucía de Gordón: regulación dinámica en toda la escuela, consulta la situación más reciente (Montaña Regulada, comprueba la vigente) https://montanaregulada.org/area/valverdin-pedrosa"
    },
    "fuentes": [
-    "https://www.thecrag.com/es/escalar/spain/pedrosa"
+    "https://www.thecrag.com/es/escalar/spain/pedrosa",
+    "https://montanaregulada.org/area/valverdin-pedrosa"
    ],
    "confianza": "media"
   },
@@ -1614,10 +1654,12 @@
     "web": "https://www.thecrag.com/es/escalar/spain/zaralejo",
     "croquis": "https://www.thecrag.com/es/escalar/spain/zaralejo",
     "origen": "http://lazonasucia.wordpress.com/zarazalejo/",
-    "parking": null
+    "parking": null,
+    "regulacion": "Zarzalejo: no escalar en Machota Baja (terreno privado) (Montaña Regulada, comprueba la vigente) https://montanaregulada.org/area/zarzalejo"
    },
    "fuentes": [
-    "https://www.thecrag.com/es/escalar/spain/zaralejo"
+    "https://www.thecrag.com/es/escalar/spain/zaralejo",
+    "https://montanaregulada.org/area/zarzalejo"
    ],
    "confianza": "media"
   },
@@ -1677,7 +1719,8 @@
     "parking": null
    },
    "fuentes": [
-    "https://www.thecrag.com/es/escalar/spain/salto-la-vieja-las-enillas"
+    "https://www.thecrag.com/es/escalar/spain/salto-la-vieja-las-enillas",
+    "https://www.mountainproject.com/area/124825938/salto-la-vieja-las-enillas"
    ],
    "confianza": "media"
   },
@@ -1717,10 +1760,12 @@
     "web": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/5678540232",
     "croquis": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/5678540232",
     "origen": "http://lazonasucia.wordpress.com/rasica/",
-    "parking": null
+    "parking": null,
+    "regulacion": "La Rasica: prohibido del 1 de marzo al 31 de julio (nidificación) (Montaña Regulada, comprueba la vigente) https://montanaregulada.org/area/la-rasica"
    },
    "fuentes": [
-    "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/5678540232"
+    "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/5678540232",
+    "https://montanaregulada.org/area/la-rasica"
    ],
    "confianza": "media"
   },
@@ -2039,10 +2084,12 @@
     "zona": "Salamanca",
     "web": "https://www.thecrag.com/es/escalar/spain/santibanez-de-bejar",
     "croquis": "https://www.thecrag.com/es/escalar/spain/santibanez-de-bejar",
-    "parking": null
+    "parking": null,
+    "regulacion": "Santibáñez de Béjar: finca privada, hay que pedir permiso a los propietarios (Montaña Regulada, comprueba la vigente) https://montanaregulada.org/area/santibanez-de-bejar"
    },
    "fuentes": [
-    "https://www.thecrag.com/es/escalar/spain/santibanez-de-bejar"
+    "https://www.thecrag.com/es/escalar/spain/santibanez-de-bejar",
+    "https://montanaregulada.org/area/santibanez-de-bejar"
    ],
    "confianza": "media"
   },
@@ -2062,10 +2109,12 @@
     "zona": "Salamanca",
     "web": "https://27crags.com/crags/perena",
     "croquis": "https://27crags.com/crags/perena/topos",
-    "parking": null
+    "parking": null,
+    "regulacion": "P. N. Arribes del Duero: de febrero a julio prohibida toda la escalada; de agosto a enero, con autorización. En Zamora además: Fariza (sectores Picón de la Rueca y Falla del Pontón) y El Dorado, prohibido del 1 de febrero al 15 de agosto (Montaña Regulada, comprueba la vigente) https://montanaregulada.org/area/arribes-del-duero-1"
    },
    "fuentes": [
-    "https://27crags.com/crags/perena"
+    "https://27crags.com/crags/perena",
+    "https://montanaregulada.org/area/arribes-del-duero-1"
    ],
    "confianza": "media"
   },
@@ -2084,7 +2133,8 @@
     "parking": null
    },
    "fuentes": [
-    "https://www.thecrag.com/es/escalar/spain/area/6235768521"
+    "https://www.thecrag.com/es/escalar/spain/area/6235768521",
+    "https://www.mountainproject.com/area/107027395/valcorchero"
    ],
    "confianza": "media"
   },
@@ -2108,7 +2158,8 @@
     "parking": null
    },
    "fuentes": [
-    "https://27crags.com/crags/santa-gadea"
+    "https://27crags.com/crags/santa-gadea",
+    "https://www.mountainproject.com/area/124344716/santa-gadea-de-alfoz"
    ],
    "confianza": "media"
   },
@@ -2126,11 +2177,13 @@
     "zona": "Cáceres",
     "web": "https://www.thecrag.com/es/escalar/spain/area/1846845318",
     "croquis": "https://www.thecrag.com/es/escalar/spain/area/1846845318",
-    "parking": null
+    "parking": null,
+    "regulacion": "Los Barruecos: escalada con cuerda prohibida todo el año; bloque solo en zonas periféricas, y en las centrales fuera de la nidificación de cigüeña blanca (aprox. 15 feb–15 jul) (Montaña Regulada, comprueba la vigente) https://montanaregulada.org/area/los-barruecos"
    },
    "fuentes": [
     "https://www.thecrag.com/es/escalar/spain/area/1846845318",
-    "https://27crags.com/crags/barruecos"
+    "https://27crags.com/crags/barruecos",
+    "https://montanaregulada.org/area/los-barruecos"
    ],
    "confianza": "media"
   },
@@ -2149,10 +2202,12 @@
     "zona": "Toledo",
     "web": "https://www.thecrag.com/es/escalar/spain/castello-de-bayuela",
     "croquis": "https://www.thecrag.com/es/escalar/spain/castello-de-bayuela",
-    "parking": null
+    "parking": null,
+    "regulacion": "Castillo de Bayuela: sector Intuición cerrado indefinidamente (problemas de acceso con la propiedad); cierre temporal en otoño por caza (fechas variables cada año) (Montaña Regulada, comprueba la vigente) https://montanaregulada.org/area/castillo-de-bayuela"
    },
    "fuentes": [
-    "https://www.thecrag.com/es/escalar/spain/castello-de-bayuela"
+    "https://www.thecrag.com/es/escalar/spain/castello-de-bayuela",
+    "https://montanaregulada.org/area/castillo-de-bayuela"
    ],
    "confianza": "media"
   },
@@ -2216,11 +2271,14 @@
     "zona": "Madrid",
     "web": "https://www.thecrag.com/es/escalar/spain/silla-de-felipe-ii",
     "croquis": "https://www.thecrag.com/es/escalar/spain/silla-de-felipe-ii",
-    "parking": null
+    "parking": null,
+    "regulacion": "Silla de Felipe II (El Escorial): prohibida la actividad en todo el Bosque de la Herrería (Patrimonio Nacional) (Montaña Regulada, comprueba la vigente) https://montanaregulada.org/area/la-silla-de-felipe-ii-el-escorial"
    },
    "fuentes": [
     "https://www.thecrag.com/es/escalar/spain/silla-de-felipe-ii",
-    "https://27crags.com/crags/el-escorial"
+    "https://27crags.com/crags/el-escorial",
+    "https://www.mountainproject.com/area/121458765/madrid-el-escorial",
+    "https://montanaregulada.org/area/la-silla-de-felipe-ii-el-escorial"
    ],
    "confianza": "media"
   },
@@ -2239,10 +2297,12 @@
     "web": "https://www.thecrag.com/es/escalar/spain/zaralejo",
     "croquis": "https://www.thecrag.com/es/escalar/spain/zaralejo",
     "origen": "http://www.zarzafar.blogspot.com/",
-    "parking": null
+    "parking": null,
+    "regulacion": "Zarzalejo: no escalar en Machota Baja (terreno privado) (Montaña Regulada, comprueba la vigente) https://montanaregulada.org/area/zarzalejo"
    },
    "fuentes": [
-    "https://www.thecrag.com/es/escalar/spain/zaralejo"
+    "https://www.thecrag.com/es/escalar/spain/zaralejo",
+    "https://montanaregulada.org/area/zarzalejo"
    ],
    "confianza": "media"
   },
@@ -2285,11 +2345,13 @@
     "zona": "Palencia",
     "web": "https://www.thecrag.com/es/escalar/spain/villaescusa-las-tuerces",
     "croquis": "https://www.thecrag.com/es/escalar/spain/villaescusa-las-tuerces",
-    "parking": null
+    "parking": null,
+    "regulacion": "Las Tuerces: escalada deportiva prohibida todo el año; se permite el bloque (Montaña Regulada, comprueba la vigente) https://montanaregulada.org/area/las-tuerces"
    },
    "fuentes": [
     "https://www.thecrag.com/es/escalar/spain/villaescusa-las-tuerces",
-    "https://27crags.com/crags/las-tuerces-31983"
+    "https://27crags.com/crags/las-tuerces-31983",
+    "https://montanaregulada.org/area/las-tuerces"
    ],
    "confianza": "media"
   },
@@ -2628,10 +2690,12 @@
     "web": "https://www.thecrag.com/es/escalar/spain/area/1846845318",
     "croquis": "https://www.thecrag.com/es/escalar/spain/area/1846845318",
     "origen": "http://escaladaenbarruecos.iespana.es/",
-    "parking": null
+    "parking": null,
+    "regulacion": "Los Barruecos: escalada con cuerda prohibida todo el año; bloque solo en zonas periféricas, y en las centrales fuera de la nidificación de cigüeña blanca (aprox. 15 feb–15 jul) (Montaña Regulada, comprueba la vigente) https://montanaregulada.org/area/los-barruecos"
    },
    "fuentes": [
-    "https://www.thecrag.com/es/escalar/spain/area/1846845318"
+    "https://www.thecrag.com/es/escalar/spain/area/1846845318",
+    "https://montanaregulada.org/area/los-barruecos"
    ],
    "confianza": "media"
   },
@@ -2676,11 +2740,13 @@
     "zona": "Madrid",
     "web": "https://www.thecrag.com/es/escalar/spain/silla-de-felipe-ii",
     "croquis": "https://www.thecrag.com/es/escalar/spain/silla-de-felipe-ii",
-    "parking": null
+    "parking": null,
+    "regulacion": "Silla de Felipe II (El Escorial): prohibida la actividad en todo el Bosque de la Herrería (Patrimonio Nacional) (Montaña Regulada, comprueba la vigente) https://montanaregulada.org/area/la-silla-de-felipe-ii-el-escorial"
    },
    "fuentes": [
     "https://www.thecrag.com/es/escalar/spain/silla-de-felipe-ii",
-    "https://27crags.com/crags/el-escorial"
+    "https://27crags.com/crags/el-escorial",
+    "https://montanaregulada.org/area/la-silla-de-felipe-ii-el-escorial"
    ],
    "confianza": "media"
   },
@@ -2694,17 +2760,23 @@
    },
    "campos": {
     "nv": 452,
-    "estilos": "b",
-    "gmin": "3",
-    "gmax": "7c+",
+    "estilos": "dcb",
+    "gmin": "3a",
+    "gmax": "8b",
     "zona": "Madrid",
     "web": "https://www.thecrag.com/es/escalar/spain/la-cabrera",
     "croquis": "https://www.thecrag.com/es/escalar/spain/la-cabrera",
-    "parking": null
+    "parking": null,
+    "regulacion": "La Cabrera: del 1 de enero al 31 de julio prohibido escalar en varios sectores por nidificación (Pico de la Miel —vías Ezequiel, Emilio y Bavaresa Blanca—, Aguja de la Pirámide, Alquimistas, Torre Michelle, Peña del Águila, El Pájaro/Cancho Largo, Cancho Gordo y otros) (Montaña Regulada, comprueba la vigente) https://montanaregulada.org/area/la-cabrera",
+    "roca": "granite",
+    "long_max": 130
    },
    "fuentes": [
     "https://www.thecrag.com/es/escalar/spain/la-cabrera",
-    "https://27crags.com/crags/la-cabrera"
+    "https://27crags.com/crags/la-cabrera",
+    "https://www.mountainproject.com/area/118904402/madrid-sierra-de-la-cabrera",
+    "https://montanaregulada.org/area/la-cabrera",
+    "https://www.thecrag.com/en/climbing/spain/la-cabrera"
    ],
    "confianza": "media"
   },
@@ -3265,7 +3337,8 @@
     "parking": null
    },
    "fuentes": [
-    "https://www.thecrag.com/en/climbing/spain/manzanares/pedriza"
+    "https://www.thecrag.com/en/climbing/spain/manzanares/pedriza",
+    "https://www.mountainproject.com/area/112501006/placa-del-canalla"
    ],
    "confianza": "media"
   },
@@ -4216,7 +4289,8 @@
    },
    "fuentes": [
     "https://www.thecrag.com/en/climbing/spain/manzanares/pedriza",
-    "https://www.thecrag.com/es/escalar/spain/manzanares/pedriza/area/673666641"
+    "https://www.thecrag.com/es/escalar/spain/manzanares/pedriza/area/673666641",
+    "https://www.mountainproject.com/area/107656295/pena-sirio"
    ],
    "confianza": "media"
   },
@@ -4609,7 +4683,8 @@
    },
    "fuentes": [
     "https://www.thecrag.com/en/climbing/spain/manzanares/pedriza",
-    "https://www.thecrag.com/es/escalar/spain/manzanares/pedriza/area/525042504"
+    "https://www.thecrag.com/es/escalar/spain/manzanares/pedriza/area/525042504",
+    "https://www.mountainproject.com/area/107468257/cancho-de-los-brezos"
    ],
    "confianza": "media"
   },
@@ -6625,7 +6700,8 @@
     "parking": null
    },
    "fuentes": [
-    "https://www.thecrag.com/en/climbing/spain/manzanares/pedriza"
+    "https://www.thecrag.com/en/climbing/spain/manzanares/pedriza",
+    "https://www.mountainproject.com/area/123534301/la-maza"
    ],
    "confianza": "media"
   },
@@ -6993,7 +7069,8 @@
    },
    "fuentes": [
     "https://www.thecrag.com/en/climbing/spain/manzanares/pedriza",
-    "https://www.thecrag.com/es/escalar/spain/manzanares/pedriza/area/519304767"
+    "https://www.thecrag.com/es/escalar/spain/manzanares/pedriza/area/519304767",
+    "https://www.mountainproject.com/area/117940490/la-tortuga"
    ],
    "confianza": "media"
   },
@@ -8550,7 +8627,8 @@
    },
    "fuentes": [
     "https://www.thecrag.com/en/climbing/spain/manzanares/pedriza",
-    "https://27crags.com/crags/la-pedriza-sport"
+    "https://27crags.com/crags/la-pedriza-sport",
+    "https://www.mountainproject.com/area/106111775/la-pedriza"
    ],
    "confianza": "media"
   },
@@ -8680,7 +8758,8 @@
    },
    "fuentes": [
     "https://www.thecrag.com/en/climbing/spain/manzanares/pedriza",
-    "https://27crags.com/crags/el-yelmo"
+    "https://27crags.com/crags/el-yelmo",
+    "https://www.mountainproject.com/area/106477778/el-yelmo"
    ],
    "confianza": "media"
   },
@@ -8851,7 +8930,8 @@
    },
    "fuentes": [
     "https://www.thecrag.com/en/climbing/spain/manzanares/pedriza",
-    "https://27crags.com/crags/la-pedriza-sport"
+    "https://27crags.com/crags/la-pedriza-sport",
+    "https://montanaregulada.org/area/arribes-del-duero-1"
    ],
    "confianza": "media"
   },
@@ -8945,11 +9025,14 @@
     "croquis": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/2923457736",
     "parking": null,
     "zona": "León",
-    "long_max": 19
+    "long_max": 19,
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/2923457736",
+    "regulacion": "Redipollos: sector El Vuelo del Cernícalo prohibido del 1 de abril al 31 de julio (Montaña Regulada, comprueba la vigente) https://montanaregulada.org/area/redipollos"
    },
    "fuentes": [
     "https://27crags.com/crags/redipollos",
-    "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/2923457736"
+    "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/2923457736",
+    "https://montanaregulada.org/area/redipollos"
    ],
    "confianza": "media",
    "nota": "coordenadas de la ficha pública de 27crags (thetopo.com); revisar antes de publicar"
@@ -8971,11 +9054,15 @@
     "web": "https://www.thecrag.com/es/escalar/spain/patones",
     "croquis": "https://www.thecrag.com/es/escalar/spain/patones",
     "parking": null,
-    "zona": "Madrid"
+    "zona": "Madrid",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/patones",
+    "regulacion": "Patones/Pontón de la Oliva: prohibido todo el año escalar desde la pasarela del sector Erótico (terrenos del Canal de Isabel II); las vías fuera de la pasarela sí (Montaña Regulada, comprueba la vigente) https://montanaregulada.org/area/patones-ponton-de-la-oliva"
    },
    "fuentes": [
     "https://27crags.com/crags/patones-pueblo",
-    "https://www.thecrag.com/es/escalar/spain/patones"
+    "https://www.thecrag.com/es/escalar/spain/patones",
+    "https://www.mountainproject.com/area/123255328/patones-pueblo",
+    "https://montanaregulada.org/area/patones-ponton-de-la-oliva"
    ],
    "confianza": "media",
    "nota": "coordenadas de la ficha pública de 27crags (thetopo.com); revisar antes de publicar"
@@ -8996,7 +9083,8 @@
     "gmax": "7b+",
     "web": "https://27crags.com/crags/botellon",
     "parking": null,
-    "zona": "Ciudad Real"
+    "zona": "Ciudad Real",
+    "web_escaladores": "https://27crags.com/crags/botellon"
    },
    "fuentes": [
     "https://27crags.com/crags/botellon"
@@ -9022,11 +9110,14 @@
     "croquis": "https://www.thecrag.com/es/escalar/spain/area/10091146791",
     "parking": null,
     "zona": "Guadalajara",
-    "long_max": 15
+    "long_max": 15,
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/10091146791",
+    "regulacion": "Peñarrubia: prohibido escalar del 15 de enero al 30 de junio en todos los sectores (Montaña Regulada, comprueba la vigente) https://montanaregulada.org/area/penarrubia"
    },
    "fuentes": [
     "https://27crags.com/crags/callejones-de-pena-rubia",
-    "https://www.thecrag.com/es/escalar/spain/area/10091146791"
+    "https://www.thecrag.com/es/escalar/spain/area/10091146791",
+    "https://montanaregulada.org/area/penarrubia"
    ],
    "confianza": "media",
    "nota": "coordenadas de la ficha pública de 27crags (thetopo.com); revisar antes de publicar"
@@ -9048,7 +9139,8 @@
     "web": "https://27crags.com/crags/pantano-de-buendia",
     "croquis": "https://27crags.com/crags/pantano-de-buendia/topos",
     "parking": null,
-    "zona": "Cuenca"
+    "zona": "Cuenca",
+    "web_escaladores": "https://27crags.com/crags/pantano-de-buendia"
    },
    "fuentes": [
     "https://27crags.com/crags/pantano-de-buendia"
@@ -9073,7 +9165,8 @@
     "web": "https://27crags.com/crags/escusa",
     "croquis": "https://27crags.com/crags/escusa/topos",
     "parking": null,
-    "zona": "Cáceres"
+    "zona": "Cáceres",
+    "web_escaladores": "https://27crags.com/crags/escusa"
    },
    "fuentes": [
     "https://27crags.com/crags/escusa"
@@ -9099,11 +9192,14 @@
     "croquis": "https://www.thecrag.com/es/escalar/spain/entrepenas",
     "parking": null,
     "zona": "Guadalajara",
-    "long_max": 33
+    "long_max": 33,
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/entrepenas",
+    "regulacion": "Entrepeñas: muro Sur (margen izquierda bajo la presa) prohibido del 15 de enero al 15 de agosto y con autorización el resto del año (Montaña Regulada, comprueba la vigente) https://montanaregulada.org/area/entrepenas"
    },
    "fuentes": [
     "https://27crags.com/crags/entrepenas",
-    "https://www.thecrag.com/es/escalar/spain/entrepenas"
+    "https://www.thecrag.com/es/escalar/spain/entrepenas",
+    "https://montanaregulada.org/area/entrepenas"
    ],
    "confianza": "media",
    "nota": "coordenadas de la ficha pública de 27crags (thetopo.com); revisar antes de publicar"
@@ -9124,7 +9220,8 @@
     "gmax": "8a",
     "web": "https://27crags.com/crags/callejones-del-bullaque",
     "parking": null,
-    "zona": "Ciudad Real"
+    "zona": "Ciudad Real",
+    "web_escaladores": "https://27crags.com/crags/callejones-del-bullaque"
    },
    "fuentes": [
     "https://27crags.com/crags/callejones-del-bullaque"
@@ -9148,7 +9245,8 @@
     "gmax": "7b",
     "web": "https://27crags.com/crags/farallon-del-pastor",
     "parking": null,
-    "zona": "Ciudad Real"
+    "zona": "Ciudad Real",
+    "web_escaladores": "https://27crags.com/crags/farallon-del-pastor"
    },
    "fuentes": [
     "https://27crags.com/crags/farallon-del-pastor"
@@ -9174,10 +9272,12 @@
     "parking": null,
     "zona": "La Pedriza, Manzanares el Real, Madrid",
     "roca": "granite",
-    "regulacion": "P. N. Sierra de Guadarrama: escalada solo en las zonas del PRUG y cierres anuales por nidificación en La Pedriza (Comunidad de Madrid): comprueba la resolución vigente. https://bocm.es/boletin/CM_Orden_BOCM/2025/03/06/BOCM-20250306-21.PDF"
+    "regulacion": "P. N. Sierra de Guadarrama: escalada solo en las zonas del PRUG y cierres anuales por nidificación en La Pedriza (Comunidad de Madrid): comprueba la resolución vigente. https://bocm.es/boletin/CM_Orden_BOCM/2025/03/06/BOCM-20250306-21.PDF",
+    "web_escaladores": "https://27crags.com/crags/quebranta-herradura-superior"
    },
    "fuentes": [
-    "https://27crags.com/crags/quebranta-herradura-superior"
+    "https://27crags.com/crags/quebranta-herradura-superior",
+    "https://www.mountainproject.com/area/116564961/quebrantaherraduras-superior"
    ],
    "confianza": "media",
    "nota": "coordenadas de la ficha pública de 27crags (thetopo.com); revisar antes de publicar"
@@ -9199,7 +9299,8 @@
     "web": "https://27crags.com/crags/el-molinar",
     "croquis": "https://27crags.com/crags/el-molinar/topos",
     "parking": null,
-    "zona": "Albacete"
+    "zona": "Albacete",
+    "web_escaladores": "https://27crags.com/crags/el-molinar"
    },
    "fuentes": [
     "https://27crags.com/crags/el-molinar"
@@ -9224,7 +9325,8 @@
     "web": "https://27crags.com/crags/falaise-22",
     "croquis": "https://27crags.com/crags/falaise-22/topos",
     "parking": null,
-    "zona": "León"
+    "zona": "León",
+    "web_escaladores": "https://27crags.com/crags/falaise-22"
    },
    "fuentes": [
     "https://27crags.com/crags/falaise-22"
@@ -9249,7 +9351,8 @@
     "web": "https://27crags.com/crags/planetario",
     "croquis": "https://27crags.com/crags/planetario/topos",
     "parking": null,
-    "zona": "Madrid"
+    "zona": "Madrid",
+    "web_escaladores": "https://27crags.com/crags/planetario"
    },
    "fuentes": [
     "https://27crags.com/crags/planetario"
@@ -9273,7 +9376,8 @@
     "gmax": "8b",
     "web": "https://27crags.com/crags/cueva-de-las-hoyas",
     "parking": null,
-    "zona": "Ciudad Real"
+    "zona": "Ciudad Real",
+    "web_escaladores": "https://27crags.com/crags/cueva-de-las-hoyas"
    },
    "fuentes": [
     "https://27crags.com/crags/cueva-de-las-hoyas"
@@ -9298,10 +9402,13 @@
     "web": "https://27crags.com/crags/el-fin-del-mundo",
     "croquis": "https://27crags.com/crags/el-fin-del-mundo/topos",
     "parking": null,
-    "zona": "Cuenca"
+    "zona": "Cuenca",
+    "web_escaladores": "https://27crags.com/crags/el-fin-del-mundo",
+    "regulacion": "Barranco del Fin del Mundo: prohibido de enero a junio en el barranco de la izquierda (tramo hasta la desembocadura del Jabalera) (Montaña Regulada, comprueba la vigente) https://montanaregulada.org/area/barranco-del-fin-del-mundo"
    },
    "fuentes": [
-    "https://27crags.com/crags/el-fin-del-mundo"
+    "https://27crags.com/crags/el-fin-del-mundo",
+    "https://montanaregulada.org/area/barranco-del-fin-del-mundo"
    ],
    "confianza": "media",
    "nota": "coordenadas de la ficha pública de 27crags (thetopo.com); revisar antes de publicar"
@@ -9322,11 +9429,17 @@
     "croquis": "https://www.thecrag.com/es/escalar/spain/los-galayos",
     "parking": null,
     "zona": "Ávila",
-    "long_max": 160
+    "long_max": 160,
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/los-galayos",
+    "roca": "granite",
+    "gmin": "3c",
+    "gmax": "7b",
+    "acceso": "Aproximación larga y empinada (theCrag la marca como de más de 3 h)."
    },
    "fuentes": [
     "https://27crags.com/crags/galayos",
-    "https://www.thecrag.com/es/escalar/spain/los-galayos"
+    "https://www.thecrag.com/es/escalar/spain/los-galayos",
+    "https://www.thecrag.com/en/climbing/spain/los-galayos"
    ],
    "confianza": "media",
    "nota": "coordenadas de la ficha pública de 27crags (thetopo.com); revisar antes de publicar"
@@ -9348,10 +9461,14 @@
     "web": "https://27crags.com/crags/ponton-de-la-oliva",
     "croquis": "https://27crags.com/crags/ponton-de-la-oliva/topos",
     "parking": null,
-    "zona": "Guadalajara"
+    "zona": "Guadalajara",
+    "web_escaladores": "https://27crags.com/crags/ponton-de-la-oliva",
+    "regulacion": "Patones/Pontón de la Oliva: prohibido todo el año escalar desde la pasarela del sector Erótico (terrenos del Canal de Isabel II); las vías fuera de la pasarela sí (Montaña Regulada, comprueba la vigente) https://montanaregulada.org/area/patones-ponton-de-la-oliva"
    },
    "fuentes": [
-    "https://27crags.com/crags/ponton-de-la-oliva"
+    "https://27crags.com/crags/ponton-de-la-oliva",
+    "https://www.mountainproject.com/area/117628742/ponton-de-la-oliva-patones",
+    "https://montanaregulada.org/area/patones-ponton-de-la-oliva"
    ],
    "confianza": "media",
    "nota": "coordenadas de la ficha pública de 27crags (thetopo.com); revisar antes de publicar"
@@ -9373,7 +9490,8 @@
     "web": "https://27crags.com/crags/patones",
     "croquis": "https://27crags.com/crags/patones/topos",
     "parking": null,
-    "zona": "Madrid"
+    "zona": "Madrid",
+    "web_escaladores": "https://27crags.com/crags/patones"
    },
    "fuentes": [
     "https://27crags.com/crags/patones"
@@ -9397,7 +9515,8 @@
     "gmax": "7c",
     "web": "https://27crags.com/crags/penas-negras",
     "parking": null,
-    "zona": "Ciudad Real"
+    "zona": "Ciudad Real",
+    "web_escaladores": "https://27crags.com/crags/penas-negras"
    },
    "fuentes": [
     "https://27crags.com/crags/penas-negras"
@@ -9421,7 +9540,8 @@
     "gmax": "7b+",
     "web": "https://27crags.com/crags/miraflores-boulder",
     "parking": null,
-    "zona": "Ciudad Real"
+    "zona": "Ciudad Real",
+    "web_escaladores": "https://27crags.com/crags/miraflores-boulder"
    },
    "fuentes": [
     "https://27crags.com/crags/miraflores-boulder"
@@ -9446,7 +9566,8 @@
     "web": "https://27crags.com/crags/farallon-poniente",
     "croquis": "https://27crags.com/crags/farallon-poniente/topos",
     "parking": null,
-    "zona": "Ciudad Real"
+    "zona": "Ciudad Real",
+    "web_escaladores": "https://27crags.com/crags/farallon-poniente"
    },
    "fuentes": [
     "https://27crags.com/crags/farallon-poniente"
@@ -9470,7 +9591,8 @@
     "gmax": "7b+",
     "web": "https://27crags.com/crags/hoyas",
     "parking": null,
-    "zona": "Ciudad Real"
+    "zona": "Ciudad Real",
+    "web_escaladores": "https://27crags.com/crags/hoyas"
    },
    "fuentes": [
     "https://27crags.com/crags/hoyas"
@@ -9496,7 +9618,8 @@
     "croquis": "https://www.thecrag.com/es/escalar/spain/moral",
     "parking": null,
     "zona": "Ciudad Real",
-    "long_max": 17
+    "long_max": 17,
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/moral"
    },
    "fuentes": [
     "https://27crags.com/crags/moral",
@@ -9522,7 +9645,8 @@
     "web": "https://27crags.com/crags/el-porrejon-44416",
     "croquis": "https://27crags.com/crags/el-porrejon-44416/topos",
     "parking": null,
-    "zona": "Ciudad Real"
+    "zona": "Ciudad Real",
+    "web_escaladores": "https://27crags.com/crags/el-porrejon-44416"
    },
    "fuentes": [
     "https://27crags.com/crags/el-porrejon-44416"
@@ -9547,7 +9671,8 @@
     "web": "https://27crags.com/crags/triollo",
     "croquis": "https://27crags.com/crags/triollo/topos",
     "parking": null,
-    "zona": "Palencia"
+    "zona": "Palencia",
+    "web_escaladores": "https://27crags.com/crags/triollo"
    },
    "fuentes": [
     "https://27crags.com/crags/triollo"
@@ -9572,7 +9697,8 @@
     "web": "https://27crags.com/crags/pozo-ciego-tolibia",
     "croquis": "https://27crags.com/crags/pozo-ciego-tolibia/topos",
     "parking": null,
-    "zona": "León"
+    "zona": "León",
+    "web_escaladores": "https://27crags.com/crags/pozo-ciego-tolibia"
    },
    "fuentes": [
     "https://27crags.com/crags/pozo-ciego-tolibia"
@@ -9591,16 +9717,23 @@
    "campos": {
     "nombre": "Patones",
     "estilos": "bcd",
-    "nv": 780,
+    "nv": 855,
     "gmin": "3",
     "gmax": "8c+",
-    "web": "https://27crags.com/crags/patones-20291",
-    "croquis": "https://27crags.com/crags/patones-20291/topos",
+    "web": "https://www.thecrag.com/es/escalar/spain/patones",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/patones",
     "parking": null,
-    "zona": "Guadalajara"
+    "zona": "Guadalajara",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/patones",
+    "regulacion": "Patones/Pontón de la Oliva: prohibido todo el año escalar desde la pasarela del sector Erótico (terrenos del Canal de Isabel II); las vías fuera de la pasarela sí (Montaña Regulada, comprueba la vigente) https://montanaregulada.org/area/patones-ponton-de-la-oliva",
+    "roca": "limestone"
    },
    "fuentes": [
-    "https://27crags.com/crags/patones-20291"
+    "https://27crags.com/crags/patones-20291",
+    "https://www.camptocamp.org/waypoints/103409",
+    "https://montanaregulada.org/area/patones-ponton-de-la-oliva",
+    "https://www.thecrag.com/es/escalar/spain/patones",
+    "https://www.mountainproject.com/area/117628742/ponton-de-la-oliva-patones"
    ],
    "confianza": "media",
    "nota": "coordenadas de la ficha pública de 27crags (thetopo.com); revisar antes de publicar"
@@ -9622,7 +9755,8 @@
     "web": "https://27crags.com/crags/penarroya",
     "croquis": "https://27crags.com/crags/penarroya/topos",
     "parking": null,
-    "zona": "Ciudad Real"
+    "zona": "Ciudad Real",
+    "web_escaladores": "https://27crags.com/crags/penarroya"
    },
    "fuentes": [
     "https://27crags.com/crags/penarroya"
@@ -9647,7 +9781,8 @@
     "web": "https://27crags.com/crags/las-piedras-altas",
     "croquis": "https://27crags.com/crags/las-piedras-altas/topos",
     "parking": null,
-    "zona": "Ciudad Real"
+    "zona": "Ciudad Real",
+    "web_escaladores": "https://27crags.com/crags/las-piedras-altas"
    },
    "fuentes": [
     "https://27crags.com/crags/las-piedras-altas"
@@ -9672,7 +9807,8 @@
     "web": "https://27crags.com/crags/sector-corona",
     "croquis": "https://27crags.com/crags/sector-corona/topos",
     "parking": null,
-    "zona": "Madrid"
+    "zona": "Madrid",
+    "web_escaladores": "https://27crags.com/crags/sector-corona"
    },
    "fuentes": [
     "https://27crags.com/crags/sector-corona"
@@ -9697,7 +9833,8 @@
     "web": "https://27crags.com/crags/pena-de-la-mora",
     "croquis": "https://27crags.com/crags/pena-de-la-mora/topos",
     "parking": null,
-    "zona": "Ávila"
+    "zona": "Ávila",
+    "web_escaladores": "https://27crags.com/crags/pena-de-la-mora"
    },
    "fuentes": [
     "https://27crags.com/crags/pena-de-la-mora"
@@ -9722,7 +9859,8 @@
     "web": "https://27crags.com/crags/pena-el-roble",
     "croquis": "https://27crags.com/crags/pena-el-roble/topos",
     "parking": null,
-    "zona": "Albacete"
+    "zona": "Albacete",
+    "web_escaladores": "https://27crags.com/crags/pena-el-roble"
    },
    "fuentes": [
     "https://27crags.com/crags/pena-el-roble"
@@ -9747,7 +9885,8 @@
     "web": "https://27crags.com/crags/carretera-de-los-pantanos",
     "croquis": "https://27crags.com/crags/carretera-de-los-pantanos/topos",
     "parking": null,
-    "zona": "Madrid"
+    "zona": "Madrid",
+    "web_escaladores": "https://27crags.com/crags/carretera-de-los-pantanos"
    },
    "fuentes": [
     "https://27crags.com/crags/carretera-de-los-pantanos"
@@ -9772,7 +9911,8 @@
     "web": "https://27crags.com/crags/olula-bloque",
     "croquis": "https://27crags.com/crags/olula-bloque/topos",
     "parking": null,
-    "zona": "Albacete"
+    "zona": "Albacete",
+    "web_escaladores": "https://27crags.com/crags/olula-bloque"
    },
    "fuentes": [
     "https://27crags.com/crags/olula-bloque"
@@ -9797,11 +9937,14 @@
     "web": "https://www.thecrag.com/es/escalar/spain/madrid-area/area/7029284730",
     "croquis": "https://www.thecrag.com/es/escalar/spain/madrid-area/area/7029284730",
     "parking": null,
-    "zona": "Madrid"
+    "zona": "Madrid",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/madrid-area/area/7029284730",
+    "regulacion": "Bustarviejo: en el sector Peña Las Monjas no se escala de enero a julio (Montaña Regulada, comprueba la vigente) https://montanaregulada.org/area/bustarviejo"
    },
    "fuentes": [
     "https://27crags.com/crags/mondalindo-las-monjas",
-    "https://www.thecrag.com/es/escalar/spain/madrid-area/area/7029284730"
+    "https://www.thecrag.com/es/escalar/spain/madrid-area/area/7029284730",
+    "https://montanaregulada.org/area/bustarviejo"
    ],
    "confianza": "media",
    "nota": "coordenadas de la ficha pública de 27crags (thetopo.com); revisar antes de publicar"
@@ -9820,7 +9963,8 @@
     "web": "https://www.thecrag.com/es/escalar/spain/san-pelayo-de-la-guarena",
     "croquis": "https://www.thecrag.com/es/escalar/spain/san-pelayo-de-la-guarena",
     "parking": null,
-    "zona": "Salamanca"
+    "zona": "Salamanca",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/san-pelayo-de-la-guarena"
    },
    "fuentes": [
     "https://27crags.com/crags/san-pelayo-de-guarena",
@@ -9844,7 +9988,8 @@
     "web": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/3989837397",
     "croquis": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/3989837397",
     "parking": null,
-    "zona": "Salamanca"
+    "zona": "Salamanca",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/3989837397"
    },
    "fuentes": [
     "https://27crags.com/crags/candelario",
@@ -9870,7 +10015,8 @@
     "web": "https://27crags.com/crags/canon-de-uceda",
     "croquis": "https://27crags.com/crags/canon-de-uceda/topos",
     "parking": null,
-    "zona": "Madrid"
+    "zona": "Madrid",
+    "web_escaladores": "https://27crags.com/crags/canon-de-uceda"
    },
    "fuentes": [
     "https://27crags.com/crags/canon-de-uceda"
@@ -9895,7 +10041,8 @@
     "web": "https://27crags.com/crags/viana-de-jadraque",
     "croquis": "https://27crags.com/crags/viana-de-jadraque/topos",
     "parking": null,
-    "zona": "Guadalajara"
+    "zona": "Guadalajara",
+    "web_escaladores": "https://27crags.com/crags/viana-de-jadraque"
    },
    "fuentes": [
     "https://27crags.com/crags/viana-de-jadraque"
@@ -9917,7 +10064,8 @@
     "web": "https://www.thecrag.com/es/escalar/spain/madrid-area/area/4037891955",
     "croquis": "https://www.thecrag.com/es/escalar/spain/madrid-area/area/4037891955",
     "parking": null,
-    "zona": "Madrid"
+    "zona": "Madrid",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/madrid-area/area/4037891955"
    },
    "fuentes": [
     "https://27crags.com/crags/cadalso-de-los-vidrios",
@@ -9940,7 +10088,8 @@
     "web": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/5427522879",
     "croquis": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/5427522879",
     "parking": null,
-    "zona": "Soria"
+    "zona": "Soria",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/5427522879"
    },
    "fuentes": [
     "https://27crags.com/crags/covaleda",
@@ -9968,7 +10117,8 @@
     "parking": null,
     "zona": "La Pedriza, Manzanares el Real, Madrid",
     "roca": "granite",
-    "regulacion": "P. N. Sierra de Guadarrama: escalada solo en las zonas del PRUG y cierres anuales por nidificación en La Pedriza (Comunidad de Madrid): comprueba la resolución vigente. https://bocm.es/boletin/CM_Orden_BOCM/2025/03/06/BOCM-20250306-21.PDF"
+    "regulacion": "P. N. Sierra de Guadarrama: escalada solo en las zonas del PRUG y cierres anuales por nidificación en La Pedriza (Comunidad de Madrid): comprueba la resolución vigente. https://bocm.es/boletin/CM_Orden_BOCM/2025/03/06/BOCM-20250306-21.PDF",
+    "web_escaladores": "https://27crags.com/crags/crossroads-oeste"
    },
    "fuentes": [
     "https://27crags.com/crags/crossroads-oeste"
@@ -9995,7 +10145,8 @@
     "parking": null,
     "zona": "La Pedriza, Manzanares el Real, Madrid",
     "roca": "granite",
-    "regulacion": "P. N. Sierra de Guadarrama: escalada solo en las zonas del PRUG y cierres anuales por nidificación en La Pedriza (Comunidad de Madrid): comprueba la resolución vigente. https://bocm.es/boletin/CM_Orden_BOCM/2025/03/06/BOCM-20250306-21.PDF"
+    "regulacion": "P. N. Sierra de Guadarrama: escalada solo en las zonas del PRUG y cierres anuales por nidificación en La Pedriza (Comunidad de Madrid): comprueba la resolución vigente. https://bocm.es/boletin/CM_Orden_BOCM/2025/03/06/BOCM-20250306-21.PDF",
+    "web_escaladores": "https://27crags.com/crags/crossroads-este"
    },
    "fuentes": [
     "https://27crags.com/crags/crossroads-este"
@@ -10018,7 +10169,8 @@
     "croquis": "https://www.thecrag.com/es/escalar/spain/area/8554606188",
     "parking": null,
     "zona": "Toledo",
-    "long_max": 17
+    "long_max": 17,
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/8554606188"
    },
    "fuentes": [
     "https://27crags.com/crags/mora-penas-negras",
@@ -10041,7 +10193,8 @@
     "web": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/5268698739",
     "croquis": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/5268698739",
     "parking": null,
-    "zona": "Soria"
+    "zona": "Soria",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/5268698739"
    },
    "fuentes": [
     "https://27crags.com/crags/abioncillo",
@@ -10067,14 +10220,1221 @@
     "web": "https://www.thecrag.com/es/escalar/spain/madrid-area/area/1859698611",
     "croquis": "https://www.thecrag.com/es/escalar/spain/madrid-area/area/1859698611",
     "parking": null,
-    "zona": "Madrid"
+    "zona": "Madrid",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/madrid-area/area/1859698611"
    },
    "fuentes": [
     "https://27crags.com/crags/san-martin-de-valdeiglesias",
-    "https://www.thecrag.com/es/escalar/spain/madrid-area/area/1859698611"
+    "https://www.thecrag.com/es/escalar/spain/madrid-area/area/1859698611",
+    "https://www.mountainproject.com/area/123016406/san-martin-de-valdeiglesias"
    ],
    "confianza": "media",
    "nota": "coordenadas de la ficha pública de 27crags (thetopo.com); revisar antes de publicar"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc:5428503864",
+    "nombre": "Barrios de Luna / Cuatrovalles",
+    "lat": 42.907853,
+    "lon": -5.821254
+   },
+   "campos": {
+    "nombre": "Barrios de Luna / Cuatrovalles",
+    "zona": "León",
+    "estilos": "dcl",
+    "nv": 391,
+    "gmin": "3a",
+    "gmax": "8b+",
+    "long_max": 390,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/5428503864",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/5428503864",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/5428503864"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/5428503864"
+   ],
+   "confianza": "media",
+   "nota": "posición publicada en la ficha de theCrag"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc:1852142298",
+    "nombre": "Puerto Roque (Valencia de Alcántara)",
+    "lat": 39.34926,
+    "lon": -7.296989
+   },
+   "campos": {
+    "nombre": "Puerto Roque (Valencia de Alcántara)",
+    "zona": "Cáceres",
+    "estilos": "d",
+    "roca": "quartzite",
+    "nv": 224,
+    "gmin": "3b+",
+    "gmax": "7b+",
+    "long_max": 49,
+    "acceso": "Aproximación de 5–10 min con cuesta según el sector; terreno privado y zona Red Natura 2000; orientada al sur, mala en verano (theCrag).",
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/area/1852142298",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/1852142298",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/area/1852142298"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/area/1852142298"
+   ],
+   "confianza": "media",
+   "nota": "posición publicada en la ficha de theCrag"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc:penanorada",
+    "nombre": "Peñahorada (Villaverde de Peñahorada)",
+    "lat": 42.487544,
+    "lon": -3.650097
+   },
+   "campos": {
+    "nombre": "Peñahorada (Villaverde de Peñahorada)",
+    "zona": "Burgos",
+    "estilos": "d",
+    "roca": "limestone",
+    "nv": 165,
+    "gmin": "3b",
+    "gmax": "8b+",
+    "long_max": 120,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/penanorada",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/penanorada",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/penanorada"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/penanorada"
+   ],
+   "confianza": "media",
+   "nota": "posición publicada en la ficha de theCrag"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc:4777434204",
+    "nombre": "Tamajón",
+    "lat": 41.015024,
+    "lon": -3.252721
+   },
+   "campos": {
+    "nombre": "Tamajón",
+    "zona": "Guadalajara",
+    "estilos": "b",
+    "roca": "limestone",
+    "nv": 200,
+    "gmin": "4C",
+    "gmax": "8C",
+    "acceso": "Aparcamiento de la Ciudad Encantada de Tamajón; 5–10 min por terreno llano (theCrag).",
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/area/4777434204",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/4777434204",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/area/4777434204"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/area/4777434204"
+   ],
+   "confianza": "media",
+   "nota": "posición publicada en la ficha de theCrag"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc:toledo",
+    "nombre": "Toledo (escuela del Tajo)",
+    "lat": 39.827579,
+    "lon": -4.05072
+   },
+   "campos": {
+    "nombre": "Toledo (escuela del Tajo)",
+    "zona": "Toledo",
+    "estilos": "d",
+    "roca": "migmatite",
+    "nv": 111,
+    "gmin": "4a",
+    "gmax": "7c+",
+    "long_max": 23,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/toledo",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/toledo",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/toledo"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/toledo"
+   ],
+   "confianza": "media",
+   "nota": "posición publicada en la ficha de theCrag"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc:14895358176",
+    "nombre": "El Boalo",
+    "lat": 40.734255,
+    "lon": -3.91798
+   },
+   "campos": {
+    "nombre": "El Boalo",
+    "zona": "Madrid",
+    "estilos": "bdc",
+    "nv": 216,
+    "gmin": "3",
+    "gmax": "8b",
+    "long_max": 27,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/madrid-area/area/14895358176",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/madrid-area/area/14895358176",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/madrid-area/area/14895358176"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/madrid-area/area/14895358176"
+   ],
+   "confianza": "media",
+   "nota": "posición publicada en la ficha de theCrag"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc:14740469505",
+    "nombre": "Cercedilla (Las Retuertas, Peña del Sol, La Majadilla Verde)",
+    "lat": 40.739551,
+    "lon": -4.042239
+   },
+   "campos": {
+    "nombre": "Cercedilla (Las Retuertas, Peña del Sol, La Majadilla Verde)",
+    "zona": "Madrid",
+    "estilos": "d",
+    "nv": 78,
+    "gmin": "4a",
+    "gmax": "7b+",
+    "long_max": 20,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/madrid-area/area/14740469505",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/madrid-area/area/14740469505",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/madrid-area/area/14740469505"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/madrid-area/area/14740469505"
+   ],
+   "confianza": "media",
+   "nota": "posición publicada en la ficha de theCrag"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc:6565365030",
+    "nombre": "Llombera",
+    "lat": 42.842771,
+    "lon": -5.608853
+   },
+   "campos": {
+    "nombre": "Llombera",
+    "zona": "León",
+    "estilos": "d",
+    "roca": "limestone",
+    "nv": 92,
+    "gmin": "4a",
+    "gmax": "7c+",
+    "long_max": 28,
+    "acceso": "Aproximación suave de 5–10 min; aparcar en un apartadero cerca del pueblo y seguir la pista hacia el norte (theCrag).",
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6565365030",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6565365030",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6565365030"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6565365030"
+   ],
+   "confianza": "media",
+   "nota": "posición publicada en la ficha de theCrag"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc:7009618602",
+    "nombre": "Los Picones de Roelos de Sayago",
+    "lat": 41.231809,
+    "lon": -6.210262
+   },
+   "campos": {
+    "nombre": "Los Picones de Roelos de Sayago",
+    "zona": "Zamora",
+    "estilos": "d",
+    "roca": "granite",
+    "nv": 75,
+    "gmin": "4a",
+    "gmax": "7c",
+    "long_max": 16,
+    "acceso": "Peñón del Pito cerrado de febrero a julio por nidificación; varias zonas se inundan con el embalse por encima del 50 % (theCrag).",
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/7009618602",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/7009618602",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/7009618602",
+    "regulacion": "Picones de Roelos: prohibido del 15 de marzo al 31 de julio en todos los sectores salvo Atlántida (Montaña Regulada, comprueba la vigente) https://montanaregulada.org/area/picones-de-roelos-de-sayago"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/7009618602",
+    "https://montanaregulada.org/area/picones-de-roelos-de-sayago"
+   ],
+   "confianza": "media",
+   "nota": "posición publicada en la ficha de theCrag"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc:7076450172",
+    "nombre": "Teso de San Cristóbal",
+    "lat": 41.279076,
+    "lon": -6.439412
+   },
+   "campos": {
+    "nombre": "Teso de San Cristóbal",
+    "zona": "Salamanca",
+    "estilos": "d",
+    "roca": "granite",
+    "nv": 71,
+    "gmin": "5b",
+    "gmax": "7c+",
+    "long_max": 24,
+    "acceso": "Zona con regulación ambiental: no equipar ni abrir vías sin permiso (theCrag).",
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/7076450172",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/7076450172",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/7076450172"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/7076450172"
+   ],
+   "confianza": "media",
+   "nota": "posición publicada en la ficha de theCrag"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc:9219769545",
+    "nombre": "San Martín de Ubierna",
+    "lat": 42.510186,
+    "lon": -3.699278
+   },
+   "campos": {
+    "nombre": "San Martín de Ubierna",
+    "zona": "Burgos",
+    "estilos": "d",
+    "nv": 68,
+    "gmin": "4a",
+    "gmax": "7c",
+    "long_max": 30,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/9219769545",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/9219769545",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/9219769545"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/9219769545"
+   ],
+   "confianza": "media",
+   "nota": "posición publicada en la ficha de theCrag"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc:2923440189",
+    "nombre": "La Cueta",
+    "lat": 43.011222,
+    "lon": -6.183874
+   },
+   "campos": {
+    "nombre": "La Cueta",
+    "zona": "León",
+    "estilos": "d",
+    "nv": 64,
+    "gmin": "3a",
+    "gmax": "8a+",
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/2923440189",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/2923440189",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/2923440189"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/2923440189"
+   ],
+   "confianza": "media",
+   "nota": "posición publicada en la ficha de theCrag"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc:14073603963",
+    "nombre": "La Puebla de Don Rodrigo",
+    "lat": 39.107035,
+    "lon": -4.580219
+   },
+   "campos": {
+    "nombre": "La Puebla de Don Rodrigo",
+    "zona": "Ciudad Real",
+    "estilos": "d",
+    "roca": "quartzite",
+    "nv": 64,
+    "gmin": "4a",
+    "gmax": "7c",
+    "long_max": 110,
+    "acceso": "Aparcar en el mirador del Barranco del Chorro (CM-4103, 3 coches); no usar el acceso por la finca privada. Prohibido escalar del 1 de enero al 31 de julio por nidificación (theCrag).",
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/area/14073603963",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/14073603963",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/area/14073603963"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/area/14073603963"
+   ],
+   "confianza": "media",
+   "nota": "posición publicada en la ficha de theCrag"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc:3465881598",
+    "nombre": "Somaén",
+    "lat": 41.190949,
+    "lon": -2.320883
+   },
+   "campos": {
+    "nombre": "Somaén",
+    "zona": "Soria",
+    "estilos": "d",
+    "nv": 56,
+    "gmin": "6b",
+    "gmax": "8c+",
+    "long_max": 40,
+    "acceso": "Pequeño aparcamiento junto a la carretera; cruzar la carretera y un puentecito, menos de 5 min (theCrag).",
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/3465881598",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/3465881598",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/3465881598"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/3465881598"
+   ],
+   "confianza": "media",
+   "nota": "posición publicada en la ficha de theCrag"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc:5344884789",
+    "nombre": "Boós-Valdenebro",
+    "lat": 41.59463,
+    "lon": -2.931436
+   },
+   "campos": {
+    "nombre": "Boós-Valdenebro",
+    "zona": "Soria",
+    "estilos": "d",
+    "nv": 55,
+    "gmin": "5a",
+    "gmax": "8b",
+    "long_max": 17,
+    "acceso": "Desde Soria por N-122 y SO-121 a Boós; aparcar pasado el pueblo. Cerrada de marzo a junio por nidificación (theCrag).",
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/5344884789",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/5344884789",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/5344884789",
+    "regulacion": "Boós: prohibido escalar del 1 de marzo al 30 de junio (Montaña Regulada, comprueba la vigente) https://montanaregulada.org/area/boos"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/5344884789",
+    "https://montanaregulada.org/area/boos"
+   ],
+   "confianza": "media",
+   "nota": "posición publicada en la ficha de theCrag"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc:9311222016",
+    "nombre": "Basconcillos del Tozo",
+    "lat": 42.710574,
+    "lon": -3.989225
+   },
+   "campos": {
+    "nombre": "Basconcillos del Tozo",
+    "zona": "Burgos",
+    "estilos": "d",
+    "nv": 50,
+    "gmin": "5a",
+    "gmax": "9a+",
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/9311222016",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/9311222016",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/9311222016"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/9311222016"
+   ],
+   "confianza": "media",
+   "nota": "posición publicada en la ficha de theCrag"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc:6640427202",
+    "nombre": "Escaño (Villarcayo)",
+    "lat": 42.964933,
+    "lon": -3.624683
+   },
+   "campos": {
+    "nombre": "Escaño (Villarcayo)",
+    "zona": "Burgos",
+    "estilos": "d",
+    "roca": "limestone",
+    "nv": 50,
+    "gmin": "5b+",
+    "gmax": "7b+",
+    "acceso": "Aproximación de 5–10 min (theCrag).",
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6640427202",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6640427202",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6640427202"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6640427202"
+   ],
+   "confianza": "media",
+   "nota": "posición publicada en la ficha de theCrag"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc:5431124775",
+    "nombre": "Caudete",
+    "lat": 38.73685,
+    "lon": -1.018649
+   },
+   "campos": {
+    "nombre": "Caudete",
+    "zona": "Albacete",
+    "estilos": "d",
+    "roca": "limestone",
+    "nv": 50,
+    "gmin": "4a",
+    "gmax": "7b",
+    "long_max": 50,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/area/5431124775",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/5431124775",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/area/5431124775"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/area/5431124775"
+   ],
+   "confianza": "media",
+   "nota": "posición publicada en la ficha de theCrag"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc:6790933713",
+    "nombre": "Nerpio / Desfiladero del Zarzalar",
+    "lat": 38.152927,
+    "lon": -2.297568
+   },
+   "campos": {
+    "nombre": "Nerpio / Desfiladero del Zarzalar",
+    "zona": "Albacete",
+    "estilos": "d",
+    "nv": 49,
+    "gmin": "5a",
+    "gmax": "8b+",
+    "acceso": "Información y croquis en la web de turismo de Nerpio (turismonerpio.com), según theCrag.",
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/area/6790933713",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/6790933713",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/area/6790933713"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/area/6790933713"
+   ],
+   "confianza": "media",
+   "nota": "posición publicada en la ficha de theCrag"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc:3956277483",
+    "nombre": "Cueva del Arenal",
+    "lat": 41.261999,
+    "lon": -3.84837
+   },
+   "campos": {
+    "nombre": "Cueva del Arenal",
+    "zona": "Segovia",
+    "estilos": "d",
+    "roca": "limestone",
+    "nv": 46,
+    "gmin": "5",
+    "gmax": "9a",
+    "long_max": 40,
+    "acceso": "Zona privada, acceso que puede estar limitado; desde Cantalejo hacia Sebúlcor ~2–3 km y luego ~800 m por camino paralelo (theCrag).",
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/3956277483",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/3956277483",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/3956277483"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/3956277483"
+   ],
+   "confianza": "media",
+   "nota": "posición publicada en la ficha de theCrag"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc:5011270200",
+    "nombre": "Añavieja",
+    "lat": 41.882383,
+    "lon": -1.982757
+   },
+   "campos": {
+    "nombre": "Añavieja",
+    "zona": "Soria",
+    "estilos": "d",
+    "roca": "limestone",
+    "nv": 45,
+    "gmin": "4a",
+    "gmax": "7b",
+    "long_max": 18,
+    "acceso": "Aproximación de menos de 5 min; aparcamiento pequeño (3–4 coches) pasada la fuente del pueblo (theCrag).",
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/5011270200",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/5011270200",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/5011270200"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/5011270200"
+   ],
+   "confianza": "media",
+   "nota": "posición publicada en la ficha de theCrag"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc:5268222018",
+    "nombre": "Navagallega",
+    "lat": 40.707587,
+    "lon": -5.797146
+   },
+   "campos": {
+    "nombre": "Navagallega",
+    "zona": "Salamanca",
+    "estilos": "d",
+    "roca": "granite",
+    "nv": 44,
+    "gmin": "4a",
+    "gmax": "7a",
+    "long_max": 10,
+    "acceso": "Cierre por nidificación del 1 de marzo al 15 de julio (vías del Castillo de Santa Cruz); cerrar las cancelas del ganado y usar solo caminos autorizados (theCrag, Montaña Regulada).",
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/5268222018",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/5268222018",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/5268222018",
+    "regulacion": "Navagallega: prohibido del 1 de marzo al 15 de julio en las vías del Castillo de Santa Cruz (Montaña Regulada, comprueba la vigente) https://montanaregulada.org/area/navagallega"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/5268222018",
+    "https://montanaregulada.org/area/navagallega"
+   ],
+   "confianza": "media",
+   "nota": "posición publicada en la ficha de theCrag"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc:14894839917",
+    "nombre": "Becerril de la Sierra",
+    "lat": 40.719481,
+    "lon": -3.9964
+   },
+   "campos": {
+    "nombre": "Becerril de la Sierra",
+    "zona": "Madrid",
+    "estilos": "b",
+    "nv": 36,
+    "gmin": "5A",
+    "gmax": "8A",
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/madrid-area/area/14894839917",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/madrid-area/area/14894839917",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/madrid-area/area/14894839917"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/madrid-area/area/14894839917"
+   ],
+   "confianza": "media",
+   "nota": "posición publicada en la ficha de theCrag"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc:pena-blanca",
+    "nombre": "Peña Blanca",
+    "lat": 40.669475,
+    "lon": -4.192695
+   },
+   "campos": {
+    "nombre": "Peña Blanca",
+    "zona": "Madrid",
+    "estilos": "dc",
+    "nv": 35,
+    "gmin": "4a",
+    "gmax": "7b",
+    "long_max": 13,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/pena-blanca",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/pena-blanca",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/pena-blanca"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/pena-blanca"
+   ],
+   "confianza": "media",
+   "nota": "posición publicada en la ficha de theCrag"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc:5907873486",
+    "nombre": "Peña Bermeja",
+    "lat": 40.254855,
+    "lon": -3.262425
+   },
+   "campos": {
+    "nombre": "Peña Bermeja",
+    "zona": "Madrid",
+    "estilos": "d",
+    "roca": "limestone",
+    "nv": 28,
+    "gmin": "4+",
+    "gmax": "7a+",
+    "acceso": "Aproximación de 30–45 min con cuesta (theCrag).",
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/madrid-area/area/5907873486",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/madrid-area/area/5907873486",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/madrid-area/area/5907873486"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/madrid-area/area/5907873486"
+   ],
+   "confianza": "media",
+   "nota": "posición publicada en la ficha de theCrag"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc:6588651792",
+    "nombre": "Peña Abelleira",
+    "lat": 42.528767,
+    "lon": -6.846976
+   },
+   "campos": {
+    "nombre": "Peña Abelleira",
+    "zona": "León",
+    "estilos": "d",
+    "roca": "limestone",
+    "nv": 37,
+    "gmin": "5a",
+    "gmax": "8a",
+    "long_max": 27,
+    "acceso": "Aproximación de 10–20 min con cuesta; cierre temporal por nidificación (consultar Montaña Regulada), según theCrag.",
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6588651792",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6588651792",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6588651792"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6588651792"
+   ],
+   "confianza": "media",
+   "nota": "posición publicada en la ficha de theCrag"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc:4291519842",
+    "nombre": "Corvera de Navalmoral",
+    "lat": 40.426853,
+    "lon": -5.775632
+   },
+   "campos": {
+    "nombre": "Corvera de Navalmoral",
+    "zona": "Salamanca",
+    "estilos": "dc",
+    "nv": 34,
+    "gmin": "4a",
+    "gmax": "7c+",
+    "long_max": 18,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/4291519842",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/4291519842",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/4291519842"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/4291519842"
+   ],
+   "confianza": "media",
+   "nota": "posición publicada en la ficha de theCrag"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc:6398768148",
+    "nombre": "Navatalgordo",
+    "lat": 40.412614,
+    "lon": -4.852409
+   },
+   "campos": {
+    "nombre": "Navatalgordo",
+    "zona": "Ávila",
+    "estilos": "d",
+    "nv": 34,
+    "gmin": "5b",
+    "gmax": "8b",
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6398768148",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6398768148",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6398768148"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6398768148"
+   ],
+   "confianza": "media",
+   "nota": "posición publicada en la ficha de theCrag"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc:canalizos",
+    "nombre": "La Covatilla",
+    "lat": 40.346357,
+    "lon": -5.689751
+   },
+   "campos": {
+    "nombre": "La Covatilla",
+    "zona": "Salamanca",
+    "estilos": "dc",
+    "roca": "granite",
+    "nv": 33,
+    "gmin": "5a",
+    "gmax": "7a+",
+    "long_max": 31,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/canalizos",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/canalizos",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/canalizos"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/canalizos"
+   ],
+   "confianza": "media",
+   "nota": "posición publicada en la ficha de theCrag"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc:7545845247",
+    "nombre": "Tobes",
+    "lat": 42.497064,
+    "lon": -3.578992
+   },
+   "campos": {
+    "nombre": "Tobes",
+    "zona": "Burgos",
+    "estilos": "d",
+    "nv": 30,
+    "gmin": "4+",
+    "gmax": "7c",
+    "long_max": 22,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/7545845247",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/7545845247",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/7545845247"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/7545845247"
+   ],
+   "confianza": "media",
+   "nota": "posición publicada en la ficha de theCrag"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc:5678536827",
+    "nombre": "Peña del Ituero",
+    "lat": 40.495658,
+    "lon": -5.867947
+   },
+   "campos": {
+    "nombre": "Peña del Ituero",
+    "zona": "Salamanca",
+    "estilos": "d",
+    "nv": 30,
+    "gmin": "5a",
+    "gmax": "6c+",
+    "long_max": 25,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/5678536827",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/5678536827",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/5678536827",
+    "regulacion": "Peña del Ituero: prohibido escalar en el muro del 15 de enero al 31 de julio (Montaña Regulada, comprueba la vigente) https://montanaregulada.org/area/pena-del-ituero"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/5678536827",
+    "https://montanaregulada.org/area/pena-del-ituero"
+   ],
+   "confianza": "media",
+   "nota": "posición publicada en la ficha de theCrag"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc:7024942722",
+    "nombre": "Fariza",
+    "lat": 41.433797,
+    "lon": -6.293826
+   },
+   "campos": {
+    "nombre": "Fariza",
+    "zona": "Zamora",
+    "estilos": "d",
+    "roca": "gneiss",
+    "nv": 29,
+    "gmin": "4b+",
+    "gmax": "7a+",
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/7024942722",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/7024942722",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/7024942722",
+    "regulacion": "P. N. Arribes del Duero: de febrero a julio prohibida toda la escalada; de agosto a enero, con autorización. En Zamora además: Fariza (sectores Picón de la Rueca y Falla del Pontón) y El Dorado, prohibido del 1 de febrero al 15 de agosto (Montaña Regulada, comprueba la vigente) https://montanaregulada.org/area/arribes-del-duero-1"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/7024942722",
+    "https://montanaregulada.org/area/arribes-del-duero-1"
+   ],
+   "confianza": "media",
+   "nota": "posición publicada en la ficha de theCrag"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc:6187792134",
+    "nombre": "Risco de San Blas",
+    "lat": 39.221814,
+    "lon": -7.016363
+   },
+   "campos": {
+    "nombre": "Risco de San Blas",
+    "zona": "Cáceres",
+    "estilos": "d",
+    "roca": "quartzite",
+    "nv": 27,
+    "gmin": "4a",
+    "gmax": "7b+",
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/area/6187792134",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/6187792134",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/area/6187792134"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/area/6187792134"
+   ],
+   "confianza": "media",
+   "nota": "posición publicada en la ficha de theCrag"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc:pena-de-la-vieja",
+    "nombre": "Peña de la Vieja (Navalperal de Tormes)",
+    "lat": 40.3475,
+    "lon": -5.298588
+   },
+   "campos": {
+    "nombre": "Peña de la Vieja (Navalperal de Tormes)",
+    "zona": "Ávila",
+    "estilos": "d",
+    "roca": "granite",
+    "nv": 27,
+    "gmin": "5a",
+    "gmax": "7b",
+    "long_max": 17,
+    "acceso": "Aparcar en el pabellón deportivo de Navalperal y bajar por la pista de tierra al río; 5–10 min (theCrag).",
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/pena-de-la-vieja",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/pena-de-la-vieja",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/pena-de-la-vieja"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/pena-de-la-vieja"
+   ],
+   "confianza": "media",
+   "nota": "posición publicada en la ficha de theCrag"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc:ledesma",
+    "nombre": "Ledesma",
+    "lat": 41.093633,
+    "lon": -6.003396
+   },
+   "campos": {
+    "nombre": "Ledesma",
+    "zona": "Salamanca",
+    "estilos": "d",
+    "nv": 26,
+    "gmin": "3a",
+    "gmax": "8a",
+    "long_max": 10,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/ledesma",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/ledesma",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/ledesma"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/ledesma"
+   ],
+   "confianza": "media",
+   "nota": "posición publicada en la ficha de theCrag"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc:hoyo-de-manzanares",
+    "nombre": "Hoyo de Manzanares / Peñas del Mesto",
+    "lat": 40.61093,
+    "lon": -3.924357
+   },
+   "campos": {
+    "nombre": "Hoyo de Manzanares / Peñas del Mesto",
+    "zona": "Madrid",
+    "estilos": "dct",
+    "roca": "granite",
+    "nv": 25,
+    "gmin": "3b+",
+    "gmax": "7b",
+    "long_max": 12,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/hoyo-de-manzanares",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/hoyo-de-manzanares",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/hoyo-de-manzanares"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/hoyo-de-manzanares"
+   ],
+   "confianza": "media",
+   "nota": "posición publicada en la ficha de theCrag"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc:6238917408",
+    "nombre": "Cebreros / Calas de Guisando",
+    "lat": 40.415194,
+    "lon": -4.431126
+   },
+   "campos": {
+    "nombre": "Cebreros / Calas de Guisando",
+    "zona": "Ávila",
+    "estilos": "dc",
+    "nv": 44,
+    "gmin": "4b+",
+    "gmax": "7c",
+    "long_max": 16,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6238917408",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6238917408",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6238917408"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6238917408"
+   ],
+   "confianza": "media",
+   "nota": "posición publicada en la ficha de theCrag"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc:10008977901",
+    "nombre": "Sepúlveda",
+    "lat": 41.295631,
+    "lon": -3.745074
+   },
+   "campos": {
+    "nombre": "Sepúlveda",
+    "zona": "Segovia",
+    "estilos": "d",
+    "nv": 40,
+    "gmin": "5a",
+    "gmax": "8a",
+    "long_max": 22,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/10008977901",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/10008977901",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/10008977901"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/10008977901"
+   ],
+   "confianza": "media",
+   "nota": "posición publicada en la ficha de theCrag"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc:6030523614",
+    "nombre": "Puente Quintos",
+    "lat": 41.836821,
+    "lon": -5.790135
+   },
+   "campos": {
+    "nombre": "Puente Quintos",
+    "zona": "Zamora",
+    "estilos": "dc",
+    "roca": "quartzite",
+    "nv": 20,
+    "gmin": "5",
+    "gmax": "7a",
+    "long_max": 10,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6030523614",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6030523614",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6030523614",
+    "regulacion": "Puente Quintos: prohibido del 15 de marzo al 31 de julio (Montaña Regulada, comprueba la vigente) https://montanaregulada.org/area/puente-quintos"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6030523614",
+    "https://montanaregulada.org/area/puente-quintos"
+   ],
+   "confianza": "media",
+   "nota": "posición publicada en la ficha de theCrag"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc:9973437969",
+    "nombre": "El Chorro Grande (La Granja)",
+    "lat": 40.906709,
+    "lon": -3.975178
+   },
+   "campos": {
+    "nombre": "El Chorro Grande (La Granja)",
+    "zona": "Segovia",
+    "estilos": "d",
+    "roca": "granite",
+    "nv": 17,
+    "gmin": "4a",
+    "gmax": "7b",
+    "long_max": 34,
+    "acceso": "Aproximación desde Urgel (La Granja), pasando la puerta de la finca La Sauca y subiendo entre robles y pinos (theCrag). Dentro del P. N. Sierra de Guadarrama: consulta las zonas permitidas del PRUG.",
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/9973437969",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/9973437969",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/9973437969"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/9973437969"
+   ],
+   "confianza": "media",
+   "nota": "posición publicada en la ficha de theCrag"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc:6230692191",
+    "nombre": "Valdeprados",
+    "lat": 40.813482,
+    "lon": -4.270093
+   },
+   "campos": {
+    "nombre": "Valdeprados",
+    "zona": "Segovia",
+    "estilos": "d",
+    "nv": 16,
+    "gmin": "6a",
+    "gmax": "7b+",
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6230692191",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6230692191",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6230692191"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6230692191"
+   ],
+   "confianza": "media",
+   "nota": "posición publicada en la ficha de theCrag"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc:6581695722",
+    "nombre": "Santamera",
+    "lat": 41.127883,
+    "lon": -2.773859
+   },
+   "campos": {
+    "nombre": "Santamera",
+    "zona": "Guadalajara",
+    "estilos": "d",
+    "roca": "limestone",
+    "nv": 14,
+    "gmin": "5b",
+    "gmax": "6c",
+    "long_max": 17,
+    "acceso": "Aproximación de 5–10 min (theCrag).",
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/area/6581695722",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/6581695722",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/area/6581695722",
+    "regulacion": "Santamera: prohibido todo el año en los sectores más al sur (Hoz de Santamera izquierda y derecha) (Montaña Regulada, comprueba la vigente) https://montanaregulada.org/area/santamera"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/area/6581695722",
+    "https://montanaregulada.org/area/santamera"
+   ],
+   "confianza": "media",
+   "nota": "posición publicada en la ficha de theCrag"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc:385323147",
+    "nombre": "Rivas-Vaciamadrid",
+    "lat": 40.357468,
+    "lon": -3.528823
+   },
+   "campos": {
+    "nombre": "Rivas-Vaciamadrid",
+    "zona": "Madrid",
+    "estilos": "d",
+    "nv": 15,
+    "gmin": "5a",
+    "gmax": "7a+",
+    "long_max": 15,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/madrid-area/area/385323147",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/madrid-area/area/385323147",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/madrid-area/area/385323147"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/madrid-area/area/385323147"
+   ],
+   "confianza": "media",
+   "nota": "posición publicada en la ficha de theCrag"
   }
  ],
  "faltan": [
@@ -10082,11 +11442,6 @@
    "nombre": "Valdemanco 2",
    "municipio": "Madrid",
    "enlace": "https://www.thecrag.com/es/escalar/spain/madrid-area/area/3165027384"
-  },
-  {
-   "nombre": "Cabeza Lobera",
-   "municipio": "Ávila",
-   "enlace": "https://27crags.com/crags/cabeza-lobera"
   },
   {
    "nombre": "Picó Jerbal",
@@ -10109,11 +11464,6 @@
    "enlace": "https://27crags.com/crags/erizo"
   },
   {
-   "nombre": "Pontón de la Oliva - Patones",
-   "municipio": "Guadalajara",
-   "enlace": "https://27crags.com/crags/ponton-de-la-oliva-patones"
-  },
-  {
    "nombre": "Navas del Rey",
    "municipio": "Madrid",
    "enlace": "https://27crags.com/crags/navas-del-rey"
@@ -10134,24 +11484,9 @@
    "enlace": "https://27crags.com/crags/coruna-conde"
   },
   {
-   "nombre": "Pelotas de San Pedro",
-   "municipio": "Albacete",
-   "enlace": "https://27crags.com/crags/pelotas-de-san-pedro"
-  },
-  {
-   "nombre": "Pantano Peñarroya",
-   "municipio": "Ciudad Real",
-   "enlace": "https://27crags.com/crags/pantano-penarolla"
-  },
-  {
    "nombre": "Sector Spa",
    "municipio": "Burgos",
    "enlace": "https://27crags.com/crags/sector-spa"
-  },
-  {
-   "nombre": "Sector La Buitrera",
-   "municipio": "Burgos",
-   "enlace": "https://27crags.com/crags/sector-la-buitrera"
   },
   {
    "nombre": "Sector Oasis",
@@ -10199,11 +11534,6 @@
    "enlace": "https://27crags.com/crags/sanpe"
   },
   {
-   "nombre": "Pantano de peñarroya",
-   "municipio": "Ciudad Real",
-   "enlace": "https://27crags.com/crags/pantano-de-penarroya"
-  },
-  {
    "nombre": "Canteras",
    "municipio": "Madrid",
    "enlace": "https://27crags.com/crags/canteras"
@@ -10244,29 +11574,9 @@
    "enlace": "https://27crags.com/crags/interpol-44414"
   },
   {
-   "nombre": "El porrejon",
-   "municipio": "Ciudad Real",
-   "enlace": "https://27crags.com/crags/el-porrejon"
-  },
-  {
-   "nombre": "Mireflores",
-   "municipio": "Madrid",
-   "enlace": "https://27crags.com/crags/mireflores"
-  },
-  {
-   "nombre": "Navarrevisca",
-   "municipio": "Ávila",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/7139582178"
-  },
-  {
    "nombre": "Abantos",
    "municipio": "Madrid",
    "enlace": "https://www.thecrag.com/es/escalar/spain/albantos"
-  },
-  {
-   "nombre": "Becerril de la Sierra",
-   "municipio": "Madrid",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/madrid-area/area/14894839917"
   },
   {
    "nombre": "Carabaña",
@@ -10279,44 +11589,9 @@
    "enlace": "https://www.thecrag.com/es/escalar/spain/madrid-area/area/14895165240"
   },
   {
-   "nombre": "Cercedilla",
-   "municipio": "Madrid",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/madrid-area/area/14740469505"
-  },
-  {
-   "nombre": "El Boalo",
-   "municipio": "Madrid",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/madrid-area/area/14895358176"
-  },
-  {
    "nombre": "Galapagar",
    "municipio": "Madrid",
    "enlace": "https://www.thecrag.com/es/escalar/spain/madrid-area/area/6081877182"
-  },
-  {
-   "nombre": "Hoyo de Manzanares / Peñas del Mesto",
-   "municipio": "Madrid",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/hoyo-de-manzanares"
-  },
-  {
-   "nombre": "La Pedriza",
-   "municipio": "Madrid",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/manzanares/pedriza"
-  },
-  {
-   "nombre": "Peña Bermeja",
-   "municipio": "Madrid",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/madrid-area/area/5907873486"
-  },
-  {
-   "nombre": "Peña Blanca",
-   "municipio": "Madrid",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/pena-blanca"
-  },
-  {
-   "nombre": "Peñarrubia / Peña Rubia",
-   "municipio": "Madrid",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/pe-a-rubia"
   },
   {
    "nombre": "Bustarviejo / La Trinchera",
@@ -10324,49 +11599,9 @@
    "enlace": "https://www.thecrag.com/es/escalar/spain/madrid-area/area/12814869150"
   },
   {
-   "nombre": "Rivas-Vaciamadrid",
-   "municipio": "Madrid",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/madrid-area/area/385323147"
-  },
-  {
-   "nombre": "Cañón de Uceda",
-   "municipio": "Guadalajara",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/ca-on-de-uceda"
-  },
-  {
-   "nombre": "Ledesma",
-   "municipio": "Salamanca",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/ledesma"
-  },
-  {
    "nombre": "Juzbado",
    "municipio": "Salamanca",
    "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/5958365508"
-  },
-  {
-   "nombre": "Navagallega",
-   "municipio": "Salamanca",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/5268222018"
-  },
-  {
-   "nombre": "Peña del Ituero",
-   "municipio": "Salamanca",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/5678536827"
-  },
-  {
-   "nombre": "Teso de San Cristóbal",
-   "municipio": "Salamanca",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/7076450172"
-  },
-  {
-   "nombre": "Corvera de Navalmoral",
-   "municipio": "Salamanca",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/4291519842"
-  },
-  {
-   "nombre": "La Covatilla",
-   "municipio": "Salamanca",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/canalizos"
   },
   {
    "nombre": "Plataforma de Gredos",
@@ -10379,29 +11614,9 @@
    "enlace": "https://www.thecrag.com/es/escalar/spain/riscos-de-villarejo"
   },
   {
-   "nombre": "Peña de la Vieja / Navalperal de Tormes",
-   "municipio": "Ávila",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/pena-de-la-vieja"
-  },
-  {
-   "nombre": "Navatalgordo",
-   "municipio": "Ávila",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6398768148"
-  },
-  {
-   "nombre": "Cebreros / Calas de Guisando",
-   "municipio": "Ávila",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6238917408"
-  },
-  {
    "nombre": "Las Mesas - Hoyo de Pinares",
    "municipio": "Ávila",
    "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/10891802322"
-  },
-  {
-   "nombre": "Basconcillos del Tozo",
-   "municipio": "Burgos",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/9311222016"
   },
   {
    "nombre": "Escanduso",
@@ -10409,49 +11624,14 @@
    "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6647285262"
   },
   {
-   "nombre": "Escaño / Villarcayo",
-   "municipio": "Burgos",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6640427202"
-  },
-  {
    "nombre": "La Piedra",
    "municipio": "Burgos",
    "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/9311173383"
   },
   {
-   "nombre": "Peñahorada / Villaverde de Peñahorada",
-   "municipio": "Burgos",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/penanorada"
-  },
-  {
-   "nombre": "San Martín de Ubierna",
-   "municipio": "Burgos",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/9219769545"
-  },
-  {
-   "nombre": "Tobes",
-   "municipio": "Burgos",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/7545845247"
-  },
-  {
-   "nombre": "Puente Quintos",
-   "municipio": "Zamora",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6030523614"
-  },
-  {
-   "nombre": "Los Picones de Roelos de Sayago",
-   "municipio": "Zamora",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/7009618602"
-  },
-  {
    "nombre": "Villaflor - Entregigantes",
    "municipio": "Zamora",
    "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/7019068893"
-  },
-  {
-   "nombre": "Fariza",
-   "municipio": "Zamora",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/7024942722"
   },
   {
    "nombre": "Manganeses de la Polvorosa",
@@ -10462,21 +11642,6 @@
    "nombre": "Los Espejos de la Reina",
    "municipio": "León",
    "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6413028249"
-  },
-  {
-   "nombre": "Peña Abelleira",
-   "municipio": "León",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6588651792"
-  },
-  {
-   "nombre": "La Cueta",
-   "municipio": "León",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/2923440189"
-  },
-  {
-   "nombre": "Barrios de Luna / Cuatrovalles",
-   "municipio": "León",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/5428503864"
   },
   {
    "nombre": "Aleje",
@@ -10492,11 +11657,6 @@
    "nombre": "Olleros de Sabero",
    "municipio": "León",
    "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/2923431093"
-  },
-  {
-   "nombre": "Llombera",
-   "municipio": "León",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6565365030"
   },
   {
    "nombre": "Arco de Valdeteja / Hoces de Valdeteja",
@@ -10524,11 +11684,6 @@
    "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/9903348771"
   },
   {
-   "nombre": "Guardo",
-   "municipio": "Palencia",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6540594180"
-  },
-  {
    "nombre": "Peña de las Agujas",
    "municipio": "Palencia",
    "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/9903980403"
@@ -10549,24 +11704,9 @@
    "enlace": "https://www.thecrag.com/es/escalar/spain/laguna-negra"
   },
   {
-   "nombre": "Boós-Valdenebro",
-   "municipio": "Soria",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/5344884789"
-  },
-  {
-   "nombre": "Somaén",
-   "municipio": "Soria",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/3465881598"
-  },
-  {
    "nombre": "Algondrón",
    "municipio": "Soria",
    "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/12486017775"
-  },
-  {
-   "nombre": "Añavieja",
-   "municipio": "Soria",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/5011270200"
   },
   {
    "nombre": "Playa Pita",
@@ -10574,99 +11714,14 @@
    "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/7432905171"
   },
   {
-   "nombre": "Cueva del Arenal",
-   "municipio": "Segovia",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/3956277483"
-  },
-  {
-   "nombre": "Valdeprados",
-   "municipio": "Segovia",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6230692191"
-  },
-  {
    "nombre": "Grado del Pico",
    "municipio": "Segovia",
    "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/7848512142"
   },
   {
-   "nombre": "El Chorro Grande",
-   "municipio": "Segovia",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/9973437969"
-  },
-  {
-   "nombre": "Sepúlveda",
-   "municipio": "Segovia",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/10008977901"
-  },
-  {
-   "nombre": "Fin del Mundo",
-   "municipio": "Guadalajara",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/area/1856736579"
-  },
-  {
-   "nombre": "Pozo Verde",
-   "municipio": "Guadalajara",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/area/3800670042"
-  },
-  {
-   "nombre": "Santamera",
-   "municipio": "Guadalajara",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/area/6581695722"
-  },
-  {
-   "nombre": "Tamajón",
-   "municipio": "Guadalajara",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/area/4777434204"
-  },
-  {
-   "nombre": "Caudete",
-   "municipio": "Albacete",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/area/5431124775"
-  },
-  {
-   "nombre": "Nerpio / Desfiladero del Zarzalar",
-   "municipio": "Albacete",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/area/6790933713"
-  },
-  {
-   "nombre": "Toledo",
-   "municipio": "Toledo",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/toledo"
-  },
-  {
    "nombre": "Fuente el Fresno",
    "municipio": "Ciudad Real",
    "enlace": "https://www.thecrag.com/es/escalar/spain/fuente-el-freso"
-  },
-  {
-   "nombre": "La Puebla de Don Rodrigo",
-   "municipio": "Ciudad Real",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/area/14073603963"
-  },
-  {
-   "nombre": "Puerto Roque / Valencia de Alcántara",
-   "municipio": "Cáceres",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/area/1852142298"
-  },
-  {
-   "nombre": "Risco de San Blas",
-   "municipio": "Cáceres",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/area/6187792134"
-  },
-  {
-   "nombre": "Puerto Peña",
-   "municipio": "Badajoz",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/puerto-pena"
-  },
-  {
-   "nombre": "Cuenca",
-   "municipio": "Cuenca",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/area/8336558019"
-  },
-  {
-   "nombre": "Hoz del Huécar",
-   "municipio": "Cuenca",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/hoz-de-huecar"
   }
  ]
 }
