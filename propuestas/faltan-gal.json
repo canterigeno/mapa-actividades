@@ -1,5 +1,5 @@
 {
-"version": "2026-12-10 12:38 (deportista local gal: +53 zonas de escalada de Galicia de theCrag que no están en el mapa)",
+"version": "2026-12-10 12:44 (deportista local gal: +87 topónimos de cueva de Asturias sin datos deportivos (no van al mapa))",
 "nota": "Sitios que un deportista local de Galicia, Asturias, Cantabria y León echa en falta en CanterMaps y que SOLO aparecen en fuentes con derechos (guías, webs, apps) sin coordenadas reutilizables: aquí solo nombre, actividad, municipio/zona y enlace a su ficha, para revisión. No se copian textos, fotos, topos ni coordenadas de esas fuentes. Si se confirma la posición con una fuente abierta (OSM, datos oficiales) o con permiso, se pueden pasar al mapa.",
 "cols": [
 "nombre",
@@ -487,6 +487,789 @@
 "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/12817819941",
 "theCrag (contenido con derechos; solo enlace)",
 "30 vías según theCrag"
+],
+[
+"Cueva Dubia",
+"cueva (solo topónimo, sin datos deportivos)",
+"Onís",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D193&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva Bierru",
+"cueva (solo topónimo, sin datos deportivos)",
+"Cabrales",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D307&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva del Barro",
+"cueva (solo topónimo, sin datos deportivos)",
+"Tineo",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D433&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva d'Ombu",
+"cueva (solo topónimo, sin datos deportivos)",
+"Cabrales",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D654&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva El Satu",
+"cueva (solo topónimo, sin datos deportivos)",
+"Illas",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D1008&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"La Cueva Los Palomos",
+"cueva (solo topónimo, sin datos deportivos)",
+"Las Regueras",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D2397&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva Los Pulombos",
+"cueva (solo topónimo, sin datos deportivos)",
+"Las Regueras",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D2777&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"La Cueva L'Osu",
+"cueva (solo topónimo, sin datos deportivos)",
+"Las Regueras",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D3503&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"La Cueva Palomba",
+"cueva (solo topónimo, sin datos deportivos)",
+"Oviedo",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D3913&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva del Lobo",
+"cueva (solo topónimo, sin datos deportivos)",
+"Siero",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D4573&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"La Cueva Los Moros",
+"cueva (solo topónimo, sin datos deportivos)",
+"Villaviciosa",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D5662&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva Les Xanes",
+"cueva (solo topónimo, sin datos deportivos)",
+"Nava",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D5750&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cova Llegra",
+"cueva (solo topónimo, sin datos deportivos)",
+"Piloña",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D7673&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva La Berruga",
+"cueva (solo topónimo, sin datos deportivos)",
+"Parres",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D8117&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva La Morana",
+"cueva (solo topónimo, sin datos deportivos)",
+"Ribadesella",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D8181&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva Cuana",
+"cueva (solo topónimo, sin datos deportivos)",
+"Cangas de Onís",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D8414&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva Oviedo",
+"cueva (solo topónimo, sin datos deportivos)",
+"Cangas de Onís",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D8767&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"La Cueva El Agua",
+"cueva (solo topónimo, sin datos deportivos)",
+"Llanes",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D9026&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva de La Friera",
+"cueva (solo topónimo, sin datos deportivos)",
+"Llanes",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D9044&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva'l Pláganu",
+"cueva (solo topónimo, sin datos deportivos)",
+"Llanes",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D9077&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva Cosagra",
+"cueva (solo topónimo, sin datos deportivos)",
+"Llanes",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D9379&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva'l Nozal",
+"cueva (solo topónimo, sin datos deportivos)",
+"Llanes",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D9571&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva El Bordiu",
+"cueva (solo topónimo, sin datos deportivos)",
+"Cabrales",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D9584&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"La Cueva'l Molín",
+"cueva (solo topónimo, sin datos deportivos)",
+"Llanes",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D9654&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva Llamosa",
+"cueva (solo topónimo, sin datos deportivos)",
+"Llanes",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D9733&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva La Cotera",
+"cueva (solo topónimo, sin datos deportivos)",
+"Llanes",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D10382&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva del Reloj",
+"cueva (solo topónimo, sin datos deportivos)",
+"Quirós",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D11207&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva Menor",
+"cueva (solo topónimo, sin datos deportivos)",
+"Quirós",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D11413&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva Maor",
+"cueva (solo topónimo, sin datos deportivos)",
+"Laviana",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D15320&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"La Cueva Los Llobos",
+"cueva (solo topónimo, sin datos deportivos)",
+"Sobrescobio",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D16353&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cova Longués",
+"cueva (solo topónimo, sin datos deportivos)",
+"Caso",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D16415&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva Les Xanes",
+"cueva (solo topónimo, sin datos deportivos)",
+"Caso",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D18017&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva Cotazosa",
+"cueva (solo topónimo, sin datos deportivos)",
+"Ponga",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D19244&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva Panagre",
+"cueva (solo topónimo, sin datos deportivos)",
+"Ponga",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D19657&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva La Iglesona",
+"cueva (solo topónimo, sin datos deportivos)",
+"Ponga",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D19658&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva Socuetu",
+"cueva (solo topónimo, sin datos deportivos)",
+"Ponga",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D20182&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva La Rubia",
+"cueva (solo topónimo, sin datos deportivos)",
+"Amieva",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D20425&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva Mediodi",
+"cueva (solo topónimo, sin datos deportivos)",
+"Ponga",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D20655&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva Covalierda",
+"cueva (solo topónimo, sin datos deportivos)",
+"Onís",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D21065&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva Tiésara",
+"cueva (solo topónimo, sin datos deportivos)",
+"Cabrales",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D21481&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva La Toya",
+"cueva (solo topónimo, sin datos deportivos)",
+"Cabrales",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D21488&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva Andria",
+"cueva (solo topónimo, sin datos deportivos)",
+"Cabrales",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D21492&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva Ruana",
+"cueva (solo topónimo, sin datos deportivos)",
+"Onís",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D21498&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva Jorada",
+"cueva (solo topónimo, sin datos deportivos)",
+"Cabrales",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D21748&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva La Portiella",
+"cueva (solo topónimo, sin datos deportivos)",
+"Cabrales",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D21787&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva Las Teyeras",
+"cueva (solo topónimo, sin datos deportivos)",
+"Cabrales",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D21788&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva Sigüenda",
+"cueva (solo topónimo, sin datos deportivos)",
+"Cabrales",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D22163&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva Llovierces",
+"cueva (solo topónimo, sin datos deportivos)",
+"Cabrales",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D22181&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva Ebre",
+"cueva (solo topónimo, sin datos deportivos)",
+"Cabrales",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D22185&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva La Plata",
+"cueva (solo topónimo, sin datos deportivos)",
+"Cabrales",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D22252&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva'l Quesu de Trijuerda",
+"cueva (solo topónimo, sin datos deportivos)",
+"Cabrales",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D22641&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Torca Carnizosu",
+"cueva (solo topónimo, sin datos deportivos)",
+"Cabrales",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D22744&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva Las Moñetas",
+"cueva (solo topónimo, sin datos deportivos)",
+"Cabrales",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D22811&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Torca'l Pozu",
+"cueva (solo topónimo, sin datos deportivos)",
+"Cabrales",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D22813&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Las Torcas de Carrazosu",
+"cueva (solo topónimo, sin datos deportivos)",
+"Cabrales",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D22822&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva L'Agua",
+"cueva (solo topónimo, sin datos deportivos)",
+"Peñamellera Alta",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D22860&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva La Juriza",
+"cueva (solo topónimo, sin datos deportivos)",
+"Peñamellera Alta",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D22927&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva Lloreu",
+"cueva (solo topónimo, sin datos deportivos)",
+"Peñamellera Alta",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D22936&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva Camarina",
+"cueva (solo topónimo, sin datos deportivos)",
+"Peñamellera Alta",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D22955&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva Fresnidiello",
+"cueva (solo topónimo, sin datos deportivos)",
+"Cabrales",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D23337&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva del Ríu",
+"cueva (solo topónimo, sin datos deportivos)",
+"Cabrales",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D23433&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva La Lloga",
+"cueva (solo topónimo, sin datos deportivos)",
+"Peñamellera Alta",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D23749&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva Cuesta'l Covarón",
+"cueva (solo topónimo, sin datos deportivos)",
+"Peñamellera Alta",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D23750&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva Trespandiellu",
+"cueva (solo topónimo, sin datos deportivos)",
+"Peñamellera Alta",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D23754&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva La Segá",
+"cueva (solo topónimo, sin datos deportivos)",
+"Peñamellera Baja",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D23854&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva'l Tíu Pío",
+"cueva (solo topónimo, sin datos deportivos)",
+"Peñamellera Baja",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D23983&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva La Cabañuca",
+"cueva (solo topónimo, sin datos deportivos)",
+"Peñamellera Baja",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D24058&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva'l Cabrón",
+"cueva (solo topónimo, sin datos deportivos)",
+"Lena",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D25164&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cuevas de Xanas",
+"cueva (solo topónimo, sin datos deportivos)",
+"Aller",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D27134&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva Panes",
+"cueva (solo topónimo, sin datos deportivos)",
+"Caso",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D28411&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva Nabeya",
+"cueva (solo topónimo, sin datos deportivos)",
+"Ponga",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D28826&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva del Beyu",
+"cueva (solo topónimo, sin datos deportivos)",
+"Ponga",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D28909&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva La Encantada",
+"cueva (solo topónimo, sin datos deportivos)",
+"Valdés",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D30095&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"La Cueva El Pozo",
+"cueva (solo topónimo, sin datos deportivos)",
+"Cudillero",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D30615&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva Los Mouros",
+"cueva (solo topónimo, sin datos deportivos)",
+"Cudillero",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D30740&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"A Cova da Veya",
+"cueva (solo topónimo, sin datos deportivos)",
+"Villanueva de Oscos",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D32222&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"As Covas del Frouxou",
+"cueva (solo topónimo, sin datos deportivos)",
+"Boal",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D33327&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"As Cuevas del Chao",
+"cueva (solo topónimo, sin datos deportivos)",
+"Boal",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D33329&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva La Moura",
+"cueva (solo topónimo, sin datos deportivos)",
+"Tineo",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D34406&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"La Cueva La Raposa",
+"cueva (solo topónimo, sin datos deportivos)",
+"Salas",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D36260&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"La Cueva L'Osu",
+"cueva (solo topónimo, sin datos deportivos)",
+"Candamo",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D39340&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"La Cueva'l Campu",
+"cueva (solo topónimo, sin datos deportivos)",
+"Cangas del Narcea",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D46802&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva La Fonte",
+"cueva (solo topónimo, sin datos deportivos)",
+"Belmonte de Miranda",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D49072&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva'l Tornu",
+"cueva (solo topónimo, sin datos deportivos)",
+"Belmonte de Miranda",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D49664&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva Cuesta Raña",
+"cueva (solo topónimo, sin datos deportivos)",
+"Teverga",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D50977&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Covachu El Pobre",
+"cueva (solo topónimo, sin datos deportivos)",
+"Somiedo",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D57673&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
+],
+[
+"Cueva Raxona",
+"cueva (solo topónimo, sin datos deportivos)",
+"Somiedo",
+"Asturias",
+"https://sig.asturias.es/servicios/rest/services/NombresGeograficos/MapServer/2/query?where=objectid%3D57675&outFields=*&returnGeometry=true&outSR=4326&f=html",
+"Nomenclátor del Principado de Asturias, SITPA-IDEAS (CC BY 4.0; la posición del rótulo está en el enlace)",
+"sin desarrollo, desnivel ni topo: no se pasa al mapa por la regla de 2026-12-10 (solo cuevas con datos deportivos)"
 ]
 ]
 }
