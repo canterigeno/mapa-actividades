@@ -1,6 +1,6 @@
 {
  "zona": "Comunitat Valenciana, Región de Murcia e Islas Baleares",
- "generado": "2026-12-10 13:01",
+ "generado": "2026-12-10 13:08",
  "nota": "Propuestas del agente «escalada lev» para el integrador. Datos factuales resumidos con palabras propias (nº de vías, grados, roca, orientación, altura); nada copiado: textos, croquis e imágenes solo por ENLACE. estilos con los códigos de escalada.json (d deportiva, c clásica, b bloque, t top-rope, l varios largos, x mixta, h hielo, w psicobloc), roca en castellano. Coordenadas de ref: las de la fila existente; en filas «nuevo», coordenadas publicadas abiertamente en la ficha de la FEMECV (punto de la zona/aparcamiento según la ficha). «parking» solo si la fuente lo da. Las regulaciones cambian cada año: el enlace manda.",
  "items": [
   {
@@ -948,6 +948,1180 @@
     "https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/"
    ],
    "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n3227091171",
+    "nombre": "Toix",
+    "lat": 38.63561,
+    "lon": 0.01184
+   },
+   "campos": {
+    "nombre": "Serra de Toix",
+    "estilos": "dcb",
+    "roca": "caliza",
+    "orient": null,
+    "nv": 251,
+    "gmin": "3a",
+    "gmax": "8a+",
+    "long_max": 68,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/sierra-de-toix",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/sierra-de-toix",
+    "origen": null,
+    "regulacion": "Aviso de theCrag: roca suelta a la izquierda de Toix Placa, peligro para los sectores de debajo (Toix Oeste) — https://www.thecrag.com/es/escalar/spain/sierra-de-toix",
+    "zona": "Calp / Altea (Alicante)",
+    "nota": "theCrag: casi todo deportiva (algunas clásicas en Racó del Corb y bloque); sectores Toix Este, Oeste, Placa, Lejano Oeste, TV, Candelabros del Sol…"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/fr/grimper/spain/sierra-de-toix"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w316578844",
+    "nombre": "Toix Oeste. Sector Iniciación",
+    "lat": 38.63469,
+    "lon": 0.0118
+   },
+   "campos": {
+    "nombre": "Toix Oeste — sector Iniciación",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/sierra-de-toix",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/sierra-de-toix",
+    "origen": null,
+    "regulacion": "Aviso de theCrag: desprendimientos desde la izquierda de Toix Placa sobre Toix Oeste — https://www.thecrag.com/es/escalar/spain/sierra-de-toix"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/fr/grimper/spain/sierra-de-toix"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c1857735",
+    "nombre": "Rincon de Bonanza",
+    "lat": 38.10465,
+    "lon": -0.97321
+   },
+   "campos": {
+    "nombre": "Rincón de Bonanza",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": 74,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/orihuela",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/orihuela",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Orihuela (Alicante)",
+    "nota": "Sector de la zona Orihuela/Vega Baja de theCrag (361 vías, 4b–8c)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/orihuela"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n12848843947",
+    "nombre": "El Pasillo",
+    "lat": 38.05987,
+    "lon": -1.49043
+   },
+   "campos": {
+    "nombre": "Mula — El Pasillo",
+    "estilos": "d",
+    "roca": null,
+    "orient": null,
+    "nv": 82,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/area/1035026718",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/area/1035026718",
+    "origen": null,
+    "regulacion": "Prohibido escalar en el sector Champiñón (Abrigo del Charcón, Bien de Interés Cultural); El Santuario figura como cerrado — https://www.thecrag.com/es/escalar/spain/area/1035026718",
+    "zona": "Mula (Murcia)",
+    "nota": "Escuela de Mula en theCrag: 516 vías de 3a a 9a+ (456 deportivas y 60 bloques), sectores de hasta 29 m"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/area/1035026718"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n12848833586",
+    "nombre": "La Presa",
+    "lat": 38.0611,
+    "lon": -1.48442
+   },
+   "campos": {
+    "nombre": "Mula — Pared de La Presa (Pasarela de Mula)",
+    "estilos": "d",
+    "roca": null,
+    "orient": null,
+    "nv": 80,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/area/1035026718",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/area/1035026718",
+    "origen": null,
+    "regulacion": "Ver Mula: sector Champiñón prohibido (BIC) — https://www.thecrag.com/es/escalar/spain/area/1035026718",
+    "zona": "Mula (Murcia)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/area/1035026718"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n747347157",
+    "nombre": "La Panocha",
+    "lat": 37.94286,
+    "lon": -1.08767
+   },
+   "campos": {
+    "nombre": "La Panocha (Cresta del Gallo)",
+    "estilos": "d",
+    "roca": "conglomerado",
+    "orient": null,
+    "nv": 133,
+    "gmin": "4a",
+    "gmax": "8a",
+    "long_max": 30,
+    "acceso": "10–20 min a pie (theCrag)",
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/la-panocha",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/la-panocha",
+    "origen": null,
+    "regulacion": "Ética local de Murcia en theCrag: respetar las restricciones por nidificación y flora; acampada y fuego prohibidos",
+    "zona": "El Valle, Murcia",
+    "nota": "Sectores La Panocha, Paisaje Lunar, Pasillo superior, Lennon, Monolito de La Antena…; muy concurrida y vías pulidas"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/la-panocha"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w132482241",
+    "nombre": "Paredes de Leiva",
+    "lat": 37.88437,
+    "lon": -1.54455
+   },
+   "campos": {
+    "nombre": "Valle de Leiva (Leyva)",
+    "estilos": "dl",
+    "roca": null,
+    "orient": "S",
+    "nv": 56,
+    "gmin": "5a",
+    "gmax": "7c",
+    "long_max": 160,
+    "acceso": "Subida empinada de 45–60 min (theCrag)",
+    "parking": [
+     37.874196,
+     -1.516032
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/levia",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/levia",
+    "origen": null,
+    "regulacion": "Ética local de Murcia en theCrag: respetar las restricciones por nidificación y flora; acampada y fuego prohibidos",
+    "zona": "Alhama de Murcia / Mula (Murcia)",
+    "nota": "Sectores Pared Sur de Leiva, La pecera, Alegría"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/levia"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-13",
+    "nombre": "El Valle de Leiva",
+    "lat": 37.868146,
+    "lon": -1.511908
+   },
+   "campos": {
+    "nombre": "Valle de Leiva (Leyva)",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": [
+     37.874196,
+     -1.516032
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/levia",
+    "croquis": "http://lazonasucia.wordpress.com/escalada-en-el-valle-de-leiva-alhama-de-murcia/",
+    "origen": null,
+    "regulacion": null,
+    "nota": "Posible duplicado de la fila OSM w132482241 «Paredes de Leiva» (3 km)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/levia"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c1259124",
+    "nombre": "El Portus secteur El Manantial",
+    "lat": 37.58706,
+    "lon": -1.07638
+   },
+   "campos": {
+    "nombre": "El Portús",
+    "estilos": "d",
+    "roca": "conglomerado",
+    "orient": "S",
+    "nv": 111,
+    "gmin": "4a",
+    "gmax": "7b",
+    "long_max": 18,
+    "acceso": "De Cartagena hacia Isla Plana, desvío a El Portús; aparcar antes del antiguo cuartel de Carabineros; 5–10 min por sendero (theCrag)",
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/area/6667248171",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/area/6667248171",
+    "origen": null,
+    "regulacion": "Ética local de Murcia en theCrag: respetar las restricciones por nidificación y flora; acampada y fuego prohibidos",
+    "zona": "Cartagena (Murcia)",
+    "nota": "Sectores Manantial (bueno para iniciación), Cala Morena (playa nudista), Los Techos, P. M. Luna, Placa de Álvaro"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/area/6667248171"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w902293006",
+    "nombre": "Pared del Lavaor",
+    "lat": 37.88835,
+    "lon": -1.48835
+   },
+   "campos": {
+    "nombre": "El Lavaor (El Berro)",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": 32,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/area/8204344128",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/area/8204344128",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Alhama de Murcia (Murcia)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/area/8204344128"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1152708927",
+    "nombre": "El Pulgoso",
+    "lat": 37.78558,
+    "lon": -1.54791
+   },
+   "campos": {
+    "nombre": "El Pulgoso (El Purgoso)",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": 27,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/area/8182139181",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/area/8182139181",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Región de Murcia"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/area/8182139181"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c823603",
+    "nombre": "La Azohia",
+    "lat": 37.56448,
+    "lon": -1.17155
+   },
+   "campos": {
+    "nombre": "La Azohía",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": 68,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/area/2732439417",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/area/2732439417",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Cartagena (Murcia)",
+    "nota": "theCrag: 68 vías (Camptocamp 20)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/area/2732439417"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "r18944765",
+    "nombre": "Sella",
+    "lat": 38.61866,
+    "lon": -0.23337
+   },
+   "campos": {
+    "nombre": "Sella",
+    "estilos": "dc",
+    "roca": "caliza",
+    "orient": null,
+    "nv": 534,
+    "gmin": "3a",
+    "gmax": "9a",
+    "long_max": 65,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/sella",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/sella",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Sella (Alicante)",
+    "oculta": 0,
+    "nota": "Hoy oculta y sin datos. theCrag: 534 vías, casi todas deportivas; sectores La Moleta (255), El Goleró/Hidden Valley (120), Rosalía y Tafarmaig (78), Peñón del Divino (65, con clásica y artificial), Font Major, Rellotge de la Mora"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/fr/grimper/spain/sella"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w408869980",
+    "nombre": "sector Marión",
+    "lat": 38.61987,
+    "lon": -0.23132
+   },
+   "campos": {
+    "nombre": "Sella — sector Marión",
+    "estilos": null,
+    "roca": "caliza",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/sella",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/sella",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Sella (Alicante)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/fr/grimper/spain/sella"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w383402979",
+    "nombre": "sector Final",
+    "lat": 38.62102,
+    "lon": -0.22905
+   },
+   "campos": {
+    "nombre": "Sella — sector Final",
+    "estilos": null,
+    "roca": "caliza",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/sella",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/sella",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Sella (Alicante)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/fr/grimper/spain/sella"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w383402984",
+    "nombre": "sector El Cajón de los Cuartos",
+    "lat": 38.61991,
+    "lon": -0.23242
+   },
+   "campos": {
+    "nombre": "Sella — sector El Cajón de los Cuartos",
+    "estilos": null,
+    "roca": "caliza",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/sella",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/sella",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Sella (Alicante)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/fr/grimper/spain/sella"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w383402981",
+    "nombre": "sector Competición",
+    "lat": 38.62074,
+    "lon": -0.23014
+   },
+   "campos": {
+    "nombre": "Sella — sector Competición",
+    "estilos": null,
+    "roca": "caliza",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/sella",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/sella",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Sella (Alicante)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/fr/grimper/spain/sella"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w408870379",
+    "nombre": "sector Culo de Rino",
+    "lat": 38.61946,
+    "lon": -0.23349
+   },
+   "campos": {
+    "nombre": "Sella — sector Culo de Rino",
+    "estilos": null,
+    "roca": "caliza",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/sella",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/sella",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Sella (Alicante)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/fr/grimper/spain/sella"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w383402980",
+    "nombre": "sector Ojo De Odra",
+    "lat": 38.62082,
+    "lon": -0.22959
+   },
+   "campos": {
+    "nombre": "Sella — sector Ojo de Odra",
+    "estilos": null,
+    "roca": "caliza",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/sella",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/sella",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Sella (Alicante)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/fr/grimper/spain/sella"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w449774281",
+    "nombre": "sector Cabeza de Rino",
+    "lat": 38.6193,
+    "lon": -0.2343
+   },
+   "campos": {
+    "nombre": "Sella — sector Cabeza de Rino",
+    "estilos": null,
+    "roca": "caliza",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/sella",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/sella",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Sella (Alicante)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/fr/grimper/spain/sella"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w383402983",
+    "nombre": "sector Techo del Rino",
+    "lat": 38.61993,
+    "lon": -0.23221
+   },
+   "campos": {
+    "nombre": "Sella — sector Techo del Rino",
+    "estilos": null,
+    "roca": "caliza",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/sella",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/sella",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Sella (Alicante)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/fr/grimper/spain/sella"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c189465",
+    "nombre": "Marchuquera ",
+    "lat": 38.968,
+    "lon": -0.2515
+   },
+   "campos": {
+    "nombre": "Gandia — Marxuquera (Penya Roja, Bovedón, Mollo de la Creu)",
+    "estilos": "db",
+    "roca": null,
+    "orient": null,
+    "nv": 500,
+    "gmin": "3a",
+    "gmax": "9a",
+    "long_max": 41,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/gandia",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/gandia",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Gandia (Valencia)",
+    "nota": "theCrag: ~500 vías, casi todas deportivas: Peña Roja de Marxuquera 195, Bovedón 225, Mollo de la Creu 30, Castillo de Bairén 35 y 15 bloques en Cova Bernarda; mucho sol; sectores lejanos con aproximación larga; muy concurrida en fines de semana de invierno"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/fr/grimper/spain/gandia"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n9254059763",
+    "nombre": "Gandia",
+    "lat": 38.98695,
+    "lon": -0.23016
+   },
+   "campos": {
+    "nombre": "Gandia — Marxuquera",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/gandia",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/gandia",
+    "origen": null,
+    "regulacion": null,
+    "oculta": 0,
+    "nota": "Fila OSM oculta del mismo sitio que Camptocamp c189465: unir o dejar una sola"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/fr/grimper/spain/gandia"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w388820936",
+    "nombre": "Sector: La Marxuquera",
+    "lat": 38.98702,
+    "lon": -0.22954
+   },
+   "campos": {
+    "nombre": "Gandia — Penya Roja de Marxuquera",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": 195,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/gandia",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/gandia",
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/fr/grimper/spain/gandia"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n11499745489",
+    "nombre": "Cala Magraner - Sector Cueva",
+    "lat": 39.48842,
+    "lon": 3.28426
+   },
+   "campos": {
+    "nombre": "Cala Magraner",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": 87,
+    "gmin": "3c",
+    "gmax": "8b",
+    "long_max": 21,
+    "acceso": "20–30 min por camino desde la MA-4014 (cerrar las cancelas)",
+    "parking": [
+     39.497037,
+     3.270236
+    ],
+    "web": "https://www.thecrag.com/en/climbing/spain/mallorca/cala-magraner",
+    "croquis": "https://www.thecrag.com/en/climbing/spain/mallorca/cala-magraner",
+    "origen": null,
+    "regulacion": "Acampada y fuego no permitidos (theCrag)",
+    "zona": "Manacor (Mallorca)",
+    "oculta": 0,
+    "nota": "Hoy todos sus sectores están ocultos. theCrag: sectores Cueva/Desploms 14, Sense Voler 17, Pipiricot 17, Xorics 21; sol todo el día, concurrida, algunas vías pulidas y chapas de calidad desigual"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/mallorca/cala-magraner"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n1353494340",
+    "nombre": "Cala Magraner - Sector Pipiricot",
+    "lat": 39.48684,
+    "lon": 3.28765
+   },
+   "campos": {
+    "nombre": "Cala Magraner — sector Pipiricot",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": 17,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": [
+     39.497037,
+     3.270236
+    ],
+    "web": "https://www.thecrag.com/en/climbing/spain/mallorca/cala-magraner",
+    "croquis": "https://www.thecrag.com/en/climbing/spain/mallorca/cala-magraner",
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/mallorca/cala-magraner"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n11499745491",
+    "nombre": "Cala Magraner - Sector Xorics",
+    "lat": 39.48668,
+    "lon": 3.28785
+   },
+   "campos": {
+    "nombre": "Cala Magraner — sector Xorics",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": 21,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": [
+     39.497037,
+     3.270236
+    ],
+    "web": "https://www.thecrag.com/en/climbing/spain/mallorca/cala-magraner",
+    "croquis": "https://www.thecrag.com/en/climbing/spain/mallorca/cala-magraner",
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/mallorca/cala-magraner"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n11499745490",
+    "nombre": "Cala Magraner - Sector Sense Voler",
+    "lat": 39.48697,
+    "lon": 3.2873
+   },
+   "campos": {
+    "nombre": "Cala Magraner — sector Sense Voler",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": 17,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": [
+     39.497037,
+     3.270236
+    ],
+    "web": "https://www.thecrag.com/en/climbing/spain/mallorca/cala-magraner",
+    "croquis": "https://www.thecrag.com/en/climbing/spain/mallorca/cala-magraner",
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/mallorca/cala-magraner"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n6800397750",
+    "nombre": "Cala Bóta",
+    "lat": 39.47489,
+    "lon": 3.2876
+   },
+   "campos": {
+    "nombre": "Cala Bóta",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": 39,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/mallorca/area/2106488547",
+    "croquis": "https://www.thecrag.com/en/climbing/spain/mallorca/area/2106488547",
+    "origen": null,
+    "regulacion": null,
+    "nota": "El enlace actual a theCrag está cortado (…/area/2106488): el bueno termina en 2106488547"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/mallorca/area/1641145752"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c347704",
+    "nombre": "Cala Barques",
+    "lat": 39.50017,
+    "lon": 3.29944
+   },
+   "campos": {
+    "nombre": "Cala Barques (Cala Varques)",
+    "estilos": "w",
+    "roca": null,
+    "orient": null,
+    "nv": 55,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/mallorca/area/123205926",
+    "croquis": "https://www.thecrag.com/en/climbing/spain/mallorca/area/123205926",
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/mallorca/area/1641145752"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c347715",
+    "nombre": "Cova del Diable",
+    "lat": 39.54434,
+    "lon": 3.34702
+   },
+   "campos": {
+    "nombre": "Cova del Diable (Cova del Diablo)",
+    "estilos": "w",
+    "roca": null,
+    "orient": null,
+    "nv": 41,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/mallorca/area/123205782",
+    "croquis": "https://www.thecrag.com/en/climbing/spain/mallorca/area/123205782",
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/mallorca/area/1641145752"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c820719",
+    "nombre": "Sa Mola de Felantix",
+    "lat": 39.46998,
+    "lon": 3.14018
+   },
+   "campos": {
+    "nombre": "Sa Mola de Felanitx",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": 53,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/mallorca/area/123205710",
+    "croquis": "https://www.thecrag.com/en/climbing/spain/mallorca/area/123205710",
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/mallorca/area/1641145812"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w669377351",
+    "nombre": "Cala Mitjana",
+    "lat": 39.38696,
+    "lon": 3.24767
+   },
+   "campos": {
+    "nombre": "Cala Mitjana (psicobloc)",
+    "estilos": "w",
+    "roca": null,
+    "orient": null,
+    "nv": 36,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/mallorca/area/123206142",
+    "croquis": "https://www.thecrag.com/en/climbing/spain/mallorca/area/123206142",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Felanitx (Mallorca)",
+    "nota": "Confirmar que la fila OSM (39.387, 3.248) es Cala Mitjana de Felanitx"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/mallorca/area/1641145812"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-111",
+    "nombre": "Santanyi",
+    "lat": 39.326663,
+    "lon": 3.159342
+   },
+   "campos": {
+    "nombre": "Tijuana / Santanyí",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": 79,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/mallorca/tijuana",
+    "croquis": "https://www.thecrag.com/en/climbing/spain/mallorca/tijuana",
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/mallorca/area/1641145812"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n1323474102",
+    "nombre": "Salem",
+    "lat": 38.85321,
+    "lon": -0.37017
+   },
+   "campos": {
+    "nombre": "Salem",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": 178,
+    "gmin": "3a",
+    "gmax": "8a",
+    "long_max": 24,
+    "acceso": null,
+    "parking": [
+     38.853064,
+     -0.371889
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/salem",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/salem",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Salem (Valencia)",
+    "oculta": 0,
+    "nota": "Hoy oculta. theCrag: sectores Sol i Bon Temps 59, Complicacions 36, Frigorífic 29, Chica Fácil 22, Estival 16…"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/salem"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n13410285145",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 38.70323,
+    "lon": -0.48675
+   },
+   "campos": {
+    "nombre": "Alcoi (escuelas de l'Alcoià)",
+    "estilos": "db",
+    "roca": "caliza",
+    "orient": null,
+    "nv": 627,
+    "gmin": "3b+",
+    "gmax": "8b+",
+    "long_max": 36,
+    "acceso": null,
+    "parking": null,
+    "web": "https://web.escalaralcoiaicomtat.org/",
+    "croquis": "https://web.escalaralcoiaicomtat.org/",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Alcoi (Alicante)",
+    "nota": "theCrag (zona Alcoy): Barranc del Cint 188, Uixola 104, Baseta del Preventori 75, Barranquet del Ferri 73, Pic Castellar 59… (bloque en La Fosa, artificial en Canalons). Confirmar a qué sector corresponde esta fila sin nombre"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/alcoy",
+    "https://web.escalaralcoiaicomtat.org/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n3426422283",
+    "nombre": "Penya l'Alcalà - Right",
+    "lat": 38.67701,
+    "lon": -0.19511
+   },
+   "campos": {
+    "nombre": "Guadalest — Penya l'Alcalà",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": 226,
+    "gmin": "3c",
+    "gmax": "7c",
+    "long_max": 30,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/el-flare-guadalest",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-flare-guadalest",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Castell de Guadalest (Alicante)",
+    "oculta": 0,
+    "nota": "theCrag Guadalest & Abdet: 286 vías deportivas (Guadalest 226, Abdet 59). Duplicado exacto con n3426413772 (mismas coordenadas): dejar uno"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/el-flare-guadalest"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n5238792204",
+    "nombre": "Buñol - Sector Los Puentes - Puente Natural",
+    "lat": 39.41557,
+    "lon": -0.80555
+   },
+   "campos": {
+    "nombre": "Buñol — Los Puentes (Puente Natural)",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/valencia",
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Barranco de Carcalín (sector Dique): regulación de la Generalitat — https://www.femecv.com/sites/default/files/2025-06/REGULACIO%CC%81N%20BARRANCO%20DE%20CARCALI%CC%81N.pdf",
+    "zona": "Buñol (Valencia)",
+    "nota": "theCrag Valencia: Buñol 639 vías (no se pudo abrir la ficha). Regulación del barranco de Carcalín (sector Dique) en el enlace"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/valencia",
+    "https://www.femecv.com/sites/default/files/2025-06/REGULACIO%CC%81N%20BARRANCO%20DE%20CARCALI%CC%81N.pdf"
+   ],
+   "confianza": "baja"
   }
  ],
  "faltan": [
@@ -985,6 +2159,226 @@
    "nombre": "Coma Fosca i Morro d'en Pelut (prohibida todo el año según lista anterior)",
    "municipio": "Escorca (Mallorca)",
    "enlace": "https://res.cloudinary.com/montanaregulada/image/upload/v1619366061/Llistat_zones_escalada_prohibides_cat_cast_ang_i_alem_vdlsw0.pdf"
+  },
+  {
+   "nombre": "La Graja (192 vías, 4b–8a+, caliza; vías largas cerradas en época de nidificación)",
+   "municipio": "Jumilla (Murcia)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/la-graja"
+  },
+  {
+   "nombre": "Cieza (115 vías deportivas, 4b–7c)",
+   "municipio": "Cieza (Murcia)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/area/5234757069"
+  },
+  {
+   "nombre": "El Cuenco — CERRADO: propiedad privada vallada, escalada no permitida (theCrag)",
+   "municipio": "Manacor (Mallorca)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/mallorca/el-cuenco"
+  },
+  {
+   "nombre": "Castell de Santueri — marcado CERRADO en theCrag (29 vías)",
+   "municipio": "Felanitx (Mallorca)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/mallorca/area/123205566"
+  },
+  {
+   "nombre": "Cala Serena (126 vías, psicobloc; cerca hay filas OSM ocultas Illuminati Wall y Rich Bitch Cave que podrían ser sus sectores)",
+   "municipio": "Felanitx (Mallorca)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/mallorca/area/123206214"
+  },
+  {
+   "nombre": "Torre d'en Bèu (88 vías)",
+   "municipio": "Santanyí (Mallorca)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/mallorca/area/3030903801"
+  },
+  {
+   "nombre": "Ermita de Betlem (67 vías)",
+   "municipio": "Artà (Mallorca)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/mallorca/area/554259156"
+  },
+  {
+   "nombre": "Es Parral (33 vías)",
+   "municipio": "Mallorca (Llevant)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/mallorca/area/7837862331"
+  },
+  {
+   "nombre": "El Caló de Betlem (28 vías)",
+   "municipio": "Artà (Mallorca)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/mallorca/betlem"
+  },
+  {
+   "nombre": "Porto Colom (28 vías, psicobloc)",
+   "municipio": "Felanitx (Mallorca)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/mallorca/area/123205998"
+  },
+  {
+   "nombre": "Cala Sa Nau (27 vías, psicobloc)",
+   "municipio": "Felanitx (Mallorca)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/mallorca/area/123206070"
+  },
+  {
+   "nombre": "Serra Gelada (Pedrera, Punta Cavall; Ciutadella cerrada 1-ene a 30-jun) — Parque Natural",
+   "municipio": "Benidorm / l'Alfàs del Pi (Alicante)",
+   "enlace": "https://www.femecv.com/sites/default/files/2025-10/REGULACI%C3%93N%20SIERRA%20GELADA.pdf"
+  },
+  {
+   "nombre": "Pared del Rabosero (cerrada 1-ene a 31-jul; resto con autorización)",
+   "municipio": "Orihuela (Alicante)",
+   "enlace": "https://www.femecv.com/sites/default/files/2025-10/REGULACI%C3%93N%20Pared%20del%20Rabosero.pdf"
+  },
+  {
+   "nombre": "Petit Ponoig, Sierra de Orihuela (prohibido 1-dic a 30-jun)",
+   "municipio": "Orihuela (Alicante)",
+   "enlace": "https://www.femecv.com/sites/default/files/2025-10/REGULACI%C3%93N%20petit%20ponoig.pdf"
+  },
+  {
+   "nombre": "Aixortà — Els Arcs (65 vías en theCrag; sin vías nuevas, Paraje Natural Municipal)",
+   "municipio": "Castell de Castells (Alicante)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/1214969460"
+  },
+  {
+   "nombre": "Sierra del Frare / Biar (48 vías en theCrag; sector 3 cerrado 1-ene a 30-jun, sector 7 prohibido)",
+   "municipio": "Biar (Alicante)",
+   "enlace": "https://www.femecv.com/sites/default/files/2025-10/REGULACI%C3%93N%20BIAR_Sierra%20del%20Flare.pdf"
+  },
+  {
+   "nombre": "Racó Xolí (regulación de la Generalitat)",
+   "municipio": "Petrer (Alicante)",
+   "enlace": "https://www.femecv.com/sites/default/files/2026-03/REGULACI%C3%93N%20RAC%C3%93%20XOL%C3%8D%20-%20PETRER%20Actualizaci%C3%B3n.pdf"
+  },
+  {
+   "nombre": "El Atrafal, cañón del río Magro (La Atalaya, Ácido Láctico; regulada)",
+   "municipio": "Requena (Valencia)",
+   "enlace": "https://www.femecv.com/sites/default/files/2026-03/REGULACI%C3%93N%20EL%20ATRAFAL%20%28Ca%C3%B1%C3%B3n.%20del%20R%C3%ADo%20Magro%29_REQUENA%20.pdf"
+  },
+  {
+   "nombre": "Cerro de las Cabras (sectores Pere, Nacho, Tío Javier; regulada)",
+   "municipio": "Andilla (Valencia)",
+   "enlace": "https://www.femecv.com/sites/default/files/2025-10/REGULACI%C3%93N%20CERRO%20DE%20LAS%20CABRAS%20%28ANDILLA%29.pdf"
+  },
+  {
+   "nombre": "Penyes de Guaita (Penyes Altes; regulada)",
+   "municipio": "Sagunt (Valencia)",
+   "enlace": "https://www.femecv.com/sites/default/files/2025-10/REGULACI%C3%93N%20PARAJE%20PENYES%20DE%20GUAITA%20%28SAGUNTO%29.pdf"
+  },
+  {
+   "nombre": "Penyagolosa (regulada)",
+   "municipio": "Vistabella del Maestrat / Xodos (Castellón)",
+   "enlace": "https://www.femecv.com/sites/default/files/2025-10/REGULACI%C3%93N%20PENYAGOLOSA.pdf"
+  },
+  {
+   "nombre": "Xeresa y Xeraco, macizo del Mondúver (51 vías en theCrag Xeresa; restricción de 2025)",
+   "municipio": "Xeresa / Xeraco (Valencia)",
+   "enlace": "https://femecv.com/sites/default/files/2025-04/Resoluci%C3%B3n_4_febrero_2025_RESTRICCI%C3%93N%20escalada%20XERESA%20y%20XERACO_.pdf"
+  },
+  {
+   "nombre": "Penya Roja de Xàtiva (regulada; comprobar si es alguna fila «Penya Roja» del mapa)",
+   "municipio": "Xàtiva (Valencia)",
+   "enlace": "https://www.femecv.com/sites/default/files/2026-03/REGULACI%C3%93N%20PENYA%20ROJA_XATIVA%20.pdf"
+  },
+  {
+   "nombre": "Alzira (250 vías)",
+   "municipio": "Alzira (Valencia)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/valencia"
+  },
+  {
+   "nombre": "Corbera (167 vías)",
+   "municipio": "Corbera (Valencia)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/valencia"
+  },
+  {
+   "nombre": "Chiva (126 vías)",
+   "municipio": "Chiva (Valencia)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/valencia"
+  },
+  {
+   "nombre": "Moixent (114 vías)",
+   "municipio": "Moixent (Valencia)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/valencia"
+  },
+  {
+   "nombre": "Utiel (85 vías)",
+   "municipio": "Utiel (Valencia)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/valencia"
+  },
+  {
+   "nombre": "Llaurí (50 vías)",
+   "municipio": "Llaurí (Valencia)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/valencia"
+  },
+  {
+   "nombre": "Murla / Vall de Pop (72 vías)",
+   "municipio": "Murla (Alicante)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/jalon-valley"
+  },
+  {
+   "nombre": "Millena (41 vías)",
+   "municipio": "Millena (Alicante)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/7837164816"
+  },
+  {
+   "nombre": "Penya Roc (34 vías)",
+   "municipio": "Alicante (Marina Alta)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/5602218255"
+  },
+  {
+   "nombre": "Serra de Segaria (41 vías)",
+   "municipio": "Beniarbeig / Ondara (Alicante)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/5662174617"
+  },
+  {
+   "nombre": "Tàrbena (102 vías)",
+   "municipio": "Tàrbena (Alicante)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/1125817314"
+  },
+  {
+   "nombre": "Almorchón (109 vías)",
+   "municipio": "Cieza (Murcia)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/almorchon"
+  },
+  {
+   "nombre": "Castellar de Bullas (53 vías)",
+   "municipio": "Bullas (Murcia)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/area/7865275293"
+  },
+  {
+   "nombre": "Castillo de la Asomada / Cabezo del Puerto (51 vías)",
+   "municipio": "Cartagena (Murcia)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/area/7862882880"
+  },
+  {
+   "nombre": "La Magdalena (81 vías)",
+   "municipio": "Cartagena (Murcia)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/la-magdalena"
+  },
+  {
+   "nombre": "Monte Ope (34 vías)",
+   "municipio": "Archena (Murcia)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/area/12357197226"
+  },
+  {
+   "nombre": "Cabezo de la Fuente / Los Belones (92 vías)",
+   "municipio": "Cartagena (Murcia)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/pico-del-aguila"
+  },
+  {
+   "nombre": "Llano del Beal (32 vías)",
+   "municipio": "Cartagena (Murcia)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/area/13791630624"
+  },
+  {
+   "nombre": "Benizar (106 vías)",
+   "municipio": "Moratalla (Murcia)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/area/3163086408"
+  },
+  {
+   "nombre": "El Buey (108 vías; ubicación sin comprobar)",
+   "municipio": "Región de Murcia",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/el-buey"
+  },
+  {
+   "nombre": "Ricote (122 vías; comprobar si «La Víbora» w800555319 es un sector)",
+   "municipio": "Ricote (Murcia)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/area/8104952058"
   }
  ]
 }
