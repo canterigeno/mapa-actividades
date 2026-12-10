@@ -1,6 +1,6 @@
 {
  "zona": "Cataluña y Andorra",
- "generado": "2026-12-10 13:31",
+ "generado": "2026-12-10 14:06",
  "nota": "Propuestas del escalador local cat para el integrador. Solo datos factuales en palabras propias (roca, estilo, nº de vías aproximado, grados, altura) y ENLACES; no se copia ninguna reseña, croquis ni imagen. Formatos como en escalada.json: estilos con las letras de la web (d deportiva, c clásica, b bloque, l varios largos, w psicobloc, t top-rope, x mixta, h hielo); roca en inglés como OSM (limestone, conglomerate, granite…); orient con puntos cardinales (N, S, E, O, NE…; «todas» si la fuente dice todas). «origen» = portal oficial del que salió el punto (se conserva solo como origen). Un campo que no está es que no hay fuente fiable para él.",
  "items": [
   {
@@ -3467,6 +3467,55 @@
   {
    "ref": {
     "fichero": "escalada.json",
+    "id": "w307104852",
+    "nombre": "Paret de l'Os",
+    "lat": 41.8737,
+    "lon": 0.84338
+   },
+   "campos": {
+    "zona": "Sant Llorenç de Montgai (Camarasa, Noguera)",
+    "estilos": "dl",
+    "roca": "limestone",
+    "acceso": "La mayoría de sectores se alcanzan desde la carretera LV-9047 entre Sant Llorenç de Montgai y Camarasa (theCrag).",
+    "web": "https://www.thecrag.com/es/escalar/spain/lleida-area/area/103045608",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/lleida-area/area/103045608"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/lleida-area/area/103045608",
+    "https://climbingaway.fr/es/escuela-escalada/san-llorenc-de-montgai"
+   ],
+   "confianza": "alta",
+   "nota": "Paret de l'Os es uno de los sectores de Sant Llorenç de Montgai en theCrag. La escuela entera: 274 vías, 4a–9a, de 15 a 100 m (muchas de varios largos)."
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-232",
+    "nombre": "Tartereu",
+    "lat": 41.913072,
+    "lon": 0.695744
+   },
+   "campos": {
+    "zona": "Tartareu (les Avellanes i Santa Linya, Noguera)",
+    "estilos": "d",
+    "roca": "limestone",
+    "acceso": "Pasado Tartareu, pista señalizada a la derecha (~200 m tras el pueblo) y ~1,5 km hasta las sendas; 5–10 min a pie; se aparca en la pista (theCrag).",
+    "web": "https://www.thecrag.com/es/escalar/spain/lleida-area/area/1487862657",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/lleida-area/area/1487862657",
+    "nombre": "Tartareu",
+    "nv": 175,
+    "gmin": "5b+",
+    "gmax": "8b+",
+    "long_max": 22
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/lleida-area/area/1487862657"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
     "id": "w831367020",
     "nombre": "L'Obsessió de Tibar",
     "lat": 41.92892,
@@ -3475,13 +3524,15 @@
    "campos": {
     "zona": "Tartareu (les Avellanes i Santa Linya, Noguera)",
     "estilos": "d",
-    "web": "https://climbingaway.fr/es/escuela-escalada/tartareu"
+    "roca": "limestone",
+    "acceso": "Pasado Tartareu, pista señalizada a la derecha (~200 m tras el pueblo) y ~1,5 km hasta las sendas; 5–10 min a pie; se aparca en la pista (theCrag).",
+    "web": "https://www.thecrag.com/es/escalar/spain/lleida-area/area/1487862657",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/lleida-area/area/1487862657"
    },
    "fuentes": [
-    "https://climbingaway.fr/es/escuela-escalada/tartareu",
-    "https://www.thecrag.com/es/escalar/spain/tartareu"
+    "https://www.thecrag.com/es/escalar/spain/lleida-area/area/1487862657"
    ],
-   "confianza": "baja",
+   "confianza": "alta",
    "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
   },
   {
@@ -3495,13 +3546,15 @@
    "campos": {
     "zona": "Tartareu (les Avellanes i Santa Linya, Noguera)",
     "estilos": "d",
-    "web": "https://climbingaway.fr/es/escuela-escalada/tartareu"
+    "roca": "limestone",
+    "acceso": "Pasado Tartareu, pista señalizada a la derecha (~200 m tras el pueblo) y ~1,5 km hasta las sendas; 5–10 min a pie; se aparca en la pista (theCrag).",
+    "web": "https://www.thecrag.com/es/escalar/spain/lleida-area/area/1487862657",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/lleida-area/area/1487862657"
    },
    "fuentes": [
-    "https://climbingaway.fr/es/escuela-escalada/tartareu",
-    "https://www.thecrag.com/es/escalar/spain/tartareu"
+    "https://www.thecrag.com/es/escalar/spain/lleida-area/area/1487862657"
    ],
-   "confianza": "baja",
+   "confianza": "alta",
    "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
   },
   {
@@ -3515,13 +3568,15 @@
    "campos": {
     "zona": "Tartareu (les Avellanes i Santa Linya, Noguera)",
     "estilos": "d",
-    "web": "https://climbingaway.fr/es/escuela-escalada/tartareu"
+    "roca": "limestone",
+    "acceso": "Pasado Tartareu, pista señalizada a la derecha (~200 m tras el pueblo) y ~1,5 km hasta las sendas; 5–10 min a pie; se aparca en la pista (theCrag).",
+    "web": "https://www.thecrag.com/es/escalar/spain/lleida-area/area/1487862657",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/lleida-area/area/1487862657"
    },
    "fuentes": [
-    "https://climbingaway.fr/es/escuela-escalada/tartareu",
-    "https://www.thecrag.com/es/escalar/spain/tartareu"
+    "https://www.thecrag.com/es/escalar/spain/lleida-area/area/1487862657"
    ],
-   "confianza": "baja",
+   "confianza": "alta",
    "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
   },
   {
@@ -3535,15 +3590,510 @@
    "campos": {
     "zona": "Tartareu (les Avellanes i Santa Linya, Noguera)",
     "estilos": "d",
-    "web": "https://climbingaway.fr/es/escuela-escalada/tartareu"
+    "roca": "limestone",
+    "acceso": "Pasado Tartareu, pista señalizada a la derecha (~200 m tras el pueblo) y ~1,5 km hasta las sendas; 5–10 min a pie; se aparca en la pista (theCrag).",
+    "web": "https://www.thecrag.com/es/escalar/spain/lleida-area/area/1487862657",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/lleida-area/area/1487862657"
    },
    "fuentes": [
-    "https://climbingaway.fr/es/escuela-escalada/tartareu",
-    "https://www.thecrag.com/es/escalar/spain/tartareu"
+    "https://www.thecrag.com/es/escalar/spain/lleida-area/area/1487862657"
    ],
-   "confianza": "baja",
+   "confianza": "alta",
    "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-231",
+    "nombre": "Os de balaguer",
+    "lat": 41.872277,
+    "lon": 0.718188
+   },
+   "campos": {
+    "nombre": "Os de Balaguer",
+    "zona": "Os de Balaguer (Noguera)",
+    "estilos": "d",
+    "roca": "limestone",
+    "orient": "N;S",
+    "nv": 76,
+    "gmin": "4b+",
+    "gmax": "8a",
+    "long_max": 24,
+    "acceso": "Desde el aparcamiento de tierra de la Cova dels Vilars se baja al cañón por un paso en la valla; 5–10 min suaves (theCrag).",
+    "web": "https://www.thecrag.com/es/escalar/spain/lleida-area/area/607272108",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/lleida-area/area/607272108"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/lleida-area/area/607272108"
+   ],
+   "confianza": "alta",
+   "nota": "Dos paredes enfrentadas del cañón: Paret Nord (17 vías) y Paret Sud (59)."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n9515022465",
+    "nombre": "Penyes de Mania",
+    "lat": 41.87301,
+    "lon": 0.98545
+   },
+   "campos": {
+    "zona": "Serra de Mània (Cubells, Noguera)",
+    "estilos": "d",
+    "acceso": "A ~1,7 km al este de Cubells, pista hacia el norte desde la C-26 (entre los km 42 y 43), 1,2 km hasta el aparcamiento y ~10 min a pie al primer sector (theCrag).",
+    "web": "https://www.thecrag.com/es/escalar/spain/serra-de-mania",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/serra-de-mania"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/serra-de-mania",
+    "https://www.thecrag.com/es/escalar/spain/lleida-area/area/6730103562"
+   ],
+   "confianza": "media",
+   "nota": "Escuela de Cubells / Serra de Mània: 74 vías deportivas, 4b+–8a+, sectores de 16 a 21 m (theCrag). L'Indret es un sector propio en theCrag (Cubells – l'Indret)."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n9515022464",
+    "nombre": "L'Indret",
+    "lat": 41.8672,
+    "lon": 0.9558
+   },
+   "campos": {
+    "zona": "Serra de Mània (Cubells, Noguera)",
+    "estilos": "d",
+    "acceso": "A ~1,7 km al este de Cubells, pista hacia el norte desde la C-26 (entre los km 42 y 43), 1,2 km hasta el aparcamiento y ~10 min a pie al primer sector (theCrag).",
+    "web": "https://www.thecrag.com/es/escalar/spain/serra-de-mania",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/serra-de-mania"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/serra-de-mania",
+    "https://www.thecrag.com/es/escalar/spain/lleida-area/area/6730103562"
+   ],
+   "confianza": "media",
+   "nota": "Escuela de Cubells / Serra de Mània: 74 vías deportivas, 4b+–8a+, sectores de 16 a 21 m (theCrag). L'Indret es un sector propio en theCrag (Cubells – l'Indret)."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w914442924",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 41.86731,
+    "lon": 0.95636
+   },
+   "campos": {
+    "zona": "Serra de Mània (Cubells, Noguera)",
+    "estilos": "d",
+    "acceso": "A ~1,7 km al este de Cubells, pista hacia el norte desde la C-26 (entre los km 42 y 43), 1,2 km hasta el aparcamiento y ~10 min a pie al primer sector (theCrag).",
+    "web": "https://www.thecrag.com/es/escalar/spain/serra-de-mania",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/serra-de-mania"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/serra-de-mania",
+    "https://www.thecrag.com/es/escalar/spain/lleida-area/area/6730103562"
+   ],
+   "confianza": "media",
+   "nota": "Escuela de Cubells / Serra de Mània: 74 vías deportivas, 4b+–8a+, sectores de 16 a 21 m (theCrag). L'Indret es un sector propio en theCrag (Cubells – l'Indret)."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w536457969",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 41.87337,
+    "lon": 0.98593
+   },
+   "campos": {
+    "zona": "Serra de Mània (Cubells, Noguera)",
+    "estilos": "d",
+    "acceso": "A ~1,7 km al este de Cubells, pista hacia el norte desde la C-26 (entre los km 42 y 43), 1,2 km hasta el aparcamiento y ~10 min a pie al primer sector (theCrag).",
+    "web": "https://www.thecrag.com/es/escalar/spain/serra-de-mania",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/serra-de-mania"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/serra-de-mania",
+    "https://www.thecrag.com/es/escalar/spain/lleida-area/area/6730103562"
+   ],
+   "confianza": "media",
+   "nota": "Escuela de Cubells / Serra de Mània: 74 vías deportivas, 4b+–8a+, sectores de 16 a 21 m (theCrag). L'Indret es un sector propio en theCrag (Cubells – l'Indret)."
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-85",
+    "nombre": "El Cogul",
+    "lat": 41.468811,
+    "lon": 0.693963
+   },
+   "campos": {
+    "nombre": "El Cogul",
+    "zona": "El Cogul (Garrigues)",
+    "estilos": "b",
+    "roca": "sandstone",
+    "nv": 210,
+    "gmin": "3A",
+    "gmax": "8B+",
+    "web": "https://www.thecrag.com/es/escalar/spain/lleida-area/area/8167010439",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/lleida-area/area/8167010439"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/lleida-area/area/8167010439"
+   ],
+   "confianza": "alta",
+   "nota": "Zona de bloque: 210 problemas, 3A–8B+ (escala de bloque), arenisca (theCrag)."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n4273377548",
+    "nombre": "Sant Feliuet de Savassona",
+    "lat": 41.95918,
+    "lon": 2.34158
+   },
+   "campos": {
+    "zona": "Savassona (Tavèrnoles / Roda de Ter, Osona)",
+    "estilos": "bd",
+    "roca": "sandstone",
+    "web": "https://www.thecrag.com/es/escalar/spain/savassona",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/savassona"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/savassona"
+   ],
+   "confianza": "alta",
+   "nota": "Sant Feliuet es un sector de Savassona en theCrag (hasta 24 m). Savassona entera: 408 problemas/vías, sobre todo bloque, 2A–8B, arenisca."
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "ceec0819010009",
+    "nombre": "Pedraforca",
+    "lat": 42.245211,
+    "lon": 1.716236
+   },
+   "campos": {
+    "nombre": "Pedraforca",
+    "zona": "Pedraforca (Saldes / Gósol, Berguedà)",
+    "estilos": "clh",
+    "roca": "limestone",
+    "nv": 74,
+    "gmin": "2c",
+    "gmax": "7b+",
+    "long_max": 600,
+    "web": "https://www.thecrag.com/es/escalar/spain/pedraforca",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/pedraforca",
+    "origen": "https://analisi.transparenciacatalunya.cat/resource/5zd6-bk6r.json?ref_ins=0819010009"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/pedraforca"
+   ],
+   "confianza": "alta",
+   "nota": "Montaña de vías largas, sobre todo clásicas (hasta 600 m de pared en El Calderer) y cascadas de hielo en invierno (theCrag)."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n4144338406",
+    "nombre": "Sector Solius Central Sud",
+    "lat": 41.80548,
+    "lon": 2.95018
+   },
+   "campos": {
+    "zona": "Solius (Santa Cristina d'Aro, Baix Empordà)",
+    "estilos": "d",
+    "web": "https://www.thecrag.com/es/escalar/spain/barcelona-area/solius",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/barcelona-area/solius"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/barcelona-area/solius"
+   ],
+   "confianza": "media",
+   "nota": "Puntos del macizo de Solius (Gavarres): escuela deportiva con sectores como Castell de Solius, Cara Sud y L'Ós Formiguer en theCrag."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w439788722",
+    "nombre": "Sector Solius Central Sud",
+    "lat": 41.80555,
+    "lon": 2.95028
+   },
+   "campos": {
+    "zona": "Solius (Santa Cristina d'Aro, Baix Empordà)",
+    "estilos": "d",
+    "web": "https://www.thecrag.com/es/escalar/spain/barcelona-area/solius",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/barcelona-area/solius"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/barcelona-area/solius"
+   ],
+   "confianza": "media",
+   "nota": "Puntos del macizo de Solius (Gavarres): escuela deportiva con sectores como Castell de Solius, Cara Sud y L'Ós Formiguer en theCrag."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1222745313",
+    "nombre": "Agulla de baix",
+    "lat": 41.80475,
+    "lon": 2.95035
+   },
+   "campos": {
+    "zona": "Solius (Santa Cristina d'Aro, Baix Empordà)",
+    "estilos": "d",
+    "web": "https://www.thecrag.com/es/escalar/spain/barcelona-area/solius",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/barcelona-area/solius"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/barcelona-area/solius"
+   ],
+   "confianza": "media",
+   "nota": "Puntos del macizo de Solius (Gavarres): escuela deportiva con sectores como Castell de Solius, Cara Sud y L'Ós Formiguer en theCrag."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1222745312",
+    "nombre": "Aguolla",
+    "lat": 41.80494,
+    "lon": 2.95055
+   },
+   "campos": {
+    "zona": "Solius (Santa Cristina d'Aro, Baix Empordà)",
+    "estilos": "d",
+    "web": "https://www.thecrag.com/es/escalar/spain/barcelona-area/solius",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/barcelona-area/solius"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/barcelona-area/solius"
+   ],
+   "confianza": "media",
+   "nota": "Puntos del macizo de Solius (Gavarres): escuela deportiva con sectores como Castell de Solius, Cara Sud y L'Ós Formiguer en theCrag."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1222745311",
+    "nombre": "Agulla de dalt",
+    "lat": 41.80517,
+    "lon": 2.95026
+   },
+   "campos": {
+    "zona": "Solius (Santa Cristina d'Aro, Baix Empordà)",
+    "estilos": "d",
+    "web": "https://www.thecrag.com/es/escalar/spain/barcelona-area/solius",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/barcelona-area/solius"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/barcelona-area/solius"
+   ],
+   "confianza": "media",
+   "nota": "Puntos del macizo de Solius (Gavarres): escuela deportiva con sectores como Castell de Solius, Cara Sud y L'Ós Formiguer en theCrag."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1222745310",
+    "nombre": "Agulla del pi",
+    "lat": 41.80535,
+    "lon": 2.95113
+   },
+   "campos": {
+    "zona": "Solius (Santa Cristina d'Aro, Baix Empordà)",
+    "estilos": "d",
+    "web": "https://www.thecrag.com/es/escalar/spain/barcelona-area/solius",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/barcelona-area/solius"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/barcelona-area/solius"
+   ],
+   "confianza": "media",
+   "nota": "Puntos del macizo de Solius (Gavarres): escuela deportiva con sectores como Castell de Solius, Cara Sud y L'Ós Formiguer en theCrag."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1222017222",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 41.80405,
+    "lon": 2.94899
+   },
+   "campos": {
+    "zona": "Solius (Santa Cristina d'Aro, Baix Empordà)",
+    "estilos": "d",
+    "web": "https://www.thecrag.com/es/escalar/spain/barcelona-area/solius",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/barcelona-area/solius"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/barcelona-area/solius"
+   ],
+   "confianza": "media",
+   "nota": "Puntos del macizo de Solius (Gavarres): escuela deportiva con sectores como Castell de Solius, Cara Sud y L'Ós Formiguer en theCrag."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n11341479123",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 41.80616,
+    "lon": 2.95287
+   },
+   "campos": {
+    "zona": "Solius (Santa Cristina d'Aro, Baix Empordà)",
+    "estilos": "d",
+    "web": "https://www.thecrag.com/es/escalar/spain/barcelona-area/solius",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/barcelona-area/solius"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/barcelona-area/solius"
+   ],
+   "confianza": "media",
+   "nota": "Puntos del macizo de Solius (Gavarres): escuela deportiva con sectores como Castell de Solius, Cara Sud y L'Ós Formiguer en theCrag."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w997960810",
+    "nombre": "Zona d'escalada d'Encodina",
+    "lat": 42.62351,
+    "lon": 1.52308
+   },
+   "campos": {
+    "nombre": "Encodina",
+    "zona": "Encodina (Ordino, Andorra)",
+    "estilos": "d",
+    "orient": "NE",
+    "nv": 13,
+    "gmin": "4+",
+    "gmax": "6c+",
+    "acceso": "Desde el Pla d'Encodina, 2,5 km antes de la estación de Ordino-Arcalís: cruzar el llano hasta el área de pícnic, bajar al río, cruzarlo y seguir la senda señalizada a la derecha (Visit Andorra).",
+    "web": "https://visitandorra.com/it/natura/climbing-area-encodina-sector/"
+   },
+   "fuentes": [
+    "https://visitandorra.com/it/natura/climbing-area-encodina-sector/"
+   ],
+   "confianza": "alta",
+   "nota": "Roca calcoesquistosa; mejor en primavera y verano (1.850 m). Parroquia de Ordino deducida por la carretera de Arcalís."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n14252930832",
+    "nombre": "Roc de Palinquerons",
+    "lat": 42.55703,
+    "lon": 1.52833
+   },
+   "campos": {
+    "nombre": "Roc dels Palinquerons",
+    "zona": "Ordino (Andorra)",
+    "estilos": "d",
+    "nv": 8,
+    "gmin": "2",
+    "gmax": "3",
+    "acceso": "Junto al Camí Ral, al lado del puente de la Valira del Nord, cerca de Santa Bàrbara (Ordino) (Visit Andorra).",
+    "web": "https://visitandorra.com/en/nature--sports/roc-dels-palinquerons-climbing-area/"
+   },
+   "fuentes": [
+    "https://visitandorra.com/en/nature--sports/roc-dels-palinquerons-climbing-area/"
+   ],
+   "confianza": "alta",
+   "nota": "Escuela de iniciación: 8 vías de grado 2 y 3."
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "osmcn3141318195",
+    "nombre": "Agulles d'Engolasters",
+    "lat": 42.516083,
+    "lon": 1.573293
+   },
+   "campos": {
+    "nombre": "Agulles d'Engolasters",
+    "zona": "Engolasters (Escaldes-Engordany, Andorra)",
+    "estilos": "d",
+    "roca": "granite",
+    "orient": "N;E",
+    "nv": 17,
+    "gmin": "4",
+    "gmax": "6b+",
+    "long_max": 30,
+    "acceso": "Desde Escaldes-Engordany, carretera de Engolasters hasta el km 6,3 (caseta de información); aparcar allí y unos 15 min por la senda de la izquierda (Visit Andorra).",
+    "web": "https://visitandorra.com/en/nature/the-agulles-d-engolasters-climbing-area",
+    "croquis": "https://visitandorra.com/content/dam/visitandorra/en/assets/documents/cfs/itinerary/the-agulles-d-engolasters-climbing-area/escalada-agulles-engolasters.gpx"
+   },
+   "fuentes": [
+    "https://visitandorra.com/en/nature/the-agulles-d-engolasters-climbing-area"
+   ],
+   "confianza": "alta",
+   "nota": "«croquis» es solo el track GPX oficial de aproximación (Visit Andorra no publica croquis de vías)."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n13743773379",
+    "nombre": "Roc d'Esquers",
+    "lat": 42.50253,
+    "lon": 1.55432
+   },
+   "campos": {
+    "zona": "Escaldes-Engordany (Andorra)",
+    "web": "https://visitandorra.com/en/nature/the-roc-d-esquers-iron-way"
+   },
+   "fuentes": [
+    "https://visitandorra.com/en/nature/the-roc-d-esquers-iron-way"
+   ],
+   "confianza": "media",
+   "nota": "OJO: Visit Andorra publica el Roc d'Esquers como VÍA FERRATA; revisar si este punto de escalada es en realidad la ferrata (¿mover a ferratas u ocultar?)."
   }
  ],
- "faltan": []
+ "faltan": [
+  {
+   "nombre": "Collegats",
+   "municipio": "la Pobla de Segur / Baix Pallars (Lleida)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/collegats",
+   "nota": "theCrag: 299 vías, 4a–8c, mayoría deportiva con algo de clásica; paredes de hasta 330 m (Paret del Pessó). Sin punto de escalada en OSM: el congost está en OSM como natural=gorge (42.2824, 1.0382) pero no es la pared."
+  },
+  {
+   "nombre": "Calders",
+   "municipio": "Calders (Moianès, Barcelona)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/barcelona-area/area/454584318",
+   "nota": "Escuela deportiva (sectores La Balma Gran, El Cargolaire, El Meandre…); sin punto en el mapa."
+  },
+  {
+   "nombre": "Roca Narieda",
+   "municipio": "Organyà / Fígols i Alinyà (Alt Urgell)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/roca-narieda-organya",
+   "nota": "Pared de vías largas (deportivas, clásicas y artificial; la más larga 590 m), unos 20 min desde el aparcamiento al pie (theCrag). La fila «Organyà» (n2416792705) puede ser otra pared: no se ha unido."
+  },
+  {
+   "nombre": "Moià",
+   "municipio": "Moià (Moianès, Barcelona)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/moia",
+   "nota": "Escuela deportiva; sin punto en el mapa."
+  },
+  {
+   "nombre": "Alòs de Balaguer",
+   "municipio": "Alòs de Balaguer (Noguera, Lleida)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/lleida-area/area/777334293",
+   "nota": "Escuela deportiva; sin punto en el mapa."
+  },
+  {
+   "nombre": "Collsuspina (Creu de Castellar)",
+   "municipio": "Collsuspina (Moianès, Barcelona)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/creu-de-castellar",
+   "nota": "Escuela deportiva; sin punto en el mapa."
+  },
+  {
+   "nombre": "Paret de Catalunya (Congost de Mont-rebei)",
+   "municipio": "Sant Esteve de la Sarga (Pallars Jussà, Lleida)",
+   "enlace": "https://montanaregulada.org/area/montrebei-pared-de-catalunya",
+   "nota": "Vías largas. Regulación de los Agents Rurals: Bon Remei, Mala Vida, Tempesta Nocturna y Gritos y susurros (Diedro Gris) cerradas del 16-feb al 31-ago; No future del 16-feb al 31-jul."
+  },
+  {
+   "nombre": "Vilanova de Meià (Montsec)",
+   "municipio": "Vilanova de Meià (Noguera, Lleida)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/vilanova-de-meia",
+   "nota": "Vías largas clásicas y de artificial (hasta ~270 m en theCrag) y algo de deportiva. Hay un punto OSM sin nombre a ~4,6 km del pueblo que puede ser parte: no se ha unido."
+  }
+ ]
 }
