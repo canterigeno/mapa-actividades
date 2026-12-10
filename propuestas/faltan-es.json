@@ -1,5 +1,5 @@
 {
- "version": "faltan-es v3 (2026-12-10 13:01, deportista local es — CanterMaps jueves): + filas con provincia o posición a revisar · antes: faltan-es v2 (2026-12-10 14:15, deportista local es — CanterMaps jueves): + regulación temporal de Aragón (FAM)",
+ "version": "faltan-es v4 (2026-12-10 13:36, deportista local es — CanterMaps jueves): + 80 zonas de escalada de zonasdeescalada.com que faltan (solo enlace) · antes: faltan-es v3 (2026-12-10 13:01, deportista local es — CanterMaps jueves): + filas con provincia o posición a revisar · antes: faltan-es v2 (2026-12-10 14:15, deportista local es — CanterMaps jueves): + regulación temporal de Aragón (FAM)",
  "nota": "Sitios de Aragón, Comunitat Valenciana, Murcia, Andalucía y centro de España que faltan en CanterMaps o con dato a revisar, de fuentes con derechos o sin coordenadas reutilizables: SOLO nombre, actividad, municipio y enlace (nada copiado: ni textos, ni fotos, ni topos, ni coordenadas). Para revisión antes de añadir.",
  "regulacion_escalada_cv": {
   "fuente": "FEMECV (Federació d'Esports de Muntanya i Escalada de la Comunitat Valenciana) — fichas «Regulación» de zonas de escalada con la norma de la Generalitat que aplica (© FEMECV: aquí solo la restricción resumida con palabras propias como dato normativo y el enlace a la ficha). Leídas el 2026-12-10.",
@@ -1380,6 +1380,492 @@
     "lat": 38.4095,
     "lon": -0.2749,
     "motivo": "Abrigos del entorno de la Cimbarra (Aldeaquemada, Jaén) según su nombre, pero Wikidata los pone junto a la costa de Alicante (unos 3° de longitud de error): POSICIÓN MAL en la fuente. Siguen ocultos («nd»); corregir o quitar."
+   }
+  ]
+ },
+ "zonas_escalada_zonasdeescalada": {
+  "fuente": "Directorio zonasdeescalada.com (Ediciones Desnivel; contenido con derechos): aquí SOLO el nombre de la zona, su lugar y el enlace a su ficha, sin textos, coordenadas ni croquis. Leído el 2026-12-10.",
+  "criterio": "Zonas de Aragón, C. Valenciana, Murcia, Andalucía, Madrid, Castilla-La Mancha, Castilla y León (salvo León, que está en faltan-gal.json) y Extremadura cuyo nombre no aparece en escalada.json, otras-fuentes-escalada.json, Camptocamp ni en las propuestas escalada-and/arn/cen/lev ni en el resto de esta lista. Comparación por nombre: puede haber falsos «faltan» si el mapa usa otro nombre.",
+  "zonas": [
+   {
+    "nombre": "Aguadulce (Aguadulce)",
+    "actividad": "escalada",
+    "lugar": "Almería · Andalucía",
+    "enlace": "https://www.zonasdeescalada.com/zona/aguadulce-aguadulce/"
+   },
+   {
+    "nombre": "Aigüas Pasas (Benasque)",
+    "actividad": "escalada",
+    "lugar": "Huesca · Aragón",
+    "enlace": "https://www.zonasdeescalada.com/zona/aiguas-pasas-benasque/"
+   },
+   {
+    "nombre": "Alt de Cárdenas (Petrer)",
+    "actividad": "escalada",
+    "lugar": "Alicante · Comunidad Valenciana",
+    "enlace": "https://www.zonasdeescalada.com/zona/alt-de-cardenas-petrer/"
+   },
+   {
+    "nombre": "Alto de la Muela (Pliego)",
+    "actividad": "escalada",
+    "lugar": "Murcia · Murcia",
+    "enlace": "https://www.zonasdeescalada.com/zona/alto-de-la-muela-pliego/"
+   },
+   {
+    "nombre": "Barranc del Sinc (Alcoy)",
+    "actividad": "escalada",
+    "lugar": "Alicante · Comunidad Valenciana",
+    "enlace": "https://www.zonasdeescalada.com/zona/barranc-del-sinc-alcoy/"
+   },
+   {
+    "nombre": "Barranquet de Ferry (Alcoy)",
+    "actividad": "escalada",
+    "lugar": "Alicante · Comunidad Valenciana",
+    "enlace": "https://www.zonasdeescalada.com/zona/barranquet-de-ferry-alcoy/"
+   },
+   {
+    "nombre": "Bentuede Rasal (Rasal)",
+    "actividad": "escalada",
+    "lugar": "Huesca · Aragón",
+    "enlace": "https://www.zonasdeescalada.com/zona/bentuede-rasal-rasal/"
+   },
+   {
+    "nombre": "Bloques de Rambla Cervera",
+    "actividad": "escalada",
+    "lugar": "Castellón · Comunidad Valenciana",
+    "enlace": "https://www.zonasdeescalada.com/zona/bloques-de-rambla-cervera/"
+   },
+   {
+    "nombre": "Bujeo, El (Tarifa)",
+    "actividad": "escalada",
+    "lugar": "Cádiz · Andalucía",
+    "enlace": "https://www.zonasdeescalada.com/zona/bujeo-el-tarifa/"
+   },
+   {
+    "nombre": "Cabañas del Castillo (Cabañas del Castillo )",
+    "actividad": "escalada",
+    "lugar": "Cáceres · Extremadura",
+    "enlace": "https://www.zonasdeescalada.com/zona/cabanas-del-castillo-cabanas-del-castillo/"
+   },
+   {
+    "nombre": "Cabezo del Puerto de la Cadena (El Palmar)",
+    "actividad": "escalada",
+    "lugar": "Murcia · Murcia",
+    "enlace": "https://www.zonasdeescalada.com/zona/cabezo-del-puerto-de-la-cadena-el-palmar/"
+   },
+   {
+    "nombre": "Canalizos, Los  (Candelario)",
+    "actividad": "escalada",
+    "lugar": "Salamanca · Castilla y León",
+    "enlace": "https://www.zonasdeescalada.com/zona/canalizos-los-candelario/"
+   },
+   {
+    "nombre": "Carmona (Carmona)",
+    "actividad": "escalada",
+    "lugar": "Sevilla · Andalucía",
+    "enlace": "https://www.zonasdeescalada.com/zona/carmona-carmona/"
+   },
+   {
+    "nombre": "Cañamero (Cañamero)",
+    "actividad": "escalada",
+    "lugar": "Cáceres · Extremadura",
+    "enlace": "https://www.zonasdeescalada.com/zona/canamero-canamero/"
+   },
+   {
+    "nombre": "Cañón de Manilva (Manilva)",
+    "actividad": "escalada",
+    "lugar": "Málaga · Andalucía",
+    "enlace": "https://www.zonasdeescalada.com/zona/canon-de-manilva-manilva/"
+   },
+   {
+    "nombre": "Cerro Golondrina (Jódar)",
+    "actividad": "escalada",
+    "lugar": "Jaén · Andalucía",
+    "enlace": "https://www.zonasdeescalada.com/zona/cerro-golondrina-jodar/"
+   },
+   {
+    "nombre": "Cervera de Pisuerga",
+    "actividad": "escalada",
+    "lugar": "Palencia · Castilla y León",
+    "enlace": "https://www.zonasdeescalada.com/zona/cervera-de-pisuerga/"
+   },
+   {
+    "nombre": "Circo de Gredos (Hoyos del Espino)",
+    "actividad": "escalada",
+    "lugar": "Ávila · Castilla y León",
+    "enlace": "https://www.zonasdeescalada.com/zona/circo-de-gredos-hoyos-del-espino/"
+   },
+   {
+    "nombre": "Congosto de Alcorlo (San Andrés de Congosto)",
+    "actividad": "escalada",
+    "lugar": "Guadalajara · Castilla La Mancha",
+    "enlace": "https://www.zonasdeescalada.com/zona/congosto-de-alcorlo-san-andres-de-congosto/"
+   },
+   {
+    "nombre": "Contreras (Hoces del Cabriel)",
+    "actividad": "escalada",
+    "lugar": "Valencia · Comunidad Valenciana",
+    "enlace": "https://www.zonasdeescalada.com/zona/contreras-hoces-del-cabriel/"
+   },
+   {
+    "nombre": "Cuerda de las Cabrillas (Puerto de Navacerrada)",
+    "actividad": "escalada",
+    "lugar": "Madrid · Madrid",
+    "enlace": "https://www.zonasdeescalada.com/zona/cuerda-de-las-cabrillas-puerto-de-navacerrada/"
+   },
+   {
+    "nombre": "Cueva Fosforita (Bélmez)",
+    "actividad": "escalada",
+    "lugar": "Córdoba · Andalucía",
+    "enlace": "https://www.zonasdeescalada.com/zona/cueva-fosforita-belmez/"
+   },
+   {
+    "nombre": "Dalias (El Ejido)",
+    "actividad": "escalada",
+    "lugar": "Almería · Andalucía",
+    "enlace": "https://www.zonasdeescalada.com/zona/dalias-el-ejido/"
+   },
+   {
+    "nombre": "Devesa-Penya Alta (Morella)",
+    "actividad": "escalada",
+    "lugar": "Castellón · Comunidad Valenciana",
+    "enlace": "https://www.zonasdeescalada.com/zona/devesa-penya-alta-morella/"
+   },
+   {
+    "nombre": "Emban (Puente la Reina de Jaca)",
+    "actividad": "escalada",
+    "lugar": "Huesca · Aragón",
+    "enlace": "https://www.zonasdeescalada.com/zona/emban-puente-la-reina-de-jaca/"
+   },
+   {
+    "nombre": "Embid de la Ribera (Embid de la Ribera)",
+    "actividad": "escalada",
+    "lugar": "Zaragoza · Aragón",
+    "enlace": "https://www.zonasdeescalada.com/zona/embid-de-la-ribera-embid-de-la-ribera/"
+   },
+   {
+    "nombre": "Ermita Virgen de la Nueva (San Martín de Valdeiglesias)",
+    "actividad": "escalada",
+    "lugar": "Madrid · Madrid",
+    "enlace": "https://www.zonasdeescalada.com/zona/ermita-virgen-de-la-nueva-san-martin-de-valdeiglesias/"
+   },
+   {
+    "nombre": "Fitas de Mall Pintrat y Maupás. (Benasque)",
+    "actividad": "escalada",
+    "lugar": "Huesca · Aragón",
+    "enlace": "https://www.zonasdeescalada.com/zona/fitas-de-mall-pintrat-y-maupas-benasque/"
+   },
+   {
+    "nombre": "Fondoro (Murillo de Gállego)",
+    "actividad": "escalada",
+    "lugar": "Huesca · Aragón",
+    "enlace": "https://www.zonasdeescalada.com/zona/fondoro-murillo-de-gallego/"
+   },
+   {
+    "nombre": "Garganta del Infierno (La Barranca)",
+    "actividad": "escalada",
+    "lugar": "Madrid · Madrid",
+    "enlace": "https://www.zonasdeescalada.com/zona/garganta-del-infierno-la-barranca/"
+   },
+   {
+    "nombre": "Hoyamayor (Candelario)",
+    "actividad": "escalada",
+    "lugar": "Salamanca · Castilla y León",
+    "enlace": "https://www.zonasdeescalada.com/zona/hoyamayor-candelario/"
+   },
+   {
+    "nombre": "Hoz de Jaca (Huesca)",
+    "actividad": "escalada",
+    "lugar": "Huesca · Aragón",
+    "enlace": "https://www.zonasdeescalada.com/zona/hoz-de-jaca-huesca/"
+   },
+   {
+    "nombre": "Hoz del río Gritos, Valeria  (Valera de Abajo)",
+    "actividad": "escalada",
+    "lugar": "Cuenca · Castilla La Mancha",
+    "enlace": "https://www.zonasdeescalada.com/zona/hoz-del-rio-gritos-valeria-valera-de-abajo/"
+   },
+   {
+    "nombre": "Huerta del Marquesado (Las Fuentecillas)",
+    "actividad": "escalada",
+    "lugar": "Cuenca · Castilla La Mancha",
+    "enlace": "https://www.zonasdeescalada.com/zona/huerta-del-marquesado-las-fuentecillas/"
+   },
+   {
+    "nombre": "Huesa del Coman (Huesa del Coman)",
+    "actividad": "escalada",
+    "lugar": "Teruel · Aragón",
+    "enlace": "https://www.zonasdeescalada.com/zona/huesa-del-coman-huesa-del-coman/"
+   },
+   {
+    "nombre": "Huérmeda (Calatayud)",
+    "actividad": "escalada",
+    "lugar": "Zaragoza · Aragón",
+    "enlace": "https://www.zonasdeescalada.com/zona/huermeda-calatayud/"
+   },
+   {
+    "nombre": "Jimena (Jimena de la Frontera)",
+    "actividad": "escalada",
+    "lugar": "Cádiz · Andalucía",
+    "enlace": "https://www.zonasdeescalada.com/zona/jimena-jimena-de-la-frontera/"
+   },
+   {
+    "nombre": "Laguna del Duque (Solana de Ávila)",
+    "actividad": "escalada",
+    "lugar": "Ávila · Castilla y León",
+    "enlace": "https://www.zonasdeescalada.com/zona/laguna-del-duque-solana-de-avila/"
+   },
+   {
+    "nombre": "Líbar (Montejaque)",
+    "actividad": "escalada",
+    "lugar": "Málaga · Andalucía",
+    "enlace": "https://www.zonasdeescalada.com/zona/libar-montejaque/"
+   },
+   {
+    "nombre": "Minero, El (Puertollano)",
+    "actividad": "escalada",
+    "lugar": "Ciudad Real · Castilla La Mancha",
+    "enlace": "https://www.zonasdeescalada.com/zona/minero-el-puertollano/"
+   },
+   {
+    "nombre": "Montdaver (La Drova)",
+    "actividad": "escalada",
+    "lugar": "Valencia · Comunidad Valenciana",
+    "enlace": "https://www.zonasdeescalada.com/zona/montdaver-la-drova/"
+   },
+   {
+    "nombre": "Morrón de Espuña y Agujas (Aledo)",
+    "actividad": "escalada",
+    "lugar": "Murcia · Murcia",
+    "enlace": "https://www.zonasdeescalada.com/zona/morron-de-espuna-y-agujas-aledo/"
+   },
+   {
+    "nombre": "Nuestra Señora de la Peña (Puebla de Guzmán )",
+    "actividad": "escalada",
+    "lugar": "Huelva · Andalucía",
+    "enlace": "https://www.zonasdeescalada.com/zona/nuestra-senora-de-la-pena-puebla-de-guzman/"
+   },
+   {
+    "nombre": "Ojén (Ojén)",
+    "actividad": "escalada",
+    "lugar": "Málaga · Andalucía",
+    "enlace": "https://www.zonasdeescalada.com/zona/ojen-ojen/"
+   },
+   {
+    "nombre": "Ontinyent (Ontinyent )",
+    "actividad": "escalada",
+    "lugar": "Valencia · Comunidad Valenciana",
+    "enlace": "https://www.zonasdeescalada.com/zona/ontinyent-ontinyent/"
+   },
+   {
+    "nombre": "Palestras de Ampriu y Torre de Marfil (Benasque)",
+    "actividad": "escalada",
+    "lugar": "Huesca · Aragón",
+    "enlace": "https://www.zonasdeescalada.com/zona/palestras-de-ampriu-y-torre-de-marfil-benasque/"
+   },
+   {
+    "nombre": "Pantano de la Lancha (Andujar)",
+    "actividad": "escalada",
+    "lugar": "Jaén · Andalucía",
+    "enlace": "https://www.zonasdeescalada.com/zona/pantano-de-la-lancha-andujar/"
+   },
+   {
+    "nombre": "Pantano de Peñarroya (Argamasilla de Alba)",
+    "actividad": "escalada",
+    "lugar": "Ciudad Real · Castilla La Mancha",
+    "enlace": "https://www.zonasdeescalada.com/zona/pantano-de-penarroya-argamasilla-de-alba/"
+   },
+   {
+    "nombre": "Pantano de San Juan (Pelayos de la Presa)",
+    "actividad": "escalada",
+    "lugar": "Madrid · Madrid",
+    "enlace": "https://www.zonasdeescalada.com/zona/pantano-de-san-juan-pelayos-de-la-presa/"
+   },
+   {
+    "nombre": "Pared de Siscar (Santomera)",
+    "actividad": "escalada",
+    "lugar": "Murcia · Murcia",
+    "enlace": "https://www.zonasdeescalada.com/zona/pared-de-siscar-santomera/"
+   },
+   {
+    "nombre": "Pequeña Escocia (Villel de Mesa)",
+    "actividad": "escalada",
+    "lugar": "Guadalajara · Castilla La Mancha",
+    "enlace": "https://www.zonasdeescalada.com/zona/pequena-escocia-villel-de-mesa/"
+   },
+   {
+    "nombre": "Pic de Sant Cugat (Sopeira)",
+    "actividad": "escalada",
+    "lugar": "Huesca · Aragón",
+    "enlace": "https://www.zonasdeescalada.com/zona/pic-de-sant-cugat-sopeira/"
+   },
+   {
+    "nombre": "Picayo, El (Moixent)",
+    "actividad": "escalada",
+    "lugar": "Valencia · Comunidad Valenciana",
+    "enlace": "https://www.zonasdeescalada.com/zona/picayo-el-moixent/"
+   },
+   {
+    "nombre": "Pinares Llanos (Peguerinos)",
+    "actividad": "escalada",
+    "lugar": "Madrid · Madrid",
+    "enlace": "https://www.zonasdeescalada.com/zona/pinares-llanos-peguerinos/"
+   },
+   {
+    "nombre": "Pitarejo (Pitarque)",
+    "actividad": "escalada",
+    "lugar": "Teruel · Aragón",
+    "enlace": "https://www.zonasdeescalada.com/zona/pitarejo-pitarque/"
+   },
+   {
+    "nombre": "Ponoig, Tozal y Torre de Enmedio (Polop)",
+    "actividad": "escalada",
+    "lugar": "Alicante · Comunidad Valenciana",
+    "enlace": "https://www.zonasdeescalada.com/zona/ponoig-tozal-y-torre-de-enmedio-polop/"
+   },
+   {
+    "nombre": "Poyatos (Algatocín)",
+    "actividad": "escalada",
+    "lugar": "Málaga · Andalucía",
+    "enlace": "https://www.zonasdeescalada.com/zona/poyatos-algatocin/"
+   },
+   {
+    "nombre": "Pozo Verde (Embid)",
+    "actividad": "escalada",
+    "lugar": "Guadalajara · Castilla La Mancha",
+    "enlace": "https://www.zonasdeescalada.com/zona/pozo-verde-embid/"
+   },
+   {
+    "nombre": "Puerto del Viento (Ronda)",
+    "actividad": "escalada",
+    "lugar": "Málaga · Andalucía",
+    "enlace": "https://www.zonasdeescalada.com/zona/puerto-del-viento-ronda/"
+   },
+   {
+    "nombre": "Raca del Corv (Calpe y Altea)",
+    "actividad": "escalada",
+    "lugar": "Alicante · Comunidad Valenciana",
+    "enlace": "https://www.zonasdeescalada.com/zona/raca-del-corv-calpe-y-altea/"
+   },
+   {
+    "nombre": "Racó del Cora",
+    "actividad": "escalada",
+    "lugar": "Alicante · Comunidad Valenciana",
+    "enlace": "https://www.zonasdeescalada.com/zona/raco-del-cora/"
+   },
+   {
+    "nombre": "Rambla Iniesta",
+    "actividad": "escalada",
+    "lugar": "Almería · Andalucía",
+    "enlace": "https://www.zonasdeescalada.com/zona/rambla-iniesta/"
+   },
+   {
+    "nombre": "Rambla Seca (Dílar)",
+    "actividad": "escalada",
+    "lugar": "Granada · Andalucía",
+    "enlace": "https://www.zonasdeescalada.com/zona/rambla-seca-dilar/"
+   },
+   {
+    "nombre": "Rapan (Sabiñánigo)",
+    "actividad": "escalada",
+    "lugar": "Huesca · Aragón",
+    "enlace": "https://www.zonasdeescalada.com/zona/rapan-sabinanigo/"
+   },
+   {
+    "nombre": "Requijada, La (Nuévalos)",
+    "actividad": "escalada",
+    "lugar": "Zaragoza · Aragón",
+    "enlace": "https://www.zonasdeescalada.com/zona/requijada-la-nuevalos/"
+   },
+   {
+    "nombre": "Ribelsalbes (Fanzara)",
+    "actividad": "escalada",
+    "lugar": "Castellón · Comunidad Valenciana",
+    "enlace": "https://www.zonasdeescalada.com/zona/ribelsalbes-fanzara/"
+   },
+   {
+    "nombre": "Ricla (Ricla)",
+    "actividad": "escalada",
+    "lugar": "Zaragoza · Aragón",
+    "enlace": "https://www.zonasdeescalada.com/zona/ricla-ricla/"
+   },
+   {
+    "nombre": "Riscos de Villarejo-Torozo (San Esteban del Valle)",
+    "actividad": "escalada",
+    "lugar": "Ávila · Castilla y León",
+    "enlace": "https://www.zonasdeescalada.com/zona/riscos-de-villarejo-torozo-san-esteban-del-valle/"
+   },
+   {
+    "nombre": "Salto la Vieja (Enillas)",
+    "actividad": "escalada",
+    "lugar": "Zamora · Castilla y León",
+    "enlace": "https://www.zonasdeescalada.com/zona/salto-la-vieja-enillas/"
+   },
+   {
+    "nombre": "San Vicente, Castillo de Bayuela",
+    "actividad": "escalada",
+    "lugar": "Toledo · Castilla La Mancha",
+    "enlace": "https://www.zonasdeescalada.com/zona/san-vicente-castillo-de-bayuela/"
+   },
+   {
+    "nombre": "Sierra de Sis (Cajigar)",
+    "actividad": "escalada",
+    "lugar": "Huesca · Aragón",
+    "enlace": "https://www.zonasdeescalada.com/zona/sierra-de-sis-cajigar/"
+   },
+   {
+    "nombre": "Silla de Felipe II (San Lorenzo de El Escorial)",
+    "actividad": "escalada",
+    "lugar": "Madrid · Madrid",
+    "enlace": "https://www.zonasdeescalada.com/zona/silla-de-felipe-ii-san-lorenzo-de-el-escorial/"
+   },
+   {
+    "nombre": "Tajos del Aldeide (Capileira)",
+    "actividad": "escalada",
+    "lugar": "Granada · Andalucía",
+    "enlace": "https://www.zonasdeescalada.com/zona/tajos-del-aldeide-capileira/"
+   },
+   {
+    "nombre": "Tales (Onda)",
+    "actividad": "escalada",
+    "lugar": "Castellón · Comunidad Valenciana",
+    "enlace": "https://www.zonasdeescalada.com/zona/tales-onda/"
+   },
+   {
+    "nombre": "Torrebada (Peñíscola)",
+    "actividad": "escalada",
+    "lugar": "Castellón · Comunidad Valenciana",
+    "enlace": "https://www.zonasdeescalada.com/zona/torrebada-peniscola/"
+   },
+   {
+    "nombre": "Tosos (Tosos)",
+    "actividad": "escalada",
+    "lugar": "Zaragoza · Aragón",
+    "enlace": "https://www.zonasdeescalada.com/zona/tosos-tosos/"
+   },
+   {
+    "nombre": "Trabanca (Trabanca)",
+    "actividad": "escalada",
+    "lugar": "Salamanca · Castilla y León",
+    "enlace": "https://www.zonasdeescalada.com/zona/trabanca-trabanca/"
+   },
+   {
+    "nombre": "Uxola (Alcoy)",
+    "actividad": "escalada",
+    "lugar": "Alicante · Comunidad Valenciana",
+    "enlace": "https://www.zonasdeescalada.com/zona/uxola-alcoy/"
+   },
+   {
+    "nombre": "Valdeinfierno (Los Escoriales)",
+    "actividad": "escalada",
+    "lugar": "Jaén · Andalucía",
+    "enlace": "https://www.zonasdeescalada.com/zona/valdeinfierno-los-escoriales/"
+   },
+   {
+    "nombre": "Venteadero o Ventorro de Pelayo (Béjar)",
+    "actividad": "escalada",
+    "lugar": "Salamanca · Castilla y León",
+    "enlace": "https://www.zonasdeescalada.com/zona/venteadero-o-ventorro-de-pelayo-bejar/"
    }
   ]
  }
