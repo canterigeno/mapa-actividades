@@ -1,0 +1,37 @@
+# Espeleoíndex (CanterMaps E-114, permiso de Espeleoíndex; Rafael 2026-12-09/10): «coordenadas aproximadas» de las cavidades de Cataluña.
+# Lee DESPACIO las fichas de espeleoindex.com (≥1 s entre peticiones, user-agent «CanterMaps (cantermaps.com)») SOLO para saber si su
+# apartado «Situació» dice «Coordenades aproximades»; guarda verificador/espeleoindex-aprox.json y lo aplica a datos.json con
+# verificador/espeleoindex.py (que de paso sincroniza nombre, datos, enlace y coordenadas desde cavitats.json).
+# La primera pasada lee las ~4.900 fichas (≈2 h); las semanales, solo las nuevas, las modificadas y las leídas hace más de 90 días.
+# Si una pasada se corta, el progreso queda guardado y la siguiente sigue donde iba.
+name: Espeleoíndex (coordenadas aproximadas)
+on:
+  workflow_dispatch:
+    inputs:
+      todas: {description: 'Releer TODAS las fichas (no solo nuevas/modificadas)', type: boolean, default: false}
+  schedule: [{cron: '41 2 * * 0'}]
+  push:
+    branches: [main]
+    paths: ['verificador/espeleoindex_aprox.py', '.github/workflows/espeleoindex.yml']
+permissions: {contents: write}
+concurrency: {group: espeleoindex, cancel-in-progress: false}
+jobs:
+  aprox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lee las fichas (despacio)
+        run: timeout 330m python3 -u verificador/espeleoindex_aprox.py --max-minutos 320 --pausa 1.2 ${{ github.event.inputs.todas == 'true' && '--todas' || '' }} || true
+      - name: Aplica a datos.json y guarda
+        if: always()
+        run: |
+          git config user.name "verificador-cantermaps"; git config user.email "verificador@cantermaps.com"
+          cp verificador/espeleoindex-aprox.json "$RUNNER_TEMP/aprox.json"
+          git reset -q --hard; git clean -fdq verificador
+          git pull -q --rebase origin main
+          cp "$RUNNER_TEMP/aprox.json" verificador/espeleoindex-aprox.json
+          python3 verificador/espeleoindex.py
+          git add verificador/espeleoindex-aprox.json datos.json
+          git commit -qm "Espeleoíndex: coordenadas aproximadas y sincronización $(date -u +%F) (verificador)" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 20; done
