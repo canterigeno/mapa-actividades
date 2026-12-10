@@ -1,0 +1,1543 @@
+{
+ "zona": "Galicia, Asturias y Cantabria",
+ "generado": "2026-12-10 13:07",
+ "nota": "Propuesta del agente «escalada nor» para el integrador. Solo datos factuales en pocas palabras y ENLACES (fichas, croquis gratuitos, normativa); no se copian descripciones, reseñas ni croquis. «parking» solo cuando una fuente lo publica. Estilos con los códigos de escalada.json (d deportiva, c clásica, b bloque, t top-rope, l varios largos, x mixta, h hielo, w psicobloc); roca con los valores de OSM de escalada.json; orientación en castellano (N, NE, E, SE, S, SO, O, NO; «todas»). nv/gmin/gmax/long_max: los de la fuente citada (si es un intervalo, valor aproximado y se dice en «nota»). «origen» = enlace al portal/dato oficial u OSM del que viene el punto, que ya no debe ser el enlace principal. Faltan del mapa: además de «faltan» aquí, ver propuestas/faltan-gal.json (theCrag de Galicia, León y Cantabria, ya recogidos por otro agente; no se repiten).",
+ "items": [
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-158",
+    "nombre": "Teverga",
+    "lat": 43.154103,
+    "lon": -6.10239
+   },
+   "campos": {
+    "nombre": "Teverga",
+    "estilos": "dl",
+    "roca": "limestone",
+    "orient": "todas",
+    "nv": 805,
+    "gmin": "IV",
+    "gmax": "9a",
+    "long_max": 200,
+    "acceso": "10–35 min de subida según sector (aparcamiento junto a la Senda del Oso, San Martín/Entrago)",
+    "parking": [
+     43.1704,
+     -6.09677
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/oviedo-area/teverga",
+    "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2023/03/Teverga-Todas-las-vias-2.pdf",
+    "regulacion": "Asturias, Resolución de 15-11-2022 (BOPA n.º 229, 29-11-2022, cód. 2022-08823) por nidificación de rapaces: La Lluciona (Gradura) 1-mar a 31-ago; La Isla, La Cuevina y Mundo Perdido (Valdecerezales) 15-ene a 31-jul; Peña Llana (Sobrevilla) 15-dic a 31-ago; Fresneo todo 15-ene a 31-jul; Villa de Sub 1-mar a 31-ago. Mapa oficial en SITPA-IDEAS. https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf",
+    "nota": "Más de 25 sectores; 805 vías en el listado de Roca Verde 2023 (36 de IV–V+, 202 de 6º, 368 de 7º, 121 de 8º y 78 proyectos); hay vías de varios largos."
+   },
+   "fuentes": [
+    "https://rocaverdeclimbing.com/wp-content/uploads/2023/03/Teverga-Todas-las-vias-2.pdf",
+    "https://www.thecrag.com/es/escalar/spain/oviedo-area/teverga",
+    "https://climbingaway.fr/en/climbing-areas/teverga",
+    "https://rocaverdeclimbing.com/valles-del-trubia-destination-guide/",
+    "https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf",
+    "https://rocaverdeclimbing.com/teverga-sectores-pdf-valles-de-trubia/"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-32",
+    "nombre": "Teverga",
+    "lat": 43.170193,
+    "lon": -6.089516
+   },
+   "campos": {
+    "nombre": "Teverga (búlder)",
+    "estilos": "b",
+    "roca": "limestone",
+    "web": "https://rocaverdeclimbing.com/valles-de-trubia-teverga-el-bulder/",
+    "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2024/07/31072024_El_Bulder_Teverga.pdf",
+    "nota": "Bloque en Teverga; croquis gratuitos: «El Búlder» (Roca Verde 2024) y la guía de bloque de MadBoulder.",
+    "parking": [
+     43.17153,
+     -6.09308
+    ]
+   },
+   "fuentes": [
+    "https://rocaverdeclimbing.com/valles-de-trubia-teverga-el-bulder/",
+    "https://rocaverdeclimbing.com/wp-content/uploads/2024/07/31072024_El_Bulder_Teverga.pdf",
+    "https://www.madboulder.org/download/teverga/teverga-bouldering-guide.pdf",
+    "https://rocaverdeclimbing.com/wp-content/uploads/2025/12/Bouldering-Astur.pdf"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1308957036",
+    "nombre": "El rincón",
+    "lat": 43.1725,
+    "lon": -6.08723
+   },
+   "campos": {
+    "nombre": "El Rincón (Teverga)",
+    "estilos": "d",
+    "roca": "limestone",
+    "nv": 26,
+    "gmin": "V+",
+    "gmax": "7b",
+    "long_max": 32,
+    "web": "https://www.thecrag.com/es/escalar/spain/oviedo-area/teverga",
+    "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2023/03/Teverga-Todas-las-vias-2.pdf",
+    "nota": "Teverga (Valles del Trubia): sector(es) El rincón; vías y grados contados del listado gratuito de Roca Verde (2023).",
+    "parking": null,
+    "origen": "https://www.openstreetmap.org/way/1308957036"
+   },
+   "fuentes": [
+    "https://rocaverdeclimbing.com/wp-content/uploads/2023/03/Teverga-Todas-las-vias-2.pdf",
+    "https://www.thecrag.com/es/escalar/spain/oviedo-area/teverga",
+    "https://climbingaway.fr/en/climbing-areas/teverga",
+    "https://rocaverdeclimbing.com/valles-del-trubia-destination-guide/"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "astreg24",
+    "nombre": "Gradura",
+    "lat": 43.18544,
+    "lon": -6.10013
+   },
+   "campos": {
+    "nombre": "Gradura (Teverga): La Lluciona y Ordiales",
+    "estilos": "d",
+    "roca": "limestone",
+    "nv": 32,
+    "gmin": "V+",
+    "gmax": "7c+",
+    "long_max": 35,
+    "parking": [
+     43.18036,
+     -6.10369
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/oviedo-area/teverga",
+    "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2021/04/Ordiales_ES_EN_25042021.pdf",
+    "regulacion": "Asturias, Resolución de 15-11-2022 (BOPA n.º 229, 29-11-2022, cód. 2022-08823) por nidificación de rapaces: alimoche, prohibido escalar en La Lluciona del 1-mar al 31-ago. Mapa oficial en SITPA-IDEAS. https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf",
+    "nota": "Teverga (Valles del Trubia): sector(es) La lluciona, Ordiales; vías y grados contados del listado gratuito de Roca Verde (2023). Croquis de Ordiales gratis (Roca Verde 2021).",
+    "origen": "https://sigvisor.asturias.es/SITPA3D/?webscene=d58d76af6cf8444f969b5246c5f651f3"
+   },
+   "fuentes": [
+    "https://rocaverdeclimbing.com/wp-content/uploads/2023/03/Teverga-Todas-las-vias-2.pdf",
+    "https://www.thecrag.com/es/escalar/spain/oviedo-area/teverga",
+    "https://climbingaway.fr/en/climbing-areas/teverga",
+    "https://rocaverdeclimbing.com/valles-del-trubia-destination-guide/",
+    "https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "astreg25",
+    "nombre": "Entrago (Valdecerezales)",
+    "lat": 43.17451,
+    "lon": -6.08008
+   },
+   "campos": {
+    "nombre": "Entrago / Valdecerezales (Teverga): La Isla, La Cuevina, Mundo Perdido, La Parada",
+    "estilos": "d",
+    "roca": "limestone",
+    "nv": 36,
+    "gmin": "V+",
+    "gmax": "8b",
+    "long_max": 24,
+    "parking": [
+     43.1765,
+     -6.08486
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/oviedo-area/teverga",
+    "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2021/05/La-Isla_La-Parada_300521.pdf",
+    "regulacion": "Asturias, Resolución de 15-11-2022 (BOPA n.º 229, 29-11-2022, cód. 2022-08823) por nidificación de rapaces: águila real, prohibido escalar en La Isla, La Cuevina y Mundo Perdido del 15-ene al 31-jul (Roca Verde añade La Parada). Mapa oficial en SITPA-IDEAS. https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf",
+    "nota": "Teverga (Valles del Trubia): sector(es) La Isla, La cuevina, Mundo Perdido, La parada; vías y grados contados del listado gratuito de Roca Verde (2023).",
+    "origen": "https://sigvisor.asturias.es/SITPA3D/?webscene=8fed30dcc44c4094a37d2196d245cabb"
+   },
+   "fuentes": [
+    "https://rocaverdeclimbing.com/wp-content/uploads/2023/03/Teverga-Todas-las-vias-2.pdf",
+    "https://www.thecrag.com/es/escalar/spain/oviedo-area/teverga",
+    "https://climbingaway.fr/en/climbing-areas/teverga",
+    "https://rocaverdeclimbing.com/valles-del-trubia-destination-guide/",
+    "https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "astreg17",
+    "nombre": "Sobrevilla",
+    "lat": 43.16144,
+    "lon": -6.07025
+   },
+   "campos": {
+    "nombre": "Sobrevilla – Peña Llana (Teverga)",
+    "estilos": "d",
+    "roca": "limestone",
+    "nv": 29,
+    "gmin": "6a+",
+    "gmax": "8a",
+    "long_max": 41,
+    "web": "https://www.thecrag.com/es/escalar/spain/oviedo-area/teverga",
+    "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2023/03/Teverga-Todas-las-vias-2.pdf",
+    "regulacion": "Asturias, Resolución de 15-11-2022 (BOPA n.º 229, 29-11-2022, cód. 2022-08823) por nidificación de rapaces: águila real, halcón y buitre: prohibido en Peña Llana del 15-dic al 31-ago. Mapa oficial en SITPA-IDEAS. https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf",
+    "nota": "Teverga (Valles del Trubia): sector(es) Placas del sol; vías y grados contados del listado gratuito de Roca Verde (2023). Sector concreto sin confirmar: el listado de Roca Verde no usa el nombre «Peña Llana»; nv y grados son de referencia.",
+    "parking": null,
+    "origen": "https://sigvisor.asturias.es/SITPA3D/?webscene=1c18e720a13a490abc8675ba35b8053e"
+   },
+   "fuentes": [
+    "https://rocaverdeclimbing.com/wp-content/uploads/2023/03/Teverga-Todas-las-vias-2.pdf",
+    "https://www.thecrag.com/es/escalar/spain/oviedo-area/teverga",
+    "https://climbingaway.fr/en/climbing-areas/teverga",
+    "https://rocaverdeclimbing.com/valles-del-trubia-destination-guide/",
+    "https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "astreg6",
+    "nombre": "Fresneo",
+    "lat": 43.12214,
+    "lon": -6.04934
+   },
+   "campos": {
+    "nombre": "Fresneo (Teverga)",
+    "estilos": "d",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/oviedo-area/teverga",
+    "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2023/03/Teverga-Todas-las-vias-2.pdf",
+    "regulacion": "Asturias, Resolución de 15-11-2022 (BOPA n.º 229, 29-11-2022, cód. 2022-08823) por nidificación de rapaces: águila real, prohibida la escalada en toda la zona del 15-ene al 31-jul. Mapa oficial en SITPA-IDEAS. https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf",
+    "nota": "Zona regulada sin sector con nombre en la resolución.",
+    "parking": null,
+    "origen": "https://sigvisor.asturias.es/SITPA3D/?webscene=c97f1343e1844f5da84069533ccde726"
+   },
+   "fuentes": [
+    "https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf",
+    "https://www.thecrag.com/es/escalar/spain/oviedo-area/teverga"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "osmgn9788822517",
+    "nombre": "Villa de Sub (escuela de escalada de Teverga)",
+    "lat": 43.107805,
+    "lon": -6.040757
+   },
+   "campos": {
+    "nombre": "Villa de Sub (Teverga)",
+    "estilos": "dl",
+    "roca": "limestone",
+    "orient": "S",
+    "acceso": "unos 3 min desde el aparcamiento sobre el pueblo de Villa de Sub",
+    "parking": [
+     43.10469,
+     -6.03972
+    ],
+    "web": "https://rocaverdeclimbing.com/villa-de-sub-pdf-valles-de-trubia/",
+    "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2021/05/Villa-de-Sub_ES_EN_30052021.pdf",
+    "regulacion": "Asturias, Resolución de 15-11-2022 (BOPA n.º 229, 29-11-2022, cód. 2022-08823) por nidificación de rapaces: alimoche, prohibido en Entresierras, Lachepa, Pie de las Tejas y Peña Blanca del 1-mar al 31-ago. Mapa oficial en SITPA-IDEAS. https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf",
+    "nota": "Cresta con varios espolones de placa vertical o tumbada, mayoría hasta 6º medio; algún largo extra en Peña Blanca; solana (mucho calor en verano).",
+    "origen": "https://www.openstreetmap.org/node/9788822517"
+   },
+   "fuentes": [
+    "https://rocaverdeclimbing.com/villa-de-sub-pdf-valles-de-trubia/",
+    "https://rocaverdeclimbing.com/wp-content/uploads/2021/05/Villa-de-Sub_ES_EN_30052021.pdf",
+    "https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1306753023",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 43.17501,
+    "lon": -6.09053
+   },
+   "campos": {
+    "nombre": "Sector de Teverga (sin identificar)",
+    "estilos": "d",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/oviedo-area/teverga",
+    "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2023/03/Teverga-Todas-las-vias-2.pdf",
+    "nota": "Polígono/punto OSM sin nombre dentro de la zona de sectores de Teverga (entre San Martín y Entrago); sector concreto sin confirmar.",
+    "parking": null,
+    "origen": "https://www.openstreetmap.org/way/1306753023"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/oviedo-area/teverga",
+    "https://rocaverdeclimbing.com/wp-content/uploads/2023/03/Teverga-Todas-las-vias-2.pdf"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1307413397",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 43.17325,
+    "lon": -6.08901
+   },
+   "campos": {
+    "nombre": "Sector de Teverga (sin identificar)",
+    "estilos": "d",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/oviedo-area/teverga",
+    "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2023/03/Teverga-Todas-las-vias-2.pdf",
+    "nota": "Polígono/punto OSM sin nombre dentro de la zona de sectores de Teverga (entre San Martín y Entrago); sector concreto sin confirmar.",
+    "parking": null,
+    "origen": "https://www.openstreetmap.org/way/1307413397"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/oviedo-area/teverga",
+    "https://rocaverdeclimbing.com/wp-content/uploads/2023/03/Teverga-Todas-las-vias-2.pdf"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w851938786",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 43.17135,
+    "lon": -6.08663
+   },
+   "campos": {
+    "nombre": "Sector de Teverga (sin identificar)",
+    "estilos": "d",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/oviedo-area/teverga",
+    "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2023/03/Teverga-Todas-las-vias-2.pdf",
+    "nota": "Polígono/punto OSM sin nombre dentro de la zona de sectores de Teverga (entre San Martín y Entrago); sector concreto sin confirmar.",
+    "parking": null,
+    "origen": "https://www.openstreetmap.org/way/851938786"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/oviedo-area/teverga",
+    "https://rocaverdeclimbing.com/wp-content/uploads/2023/03/Teverga-Todas-las-vias-2.pdf"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1309535697",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 43.17953,
+    "lon": -6.0829
+   },
+   "campos": {
+    "nombre": "Sector de Teverga (sin identificar)",
+    "estilos": "d",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/oviedo-area/teverga",
+    "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2023/03/Teverga-Todas-las-vias-2.pdf",
+    "nota": "Polígono/punto OSM sin nombre dentro de la zona de sectores de Teverga (entre San Martín y Entrago); sector concreto sin confirmar.",
+    "parking": null,
+    "origen": "https://www.openstreetmap.org/way/1309535697"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/oviedo-area/teverga",
+    "https://rocaverdeclimbing.com/wp-content/uploads/2023/03/Teverga-Todas-las-vias-2.pdf"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n10593568452",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 43.19345,
+    "lon": -6.1031
+   },
+   "campos": {
+    "nombre": "Sector de Teverga (sin identificar)",
+    "estilos": "d",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/oviedo-area/teverga",
+    "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2023/03/Teverga-Todas-las-vias-2.pdf",
+    "nota": "Polígono/punto OSM sin nombre dentro de la zona de sectores de Teverga (entre San Martín y Entrago); sector concreto sin confirmar.",
+    "parking": null,
+    "origen": "https://www.openstreetmap.org/node/10593568452"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/oviedo-area/teverga",
+    "https://rocaverdeclimbing.com/wp-content/uploads/2023/03/Teverga-Todas-las-vias-2.pdf"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n1270699331",
+    "nombre": "Escuela de Escalada de Quirós",
+    "lat": 43.20531,
+    "lon": -6.01861
+   },
+   "campos": {
+    "nombre": "Quirós",
+    "estilos": "dl",
+    "roca": "limestone",
+    "orient": "E",
+    "nv": 271,
+    "gmin": "3c",
+    "gmax": "8b",
+    "long_max": 150,
+    "acceso": "unos 20 min de subida",
+    "parking": [
+     43.20333,
+     -6.00833
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/oviedo-area/quiros",
+    "croquis": "https://rocaverdeclimbing.com/gamoniteiru-pdf-asturias-valles-de-trubia/",
+    "nota": "22 sectores en la Sierra de Caranga; 271 vías según Roca Verde (170 hasta 6c+); placa y muro, vías de uno y varios largos. Croquis gratis solo de algunos sectores (Gamoniteiru/Rebequera); el resto en guía.",
+    "origen": "https://www.openstreetmap.org/node/1270699331"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/oviedo-area/quiros",
+    "https://climbingaway.fr/en/climbing-areas/quiros",
+    "https://rocaverdeclimbing.com/valles-del-trubia-destination-guide/",
+    "https://rocaverdeclimbing.com/gamoniteiru-pdf-asturias-valles-de-trubia/"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-157",
+    "nombre": "Quirós",
+    "lat": 43.134878,
+    "lon": -5.968752
+   },
+   "campos": {
+    "nombre": "Quirós (posición dudosa)",
+    "estilos": "d",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/oviedo-area/quiros",
+    "croquis": "https://lazonasucia.wordpress.com/quiros/",
+    "nota": "Este punto queda ~9 km al SE de la escuela de Quirós (Sierra de Caranga, aparcamiento 43.2033, -6.0083): revisar posición o fusionar con la escuela.",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/oviedo-area/quiros",
+    "https://lazonasucia.wordpress.com/quiros/",
+    "https://climbingaway.fr/en/climbing-areas/quiros"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-139",
+    "nombre": "Quiros",
+    "lat": 43.133562,
+    "lon": -5.966606
+   },
+   "campos": {
+    "nombre": "Quirós (posición dudosa)",
+    "estilos": "b",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/oviedo-area/quiros",
+    "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2025/12/Bouldering-Astur.pdf",
+    "nota": "Este punto queda ~9 km al SE de la escuela de Quirós (Sierra de Caranga, aparcamiento 43.2033, -6.0083): revisar posición o fusionar con la escuela.",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/oviedo-area/quiros",
+    "https://lazonasucia.wordpress.com/quiros/",
+    "https://climbingaway.fr/en/climbing-areas/quiros"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n3394644411",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 43.22901,
+    "lon": -6.03428
+   },
+   "campos": {
+    "nombre": "Zona de escalada sin nombre (Proaza)",
+    "nota": "Punto OSM sin nombre en los Valles del Trubia; sin identificar.",
+    "web": "https://rocaverdeclimbing.com/valles-del-trubia-destination-guide/",
+    "parking": null,
+    "origen": "https://www.openstreetmap.org/node/3394644411"
+   },
+   "fuentes": [
+    "https://rocaverdeclimbing.com/valles-del-trubia-destination-guide/"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-140",
+    "nombre": "Valle del Lago- Somiedo",
+    "lat": 43.071553,
+    "lon": -6.193639
+   },
+   "campos": {
+    "nombre": "Valle del Lago (Somiedo)",
+    "estilos": "bd",
+    "roca": "limestone",
+    "web": "https://rocaverdeclimbing.com/valle-de-lago-pdf-valles-de-trubia/",
+    "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2021/04/Valle-de-Lago-ES_EN_19042021.pdf",
+    "regulacion": "Parque Natural de Somiedo (Reserva de la Biosfera): consultar normas del parque antes de ir.",
+    "nota": "Croquis gratis de Roca Verde (2021) con los sectores de Valle de Lago.",
+    "parking": null
+   },
+   "fuentes": [
+    "https://rocaverdeclimbing.com/valle-de-lago-pdf-valles-de-trubia/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "astreg1",
+    "nombre": "El Furacón",
+    "lat": 43.36706,
+    "lon": -5.96718
+   },
+   "campos": {
+    "nombre": "El Furacón",
+    "estilos": "d",
+    "roca": "limestone",
+    "regulacion": "Asturias, Resolución de 15-11-2022 (BOPA n.º 229, 29-11-2022, cód. 2022-08823) por nidificación de rapaces: alimoche y halcón: prohibida la escalada en toda la zona del 1-mar al 31-ago. Mapa oficial en SITPA-IDEAS. https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf",
+    "parking": null,
+    "origen": "https://sigvisor.asturias.es/SITPA3D/?webscene=32f85c988599483f91f1cf06f1e839d9"
+   },
+   "fuentes": [
+    "https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "astreg15",
+    "nombre": "Priañes",
+    "lat": 43.37899,
+    "lon": -5.96286
+   },
+   "campos": {
+    "nombre": "Priañes",
+    "estilos": "d",
+    "roca": "limestone",
+    "regulacion": "Asturias, Resolución de 15-11-2022 (BOPA n.º 229, 29-11-2022, cód. 2022-08823) por nidificación de rapaces: alimoche: prohibido en los sectores Priañes y Priañes-Secretivo del 1-mar al 31-ago. Mapa oficial en SITPA-IDEAS. https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf",
+    "parking": null,
+    "origen": "https://sigvisor.asturias.es/SITPA3D/?webscene=aa840fd4834d4c1c8c79871bbdf31b8a"
+   },
+   "fuentes": [
+    "https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "astreg16",
+    "nombre": "Fuso",
+    "lat": 43.31755,
+    "lon": -5.91925
+   },
+   "campos": {
+    "nombre": "Fuso – Mergullo",
+    "estilos": "d",
+    "roca": "limestone",
+    "parking": [
+     43.32797,
+     -5.89269
+    ],
+    "web": "https://rocaverdeclimbing.com/mergullo-corto-y-desplomado-pdf-mergullo-short-steep-pdf/",
+    "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2021/03/Mergullo-PDF-08032021.pdf",
+    "regulacion": "Asturias, Resolución de 15-11-2022 (BOPA n.º 229, 29-11-2022, cód. 2022-08823) por nidificación de rapaces: alimoche y halcón: prohibida la escalada en toda la escuela (sector Mergullo) del 1-mar al 31-ago. Mapa oficial en SITPA-IDEAS. https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf",
+    "nota": "Vías cortas y desplomadas en caliza compacta (Roca Verde).",
+    "origen": "https://sigvisor.asturias.es/SITPA3D/?webscene=984667c413794b03afb571568c3c7faf"
+   },
+   "fuentes": [
+    "https://rocaverdeclimbing.com/mergullo-corto-y-desplomado-pdf-mergullo-short-steep-pdf/",
+    "https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "astreg2",
+    "nombre": "Manzaneda",
+    "lat": 43.30897,
+    "lon": -5.83556
+   },
+   "campos": {
+    "nombre": "Manzaneda (Oviedo) – sector Arnea",
+    "estilos": "d",
+    "roca": "limestone",
+    "web": "https://www.mountainproject.com/area/116358578/la-manzaneda",
+    "regulacion": "Asturias, Resolución de 15-11-2022 (BOPA n.º 229, 29-11-2022, cód. 2022-08823) por nidificación de rapaces: halcón peregrino: prohibido en el sector Arnea del 15-feb al 30-jun. Mapa oficial en SITPA-IDEAS. https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf",
+    "parking": null,
+    "origen": "https://sigvisor.asturias.es/SITPA3D/?webscene=be6b17beeda34c748a13cad1c8ac27be"
+   },
+   "fuentes": [
+    "https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf",
+    "https://www.mountainproject.com/area/116358578/la-manzaneda"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "astreg3",
+    "nombre": "El Padrún",
+    "lat": 43.29112,
+    "lon": -5.81821
+   },
+   "campos": {
+    "nombre": "El Padrún",
+    "estilos": "d",
+    "roca": "limestone",
+    "regulacion": "Asturias, Resolución de 15-11-2022 (BOPA n.º 229, 29-11-2022, cód. 2022-08823) por nidificación de rapaces: alimoche: prohibida en toda la zona del 1-mar al 31-ago. Mapa oficial en SITPA-IDEAS. https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf",
+    "nota": "Cerca queda Navalones (Olloniego, Senda Verde), con croquis gratis de Roca Verde; no se ha confirmado que sea la misma pared.",
+    "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2021/04/Navalones-ES_EN-18042021-PDF.pdf",
+    "parking": null,
+    "origen": "https://sigvisor.asturias.es/SITPA3D/?webscene=b7953aac76384d67acf29eacbe73917f"
+   },
+   "fuentes": [
+    "https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf",
+    "https://rocaverdeclimbing.com/navalones-pdf-asturias-centro/"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "astreg8",
+    "nombre": "La Magdalena",
+    "lat": 43.25831,
+    "lon": -5.88954
+   },
+   "campos": {
+    "nombre": "La Magdalena (Morcín)",
+    "estilos": "d",
+    "roca": "limestone",
+    "regulacion": "Asturias, Resolución de 15-11-2022 (BOPA n.º 229, 29-11-2022, cód. 2022-08823) por nidificación de rapaces: alimoche: prohibida en toda la zona del 1-mar al 31-ago. Mapa oficial en SITPA-IDEAS. https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf",
+    "parking": null,
+    "origen": "https://sigvisor.asturias.es/SITPA3D/?webscene=9f6c6356005447f79647ed3dd2411c2a"
+   },
+   "fuentes": [
+    "https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "astreg14",
+    "nombre": "Lugar de Arriba (Peña Manteca)",
+    "lat": 43.25205,
+    "lon": -5.86554
+   },
+   "campos": {
+    "nombre": "Peña Manteca (Lugar de Arriba, Morcín)",
+    "estilos": "d",
+    "roca": "limestone",
+    "regulacion": "Asturias, Resolución de 15-11-2022 (BOPA n.º 229, 29-11-2022, cód. 2022-08823) por nidificación de rapaces: ZONA PILOTO (alimoche y buitre): regulado el sector La Cabra la Robla; en el resto, escalar con cuidado de no molestar a las rapaces. Mapa oficial en SITPA-IDEAS. https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf",
+    "parking": null,
+    "origen": "https://sigvisor.asturias.es/SITPA3D/?webscene=0e2387dca1a64f5abed64acc34508e62"
+   },
+   "fuentes": [
+    "https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "astreg18",
+    "nombre": "Figares",
+    "lat": 43.27802,
+    "lon": -5.86331
+   },
+   "campos": {
+    "nombre": "Figares (Morcín)",
+    "estilos": "d",
+    "roca": "limestone",
+    "regulacion": "Asturias, Resolución de 15-11-2022 (BOPA n.º 229, 29-11-2022, cód. 2022-08823) por nidificación de rapaces: alimoche y buitre: regulados del 15-dic al 31-ago (sectores Asturvertical, Pingüi, La Cueva, Figares inferior; ver mapa 13). Mapa oficial en SITPA-IDEAS. https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf",
+    "parking": null,
+    "origen": "https://sigvisor.asturias.es/SITPA3D/?webscene=24385450f589457ea7b5a7eb3beda37b"
+   },
+   "fuentes": [
+    "https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "astreg4",
+    "nombre": "Salgueiro",
+    "lat": 43.27464,
+    "lon": -5.85718
+   },
+   "campos": {
+    "nombre": "Salgueiro (Morcín)",
+    "estilos": "d",
+    "roca": "limestone",
+    "regulacion": "Asturias, Resolución de 15-11-2022 (BOPA n.º 229, 29-11-2022, cód. 2022-08823) por nidificación de rapaces: alimoche y buitre: prohibida en toda la zona del 15-dic al 31-ago. Mapa oficial en SITPA-IDEAS. https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf",
+    "parking": null,
+    "origen": "https://sigvisor.asturias.es/SITPA3D/?webscene=81d130fc62454d33bbec43ca4fe3060b"
+   },
+   "fuentes": [
+    "https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "astreg13",
+    "nombre": "Peña Miel (Estación de Peñamiel)",
+    "lat": 43.28253,
+    "lon": -5.85691
+   },
+   "campos": {
+    "nombre": "Peña Miel (estación de Peñamiel, Morcín)",
+    "estilos": "d",
+    "roca": "limestone",
+    "acceso": "unos 20 min (2 km) andando hasta la estación abandonada de Peñamiel",
+    "parking": [
+     43.28356,
+     -5.87775
+    ],
+    "web": "https://rocaverdeclimbing.com/",
+    "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2021/03/Pena-Miel-ES_EN-27032021.pdf",
+    "regulacion": "Asturias, Resolución de 15-11-2022 (BOPA n.º 229, 29-11-2022, cód. 2022-08823) por nidificación de rapaces: alimoche y buitre: prohibido en el sector Peña Miel del 15-dic al 31-ago. Mapa oficial en SITPA-IDEAS. https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf",
+    "origen": "https://sigvisor.asturias.es/SITPA3D/?webscene=e78d15bd98a84daeb32e08e1ba94d0a5"
+   },
+   "fuentes": [
+    "https://rocaverdeclimbing.com/wp-content/uploads/2021/03/Pena-Miel-ES_EN-27032021.pdf",
+    "https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "astreg5",
+    "nombre": "Valmenor",
+    "lat": 43.27972,
+    "lon": -5.85041
+   },
+   "campos": {
+    "nombre": "Valmenor (Morcín/Mieres)",
+    "estilos": "d",
+    "roca": "limestone",
+    "regulacion": "Asturias, Resolución de 15-11-2022 (BOPA n.º 229, 29-11-2022, cód. 2022-08823) por nidificación de rapaces: buitre leonado: prohibida en toda la zona del 15-dic al 31-ago. Mapa oficial en SITPA-IDEAS. https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf",
+    "parking": null,
+    "origen": "https://sigvisor.asturias.es/SITPA3D/?webscene=c0a8c67cb9d84b04be81d15801adeee3"
+   },
+   "fuentes": [
+    "https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "astreg19",
+    "nombre": "Careses",
+    "lat": 43.41945,
+    "lon": -5.60436
+   },
+   "campos": {
+    "nombre": "Peña Careses (Siero)",
+    "estilos": "d",
+    "roca": "limestone",
+    "regulacion": "Asturias, Resolución de 15-11-2022 (BOPA n.º 229, 29-11-2022, cód. 2022-08823) por nidificación de rapaces: alimoche y halcón: prohibidas del 1-mar al 31-ago las vías El extraplomo, Tiempo de morir, La Faviola, Travesía pa Jonas, La Z, Satisfacción y El Aprendiz. Mapa oficial en SITPA-IDEAS. https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf",
+    "parking": null,
+    "origen": "https://sigvisor.asturias.es/SITPA3D/?webscene=a3a7ae1ea0c14d469d0c0f9fcf895b2d"
+   },
+   "fuentes": [
+    "https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "astreg12",
+    "nombre": "Cuevas (Aller)",
+    "lat": 43.09002,
+    "lon": -5.48115
+   },
+   "campos": {
+    "nombre": "Cuevas (Aller)",
+    "estilos": "dl",
+    "roca": "limestone",
+    "orient": "SE",
+    "nv": 75,
+    "gmin": "6a",
+    "gmax": "8a",
+    "long_max": 140,
+    "web": "https://climbingaway.fr/en/climbing-areas/cuevas",
+    "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2021/04/Cuevas_Sectores_ES_EN_28042021.pdf",
+    "regulacion": "Asturias, Resolución de 15-11-2022 (BOPA n.º 229, 29-11-2022, cód. 2022-08823) por nidificación de rapaces: alimoche y halcón: prohibidos los sectores Insatisfecho y La Aguja del 1-mar al 31-ago. Mapa oficial en SITPA-IDEAS. https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf",
+    "nota": "Escuela a ~975 m; nº de vías aproximado (ClimbingAway: 50–100). Sectores La Aguja, La Cruz, Insatisfecho, El Bloque.",
+    "parking": null,
+    "origen": "https://sigvisor.asturias.es/SITPA3D/?webscene=d359db13be424b6a8993a57ce59ac034"
+   },
+   "fuentes": [
+    "https://climbingaway.fr/en/climbing-areas/cuevas",
+    "https://rocaverdeclimbing.com/cuevas-sectores-pdf-valles-de-aller/",
+    "https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-31",
+    "nombre": "Arnao",
+    "lat": 43.573924,
+    "lon": -5.988235
+   },
+   "campos": {
+    "nombre": "Arnao (bloque)",
+    "estilos": "b",
+    "web": "https://climbingaway.fr/en/climbing-areas/arnao",
+    "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2025/12/Bouldering-Astur.pdf",
+    "nota": "Bloque costero en Castrillón; el enlace antiguo de onbloc.blogspot ya no existe (404).",
+    "parking": null
+   },
+   "fuentes": [
+    "https://climbingaway.fr/en/climbing-areas/arnao",
+    "https://rocaverdeclimbing.com/bulder-astur/"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-95",
+    "nombre": "Cabo Negro",
+    "lat": 43.624582,
+    "lon": -5.904894
+   },
+   "campos": {
+    "nombre": "Cabo Negro (bloque)",
+    "estilos": "b",
+    "web": "https://rocaverdeclimbing.com/bulder-astur/",
+    "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2025/12/Bouldering-Astur.pdf",
+    "nota": "Zona de bloque de Asturias; la guía gratuita «Búlder Astur» (Roca Verde, 2025) recoge zonas de bloque asturianas: comprobar si incluye esta. Cabo Negro y El Tranqueru también salen en 27crags.",
+    "parking": null
+   },
+   "fuentes": [
+    "https://rocaverdeclimbing.com/bulder-astur/",
+    "https://27crags.com/crags/teverga"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-44",
+    "nombre": "El Tranquero",
+    "lat": 43.573178,
+    "lon": -5.731709
+   },
+   "campos": {
+    "nombre": "El Tranqueru (bloque)",
+    "estilos": "b",
+    "web": "https://rocaverdeclimbing.com/bulder-astur/",
+    "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2025/12/Bouldering-Astur.pdf",
+    "nota": "Zona de bloque de Asturias; la guía gratuita «Búlder Astur» (Roca Verde, 2025) recoge zonas de bloque asturianas: comprobar si incluye esta. Cabo Negro y El Tranqueru también salen en 27crags.",
+    "parking": null
+   },
+   "fuentes": [
+    "https://rocaverdeclimbing.com/bulder-astur/",
+    "https://27crags.com/crags/teverga"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch1-44",
+    "nombre": "Playa españa",
+    "lat": 43.622159,
+    "lon": -5.877686
+   },
+   "campos": {
+    "nombre": "Playa España (bloque)",
+    "estilos": "b",
+    "web": "https://rocaverdeclimbing.com/bulder-astur/",
+    "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2025/12/Bouldering-Astur.pdf",
+    "nota": "Zona de bloque de Asturias; la guía gratuita «Búlder Astur» (Roca Verde, 2025) recoge zonas de bloque asturianas: comprobar si incluye esta. Cabo Negro y El Tranqueru también salen en 27crags.",
+    "parking": null
+   },
+   "fuentes": [
+    "https://rocaverdeclimbing.com/bulder-astur/",
+    "https://27crags.com/crags/teverga"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-46",
+    "nombre": "Tazones",
+    "lat": 43.554053,
+    "lon": -5.415659
+   },
+   "campos": {
+    "nombre": "Tazones (bloque)",
+    "estilos": "b",
+    "web": "https://rocaverdeclimbing.com/bulder-astur/",
+    "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2025/12/Bouldering-Astur.pdf",
+    "nota": "Zona de bloque de Asturias; la guía gratuita «Búlder Astur» (Roca Verde, 2025) recoge zonas de bloque asturianas: comprobar si incluye esta. Cabo Negro y El Tranqueru también salen en 27crags.",
+    "parking": null
+   },
+   "fuentes": [
+    "https://rocaverdeclimbing.com/bulder-astur/",
+    "https://27crags.com/crags/teverga"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-141",
+    "nombre": "Anzo",
+    "lat": 43.404486,
+    "lon": -6.040807
+   },
+   "campos": {
+    "nombre": "Anzo (bloque)",
+    "estilos": "b",
+    "web": "https://rocaverdeclimbing.com/bulder-astur/",
+    "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2025/12/Bouldering-Astur.pdf",
+    "nota": "Zona de bloque de Asturias; la guía gratuita «Búlder Astur» (Roca Verde, 2025) recoge zonas de bloque asturianas: comprobar si incluye esta. Cabo Negro y El Tranqueru también salen en 27crags.",
+    "parking": null
+   },
+   "fuentes": [
+    "https://rocaverdeclimbing.com/bulder-astur/",
+    "https://27crags.com/crags/teverga"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-45",
+    "nombre": "La Peñona",
+    "lat": 43.497873,
+    "lon": -5.639076
+   },
+   "campos": {
+    "nombre": "La Peñona (bloque, Gijón)",
+    "estilos": "b",
+    "web": "http://puraescaladaasturias.blogspot.com/2012/04/la-penona.html",
+    "croquis": "https://lazonasucia.wordpress.com/la-penona/",
+    "parking": null
+   },
+   "fuentes": [
+    "https://lazonasucia.wordpress.com/la-penona/",
+    "http://puraescaladaasturias.blogspot.com/2012/04/la-penona.html"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-136",
+    "nombre": "Boulder La Peñona",
+    "lat": 43.486649,
+    "lon": -5.642166
+   },
+   "campos": {
+    "nombre": "La Peñona (Gijón)",
+    "estilos": "b",
+    "web": "http://puraescaladaasturias.blogspot.com/2012/04/la-penona.html",
+    "croquis": "https://lazonasucia.wordpress.com/la-penona/",
+    "nota": "Duplicado de gch2-45 (mismo bloque, ~1,2 km de diferencia): fusionar.",
+    "parking": null
+   },
+   "fuentes": [
+    "https://lazonasucia.wordpress.com/la-penona/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n9662295744",
+    "nombre": "Boulder Moss Gijón",
+    "lat": 43.49715,
+    "lon": -5.65528
+   },
+   "campos": {
+    "nombre": "Boulder Moss (Gijón)",
+    "web": "https://www.bouldermoss.org/",
+    "nota": "Es un rocódromo/gimnasio de bloque, no una zona en roca: valorar ocultarlo o moverlo a rocódromos.",
+    "parking": null,
+    "origen": "https://www.openstreetmap.org/node/9662295744"
+   },
+   "fuentes": [
+    "https://www.bouldermoss.org/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "astreg20",
+    "nombre": "La Forcada",
+    "lat": 43.40391,
+    "lon": -5.20746
+   },
+   "campos": {
+    "nombre": "La Forcada (Parres)",
+    "estilos": "d",
+    "roca": "limestone",
+    "orient": "SE",
+    "nv": 35,
+    "gmin": "5b",
+    "gmax": "7b",
+    "long_max": 27,
+    "acceso": "unos 10 min de subida",
+    "parking": [
+     43.4045,
+     -5.20419
+    ],
+    "web": "https://climbingaway.fr/en/climbing-areas/la-forcada",
+    "regulacion": "Asturias, Resolución de 15-11-2022 (BOPA n.º 229, 29-11-2022, cód. 2022-08823) por nidificación de rapaces: halcón peregrino: prohibidos Los Frayaos, La Torrexona, Pared Roja, El Callejón, La Forcada y El Cercau del 15-feb al 30-jun. Mapa oficial en SITPA-IDEAS. https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf",
+    "nota": "nº de vías aproximado (ClimbingAway: 25–50).",
+    "origen": "https://sigvisor.asturias.es/SITPA3D/?webscene=6b3ba16e0cca4b73924b1c54edd6fedc"
+   },
+   "fuentes": [
+    "https://climbingaway.fr/en/climbing-areas/la-forcada",
+    "https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c1127244",
+    "nombre": "Carbes",
+    "lat": 43.26923,
+    "lon": -5.11455
+   },
+   "campos": {
+    "nombre": "Carbes (Amieva)",
+    "estilos": "d",
+    "roca": "limestone",
+    "orient": "SO",
+    "nv": 42,
+    "gmin": "4c",
+    "gmax": "7b",
+    "long_max": 35,
+    "web": "https://rocaverdeclimbing.com/amieva-pdf-asturias-oriente/",
+    "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2021/04/Amieva_Mayu_ES_EN_29042021.pdf",
+    "regulacion": "Asturias, Resolución de 15-11-2022 (BOPA n.º 229, 29-11-2022, cód. 2022-08823) por nidificación de rapaces: ZONA PILOTO (alimoche): regulados los sectores Gardaleyu y Principal; escalar con cuidado. Mapa oficial en SITPA-IDEAS. https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf",
+    "nota": "Croquis: PDF «Amieva» de Roca Verde (sectores del concejo de Amieva); comprobar si incluye Carbes.",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.camptocamp.org/waypoints/1127244",
+    "https://rocaverdeclimbing.com/amieva-pdf-asturias-oriente/",
+    "https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n13137864756",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 43.27167,
+    "lon": -5.13371
+   },
+   "campos": {
+    "nombre": "Zona de escalada sin nombre (Amieva, cerca de Carbes)",
+    "estilos": "d",
+    "roca": "limestone",
+    "web": "https://rocaverdeclimbing.com/amieva-pdf-asturias-oriente/",
+    "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2021/04/Amieva_Mayu_ES_EN_29042021.pdf",
+    "nota": "Punto OSM a ~1,6 km de Carbes; posible sector de Amieva sin identificar.",
+    "parking": null,
+    "origen": "https://www.openstreetmap.org/node/13137864756"
+   },
+   "fuentes": [
+    "https://rocaverdeclimbing.com/amieva-pdf-asturias-oriente/"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "astreg10",
+    "nombre": "Cardés",
+    "lat": 43.35802,
+    "lon": -5.09997
+   },
+   "campos": {
+    "nombre": "Cardés (Cangas de Onís)",
+    "estilos": "d",
+    "roca": "limestone",
+    "regulacion": "Asturias, Resolución de 15-11-2022 (BOPA n.º 229, 29-11-2022, cód. 2022-08823) por nidificación de rapaces: halcón peregrino: prohibida en toda la zona del 15-feb al 30-jun. Mapa oficial en SITPA-IDEAS. https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf",
+    "parking": null,
+    "origen": "https://sigvisor.asturias.es/SITPA3D/?webscene=8e1563a7750f4478b0b00046c76b655c"
+   },
+   "fuentes": [
+    "https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "astreg11",
+    "nombre": "La Riera / Següencu",
+    "lat": 43.31998,
+    "lon": -5.09382
+   },
+   "campos": {
+    "nombre": "Següenco / La Riera (Cangas de Onís)",
+    "estilos": "d",
+    "roca": "limestone",
+    "orient": "O",
+    "long_max": 35,
+    "parking": [
+     43.30717,
+     -5.11553
+    ],
+    "web": "https://rocaverdeclimbing.com/seguenco-pdf-asturias-oriente/",
+    "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2021/04/Seguenco_ES_EN_19042021.pdf",
+    "regulacion": "Asturias, Resolución de 15-11-2022 (BOPA n.º 229, 29-11-2022, cód. 2022-08823) por nidificación de rapaces: alimoche: prohibida en toda la zona del 1-mar al 31-ago. Mapa oficial en SITPA-IDEAS. https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf",
+    "nota": "Cuatro muros pequeños de caliza; lo mejor entre 6b y 6c (sector El Picón, vía de 35 m); sombra casi todo el día.",
+    "origen": "https://sigvisor.asturias.es/SITPA3D/?webscene=2a0a0bbca7e14be9bd2332e093e2228d"
+   },
+   "fuentes": [
+    "https://rocaverdeclimbing.com/seguenco-pdf-asturias-oriente/",
+    "https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c1127259",
+    "nombre": "Cuevas del Mar",
+    "lat": 43.45774,
+    "lon": -4.93689
+   },
+   "campos": {
+    "nombre": "Cuevas del Mar (Llanes)",
+    "estilos": "dbw",
+    "roca": "limestone",
+    "gmin": "4b",
+    "gmax": "7b+",
+    "web": "https://www.camptocamp.org/waypoints/1127259",
+    "nota": "Deportiva corta, bloque y psicobloc junto a la playa; depende de la marea. Sin croquis gratuito localizado.",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.camptocamp.org/waypoints/1127259"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "astreg26",
+    "nombre": "El Mazucu",
+    "lat": 43.38546,
+    "lon": -4.8579
+   },
+   "campos": {
+    "nombre": "Caldueño / El Mazucu (Llanes)",
+    "estilos": "d",
+    "roca": "limestone",
+    "orient": "SO;S;SE;E",
+    "nv": 110,
+    "gmin": "5a",
+    "gmax": "8a",
+    "long_max": 40,
+    "acceso": "15–30 min (bajada y subida fuertes)",
+    "parking": [
+     43.38197,
+     -4.87022
+    ],
+    "web": "https://rocaverdeclimbing.com/oriente-caldueno-croquis-topos-05122025/",
+    "croquis": "https://rocaverdeclimbing.com/wp-content/uploads/2025/12/Caldueno-Pared-de-sol.pdf",
+    "regulacion": "Asturias, Resolución de 15-11-2022 (BOPA n.º 229, 29-11-2022, cód. 2022-08823) por nidificación de rapaces: alimoche y buitre: prohibidos del 15-dic al 31-ago los sectores Villa, Placa Los Aviados, Carrocería, Árbol muerto, Las dos setas, Pared del sol, Canal Cuevas, Canal luenga y Ombligo de Caldueño. Mapa oficial en SITPA-IDEAS. https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf. OJO: la capa de «Otras fuentes» la marca como zona verde.",
+    "nota": "Más de 100 vías (ClimbingAway); nuevos sectores El Rejallu y Pare de Cuervos (Roca Verde 2025).",
+    "origen": "https://sigvisor.asturias.es/SITPA3D/?webscene=bb074d1f73c8422e8529320fa4bdebbc"
+   },
+   "fuentes": [
+    "https://climbingaway.fr/en/climbing-areas/caldueno",
+    "https://rocaverdeclimbing.com/oriente-caldueno-croquis-topos-05122025/",
+    "https://rocaverdeclimbing.com/nuevo-sector-en-mazucu-el-rejallu/",
+    "https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-192",
+    "nombre": "Culobardon",
+    "lat": 43.390392,
+    "lon": -4.901748
+   },
+   "campos": {
+    "nombre": "Culobardón (Llanes)",
+    "estilos": "d",
+    "roca": "limestone",
+    "croquis": "https://lazonasucia.wordpress.com/culobardon/",
+    "parking": null
+   },
+   "fuentes": [
+    "https://lazonasucia.wordpress.com/culobardon/"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c1127242",
+    "nombre": "Berodia",
+    "lat": 43.3131,
+    "lon": -4.87923
+   },
+   "campos": {
+    "nombre": "Berodia (Cabrales)",
+    "estilos": "d",
+    "roca": "limestone",
+    "orient": "S",
+    "nv": 54,
+    "gmin": "4b",
+    "gmax": "7b+",
+    "long_max": 25,
+    "web": "https://www.camptocamp.org/waypoints/1127242",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.camptocamp.org/waypoints/1127242",
+    "https://rocaverdeclimbing.com/desfiladero-de-la-hermida-destination-guide/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "r19676252",
+    "nombre": "Las Cavadas",
+    "lat": 43.30554,
+    "lon": -4.80626
+   },
+   "campos": {
+    "nombre": "Las Cavadas (Cabrales)",
+    "estilos": "d",
+    "roca": "limestone",
+    "nv": 24,
+    "gmin": "6a",
+    "gmax": "7a",
+    "long_max": 21,
+    "web": "https://openclimbing.org/relation/19676252",
+    "parking": null,
+    "origen": "https://www.openstreetmap.org/relation/19676252"
+   },
+   "fuentes": [
+    "https://openclimbing.org/relation/19676252"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n8078969556",
+    "nombre": "Escuela de escalada Río Cares - La Peña la Madera",
+    "lat": 43.29827,
+    "lon": -4.74646
+   },
+   "campos": {
+    "nombre": "Río Cares – La Peña la Madera",
+    "estilos": "d",
+    "roca": "limestone",
+    "web": "https://rocaverdeclimbing.com/desfiladero-de-la-hermida-destination-guide/",
+    "nota": "Sector de la «Escuela de escalada Río Cares» (Arenas de Cabrales – Poo); recogido en la guía Roca Verde 3A (de pago). Sin croquis gratuito localizado.",
+    "parking": null,
+    "origen": "https://www.openstreetmap.org/node/8078969556"
+   },
+   "fuentes": [
+    "https://rocaverdeclimbing.com/desfiladero-de-la-hermida-destination-guide/"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n8078969557",
+    "nombre": "Escuela de escalada Río Cares - El Paré del Aguilón",
+    "lat": 43.30381,
+    "lon": -4.80002
+   },
+   "campos": {
+    "nombre": "Río Cares – El Paré del Aguilón",
+    "estilos": "d",
+    "roca": "limestone",
+    "web": "https://rocaverdeclimbing.com/desfiladero-de-la-hermida-destination-guide/",
+    "nota": "Sector de la «Escuela de escalada Río Cares» (Arenas de Cabrales – Poo); recogido en la guía Roca Verde 3A (de pago). Sin croquis gratuito localizado.",
+    "parking": null,
+    "origen": "https://www.openstreetmap.org/node/8078969557"
+   },
+   "fuentes": [
+    "https://rocaverdeclimbing.com/desfiladero-de-la-hermida-destination-guide/"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "osmgn8079006352",
+    "nombre": "Escuela de escalada Río Cares - La Rumiada",
+    "lat": 43.259808,
+    "lon": -4.82464
+   },
+   "campos": {
+    "nombre": "Río Cares – La Rumiada",
+    "estilos": "d",
+    "roca": "limestone",
+    "web": "https://rocaverdeclimbing.com/desfiladero-de-la-hermida-destination-guide/",
+    "nota": "Sector de la «Escuela de escalada Río Cares» (Arenas de Cabrales – Poo); recogido en la guía Roca Verde 3A (de pago). Sin croquis gratuito localizado.",
+    "parking": null,
+    "origen": "https://www.openstreetmap.org/node/8079006352"
+   },
+   "fuentes": [
+    "https://rocaverdeclimbing.com/desfiladero-de-la-hermida-destination-guide/"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-12",
+    "nombre": "Naranjo de Bulnes, vía Sur",
+    "lat": 43.19967,
+    "lon": -4.816647
+   },
+   "campos": {
+    "nombre": "Naranjo de Bulnes (Picu Urriellu) – vía Sur / Directa de los Martínez",
+    "estilos": "cl",
+    "roca": "limestone",
+    "orient": "S",
+    "web": "https://www.thecrag.com/es/escalar/spain/naranjo-de-bulnes",
+    "croquis": "https://lazonasucia.wordpress.com/escalada-al-naranjo-de-bulnes-via-sur-o-directa-de-los-matinez/",
+    "regulacion": "Parque Nacional de los Picos de Europa: escalada clásica libre salvo Zona de Reserva y sectores/épocas restringidos del PRUG (anexo VI); no se permite equipar vías nuevas sin autorización. https://transparencia.jcyl.es/huellanormativa/FYM/Decreto%20PRUG%20Picos%20de%20Europa/4.1%20Proyecto%20Decreto%20PRUG%20Picos%20de%20Europa.pdf",
+    "nota": "Vía clásica de varios largos de alta montaña.",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/naranjo-de-bulnes",
+    "https://climbingaway.fr/en/climbing-areas/naranjo-de-bulnes",
+    "https://lazonasucia.wordpress.com/escalada-al-naranjo-de-bulnes-via-sur-o-directa-de-los-matinez/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c40113",
+    "nombre": "Valle de las Moñetas",
+    "lat": 43.19222,
+    "lon": -4.80028
+   },
+   "campos": {
+    "nombre": "Valle de las Moñetas (Picos de Europa)",
+    "estilos": "l",
+    "roca": "limestone",
+    "web": "https://www.camptocamp.org/waypoints/40113",
+    "regulacion": "Parque Nacional de los Picos de Europa: escalada clásica libre salvo Zona de Reserva y sectores/épocas restringidos del PRUG (anexo VI); sin nuevas vías equipadas salvo autorización. https://transparencia.jcyl.es/huellanormativa/FYM/Decreto%20PRUG%20Picos%20de%20Europa/4.1%20Proyecto%20Decreto%20PRUG%20Picos%20de%20Europa.pdf",
+    "nota": "Vías de varios largos de alta montaña junto al Naranjo.",
+    "parking": null
+   },
+   "fuentes": [
+    "https://www.camptocamp.org/waypoints/40113"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n12093800149",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 43.20429,
+    "lon": -4.82021
+   },
+   "campos": {
+    "nombre": "Zona de escalada sin nombre (Bulnes, Picos de Europa)",
+    "estilos": "l",
+    "roca": "limestone",
+    "regulacion": "Parque Nacional de los Picos de Europa: escalada clásica libre salvo Zona de Reserva y sectores/épocas restringidos del PRUG (anexo VI); sin nuevas vías equipadas salvo autorización. https://transparencia.jcyl.es/huellanormativa/FYM/Decreto%20PRUG%20Picos%20de%20Europa/4.1%20Proyecto%20Decreto%20PRUG%20Picos%20de%20Europa.pdf",
+    "nota": "Punto OSM sin nombre en el macizo central; sin identificar.",
+    "parking": null,
+    "origen": "https://www.openstreetmap.org/node/12093800149"
+   },
+   "fuentes": [],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n12093798222",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 43.2247,
+    "lon": -4.7946
+   },
+   "campos": {
+    "nombre": "Zona de escalada sin nombre (Bulnes, Picos de Europa)",
+    "estilos": "l",
+    "roca": "limestone",
+    "regulacion": "Parque Nacional de los Picos de Europa: escalada clásica libre salvo Zona de Reserva y sectores/épocas restringidos del PRUG (anexo VI); sin nuevas vías equipadas salvo autorización. https://transparencia.jcyl.es/huellanormativa/FYM/Decreto%20PRUG%20Picos%20de%20Europa/4.1%20Proyecto%20Decreto%20PRUG%20Picos%20de%20Europa.pdf",
+    "nota": "Punto OSM sin nombre en el macizo central; sin identificar.",
+    "parking": null,
+    "origen": "https://www.openstreetmap.org/node/12093798222"
+   },
+   "fuentes": [],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "astreg23",
+    "nombre": "Cáraves",
+    "lat": 43.31181,
+    "lon": -4.74629
+   },
+   "campos": {
+    "nombre": "Cáraves (Peñamellera Alta)",
+    "estilos": "d",
+    "roca": "limestone",
+    "regulacion": "Asturias, Resolución de 15-11-2022 (BOPA n.º 229, 29-11-2022, cód. 2022-08823) por nidificación de rapaces: quebrantahuesos: prohibida en toda la zona del 1-dic al 31-ago. Mapa oficial en SITPA-IDEAS. https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf",
+    "parking": null,
+    "origen": "https://sigvisor.asturias.es/SITPA3D/?webscene=3e0656db2cde4ad792477fd23b60a92a"
+   },
+   "fuentes": [
+    "https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "astreg7",
+    "nombre": "Mier",
+    "lat": 43.31939,
+    "lon": -4.68088
+   },
+   "campos": {
+    "nombre": "Mier (Peñamellera)",
+    "estilos": "d",
+    "roca": "limestone",
+    "regulacion": "Asturias, Resolución de 15-11-2022 (BOPA n.º 229, 29-11-2022, cód. 2022-08823) por nidificación de rapaces: alimoche (y buitre según el mapa): prohibida en toda la zona del 1-mar al 31-ago. Mapa oficial en SITPA-IDEAS. https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf",
+    "parking": null,
+    "origen": "https://sigvisor.asturias.es/SITPA3D/?webscene=48afda76eae14d83b01adac657d4bec8"
+   },
+   "fuentes": [
+    "https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "astreg22",
+    "nombre": "Alevia (Panes)",
+    "lat": 43.33907,
+    "lon": -4.57746
+   },
+   "campos": {
+    "nombre": "Alevia / Panes (Peñamellera Baja)",
+    "estilos": "d",
+    "roca": "limestone",
+    "regulacion": "Asturias, Resolución de 15-11-2022 (BOPA n.º 229, 29-11-2022, cód. 2022-08823) por nidificación de rapaces: águila real: prohibida del 15-ene al 31-jul. Mapa oficial en SITPA-IDEAS. https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf",
+    "parking": null,
+    "origen": "https://sigvisor.asturias.es/SITPA3D/?webscene=206bb52f889245ee9b0244ff993ee817"
+   },
+   "fuentes": [
+    "https://sede.asturias.es/bopa/2022/11/29/2022-08823.pdf"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-182",
+    "nombre": "Rumenes",
+    "lat": 43.28297,
+    "lon": -4.628377
+   },
+   "campos": {
+    "nombre": "Rumenes (La Hermida)",
+    "estilos": "d",
+    "roca": "limestone",
+    "orient": "E",
+    "nv": 40,
+    "gmin": "6b",
+    "gmax": "8a",
+    "long_max": 40,
+    "acceso": "10–20 min de subida fuerte",
+    "parking": [
+     43.261,
+     -4.61902
+    ],
+    "web": "https://27crags.com/crags/la-hermida/routelist/rumenes",
+    "croquis": "https://lazonasucia.wordpress.com/rumenes/",
+    "nota": "Muros de toba de caliza; pocas vías fáciles. nº de vías aproximado (ClimbingAway: 25–50)."
+   },
+   "fuentes": [
+    "https://climbingaway.fr/en/climbing-areas/rumenes",
+    "https://27crags.com/crags/la-hermida/routelist/rumenes",
+    "https://rocaverdeclimbing.com/desfiladero-de-la-hermida-destination-guide/",
+    "https://lazonasucia.wordpress.com/rumenes/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n11065217275",
+    "nombre": "Estragüeña",
+    "lat": 43.29373,
+    "lon": -4.61529
+   },
+   "campos": {
+    "nombre": "Estragüeña (La Hermida)",
+    "estilos": "d",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/725607744",
+    "nota": "Sector del desfiladero de La Hermida.",
+    "parking": null,
+    "origen": "https://www.openstreetmap.org/node/11065217275"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/725607744"
+   ],
+   "confianza": "baja"
+  }
+ ],
+ "faltan": []
+}
