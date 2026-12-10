@@ -1002,6 +1002,15 @@
  },
  "faltan_solo_enlace": [
   {
+   "nombre": "Ranero (Peña Ranero / Pared del Eco)",
+   "actividad": "escalada deportiva",
+   "municipio": "Karrantza Harana/Valle de Carranza (Bizkaia)",
+   "enlaces": [
+    "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/8986956393"
+   ],
+   "nota": "Zona clásica de Las Encartaciones; no está en ninguna capa. No figura en el anexo de regulaciones de la DFB (comprobar si está autorizada). Las «Ramales de la Victoria» de Camptocamp están en Cantabria, al lado."
+  },
+  {
    "nombre": "Mugarra",
    "actividad": "escalada deportiva",
    "municipio": "Mañaria / Durangaldea (Bizkaia)",
@@ -1196,5 +1205,6 @@
    "licencia": "CC BY 4.0",
    "uso": "revisado: los topónimos de refugio/cabaña/txabola son casi todos parajes, no refugios; no se importa"
   }
- ]
+ ],
+ "nota_tamano": "Desde la orden del coordinador (14:50): no se añaden más cuevas sin datos deportivos. Antes de la orden ya se habían añadido con «nd» (ocultas tras «Solo interés deportivo»): 1366 de Aranzadi (C-GI pequeñas/sin tamaño), 57 de la cartografía de Bizkaia (C-BI) y 121 de la BTA5 (C-BTA). Si hace falta aligerar datos.json, son candidatas a pasar a capa aparte o a quitarse."
 }
