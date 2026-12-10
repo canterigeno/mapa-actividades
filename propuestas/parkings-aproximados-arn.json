@@ -1,5 +1,5 @@
 {
- "version": "parkings-aproximados-arn v1 (2026-12-10 14:03, chat CanterMaps jueves)",
+ "version": "parkings-aproximados-arn v2 (2026-12-10, chat CanterMaps jueves): + parkings compartidos de barrancos vecinos y nombres dudosos · antes: parkings-aproximados-arn v1 (2026-12-10 14:03, chat CanterMaps jueves)",
  "nota": "Parkings de barrancos de Aragón (sin combinación de coches) que NO entran al mapa: la posición es de una fuente, pero no está claro que sea el mismo barranco o el mismo tramo, o es deducida. Revisar a mano antes de aplicar. Solo posición y enlace a la fuente.",
  "filas": [
   {
@@ -55,6 +55,150 @@
    "lo": 0.045383,
    "fuente": "Descente-Canyon (parking de «Argatìn (inferior)») · https://www.descente-canyon.com/canyoning/canyon/2823/Argatin-inferior-.html",
    "motivo": "Es el parking del tramo inferior (a ~0,6 km); el superior de Descente-Canyon (22694) no tiene parking."
+  },
+  {
+   "id": "B-OC-0218",
+   "nombre": "Sante",
+   "k": "ps",
+   "la": 42.543129,
+   "lo": 0.195147,
+   "fuente": "Descente-Canyon (parking amont de «Omprio (inférieur)») · https://www.descente-canyon.com/canyoning/canyon/22930/Omprio-inferieur.html",
+   "motivo": "A 170 m del inicio de OpenCanyon; es el parking de Omprio inferior (B-IB-0794 «Sante u Omprio inf» ya lo tiene). No está claro si «Sante» es el mismo barranco o el tramo de arriba."
+  },
+  {
+   "id": "B-OC-0290",
+   "nombre": "Arpan",
+   "k": "ps",
+   "la": 42.190628,
+   "lo": 0.051799,
+   "fuente": "Descente-Canyon (parking de «Alpan») · https://www.descente-canyon.com/canyoning/canyon/21455/Alpan.html",
+   "motivo": "¿Arpán = Alpán? El inicio de Descente-Canyon está a 1,2 km del punto de OpenCanyon."
+  },
+  {
+   "id": "B-OC-0203",
+   "nombre": "Espelungueta",
+   "k": "ps",
+   "la": 42.754978,
+   "lo": -0.631948,
+   "fuente": "Descente-Canyon (parking de «Cueva del Oso») · https://www.descente-canyon.com/canyoning/canyon/23962/Cueva-del-Oso.html",
+   "motivo": "El inicio de «Cueva del Oso» está a 100 m del de Espelungueta; nombres distintos, sin confirmar que sean el mismo barranco."
+  },
+  {
+   "id": "B-IB-0338",
+   "nombre": "Barranco de Siresa",
+   "k": "ps",
+   "la": 42.755882,
+   "lo": -0.753572,
+   "fuente": "Descente-Canyon (parking de «Hospital») · https://www.descente-canyon.com/canyoning/canyon/21920/Hospital.html",
+   "motivo": "El inicio de «Hospital» (Siresa) está a 0,4 km; sin confirmar que sea el mismo barranco."
+  },
+  {
+   "id": "B-OC-0117",
+   "nombre": "Sella",
+   "k": "ps",
+   "la": 42.240036,
+   "lo": -0.063279,
+   "fuente": "Descente-Canyon (parking de «Fontaneta») · https://www.descente-canyon.com/canyoning/canyon/2822/Fontaneta.html",
+   "motivo": "El inicio de Fontaneta está a 20 m del de Sella; nombres distintos."
+  },
+  {
+   "id": "B-OC-0116",
+   "nombre": "Regacens",
+   "k": "ps",
+   "la": 42.176254,
+   "lo": 0.051734,
+   "fuente": "Descente-Canyon (uno de los dos parkings de «Trucho») · https://www.descente-canyon.com/canyoning/canyon/21980/Trucho.html",
+   "motivo": "Parking de otro barranco que cae en el mismo punto de Regacens (deducido)."
+  },
+  {
+   "id": "B-ARC-0010",
+   "nombre": "Barranco Argantín",
+   "k": "ps",
+   "la": 42.21965,
+   "lo": 0.045383,
+   "fuente": "Descente-Canyon (parking de «Argatìn (inferior)») · https://www.descente-canyon.com/canyoning/canyon/2823/Argatin-inferior-.html",
+   "motivo": "Ficha del censo sin tramo; el parking es el del tramo inferior (también lo tiene B-IB-0896)."
+  },
+  {
+   "id": "B-OC-0293",
+   "nombre": "Guatizalema (Lower)",
+   "k": "ps",
+   "la": 42.238335,
+   "lo": -0.28573,
+   "fuente": "Descente-Canyon (parking de Vadiello que usan Escomentué, Lazas, Palomo, O Ciego y Rincón de Lazas) · https://www.descente-canyon.com/canyoning/canyon/21964/Escomentue.html",
+   "motivo": "Deducido: es el parking de los barrancos vecinos de Vadiello, no de este."
+  },
+  {
+   "id": "B-OC-0294",
+   "nombre": "Isarre (Lower)",
+   "k": "ps",
+   "la": 42.238335,
+   "lo": -0.28573,
+   "fuente": "Descente-Canyon (parking de Vadiello que usan Escomentué, Lazas, Palomo, O Ciego y Rincón de Lazas) · https://www.descente-canyon.com/canyoning/canyon/21964/Escomentue.html",
+   "motivo": "Deducido: es el parking de los barrancos vecinos de Vadiello, no de este."
+  },
+  {
+   "id": "B-IB-0864",
+   "nombre": "Barranco de la Peña Foratata",
+   "k": "ps",
+   "la": 42.238335,
+   "lo": -0.28573,
+   "fuente": "Descente-Canyon (parking de Vadiello que usan Escomentué, Lazas, Palomo, O Ciego y Rincón de Lazas) · https://www.descente-canyon.com/canyoning/canyon/21964/Escomentue.html",
+   "motivo": "Deducido: es el parking de los barrancos vecinos de Vadiello, no de este."
+  },
+  {
+   "id": "B-IB-0865",
+   "nombre": "Barranco de San Chinés",
+   "k": "ps",
+   "la": 42.238335,
+   "lo": -0.28573,
+   "fuente": "Descente-Canyon (parking de Vadiello que usan Escomentué, Lazas, Palomo, O Ciego y Rincón de Lazas) · https://www.descente-canyon.com/canyoning/canyon/21964/Escomentue.html",
+   "motivo": "Deducido: es el parking de los barrancos vecinos de Vadiello, no de este."
+  },
+  {
+   "id": "B-IB-0866",
+   "nombre": "Barranco a Buitrera",
+   "k": "ps",
+   "la": 42.238335,
+   "lo": -0.28573,
+   "fuente": "Descente-Canyon (parking de Vadiello que usan Escomentué, Lazas, Palomo, O Ciego y Rincón de Lazas) · https://www.descente-canyon.com/canyoning/canyon/21964/Escomentue.html",
+   "motivo": "Deducido: es el parking de los barrancos vecinos de Vadiello, no de este."
+  },
+  {
+   "id": "B-IB-0871",
+   "nombre": "Barranco de las Cuevas de la Reina",
+   "k": "ps",
+   "la": 42.249043,
+   "lo": -0.251055,
+   "fuente": "Descente-Canyon (parking de «Huevo», Santa Eulalia la Mayor) · https://www.descente-canyon.com/canyoning/canyon/2815/Huevo.html",
+   "motivo": "Deducido: parking del barranco vecino (a ~2 km); Descente-Canyon no da parking de Cuevas de la Reina."
+  },
+  {
+   "id": "B-IB-0872",
+   "nombre": "Barranco de la Canaleta",
+   "k": "ps",
+   "la": 42.249043,
+   "lo": -0.251055,
+   "fuente": "Descente-Canyon (parking de «Huevo», Santa Eulalia la Mayor) · https://www.descente-canyon.com/canyoning/canyon/2815/Huevo.html",
+   "motivo": "Deducido: parking del barranco vecino (a ~2 km); Descente-Canyon no da parking de Cuevas de la Reina."
+  },
+  {
+   "id": "B-IB-0873",
+   "nombre": "Barranco de Nora y Naia",
+   "k": "ps",
+   "la": 42.249043,
+   "lo": -0.251055,
+   "fuente": "Descente-Canyon (parking de «Huevo», Santa Eulalia la Mayor) · https://www.descente-canyon.com/canyoning/canyon/2815/Huevo.html",
+   "motivo": "Deducido: parking del barranco vecino (a ~2 km); Descente-Canyon no da parking de Cuevas de la Reina."
+  },
+  {
+   "id": "B-IB-0874",
+   "nombre": "Barranco de las Cabras",
+   "k": "ps",
+   "la": 42.249043,
+   "lo": -0.251055,
+   "fuente": "Descente-Canyon (parking de «Huevo», Santa Eulalia la Mayor) · https://www.descente-canyon.com/canyoning/canyon/2815/Huevo.html",
+   "motivo": "Deducido: parking del barranco vecino (a ~2 km); Descente-Canyon no da parking de Cuevas de la Reina."
   }
  ]
 }
