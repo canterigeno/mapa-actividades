@@ -1,5 +1,5 @@
 {
- "version": "faltan-cat v1 (2026-12-10 12:46, deportista local cat)",
+ "version": "faltan-cat v2 (2026-12-10 12:49, deportista local cat)",
  "nota": "Sitios de Cataluña y Andorra que faltan en CanterMaps y solo aparecen en fuentes con derechos o sin coordenadas reutilizables: NO se han puesto en el mapa; solo nombre, actividad, municipio y enlace, para revisión. Al final, posibles duplicados o datos dudosos vistos al revisar (no se han tocado filas ajenas).",
  "faltan": [
   {
@@ -7,56 +7,136 @@
    "actividad": "vía ferrata",
    "municipio": "Monistrol de Montserrat (Barcelona)",
    "enlace": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-teresina-de-montserrat",
-   "fuente": "via-ferrata.de (web con derechos: solo nombre y enlace; sin coordenadas reutilizables)",
-   "estado": "no está en datos.json ni en las capas OSM/Camptocamp (comprobado por nombre 2026-12-10)"
+   "fuente": "via-ferrata.de (webs con derechos: solo nombre y enlace; sin coordenadas reutilizables)",
+   "estado": "no está en datos.json ni en las capas OSM/Camptocamp/otras fuentes (comprobado por nombre 2026-12-10)"
   },
   {
    "nombre": "Via ferrada Grau dels Avencs (la Febró)",
    "actividad": "vía ferrata",
    "municipio": "la Febró (Baix Camp, Tarragona)",
    "enlace": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-grau-dels-avencs-de-a-febro",
-   "fuente": "via-ferrata.de (web con derechos: solo nombre y enlace; sin coordenadas reutilizables)",
-   "estado": "no está en datos.json ni en las capas OSM/Camptocamp (comprobado por nombre 2026-12-10)"
+   "fuente": "via-ferrata.de (webs con derechos: solo nombre y enlace; sin coordenadas reutilizables)",
+   "estado": "no está en datos.json ni en las capas OSM/Camptocamp/otras fuentes (comprobado por nombre 2026-12-10)"
   },
   {
    "nombre": "Via ferrata dels Pallaresos (K3/K6)",
    "actividad": "vía ferrata",
    "municipio": "sin confirmar (Cataluña)",
    "enlace": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-pallaresos-k3-k6",
-   "fuente": "via-ferrata.de (web con derechos: solo nombre y enlace; sin coordenadas reutilizables)",
-   "estado": "no está en datos.json ni en las capas OSM/Camptocamp (comprobado por nombre 2026-12-10)"
+   "fuente": "via-ferrata.de (webs con derechos: solo nombre y enlace; sin coordenadas reutilizables)",
+   "estado": "no está en datos.json ni en las capas OSM/Camptocamp/otras fuentes (comprobado por nombre 2026-12-10)"
   },
   {
    "nombre": "Via ferrata Ivet la Rabiosa",
    "actividad": "vía ferrata",
    "municipio": "sin confirmar (Cataluña)",
    "enlace": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-ivet-la-rabiosa",
-   "fuente": "via-ferrata.de (web con derechos: solo nombre y enlace; sin coordenadas reutilizables)",
-   "estado": "no está en datos.json ni en las capas OSM/Camptocamp (comprobado por nombre 2026-12-10)"
+   "fuente": "via-ferrata.de (webs con derechos: solo nombre y enlace; sin coordenadas reutilizables)",
+   "estado": "no está en datos.json ni en las capas OSM/Camptocamp/otras fuentes (comprobado por nombre 2026-12-10)"
   },
   {
-   "nombre": "Directíssima del Roc del Quer",
+   "nombre": "Via ferrada Roc del Quer (Directíssima)",
    "actividad": "vía ferrata",
    "municipio": "Canillo (Andorra)",
-   "enlace": "https://www.via-ferrata.de/klettersteige/topo/directissima-del-roc-del-quer",
-   "fuente": "via-ferrata.de (web con derechos: solo nombre y enlace; sin coordenadas reutilizables)",
-   "estado": "no está en datos.json ni en las capas OSM/Camptocamp (comprobado por nombre 2026-12-10)"
+   "enlace": "https://www.via-ferrata.de/klettersteige/topo/directissima-del-roc-del-quer ; https://visitandorra.com/ca/natura-esports/via-ferrada-roc-del-quer/",
+   "fuente": "via-ferrata.de + Visit Andorra (webs con derechos: solo nombre y enlace; sin coordenadas reutilizables)",
+   "estado": "no está en datos.json ni en las capas OSM/Camptocamp/otras fuentes (comprobado por nombre 2026-12-10)"
   },
   {
-   "nombre": "Via ferrada del Clot de l'Aspra",
+   "nombre": "Via ferrada dels Clots de l'Aspra",
    "actividad": "vía ferrata",
-   "municipio": "sin confirmar (Andorra)",
-   "enlace": "https://www.via-ferrata.de/klettersteige/topo/via-ferrada-del-clots-de-laspra",
-   "fuente": "via-ferrata.de (web con derechos: solo nombre y enlace; sin coordenadas reutilizables)",
-   "estado": "no está en datos.json ni en las capas OSM/Camptocamp (comprobado por nombre 2026-12-10)"
+   "municipio": "Encamp (Andorra)",
+   "enlace": "https://www.via-ferrata.de/klettersteige/topo/via-ferrada-del-clots-de-laspra ; https://visitandorra.com/ca/natura-esports/via-ferrada-clots-de-l-aspra/",
+   "fuente": "via-ferrata.de + Visit Andorra (webs con derechos: solo nombre y enlace; sin coordenadas reutilizables)",
+   "estado": "no está en datos.json ni en las capas OSM/Camptocamp/otras fuentes (comprobado por nombre 2026-12-10)"
   },
   {
-   "nombre": "Via ferrada de la Canal de Mora",
+   "nombre": "Via ferrada Canal de la Mora 1 i 2",
    "actividad": "vía ferrata",
+   "municipio": "Canillo (Andorra)",
+   "enlace": "https://www.via-ferrata.de/klettersteige/topo/via-ferrada-de-la-canal-de-mora ; https://visitandorra.com/ca/natura-esports/via-ferrada-canal-de-la-mora-1-i-2/",
+   "fuente": "via-ferrata.de + Visit Andorra (webs con derechos: solo nombre y enlace; sin coordenadas reutilizables)",
+   "estado": "no está en datos.json ni en las capas OSM/Camptocamp/otras fuentes (comprobado por nombre 2026-12-10)"
+  },
+  {
+   "nombre": "Via ferrada de Segudet",
+   "actividad": "vía ferrata",
+   "municipio": "Ordino (Andorra)",
+   "enlace": "https://visitandorra.com/ca/natura-esports/via-ferrada-de-segudet/",
+   "fuente": "Visit Andorra (webs con derechos: solo nombre y enlace; sin coordenadas reutilizables)",
+   "estado": "no está en datos.json ni en las capas OSM/Camptocamp/otras fuentes (comprobado por nombre 2026-12-10)"
+  },
+  {
+   "nombre": "Via ferrada del Roc del Gos",
+   "actividad": "vía ferrata",
+   "municipio": "Canillo (Andorra)",
+   "enlace": "https://visitandorra.com/ca/natura-esports/via-ferrada-del-roc-del-gos/",
+   "fuente": "Visit Andorra (webs con derechos: solo nombre y enlace; sin coordenadas reutilizables)",
+   "estado": "no está en datos.json ni en las capas OSM/Camptocamp/otras fuentes (comprobado por nombre 2026-12-10)"
+  },
+  {
+   "nombre": "Via ferrada del ràpel del Roc del Gos",
+   "actividad": "vía ferrata",
+   "municipio": "Canillo (Andorra)",
+   "enlace": "https://visitandorra.com/ca/natura-esports/via-ferrada-del-rapel-del-roc-del-gos/",
+   "fuente": "Visit Andorra (webs con derechos: solo nombre y enlace; sin coordenadas reutilizables)",
+   "estado": "no está en datos.json ni en las capas OSM/Camptocamp/otras fuentes (comprobado por nombre 2026-12-10)"
+  },
+  {
+   "nombre": "Via ferrada Via Cable 1",
+   "actividad": "vía ferrata",
+   "municipio": "Canillo (Andorra)",
+   "enlace": "https://visitandorra.com/ca/natura-esports/via-ferrada-via-cable-1/",
+   "fuente": "Visit Andorra (webs con derechos: solo nombre y enlace; sin coordenadas reutilizables)",
+   "estado": "no está en datos.json ni en las capas OSM/Camptocamp/otras fuentes (comprobado por nombre 2026-12-10)"
+  },
+  {
+   "nombre": "Via ferrada Via Cable 2",
+   "actividad": "vía ferrata",
+   "municipio": "Canillo (Andorra)",
+   "enlace": "https://visitandorra.com/ca/natura-esports/via-ferrada-via-cable-2/",
+   "fuente": "Visit Andorra (webs con derechos: solo nombre y enlace; sin coordenadas reutilizables)",
+   "estado": "no está en datos.json ni en las capas OSM/Camptocamp/otras fuentes (comprobado por nombre 2026-12-10)"
+  },
+  {
+   "nombre": "Zona d'escalada Roc de la Coma d'Erts",
+   "actividad": "escalada",
+   "municipio": "La Massana (Andorra)",
+   "enlace": "https://visitandorra.com/ca/natura-esports/zona-d-escalada-roc-de-la-coma-d-erts/",
+   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace)",
+   "estado": "no está en datos.json ni en las capas OSM/Camptocamp/otras fuentes (comprobado por nombre 2026-12-10)"
+  },
+  {
+   "nombre": "Boulder de Coll Jovell",
+   "actividad": "boulder",
    "municipio": "sin confirmar (Andorra)",
-   "enlace": "https://www.via-ferrata.de/klettersteige/topo/via-ferrada-de-la-canal-de-mora",
-   "fuente": "via-ferrata.de (web con derechos: solo nombre y enlace; sin coordenadas reutilizables)",
-   "estado": "no está en datos.json ni en las capas OSM/Camptocamp (comprobado por nombre 2026-12-10)"
+   "enlace": "https://visitandorra.com/ca/natura-esports/boulder-de-coll-jovell/",
+   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace)",
+   "estado": "no está en datos.json ni en las capas OSM/Camptocamp/otras fuentes (comprobado por nombre 2026-12-10)"
+  },
+  {
+   "nombre": "Zona d'escalada Llastra de l'Obac",
+   "actividad": "escalada",
+   "municipio": "Andorra la Vella (Andorra)",
+   "enlace": "https://visitandorra.com/ca/natura-esports/zona-d-escalada-llastra-de-l-obac/",
+   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace)",
+   "estado": "no está en datos.json ni en las capas OSM/Camptocamp/otras fuentes (comprobado por nombre 2026-12-10)"
+  },
+  {
+   "nombre": "Zona d'escalada Cascada Riu d'Urina",
+   "actividad": "escalada",
+   "municipio": "Canillo (Andorra)",
+   "enlace": "https://visitandorra.com/ca/natura-esports/zona-d-escalada-cascada-riu-d-urina/",
+   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace)",
+   "estado": "no está en datos.json ni en las capas OSM/Camptocamp/otras fuentes (comprobado por nombre 2026-12-10)"
+  },
+  {
+   "nombre": "Zona d'escalada Pic de Ribuls",
+   "actividad": "escalada",
+   "municipio": "sin confirmar (Andorra)",
+   "enlace": "https://visitandorra.com/ca/natura-esports/zona-d-escalada-pic-de-ribuls/",
+   "fuente": "Visit Andorra (web con derechos: solo nombre y enlace)",
+   "estado": "no está en datos.json ni en las capas OSM/Camptocamp/otras fuentes (comprobado por nombre 2026-12-10)"
   },
   {
    "nombre": "Coll d'Erta",
