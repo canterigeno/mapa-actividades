@@ -1,0 +1,990 @@
+{
+ "zona": "Comunitat Valenciana, Región de Murcia e Islas Baleares",
+ "generado": "2026-12-10 13:01",
+ "nota": "Propuestas del agente «escalada lev» para el integrador. Datos factuales resumidos con palabras propias (nº de vías, grados, roca, orientación, altura); nada copiado: textos, croquis e imágenes solo por ENLACE. estilos con los códigos de escalada.json (d deportiva, c clásica, b bloque, t top-rope, l varios largos, x mixta, h hielo, w psicobloc), roca en castellano. Coordenadas de ref: las de la fila existente; en filas «nuevo», coordenadas publicadas abiertamente en la ficha de la FEMECV (punto de la zona/aparcamiento según la ficha). «parking» solo si la fuente lo da. Las regulaciones cambian cada año: el enlace manda.",
+ "items": [
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": null,
+    "nombre": "Alto de Don Pedro",
+    "lat": 38.518912,
+    "lon": -0.912129
+   },
+   "campos": {
+    "nombre": "Alto de Don Pedro",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": "SE",
+    "nv": 83,
+    "gmin": null,
+    "gmax": null,
+    "long_max": 30,
+    "acceso": "Pista; a pie si no se lleva todoterreno (FEMECV)",
+    "parking": null,
+    "web": "https://www.femecv.com/escalada/alto-de-don-pedro",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/salinas",
+    "origen": null,
+    "regulacion": "Escalada restringida en marzo, abril y mayo por nidificación (FEMECV) — https://www.femecv.com/escalada/alto-de-don-pedro",
+    "zona": "Salinas (Alicante)",
+    "nota": "FEMECV: 11 vías hasta V+, 36 de 6a–6c+, 27 de 7a–7c+, 7 de 8.º"
+   },
+   "fuentes": [
+    "https://www.femecv.com/escalada/alto-de-don-pedro",
+    "https://www.thecrag.com/es/escalar/spain/salinas"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c470970",
+    "nombre": "Cabezon de Oro",
+    "lat": 38.52269,
+    "lon": -0.4059
+   },
+   "campos": {
+    "nombre": "Cabeçó d'Or (Cabezón de Oro)",
+    "estilos": "dcl",
+    "roca": "caliza",
+    "orient": "O",
+    "nv": 152,
+    "gmin": null,
+    "gmax": null,
+    "long_max": 310,
+    "acceso": "Desde Busot (5 km al aparcamiento, FEMECV)",
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/cabezon-de-oro",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/cabezon-de-oro",
+    "origen": null,
+    "regulacion": "Racó del Caldero restringido del 1-ene al 30-jun por nidificación (Medio Ambiente decide hacia marzo qué sectores abre); sin vías nuevas en la Muralla Roja (microrreserva) — https://www.femecv.com/sites/default/files/2025-10/REGULACI%C3%93N%20Cabe%C3%A7o.pdf",
+    "zona": "Busot (Alicante)",
+    "nota": "Clásica, artificial y deportiva; FEMECV: 25 vías hasta V+, 86 de 6a–6c+, 16 de 7a–7c+, 13 de 8.º; theCrag: 226 vías"
+   },
+   "fuentes": [
+    "https://www.femecv.com/escalada/cabeco-dor",
+    "https://www.femecv.com/sites/default/files/2025-10/REGULACI%C3%93N%20Cabe%C3%A7o.pdf",
+    "https://www.thecrag.com/es/escalar/spain/cabezon-de-oro"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": null,
+    "nombre": "Cabreras",
+    "lat": 38.542548,
+    "lon": -0.858994
+   },
+   "campos": {
+    "nombre": "Cabreras",
+    "estilos": "dc",
+    "roca": "caliza",
+    "orient": "SE",
+    "nv": 83,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/cabreras",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/cabreras",
+    "origen": null,
+    "regulacion": "Paredes de la cumbre restringidas de enero a junio (FEMECV) — https://www.femecv.com/escalada/cabreras",
+    "zona": "Sax (Alicante)",
+    "nota": "FEMECV: 22 vías hasta V+, 53 de 6a–6c+, 8 de 7a–7c+; altura media 50 m"
+   },
+   "fuentes": [
+    "https://www.femecv.com/escalada/cabreras",
+    "https://www.thecrag.com/es/escalar/spain/cabreras"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w222483304",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 39.65674,
+    "lon": -0.89425
+   },
+   "campos": {
+    "nombre": "Chulilla",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": "N",
+    "nv": 1330,
+    "gmin": "3a",
+    "gmax": "8c+",
+    "long_max": null,
+    "acceso": "Sectores desde el pueblo (aparcamientos a la entrada y en Los Perros, FEMECV/theCrag)",
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/chulilla",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/chulilla",
+    "origen": null,
+    "regulacion": "Gran parte dentro del Paraje Natural Municipal Los Calderones: equipar solo consultando con el forestal; acampada libre prohibida — https://www.femecv.com/escalada/chulilla",
+    "zona": "Chulilla (Valencia)",
+    "nota": "theCrag: ~1.330 vías, sobre todo deportiva, muchas de más de 30 m; sectores Pantano, Pueblo/Boca de la Voz, Barranquillo-Falfiguera, Tabaira, Cherales"
+   },
+   "fuentes": [
+    "https://www.femecv.com/escalada/chulilla",
+    "https://www.thecrag.com/climbing/spain/chulilla"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": null,
+    "nombre": "El Cid Sur",
+    "lat": 38.473201,
+    "lon": -0.732983
+   },
+   "campos": {
+    "nombre": "El Cid (cara sur)",
+    "estilos": "cl",
+    "roca": "caliza",
+    "orient": "S",
+    "nv": 6,
+    "gmin": null,
+    "gmax": null,
+    "long_max": 180,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.femecv.com/escalada/el-cid-sur",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null,
+    "zona": "Petrer (Alicante)",
+    "nota": "Clásica y artificial, vías de hasta ~180 m; acceso largo a pie (FEMECV)"
+   },
+   "fuentes": [
+    "https://www.femecv.com/escalada/el-cid-sur"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c470941",
+    "nombre": "Redovan",
+    "lat": 38.1204,
+    "lon": -0.90393
+   },
+   "campos": {
+    "nombre": "El Rut (Liso la Piná)",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": "O",
+    "nv": 80,
+    "gmin": null,
+    "gmax": null,
+    "long_max": 40,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/5743660488",
+    "croquis": "https://www.femecv.com/sites/default/files/zona_escalada/croquis_el_rut_redovan_0.jpg",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Redován (Alicante)",
+    "nota": "FEMECV: 17 vías hasta V+, 43 de 6a–6c+, 15 de 7a–7c+, 1 de 8.º; theCrag Redován: 219 vías"
+   },
+   "fuentes": [
+    "https://www.femecv.com/escalada/el-rut-liso-la-pina",
+    "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/5743660488"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w625277244",
+    "nombre": "la Foradà, nord",
+    "lat": 38.50121,
+    "lon": -0.67339
+   },
+   "campos": {
+    "nombre": "La Foradà",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": "N",
+    "nv": 145,
+    "gmin": null,
+    "gmax": null,
+    "long_max": 40,
+    "acceso": "Desde el área recreativa del Xorret de Catí",
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/forada",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/forada",
+    "origen": null,
+    "regulacion": "Sin regulación de escalada según la FEMECV — https://www.femecv.com/escalada/forada",
+    "zona": "Petrer (Alicante)",
+    "nota": "FEMECV: 26 vías hasta V+, 66 de 6a–6c+, 46 de 7a–7c+, 12 de 8.º; theCrag: 158 vías. La fila OSM decía 7a+/8b+ como mín=máx (dato roto)"
+   },
+   "fuentes": [
+    "https://www.femecv.com/escalada/forada",
+    "https://www.thecrag.com/es/escalar/spain/forada"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w625277243",
+    "nombre": "la Foradà, sud",
+    "lat": 38.50113,
+    "lon": -0.67323
+   },
+   "campos": {
+    "nombre": "La Foradà (sector sur)",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/forada",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/forada",
+    "origen": null,
+    "regulacion": "Sin regulación de escalada según la FEMECV — https://www.femecv.com/escalada/forada",
+    "zona": "Petrer (Alicante)"
+   },
+   "fuentes": [
+    "https://www.femecv.com/escalada/forada"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c189249",
+    "nombre": "Montanejos",
+    "lat": 40.061,
+    "lon": -0.54
+   },
+   "campos": {
+    "nombre": "Montanejos",
+    "estilos": "dl",
+    "roca": "caliza",
+    "orient": null,
+    "nv": 1677,
+    "gmin": "3a",
+    "gmax": "9b",
+    "long_max": 260,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/montanejos",
+    "croquis": "https://www.femecv.com/sites/default/files/zona_escalada/6144-3montanejos.png",
+    "origen": null,
+    "regulacion": "Regulación de la Generalitat en sectores (Plaza de las Catedrales, Espolón de los Agujeros, Riscos del Morrón…) — https://www.femecv.com/sites/default/files/2025-10/REGULACI%C3%93N%20Montanejos.pdf",
+    "zona": "Montanejos (Castellón)",
+    "nota": "theCrag: 1.677 vías (13 clásicas y 4 de bloque, resto deportivas); sectores Los Estrechos, Barranco de la Maimona, Campo de Tiro, Carretera de Montán, Las Termales…"
+   },
+   "fuentes": [
+    "https://www.femecv.com/escalada/montanejos",
+    "https://www.thecrag.com/en/climbing/spain/montanejos",
+    "https://www.femecv.com/sites/default/files/2025-10/REGULACI%C3%93N%20Montanejos.pdf"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n5317326714",
+    "nombre": "Montanejos: Barranco de la Maimona, Sector Iniciación",
+    "lat": 40.07042,
+    "lon": -0.52972
+   },
+   "campos": {
+    "nombre": "Montanejos — Barranco de la Maimona (sector Iniciación)",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/montanejos",
+    "croquis": "https://www.femecv.com/sites/default/files/zona_escalada/6144-3montanejos.png",
+    "origen": "https://www.visitmontanejos.com/",
+    "regulacion": "Ver regulación de Montanejos (FEMECV) — https://www.femecv.com/sites/default/files/2025-10/REGULACI%C3%93N%20Montanejos.pdf"
+   },
+   "fuentes": [
+    "https://www.femecv.com/sites/default/files/2025-10/REGULACI%C3%93N%20Montanejos.pdf"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c1857686",
+    "nombre": "Pared negra - triangulo rojo",
+    "lat": 38.10095,
+    "lon": -0.9461
+   },
+   "campos": {
+    "nombre": "Pared Negra y Triángulo Rojo",
+    "estilos": "cl",
+    "roca": "caliza",
+    "orient": "S",
+    "nv": 30,
+    "gmin": null,
+    "gmax": null,
+    "long_max": 185,
+    "acceso": "Aparcamiento a 2 km de Orihuela (FEMECV)",
+    "parking": null,
+    "web": "https://www.femecv.com/escalada/pared-negra-y-triangulo-rojo",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/orihuela",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Orihuela (Alicante)",
+    "nota": "Clásica con algún largo de artificial; FEMECV: 14 hasta V+, 14 de 6a–6c+, 2 de 7a–7c+"
+   },
+   "fuentes": [
+    "https://www.femecv.com/escalada/pared-negra-y-triangulo-rojo",
+    "https://www.thecrag.com/es/escalar/spain/orihuela"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w490267416",
+    "nombre": "El Marín, Sector Cueva",
+    "lat": 38.49482,
+    "lon": -0.82966
+   },
+   "campos": {
+    "nombre": "Peñas de Marín (El Marín) — sector Cueva",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/marin",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/marin",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Elda (Alicante)",
+    "nota": "Zona entera (FEMECV): clásica y deportiva, caliza, SE, ~110 vías, hasta 60 m; 39 hasta V+, 56 de 6a–6c+, 7 de 7a–7c+; theCrag 158 vías"
+   },
+   "fuentes": [
+    "https://www.femecv.com/escalada/penas-de-marin",
+    "https://www.thecrag.com/es/escalar/spain/marin"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n10588559105",
+    "nombre": "Peñón de Ifach",
+    "lat": 38.63396,
+    "lon": 0.07393
+   },
+   "campos": {
+    "nombre": "Penyal d'Ifac (Peñón de Ifach)",
+    "estilos": "cl",
+    "roca": "caliza",
+    "orient": "S",
+    "nv": 68,
+    "gmin": null,
+    "gmax": null,
+    "long_max": 450,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/penon-de-ifach",
+    "croquis": "https://www.femecv.com/sites/default/files/zona_escalada/8484-1penyal_difac.png",
+    "origen": null,
+    "regulacion": "Parque Natural: escalada con reserva previa (como mucho 10 días antes); cerrada abril-junio por cría del halcón peregrino — https://www.femecv.com/sites/default/files/2025-10/REGULACI%C3%93N%20Penyon%20de%20Ifach.pdf",
+    "zona": "Calp (Alicante)",
+    "nota": "FEMECV: 17 hasta V+, 44 de 6a–6c+, 6 de 7a–7c+; theCrag 50 vías"
+   },
+   "fuentes": [
+    "https://www.femecv.com/escalada/penon-de-ifach",
+    "https://www.femecv.com/sites/default/files/2025-10/REGULACI%C3%93N%20Penyon%20de%20Ifach.pdf",
+    "https://www.thecrag.com/es/escalar/spain/penon-de-ifach"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-115",
+    "nombre": "Agujas Rojas",
+    "lat": 38.646774,
+    "lon": -0.644503
+   },
+   "campos": {
+    "nombre": "Penyes Roges / Agujas Rojas",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": "NE",
+    "nv": 41,
+    "gmin": null,
+    "gmax": null,
+    "long_max": 30,
+    "acceso": "Aproximación mínima desde el aparcamiento (FEMECV)",
+    "parking": null,
+    "web": "https://www.femecv.com/escalada/penyes-roges-agujas-rojas",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/6358652436",
+    "origen": null,
+    "regulacion": "Escalada prohibida de marzo a junio por nidificación (FEMECV) — https://www.femecv.com/escalada/penyes-roges-agujas-rojas",
+    "zona": "Onil (Alicante)",
+    "nota": "FEMECV: 2 hasta V+, 17 de 6a–6c+, 20 de 7a–7c+, 1 de 8.º"
+   },
+   "fuentes": [
+    "https://www.femecv.com/escalada/penyes-roges-agujas-rojas"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n7859534338",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 38.61869,
+    "lon": -0.1543
+   },
+   "campos": {
+    "nombre": "Ponoig (Ponotx) y Tozal de Levante",
+    "estilos": "cl",
+    "roca": "caliza",
+    "orient": "S",
+    "nv": 105,
+    "gmin": null,
+    "gmax": null,
+    "long_max": 485,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/ponoig",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/ponoig",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Polop (Alicante)",
+    "nota": "Vías largas; FEMECV: 9 hasta V+, 89 de 6a–6c+, 7 de 7a–7c+, 1 de 8.º; theCrag 84 vías. La fila OSM está a 340 m del punto FEMECV: comprobar que es la misma"
+   },
+   "fuentes": [
+    "https://www.femecv.com/escalada/ponotx-y-tozal-de-levante",
+    "https://www.thecrag.com/es/escalar/spain/ponoig"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": null,
+    "nombre": "Puig Campana",
+    "lat": 38.589034,
+    "lon": -0.205393
+   },
+   "campos": {
+    "nombre": "Puig Campana",
+    "estilos": "cl",
+    "roca": "caliza",
+    "orient": "SO",
+    "nv": 50,
+    "gmin": null,
+    "gmax": null,
+    "long_max": 900,
+    "acceso": "Desde la Font del Molí (Finestrat), con agua (FEMECV)",
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/puig-campana",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/puig-campana",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Finestrat (Alicante)",
+    "nota": "Clásica y artificial de gran pared; FEMECV: 18 hasta V+, 28 de 6a–6c+, 4 de 7a–7c+; theCrag 51 vías"
+   },
+   "fuentes": [
+    "https://www.femecv.com/escalada/puig-campana",
+    "https://www.thecrag.com/es/escalar/spain/puig-campana"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": null,
+    "nombre": "Vallada",
+    "lat": 38.887001,
+    "lon": -0.686776
+   },
+   "campos": {
+    "nombre": "Vallada (Estret de les Aigües)",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": "O",
+    "nv": 83,
+    "gmin": "6a",
+    "gmax": "7c+",
+    "long_max": 60,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.femecv.com/escalada/zona-de-escalada-de-vallada-valencia",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null,
+    "zona": "Vallada (Valencia)",
+    "nota": "FEMECV: 33 de 6a–6c+ y 50 de 7a–7c+; theCrag Vallada: 168 vías"
+   },
+   "fuentes": [
+    "https://www.femecv.com/escalada/zona-de-escalada-de-vallada-valencia"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c318537",
+    "nombre": "Mascarat",
+    "lat": 38.63745,
+    "lon": 0.00531
+   },
+   "campos": {
+    "nombre": "Mascarat",
+    "estilos": "dcl",
+    "roca": "caliza",
+    "orient": null,
+    "nv": 38,
+    "gmin": "4b+",
+    "gmax": "7c",
+    "long_max": 270,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/mascarat-gorge",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/mascarat-gorge",
+    "origen": null,
+    "regulacion": "Microrreserva: solo las vías autorizadas tal como están; se quitará el material del resto — https://www.femecv.com/sites/default/files/2025-10/REGULACI%C3%93N%20mascarat.pdf",
+    "zona": "Altea / Calp (Alicante)",
+    "nota": "theCrag: ~28 deportivas y ~8 clásicas; agujas Inferior y Superior de 230 m y cara SO de 270 m"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/mascarat-gorge",
+    "https://www.femecv.com/sites/default/files/2025-10/REGULACI%C3%93N%20mascarat.pdf"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n3426669061",
+    "nombre": "Vall de Guadar (Echo Valley) - Aran de Bastistot",
+    "lat": 38.62541,
+    "lon": -0.16171
+   },
+   "campos": {
+    "nombre": "Vall de Guadar (Echo Valley)",
+    "estilos": "dc",
+    "roca": "caliza",
+    "orient": null,
+    "nv": 142,
+    "gmin": "3a",
+    "gmax": "8a",
+    "long_max": 60,
+    "acceso": "Todos los sectores a menos de 5 min del coche; se aparca en la carretera frente a cada sector (theCrag)",
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/echo-valley",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/echo-valley",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Castell de Guadalest / Benimantell (Alicante)",
+    "nota": "theCrag: sectores Crag X, El Castellet, Echo One, Echo 1.5, Echo Playa, Aran de Batistot; sol todo el día"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/echo-valley"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n3426668859",
+    "nombre": "Vall Guadar (Echo Valley) - El Castellet",
+    "lat": 38.62694,
+    "lon": -0.1579
+   },
+   "campos": {
+    "nombre": "Vall de Guadar (Echo Valley) — El Castellet",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/echo-valley",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/echo-valley",
+    "origen": null,
+    "regulacion": null,
+    "nota": "42 vías deportivas en el sector (theCrag)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/echo-valley"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n6925704711",
+    "nombre": "Olta Main",
+    "lat": 38.65412,
+    "lon": 0.02267
+   },
+   "campos": {
+    "nombre": "Olta",
+    "estilos": "dc",
+    "roca": "caliza",
+    "orient": null,
+    "nv": 66,
+    "gmin": "2c",
+    "gmax": "7c",
+    "long_max": 70,
+    "acceso": null,
+    "parking": [
+     38.658289,
+     0.0265
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/olta",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/olta",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Calp (Alicante)",
+    "nota": "theCrag: 63 deportivas y 2 clásicas; sectores Bogenwand, Adlerwand, Olta Torre, Vogelwand, Eulenturm, Tai chi, Best of, Pinnacle"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/olta"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w490266840",
+    "nombre": "Reconco, Penyes de Sauro",
+    "lat": 38.61607,
+    "lon": -0.71602
+   },
+   "campos": {
+    "nombre": "Reconco — Penyes de Sauro",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": 57,
+    "gmin": "4a",
+    "gmax": "7b",
+    "long_max": 25,
+    "acceso": null,
+    "parking": [
+     38.610144,
+     -0.71365
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/reconco",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/reconco",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Bocairent / Banyeres (Alicante-Valencia)",
+    "nota": "theCrag: 57 deportivas (Penyes de Sauro 41, Raconet 7, Barranquet 6, Virginieta 3). La fila OSM tenía 7a+ como mín=máx"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/reconco"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w533266259",
+    "nombre": "Reconco, Pared de Torriá",
+    "lat": 38.61661,
+    "lon": -0.71174
+   },
+   "campos": {
+    "nombre": "Reconco — Pared de Torrià",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": [
+     38.610144,
+     -0.71365
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/reconco",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/reconco",
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/reconco"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w359220763",
+    "nombre": "zona d'escalada Son Xanquet",
+    "lat": 39.95166,
+    "lon": 3.18377
+   },
+   "campos": {
+    "nombre": "Son Xanquet",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/mallorca",
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Lista oficial de zonas de uso público restringido del Paratge Natural de la Serra de Tramuntana: Son Xanquet PROHIBIDA todo el año (art. 63.1 PORN). La lista vigente de la CAIB ya no la cita: comprobar antes de ir — https://res.cloudinary.com/montanaregulada/image/upload/v1619366061/Llistat_zones_escalada_prohibides_cat_cast_ang_i_alem_vdlsw0.pdf ; https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/archivopub.do?ctrl=MCRST15886ZI493179&id=493179",
+    "zona": "Pollença (Mallorca)"
+   },
+   "fuentes": [
+    "https://res.cloudinary.com/montanaregulada/image/upload/v1619366061/Llistat_zones_escalada_prohibides_cat_cast_ang_i_alem_vdlsw0.pdf",
+    "https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/archivopub.do?ctrl=MCRST15886ZI493179&id=493179",
+    "https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c347711",
+    "nombre": "Sa Creueta",
+    "lat": 39.93091,
+    "lon": 3.10485
+   },
+   "campos": {
+    "nombre": "Sa Creueta (La Creueta)",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": null,
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Lista oficial de la Serra de Tramuntana: La Creueta (zonas norte y central) PROHIBIDA todo el año (art. 63.1 PORN). La lista vigente de la CAIB no la cita: comprobar — https://res.cloudinary.com/montanaregulada/image/upload/v1619366061/Llistat_zones_escalada_prohibides_cat_cast_ang_i_alem_vdlsw0.pdf ; https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/archivopub.do?ctrl=MCRST15886ZI493179&id=493179",
+    "zona": "Pollença (Mallorca)"
+   },
+   "fuentes": [
+    "https://res.cloudinary.com/montanaregulada/image/upload/v1619366061/Llistat_zones_escalada_prohibides_cat_cast_ang_i_alem_vdlsw0.pdf",
+    "https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/archivopub.do?ctrl=MCRST15886ZI493179&id=493179"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-101",
+    "nombre": "Creveta",
+    "lat": 39.907893,
+    "lon": 3.051796
+   },
+   "campos": {
+    "nombre": "Sa Creueta (La Creueta)",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "http://lazonasucia.wordpress.com/creveta/",
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Ver Sa Creueta: zonas norte y central prohibidas todo el año según la lista oficial anterior; comprobar en la CAIB — https://res.cloudinary.com/montanaregulada/image/upload/v1619366061/Llistat_zones_escalada_prohibides_cat_cast_ang_i_alem_vdlsw0.pdf",
+    "zona": "Pollença (Mallorca)"
+   },
+   "fuentes": [
+    "https://res.cloudinary.com/montanaregulada/image/upload/v1619366061/Llistat_zones_escalada_prohibides_cat_cast_ang_i_alem_vdlsw0.pdf"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c820495",
+    "nombre": "Sa Gubia",
+    "lat": 39.69515,
+    "lon": 2.67311
+   },
+   "campos": {
+    "nombre": "Sa Gubia",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": null,
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Paratge Natural de la Serra de Tramuntana: hace falta autorización (gratuita, anual, sede electrónica CAIB) y hay zonas con limitaciones que cambian — https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/ (comprobar si el sector está dentro del Paratge)",
+    "zona": "Bunyola (Mallorca)"
+   },
+   "fuentes": [
+    "https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-104",
+    "nombre": "Fraguel",
+    "lat": 39.69563,
+    "lon": 2.721348
+   },
+   "campos": {
+    "nombre": "Fraguel",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": null,
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Paratge Natural de la Serra de Tramuntana: hace falta autorización (gratuita, anual, sede electrónica CAIB) y hay zonas con limitaciones que cambian — https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/",
+    "zona": "Bunyola (Mallorca)"
+   },
+   "fuentes": [
+    "https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n1304330366",
+    "nombre": "Valldemossa",
+    "lat": 39.71771,
+    "lon": 2.59907
+   },
+   "campos": {
+    "nombre": "Valldemossa",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": null,
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Paratge Natural de la Serra de Tramuntana: hace falta autorización (gratuita, anual, sede electrónica CAIB) y hay zonas con limitaciones que cambian — https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/",
+    "zona": "Valldemossa (Mallorca)",
+    "nota": "El enlace web actual (rockfax, «databases moved») no sirve al escalador"
+   },
+   "fuentes": [
+    "https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n2688887031",
+    "nombre": "Mur de Caimari",
+    "lat": 39.77715,
+    "lon": 2.89923
+   },
+   "campos": {
+    "nombre": "Caimari — Mur de Caimari",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": null,
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Paratge Natural de la Serra de Tramuntana: hace falta autorización (gratuita, anual, sede electrónica CAIB) y hay zonas con limitaciones que cambian — https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/",
+    "zona": "Selva (Mallorca)"
+   },
+   "fuentes": [
+    "https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/"
+   ],
+   "confianza": "media"
+  }
+ ],
+ "faltan": [
+  {
+   "nombre": "Castell d'Alaró (sectores salvo Castell Alaró Nord y Paret de sa Porta prohibidos feb–jul por nidificación)",
+   "municipio": "Alaró (Mallorca)",
+   "enlace": "https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/archivopub.do?ctrl=MCRST15886ZI493179&id=493179"
+  },
+  {
+   "nombre": "Sa Mola de na Bastida (sector na Bastida y Sa Cova Major restringidos por nidificación)",
+   "municipio": "Alaró (Mallorca)",
+   "enlace": "https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/archivopub.do?ctrl=MCRST15886ZI493179&id=493179"
+  },
+  {
+   "nombre": "Grau des Ruc (todos los sectores restringidos salvo Belladona y Es Salt Nord, nidificación del águila calzada)",
+   "municipio": "Selva (Mallorca)",
+   "enlace": "https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/archivopub.do?ctrl=MCRST15886ZI493179&id=493179"
+  },
+  {
+   "nombre": "Tossals Verds (mitad norte restringida mar–ago según lista anterior)",
+   "municipio": "Lloseta (Mallorca)",
+   "enlace": "https://res.cloudinary.com/montanaregulada/image/upload/v1619366061/Llistat_zones_escalada_prohibides_cat_cast_ang_i_alem_vdlsw0.pdf"
+  },
+  {
+   "nombre": "S'Alcadena (prohibida todo el año según lista anterior)",
+   "municipio": "Alaró (Mallorca)",
+   "enlace": "https://res.cloudinary.com/montanaregulada/image/upload/v1619366061/Llistat_zones_escalada_prohibides_cat_cast_ang_i_alem_vdlsw0.pdf"
+  },
+  {
+   "nombre": "Agulla des Frare, cara NE (prohibida todo el año según lista anterior)",
+   "municipio": "Escorca (Mallorca)",
+   "enlace": "https://res.cloudinary.com/montanaregulada/image/upload/v1619366061/Llistat_zones_escalada_prohibides_cat_cast_ang_i_alem_vdlsw0.pdf"
+  },
+  {
+   "nombre": "Coma Fosca i Morro d'en Pelut (prohibida todo el año según lista anterior)",
+   "municipio": "Escorca (Mallorca)",
+   "enlace": "https://res.cloudinary.com/montanaregulada/image/upload/v1619366061/Llistat_zones_escalada_prohibides_cat_cast_ang_i_alem_vdlsw0.pdf"
+  }
+ ]
+}
