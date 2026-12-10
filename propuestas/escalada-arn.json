@@ -1,6 +1,6 @@
 {
  "zona": "Aragón, Navarra, País Vasco y La Rioja",
- "generado": "2026-12-10 13:08",
+ "generado": "2026-12-10 13:09",
  "nota": "Propuestas del escalador local arn (CanterMaps jueves). Solo datos factuales con palabras propias + enlaces; nada copiado (ni reseñas ni croquis). Campos null = sin dato verificado (no cambiar lo que haya). «origen» = enlace del portal oficial que dio el punto (no usar como enlace principal). Fichero «cc-by-sa/escuelas-camptocamp.json» = filas de Camptocamp que la web ya muestra (ids c…).",
  "items": [
   {
@@ -663,6 +663,3099 @@
     "https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
    ],
    "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav004",
+    "nombre": "Etxauri (2 sectores: El Muriko, Bargazabal)",
+    "lat": 42.79835,
+    "lon": -1.80212
+   },
+   "campos": {
+    "nombre": "Etxauri — El Muriko, Bargazabal",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Etxauri - Aparcamiento P1 (IDENA)",
+    "parking": [
+     42.79651,
+     -1.80843
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/etxauri",
+    "croquis": "https://www.nafarmendi.org/contenido/154/etxauri",
+    "origen": "https://tinyurl.com/27pjnuwf",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): El Muriko: abierto; Bargazabal: abierto. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/etxauri"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/etxauri",
+    "https://www.nafarmendi.org/contenido/154/etxauri",
+    "https://montanaregulada.org/area/etxauri"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav011",
+    "nombre": "Etxauri (2 sectores: Jessica Oeste, Jessica  Sur)",
+    "lat": 42.79814,
+    "lon": -1.82768
+   },
+   "campos": {
+    "nombre": "Etxauri — Jessica Oeste, Jessica  Sur",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Etxauri - Aparcamiento P4 (IDENA)",
+    "parking": [
+     42.79665,
+     -1.82431
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/etxauri",
+    "croquis": "https://www.nafarmendi.org/contenido/154/etxauri",
+    "origen": "https://tinyurl.com/27pjnuwf",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Jessica Oeste: abierto; Jessica  Sur: abierto. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/etxauri"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/etxauri",
+    "https://www.nafarmendi.org/contenido/154/etxauri",
+    "https://montanaregulada.org/area/etxauri"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav013",
+    "nombre": "Etxauri — Txiki",
+    "lat": 42.79887,
+    "lon": -1.79024
+   },
+   "campos": {
+    "nombre": "Etxauri — Txiki",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Etxauri - Aparcamiento P0 (IDENA)",
+    "parking": [
+     42.79749,
+     -1.78827
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/etxauri",
+    "croquis": "https://www.nafarmendi.org/contenido/154/etxauri",
+    "origen": "https://tinyurl.com/27pjnuwf",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Txiki: abierto. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/etxauri"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/etxauri",
+    "https://www.nafarmendi.org/contenido/154/etxauri",
+    "https://montanaregulada.org/area/etxauri"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav015",
+    "nombre": "Etxauri (2 sectores: Las Rayas, Peña Roya)",
+    "lat": 42.79888,
+    "lon": -1.79493
+   },
+   "campos": {
+    "nombre": "Etxauri — Las Rayas, Peña Roya",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Etxauri - Aparcamiento P0 (IDENA)",
+    "parking": [
+     42.79749,
+     -1.78827
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/etxauri",
+    "croquis": "https://www.nafarmendi.org/contenido/154/etxauri",
+    "origen": "https://tinyurl.com/27pjnuwf",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Las Rayas: abierto; Peña Roya: abierto. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/etxauri"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/etxauri",
+    "https://www.nafarmendi.org/contenido/154/etxauri",
+    "https://montanaregulada.org/area/etxauri"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav021",
+    "nombre": "Lapoblación (2 sectores: Matacabras, Libélulas)",
+    "lat": 42.60647,
+    "lon": -2.46171
+   },
+   "campos": {
+    "nombre": "Lapoblación — Matacabras, Libélulas",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Lapoblación - Aparcamiento P1 (IDENA)",
+    "parking": [
+     42.6086,
+     -2.45662
+    ],
+    "web": null,
+    "croquis": null,
+    "origen": "https://tinyurl.com/27ypxlp8",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Matacabras: abierto; Libélulas: abierto. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10)"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav022",
+    "nombre": "Lapoblación — Libro Abierto",
+    "lat": 42.60849,
+    "lon": -2.45905
+   },
+   "campos": {
+    "nombre": "Lapoblación — Libro Abierto",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Lapoblación - Aparcamiento P1 (IDENA)",
+    "parking": [
+     42.6086,
+     -2.45662
+    ],
+    "web": null,
+    "croquis": null,
+    "origen": "https://tinyurl.com/27ypxlp8",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Libro Abierto: abierto. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10)"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav023",
+    "nombre": "Lapoblación — León Dormido",
+    "lat": 42.60797,
+    "lon": -2.4618
+   },
+   "campos": {
+    "nombre": "Lapoblación — León Dormido",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Lapoblación - Aparcamiento P1 (IDENA)",
+    "parking": [
+     42.6086,
+     -2.45662
+    ],
+    "web": null,
+    "croquis": null,
+    "origen": "https://tinyurl.com/27ypxlp8",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): León Dormido: abierto. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10)"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav024",
+    "nombre": "Lapoblación — Monte del Tajo",
+    "lat": 42.6108,
+    "lon": -2.45394
+   },
+   "campos": {
+    "nombre": "Lapoblación — Monte del Tajo",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Lapoblación - Aparcamiento P1 (IDENA)",
+    "parking": [
+     42.6086,
+     -2.45662
+    ],
+    "web": null,
+    "croquis": null,
+    "origen": "https://tinyurl.com/27ypxlp8",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Monte del Tajo: abierto (Sector Monte del Tajo y arista de Lapoblación). El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10)"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav027",
+    "nombre": "Hermana Menor (3 sectores: Plataforma, Cara Norte Orazulo, Las Cuevas)",
+    "lat": 42.92838,
+    "lon": -1.82653
+   },
+   "campos": {
+    "nombre": "Dos Hermanas – Bihaizpe — Plataforma, Cara Norte Orazulo, Las Cuevas",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Hermana Menor - Aparcamiento P2 (IDENA)",
+    "parking": [
+     42.93005,
+     -1.82666
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/don-hermanas",
+    "croquis": "https://www.nafarmendi.org/contenido/153/dos-hermanas---biaizpe-irurtzun",
+    "origen": "https://tinyurl.com/26pa4yva",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Hermana Menor - Plataforma: abierto; Hermana Menor - Cara Norte Orazulo: abierto (Cerrado segundos largos); Hermana Menor - Las Cuevas: abierto (Desde la vía Nº1 (Herri batean sustraiak\" hasta la vía Nº 10). El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/dos-hermanas-bihaizpe"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/don-hermanas",
+    "https://www.nafarmendi.org/contenido/153/dos-hermanas---biaizpe-irurtzun",
+    "https://montanaregulada.org/area/dos-hermanas-bihaizpe"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav029",
+    "nombre": "Hermana Menor — Balcon de los Buitres Allegain",
+    "lat": 42.92539,
+    "lon": -1.81933
+   },
+   "campos": {
+    "nombre": "Dos Hermanas – Bihaizpe — Balcon de los Buitres Allegain",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Hermana Menor - Aparcamiento P1 (IDENA)",
+    "parking": [
+     42.92679,
+     -1.82734
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/don-hermanas",
+    "croquis": "https://www.nafarmendi.org/contenido/153/dos-hermanas---biaizpe-irurtzun",
+    "origen": "https://tinyurl.com/26pa4yva",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Hermana Menor - Balcon de los Buitres Allegain: abierto. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/dos-hermanas-bihaizpe"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/don-hermanas",
+    "https://www.nafarmendi.org/contenido/153/dos-hermanas---biaizpe-irurtzun",
+    "https://montanaregulada.org/area/dos-hermanas-bihaizpe"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav030",
+    "nombre": "Izaba Belozkarre — Belozkarre",
+    "lat": 42.85464,
+    "lon": -0.93188
+   },
+   "campos": {
+    "nombre": "Belozkarre (Izaba) — Belozkarre",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Izaba Belozkarre - Aparcamiento P1 (IDENA)",
+    "parking": [
+     42.85454,
+     -0.93157
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/8006867988",
+    "croquis": null,
+    "origen": "https://tinyurl.com/2beu57os",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): sector sin estado en la capa oficial (consultar). El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10)"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/8006867988"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav031",
+    "nombre": "La Sima (4 sectores: Pared de La Sima Este, Sotokua, La Sima 1…)",
+    "lat": 42.86474,
+    "lon": -1.88043
+   },
+   "campos": {
+    "nombre": "La Sima — Pared de La Sima Este, Sotokua, La Sima 1…",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: La Sima - Aparcamiento P2 (IDENA)",
+    "parking": [
+     42.86384,
+     -1.87689
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/9578500530",
+    "croquis": null,
+    "origen": "https://tinyurl.com/2dzuycqj",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Pared de La Sima Este: abierto; Sotokua: abierto. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10)"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/9578500530"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav032",
+    "nombre": "Hermana Mayor — Hermana Mayor Aixita Sureste",
+    "lat": 42.92873,
+    "lon": -1.83153
+   },
+   "campos": {
+    "nombre": "Dos Hermanas – Bihaizpe — Hermana Mayor Aixita Sureste",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Hermana Mayor - Aparcamiento P3 (IDENA)",
+    "parking": [
+     42.92449,
+     -1.83132
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/don-hermanas",
+    "croquis": "https://www.nafarmendi.org/contenido/153/dos-hermanas---biaizpe-irurtzun",
+    "origen": "https://tinyurl.com/26pa4yva",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Hermana Mayor - Hermana Mayor Aixita Sureste: abierto. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/dos-hermanas-bihaizpe"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/don-hermanas",
+    "https://www.nafarmendi.org/contenido/153/dos-hermanas---biaizpe-irurtzun",
+    "https://montanaregulada.org/area/dos-hermanas-bihaizpe"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav033",
+    "nombre": "Hermana Mayor (2 sectores: Hermana Mayor Cara Sur, Hermana Mayor Cara Este)",
+    "lat": 42.9289,
+    "lon": -1.82919
+   },
+   "campos": {
+    "nombre": "Dos Hermanas – Bihaizpe — Hermana Mayor Cara Sur, Hermana Mayor Cara Este",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Hermana Mayor - Aparcamiento P3 (IDENA)",
+    "parking": [
+     42.92449,
+     -1.83132
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/don-hermanas",
+    "croquis": "https://www.nafarmendi.org/contenido/153/dos-hermanas---biaizpe-irurtzun",
+    "origen": "https://tinyurl.com/26pa4yva",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): sector sin estado en la capa oficial (consultar). El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/dos-hermanas-bihaizpe"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/don-hermanas",
+    "https://www.nafarmendi.org/contenido/153/dos-hermanas---biaizpe-irurtzun",
+    "https://montanaregulada.org/area/dos-hermanas-bihaizpe"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav034",
+    "nombre": "Hermana Mayor (2 sectores: Aguja de Aixita y Milu, Tutokanula)",
+    "lat": 42.92983,
+    "lon": -1.83334
+   },
+   "campos": {
+    "nombre": "Dos Hermanas – Bihaizpe — Aguja de Aixita y Milu, Tutokanula",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Hermana Mayor - Aparcamiento P5 (IDENA)",
+    "parking": [
+     42.93103,
+     -1.83985
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/don-hermanas",
+    "croquis": "https://www.nafarmendi.org/contenido/153/dos-hermanas---biaizpe-irurtzun",
+    "origen": "https://tinyurl.com/26pa4yva",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Hermana Mayor - Aguja de Aixita y Milu: abierto; Hermana Mayor - Tutokanula: abierto. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/dos-hermanas-bihaizpe"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/don-hermanas",
+    "https://www.nafarmendi.org/contenido/153/dos-hermanas---biaizpe-irurtzun",
+    "https://montanaregulada.org/area/dos-hermanas-bihaizpe"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav035",
+    "nombre": "Hermana Mayor — Black Wall",
+    "lat": 42.92984,
+    "lon": -1.83055
+   },
+   "campos": {
+    "nombre": "Dos Hermanas – Bihaizpe — Black Wall",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Hermana Mayor - Aparcamiento P3 (IDENA)",
+    "parking": [
+     42.92449,
+     -1.83132
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/don-hermanas",
+    "croquis": "https://www.nafarmendi.org/contenido/153/dos-hermanas---biaizpe-irurtzun",
+    "origen": "https://tinyurl.com/26pa4yva",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Hermana Mayor - Black Wall: abierto. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/dos-hermanas-bihaizpe"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/don-hermanas",
+    "https://www.nafarmendi.org/contenido/153/dos-hermanas---biaizpe-irurtzun",
+    "https://montanaregulada.org/area/dos-hermanas-bihaizpe"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav036",
+    "nombre": "Hermana Mayor — La Chica de Ayer",
+    "lat": 42.92942,
+    "lon": -1.83475
+   },
+   "campos": {
+    "nombre": "Dos Hermanas – Bihaizpe — La Chica de Ayer",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Hermana Mayor - Aparcamiento P5 (IDENA)",
+    "parking": [
+     42.93103,
+     -1.83985
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/don-hermanas",
+    "croquis": "https://www.nafarmendi.org/contenido/153/dos-hermanas---biaizpe-irurtzun",
+    "origen": "https://tinyurl.com/26pa4yva",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Hermana Mayor - La Chica de Ayer: abierto. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/dos-hermanas-bihaizpe"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/don-hermanas",
+    "https://www.nafarmendi.org/contenido/153/dos-hermanas---biaizpe-irurtzun",
+    "https://montanaregulada.org/area/dos-hermanas-bihaizpe"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav037",
+    "nombre": "Larraun Kaxarna (2 sectores: Joxuntto, Larraungo Zutabea)",
+    "lat": 42.94025,
+    "lon": -1.82744
+   },
+   "campos": {
+    "nombre": "Larraun — Joxuntto, Larraungo Zutabea",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Larraun Kaxarna - Aparcamiento P2 (IDENA)",
+    "parking": [
+     42.93984,
+     -1.82546
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/6479244468",
+    "croquis": null,
+    "origen": "https://tinyurl.com/2aks2f2a",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Larraun Kaxarna - Joxuntto: abierto; Larraun Kaxarna - Larraungo Zutabea: abierto. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/larraun"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/6479244468",
+    "https://montanaregulada.org/area/larraun"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav040",
+    "nombre": "Liskar (2 sectores: Eduardo Navarro, Cantera)",
+    "lat": 42.62331,
+    "lon": -1.27983
+   },
+   "campos": {
+    "nombre": "Liskar — Eduardo Navarro, Cantera",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Liskar - Aparcamiento P1 (IDENA)",
+    "parking": [
+     42.62307,
+     -1.28007
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/5168803632",
+    "croquis": "https://www.nafarmendi.org/contenido/155/liskar-liedena-ledea",
+    "origen": "https://tinyurl.com/2beu57os",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): sector sin estado en la capa oficial (consultar). El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10)"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/5168803632",
+    "https://www.nafarmendi.org/contenido/155/liskar-liedena-ledea"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav041",
+    "nombre": "Liskar (2 sectores: Bolbora Beltza, Meca)",
+    "lat": 42.62598,
+    "lon": -1.272
+   },
+   "campos": {
+    "nombre": "Liskar — Bolbora Beltza, Meca",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Liskar - Aparcamiento P2 (IDENA)",
+    "parking": [
+     42.62436,
+     -1.27078
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/5168803632",
+    "croquis": "https://www.nafarmendi.org/contenido/155/liskar-liedena-ledea",
+    "origen": "https://tinyurl.com/2beu57os",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): sector sin estado en la capa oficial (consultar). El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10)"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/5168803632",
+    "https://www.nafarmendi.org/contenido/155/liskar-liedena-ledea"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav042",
+    "nombre": "Larraun Otsopasaje (3 sectores: Akerburu, Ezkia, Behekoa)",
+    "lat": 42.93857,
+    "lon": -1.8246
+   },
+   "campos": {
+    "nombre": "Larraun — Akerburu, Ezkia, Behekoa",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Larraun Otsopasaje - Aparcamiento P1 (IDENA)",
+    "parking": [
+     42.93841,
+     -1.8264
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/6479244468",
+    "croquis": null,
+    "origen": "https://tinyurl.com/2aks2f2a",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Larraun Otsopasaje - Akerburu: abierto (Todo el cortado); Larraun Otsopasaje - Ezkia: abierto (Todo el cortado); Larraun Otsopasaje - Behekoa: abierto (Todo el cortado). El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/larraun"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/6479244468",
+    "https://montanaregulada.org/area/larraun"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav050",
+    "nombre": "Axkin Arrondo (5 sectores: Turron, Cabra, Belekaka…)",
+    "lat": 43.15038,
+    "lon": -1.67918
+   },
+   "campos": {
+    "nombre": "Axkin Arrondo — Turron, Cabra, Belekaka…",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Axkin Arrondo - Aparcamiento P1 (IDENA)",
+    "parking": [
+     43.14964,
+     -1.69144
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/8119507896",
+    "croquis": "https://www.nafarmendi.org/contenido/152/axkin-arrondo-elgorriaga-sunbilla",
+    "origen": "https://tinyurl.com/252py7pm",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Turrón: abierto; Cabra: abierto; Belekaka: abierto. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/axkin-arrondo"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/8119507896",
+    "https://www.nafarmendi.org/contenido/152/axkin-arrondo-elgorriaga-sunbilla",
+    "https://montanaregulada.org/area/axkin-arrondo"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav051",
+    "nombre": "Axkin Arrondo (2 sectores: Zulutxiki, Ogiazutik)",
+    "lat": 43.1516,
+    "lon": -1.68082
+   },
+   "campos": {
+    "nombre": "Axkin Arrondo — Zulutxiki, Ogiazutik",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Axkin Arrondo - Aparcamiento P1 (IDENA)",
+    "parking": [
+     43.14964,
+     -1.69144
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/8119507896",
+    "croquis": "https://www.nafarmendi.org/contenido/152/axkin-arrondo-elgorriaga-sunbilla",
+    "origen": "https://tinyurl.com/252py7pm",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Zulutxiki: abierto; Ogiazutik: abierto. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/axkin-arrondo"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/8119507896",
+    "https://www.nafarmendi.org/contenido/152/axkin-arrondo-elgorriaga-sunbilla",
+    "https://montanaregulada.org/area/axkin-arrondo"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav052",
+    "nombre": "Axkin Arrondo (2 sectores: Napaleku, Untzaleku)",
+    "lat": 43.14957,
+    "lon": -1.67821
+   },
+   "campos": {
+    "nombre": "Axkin Arrondo — Napaleku, Untzaleku",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Axkin Arrondo - Aparcamiento P1 (IDENA)",
+    "parking": [
+     43.14964,
+     -1.69144
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/8119507896",
+    "croquis": "https://www.nafarmendi.org/contenido/152/axkin-arrondo-elgorriaga-sunbilla",
+    "origen": "https://tinyurl.com/252py7pm",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Napaleku: abierto; Untzaleku: abierto. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/axkin-arrondo"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/8119507896",
+    "https://www.nafarmendi.org/contenido/152/axkin-arrondo-elgorriaga-sunbilla",
+    "https://montanaregulada.org/area/axkin-arrondo"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav053",
+    "nombre": "Unzue (3 sectores: Peña Unzue Cara Suroeste, Lika, (Sin nombre))",
+    "lat": 42.65705,
+    "lon": -1.61531
+   },
+   "campos": {
+    "nombre": "Peña Unzué (Untzueko Haitza) — Peña Unzue Cara Suroeste, Lika, (Sin nombre)",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Unzue - Aparcamiento (IDENA)",
+    "parking": [
+     42.66024,
+     -1.60737
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/8970194979",
+    "croquis": null,
+    "origen": "https://tinyurl.com/299835wl",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Lika: abierto. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/pena-unzue"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/8970194979",
+    "https://montanaregulada.org/area/pena-unzue"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav054",
+    "nombre": "Bidaurre El Buron — El Buron 1, 2, 3 y 4",
+    "lat": 42.79722,
+    "lon": -1.92134
+   },
+   "campos": {
+    "nombre": "El Burón (Bidaurre) — El Buron 1, 2, 3 y 4",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Bidaurre El Buron - Aparcamiento P1 (IDENA)",
+    "parking": [
+     42.79594,
+     -1.9268
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/10173002541",
+    "croquis": null,
+    "origen": "https://tinyurl.com/2y6w2dzf",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): - El Buron 1, 2, 3 y 4: abierto. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10)"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/10173002541"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav055",
+    "nombre": "Sarabe (3 sectores: El Morro Sur, Sarabe, El Morro Oeste)",
+    "lat": 42.91864,
+    "lon": -2.1524
+   },
+   "campos": {
+    "nombre": "Laieneko Haitza / Sarabe — El Morro Sur, Sarabe, El Morro Oeste",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Sarabe - Aparcamiento P1 (IDENA)",
+    "parking": [
+     42.9176,
+     -2.15357
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/6832656999",
+    "croquis": null,
+    "origen": "https://tinyurl.com/29ha52gs",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): El Morro Sur: abierto; Sarabe: abierto; El Morro Oeste: abierto. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/laieneko-haitza"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/6832656999",
+    "https://montanaregulada.org/area/laieneko-haitza"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav056",
+    "nombre": "Sarabe — Irurita",
+    "lat": 42.91681,
+    "lon": -2.14778
+   },
+   "campos": {
+    "nombre": "Laieneko Haitza / Sarabe — Irurita",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Sarabe - Aparcamiento P1 (IDENA)",
+    "parking": [
+     42.9176,
+     -2.15357
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/6832656999",
+    "croquis": null,
+    "origen": "https://tinyurl.com/29ha52gs",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Irurita: abierto. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/laieneko-haitza"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/6832656999",
+    "https://montanaregulada.org/area/laieneko-haitza"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav057",
+    "nombre": "Sarabe (2 sectores: Urrizti Ezkerra, Urrizti Eskuineko)",
+    "lat": 42.92405,
+    "lon": -2.15539
+   },
+   "campos": {
+    "nombre": "Laieneko Haitza / Sarabe — Urrizti Ezkerra, Urrizti Eskuineko",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Sarabe - Aparcamiento P2 (IDENA)",
+    "parking": [
+     42.92289,
+     -2.1547
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/6832656999",
+    "croquis": null,
+    "origen": "https://tinyurl.com/29ha52gs",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Urrizti Ezkerra: abierto; Urrizti Eskuineko: abierto. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/laieneko-haitza"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/6832656999",
+    "https://montanaregulada.org/area/laieneko-haitza"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav058",
+    "nombre": "Sarabe — (Sin nombre)",
+    "lat": 42.92293,
+    "lon": -2.14222
+   },
+   "campos": {
+    "nombre": "Laieneko Haitza / Sarabe — (Sin nombre)",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Sarabe - Aparcamiento P2 (IDENA)",
+    "parking": [
+     42.92289,
+     -2.1547
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/6832656999",
+    "croquis": null,
+    "origen": "https://tinyurl.com/29ha52gs",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): sector sin estado en la capa oficial (consultar). El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/laieneko-haitza"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/6832656999",
+    "https://montanaregulada.org/area/laieneko-haitza"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav059",
+    "nombre": "Sarabe — (Sin nombre)",
+    "lat": 42.9235,
+    "lon": -2.14509
+   },
+   "campos": {
+    "nombre": "Laieneko Haitza / Sarabe — (Sin nombre)",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Sarabe - Aparcamiento P2 (IDENA)",
+    "parking": [
+     42.92289,
+     -2.1547
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/6832656999",
+    "croquis": null,
+    "origen": "https://tinyurl.com/29ha52gs",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): sector sin estado en la capa oficial (consultar). El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/laieneko-haitza"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/6832656999",
+    "https://montanaregulada.org/area/laieneko-haitza"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav060",
+    "nombre": "Aiztondo (3 sectores: Sorginleze, Makurketa, Aiztondo)",
+    "lat": 42.92628,
+    "lon": -1.96132
+   },
+   "campos": {
+    "nombre": "Aiztondo — Sorginleze, Makurketa, Aiztondo",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Aiztondo - Aparcamiento P1 (IDENA)",
+    "parking": [
+     42.92562,
+     -1.96018
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/5313910353",
+    "croquis": "https://www.nafarmendi.org/contenido/157/aiztondo-uharte-arakil",
+    "origen": "https://tinyurl.com/2yhbopkl",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Sorginleze: cerrado permanentemente; Makurketa: cerrado; Aiztondo: abierto. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/aiztondo"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/5313910353",
+    "https://www.nafarmendi.org/contenido/157/aiztondo-uharte-arakil",
+    "https://montanaregulada.org/area/aiztondo"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav061",
+    "nombre": "Aiztondo — Elkeitz",
+    "lat": 42.93116,
+    "lon": -1.95952
+   },
+   "campos": {
+    "nombre": "Aiztondo — Elkeitz",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Aiztondo - Aparcamiento P3 (IDENA)",
+    "parking": [
+     42.93037,
+     -1.95542
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/5313910353",
+    "croquis": "https://www.nafarmendi.org/contenido/157/aiztondo-uharte-arakil",
+    "origen": "https://tinyurl.com/2yhbopkl",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Elkeitz: cerrado permanentemente (Por ordenanza municipal, cerrado permanente). El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/aiztondo"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/5313910353",
+    "https://www.nafarmendi.org/contenido/157/aiztondo-uharte-arakil",
+    "https://montanaregulada.org/area/aiztondo"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav062",
+    "nombre": "Aiztondo (2 sectores: Basoa, Irripe)",
+    "lat": 42.92747,
+    "lon": -1.96361
+   },
+   "campos": {
+    "nombre": "Aiztondo — Basoa, Irripe",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Aiztondo - Aparcamiento P2 (IDENA)",
+    "parking": [
+     42.92578,
+     -1.96395
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/5313910353",
+    "croquis": "https://www.nafarmendi.org/contenido/157/aiztondo-uharte-arakil",
+    "origen": "https://tinyurl.com/2yhbopkl",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Basoa: abierto; Irripe: abierto. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/aiztondo"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/5313910353",
+    "https://www.nafarmendi.org/contenido/157/aiztondo-uharte-arakil",
+    "https://montanaregulada.org/area/aiztondo"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav065",
+    "nombre": "Belagua Larra (2 sectores: Kaki Ez 1, Kaki Ez 2)",
+    "lat": 42.94675,
+    "lon": -0.82672
+   },
+   "campos": {
+    "nombre": "Belagua – Larra — Kaki Ez 1, Kaki Ez 2",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Belagua Larra - Aparcamiento P2 (IDENA)",
+    "parking": [
+     42.94946,
+     -0.82734
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/8006867988",
+    "croquis": null,
+    "origen": "https://tinyurl.com/2beu57os",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): sector sin estado en la capa oficial (consultar). El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10)"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/8006867988"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav066",
+    "nombre": "Belagua Larra — Lakhura Sur",
+    "lat": 42.95189,
+    "lon": -0.83294
+   },
+   "campos": {
+    "nombre": "Belagua – Larra — Lakhura Sur",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Belagua Larra - Aparcamiento P2 (IDENA)",
+    "parking": [
+     42.94946,
+     -0.82734
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/8006867988",
+    "croquis": null,
+    "origen": "https://tinyurl.com/2beu57os",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): sector sin estado en la capa oficial (consultar). El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10)"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/8006867988"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav067",
+    "nombre": "Belagua Larra — Larraclimb",
+    "lat": 42.93702,
+    "lon": -0.73936
+   },
+   "campos": {
+    "nombre": "Belagua – Larra — Larraclimb",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/area/8006867988",
+    "croquis": null,
+    "origen": "https://tinyurl.com/2beu57os",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): sector sin estado en la capa oficial (consultar). El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10)"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/8006867988"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav068",
+    "nombre": "Aranaratxe — Plakas",
+    "lat": 42.78388,
+    "lon": -2.22797
+   },
+   "campos": {
+    "nombre": "Aranaratxe – Eulate — Plakas",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Aranaratxe - Aparcamiento P2 (IDENA)",
+    "parking": [
+     42.77912,
+     -2.22848
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/5149375830",
+    "croquis": null,
+    "origen": "https://tinyurl.com/23gqjpxu",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Plakas: abierto. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/aranaratxe-eulate"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/5149375830",
+    "https://montanaregulada.org/area/aranaratxe-eulate"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav069",
+    "nombre": "Aranaratxe (2 sectores: Azpelaki, June)",
+    "lat": 42.78298,
+    "lon": -2.22124
+   },
+   "campos": {
+    "nombre": "Aranaratxe – Eulate — Azpelaki, June",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Aranaratxe - Aparcamiento P2 (IDENA)",
+    "parking": [
+     42.77912,
+     -2.22848
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/5149375830",
+    "croquis": null,
+    "origen": "https://tinyurl.com/23gqjpxu",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Azpelaki: abierto; June: abierto. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/aranaratxe-eulate"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/5149375830",
+    "https://montanaregulada.org/area/aranaratxe-eulate"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav070",
+    "nombre": "Aranaratxe — San Lorenzo",
+    "lat": 42.78395,
+    "lon": -2.23033
+   },
+   "campos": {
+    "nombre": "Aranaratxe – Eulate — San Lorenzo",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Aranaratxe - Aparcamiento P2 (IDENA)",
+    "parking": [
+     42.77912,
+     -2.22848
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/5149375830",
+    "croquis": null,
+    "origen": "https://tinyurl.com/23gqjpxu",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): San Lorenzo: abierto. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/aranaratxe-eulate"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/5149375830",
+    "https://montanaregulada.org/area/aranaratxe-eulate"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav071",
+    "nombre": "Aranaratxe — Santa Isabel",
+    "lat": 42.78278,
+    "lon": -2.2238
+   },
+   "campos": {
+    "nombre": "Aranaratxe – Eulate — Santa Isabel",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Aranaratxe - Aparcamiento P2 (IDENA)",
+    "parking": [
+     42.77912,
+     -2.22848
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/5149375830",
+    "croquis": null,
+    "origen": "https://tinyurl.com/23gqjpxu",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Santa Isabel: abierto. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/aranaratxe-eulate"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/5149375830",
+    "https://montanaregulada.org/area/aranaratxe-eulate"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav072",
+    "nombre": "Aranaratxe — Pista",
+    "lat": 42.783,
+    "lon": -2.21779
+   },
+   "campos": {
+    "nombre": "Aranaratxe – Eulate — Pista",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Aranaratxe - Aparcamiento P2 (IDENA)",
+    "parking": [
+     42.77912,
+     -2.22848
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/5149375830",
+    "croquis": null,
+    "origen": "https://tinyurl.com/23gqjpxu",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Pista: abierto. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/aranaratxe-eulate"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/5149375830",
+    "https://montanaregulada.org/area/aranaratxe-eulate"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav073",
+    "nombre": "Aranaratxe — Urederra",
+    "lat": 42.78305,
+    "lon": -2.21957
+   },
+   "campos": {
+    "nombre": "Aranaratxe – Eulate — Urederra",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Aranaratxe - Aparcamiento P2 (IDENA)",
+    "parking": [
+     42.77912,
+     -2.22848
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/5149375830",
+    "croquis": null,
+    "origen": "https://tinyurl.com/23gqjpxu",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Urederra: abierto (Sectores Urederra 1 y 2 y La Pista). El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/aranaratxe-eulate"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/5149375830",
+    "https://montanaregulada.org/area/aranaratxe-eulate"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav074",
+    "nombre": "Larraona (2 sectores: Bidador, Parking)",
+    "lat": 42.78721,
+    "lon": -2.26062
+   },
+   "campos": {
+    "nombre": "Peñarroya – Larraona — Bidador, Parking",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Larraona - Aparcamiento P5 (IDENA)",
+    "parking": [
+     42.78722,
+     -2.26119
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/5149375830",
+    "croquis": null,
+    "origen": "https://tinyurl.com/2as2qzjg",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Bidador 1: abierto; Bidador 2: abierto; Parking: abierto. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/penarroya-larraona"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/5149375830",
+    "https://montanaregulada.org/area/penarroya-larraona"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav075",
+    "nombre": "Larraona (2 sectores: Pedriza, Franken)",
+    "lat": 42.78862,
+    "lon": -2.26445
+   },
+   "campos": {
+    "nombre": "Peñarroya – Larraona — Pedriza, Franken",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Larraona - Aparcamiento P5 (IDENA)",
+    "parking": [
+     42.78722,
+     -2.26119
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/5149375830",
+    "croquis": null,
+    "origen": "https://tinyurl.com/2as2qzjg",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Pedriza: abierto; Franken: abierto. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/penarroya-larraona"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/5149375830",
+    "https://montanaregulada.org/area/penarroya-larraona"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav076",
+    "nombre": "Larraona (2 sectores: Gore, Piolin)",
+    "lat": 42.79008,
+    "lon": -2.2685
+   },
+   "campos": {
+    "nombre": "Peñarroya – Larraona — Gore, Piolin",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Larraona - Aparcamiento P5 (IDENA)",
+    "parking": [
+     42.78722,
+     -2.26119
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/5149375830",
+    "croquis": null,
+    "origen": "https://tinyurl.com/2as2qzjg",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Gore: abierto; Piolín: abierto. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/penarroya-larraona"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/5149375830",
+    "https://montanaregulada.org/area/penarroya-larraona"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav077",
+    "nombre": "Larraona — Pikota del Fraile",
+    "lat": 42.78502,
+    "lon": -2.25558
+   },
+   "campos": {
+    "nombre": "Peñarroya – Larraona — Pikota del Fraile",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Larraona - Aparcamiento P4 (IDENA)",
+    "parking": [
+     42.7852,
+     -2.25869
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/5149375830",
+    "croquis": null,
+    "origen": "https://tinyurl.com/2as2qzjg",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Pikota del Fraile: abierto. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/penarroya-larraona"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/5149375830",
+    "https://montanaregulada.org/area/penarroya-larraona"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav078",
+    "nombre": "Larraona (2 sectores: Zaldibeltz, Azken Guda Dantza)",
+    "lat": 42.78628,
+    "lon": -2.25873
+   },
+   "campos": {
+    "nombre": "Peñarroya – Larraona — Zaldibeltz, Azken Guda Dantza",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Larraona - Aparcamiento P4 (IDENA)",
+    "parking": [
+     42.7852,
+     -2.25869
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/5149375830",
+    "croquis": null,
+    "origen": "https://tinyurl.com/2as2qzjg",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Zaldibeltz: abierto; Azken Guda Dantza: abierto. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/penarroya-larraona"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/5149375830",
+    "https://montanaregulada.org/area/penarroya-larraona"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav079",
+    "nombre": "Larraona (2 sectores: Jalin Ameskoazarra, Birras)",
+    "lat": 42.78563,
+    "lon": -2.25736
+   },
+   "campos": {
+    "nombre": "Peñarroya – Larraona — Jalin Ameskoazarra, Birras",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Larraona - Aparcamiento P4 (IDENA)",
+    "parking": [
+     42.7852,
+     -2.25869
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/5149375830",
+    "croquis": null,
+    "origen": "https://tinyurl.com/2as2qzjg",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Jalin Ameskoazarra: abierto; Birras: abierto. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/penarroya-larraona"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/5149375830",
+    "https://montanaregulada.org/area/penarroya-larraona"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav080",
+    "nombre": "Larraona — Novias",
+    "lat": 42.78801,
+    "lon": -2.2623
+   },
+   "campos": {
+    "nombre": "Peñarroya – Larraona — Novias",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Larraona - Aparcamiento P5 (IDENA)",
+    "parking": [
+     42.78722,
+     -2.26119
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/5149375830",
+    "croquis": null,
+    "origen": "https://tinyurl.com/2as2qzjg",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Novias: abierto. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/penarroya-larraona"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/5149375830",
+    "https://montanaregulada.org/area/penarroya-larraona"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav081",
+    "nombre": "Larraona — Peña Roya",
+    "lat": 42.78955,
+    "lon": -2.26704
+   },
+   "campos": {
+    "nombre": "Peñarroya – Larraona — Peña Roya",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Larraona - Aparcamiento P5 (IDENA)",
+    "parking": [
+     42.78722,
+     -2.26119
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/5149375830",
+    "croquis": null,
+    "origen": "https://tinyurl.com/2as2qzjg",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Peña Roya: abierto. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/penarroya-larraona"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/5149375830",
+    "https://montanaregulada.org/area/penarroya-larraona"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav082",
+    "nombre": "Puerto de Urbasa — Bargagorri",
+    "lat": 42.8621,
+    "lon": -2.18232
+   },
+   "campos": {
+    "nombre": "Puerto de Urbasa — Bargagorri",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Puerto de Urbasa - Aparcamiento P1 (IDENA)",
+    "parking": [
+     42.86034,
+     -2.18186
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/10214744589",
+    "croquis": null,
+    "origen": "https://tinyurl.com/2beu57os",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Bargagorria - Berria: abierto; Bargagorria - Akerzulo: abierto (Sector Akerzulo 1); Bargagorria - Txiki Park: abierto; Bargagorria - Lepia Erreka: abierto. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10)"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/10214744589"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav083",
+    "nombre": "Puerto de Urbasa — Portugain El Boquete",
+    "lat": 42.86021,
+    "lon": -2.18151
+   },
+   "campos": {
+    "nombre": "Puerto de Urbasa — Portugain El Boquete",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Puerto de Urbasa - Aparcamiento P1 (IDENA)",
+    "parking": [
+     42.86034,
+     -2.18186
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/10214744589",
+    "croquis": null,
+    "origen": "https://tinyurl.com/2beu57os",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): sector sin estado en la capa oficial (consultar). El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10)"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/10214744589"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav084",
+    "nombre": "Sierra Costalera — Roblesaltos",
+    "lat": 42.6427,
+    "lon": -2.27874
+   },
+   "campos": {
+    "nombre": "Sierra Costalera — Roblesaltos",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Sierra Costalera - Aparcamiento Px (IDENA)",
+    "parking": [
+     42.63941,
+     -2.28023
+    ],
+    "web": null,
+    "croquis": null,
+    "origen": "https://tinyurl.com/2beu57os",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): sector sin estado en la capa oficial (consultar). El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10)"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav085",
+    "nombre": "Sierra Costalera — Costalera",
+    "lat": 42.64903,
+    "lon": -2.29314
+   },
+   "campos": {
+    "nombre": "Sierra Costalera — Costalera",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Sierra Costalera - Aparcamiento Px (IDENA)",
+    "parking": [
+     42.63941,
+     -2.28023
+    ],
+    "web": null,
+    "croquis": null,
+    "origen": "https://tinyurl.com/2beu57os",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): sector sin estado en la capa oficial (consultar). El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10)"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav086",
+    "nombre": "Aiako Harria Kopako Harri (5 sectores: Eguzkilore Sureste, Brisakale Sureste, Endara…)",
+    "lat": 43.27725,
+    "lon": -1.76332
+   },
+   "campos": {
+    "nombre": "Peñas de Aia – Kopako Harri — Eguzkilore Sureste, Brisakale Sureste, Endara…",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Aiako Harria Kopako Harri - Aparcamiento P2 (IDENA)",
+    "parking": [
+     43.27479,
+     -1.76844
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/10224664545",
+    "croquis": "https://www.nafarmendi.org/contenido/158/kopako-harri-lesaka",
+    "origen": "https://tinyurl.com/2238wzny",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Eguzkilore Sureste: abierto; Brisakale Sureste: abierto; Endara: abierto. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/kopako-harri"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/10224664545",
+    "https://www.nafarmendi.org/contenido/158/kopako-harri-lesaka",
+    "https://montanaregulada.org/area/kopako-harri"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav087",
+    "nombre": "Eulate (3 sectores: El Bosquecillo, El Bosque, Azpilduia)",
+    "lat": 42.78208,
+    "lon": -2.21487
+   },
+   "campos": {
+    "nombre": "Aranaratxe – Eulate — El Bosquecillo, El Bosque, Azpilduia",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/area/5149375830",
+    "croquis": null,
+    "origen": "https://tinyurl.com/22mqv78n",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): El Bosquecillo 2: abierto; El Bosquecillo 1: abierto; El Bosque: abierto; Azpilduia: abierto. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/aranaratxe-eulate"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/5149375830",
+    "https://montanaregulada.org/area/aranaratxe-eulate"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav088",
+    "nombre": "Eulate — Koparazio",
+    "lat": 42.77798,
+    "lon": -2.19324
+   },
+   "campos": {
+    "nombre": "Aranaratxe – Eulate — Koparazio",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/area/5149375830",
+    "croquis": null,
+    "origen": "https://tinyurl.com/22mqv78n",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): sector sin estado en la capa oficial (consultar). El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/aranaratxe-eulate"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/5149375830",
+    "https://montanaregulada.org/area/aranaratxe-eulate"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav092",
+    "nombre": "Genbe La Peña Lezaia — La Peña Lezaia",
+    "lat": 42.80233,
+    "lon": -1.90439
+   },
+   "campos": {
+    "nombre": "Lezaia (Genbe) — La Peña Lezaia",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Genbe La Peña Lezaia - Aparcamiento P3 (IDENA)",
+    "parking": [
+     42.79909,
+     -1.90426
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/10173089205",
+    "croquis": null,
+    "origen": "https://tinyurl.com/2623dp42",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): La Peña Lezaia: abierto. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/lezaia-la-pena"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/10173089205",
+    "https://montanaregulada.org/area/lezaia-la-pena"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav093",
+    "nombre": "Meano — El Conglomerado",
+    "lat": 42.61284,
+    "lon": -2.48884
+   },
+   "campos": {
+    "nombre": "Meano — El Conglomerado",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Meano - Aparcamiento P6 (IDENA)",
+    "parking": [
+     42.61144,
+     -2.48945
+    ],
+    "web": null,
+    "croquis": null,
+    "origen": "https://tinyurl.com/22qeducm",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): El Conglomerado: abierto. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10)"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav094",
+    "nombre": "Meano — Kalandrakas",
+    "lat": 42.61514,
+    "lon": -2.49552
+   },
+   "campos": {
+    "nombre": "Meano — Kalandrakas",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Meano - Aparcamiento P6 (IDENA)",
+    "parking": [
+     42.61144,
+     -2.48945
+    ],
+    "web": null,
+    "croquis": null,
+    "origen": "https://tinyurl.com/22qeducm",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Kalandrakas: abierto. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10)"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav096",
+    "nombre": "Monolito de Leire La Chimenea (2 sectores: Aguja Pepe Aramburu, Monolito de Leire  La Chimenea)",
+    "lat": 42.64191,
+    "lon": -1.17457
+   },
+   "campos": {
+    "nombre": "Monolito de Leire — Aguja Pepe Aramburu, Monolito de Leire  La Chimenea",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Monolito de Leire La Chimenea - Aparcamiento P1 (IDENA)",
+    "parking": [
+     42.63626,
+     -1.17074
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/10214931270",
+    "croquis": null,
+    "origen": "https://tinyurl.com/2aaklb3c",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): sector sin estado en la capa oficial (consultar). El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/monolito-de-leyre-leire"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/10214931270",
+    "https://montanaregulada.org/area/monolito-de-leyre-leire"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav097",
+    "nombre": "Monolito de Leire La Chimenea — Peña Mayor",
+    "lat": 42.6424,
+    "lon": -1.18105
+   },
+   "campos": {
+    "nombre": "Monolito de Leire — Peña Mayor",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Monolito de Leire La Chimenea - Aparcamiento P1 (IDENA)",
+    "parking": [
+     42.63626,
+     -1.17074
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/10214931270",
+    "croquis": null,
+    "origen": "https://tinyurl.com/2aaklb3c",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Peña Mayor: cerrado. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/monolito-de-leyre-leire"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/10214931270",
+    "https://montanaregulada.org/area/monolito-de-leyre-leire"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav098",
+    "nombre": "Sierra de Lokiz — El Fronton",
+    "lat": 42.70984,
+    "lon": -2.12923
+   },
+   "campos": {
+    "nombre": "Lokiz — El Fronton",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Sierra de Lokiz - Aparcamiento P1 (IDENA)",
+    "parking": [
+     42.6998,
+     -2.13517
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/10215458667",
+    "croquis": null,
+    "origen": "https://tinyurl.com/2bgqwncv",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): El Frontón: vías equipadas sin autorización. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10)"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/10215458667"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav099",
+    "nombre": "Sierra de Lokiz (2 sectores: Zartzaleta 1 y 2, El Cuchillo)",
+    "lat": 42.71252,
+    "lon": -2.12583
+   },
+   "campos": {
+    "nombre": "Lokiz — Zartzaleta 1 y 2, El Cuchillo",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Sierra de Lokiz - Aparcamiento P1 (IDENA)",
+    "parking": [
+     42.6998,
+     -2.13517
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/10215458667",
+    "croquis": null,
+    "origen": "https://tinyurl.com/2bgqwncv",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Zartzaleta 1 y 2: vías equipadas sin autorización; El Cuchillo: vías equipadas sin autorización. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10)"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/10215458667"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav100",
+    "nombre": "Sierra de Lokiz — Peña Roya 1 y 2",
+    "lat": 42.71077,
+    "lon": -2.12799
+   },
+   "campos": {
+    "nombre": "Lokiz — Peña Roya 1 y 2",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Sierra de Lokiz - Aparcamiento P1 (IDENA)",
+    "parking": [
+     42.6998,
+     -2.13517
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/10215458667",
+    "croquis": null,
+    "origen": "https://tinyurl.com/2bgqwncv",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Peña Roya 1 y 2: vías equipadas sin autorización. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10)"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/10215458667"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav101",
+    "nombre": "Sierra de Lokiz — Las Troskas",
+    "lat": 42.71332,
+    "lon": -2.12525
+   },
+   "campos": {
+    "nombre": "Lokiz — Las Troskas",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Sierra de Lokiz - Aparcamiento P1 (IDENA)",
+    "parking": [
+     42.6998,
+     -2.13517
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/10215458667",
+    "croquis": null,
+    "origen": "https://tinyurl.com/2bgqwncv",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Las Troskas: vías equipadas sin autorización. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10)"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/10215458667"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav102",
+    "nombre": "Larraun Goldaratz Txiki — Goldaratz Txiki",
+    "lat": 42.94317,
+    "lon": -1.83092
+   },
+   "campos": {
+    "nombre": "Larraun — Goldaratz Txiki",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Larraun Goldaratz Txiki - Aparcamiento P3 (IDENA)",
+    "parking": [
+     42.944,
+     -1.82779
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/6479244468",
+    "croquis": null,
+    "origen": "https://tinyurl.com/2aks2f2a",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Goldaratz Txiki: abierto. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/larraun"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/6479244468",
+    "https://montanaregulada.org/area/larraun"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav103",
+    "nombre": "Bidankoze (2 sectores: La Pitxorronga, Harrartea de Belasko)",
+    "lat": 42.79992,
+    "lon": -1.01467
+   },
+   "campos": {
+    "nombre": "Bidankoze (Vidángoz) — La Pitxorronga, Harrartea de Belasko",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Bidankoze - Aparcamiento P1 (IDENA)",
+    "parking": [
+     42.79979,
+     -1.01507
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/8617938837",
+    "croquis": null,
+    "origen": "https://tinyurl.com/2co79zqn",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): La Pitxorronga: abierto; Harrartea de Belasko 2: abierto; Harrartea de Belasko 3: cerrado; Harrartea de Belasko 4: cerrado; Harrartea de Belasko 5: cerrado; Harrartea de Belasko 6: cerrado; Harrartea de Belasko 1: abierto. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/harrarte-belasko"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/8617938837",
+    "https://montanaregulada.org/area/harrarte-belasko"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav104",
+    "nombre": "Bidankoze — Harratea de Belasko",
+    "lat": 42.79877,
+    "lon": -1.01315
+   },
+   "campos": {
+    "nombre": "Bidankoze (Vidángoz) — Harratea de Belasko",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Bidankoze - Aparcamiento P1 (IDENA)",
+    "parking": [
+     42.79979,
+     -1.01507
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/8617938837",
+    "croquis": null,
+    "origen": "https://tinyurl.com/2co79zqn",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Harratea de Belasko 7: cerrado. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/harrarte-belasko"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/8617938837",
+    "https://montanaregulada.org/area/harrarte-belasko"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav105",
+    "nombre": "Bidankoze — Cueva de Azanzorea",
+    "lat": 42.78204,
+    "lon": -1.00416
+   },
+   "campos": {
+    "nombre": "Bidankoze (Vidángoz) — Cueva de Azanzorea",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Bidankoze - Aparcamiento P2 (IDENA)",
+    "parking": [
+     42.77625,
+     -1.00917
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/8617938837",
+    "croquis": null,
+    "origen": "https://tinyurl.com/2co79zqn",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Cueva de Azanzorea: cerrado. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/harrarte-belasko"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/8617938837",
+    "https://montanaregulada.org/area/harrarte-belasko"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav106",
+    "nombre": "Peña de La Torre El Cuerno y El Lomo (2 sectores: El Lomo, Peña de la Torre. El Cuerno)",
+    "lat": 42.70128,
+    "lon": -1.91924
+   },
+   "campos": {
+    "nombre": "Peña de la Torre — El Lomo, Peña de la Torre. El Cuerno",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Peña de La Torre El Cuerno y El Lomo - Aparcamiento P2 (IDENA)",
+    "parking": [
+     42.70033,
+     -1.92167
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/10224999390",
+    "croquis": null,
+    "origen": "https://tinyurl.com/2xlk2dt2",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): El Lomo: vías equipadas sin autorización; Peña de la Torre. El Cuerno: vías equipadas sin autorización. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10)"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/10224999390"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav107",
+    "nombre": "Peña de La Torre El Cuerno y El Lomo — San Quiriaco Suroeste",
+    "lat": 42.70387,
+    "lon": -1.92329
+   },
+   "campos": {
+    "nombre": "Peña de la Torre — San Quiriaco Suroeste",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Peña de La Torre El Cuerno y El Lomo - Aparcamiento P3 (IDENA)",
+    "parking": [
+     42.70386,
+     -1.92347
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/10224999390",
+    "croquis": null,
+    "origen": "https://tinyurl.com/2xlk2dt2",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): sector sin estado en la capa oficial (consultar). El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10)"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/10224999390"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav109",
+    "nombre": "Peñaguda Aiztondeta — Aiztondeta",
+    "lat": 42.67845,
+    "lon": -2.0273
+   },
+   "campos": {
+    "nombre": "Peñaguda – Aiztondeta — Aiztondeta",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Peñaguda Aiztondeta - Aparcamiento P1 (IDENA)",
+    "parking": [
+     42.67836,
+     -2.02871
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/10215419823",
+    "croquis": "https://www.nafarmendi.org/contenido/187/penaguda-estella-lizarra",
+    "origen": "https://tinyurl.com/2beu57os",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): sector sin estado en la capa oficial (consultar). El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10)"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/10215419823",
+    "https://www.nafarmendi.org/contenido/187/penaguda-estella-lizarra"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav110",
+    "nombre": "Ihabar Urbedez — Urbedez",
+    "lat": 42.93388,
+    "lon": -1.91643
+   },
+   "campos": {
+    "nombre": "Ihabar — Urbedez",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Ihabar Urbedez - Aparcamiento P1 (IDENA)",
+    "parking": [
+     42.92698,
+     -1.91919
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/10214541063",
+    "croquis": null,
+    "origen": "https://tinyurl.com/2bhyd2gr",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): sector sin estado en la capa oficial (consultar). El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10)"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/10214541063"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav111",
+    "nombre": "Madalenaitz",
+    "lat": 42.93556,
+    "lon": -1.93019
+   },
+   "campos": {
+    "nombre": "Madalenaitz",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Madalenaitz - Aparcamiento P1 (IDENA)",
+    "parking": [
+     42.93293,
+     -1.94016
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/10214570076",
+    "croquis": "https://www.nafarmendi.org/contenido/182/madalenaitz-iraneta",
+    "origen": "https://tinyurl.com/2blozrtl",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): sector sin estado en la capa oficial (consultar). El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/madalenaitz-iraneta"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/10214570076",
+    "https://www.nafarmendi.org/contenido/182/madalenaitz-iraneta",
+    "https://montanaregulada.org/area/madalenaitz-iraneta"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav112",
+    "nombre": "Igal Mantxola y Miraldea — Miraldea La Cueva",
+    "lat": 42.81187,
+    "lon": -1.07682
+   },
+   "campos": {
+    "nombre": "Igari / Igal – Mantxola y Miraldea — Miraldea La Cueva",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Igal Mantxola y Miraldea - Aparcamiento P1 (IDENA)",
+    "parking": [
+     42.81192,
+     -1.07646
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/10214843700",
+    "croquis": null,
+    "origen": "https://tinyurl.com/23yke6pz",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): sector sin estado en la capa oficial (consultar). El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/mantxola"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/10214843700",
+    "https://montanaregulada.org/area/mantxola"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav113",
+    "nombre": "Igal Mantxola y Miraldea — Mantxola",
+    "lat": 42.81796,
+    "lon": -1.06623
+   },
+   "campos": {
+    "nombre": "Igari / Igal – Mantxola y Miraldea — Mantxola",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Igal Mantxola y Miraldea - Aparcamiento P3 (IDENA)",
+    "parking": [
+     42.81818,
+     -1.06471
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/10214843700",
+    "croquis": null,
+    "origen": "https://tinyurl.com/23yke6pz",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Mantxola 1: abierto. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/mantxola"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/10214843700",
+    "https://montanaregulada.org/area/mantxola"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav114",
+    "nombre": "Napal — Peña de Abajo",
+    "lat": 42.70939,
+    "lon": -1.20993
+   },
+   "campos": {
+    "nombre": "Napari (Napal) — Peña de Abajo",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Napal - Aparcamiento (IDENA)",
+    "parking": [
+     42.70536,
+     -1.21143
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/8453701704",
+    "croquis": null,
+    "origen": "https://tinyurl.com/279dbczh",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Peña de Abajo: abierto (Vías desde la nº 10 (España huele mal) hasta la 16 (El sentido de la sinrazón)). El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/napari-napal"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/8453701704",
+    "https://montanaregulada.org/area/napari-napal"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav115",
+    "nombre": "Putremalkor",
+    "lat": 42.94324,
+    "lon": -1.83302
+   },
+   "campos": {
+    "nombre": "Putremalkor (Larraun)",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Putremalkor - Aparcamiento P4 (IDENA)",
+    "parking": [
+     42.9437,
+     -1.83527
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/6479244468",
+    "croquis": null,
+    "origen": "https://tinyurl.com/2an24ax6",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): sector sin estado en la capa oficial (consultar). El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · Resumen: https://montanaregulada.org/area/larraun"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/6479244468",
+    "https://montanaregulada.org/area/larraun"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav116",
+    "nombre": "Salinas de Oro Txingillaz — Txingillaz",
+    "lat": 42.76258,
+    "lon": -1.87896
+   },
+   "campos": {
+    "nombre": "Salinas de Oro – Jaitz — Txingillaz",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Salinas de Oro Txingillaz - Aparcamiento P1 (IDENA)",
+    "parking": [
+     42.76518,
+     -1.87761
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/10214778726",
+    "croquis": null,
+    "origen": "https://tinyurl.com/29e3g9co",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Txingillaz: vías equipadas sin autorización (Equipadas sin autorización). El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10)"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/10214778726"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "nav117",
+    "nombre": "Ihabar Buruaundi — Buruaundi",
+    "lat": 42.93393,
+    "lon": -1.91139
+   },
+   "campos": {
+    "nombre": "Ihabar — Buruaundi",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "Aparcamiento oficial: Ihabar Buruaundi - Aparcamiento P1 (IDENA)",
+    "parking": [
+     42.92698,
+     -1.91919
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/area/10214541063",
+    "croquis": null,
+    "origen": "https://tinyurl.com/2bhyd2gr",
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Buruaundi: vías equipadas sin autorización (Tabla 3_cortado actualmente cerrado_vías equipadas sin autorización). El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10)"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://www.thecrag.com/es/escalar/spain/area/10214541063"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n10887870439",
+    "nombre": "Etxauri",
+    "lat": 42.79866,
+    "lon": -1.81515
+   },
+   "campos": {
+    "nombre": "Etxauri",
+    "estilos": "d",
+    "roca": "limestone",
+    "orient": "S",
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/etxauri",
+    "croquis": "https://www.nafarmendi.org/contenido/154/etxauri",
+    "origen": null,
+    "regulacion": "Sectores regulados por el Gobierno de Navarra (regulación dinámica de roquedos; ver estado por sector antes de ir): https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · https://montanaregulada.org/area/etxauri"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/etxauri",
+    "https://www.nafarmendi.org/contenido/154/etxauri",
+    "https://www.camptocamp.org/waypoints/130755"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w779241555",
+    "nombre": "Peñartea",
+    "lat": 42.66391,
+    "lon": -1.64589
+   },
+   "campos": {
+    "nombre": "Peñartea / Aitzertea",
+    "estilos": "d",
+    "roca": "limestone",
+    "orient": null,
+    "nv": 249,
+    "gmin": "3c",
+    "gmax": "8a+",
+    "long_max": 55,
+    "acceso": "Pista de la cantera (salida de la rotonda «Plantas hormigón y aglomerados» y primer desvío a la izquierda); pista en mal estado.",
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/penartea-carrascal",
+    "croquis": "https://www.nafarmendi.org/contenido/156/penartea",
+    "origen": null,
+    "regulacion": "Permitida según Montaña Regulada: https://montanaregulada.org/area/penartea"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/penartea-carrascal",
+    "https://www.nafarmendi.org/contenido/156/penartea"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1270830206",
+    "nombre": "San Fausto",
+    "lat": 42.70678,
+    "lon": -2.05939
+   },
+   "campos": {
+    "nombre": "San Fausto – Peñas de Larrión",
+    "estilos": "d",
+    "roca": "limestone",
+    "orient": "W",
+    "nv": 325,
+    "gmin": "4a",
+    "gmax": "8a",
+    "long_max": null,
+    "acceso": "10–20 min. Prohibido aparcar en el casco de Eraul y en Amillano.",
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/san-fausto",
+    "croquis": "https://www.nafarmendi.org/contenido/184/san-fausto",
+    "origen": null,
+    "regulacion": "Gobierno de Navarra: Mirador de Lazkua (parte superior) y Luna Norte cerrados permanentemente por ordenanza municipal; Berria, Akerzulo y otros sectores suelen cerrarse por nidificación de alimoche (marzo–octubre). Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · https://montanaregulada.org/area/san-fausto"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/san-fausto",
+    "https://www.nafarmendi.org/contenido/184/san-fausto",
+    "https://montanaregulada.org/area/san-fausto"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1270830205",
+    "nombre": "San Fausto",
+    "lat": 42.71191,
+    "lon": -2.06216
+   },
+   "campos": {
+    "nombre": "San Fausto – Peñas de Larrión",
+    "estilos": "d",
+    "roca": "limestone",
+    "orient": "W",
+    "nv": 325,
+    "gmin": "4a",
+    "gmax": "8a",
+    "long_max": null,
+    "acceso": "10–20 min. Prohibido aparcar en el casco de Eraul y en Amillano.",
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/san-fausto",
+    "croquis": "https://www.nafarmendi.org/contenido/184/san-fausto",
+    "origen": null,
+    "regulacion": "Gobierno de Navarra: Mirador de Lazkua (parte superior) y Luna Norte cerrados permanentemente por ordenanza municipal; Berria, Akerzulo y otros sectores suelen cerrarse por nidificación de alimoche (marzo–octubre). Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · https://montanaregulada.org/area/san-fausto"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/san-fausto",
+    "https://montanaregulada.org/area/san-fausto"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c1343709",
+    "nombre": "Aitzondo",
+    "lat": 42.92763,
+    "lon": -1.96169
+   },
+   "campos": {
+    "nombre": "Aiztondo (Uharte Arakil)",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/area/5313910353",
+    "croquis": "https://www.nafarmendi.org/contenido/157/aiztondo-uharte-arakil",
+    "origen": null,
+    "regulacion": "Gobierno de Navarra: sectores Sorginleze y Elkeitz cerrados permanentemente (Elkeitz por ordenanza municipal); Makurketa cerrado; Aiztondo, Basoa e Irripe abiertos (estado dinámico). Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/area/5313910353",
+    "https://www.nafarmendi.org/contenido/157/aiztondo-uharte-arakil"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c102628",
+    "nombre": "Errekagaitzeta / Nagore / Itoiz",
+    "lat": 42.84543,
+    "lon": -1.36897
+   },
+   "campos": {
+    "nombre": "Errekagaitzeta – Nagore (Itoiz)",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/area/10173142302",
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Gobierno de Navarra: sector Errekagaitzeta cerrado permanentemente por acuerdo del Concejo de Nagore (14-6-2023). Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10) · https://montanaregulada.org/area/errekagaitzeta"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs",
+    "https://montanaregulada.org/area/errekagaitzeta"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c286484",
+    "nombre": "Kopakoarri",
+    "lat": 43.27395,
+    "lon": -1.75889
+   },
+   "campos": {
+    "nombre": "Peñas de Aia – Kopako Harri (Lesaka)",
+    "estilos": null,
+    "roca": "granite",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/area/10224664545",
+    "croquis": "https://www.nafarmendi.org/contenido/158/kopako-harri-lesaka",
+    "origen": null,
+    "regulacion": "Gobierno de Navarra: sector Tartalo con tramo cerrado (de «Sarrera zuzena» a «Miguel el Kaxero» y segundos largos); resto abierto (estado dinámico). Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/area/10224664545",
+    "https://www.nafarmendi.org/contenido/158/kopako-harri-lesaka"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n7276123169",
+    "nombre": "Elefante handia",
+    "lat": 42.66491,
+    "lon": -1.64669
+   },
+   "campos": {
+    "nombre": null,
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": null,
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Gobierno de Navarra, sector «Elefante grande»: abierto pero con vías cerradas (vía normal y otras dos). Comprobar a qué roquedo pertenece este punto. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10)"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n7276123168",
+    "nombre": "Elefante txikia",
+    "lat": 42.66507,
+    "lon": -1.64725
+   },
+   "campos": {
+    "nombre": null,
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": null,
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Gobierno de Navarra, sector «Elefante grande»: abierto pero con vías cerradas (vía normal y otras dos). Comprobar a qué roquedo pertenece este punto. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10)"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n7276123170",
+    "nombre": "Muskerra",
+    "lat": 42.66451,
+    "lon": -1.64591
+   },
+   "campos": {
+    "nombre": null,
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": null,
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Gobierno de Navarra, sector «Elefante grande»: abierto pero con vías cerradas (vía normal y otras dos). Comprobar a qué roquedo pertenece este punto. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10)"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n7276123171",
+    "nombre": "Sugandilla",
+    "lat": 42.66433,
+    "lon": -1.64564
+   },
+   "campos": {
+    "nombre": null,
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": null,
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Gobierno de Navarra, sector «Elefante grande»: abierto pero con vías cerradas (vía normal y otras dos). Comprobar a qué roquedo pertenece este punto. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10)"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs"
+   ],
+   "confianza": "baja"
   }
  ],
  "faltan": []
