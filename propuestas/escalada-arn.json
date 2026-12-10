@@ -1,6 +1,6 @@
 {
  "zona": "Aragón, Navarra, País Vasco y La Rioja",
- "generado": "2026-12-10 13:16",
+ "generado": "2026-12-10 13:24",
  "nota": "Propuestas del escalador local arn (CanterMaps jueves). Solo datos factuales con palabras propias + enlaces; nada copiado (ni reseñas ni croquis). Campos null = sin dato verificado (no cambiar lo que haya). «origen» = enlace del portal oficial que dio el punto (no usar como enlace principal). Fichero «cc-by-sa/escuelas-camptocamp.json» = filas de Camptocamp que la web ya muestra (ids c…). Croquis «…/topos» de theCrag = página de croquis de la comunidad (gratis; puede tener pocos); los PDF de bizkaia.eus, GMF (Dropbox) y nafarmendi.org son croquis oficiales de Diputación o federación. Regulaciones: leer la fuente citada; las de Navarra son dinámicas (estado leído el 2026-12-10).",
  "items": [
   {
@@ -13,6 +13,7 @@
    },
    "campos": {
     "nombre": "Peñas de Santa Marina (Urduliz)",
+    "web_escaladores": null,
     "estilos": "d",
     "roca": "sandstone",
     "orient": null,
@@ -44,6 +45,7 @@
    },
    "campos": {
     "nombre": "Urduliz — Pared principal",
+    "web_escaladores": null,
     "estilos": "d",
     "roca": "sandstone",
     "orient": null,
@@ -74,6 +76,7 @@
    },
    "campos": {
     "nombre": "Urduliz — Moruatxa Sur",
+    "web_escaladores": null,
     "estilos": "d",
     "roca": "sandstone",
     "orient": null,
@@ -104,6 +107,7 @@
    },
    "campos": {
     "nombre": "Urduliz — Moruatxa Norte",
+    "web_escaladores": null,
     "estilos": "d",
     "roca": "sandstone",
     "orient": null,
@@ -134,6 +138,7 @@
    },
    "campos": {
     "nombre": "Urduliz — Ikurriña Sur",
+    "web_escaladores": null,
     "estilos": "d",
     "roca": "sandstone",
     "orient": null,
@@ -164,6 +169,7 @@
    },
    "campos": {
     "nombre": "Urduliz — Hípica",
+    "web_escaladores": null,
     "estilos": "d",
     "roca": "sandstone",
     "orient": null,
@@ -194,6 +200,7 @@
    },
    "campos": {
     "nombre": "Urduliz — Pino",
+    "web_escaladores": null,
     "estilos": "d",
     "roca": "sandstone",
     "orient": null,
@@ -224,6 +231,7 @@
    },
    "campos": {
     "nombre": "Urduliz — Ermita",
+    "web_escaladores": null,
     "estilos": "d",
     "roca": "sandstone",
     "orient": null,
@@ -254,6 +262,7 @@
    },
    "campos": {
     "nombre": "Urduliz — Arista",
+    "web_escaladores": null,
     "estilos": "d",
     "roca": "sandstone",
     "orient": null,
@@ -284,6 +293,7 @@
    },
    "campos": {
     "nombre": "Urduliz — Escaleras",
+    "web_escaladores": null,
     "estilos": "d",
     "roca": "sandstone",
     "orient": null,
@@ -314,6 +324,7 @@
    },
    "campos": {
     "nombre": "La Arboleda (Trapagaran)",
+    "web_escaladores": null,
     "estilos": "d",
     "roca": null,
     "orient": null,
@@ -344,6 +355,7 @@
    },
    "campos": {
     "nombre": "La Arboleda — Pared principal",
+    "web_escaladores": null,
     "estilos": "d",
     "roca": null,
     "orient": null,
@@ -374,6 +386,7 @@
    },
    "campos": {
     "nombre": "La Arboleda — Alicia",
+    "web_escaladores": null,
     "estilos": "d",
     "roca": null,
     "orient": null,
@@ -404,6 +417,7 @@
    },
    "campos": {
     "nombre": "La Arboleda — Placas de atrás",
+    "web_escaladores": null,
     "estilos": "d",
     "roca": null,
     "orient": null,
@@ -434,6 +448,7 @@
    },
    "campos": {
     "nombre": "La Arboleda — Mapache",
+    "web_escaladores": null,
     "estilos": "d",
     "roca": null,
     "orient": null,
@@ -464,6 +479,7 @@
    },
    "campos": {
     "nombre": "La Arboleda — Monolito",
+    "web_escaladores": null,
     "estilos": "d",
     "roca": null,
     "orient": null,
@@ -494,6 +510,7 @@
    },
    "campos": {
     "nombre": "Galdames — La Escarpada",
+    "web_escaladores": null,
     "estilos": "d",
     "roca": null,
     "orient": null,
@@ -524,6 +541,7 @@
    },
    "campos": {
     "nombre": "Atxarte (Abadiño, PN Urkiola)",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/atxarte",
     "estilos": "dl",
     "roca": "limestone",
     "orient": null,
@@ -555,6 +573,7 @@
    },
    "campos": {
     "nombre": "Baltzola (Dima)",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/baltzola",
     "estilos": "d",
     "roca": "limestone",
     "orient": "S",
@@ -585,6 +604,7 @@
    },
    "campos": {
     "nombre": "Ogoño (Elantxobe)",
+    "web_escaladores": "https://www.camptocamp.org/waypoints/458519",
     "estilos": "dl",
     "roca": null,
     "orient": null,
@@ -615,6 +635,7 @@
    },
    "campos": {
     "nombre": "Otoio (Ea-Ispaster)",
+    "web_escaladores": null,
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -645,6 +666,7 @@
    },
    "campos": {
     "nombre": "Pagasarri (Bilbao)",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/pagasarri",
     "estilos": "d",
     "roca": null,
     "orient": null,
@@ -674,6 +696,7 @@
    },
    "campos": {
     "nombre": "Etxauri — El Muriko, Bargazabal",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/etxauri",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -709,6 +732,7 @@
    },
    "campos": {
     "nombre": "Etxauri — Jessica Oeste, Jessica  Sur",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/etxauri",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -744,6 +768,7 @@
    },
    "campos": {
     "nombre": "Etxauri — Txiki",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/etxauri",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -779,6 +804,7 @@
    },
    "campos": {
     "nombre": "Etxauri — Las Rayas, Peña Roya",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/etxauri",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -814,6 +840,7 @@
    },
    "campos": {
     "nombre": "Lapoblación — Matacabras, Libélulas",
+    "web_escaladores": null,
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -846,6 +873,7 @@
    },
    "campos": {
     "nombre": "Lapoblación — Libro Abierto",
+    "web_escaladores": null,
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -878,6 +906,7 @@
    },
    "campos": {
     "nombre": "Lapoblación — León Dormido",
+    "web_escaladores": null,
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -910,6 +939,7 @@
    },
    "campos": {
     "nombre": "Lapoblación — Monte del Tajo",
+    "web_escaladores": null,
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -942,6 +972,7 @@
    },
    "campos": {
     "nombre": "Dos Hermanas – Bihaizpe — Plataforma, Cara Norte Orazulo, Las Cuevas",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/don-hermanas",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -977,6 +1008,7 @@
    },
    "campos": {
     "nombre": "Dos Hermanas – Bihaizpe — Balcon de los Buitres Allegain",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/don-hermanas",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -1012,6 +1044,7 @@
    },
    "campos": {
     "nombre": "Belozkarre (Izaba) — Belozkarre",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/8006867988",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -1045,6 +1078,7 @@
    },
    "campos": {
     "nombre": "La Sima — Pared de La Sima Este, Sotokua, La Sima 1…",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/9578500530",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -1078,6 +1112,7 @@
    },
    "campos": {
     "nombre": "Dos Hermanas – Bihaizpe — Hermana Mayor Aixita Sureste",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/don-hermanas",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -1113,6 +1148,7 @@
    },
    "campos": {
     "nombre": "Dos Hermanas – Bihaizpe — Hermana Mayor Cara Sur, Hermana Mayor Cara Este",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/don-hermanas",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -1148,6 +1184,7 @@
    },
    "campos": {
     "nombre": "Dos Hermanas – Bihaizpe — Aguja de Aixita y Milu, Tutokanula",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/don-hermanas",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -1183,6 +1220,7 @@
    },
    "campos": {
     "nombre": "Dos Hermanas – Bihaizpe — Black Wall",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/don-hermanas",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -1218,6 +1256,7 @@
    },
    "campos": {
     "nombre": "Dos Hermanas – Bihaizpe — La Chica de Ayer",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/don-hermanas",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -1253,6 +1292,7 @@
    },
    "campos": {
     "nombre": "Larraun — Joxuntto, Larraungo Zutabea",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/6479244468",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -1287,6 +1327,7 @@
    },
    "campos": {
     "nombre": "Liskar — Eduardo Navarro, Cantera",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/5168803632",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -1321,6 +1362,7 @@
    },
    "campos": {
     "nombre": "Liskar — Bolbora Beltza, Meca",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/5168803632",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -1355,6 +1397,7 @@
    },
    "campos": {
     "nombre": "Larraun — Akerburu, Ezkia, Behekoa",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/6479244468",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -1389,6 +1432,7 @@
    },
    "campos": {
     "nombre": "Axkin Arrondo — Turron, Cabra, Belekaka…",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/8119507896",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -1424,6 +1468,7 @@
    },
    "campos": {
     "nombre": "Axkin Arrondo — Zulutxiki, Ogiazutik",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/8119507896",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -1459,6 +1504,7 @@
    },
    "campos": {
     "nombre": "Axkin Arrondo — Napaleku, Untzaleku",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/8119507896",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -1494,6 +1540,7 @@
    },
    "campos": {
     "nombre": "Peña Unzué (Untzueko Haitza) — Peña Unzue Cara Suroeste, Lika, (Sin nombre)",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/8970194979",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -1528,6 +1575,7 @@
    },
    "campos": {
     "nombre": "El Burón (Bidaurre) — El Buron 1, 2, 3 y 4",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/10173002541",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -1561,6 +1609,7 @@
    },
    "campos": {
     "nombre": "Laieneko Haitza / Sarabe — El Morro Sur, Sarabe, El Morro Oeste",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/6832656999",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -1595,6 +1644,7 @@
    },
    "campos": {
     "nombre": "Laieneko Haitza / Sarabe — Irurita",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/6832656999",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -1629,6 +1679,7 @@
    },
    "campos": {
     "nombre": "Laieneko Haitza / Sarabe — Urrizti Ezkerra, Urrizti Eskuineko",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/6832656999",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -1663,6 +1714,7 @@
    },
    "campos": {
     "nombre": "Laieneko Haitza / Sarabe — (Sin nombre)",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/6832656999",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -1697,6 +1749,7 @@
    },
    "campos": {
     "nombre": "Laieneko Haitza / Sarabe — (Sin nombre)",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/6832656999",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -1731,6 +1784,7 @@
    },
    "campos": {
     "nombre": "Aiztondo — Sorginleze, Makurketa, Aiztondo",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/5313910353",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -1766,6 +1820,7 @@
    },
    "campos": {
     "nombre": "Aiztondo — Elkeitz",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/5313910353",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -1801,6 +1856,7 @@
    },
    "campos": {
     "nombre": "Aiztondo — Basoa, Irripe",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/5313910353",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -1836,6 +1892,7 @@
    },
    "campos": {
     "nombre": "Belagua – Larra — Kaki Ez 1, Kaki Ez 2",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/8006867988",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -1869,6 +1926,7 @@
    },
    "campos": {
     "nombre": "Belagua – Larra — Lakhura Sur",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/8006867988",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -1902,6 +1960,7 @@
    },
    "campos": {
     "nombre": "Belagua – Larra — Larraclimb",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/8006867988",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -1932,6 +1991,7 @@
    },
    "campos": {
     "nombre": "Aranaratxe – Eulate — Plakas",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/5149375830",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -1966,6 +2026,7 @@
    },
    "campos": {
     "nombre": "Aranaratxe – Eulate — Azpelaki, June",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/5149375830",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -2000,6 +2061,7 @@
    },
    "campos": {
     "nombre": "Aranaratxe – Eulate — San Lorenzo",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/5149375830",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -2034,6 +2096,7 @@
    },
    "campos": {
     "nombre": "Aranaratxe – Eulate — Santa Isabel",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/5149375830",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -2068,6 +2131,7 @@
    },
    "campos": {
     "nombre": "Aranaratxe – Eulate — Pista",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/5149375830",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -2102,6 +2166,7 @@
    },
    "campos": {
     "nombre": "Aranaratxe – Eulate — Urederra",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/5149375830",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -2136,6 +2201,7 @@
    },
    "campos": {
     "nombre": "Peñarroya – Larraona — Bidador, Parking",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/5149375830",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -2170,6 +2236,7 @@
    },
    "campos": {
     "nombre": "Peñarroya – Larraona — Pedriza, Franken",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/5149375830",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -2204,6 +2271,7 @@
    },
    "campos": {
     "nombre": "Peñarroya – Larraona — Gore, Piolin",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/5149375830",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -2238,6 +2306,7 @@
    },
    "campos": {
     "nombre": "Peñarroya – Larraona — Pikota del Fraile",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/5149375830",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -2272,6 +2341,7 @@
    },
    "campos": {
     "nombre": "Peñarroya – Larraona — Zaldibeltz, Azken Guda Dantza",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/5149375830",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -2306,6 +2376,7 @@
    },
    "campos": {
     "nombre": "Peñarroya – Larraona — Jalin Ameskoazarra, Birras",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/5149375830",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -2340,6 +2411,7 @@
    },
    "campos": {
     "nombre": "Peñarroya – Larraona — Novias",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/5149375830",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -2374,6 +2446,7 @@
    },
    "campos": {
     "nombre": "Peñarroya – Larraona — Peña Roya",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/5149375830",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -2408,6 +2481,7 @@
    },
    "campos": {
     "nombre": "Puerto de Urbasa — Bargagorri",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/10214744589",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -2423,13 +2497,13 @@
     "web": "https://www.thecrag.com/es/escalar/spain/area/10214744589",
     "croquis": null,
     "origen": "https://tinyurl.com/2beu57os",
-    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): Bargagorria - Berria: abierto; Bargagorria - Akerzulo: abierto (Sector Akerzulo 1); Bargagorria - Txiki Park: abierto; Bargagorria - Lepia Erreka: abierto. El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10)"
+    "regulacion": "Gobierno de Navarra (regulación dinámica de roquedos): sector sin estado en la capa oficial (consultar). El estado cambia durante la nidificación: consultarlo antes de ir. Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10)"
    },
    "fuentes": [
     "https://inspire.navarra.es/services/roquedos/wfs",
     "https://www.thecrag.com/es/escalar/spain/area/10214744589"
    ],
-   "confianza": "alta"
+   "confianza": "media"
   },
   {
    "ref": {
@@ -2441,6 +2515,7 @@
    },
    "campos": {
     "nombre": "Puerto de Urbasa — Portugain El Boquete",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/10214744589",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -2474,6 +2549,7 @@
    },
    "campos": {
     "nombre": "Sierra Costalera — Roblesaltos",
+    "web_escaladores": null,
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -2506,6 +2582,7 @@
    },
    "campos": {
     "nombre": "Sierra Costalera — Costalera",
+    "web_escaladores": null,
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -2538,6 +2615,7 @@
    },
    "campos": {
     "nombre": "Peñas de Aia – Kopako Harri — Eguzkilore Sureste, Brisakale Sureste, Endara…",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/10224664545",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -2573,6 +2651,7 @@
    },
    "campos": {
     "nombre": "Aranaratxe – Eulate — El Bosquecillo, El Bosque, Azpilduia",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/5149375830",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -2604,6 +2683,7 @@
    },
    "campos": {
     "nombre": "Aranaratxe – Eulate — Koparazio",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/5149375830",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -2635,6 +2715,7 @@
    },
    "campos": {
     "nombre": "Lezaia (Genbe) — La Peña Lezaia",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/10173089205",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -2669,6 +2750,7 @@
    },
    "campos": {
     "nombre": "Meano — El Conglomerado",
+    "web_escaladores": null,
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -2701,6 +2783,7 @@
    },
    "campos": {
     "nombre": "Meano — Kalandrakas",
+    "web_escaladores": null,
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -2733,6 +2816,7 @@
    },
    "campos": {
     "nombre": "Monolito de Leire — Aguja Pepe Aramburu, Monolito de Leire  La Chimenea",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/10214931270",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -2767,6 +2851,7 @@
    },
    "campos": {
     "nombre": "Monolito de Leire — Peña Mayor",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/10214931270",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -2801,6 +2886,7 @@
    },
    "campos": {
     "nombre": "Lokiz — El Fronton",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/10215458667",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -2834,6 +2920,7 @@
    },
    "campos": {
     "nombre": "Lokiz — Zartzaleta 1 y 2, El Cuchillo",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/10215458667",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -2867,6 +2954,7 @@
    },
    "campos": {
     "nombre": "Lokiz — Peña Roya 1 y 2",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/10215458667",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -2900,6 +2988,7 @@
    },
    "campos": {
     "nombre": "Lokiz — Las Troskas",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/10215458667",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -2933,6 +3022,7 @@
    },
    "campos": {
     "nombre": "Larraun — Goldaratz Txiki",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/6479244468",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -2967,6 +3057,7 @@
    },
    "campos": {
     "nombre": "Bidankoze (Vidángoz) — La Pitxorronga, Harrartea de Belasko",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/8617938837",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -3001,6 +3092,7 @@
    },
    "campos": {
     "nombre": "Bidankoze (Vidángoz) — Harratea de Belasko",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/8617938837",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -3035,6 +3127,7 @@
    },
    "campos": {
     "nombre": "Bidankoze (Vidángoz) — Cueva de Azanzorea",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/8617938837",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -3069,6 +3162,7 @@
    },
    "campos": {
     "nombre": "Peña de la Torre — El Lomo, Peña de la Torre. El Cuerno",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/10224999390",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -3102,6 +3196,7 @@
    },
    "campos": {
     "nombre": "Peña de la Torre — San Quiriaco Suroeste",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/10224999390",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -3135,6 +3230,7 @@
    },
    "campos": {
     "nombre": "Peñaguda – Aiztondeta — Aiztondeta",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/10215419823",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -3169,6 +3265,7 @@
    },
    "campos": {
     "nombre": "Ihabar — Urbedez",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/10214541063",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -3202,6 +3299,7 @@
    },
    "campos": {
     "nombre": "Madalenaitz",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/10214570076",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -3237,6 +3335,7 @@
    },
    "campos": {
     "nombre": "Igari / Igal – Mantxola y Miraldea — Miraldea La Cueva",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/10214843700",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -3271,6 +3370,7 @@
    },
    "campos": {
     "nombre": "Igari / Igal – Mantxola y Miraldea — Mantxola",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/10214843700",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -3305,6 +3405,7 @@
    },
    "campos": {
     "nombre": "Napari (Napal) — Peña de Abajo",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/8453701704",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -3339,6 +3440,7 @@
    },
    "campos": {
     "nombre": "Putremalkor (Larraun)",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/6479244468",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -3373,6 +3475,7 @@
    },
    "campos": {
     "nombre": "Salinas de Oro – Jaitz — Txingillaz",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/10214778726",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -3406,6 +3509,7 @@
    },
    "campos": {
     "nombre": "Ihabar — Buruaundi",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/10214541063",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -3439,6 +3543,7 @@
    },
    "campos": {
     "nombre": "Etxauri",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/etxauri",
     "estilos": "d",
     "roca": "limestone",
     "orient": "S",
@@ -3470,6 +3575,7 @@
    },
    "campos": {
     "nombre": "Peñartea / Aitzertea",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/penartea-carrascal",
     "estilos": "d",
     "roca": "limestone",
     "orient": null,
@@ -3500,6 +3606,7 @@
    },
    "campos": {
     "nombre": "San Fausto – Peñas de Larrión",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/san-fausto",
     "estilos": "d",
     "roca": "limestone",
     "orient": "W",
@@ -3531,6 +3638,7 @@
    },
    "campos": {
     "nombre": "San Fausto – Peñas de Larrión",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/san-fausto",
     "estilos": "d",
     "roca": "limestone",
     "orient": "W",
@@ -3561,6 +3669,7 @@
    },
    "campos": {
     "nombre": "Aiztondo (Uharte Arakil)",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/5313910353",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -3591,6 +3700,7 @@
    },
    "campos": {
     "nombre": "Errekagaitzeta – Nagore (Itoiz)",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/10173142302",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -3621,6 +3731,7 @@
    },
    "campos": {
     "nombre": "Peñas de Aia – Kopako Harri (Lesaka)",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/10224664545",
     "estilos": null,
     "roca": "granite",
     "orient": null,
@@ -3651,6 +3762,7 @@
    },
    "campos": {
     "nombre": null,
+    "web_escaladores": null,
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -3680,6 +3792,7 @@
    },
    "campos": {
     "nombre": null,
+    "web_escaladores": null,
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -3709,6 +3822,7 @@
    },
    "campos": {
     "nombre": null,
+    "web_escaladores": null,
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -3738,6 +3852,7 @@
    },
    "campos": {
     "nombre": null,
+    "web_escaladores": null,
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -3759,6 +3874,68 @@
   },
   {
    "ref": {
+    "fichero": "nuevo",
+    "id": "nav-wfs-oskia",
+    "nombre": "Gaztelu — Oskia",
+    "lat": 42.88378,
+    "lon": -1.82697,
+    "coord_fuente": "centro del sector en la capa oficial «Sectores de escalada o barranquismo» del Gobierno de Navarra (WFS inspire.navarra.es)"
+   },
+   "campos": {
+    "nombre": "Gaztelu — Oskia",
+    "web_escaladores": null,
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": null,
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Gobierno de Navarra: sector abierto a 2026-12-10 (regulación dinámica). Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10)"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "nav-wfs-mortxe-monolito",
+    "nombre": "Mortxe — Monolito",
+    "lat": 42.84714,
+    "lon": -1.84221,
+    "coord_fuente": "centro del sector en la capa oficial «Sectores de escalada o barranquismo» del Gobierno de Navarra (WFS inspire.navarra.es)"
+   },
+   "campos": {
+    "nombre": "Mortxe — Monolito",
+    "web_escaladores": null,
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": null,
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Gobierno de Navarra: sector abierto a 2026-12-10 (regulación dinámica). Fuente: https://inspire.navarra.es/services/roquedos/wfs (capa «Sectores de escalada o barranquismo», Gobierno de Navarra, leída 2026-12-10)"
+   },
+   "fuentes": [
+    "https://inspire.navarra.es/services/roquedos/wfs"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
     "fichero": "otras-fuentes-escalada.json",
     "id": "gomaESC072",
     "nombre": "Huesa del Común",
@@ -3767,6 +3944,7 @@
    },
    "campos": {
     "nombre": "Huesa del Común",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/aragon/area/4225344612",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -3797,6 +3975,7 @@
    },
    "campos": {
     "nombre": "Cuatrineros - Montalbán",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/cuatrineros",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -3827,6 +4006,7 @@
    },
    "campos": {
     "nombre": "Cirujeda",
+    "web_escaladores": null,
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -3856,6 +4036,7 @@
    },
    "campos": {
     "nombre": "Aliaga",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/aliaga",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -3886,6 +4067,7 @@
    },
    "campos": {
     "nombre": "Calanda",
+    "web_escaladores": null,
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -3915,6 +4097,7 @@
    },
    "campos": {
     "nombre": "Peña Palomera",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/aragon/area/5222910438",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -3945,6 +4128,7 @@
    },
    "campos": {
     "nombre": "Bco. Altabás - Alfambra",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/aragon/area/8283321840",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -3975,6 +4159,7 @@
    },
    "campos": {
     "nombre": "Pantano del Arquillo - San Blas",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/pantano-de-arquil-san-blas",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -4005,6 +4190,7 @@
    },
    "campos": {
     "nombre": "Peña del Macho",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/pena-del-macho",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -4035,6 +4221,7 @@
    },
    "campos": {
     "nombre": "Sima de Valdecebro",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/simas-de-valdecebro",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -4065,6 +4252,7 @@
    },
    "campos": {
     "nombre": "El Tranco - Villel",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/el-tranko",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -4095,6 +4283,7 @@
    },
    "campos": {
     "nombre": "Nacimiento del río Mijares - Cedrillas",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/cedrillas",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -4125,6 +4314,7 @@
    },
    "campos": {
     "nombre": "Molinos",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/aragon/area/7564069248",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -4155,6 +4345,7 @@
    },
    "campos": {
     "nombre": "Castellote",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/castellote",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -4185,6 +4376,7 @@
    },
    "campos": {
     "nombre": "Ladruñán",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/ladronan",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -4215,6 +4407,7 @@
    },
    "campos": {
     "nombre": "Barranco de la Hoz - Calomarde",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/aragon/area/5222742555",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -4245,6 +4438,7 @@
    },
    "campos": {
     "nombre": "Frías de Albarracín",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/aragon/area/5222484450",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -4275,6 +4469,7 @@
    },
    "campos": {
     "nombre": "Bezas",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/aragon/area/2794102500",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -4305,6 +4500,7 @@
    },
    "campos": {
     "nombre": "Peñas de Santa Isabel",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/alto-mijares/area/587113290",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -4335,6 +4531,7 @@
    },
    "campos": {
     "nombre": "Ráfales",
+    "web_escaladores": null,
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -4364,6 +4561,7 @@
    },
    "campos": {
     "nombre": "Beceite",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/beceite-penya-galera",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -4394,6 +4592,7 @@
    },
    "campos": {
     "nombre": "Monroyo",
+    "web_escaladores": null,
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -4423,6 +4622,7 @@
    },
    "campos": {
     "nombre": "Torre de Arcas",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/aragon/area/12957694359",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -4453,6 +4653,7 @@
    },
    "campos": {
     "nombre": "Alcañiz",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/aragon/area/836165652",
     "estilos": "b",
     "roca": null,
     "orient": null,
@@ -4484,6 +4685,7 @@
    },
    "campos": {
     "nombre": "Bronchales",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/aragon/area/6248114865",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -4514,6 +4716,7 @@
    },
    "campos": {
     "nombre": "Els Mollons",
+    "web_escaladores": null,
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -4543,6 +4746,7 @@
    },
    "campos": {
     "nombre": "Torralba de los Frailes",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/torralba-de-los-frailes",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -4573,6 +4777,7 @@
    },
    "campos": {
     "nombre": "Aldehuela de Liestos",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/aldehuela-de-liestos",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -4603,6 +4808,7 @@
    },
    "campos": {
     "nombre": "Jaraba",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/jaraba",
     "estilos": null,
     "roca": "limestone",
     "orient": null,
@@ -4634,6 +4840,7 @@
    },
    "campos": {
     "nombre": "Illueca",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/aragon/area/3802237296",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -4664,6 +4871,7 @@
    },
    "campos": {
     "nombre": "Trasobares",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/trasobares",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -4694,6 +4902,7 @@
    },
    "campos": {
     "nombre": "Calcena",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/calcena",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -4725,6 +4934,7 @@
    },
    "campos": {
     "nombre": "El Buste",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/el-buste",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -4755,6 +4965,7 @@
    },
    "campos": {
     "nombre": "Mezalocha",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/mezalocha",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -4786,6 +4997,7 @@
    },
    "campos": {
     "nombre": "Foz de Zafrané (La Puebla de Albortón)",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/la-pueble-de-alborton",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -4816,6 +5028,7 @@
    },
    "campos": {
     "nombre": "Frontón de Gratal",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/huesca-area/area/4035681660",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -4847,6 +5060,7 @@
    },
    "campos": {
     "nombre": "Belsué",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/huesca-area/area/2725050459",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -4877,6 +5091,7 @@
    },
    "campos": {
     "nombre": "Foz de Escalete",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/foz-de-escalete",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -4907,6 +5122,7 @@
    },
    "campos": {
     "nombre": "Loarre",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/loarre",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -4937,6 +5153,7 @@
    },
    "campos": {
     "nombre": "Arguis",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/huesca-area/area/2312492025",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -4967,6 +5184,7 @@
    },
    "campos": {
     "nombre": "Alquézar",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/alquezar",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -4998,6 +5216,7 @@
    },
    "campos": {
     "nombre": "Ligüerre de Cinca",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/liguerre-de-cinca",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -5028,6 +5247,7 @@
    },
    "campos": {
     "nombre": "El Molino (Benabarre)",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/huesca-area/area/1273451298",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -5058,6 +5278,7 @@
    },
    "campos": {
     "nombre": "Zurita",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/huesca-area/area/4020422346",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -5088,6 +5309,7 @@
    },
    "campos": {
     "nombre": "Baldellou",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/baldellou",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -5118,6 +5340,7 @@
    },
    "campos": {
     "nombre": "Foz de Sigüés",
+    "web_escaladores": null,
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -5147,6 +5370,7 @@
    },
    "campos": {
     "nombre": "Embún",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/embun",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -5177,6 +5401,7 @@
    },
    "campos": {
     "nombre": "Rioseta (pico Tobazo)",
+    "web_escaladores": null,
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -5206,6 +5431,7 @@
    },
    "campos": {
     "nombre": "Canfranc",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/huesca-area/area/10372656171",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -5236,6 +5462,7 @@
    },
    "campos": {
     "nombre": "Peñas Bajas",
+    "web_escaladores": null,
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -5265,6 +5492,7 @@
    },
    "campos": {
     "nombre": "Rapún",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/rapun",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -5296,6 +5524,7 @@
    },
    "campos": {
     "nombre": "Peña el Bubón",
+    "web_escaladores": null,
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -5325,6 +5554,7 @@
    },
    "campos": {
     "nombre": "Tozal del Mallo",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/ordessa",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -5355,6 +5585,7 @@
    },
    "campos": {
     "nombre": "Oto",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/huesca-area/area/6521917776",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -5385,6 +5616,7 @@
    },
    "campos": {
     "nombre": "Bielsa. Foz de la Canal",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/bielsa",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -5415,6 +5647,7 @@
    },
    "campos": {
     "nombre": "Tella",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/huesca-area/area/14303104416",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -5445,6 +5678,7 @@
    },
    "campos": {
     "nombre": "Peña Montañesa",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/pe-a-monta-esa",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -5475,6 +5709,7 @@
    },
    "campos": {
     "nombre": "Fosado",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/huesca-area/area/5497502439",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -5506,6 +5741,7 @@
    },
    "campos": {
     "nombre": "Foradada del Toscar",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/forada-del-toscar",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -5537,6 +5773,7 @@
    },
    "campos": {
     "nombre": "Remuñe",
+    "web_escaladores": null,
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -5566,6 +5803,7 @@
    },
    "campos": {
     "nombre": "Aigües Pases",
+    "web_escaladores": null,
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -5595,6 +5833,7 @@
    },
    "campos": {
     "nombre": "Guayente",
+    "web_escaladores": null,
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -5624,6 +5863,7 @@
    },
    "campos": {
     "nombre": "Borda Arnaldet",
+    "web_escaladores": null,
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -5653,6 +5893,7 @@
    },
    "campos": {
     "nombre": "Calatorao",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/aragon/area/3382141854",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -5683,6 +5924,7 @@
    },
    "campos": {
     "nombre": "Embid de Ariza",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/embid-de-ariza",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -5713,6 +5955,7 @@
    },
    "campos": {
     "nombre": "Santuario del Moncayo",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/aragon/area/3810864840",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -5743,6 +5986,7 @@
    },
    "campos": {
     "nombre": "Almonacid de la Cuba",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/aragon/area/4318046349",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -5773,6 +6017,7 @@
    },
    "campos": {
     "nombre": "Embalse de Santolea",
+    "web_escaladores": null,
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -5802,6 +6047,7 @@
    },
    "campos": {
     "nombre": "Mallos de Riglos",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/riglos",
     "estilos": "dl",
     "roca": "conglomerate",
     "orient": "S",
@@ -5833,6 +6079,7 @@
    },
    "campos": {
     "nombre": "Rodellar",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/rodellar",
     "estilos": "d",
     "roca": "limestone",
     "orient": null,
@@ -5863,6 +6110,7 @@
    },
    "campos": {
     "nombre": "Vadiello",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/huesca-area/area/1845407394",
     "estilos": "dl",
     "roca": "conglomerate",
     "orient": null,
@@ -5894,6 +6142,7 @@
    },
    "campos": {
     "nombre": "Morata de Jalón – Las Torcas de Chodes",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/morata-de-jalon",
     "estilos": "dl",
     "roca": "limestone",
     "orient": null,
@@ -5923,6 +6172,7 @@
    },
    "campos": {
     "nombre": "Jaulín",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/jaulin",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -5953,6 +6203,7 @@
    },
    "campos": {
     "nombre": "Mallos de Agüero",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/aguero",
     "estilos": "dl",
     "roca": "conglomerate",
     "orient": null,
@@ -5983,6 +6234,7 @@
    },
    "campos": {
     "nombre": "Peña Rueba (Murillo de Gállego)",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/huesca-area/area/3186778356",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -6012,6 +6264,7 @@
    },
    "campos": {
     "nombre": "Peña Predicadera",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/predicadera",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -6042,6 +6295,7 @@
    },
    "campos": {
     "nombre": "Valcheladas (Barbastro)",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/valcheladas",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -6071,6 +6325,7 @@
    },
    "campos": {
     "nombre": "Olvena (Cresta de la Cruz / Peña del Santo Cristo)",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/olvena",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -6101,6 +6356,7 @@
    },
    "campos": {
     "nombre": "Pared de los Alpargateros",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/huesca-area/area/5835818076",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -6130,6 +6386,7 @@
    },
    "campos": {
     "nombre": "Santa Ana (embalse de Santa Ana)",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/santa-ana",
     "estilos": "d",
     "roca": "limestone",
     "orient": null,
@@ -6162,6 +6419,7 @@
    },
    "campos": {
     "nombre": "Congosto de Montrebei – Pared de Aragón",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/montrebei",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -6192,6 +6450,7 @@
    },
    "campos": {
     "nombre": "Valle de Ansó",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/valle-de-ans",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -6222,6 +6481,7 @@
    },
    "campos": {
     "nombre": "Lizara",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/huesca-area/area/4046114241",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -6251,6 +6511,7 @@
    },
    "campos": {
     "nombre": "Piedras Rojas (Candanchú)",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/candanchu",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -6280,6 +6541,7 @@
    },
    "campos": {
     "nombre": "Coll de Ladrones (Canfranc)",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/coll-de-ladrones",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -6309,6 +6571,7 @@
    },
    "campos": {
     "nombre": "Forronías (Panticosa)",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/valle-de-tena/forronias-panticosa",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -6338,6 +6601,7 @@
    },
    "campos": {
     "nombre": "Escarrilla",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/valle-de-tena/escarilla",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -6367,6 +6631,7 @@
    },
    "campos": {
     "nombre": "Bujaruelo",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/huesca-area/area/11948028642",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -6396,6 +6661,7 @@
    },
    "campos": {
     "nombre": "Revilla",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/huesca-area/area/1382446578",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -6425,6 +6691,7 @@
    },
    "campos": {
     "nombre": "Las Devotas",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/las-devotas",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -6454,6 +6721,7 @@
    },
    "campos": {
     "nombre": "Els Sacs (Benasque)",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/valle-de-benasque-cerler/els-sacs",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -6483,6 +6751,7 @@
    },
    "campos": {
     "nombre": "Palestras de l'Ampriu (Cerler)",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/valle-de-benasque-cerler/palestras-de-lampriu",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -6512,6 +6781,7 @@
    },
    "campos": {
     "nombre": "El Turbón",
+    "web_escaladores": null,
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -6541,6 +6811,7 @@
    },
    "campos": {
     "nombre": "Santoréns",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/huesca-area/area/5332021185",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -6570,6 +6841,7 @@
    },
    "campos": {
     "nombre": "Albarracín – Pinares de Rodeno (bloque)",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/valencia-cuenca-area/albarracin",
     "estilos": "b",
     "roca": "sandstone",
     "orient": null,
@@ -6600,6 +6872,7 @@
    },
    "campos": {
     "nombre": "Alto Mijares – Olba",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/alto-mijares",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -6629,6 +6902,7 @@
    },
    "campos": {
     "nombre": "Órganos de Montoro",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/organo-de-montoro",
     "estilos": "l",
     "roca": null,
     "orient": null,
@@ -6659,6 +6933,7 @@
    },
    "campos": {
     "nombre": "Roques del Mas Mut (Peñarroya de Tastavins)",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/roques-del-mas-mut",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -6688,6 +6963,7 @@
    },
    "campos": {
     "nombre": "Egino / Eguino (PN Aizkorri-Aratz)",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/eguino",
     "estilos": "dl",
     "roca": "limestone",
     "orient": null,
@@ -6718,6 +6994,7 @@
    },
    "campos": {
     "nombre": "Atauri",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/atauri",
     "estilos": "d",
     "roca": null,
     "orient": null,
@@ -6747,6 +7024,7 @@
    },
    "campos": {
     "nombre": "Oro (Zuia)",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/oro",
     "estilos": "d",
     "roca": null,
     "orient": null,
@@ -6776,6 +7054,7 @@
    },
    "campos": {
     "nombre": "Putakio / Arrantzales",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8405099013",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -6805,6 +7084,7 @@
    },
    "campos": {
     "nombre": "Santa Bárbara (Hernani)",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/santa-barbara",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -6834,6 +7114,7 @@
    },
    "campos": {
     "nombre": "Jaizkibel (bloque)",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/5602058844",
     "estilos": "b",
     "roca": "sandstone",
     "orient": null,
@@ -6864,6 +7145,7 @@
    },
    "campos": {
     "nombre": "Jaizkibel — Las Olas",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/5602058844",
     "estilos": "b",
     "roca": "sandstone",
     "orient": null,
@@ -6893,6 +7175,7 @@
    },
    "campos": {
     "nombre": "Jaizkibel — Orígenes",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/5602058844",
     "estilos": "b",
     "roca": "sandstone",
     "orient": null,
@@ -6922,6 +7205,7 @@
    },
    "campos": {
     "nombre": "Villanueva de Valdegovía",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/1280927361",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -6951,6 +7235,7 @@
    },
    "campos": {
     "nombre": "Minas de Ongoeta (Ongoetako Meategia)",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8066102463",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -6980,6 +7265,7 @@
    },
    "campos": {
     "nombre": "Zumaia (bloque)",
+    "web_escaladores": null,
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -7009,6 +7295,7 @@
    },
    "campos": {
     "nombre": "Los Agujeros (Villalba de Rioja)",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/agujeros-rioja",
     "estilos": "d",
     "roca": "limestone",
     "orient": null,
@@ -7038,6 +7325,7 @@
    },
    "campos": {
     "nombre": "Biota (bloque)",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/aragon/area/8264543628",
     "estilos": "b",
     "roca": null,
     "orient": null,
@@ -7067,6 +7355,7 @@
    },
    "campos": {
     "nombre": "Valle de Isábena",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/valle-de-isabena",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -7096,6 +7385,7 @@
    },
    "campos": {
     "nombre": "Albarracín (bloque)",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/valencia-cuenca-area/albarracin",
     "estilos": "b",
     "roca": "sandstone",
     "orient": null,
@@ -7125,6 +7415,7 @@
    },
    "campos": {
     "nombre": "Jaulín — Jaulin",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/jaulin",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -7155,6 +7446,7 @@
    },
    "campos": {
     "nombre": "Morata de Jalón — Las Torcas de Chodes",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/morata-de-jalon",
     "estilos": null,
     "roca": "limestone",
     "orient": null,
@@ -7184,6 +7476,7 @@
    },
    "campos": {
     "nombre": "Morata de Jalón — Aguja negra",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/morata-de-jalon",
     "estilos": null,
     "roca": "limestone",
     "orient": null,
@@ -7213,6 +7506,7 @@
    },
    "campos": {
     "nombre": "Morata de Jalón — Pared del túnel",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/morata-de-jalon",
     "estilos": null,
     "roca": "limestone",
     "orient": null,
@@ -7242,6 +7536,7 @@
    },
    "campos": {
     "nombre": "Rodellar — Ermita",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/rodellar",
     "estilos": null,
     "roca": "limestone",
     "orient": null,
@@ -7272,6 +7567,7 @@
    },
    "campos": {
     "nombre": "Jaulín — El Mirador",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/jaulin",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -7302,6 +7598,7 @@
    },
    "campos": {
     "nombre": "Alto Mijares – Olba — Jardin de las musas",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/alto-mijares",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -7331,6 +7628,7 @@
    },
    "campos": {
     "nombre": "Morata de Jalón — Tocho del Camino",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/morata-de-jalon",
     "estilos": null,
     "roca": "limestone",
     "orient": null,
@@ -7360,6 +7658,7 @@
    },
    "campos": {
     "nombre": "Morata de Jalón — La Pared Perdida",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/morata-de-jalon",
     "estilos": null,
     "roca": "limestone",
     "orient": null,
@@ -7389,6 +7688,7 @@
    },
    "campos": {
     "nombre": "Jaulín — El Mirador",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/jaulin",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -7419,6 +7719,7 @@
    },
    "campos": {
     "nombre": "Alto Mijares – Olba — Soñar con ...",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/alto-mijares",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -7448,6 +7749,7 @@
    },
    "campos": {
     "nombre": "Morata de Jalón — Puente de Roca",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/morata-de-jalon",
     "estilos": null,
     "roca": "limestone",
     "orient": null,
@@ -7477,6 +7779,7 @@
    },
    "campos": {
     "nombre": "Alto Mijares – Olba — El paraiso",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/alto-mijares",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -7506,6 +7809,7 @@
    },
    "campos": {
     "nombre": "Alto Mijares – Olba — Más allá",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/alto-mijares",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -7535,6 +7839,7 @@
    },
    "campos": {
     "nombre": "Olvena — Crestas de la Cruz",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/olvena",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -7565,6 +7870,7 @@
    },
    "campos": {
     "nombre": "Morata de Jalón — La gran Placa",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/morata-de-jalon",
     "estilos": null,
     "roca": "limestone",
     "orient": null,
@@ -7594,6 +7900,7 @@
    },
    "campos": {
     "nombre": "Olvena — Pared del Santo Cristo",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/olvena",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -7624,6 +7931,7 @@
    },
    "campos": {
     "nombre": "Morata de Jalón — Pared de las Torcas",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/morata-de-jalon",
     "estilos": null,
     "roca": "limestone",
     "orient": null,
@@ -7653,6 +7961,7 @@
    },
    "campos": {
     "nombre": "Rodellar — El Delfín",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/rodellar",
     "estilos": null,
     "roca": "limestone",
     "orient": null,
@@ -7683,6 +7992,7 @@
    },
    "campos": {
     "nombre": "Jaulín — Peñarroya",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/jaulin",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -7713,6 +8023,7 @@
    },
    "campos": {
     "nombre": "Morata de Jalón — Macizo del Alí",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/morata-de-jalon",
     "estilos": null,
     "roca": "limestone",
     "orient": null,
@@ -7742,6 +8053,7 @@
    },
    "campos": {
     "nombre": "Olvena — Lunera",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/olvena",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -7772,6 +8084,7 @@
    },
    "campos": {
     "nombre": "Alto Mijares – Olba — Sombra perpetua / Tubo",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/alto-mijares",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -7801,6 +8114,7 @@
    },
    "campos": {
     "nombre": "Alto Mijares – Olba — El cielo nocturno",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/alto-mijares",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -7830,6 +8144,7 @@
    },
    "campos": {
     "nombre": "Morata de Jalón — Aguja del Paraíso",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/morata-de-jalon",
     "estilos": null,
     "roca": "limestone",
     "orient": null,
@@ -7859,6 +8174,7 @@
    },
    "campos": {
     "nombre": "Morata de Jalón — Aguja coñeriza",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/morata-de-jalon",
     "estilos": null,
     "roca": "limestone",
     "orient": null,
@@ -7888,6 +8204,7 @@
    },
    "campos": {
     "nombre": "Rodellar — Gran Bóveda",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/rodellar",
     "estilos": null,
     "roca": "limestone",
     "orient": null,
@@ -7918,6 +8235,7 @@
    },
    "campos": {
     "nombre": "Morata de Jalón — El Almendro",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/morata-de-jalon",
     "estilos": null,
     "roca": "limestone",
     "orient": null,
@@ -7947,6 +8265,7 @@
    },
    "campos": {
     "nombre": "Alto Mijares – Olba — Sol de invierno",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/alto-mijares",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -7976,6 +8295,7 @@
    },
    "campos": {
     "nombre": "Jaulín — Sol",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/jaulin",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -8006,6 +8326,7 @@
    },
    "campos": {
     "nombre": "Morata de Jalón — Placa del Búho",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/morata-de-jalon",
     "estilos": null,
     "roca": "limestone",
     "orient": null,
@@ -8035,6 +8356,7 @@
    },
    "campos": {
     "nombre": "Alto Mijares – Olba — Casucho",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/alto-mijares",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -8064,6 +8386,7 @@
    },
    "campos": {
     "nombre": "Alto Mijares – Olba — Olimpo",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/alto-mijares",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -8093,6 +8416,7 @@
    },
    "campos": {
     "nombre": "Jaulín — Peñarroya",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/jaulin",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -8123,6 +8447,7 @@
    },
    "campos": {
     "nombre": "Jaulín — Boulder",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/jaulin",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -8153,6 +8478,7 @@
    },
    "campos": {
     "nombre": "Alto Mijares – Olba — Imperio del sol",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/alto-mijares",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -8182,6 +8508,7 @@
    },
    "campos": {
     "nombre": "Alto Mijares – Olba — El mirador",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/alto-mijares",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -8211,6 +8538,7 @@
    },
    "campos": {
     "nombre": "Alto Mijares – Olba — Obras selectas",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/alto-mijares",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -8240,6 +8568,7 @@
    },
    "campos": {
     "nombre": "Alto Mijares – Olba — Central park",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/alto-mijares",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -8269,6 +8598,7 @@
    },
    "campos": {
     "nombre": "Morata de Jalón — la Boina",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/morata-de-jalon",
     "estilos": null,
     "roca": "limestone",
     "orient": null,
@@ -8298,6 +8628,7 @@
    },
    "campos": {
     "nombre": "Alto Mijares – Olba — Bastion",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/alto-mijares",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -8327,6 +8658,7 @@
    },
    "campos": {
     "nombre": "Jaulín — Tocho",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/jaulin",
     "estilos": null,
     "roca": null,
     "orient": null,
@@ -8357,6 +8689,7 @@
    },
    "campos": {
     "nombre": "Morata de Jalón — El Jardín del Edén",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/morata-de-jalon",
     "estilos": null,
     "roca": "limestone",
     "orient": null,
@@ -8386,6 +8719,7 @@
    },
    "campos": {
     "nombre": "Aizkorri",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8404995078",
     "estilos": "d",
     "roca": "conglomerate",
     "orient": "SE",
@@ -8418,6 +8752,7 @@
    },
    "campos": {
     "nombre": "Amasola – Leitzaran (Andoain)",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/2957867187",
     "estilos": "d",
     "roca": "sandstone",
     "orient": "SE",
@@ -8450,6 +8785,7 @@
    },
    "campos": {
     "nombre": "Araotz (Oñati)",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/aratoz-onati",
     "estilos": "d",
     "roca": "limestone",
     "orient": null,
@@ -8482,6 +8818,7 @@
    },
    "campos": {
     "nombre": "Aritxulegi (Oiartzun)",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/5172569403",
     "estilos": "d",
     "roca": "granite",
     "orient": "S",
@@ -8513,6 +8850,7 @@
    },
    "campos": {
     "nombre": "Arkale (Oiartzun)",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/6467874750",
     "estilos": "d",
     "roca": "conglomerate",
     "orient": "S",
@@ -8544,6 +8882,7 @@
    },
    "campos": {
     "nombre": "Atxorrotx (Eskoriatza)",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8404511082",
     "estilos": "d",
     "roca": "limestone",
     "orient": null,
@@ -8576,6 +8915,7 @@
    },
    "campos": {
     "nombre": "Atxuri",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8988187323",
     "estilos": "d",
     "roca": "limestone",
     "orient": "SW",
@@ -8608,6 +8948,7 @@
    },
    "campos": {
     "nombre": "Ausa Gaztelu",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8404929150",
     "estilos": "d",
     "roca": "limestone",
     "orient": "SE",
@@ -8639,6 +8980,7 @@
    },
    "campos": {
     "nombre": "Ezkue – Tximistarri (Jaizkibel)",
+    "web_escaladores": "https://www.gmf.eus/zonas-gmf/",
     "estilos": "d",
     "roca": "sandstone",
     "orient": "S",
@@ -8670,6 +9012,7 @@
    },
    "campos": {
     "nombre": "Garagartza",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8404964121",
     "estilos": "d",
     "roca": "limestone",
     "orient": "S",
@@ -8702,6 +9045,7 @@
    },
    "campos": {
     "nombre": "Jentilbaratza (Ataun)",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/gentilbarzarta",
     "estilos": "d",
     "roca": "limestone",
     "orient": "S",
@@ -8734,6 +9078,7 @@
    },
    "campos": {
     "nombre": "Muganix – Aiako Harria",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8405162631",
     "estilos": "d",
     "roca": "granite",
     "orient": "W",
@@ -8766,6 +9111,7 @@
    },
    "campos": {
     "nombre": "Olatz – Kobalde",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8401269768",
     "estilos": "d",
     "roca": "limestone",
     "orient": null,
@@ -8797,6 +9143,7 @@
    },
    "campos": {
     "nombre": "Santa Bárbara (Hernani)",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/santa-barbara",
     "estilos": "d",
     "roca": "limestone",
     "orient": "W",
@@ -8829,6 +9176,7 @@
    },
    "campos": {
     "nombre": "Saturraran",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8139284901",
     "estilos": "d",
     "roca": "conglomerate",
     "orient": "N",
@@ -8861,6 +9209,7 @@
    },
    "campos": {
     "nombre": "Txindoki",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/6432465450",
     "estilos": "d",
     "roca": "limestone",
     "orient": "S",
@@ -8892,6 +9241,7 @@
    },
    "campos": {
     "nombre": "Zazpiturri (Amezketa)",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/5535097929",
     "estilos": "d",
     "roca": "limestone",
     "orient": null,
@@ -8912,62 +9262,1318 @@
     "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/5535097929"
    ],
    "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc-803322864",
+    "nombre": "Castillonroi (Castillonroig (Huesca))",
+    "lat": 41.88569,
+    "lon": 0.54977,
+    "coord_fuente": "posición publicada en la ficha de theCrag (https://www.thecrag.com/en/climbing/spain/huesca-area/area/803322864)"
+   },
+   "campos": {
+    "nombre": "Castillonroi",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/803322864",
+    "estilos": null,
+    "roca": "limestone",
+    "orient": null,
+    "nv": 128,
+    "gmin": "3b",
+    "gmax": "7b+",
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/803322864",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/huesca-area/area/803322864"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc-8769660138",
+    "nombre": "Gabasa (Peralta de Calasanz (Huesca))",
+    "lat": 42.0073,
+    "lon": 0.41745,
+    "coord_fuente": "posición publicada en la ficha de theCrag (https://www.thecrag.com/en/climbing/spain/huesca-area/area/8769660138)"
+   },
+   "campos": {
+    "nombre": "Gabasa",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/8769660138",
+    "estilos": null,
+    "roca": "limestone",
+    "orient": null,
+    "nv": 50,
+    "gmin": "3c",
+    "gmax": "7b",
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/8769660138",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/huesca-area/area/8769660138"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc-4612293459",
+    "nombre": "Pico del Águila (Arguis (Huesca))",
+    "lat": 42.31169,
+    "lon": -0.41355,
+    "coord_fuente": "posición publicada en la ficha de theCrag (https://www.thecrag.com/en/climbing/spain/huesca-area/area/4612293459)"
+   },
+   "campos": {
+    "nombre": "Pico del Águila",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/4612293459",
+    "estilos": null,
+    "roca": "limestone",
+    "orient": "NE",
+    "nv": 25,
+    "gmin": "6a+",
+    "gmax": "8b+",
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/4612293459",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/huesca-area/area/4612293459"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc-4728390738",
+    "nombre": "Nueno (Nueno (Huesca))",
+    "lat": 42.29345,
+    "lon": -0.42582,
+    "coord_fuente": "posición publicada en la ficha de theCrag (https://www.thecrag.com/en/climbing/spain/huesca-area/area/4728390738)"
+   },
+   "campos": {
+    "nombre": "Nueno",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/4728390738",
+    "estilos": null,
+    "roca": "limestone",
+    "orient": null,
+    "nv": 31,
+    "gmin": "4a",
+    "gmax": "7a",
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/4728390738",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/huesca-area/area/4728390738"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc-1714023813",
+    "nombre": "Salvatierra (Salvatierra de Esca (Zaragoza))",
+    "lat": 42.65442,
+    "lon": -1.01144,
+    "coord_fuente": "posición publicada en la ficha de theCrag (https://www.thecrag.com/en/climbing/spain/huesca-area/area/1714023813)"
+   },
+   "campos": {
+    "nombre": "Salvatierra",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/1714023813",
+    "estilos": null,
+    "roca": "limestone",
+    "orient": null,
+    "nv": 39,
+    "gmin": "5b",
+    "gmax": "8a",
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/1714023813",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/huesca-area/area/1714023813"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc-5593100007",
+    "nombre": "El Escondite (Ribagorza (Huesca))",
+    "lat": 42.3475,
+    "lon": 0.73996,
+    "coord_fuente": "posición publicada en la ficha de theCrag (https://www.thecrag.com/en/climbing/spain/huesca-area/area/5593100007)"
+   },
+   "campos": {
+    "nombre": "El Escondite",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/5593100007",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": 74,
+    "gmin": "5a",
+    "gmax": "8a+",
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/5593100007",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/huesca-area/area/5593100007"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc-13410098493",
+    "nombre": "Montfalcó / Sector Rainer (Ribagorza (Huesca))",
+    "lat": 42.05207,
+    "lon": 0.65172,
+    "coord_fuente": "posición publicada en la ficha de theCrag (https://www.thecrag.com/en/climbing/spain/huesca-area/area/13410098493)"
+   },
+   "campos": {
+    "nombre": "Montfalcó / Sector Rainer",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/13410098493",
+    "estilos": null,
+    "roca": null,
+    "orient": "S",
+    "nv": 24,
+    "gmin": "4a",
+    "gmax": "7c",
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/13410098493",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/huesca-area/area/13410098493"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc-escales",
+    "nombre": "Sopeira / Escales (Sopeira (Huesca))",
+    "lat": 42.32226,
+    "lon": 0.74487,
+    "coord_fuente": "posición publicada en la ficha de theCrag (https://www.thecrag.com/en/climbing/spain/escales)"
+   },
+   "campos": {
+    "nombre": "Sopeira / Escales",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/escales",
+    "estilos": null,
+    "roca": "limestone",
+    "orient": null,
+    "nv": 78,
+    "gmin": "3b+",
+    "gmax": "8a",
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/escales",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/escales"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc-5236491024",
+    "nombre": "Jurassic Wall (Ribagorza (Huesca))",
+    "lat": 42.3806,
+    "lon": 0.74054,
+    "coord_fuente": "posición publicada en la ficha de theCrag (https://www.thecrag.com/en/climbing/spain/huesca-area/area/5236491024)"
+   },
+   "campos": {
+    "nombre": "Jurassic Wall",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/5236491024",
+    "estilos": null,
+    "roca": "limestone",
+    "orient": "SE",
+    "nv": 41,
+    "gmin": "6a",
+    "gmax": "8a+",
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/5236491024",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/huesca-area/area/5236491024"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc-7859820204",
+    "nombre": "Baserca (Montanuy (Huesca))",
+    "lat": 42.59122,
+    "lon": 0.75626,
+    "coord_fuente": "posición publicada en la ficha de theCrag (https://www.thecrag.com/en/climbing/spain/huesca-area/area/7859820204)"
+   },
+   "campos": {
+    "nombre": "Baserca",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/7859820204",
+    "estilos": null,
+    "roca": "granite",
+    "orient": null,
+    "nv": 25,
+    "gmin": "4b+",
+    "gmax": "6c",
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/7859820204",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/huesca-area/area/7859820204"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc-12354677010",
+    "nombre": "Yeba (Fiscal (Huesca))",
+    "lat": 42.51241,
+    "lon": 0.0148,
+    "coord_fuente": "posición publicada en la ficha de theCrag (https://www.thecrag.com/en/climbing/spain/huesca-area/area/12354677010)"
+   },
+   "campos": {
+    "nombre": "Yeba",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/12354677010",
+    "estilos": null,
+    "roca": "limestone",
+    "orient": null,
+    "nv": 20,
+    "gmin": "6a",
+    "gmax": "7c+",
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/12354677010",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/huesca-area/area/12354677010"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc-7319153223",
+    "nombre": "Túnel de Bielsa, boca sur (Bielsa (Huesca))",
+    "lat": 42.71477,
+    "lon": 0.20107,
+    "coord_fuente": "posición publicada en la ficha de theCrag (https://www.thecrag.com/en/climbing/spain/huesca-area/area/7319153223)"
+   },
+   "campos": {
+    "nombre": "Túnel de Bielsa, boca sur",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/7319153223",
+    "estilos": "h",
+    "roca": null,
+    "orient": null,
+    "nv": 14,
+    "gmin": "WI3+",
+    "gmax": "WI4+",
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/7319153223",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/huesca-area/area/7319153223"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc-6339846576",
+    "nombre": "La Espluga / Rincón de Cecilia (Sobrarbe (Huesca))",
+    "lat": 42.60245,
+    "lon": 0.24074,
+    "coord_fuente": "posición publicada en la ficha de theCrag (https://www.thecrag.com/en/climbing/spain/huesca-area/area/6339846576)"
+   },
+   "campos": {
+    "nombre": "La Espluga / Rincón de Cecilia",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/6339846576",
+    "estilos": null,
+    "roca": "limestone",
+    "orient": null,
+    "nv": 36,
+    "gmin": "6a",
+    "gmax": "8a+",
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/6339846576",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/huesca-area/area/6339846576"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc-12355441236",
+    "nombre": "Rincón de Sin (Tella-Sin (Huesca))",
+    "lat": 42.57212,
+    "lon": 0.19876,
+    "coord_fuente": "posición publicada en la ficha de theCrag (https://www.thecrag.com/en/climbing/spain/huesca-area/area/12355441236)"
+   },
+   "campos": {
+    "nombre": "Rincón de Sin",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/12355441236",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": 128,
+    "gmin": "5c",
+    "gmax": "8c",
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/12355441236",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/huesca-area/area/12355441236"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc-1839321249",
+    "nombre": "Super Devotas (Sobrarbe (Huesca))",
+    "lat": 42.56214,
+    "lon": 0.2021,
+    "coord_fuente": "posición publicada en la ficha de theCrag (https://www.thecrag.com/en/climbing/spain/huesca-area/area/1839321249)"
+   },
+   "campos": {
+    "nombre": "Super Devotas",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/1839321249",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": 15,
+    "gmin": "7c+",
+    "gmax": "8b",
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/1839321249",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/huesca-area/area/1839321249"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc-7313009766",
+    "nombre": "Bal de Chistau (Plan/Gistaín (Huesca))",
+    "lat": 42.60741,
+    "lon": 0.35712,
+    "coord_fuente": "posición publicada en la ficha de theCrag (https://www.thecrag.com/en/climbing/spain/huesca-area/area/7313009766)"
+   },
+   "campos": {
+    "nombre": "Bal de Chistau",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/7313009766",
+    "estilos": null,
+    "roca": "limestone",
+    "orient": null,
+    "nv": 47,
+    "gmin": "3c",
+    "gmax": "8c",
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/7313009766",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/huesca-area/area/7313009766"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc-6426547026",
+    "nombre": "El Peñueco (Zaragoza)",
+    "lat": 41.51976,
+    "lon": -1.50868,
+    "coord_fuente": "posición publicada en la ficha de theCrag (https://www.thecrag.com/es/escalar/spain/aragon/area/6426547026)"
+   },
+   "campos": {
+    "nombre": "El Peñueco",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/aragon/area/6426547026",
+    "estilos": null,
+    "roca": "limestone",
+    "orient": null,
+    "nv": 18,
+    "gmin": "5a",
+    "gmax": "7c",
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/aragon/area/6426547026",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/aragon/area/6426547026"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc-4025044797",
+    "nombre": "Parque de las Delicias (Zaragoza (ciudad))",
+    "lat": 41.64729,
+    "lon": -0.9112,
+    "coord_fuente": "posición publicada en la ficha de theCrag (https://www.thecrag.com/es/escalar/spain/aragon/area/4025044797)"
+   },
+   "campos": {
+    "nombre": "Parque de las Delicias",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/aragon/area/4025044797",
+    "estilos": "b",
+    "roca": null,
+    "orient": null,
+    "nv": 21,
+    "gmin": "5A",
+    "gmax": "6A+",
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/aragon/area/4025044797",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/aragon/area/4025044797"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc-5402929521",
+    "nombre": "Untzillaitz Sur (Aramaio/Abadiño)",
+    "lat": 43.12701,
+    "lon": -2.64746,
+    "coord_fuente": "posición publicada en la ficha de theCrag (https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/5402929521)"
+   },
+   "campos": {
+    "nombre": "Untzillaitz Sur",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/5402929521",
+    "estilos": null,
+    "roca": "limestone",
+    "orient": null,
+    "nv": 355,
+    "gmin": "4a",
+    "gmax": "8a",
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/5402929521",
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Bizkaia (zona 41): Untzillatx S permitido; Untzillatx W-Fraileburu prohibido 1/2–15/9. https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/5402929521"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc-9507843798",
+    "nombre": "Sierra de Cantabria (Álava/La Rioja)",
+    "lat": 42.60591,
+    "lon": -2.54643,
+    "coord_fuente": "posición publicada en la ficha de theCrag (https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/9507843798)"
+   },
+   "campos": {
+    "nombre": "Sierra de Cantabria",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/9507843798",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": 304,
+    "gmin": "5c",
+    "gmax": "8c",
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/9507843798",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/9507843798"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc-7023330879",
+    "nombre": "Trucios / Turtzioz (Turtzioz (Bizkaia))",
+    "lat": 43.28316,
+    "lon": -3.24772,
+    "coord_fuente": "posición publicada en la ficha de theCrag (https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/7023330879)"
+   },
+   "campos": {
+    "nombre": "Trucios / Turtzioz",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/7023330879",
+    "estilos": null,
+    "roca": "limestone",
+    "orient": null,
+    "nv": 126,
+    "gmin": "5a",
+    "gmax": "8c",
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/7023330879",
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Bizkaia (zona 39): Basinagre y Peñalba Arroila/Barranco prohibidos todo el año; Peña del Sol permitida. https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/7023330879"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc-9483941457",
+    "nombre": "Lizarrusti (Ataun (Gipuzkoa))",
+    "lat": 42.96959,
+    "lon": -2.10773,
+    "coord_fuente": "posición publicada en la ficha de theCrag (https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/9483941457)"
+   },
+   "campos": {
+    "nombre": "Lizarrusti",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/9483941457",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": 100,
+    "gmin": "4b+",
+    "gmax": "8b+",
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/9483941457",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/9483941457"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc-apellaniz",
+    "nombre": "Apellániz / Los Piñones (Arraia-Maeztu (Álava))",
+    "lat": 42.73673,
+    "lon": -2.49082,
+    "coord_fuente": "posición publicada en la ficha de theCrag (https://www.thecrag.com/en/climbing/spain/apellaniz)"
+   },
+   "campos": {
+    "nombre": "Apellániz / Los Piñones",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/apellaniz",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": 90,
+    "gmin": "6a",
+    "gmax": "8c+",
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/apellaniz",
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Parque Natural de Izki (Decreto 200/2000): la escalada solo se permite en los cortados sobre Apellániz. https://montanaregulada.org/area/apellaniz"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/apellaniz"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc-el-convento",
+    "nombre": "El Convento (Santa Cruz de Campezo (Álava))",
+    "lat": 42.69279,
+    "lon": -2.36685,
+    "coord_fuente": "posición publicada en la ficha de theCrag (https://www.thecrag.com/en/climbing/spain/el-convento)"
+   },
+   "campos": {
+    "nombre": "El Convento",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/el-convento",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": 57,
+    "gmin": "4a",
+    "gmax": "8c+",
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/el-convento",
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Prohibido escalar del 1/3 al 15/8 en la escuela de El Convento. https://montanaregulada.org/area/el-convento-de-pierola"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/el-convento"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc-7998018255",
+    "nombre": "Ametzorbe (Bizkaia)",
+    "lat": 43.21927,
+    "lon": -2.63266,
+    "coord_fuente": "posición publicada en la ficha de theCrag (https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/7998018255)"
+   },
+   "campos": {
+    "nombre": "Ametzorbe",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/7998018255",
+    "estilos": null,
+    "roca": "sandstone",
+    "orient": null,
+    "nv": 47,
+    "gmin": "4c",
+    "gmax": "7a",
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/7998018255",
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Bizkaia (zona 1): permitida. https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/7998018255"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc-8168566725",
+    "nombre": "Bitorikako Kantera / Balcón de Maritxu (Gipuzkoa)",
+    "lat": 43.14956,
+    "lon": -2.95565,
+    "coord_fuente": "posición publicada en la ficha de theCrag (https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8168566725)"
+   },
+   "campos": {
+    "nombre": "Bitorikako Kantera / Balcón de Maritxu",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8168566725",
+    "estilos": null,
+    "roca": "limestone",
+    "orient": "S",
+    "nv": 46,
+    "gmin": "4b",
+    "gmax": "7a",
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8168566725",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8168566725"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc-1713274737",
+    "nombre": "Sobrón (Valdegovía (Álava))",
+    "lat": 42.76546,
+    "lon": -3.08843,
+    "coord_fuente": "posición publicada en la ficha de theCrag (https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/1713274737)"
+   },
+   "campos": {
+    "nombre": "Sobrón",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/1713274737",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": 40,
+    "gmin": "6a",
+    "gmax": "7b",
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/1713274737",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/1713274737"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc-5586437064",
+    "nombre": "Puntas (Gipuzkoa)",
+    "lat": 43.33526,
+    "lon": -1.92627,
+    "coord_fuente": "posición publicada en la ficha de theCrag (https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/5586437064)"
+   },
+   "campos": {
+    "nombre": "Puntas",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/5586437064",
+    "estilos": null,
+    "roca": "sandstone",
+    "orient": null,
+    "nv": 33,
+    "gmin": "3b",
+    "gmax": "6c+",
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/5586437064",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/5586437064"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc-6004733394",
+    "nombre": "San Marcos / Atxipi (Gipuzkoa)",
+    "lat": 43.29481,
+    "lon": -1.91582,
+    "coord_fuente": "posición publicada en la ficha de theCrag (https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/6004733394)"
+   },
+   "campos": {
+    "nombre": "San Marcos / Atxipi",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/6004733394",
+    "estilos": null,
+    "roca": "limestone",
+    "orient": null,
+    "nv": 32,
+    "gmin": "4c",
+    "gmax": "7b+",
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/6004733394",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/6004733394"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc-6578904945",
+    "nombre": "Alkiza (Alkiza (Gipuzkoa))",
+    "lat": 43.1713,
+    "lon": -2.1258,
+    "coord_fuente": "posición publicada en la ficha de theCrag (https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/6578904945)"
+   },
+   "campos": {
+    "nombre": "Alkiza",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/6578904945",
+    "estilos": null,
+    "roca": "limestone",
+    "orient": "N",
+    "nv": 29,
+    "gmin": "6b+",
+    "gmax": "8b+",
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/6578904945",
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Gipuzkoa (Diputación y Federación Guipuzcoana): Endaitzburu prohibido todo el año; Hargorri prohibido 1/4–30/9; Belako haitza sin restricciones. https://montanaregulada.org/area/alkiza"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/6578904945"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc-6270651066",
+    "nombre": "Besaide (Arrasate (Gipuzkoa))",
+    "lat": 43.08959,
+    "lon": -2.54076,
+    "coord_fuente": "posición publicada en la ficha de theCrag (https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/6270651066)"
+   },
+   "campos": {
+    "nombre": "Besaide",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/6270651066",
+    "estilos": null,
+    "roca": "limestone",
+    "orient": "S",
+    "nv": 23,
+    "gmin": "5a",
+    "gmax": "7b",
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/6270651066",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/6270651066"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc-2547022515",
+    "nombre": "Pikoketa (Oiartzun (Gipuzkoa))",
+    "lat": 43.29902,
+    "lon": -1.81944,
+    "coord_fuente": "posición publicada en la ficha de theCrag (https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/2547022515)"
+   },
+   "campos": {
+    "nombre": "Pikoketa",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/2547022515",
+    "estilos": null,
+    "roca": "conglomerate",
+    "orient": null,
+    "nv": 23,
+    "gmin": "4b",
+    "gmax": "7c+",
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/2547022515",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/2547022515"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc-9901061778",
+    "nombre": "Sastarraingo harrobia (Gipuzkoa)",
+    "lat": 43.23746,
+    "lon": -2.27668,
+    "coord_fuente": "posición publicada en la ficha de theCrag (https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/9901061778)"
+   },
+   "campos": {
+    "nombre": "Sastarraingo harrobia",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/9901061778",
+    "estilos": null,
+    "roca": "limestone",
+    "orient": "S",
+    "nv": 22,
+    "gmin": "3b",
+    "gmax": "7c",
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/9901061778",
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Prohibido escalar de marzo a agosto por nidificación. https://montanaregulada.org/area/sastarrain-sastarrainen"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/9901061778"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc-clavijo",
+    "nombre": "Clavijo (Clavijo (La Rioja))",
+    "lat": 42.3501,
+    "lon": -2.42753,
+    "coord_fuente": "posición publicada en la ficha de theCrag (https://www.thecrag.com/es/escalar/spain/clavijo)"
+   },
+   "campos": {
+    "nombre": "Clavijo",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/clavijo",
+    "estilos": null,
+    "roca": "conglomerate",
+    "orient": "NW",
+    "nv": 135,
+    "gmin": "3a",
+    "gmax": "8a+",
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/clavijo",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/clavijo"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc-1849949205",
+    "nombre": "Anguiano (Anguiano (La Rioja))",
+    "lat": 42.25921,
+    "lon": -2.7676,
+    "coord_fuente": "posición publicada en la ficha de theCrag (https://www.thecrag.com/es/escalar/spain/area/1849949205)"
+   },
+   "campos": {
+    "nombre": "Anguiano",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/1849949205",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": 85,
+    "gmin": "5a",
+    "gmax": "7b+",
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/area/1849949205",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/area/1849949205"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc-1850140845",
+    "nombre": "Nalda (Nalda (La Rioja))",
+    "lat": 42.31467,
+    "lon": -2.47693,
+    "coord_fuente": "posición publicada en la ficha de theCrag (https://www.thecrag.com/es/escalar/spain/area/1850140845)"
+   },
+   "campos": {
+    "nombre": "Nalda",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/area/1850140845",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": 80,
+    "gmin": "4a",
+    "gmax": "8b",
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/area/1850140845",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/area/1850140845"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc-nieva-de-cameros",
+    "nombre": "Nieva de Cameros (Nieva de Cameros (La Rioja))",
+    "lat": 42.22225,
+    "lon": -2.66278,
+    "coord_fuente": "posición publicada en la ficha de theCrag (https://www.thecrag.com/es/escalar/spain/nieva-de-cameros)"
+   },
+   "campos": {
+    "nombre": "Nieva de Cameros",
+    "web_escaladores": "https://www.thecrag.com/es/escalar/spain/nieva-de-cameros",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": 21,
+    "gmin": "3a",
+    "gmax": "6c",
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/nieva-de-cameros",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/nieva-de-cameros"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc-lamindano",
+    "nombre": "Lamindano / Illunbe (Dima (Bizkaia))",
+    "lat": 43.12937,
+    "lon": -2.76023,
+    "coord_fuente": "posición publicada en la ficha de theCrag (https://www.thecrag.com/en/climbing/spain/lamindano)"
+   },
+   "campos": {
+    "nombre": "Lamindano / Illunbe",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/lamindano",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": 44,
+    "gmin": "4b",
+    "gmax": "7b+",
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/lamindano",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/lamindano"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc-arnedillo",
+    "nombre": "Arnedillo (Arnedillo (La Rioja))",
+    "lat": 42.21341,
+    "lon": -2.23014,
+    "coord_fuente": "posición publicada en la ficha de theCrag (https://www.thecrag.com/pt/escalando/spain/arnedillo)"
+   },
+   "campos": {
+    "nombre": "Arnedillo",
+    "web_escaladores": "https://www.thecrag.com/pt/escalando/spain/arnedillo",
+    "estilos": null,
+    "roca": "limestone",
+    "orient": null,
+    "nv": 112,
+    "gmin": "3a",
+    "gmax": "8b",
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/pt/escalando/spain/arnedillo",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/pt/escalando/spain/arnedillo"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "tc-aguake",
+    "nombre": "Aguake (Álava)",
+    "lat": 42.70638,
+    "lon": -2.39703,
+    "coord_fuente": "posición publicada en la ficha de theCrag (https://www.thecrag.com/de/klettern/spain/aguake)"
+   },
+   "campos": {
+    "nombre": "Aguake",
+    "web_escaladores": "https://www.thecrag.com/de/klettern/spain/aguake",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": 25,
+    "gmin": "6a",
+    "gmax": "8a",
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/de/klettern/spain/aguake",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/de/klettern/spain/aguake"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "bz-mugarra",
+    "nombre": "Mugarra (Mañaria (Bizkaia))",
+    "lat": 43.15247,
+    "lon": -2.68391,
+    "coord_fuente": "último punto del track oficial de aproximación (KML) de la Diputación Foral de Bizkaia en https://www.bizkaia.eus/kirolak/escalada/zona-escalada/-/asset_publisher/Jr1pkxIhZPnM/content/escalada-mugarra/880303 — revisar que es el pie de vía"
+   },
+   "campos": {
+    "nombre": "Mugarra",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/mugarra",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.bizkaia.eus/kirolak/escalada/zona-escalada/-/asset_publisher/Jr1pkxIhZPnM/content/escalada-mugarra/880303",
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Bizkaia (zona 29): Pared principal prohibida todo el año; Extraplomo y cara N prohibido 1/1–31/8; Koabe 1/1–15/9; Extraplomo inferior y Cantera de mármol permitidos. https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
+   },
+   "fuentes": [
+    "https://www.bizkaia.eus/kirolak/escalada/zona-escalada/-/asset_publisher/Jr1pkxIhZPnM/content/escalada-mugarra/880303",
+    "https://www.thecrag.com/en/climbing/spain/mugarra"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "bz-bedartzandi",
+    "nombre": "Bedartzandi (Aulesti (Bizkaia))",
+    "lat": 43.28652,
+    "lon": -2.53734,
+    "coord_fuente": "último punto del track oficial de aproximación (KML) de la Diputación Foral de Bizkaia en https://www.bizkaia.eus/kirolak/escalada/zona-escalada/-/asset_publisher/Jr1pkxIhZPnM/content/bedartzandi-aulesti/880303 — revisar que es el pie de vía"
+   },
+   "campos": {
+    "nombre": "Bedartzandi",
+    "web_escaladores": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/12424567245",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.bizkaia.eus/kirolak/escalada/zona-escalada/-/asset_publisher/Jr1pkxIhZPnM/content/bedartzandi-aulesti/880303",
+    "croquis": null,
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.bizkaia.eus/kirolak/escalada/zona-escalada/-/asset_publisher/Jr1pkxIhZPnM/content/bedartzandi-aulesti/880303",
+    "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/12424567245"
+   ],
+   "confianza": "media"
   }
  ],
  "faltan": [
-  {
-   "nombre": "Castillonroi",
-   "municipio": "Castillonroig (Huesca)",
-   "enlace": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/803322864",
-   "vias_thecrag": 125
-  },
-  {
-   "nombre": "Gabasa",
-   "municipio": "Peralta de Calasanz (Huesca)",
-   "enlace": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/8769660138",
-   "vias_thecrag": 50
-  },
   {
    "nombre": "Cresta Vilet",
    "municipio": "Huesca",
    "enlace": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/12463638264",
    "vias_thecrag": 22
-  },
-  {
-   "nombre": "Pico del Águila",
-   "municipio": "Arguis (Huesca)",
-   "enlace": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/4612293459",
-   "vias_thecrag": 25
-  },
-  {
-   "nombre": "Nueno",
-   "municipio": "Nueno (Huesca)",
-   "enlace": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/4728390738",
-   "vias_thecrag": 31
-  },
-  {
-   "nombre": "Salvatierra",
-   "municipio": "Salvatierra de Esca (Zaragoza)",
-   "enlace": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/1714023813",
-   "vias_thecrag": 20
-  },
-  {
-   "nombre": "El Escondite",
-   "municipio": "Ribagorza (Huesca)",
-   "enlace": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/5593100007",
-   "vias_thecrag": 74
-  },
-  {
-   "nombre": "Montfalcó / Sector Rainer",
-   "municipio": "Ribagorza (Huesca)",
-   "enlace": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/13410098493",
-   "vias_thecrag": 24
-  },
-  {
-   "nombre": "Sopeira / Escales",
-   "municipio": "Sopeira (Huesca)",
-   "enlace": "https://www.thecrag.com/en/climbing/spain/escales",
-   "vias_thecrag": 78
   },
   {
    "nombre": "Viaducto",
@@ -8976,58 +10582,10 @@
    "vias_thecrag": 23
   },
   {
-   "nombre": "Jurassic Wall",
-   "municipio": "Ribagorza (Huesca)",
-   "enlace": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/5236491024",
-   "vias_thecrag": 41
-  },
-  {
-   "nombre": "Baserca",
-   "municipio": "Montanuy (Huesca)",
-   "enlace": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/7859820204",
-   "vias_thecrag": 25
-  },
-  {
    "nombre": "Alto Valle de Isábena (Alins)",
    "municipio": "Isábena (Huesca)",
    "enlace": "https://www.thecrag.com/en/climbing/spain/valle-de-isabena/alins",
    "vias_thecrag": 112
-  },
-  {
-   "nombre": "Yeba",
-   "municipio": "Fiscal (Huesca)",
-   "enlace": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/12354677010",
-   "vias_thecrag": 20
-  },
-  {
-   "nombre": "Túnel de Bielsa, boca sur",
-   "municipio": "Bielsa (Huesca)",
-   "enlace": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/7319153223",
-   "vias_thecrag": 14
-  },
-  {
-   "nombre": "La Espluga / Rincón de Cecilia",
-   "municipio": "Sobrarbe (Huesca)",
-   "enlace": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/6339846576",
-   "vias_thecrag": 36
-  },
-  {
-   "nombre": "Rincón de Sin",
-   "municipio": "Tella-Sin (Huesca)",
-   "enlace": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/12355441236",
-   "vias_thecrag": 128
-  },
-  {
-   "nombre": "Super Devotas",
-   "municipio": "Sobrarbe (Huesca)",
-   "enlace": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/1839321249",
-   "vias_thecrag": 15
-  },
-  {
-   "nombre": "Bal de Chistau",
-   "municipio": "Plan/Gistaín (Huesca)",
-   "enlace": "https://www.thecrag.com/en/climbing/spain/huesca-area/area/7313009766",
-   "vias_thecrag": 47
   },
   {
    "nombre": "Raya de Lubierre",
@@ -9042,88 +10600,10 @@
    "vias_thecrag": 138
   },
   {
-   "nombre": "El Peñueco",
-   "municipio": "Zaragoza",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/aragon/area/6426547026",
-   "vias_thecrag": 18
-  },
-  {
-   "nombre": "Parque de las Delicias",
-   "municipio": "Zaragoza (ciudad)",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/aragon/area/4025044797",
-   "vias_thecrag": 21
-  },
-  {
    "nombre": "Prao de la Caridad",
    "municipio": "Orihuela del Tremedal (Teruel)",
    "enlace": "https://www.thecrag.com/es/escalar/spain/aragon/area/5222791662",
    "vias_thecrag": 18
-  },
-  {
-   "nombre": "Untzillaitz Sur",
-   "municipio": "Aramaio/Abadiño",
-   "enlace": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/5402929521",
-   "vias_thecrag": 355,
-   "regulacion": "Bizkaia (zona 41): Untzillatx S permitido; Untzillatx W-Fraileburu prohibido 1/2–15/9. https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
-  },
-  {
-   "nombre": "Sierra de Cantabria",
-   "municipio": "Álava/La Rioja",
-   "enlace": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/9507843798",
-   "vias_thecrag": 304
-  },
-  {
-   "nombre": "Trucios / Turtzioz",
-   "municipio": "Turtzioz (Bizkaia)",
-   "enlace": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/7023330879",
-   "vias_thecrag": 126,
-   "regulacion": "Bizkaia (zona 39): Basinagre y Peñalba Arroila/Barranco prohibidos todo el año; Peña del Sol permitida. https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
-  },
-  {
-   "nombre": "Lizarrusti",
-   "municipio": "Ataun (Gipuzkoa)",
-   "enlace": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/9483941457",
-   "vias_thecrag": 100
-  },
-  {
-   "nombre": "Apellániz / Los Piñones",
-   "municipio": "Arraia-Maeztu (Álava)",
-   "enlace": "https://www.thecrag.com/en/climbing/spain/apellaniz",
-   "vias_thecrag": 90,
-   "regulacion": "Parque Natural de Izki (Decreto 200/2000): la escalada solo se permite en los cortados sobre Apellániz. https://montanaregulada.org/area/apellaniz"
-  },
-  {
-   "nombre": "El Convento",
-   "municipio": "Santa Cruz de Campezo (Álava)",
-   "enlace": "https://www.thecrag.com/en/climbing/spain/el-convento",
-   "vias_thecrag": 57,
-   "regulacion": "Prohibido escalar del 1/3 al 15/8 en la escuela de El Convento. https://montanaregulada.org/area/el-convento-de-pierola"
-  },
-  {
-   "nombre": "Mugarra",
-   "municipio": "Mañaria (Bizkaia)",
-   "enlace": "https://www.thecrag.com/en/climbing/spain/mugarra",
-   "vias_thecrag": 51,
-   "regulacion": "Bizkaia (zona 29): Pared principal prohibida todo el año; Extraplomo y cara N prohibido 1/1–31/8; Koabe 1/1–15/9; Extraplomo inferior y Cantera de mármol permitidos. https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
-  },
-  {
-   "nombre": "Ametzorbe",
-   "municipio": "Bizkaia",
-   "enlace": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/7998018255",
-   "vias_thecrag": 47,
-   "regulacion": "Bizkaia (zona 1): permitida. https://www.bizkaia.eus/Home2/archivos/DPTO9/Temas/Pdf/Patrimonio_Natural/ESCALADA/Araudia_Regulaciones.pdf"
-  },
-  {
-   "nombre": "Bitorikako Kantera / Balcón de Maritxu",
-   "municipio": "Gipuzkoa",
-   "enlace": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8168566725",
-   "vias_thecrag": 46
-  },
-  {
-   "nombre": "Lamindano / Illunbe",
-   "municipio": "Dima (Bizkaia)",
-   "enlace": "https://www.thecrag.com/en/climbing/spain/lamindano",
-   "vias_thecrag": 44
   },
   {
    "nombre": "Azpeitiko kantera",
@@ -9132,102 +10612,16 @@
    "vias_thecrag": 42
   },
   {
-   "nombre": "Sobrón",
-   "municipio": "Valdegovía (Álava)",
-   "enlace": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/1713274737",
-   "vias_thecrag": 40
-  },
-  {
    "nombre": "Haitzartea",
    "municipio": "Gipuzkoa",
    "enlace": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/9593344650",
    "vias_thecrag": 39
   },
   {
-   "nombre": "Puntas",
-   "municipio": "Gipuzkoa",
-   "enlace": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/5586437064",
-   "vias_thecrag": 33
-  },
-  {
-   "nombre": "San Marcos / Atxipi",
-   "municipio": "Gipuzkoa",
-   "enlace": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/6004733394",
-   "vias_thecrag": 32
-  },
-  {
-   "nombre": "Bedartzandi",
-   "municipio": "Aulesti (Bizkaia)",
-   "enlace": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/12424567245",
-   "vias_thecrag": 31
-  },
-  {
-   "nombre": "Alkiza",
-   "municipio": "Alkiza (Gipuzkoa)",
-   "enlace": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/6578904945",
-   "vias_thecrag": 29,
-   "regulacion": "Gipuzkoa (Diputación y Federación Guipuzcoana): Endaitzburu prohibido todo el año; Hargorri prohibido 1/4–30/9; Belako haitza sin restricciones. https://montanaregulada.org/area/alkiza"
-  },
-  {
    "nombre": "Txoritokieta",
    "municipio": "Errenteria/Astigarraga (Gipuzkoa)",
    "enlace": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/9745528197",
    "vias_thecrag": 28
-  },
-  {
-   "nombre": "Aguake",
-   "municipio": "Álava",
-   "enlace": "https://www.thecrag.com/en/climbing/spain/aguake",
-   "vias_thecrag": 25
-  },
-  {
-   "nombre": "Besaide",
-   "municipio": "Arrasate (Gipuzkoa)",
-   "enlace": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/6270651066",
-   "vias_thecrag": 23
-  },
-  {
-   "nombre": "Pikoketa",
-   "municipio": "Oiartzun (Gipuzkoa)",
-   "enlace": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/2547022515",
-   "vias_thecrag": 23
-  },
-  {
-   "nombre": "Sastarraingo harrobia",
-   "municipio": "Gipuzkoa",
-   "enlace": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/9901061778",
-   "vias_thecrag": 22,
-   "regulacion": "Prohibido escalar de marzo a agosto por nidificación. https://montanaregulada.org/area/sastarrain-sastarrainen"
-  },
-  {
-   "nombre": "Clavijo",
-   "municipio": "Clavijo (La Rioja)",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/clavijo",
-   "vias_thecrag": 135
-  },
-  {
-   "nombre": "Arnedillo",
-   "municipio": "Arnedillo (La Rioja)",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/arnedillo",
-   "vias_thecrag": 112
-  },
-  {
-   "nombre": "Anguiano",
-   "municipio": "Anguiano (La Rioja)",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/area/1849949205",
-   "vias_thecrag": 85
-  },
-  {
-   "nombre": "Nalda",
-   "municipio": "Nalda (La Rioja)",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/area/1850140845",
-   "vias_thecrag": 80
-  },
-  {
-   "nombre": "Nieva de Cameros",
-   "municipio": "Nieva de Cameros (La Rioja)",
-   "enlace": "https://www.thecrag.com/es/escalar/spain/nieva-de-cameros",
-   "vias_thecrag": 21
   },
   {
    "nombre": "Autol",
