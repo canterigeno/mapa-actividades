@@ -1,6 +1,6 @@
 {
- "version": "faltan-nordico v2 (2026-12-10 13:50, deportista local cat) · antes: faltan-nordico v1 (2026-12-10 13:43, deportista local cat)",
- "nota": "Estaciones o circuitos de esquí nórdico de España que faltan en el tipo nuevo «Esquí nórdico» porque OpenStreetMap no tiene la estación ni sus pistas nordic (sin coordenadas reutilizables). Para revisar: confirmar que siguen abiertas y su posición. v2: Tavascan y Virós-Vallferrera pasan al mapa con la posición de Wikidata; Bonabé, Pineta, Linza, Abodi, La Ragua y Griegos siguen aquí con su estado.",
+ "version": "faltan-nordico v3 (2026-12-10 23:05, deportista local cat) · antes: faltan-nordico v2 (2026-12-10 13:50, deportista local cat)",
+ "nota": "Estaciones o circuitos de esquí nórdico de España que faltan en el tipo nuevo «Esquí nórdico» porque OpenStreetMap no tiene la estación ni sus pistas nordic (sin coordenadas reutilizables). Para revisar: confirmar que siguen abiertas y su posición. v2: Tavascan y Virós-Vallferrera pasan al mapa con la posición de Wikidata; Bonabé, Pineta, Linza, Abodi, La Ragua y Griegos siguen aquí con su estado. v3: Puerto de la Ragua pasa al mapa (decisión de Rafael 23:04; posición de OSM citada).",
  "faltan": [
   {
    "nombre": "Bonabé (esquí nòrdic)",
@@ -29,13 +29,6 @@
    "municipio": "Ochagavía/Izalzu (Navarra)",
    "enlace": "https://www.escapadarural.com/que-hacer/ochagavia-otsagabia/abodi-irati",
    "estado": "no se ha podido confirmar que siga funcionando ni su posición oficial; Wikidata solo tiene el monte y un dolmen"
-  },
-  {
-   "nombre": "Puerto de la Ragua (estación recreativa, fondo)",
-   "actividad": "esquí nórdico",
-   "municipio": "Nevada (Granada), límite con Almería",
-   "enlace": "https://www.puertodelaragua.com/",
-   "estado": "existe (ficha oficial de spain.info/Turespaña, web puertodelaragua.com, unos 2.000 m) pero ni la ficha oficial ni Wikidata dan la posición; OSM la tiene como «Puerto de la Ragua» (w1572030292): decidir si vale OSM"
   },
   {
    "nombre": "Griegos (esquí de fondo)",
