@@ -1,3 +1,4 @@
+// CanterMaps v3.50 (2026-12-10 23:50, CanterMaps invierno — deportista local): rutas de invierno y montaña de OTRAS FUENTES (fu = 'o': Visit Andorra, OSM…; fuente y enlace en x.fn/x.fu, qué es el punto en x.pt, duración x.du, época x.ep, acceso x.ac, más fuentes x.fx) y AVISO DE REGULACIÓN (x.reg + x.ru) en las fichas de invierno y en las de Camptocamp (columna 18 de su capa); el hielo/mixto de otras fuentes se reconoce por x.gr.
 // CanterMaps v3.49 (2026-12-10, chat CanterMaps continuación): en las fichas de escalada, el «Origen del punto» de La Zona Sucia y otros blogs ya no sale como «portal oficial» (sale «blog La Zona Sucia» o el dominio).
 // CanterMaps v3.48 (2026-12-10 19:55, Rafael 19:48): las filas de otras fuentes de escalada se pueden ocultar (extra.oc / extra.mo, p. ej. «Duplicado de …»): salen solo con «Zonas sin datos» y la ficha dice por qué.
 // CanterMaps v3.47 (2026-12-10 18:30, decisión de Rafael 18:25): POSIBLE PARKING — los parkings deducidos (ps_fu/pi_fu empieza por «[deducido…]»; la base de los trozos trae ps_d/pi_d) salen en NARANJA (#ef6c00) con borde discontinuo y «?» en el mapa, «Posible parking (deducido …)» en naranja en la ficha y línea en la leyenda; primeros: 7 barrancos de Aragón deducidos de la reseña de Descente-Canyon; ver «v3.47».
@@ -1050,8 +1051,8 @@ function cargaY(k) {
       wesc: x.web || '', cq: x.cq || '', og: x.or || '', reg: x.reg || '', pk: x.pk || null, ap: x.ap || '', ne: x.ne || '', gap: x.gap || '', nva: x.nva || 0});
       const y = nuevos[nuevos.length - 1], i = y.pr.indexOf(' · ⚠ '); if (i >= 0) { if (!y.reg) y.reg = y.pr.slice(i + 5); y.pr = y.pr.slice(0, i); } }); }   // v3.38: datos de escalador; la regulación que venía pegada a la zona, aparte   // v3.28: otras fuentes de escalada (lote del jueves 2026-12-10)
     else if (k === 'n') j.rows.forEach((r, gi) => nuevos.push({gi, y: 'n', la: r[0], lo: r[1], osm: String(r[2]).split(';'), n: r[3], gg: r[4], tp: r[5], dif: r[6], c: r[7], web: r[8],
-      pr: pv[r[9]][0], cc: pv[r[9]][1], av: r[10], fu: r[11] || '', x: r[12] || {}}));   // E-114 v1.86   // v3.33: fu = fuente ('' OSM, 'd' Data ES, 'c' Camptocamp), x = datos extra
-    else if (k === 'm') j.rows.forEach((r, gi) => nuevos.push({gi, y: 'm', la: r[0], lo: r[1], id: r[2], n: r[3], gg: r[4], gr: r[5], c: r[6], dn: r[7], am: r[8], or: r[9], du: r[10], rs: r[11], lg: r[12], pr: pv[r[13]][0], cc: pv[r[13]][1], av: r[14], ma: r[15]}));
+      pr: pv[r[9]][0], cc: pv[r[9]][1], av: r[10], fu: r[11] || '', x: r[12] || {}, gr: (r[12] || {}).gr || ''}));   // v3.50: gr para hielo/mixto   // E-114 v1.86   // v3.33: fu = fuente ('' OSM, 'd' Data ES, 'c' Camptocamp), x = datos extra
+    else if (k === 'm') j.rows.forEach((r, gi) => nuevos.push({gi, y: 'm', la: r[0], lo: r[1], id: r[2], n: r[3], gg: r[4], gr: r[5], c: r[6], dn: r[7], am: r[8], or: r[9], du: r[10], rs: r[11], lg: r[12], pr: pv[r[13]][0], cc: pv[r[13]][1], av: r[14], ma: r[15], x: r[17] || {}}));   // v3.50: x = regulación
     else j.rows.forEach((r, gi) => nuevos.push({gi, y: 'r', la: r[0], lo: r[1], id: r[2], n: r[3], pl: r[4], al: r[5], fl: r[6] || '', pc: r[7], pr: pv[r[8]][0], cc: pv[r[8]][1], dup: r[9], u: r[10]}));
     const base = Y.length; Y = Y.concat(nuevos); geoAsigna(nuevos, k);   // E-114 v1.79
     nuevos.forEach((y, i) => { const m = y.y === 'z' ? L.marker([y.la, y.lo], {icon: zIco(y), title: (zRegK(zDat(y).reg) === 'r' ? '⛔ ' : zRegK(zDat(y).reg) === 'n' ? '⚠ ' : '') + y.n}) : y.y === 'b' ? L.marker([y.la, y.lo], {icon: icoAct('B', COL[LVC[y.lv]] || COL.gris), title: y.n})
@@ -1130,16 +1131,18 @@ function fichaY(y) {
   if (y.y === 'n') {   // E-114 v1.86: ruta de invierno de OpenStreetMap (ODbL)   // v3.33: cada punto con SU fuente y licencia (OSM, Data ES o Camptocamp)
     const url = k => `https://www.openstreetmap.org/${({n: 'node', w: 'way', r: 'relation'})[k[0]]}/${k.slice(1)}`, x = y.x || {};
     const FU = y.fu === 'd' ? ['Data ES', `https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=${encodeURIComponent(y.osm[0])}`, 'censo Data ES del Ministère des Sports (Francia)', 'Licence Ouverte 2.0', 'https://www.etalab.gouv.fr/licence-ouverte-open-licence/']
+      : y.fu === 'o' ? [x.fn || 'Otra fuente', x.fu || '', x.fn || 'otra fuente', 'datos factuales citados', x.fu || '']
       : y.fu === 'c' ? ['Camptocamp', `https://www.camptocamp.org/routes/${y.osm[0]}`, 'Camptocamp.org · © sus colaboradores', 'CC BY-SA 3.0', 'https://creativecommons.org/licenses/by-sa/3.0/deed.es'] : null;
     const R = [['Tipo', y.tp[0].toUpperCase() + y.tp.slice(1) + ' (' + (FU ? FU[0] : 'OpenStreetMap') + ')'], ['Dificultad', y.dif ? y.dif + ' (según ' + (FU ? FU[0] : 'OSM') + ')' : 'sin dato en ' + (FU ? FU[0] : 'OSM')],
-      x.dn ? ['Desnivel', '+' + x.dn + ' m'] : null, x.or ? ['Orientación', x.or] : null, x.gr ? ['Grados', x.gr] : null, x.km ? ['Longitud', x.km + ' km (declarada)'] : null,
+      x.dn ? ['Desnivel', '+' + x.dn + ' m'] : null, x.or ? ['Orientación', x.or] : null, x.gr ? ['Grados', x.gr] : null, x.km ? ['Longitud', x.km + ' km (declarada)'] : null, x.du ? ['Duración', x.du] : null, x.ep ? ['Época', x.ep] : null, x.ac ? ['Acceso', x.ac] : null, x.pt ? ['El punto', x.pt] : null,
       x.mu ? ['Inicio', x.mu + (x.dep ? ' (' + x.dep + ')' : '') + ' — el punto del mapa'] : null, x.ins && x.ins !== y.n ? ['Instalación', x.ins] : null,
       /^[A-Z]{2,3}$/.test(y.cc) ? ['País', y.pr] : [y.cc === y.pr ? 'Zona' : 'Provincia', y.pr + (y.cc && y.cc !== y.pr ? ' (' + y.cc + ')' : '')],   // v1.94: Europa
-      ['Ojo', y.fu === 'd' ? 'Del censo oficial francés solo tenemos el punto (normalmente la salida), el nombre y el municipio: mira el trazado en la oficina de turismo o la estación y las condiciones de nieve antes de salir.' : FU ? 'Datos resumidos de ' + FU[0] + ': mira su ficha completa y las condiciones de nieve antes de salir.' : 'El punto es el inicio o el centro del trazado de OpenStreetMap: mira el trazado completo, una reseña y las condiciones de nieve antes de salir.']];
+      ['Ojo', y.fu === 'o' ? 'Solo datos factuales de ' + (x.fn || 'la fuente') + ' (posición, dificultad, desnivel…): mira su ficha completa y las condiciones de nieve antes de salir.' : y.fu === 'd' ? 'Del censo oficial francés solo tenemos el punto (normalmente la salida), el nombre y el municipio: mira el trazado en la oficina de turismo o la estación y las condiciones de nieve antes de salir.' : FU ? 'Datos resumidos de ' + FU[0] + ': mira su ficha completa y las condiciones de nieve antes de salir.' : 'El punto es el inicio o el centro del trazado de OpenStreetMap: mira el trazado completo, una reseña y las condiciones de nieve antes de salir.']];
     const av = y.av >= 0 ? `<div class="alud"><b>⚠ Nieve: boletín de peligro de aludes</b><br>${ALUD[y.av].map(a => `<a href="${a[1]}" target="_blank" rel="noopener">${esc(a[0])}</a>`).join('<br>')}<br><small>Solo enlace: el peligro del día se consulta en la web oficial (temporada: diciembre–mayo).</small></div>` : '';
-    const ws = (FU ? `<a class="ft" href="${FU[1]}" target="_blank" rel="noopener">${FU[0]}</a>` : y.osm.slice(0, 3).map((k, i) => `<a class="ft" href="${url(k)}" target="_blank" rel="noopener">OpenStreetMap${y.osm.length > 1 ? ' ' + (i + 1) : ''}</a>`).join('')) + (y.web ? `<a class="ft" href="${esc(y.web)}" target="_blank" rel="noopener">Web</a>` : '');
-    const fte = FU ? `Fuente: <a href="${FU[1]}" target="_blank" rel="noopener">${esc(FU[2])}</a> · <a href="${FU[4]}" target="_blank" rel="noopener">${FU[3]}</a> (datos resumidos)` : 'Fuente: © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL)';
-    return `<div class="pop"><b>${esc(y.n || 'Ruta de invierno')}</b><div class="fts">${ws}</div>${tabla(R)}${av}
+    const rg = regY(x);
+    const ws = (FU ? `<a class="ft" href="${esc(FU[1])}" target="_blank" rel="noopener">${esc(FU[0])}</a>` + (x.fx || []).map(f => `<a class="ft" href="${esc(f[1])}" target="_blank" rel="noopener">${esc(f[0])}</a>`).join('') : y.osm.slice(0, 3).map((k, i) => `<a class="ft" href="${url(k)}" target="_blank" rel="noopener">OpenStreetMap${y.osm.length > 1 ? ' ' + (i + 1) : ''}</a>`).join('')) + (y.web ? `<a class="ft" href="${esc(y.web)}" target="_blank" rel="noopener">Web</a>` : '');
+    const fte = y.fu === 'o' ? `Fuente: <a href="${esc(FU[1])}" target="_blank" rel="noopener">${esc(FU[2])}</a> · solo datos factuales, sin textos ni imágenes` + (x.pf ? ` · posición: ${esc(x.pf)}` : '') : FU ? `Fuente: <a href="${FU[1]}" target="_blank" rel="noopener">${esc(FU[2])}</a> · <a href="${FU[4]}" target="_blank" rel="noopener">${FU[3]}</a> (datos resumidos)` : 'Fuente: © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL)';
+    return `<div class="pop"><b>${esc(y.n || 'Ruta de invierno')}</b><div class="fts">${ws}</div>${tabla(R)}${rg}${av}
     ${gm}<p class="yat"><small>${fte}</small></p></div>`;
   }
   if (y.y === 'm') {
@@ -1149,7 +1152,7 @@ function fichaY(y) {
       y.du ? ['Duración', y.du + (y.du === '1' ? ' día' : ' días')] : null, y.ma ? ['Macizo', y.ma] : null, [y.eu ? 'Zona' : 'Provincia', (y.pr ? y.pr + ' ' : '') + (y.cc ? '(' + y.cc + ')' : '')],
       ['Ojo', 'El punto es el que da Camptocamp (a menudo la cumbre o el inicio): mira la reseña, la traza y las condiciones antes de salir.']];
     const av = y.av >= 0 ? `<div class="alud"><b>⚠ Nieve: boletín de peligro de aludes</b><br>${ALUD[y.av].map(a => `<a href="${a[1]}" target="_blank" rel="noopener">${esc(a[0])}</a>`).join('<br>')}<br><small>Solo enlace: el peligro del día se consulta en la web oficial (temporada: diciembre–mayo).</small></div>` : '';
-    return `<div class="pop"><b>${esc(y.n || 'Itinerario')}</b><div class="fts"><a class="ft" href="${u}" target="_blank" rel="noopener">Camptocamp</a></div>${y.rs ? `<p class="yrs">${esc(y.rs)}</p>` : ''}${tabla(R)}${av}
+    return `<div class="pop"><b>${esc(y.n || 'Itinerario')}</b><div class="fts"><a class="ft" href="${u}" target="_blank" rel="noopener">Camptocamp</a></div>${y.rs ? `<p class="yrs">${esc(y.rs)}</p>` : ''}${tabla(R)}${regY(y.x)}${av}
     ${gm}<p class="yat"><small>Fuente: <a href="${u}" target="_blank" rel="noopener">Camptocamp.org</a> · © <a href="${hist}" target="_blank" rel="noopener">sus autores</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" target="_blank" rel="noopener">CC BY-SA 3.0</a> (resumen recortado)</small></p></div>`;
   }
   const fl = [...y.fl].map(c => RFL[c]).filter(Boolean);
@@ -2259,7 +2262,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.49';
+const APP_V = 'v3.50';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
@@ -3751,6 +3754,7 @@ function satBtn(m, fondo) {   // fondo(): capa actual de ese mapa; se sustituye 
 // ---------- E-114 v3.10 (Rafael 2026-12-08): ALPINISMO, CRESTAS Y HIELO POR SEPARADO + «NO SEAS ANSIOSO» ----------
 // Las rutas de alpinismo se reparten con la misma regla que ya decide su icono (yKind): hielo/mixto por el grado, crestas por el nombre.
 // Actividades todavía por rellenar: al marcarlas sale un aviso con guasa (Rafael: «No seas ansioso, esto todavía está por desarrollar y rellenar»).
+function regY(x) { return x && x.reg ? `<div class="alud"><b>⚠ Regulación</b><br>${esc(x.reg)}${x.ru ? ` <a href="${esc(x.ru)}" target="_blank" rel="noopener">Norma / fuente oficial</a>` : ''}</div>` : ''; }   // v3.50: aviso de regulación en rutas de invierno y montaña
 function alpPasa(y) { const A = vals('act'); if (y.ak == null) y.ak = ACT_RE_H.test(y.gr || '') ? 'h' : ACT_RE_C.test(y.n || '') ? 'c' : 'a'; return A.has(y.ak); }
 const ANSIA = {a: 'el alpinismo', c: 'las crestas', h: 'el hielo', s: 'la escalada', r: 'las raquetas', e: 'el esquí de travesía'};
 // v3.26 (Rafael 2026-12-08 19:10): el aviso «en pañales» ya no es un mensaje que salta; va DENTRO de «Filtros ▾» de cada una de estas actividades (index.html, .panal).
