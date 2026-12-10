@@ -1,3 +1,4 @@
+// CanterMaps v3.33 RAMA «partir-datos» (2026-12-10): datos por trozos —trozos/ generado de datos.json por herramientas/partir_datos.py—; ver «partir-datos» abajo.
 // CanterMaps v3.32 (2026-12-10, Rafael 09:13: COMENTARIOS de otros usuarios en la ficha —los de «¿Fuiste?», ya filtrados por el servidor v5.3— con botón
 // «Denunciar» junto a cada uno: una denuncia por dispositivo y comentario; con 2 el servidor lo oculta y pasa a revisión en el panel). Antes:
 // CanterMaps v2.57 (2026-12-08, E-114 cola 14:19: burbujas que se quedaban invisibles al cambiar filtros varias veces; ver «E-114 v2.57» abajo).
@@ -125,7 +126,7 @@
 // Mapa de actividades v1.19 (2026-11-25 03:30: solo datos, tabla v17 — 12 de las 27 cavidades del Espeleoclub Viana sin punto ubicadas: topos de Viana en 9 cuevas existentes y 3 nuevas con la boca del GPX del club). Antes v1.18 (2026-11-25 01:45: E-063 parte 2 — TODAS las topografías de cada cueva aunque se repitan, varias fuentes = varios enlaces, Espeleoclub Viana primero y después Matienzo Caves Project y G.E.C.; cabecera con el número de topografías). Antes v1.17 (2026-11-25 00:52: E-063 topografías y accesos de cuevas —Espeleoclub Viana, solo enlaces—; E-062 pernocta con furgoneta por calidad —propuesta—; E-064 filas ocultas por la actualización mensual). Antes v1.16 (2026-11-25 00:00: + REFUGIOS —tipo nuevo, magenta, filtro libres/guardados/cerrados/sin dato—: 14 del My Maps «Refugios de Castilla-La Mancha ++» con su inicio a pie como parking y 1.410 del resto de España de OSM; enlaces a los 2 My Maps de pernocta que no se pueden descargar). Antes v1.15 (2026-11-24 23:55, E-065 y E-062.3/4: DOS PARKINGS en barrancos —superior/inicio e inferior/salida—, cada uno con su icono en el mapa, su origen y su «Cómo llegar»; marcar/corregir eligiendo superior o inferior con aviso visible y botón Cancelar; textos largos del panel plegados). Antes v1.14 (2026-11-24 20:35: botón «Marcar / corregir parking» en cada barranco y ferrata —se toca el mapa donde se aparca—, guardado en este móvil y exportable en CSV para pegarlo en la tabla online y que llegue a todos; decisión d de Rafael). Antes v1.13 (2026-11-24 20:30: MAPA BASE DE ESPAÑA SIN COBERTURA, archivo PMTiles propio mapa-base/espana.pmtiles —OpenStreetMap vía Protomaps, ODbL—, zoom 0–9 con Canarias y Baleares, dibujado con protomaps-leaflet; se descarga una vez con el botón y se usa solo cuando no hay conexión o si se elige en el selector de capas). Antes v1.12 (2026-11-24 19:27: datos tabla v13, parkings de OpenStreetMap QUITADOS por no fiables —corrección de Rafael—; parking solo de fuentes con punto propio, con su origen; enlace «Buscar en Wikiloc»). Antes v1.11 (2026-11-24 18:35: datos tabla v12, V/A/C, tiempos, combinación y parking de Descente-Canyon también en 129 barrancos de Francia, Portugal y Andorra). Antes v1.10 (2026-11-24 17:25: datos tabla v11, 5 barrancos repetidos de Descente-Canyon unidos a su ficha de Infobarrancos y unión equivocada Uixo I/II corregida; 2026-11-24 16:40: datos tabla v10, V/A/C, compromiso, tiempos, combinación y parking de Descente-Canyon en barrancos de España; 2026-11-24 13:23: datos tabla v9, parking OSM aproximado en 1.206 barrancos/ferratas; 2026-11-24 11:04: buscar alrededor de mí o de un punto, radio 5–100 km, lista por distancia; v1.6 parking OSM aproximado en la ficha; antes v1.5 desplegables Comunidad/país y Provincia) — E-056 (2026-11-24). Datos: datos.json (por defecto) o la URL de ?datos=
 // (sirve también el CSV de la Google Sheet «publicada como CSV»: misma cabecera que la tabla v2).
 'use strict';
-const DATOS_URL = new URLSearchParams(location.search).get('datos') || 'datos.json';
+const DATOS_PARAM = new URLSearchParams(location.search).get('datos'), DATOS_URL = DATOS_PARAM || 'datos.json';
 const COL = {verde:'#2e9e4f',azul:'#2f6fd0',rojo:'#d23a2f',morado:'#8a3fc4',negro:'#111',gris:'#8a8f8c'};
 const PCOL = {ac:'#e08a00',cam:'#a0632a',nat:'#3aa6a0'}, CUEVA = '#4a4f55', REFU = '#c2185b';
 const LV = ['I','II','III','IV','V','VI'], LVC = {I:'verde',II:'verde',III:'azul',IV:'rojo',V:'morado',VI:'negro'};
@@ -243,7 +244,7 @@ function cvSaca(txt, nom, topo, restr, de0, pr0) {
   if (CV_TV.test(txt + ' ' + (nom || ''))) o.tv = 1;
   return o;
 }
-function cvP(p) { return p.cv || (p.cv = cvSaca([p.de, p.nd, ...p.acc.map(x => x.t)].join(' '), p.n, p.topo.length, p.restr)); }
+function cvP(p) { return p.cv || (p.cv = cvSaca([p.de, p.nd, ...p.acc.map(x => x.t)].join(' '), p.n, p.nt, p.restr)); }   // partir-datos: sin detalle aún, se recalcula al llegar (detalleAplica borra p.cv)
 const CVW = new WeakMap();
 function cvF(f) { let c = CVW.get(f); if (!c) { c = cvSaca(f[13], f[3], 0, '', f[11], f[12]); CVW.set(f, c); } return c; }
 function cvRango(a, b) { let d = num($(a).value), h = num($(b).value); if (d != null && d < 0) d = null; if (h != null && h < 0) h = null; return d != null && h != null && d > h ? null : [d, h]; }
@@ -355,11 +356,12 @@ function normal(o) {
     comb:String(o.comb || '').toLowerCase(), restr:o.restr || '', ep:o.epoca || '', pt, pg, de:o.desc || '', url:o.url || '', cau:o.caudal || '', fu:o.fuente || '', pr:o.prov || '', cc:o.ccaa || '', pn:o.pnota || '', pf:o.pfu || '', est, ek,
     ps: num(o.ps_lat) != null ? {la: num(o.ps_lat), lo: num(o.ps_lon), fu: o.ps_fu || ''} : null,
     pi: num(o.pi_lat) != null ? {la: num(o.pi_lat), lo: num(o.pi_lon), fu: o.pi_fu || ''} : null,
-    topo: enl(o.topo), acc: enl(o.acceso), si: sinInfo(o, t), nd: t === 'c' ? String(o.nd || '') : '', rm: t === 'b' ? num(o.rm) : null};   // v2.26: rm = rápel máximo (m)   // v1.97: nd = motivo de «sin interés deportivo»
+    topo: enl(o.topo), acc: enl(o.acceso), si: o._si != null ? !!o._si : sinInfo(o, t), nt: o._nt != null ? +o._nt : enl(o.topo).length, det: o._si == null, nd: t === 'c' ? String(o.nd || '') : '', rm: t === 'b' ? num(o.rm) : null};   // v2.26: rm = rápel máximo (m)   // v1.97: nd = motivo de «sin interés deportivo»
 }
 // E-063: enlaces «fuente|texto|url ‖ …» (topografías y accesos; solo enlaces a la web de origen, en el orden de la tabla: Espeleoclub Viana primero)
 function enl(v) { return String(v || '').split(' ‖ ').map(x => x.split('|')).filter(x => x.length >= 3 && /^https?:/.test(x[2])).map(x => ({fu: x[0], t: x[1], u: x.slice(2).join('|')})); }
 function fichaEnlaces(p) {
+  if (p.det === false) return '<div class="pks"><small>⏳ Cargando descripción, topografías y enlaces…</small></div>';   // partir-datos: el detalle de este punto aún no ha llegado
   if (p.si) return '<div class="pks"><small>ℹ️ Sin topografía ni datos espeleológicos en las fuentes (solo catálogo). Sale porque está marcada «Cuevas sin información».</small></div>' + (p.acc.length ? fichaEnlaces({...p, si: false, topo: []}) : '');   // E-114a
   if (!p.topo.length && !p.acc.length) return p.t === 'c' ? '<div class="pks"><small>Topografía: sin enlace todavía.</small></div>' : '';
   const li = (l, cab) => l.length ? `<div><b>${cab}</b><br>${l.map(x => `<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a> <small>(${esc(x.fu)})</small>`).join('<br>')}</div>` : '';
@@ -376,12 +378,17 @@ function parseCSV(txt) {
   return out.filter(r => r.length > 1).map(r => Object.fromEntries(h.map((k, i) => [k, r[i]])));
 }
 async function cargar() {
+  if (!DATOS_PARAM && await cargarTrozos()) return;   // partir-datos: base pequeña primero y el detalle después
+  geoArranca();
   let txt, desdeCache = false;
   try { const r = await fetch(DATOS_URL, {cache: 'no-cache'}); if (!r.ok) throw new Error(r.status); txt = await r.clone().text(); if ('caches' in window) caches.open('datos-v1').then(c => c.put(DATOS_URL, r)).catch(() => {}); }
   catch (e) { const c = await caches.match(DATOS_URL, {ignoreSearch: false}).catch(() => null) || await caches.match(new URL(DATOS_URL, location.href).href).catch(() => null); if (!c) { $('fuente').innerHTML = '<small>No se han podido cargar los datos (sin cobertura y sin copia guardada).</small>'; return; } txt = await c.text(); desdeCache = true; }
   let filas, info = {};
   if (txt.trim().startsWith('{')) { const j = JSON.parse(txt); info = j; filas = j.rows.map((r, gi) => Object.assign(Object.fromEntries(j.cols.map((k, i) => [k, r[i]])), {_gi: gi})); }
   else filas = parseCSV(txt);
+  arranca(filas, info, desdeCache);
+}
+function arranca(filas, info, desdeCache) {
   P = filas.filter(o => !o.oculto).map(normal).filter(p => p.la != null && p.lo != null);   // E-064: los ocultados por la actualización mensual (con motivo) no se pintan
   const n = {b:0,f:0,c:0,p:0,r:0}; P.forEach(p => n[p.t] = (n[p.t] || 0) + 1); NSI = P.filter(p => p.si).length; NND = P.filter(p => p.nd && !p.si).length;   // E-114a; v1.97 NND
   $('fuente').innerHTML = `<small><b>España:</b> ${n.b} barrancos · ${n.f} ferratas · ${n.c - NSI - NND} cuevas${NND ? ` (+${NND} sin interés deportivo)` : ''}${NSI ? ` (+${NSI} sin información, ocultas)` : ''} · ${n.p} pernocta · ${n.r} refugios${info.version ? ' · datos ' + esc(String(info.version).split(' (')[0]) : ''}${desdeCache ? ' · <b>copia sin conexión</b>' : ''}</small>`;
@@ -393,6 +400,64 @@ async function cargar() {
   $('notaB').textContent = `Con V/A: ${conV} de ${n.b}; con tiempos: ${conT}. Graduación, compromiso y tiempos de Descente-Canyon (CC BY-NC-SA) donde existen; en el resto, el compromiso es provisional (dificultad de Infobarrancos). Rápel máximo: ${conR} de ${n.b}, de OpenCanyon (CC BY-NC-SA).`;
   aplicaMios(); rellenaCC(); construir(); selRestaura(); indiceBusca(); aplicar();   // E-094: índice del buscador; E-114 v1.88: selección guardada
   abreDesdeEnlace();   // E-096: ?id= o ?ll= del enlace compartido
+}
+// ---------- partir-datos (2026-12-10): DATOS POR TROZOS. datos.json sigue siendo la única fuente (la editan los agentes); ----------
+// herramientas/partir_datos.py (workflow «Trozos de datos» en cada push a main) genera trozos/: indice.json (pequeño, siempre de la red
+// si hay), base-<hash>.json (pintar, filtrar y buscar; por columnas) y dNN-<hash>.json (detalle de las fichas por tramos de 2.000
+// posiciones). Se pinta con la base y el detalle llega en segundo plano (o antes, el de la ficha que se abre). Los <hash> no cambian
+// de contenido: se leen primero de la copia guardada. Sin trozos (404) o con ?datos=, se baja datos.json entero como antes.
+const TROZOS = {ix: null, total: 0, cargados: 0, hechos: new Set(), prom: {}, porGi: null, base: null, cola: null};
+let FICHA_PEND = null;
+const trozoUrl = f => new URL('trozos/' + f, location.href).href;
+async function trozoLee(f, red) {   // red: primero la red (indice.json); si no, primero la copia (archivos con hash)
+  const u = trozoUrl(f), copia = async () => { try { const c = await caches.match(u); return c ? await c.json() : null; } catch (e) { return null; } };
+  if (!red && 'caches' in window) { const c = await copia(); if (c) return c; }
+  try { const r = await fetch(u, {cache: red ? 'no-cache' : 'default'}); if (!r.ok) throw new Error(r.status);
+    const j = await r.clone().json(); if ('caches' in window) caches.open('datos-v1').then(c => c.put(u, r)).catch(() => {}); return j; }
+  catch (e) { return red ? await copia() : null; }
+}
+async function cargarTrozos() {
+  let ix = await trozoLee('indice.json', true), base = ix && await trozoLee(ix.base);
+  if (ix && !base) { const c = await caches.match(trozoUrl('indice.json')).then(r => r && r.json()).catch(() => null);   // índice nuevo y base sin bajar: la copia anterior entera
+    if (c && c.base !== ix.base) { const b = await trozoLee(c.base); if (b) { ix = c; base = b; } } }
+  if (!ix || !base) return false;
+  geoArranca();
+  TROZOS.ix = ix; TROZOS.total = ix.detalle.length;
+  const C = base.c, ks = Object.keys(C), filas = new Array(base.n); let gi = -1;
+  for (let i = 0; i < base.n; i++) { gi += base.gi[i]; const o = {_gi: gi}; for (const k of ks) { const v = C[k][i]; if (v != null) o[k] = v; } filas[i] = o; }
+  TROZOS.base = new Map(filas.map(o => [o._gi, o]));
+  const desdeCache = !navigator.onLine;
+  arranca(filas, ix, desdeCache);
+  TROZOS.porGi = new Map(P.map(p => [p.gi, p]));
+  P.forEach(p => { p.ps0 = p.ps; p.pi0 = p.pi; });   // los parkings de la fuente (aplicaMios/edición pueden poner otros encima)
+  const sigue = () => { const t = ix.detalle.find(d => !TROZOS.hechos.has(d.f)); if (!t) return trozosFin();
+    trozoCarga(t).then(ok => { if (ok) { if (window.requestIdleCallback) requestIdleCallback(sigue, {timeout: 1500}); else setTimeout(sigue, 50); } else addEventListener('online', sigue, {once: true}); }); };   // sin red: sigue al volver
+  setTimeout(sigue, 300);   // detalle en segundo plano, uno detrás de otro, sin estorbar al primer pintado
+  return true;
+}
+function trozoDe(gi) { const t = TROZOS.ix && TROZOS.ix.detalle.find(d => gi >= d.desde && gi < d.hasta); return t ? trozoCarga(t) : Promise.resolve(); }
+function trozoCarga(t) {
+  if (TROZOS.prom[t.f]) return TROZOS.prom[t.f];
+  return (TROZOS.prom[t.f] = trozoLee(t.f).then(j => { if (!j) { TROZOS.prom[t.f] = null; return false; } detalleAplica(j); TROZOS.hechos.add(t.f); TROZOS.cargados = TROZOS.hechos.size; return true; }));
+}
+function detalleAplica(j) {
+  const cs = j.cols; let siCambia = false, cuevas = false;
+  for (const r of j.rows) { const p = TROZOS.porGi.get(r[0]), b = TROZOS.base.get(r[0]); if (!p || !b) continue;
+    const o = Object.assign({}, b); delete o._si; delete o._nt; for (let i = 1; i < cs.length; i++) if (r[i] != null) o[cs[i]] = r[i];
+    const q = normal(o);
+    p.de = q.de; p.url = q.url; p.cau = q.cau; p.fu = q.fu; p.pf = q.pf; p.ep = q.ep; p.topo = q.topo; p.acc = q.acc; p.nt = q.nt;
+    if (p.si !== q.si) { p.si = q.si; siCambia = true; }
+    if (p.ps0 && q.ps) p.ps0.fu = q.ps.fu; if (p.pi0 && q.pi) p.pi0.fu = q.pi.fu;
+    if (p.t === 'c') { delete p.cv; cuevas = true; } p.det = true; }
+  for (const p of TROZOS.porGi.values()) if (!p.det && j.rows.length && p.gi >= j.rows[0][0] && p.gi <= j.rows[j.rows.length - 1][0]) p.det = true;   // sin nada de detalle en el tramo
+  if (siCambia || (cuevas && cvFiltro().activo)) aplicar();
+  if (FICHA_PEND && FICHA_PEND.det && FICHA === FICHA_PEND) { const p = FICHA_PEND, ll = FICHA_LL; abreFicha(ficha(p), ll, p); }
+}
+async function trozosFin() {   // todo el detalle está: puntos sin fila de detalle quedan completos; se limpian copias de trozos viejos
+  P.forEach(p => { p.det = true; });
+  if (!navigator.onLine || !('caches' in window)) return;
+  const vale = new Set([TROZOS.ix.base, ...TROZOS.ix.detalle.map(d => d.f), 'indice.json'].map(trozoUrl));
+  try { for (const k of await caches.keys()) { const c = await caches.open(k); for (const q of await c.keys()) if (q.url.includes('/trozos/') && !vale.has(q.url.split('?')[0])) await c.delete(q); } } catch (e) {}
 }
 // ---------- E-114 (v1.79, orden de Rafael 2026-12-02 17:01): FILTRO POR PAÍS → PROVINCIA / REGIÓN → MUNICIPIO ----------
 // geo/lugares-admin.json: países [iso, nombre, n], regiones [país, nombre, n, celdas de 1°], municipios [región, nombre, n].
@@ -522,7 +587,14 @@ async function geoInicio() {
 function rellenaCC() { geoP(); }   // los desplegables ya no salen de la tabla: los rellena geoInicio()
 const ord = (x, y) => x.localeCompare(y, 'es');
 function encuadra() { setTimeout(() => { const b = cl.getBounds(); if (b.isValid()) map.fitBounds(b, {padding: [20, 20], maxZoom: 12}); }, 0); }
-geoInicio().catch(e => console.warn('GEO', e));
+// partir-datos: lugares-admin.json (≈0,5 MB) ya no compite con la base de datos al arrancar: se pide en cuanto llega la base (o al
+// momento si hay un lugar guardado, para no pintar toda España y filtrar después, o si se lee datos.json entero).
+let GEO_PEDIDO = false;
+function geoArranca() { if (GEO_PEDIDO) return; GEO_PEDIDO = true; geoInicio().catch(e => console.warn('GEO', e)); }
+function geoGuardado() { try { const v = JSON.parse(localStorage.getItem('e114-seleccion-v1') || 'null'), g = v && v.g;   // = SEL_K (aún no definida aquí)
+  return !!(g && Object.values(g).some(x => Array.isArray(x) ? x.length : x != null && x !== '')); } catch (e) { return true; } }
+if (DATOS_PARAM || geoGuardado()) geoArranca();
+setTimeout(geoArranca, 20000);   // por si la base tarda muchísimo
 
 
 // ---------- marcadores y ficha ----------
@@ -688,6 +760,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   cafeTrasAporte(); gcEv('nota/' + nota, 'Nota ' + nota);   // v3.24: «enviada» solo si salió
   valManda().then(ok => aviso(ok ? `⭐ Gracias: tu nota (${nota} de 5) se ha enviado.` : navigator.onLine ? '⚠️ No se ha podido enviar tu nota ahora. Queda guardada y se enviará sola más tarde.' : '📴 Sin conexión: tu nota se enviará sola al volver la cobertura.', 3500)); }, true);
 function abreFicha(html, ll, p) {   // E-056 v1.93: botón del buzón al final de cada ficha
+  FICHA_PEND = null;
   const fuente = document.createElement('template'); fuente.innerHTML = html;
   fuente.content.querySelectorAll('a[href]').forEach(a => {
     const u = a.getAttribute('href');
@@ -706,7 +779,7 @@ function abreFicha(html, ll, p) {   // E-056 v1.93: botón del buzón al final d
   pintaParkings(VIS);
 }
 function gcEv(r, t, u) { try { if (window.GC && window.GC.activo && window.GC.evento) window.GC.evento(r, t, u); } catch (e) {} }   // v2.19: estadísticas sin datos personales
-function fichaDe(p) { abreFicha(ficha(p), [p.la, p.lo], p); if (p && p.id && VQ[p.t] && p.la != null) valCand(p.id, 'P' + p.t, p.n, VQ_T[p.t], p.la, p.lo); /* v2.39; v2.53: se apunta al pulsar «Cómo llegar» */ try { window.GC && GC.ficha(p.id, p.n); } catch (e) {} gcEv('tipo/' + (BNOM[p.t] || p.t), 'Ficha de ' + (BNOM[p.t] || p.t)); }   // E-102: cuenta la ficha abierta; v2.19: y su tipo
+function fichaDe(p) { abreFicha(ficha(p), [p.la, p.lo], p); if (p && !p.det && TROZOS.ix) { FICHA_PEND = p; trozoDe(p.gi); } if (p && p.id && VQ[p.t] && p.la != null) valCand(p.id, 'P' + p.t, p.n, VQ_T[p.t], p.la, p.lo); /* v2.39; v2.53: se apunta al pulsar «Cómo llegar» */ try { window.GC && GC.ficha(p.id, p.n); } catch (e) {} gcEv('tipo/' + (BNOM[p.t] || p.t), 'Ficha de ' + (BNOM[p.t] || p.t)); }   // E-102: cuenta la ficha abierta; v2.19: y su tipo
 window.verFicha = id => { const p = P.find(x => x.id === id); if (p) fichaDe(p); };
 function cierraFicha() { pkSel.remove(); $('ficha').hidden = true; $('fichaC0').innerHTML = ''; FICHA = null; FICHA_LL = null; selMk.remove(); pintaParkings(VIS); }
 $('fichaX').onclick = cierraFicha;
@@ -1468,7 +1541,7 @@ function aplicar() {
     if (p.t === 'f' && !Ks.has(p.K)) return;
     if (p.t === 'p' && (!PT.has(p.pt) || !PG.has(p.pg))) return;
     if (p.t === 'r' && !vals('re').has(p.ek)) return;
-    if (p.t === 'c' && $('soloTopo').checked && !p.topo.length) return;
+    if (p.t === 'c' && $('soloTopo').checked && !p.nt) return;   // partir-datos: p.nt = nº de topos (ya en la base)
     if (p.t === 'c' && CVF.activo && !CVF.ok(cvP(p))) return;   // v2.34: filtros de cuevas
     if (p.si && !$('sinInfo').checked) return;
     if (p.nd && $('soloDep').checked) return;   // v1.97: «Solo interés deportivo»   // E-114a: cuevas sin información, ocultas por defecto
@@ -2016,7 +2089,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.32';
+const APP_V = 'v3.33';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);

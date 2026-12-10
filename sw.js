@@ -1,3 +1,4 @@
+// Service worker — CanterMaps v3.33 RAMA «partir-datos» (cachés cm-app-v252/datos-v102; datos por trozos —trozos/, generados de datos.json—: base pequeña al arrancar y detalle en segundo plano; todo guardado para usar sin conexión).
 // Service worker — CanterMaps v3.32 (cachés cm-app-v251/datos-v101; comentarios de usuarios en la ficha con «Denunciar»; panel /admin con «Comentarios para revisar»; requiere servidor v5.3).
 // Service worker — datos (agente-deportista, 2026-12-10 11:20): caché datos-v101; tabla v71 — Francia: 53 refugios nuevos del censo Data ES.
 // Service worker — datos (agente-deportista, 2026-12-10 11:18): caché datos-v100; tabla v70 — Francia: 49 barrancos nuevos de Descente-Canyon y enlace en 219.
@@ -118,8 +119,8 @@
 // Service worker — Mapa de actividades v1.47 (cachés app-v44/datos-v38; E-094: buscador general y lugares.json —pueblos de OSM— guardado con los datos; E-092: tabla v43).
 // Service worker — Mapa de actividades v1.46 (cachés app-v43/datos-v37; E-093: no borra «datos-v1», donde la app guarda la copia sin cobertura de «Guardar zona» y de agua/servicios).
 // Service worker — Mapa de actividades v1.45 (cachés app-v42/datos-v36; E-073: capas.json de agua y servicios, red primero como datos.json; E-087/E-088). Antes v1.44 (app-v41/datos-v35; E-077: sin LEEME, condiciones de uso, meta noai). Antes v1.43 (app-v40/datos-v35). Antes v1.42 (app-v39/datos-v34). Antes v1.41 (app-v38/datos-v33). Antes v1.40 (app-v37/datos-v32). Antes v1.39 (app-v36/datos-v31). Antes v1.38 (app-v35/datos-v30). Antes v1.37 (app-v34/datos-v29). Antes v1.36 (app-v33/datos-v28). Antes v1.35 (app-v32/datos-v27). Antes v1.34 (app-v31/datos-v26). Antes v1.33 (app-v30/datos-v25). Antes v1.32 (app-v29/datos-v24). Antes v1.31 (app-v28/datos-v23). Antes v1.30 (app-v27/datos-v22). Antes v1.29 (app-v26/datos-v21). Antes v1.28 (app-v25/datos-v20). Antes v1.27 (app-v24/datos-v19). Antes v1.26 (app-v23/datos-v18). Antes v1.25 (app-v22/datos-v17). Antes v1.24 (app-v21/datos-v16). Antes v1.23 (app-v20/datos-v15). Antes v1.22 (app-v19/datos-v14). Antes v1.21 (app-v18/datos-v13). Antes v1.20 (app-v17/datos-v12). Antes v1.19 (app-v16/datos-v11). Antes v1.18 (app-v15/datos-v10). Antes v1.17 (app-v14/datos-v9). Antes v1.16 (app-v13/datos-v8). Antes v1.13 (mapa base PMTiles sin cobertura, con peticiones por rangos). Antes v1.7 (E-056). Funciona sin cobertura con lo ya visto/guardado.
-const VERSION = 'v3.32';
-const SHELL = 'cm-app-v251', DATOS = 'datos-v101', TESELAS = 'teselas-v1', BASE = 'mapabase-v1', MAX_TESELAS = 3000;
+const VERSION = 'v3.33';
+const SHELL = 'cm-app-v252', DATOS = 'datos-v102', TESELAS = 'teselas-v1', BASE = 'mapabase-v1', MAX_TESELAS = 3000;
 const ARCHIVOS = ['./', 'index.html', 'condiciones.html', 'csp.js', 'app.js', 'edicion.js', 'fallo.js', 'esquema-edicion.json', 'estadisticas.js', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png', 'icono-maskable-192.png', 'icono-maskable-512.png', 'apple-touch-icon.png',
   'favicon.svg', 'favicon-32.png', 'favicon-48.png', 'favicon.ico', 'logo-cantermaps.svg', 'logo-cantermaps-simple.svg', 'cc-by-sa/LICENCIA.html', 'cc-by-nc-sa/LICENCIA.html',
   'vendor/leaflet.min.js', 'vendor/protomaps-leaflet.js', 'vendor/leaflet.min.css', 'vendor/leaflet.markercluster.min.js',
@@ -139,11 +140,24 @@ async function preparaEnlaces() {
     await Promise.race([copia, limite]);
   } finally { clearTimeout(t); }
 }
+// partir-datos (2026-12-10): la web lee trozos/ (indice.json + base-<hash> + dNN-<hash>, generados de datos.json por
+// herramientas/partir_datos.py). Se guardan todos al instalar para usar sin conexión; si no hay trozos, datos.json entero como antes.
+// Los archivos con <hash> no cambian nunca de contenido: primero la copia guardada. indice.json: primero la red.
+const TROZO_HASH = /\/trozos\/[^/?]+-[0-9a-f]{10}\.json$/;
+async function guardaTrozos() {
+  const c = await caches.open(DATOS);
+  try {
+    const r = await fetch('trozos/indice.json', {cache: 'reload'}); if (!r.ok) throw new Error(r.status);
+    const ix = await r.clone().json(); await c.put(new URL('trozos/indice.json', self.registration.scope).href, r);
+    for (const f of [ix.base, ...ix.detalle.map(d => d.f)]) { const u = new URL('trozos/' + f, self.registration.scope).href; if (!(await caches.match(u))) await c.add(u).catch(() => {}); }
+  } catch (e) { await c.add('datos.json').catch(() => {}); }
+}
 self.addEventListener('install', e => e.waitUntil(Promise.all([caches.open(SHELL).then(async c => {
     await c.addAll(ARCHIVOS.map(a => new Request(a, {cache: 'reload'})));
     await c.put(LISTO_URL, new Response(VERSION));
   }),
-  caches.open(DATOS).then(c => c.addAll(['datos.json', 'lugares.json', 'geo/lugares-admin.json', 'geo/T.json'])).catch(() => {}),
+  caches.open(DATOS).then(c => c.addAll(['lugares.json', 'geo/lugares-admin.json', 'geo/T.json'])).catch(() => {}),
+  guardaTrozos(),
   preparaEnlaces()]).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil((async () => {
   // Conserva una versión anterior para contingencias. No borra otras cachés del origen ni copias de datos.
@@ -204,7 +218,11 @@ self.addEventListener('fetch', e => {
       const r = await fetch(e.request); if (r.ok) { c.put(e.request.url, r.clone()); recorta(); } return r; }));
     return;
   }
-  if (/novedades\.json$|validaciones\.json$|datos\.json$|capas\.json$|escalada\.json$|invierno\.json$|escalada-eu\/[^/]+\.json$|lugares\.json$|cc-by-sa\/[^/]+\.json$|cc-by-nc-sa\/[^/]+\.json$|eu\/[^?]*\.json$|geo\/[^?]*\.json$|matienzo\/[^/]+\.json$|output=csv|\.csv$/.test(u.pathname + u.search) || u.searchParams.get('output') === 'csv') {   // datos: primero la red
+  if (TROZO_HASH.test(u.pathname)) {   // partir-datos: trozo con hash → primero la copia (de cualquier caché), si no la red y se guarda
+    e.respondWith(caches.match(e.request.url, {ignoreSearch: true}).then(m => m || fetch(e.request).then(r => { if (r.ok) { const k = r.clone(); caches.open(DATOS).then(c => c.put(u.origin + u.pathname, k)); } return r; })));
+    return;
+  }
+  if (/novedades\.json$|trozos\/[^?]*\.json$|validaciones\.json$|datos\.json$|capas\.json$|escalada\.json$|invierno\.json$|escalada-eu\/[^/]+\.json$|lugares\.json$|cc-by-sa\/[^/]+\.json$|cc-by-nc-sa\/[^/]+\.json$|eu\/[^?]*\.json$|geo\/[^?]*\.json$|matienzo\/[^/]+\.json$|output=csv|\.csv$/.test(u.pathname + u.search) || u.searchParams.get('output') === 'csv') {   // datos: primero la red
     e.respondWith(fetch(e.request).then(r => { if (r.ok) { const k = r.clone(); caches.open(DATOS).then(c => c.put(e.request.url, k)); } return r; })
       .catch(() => caches.match(e.request.url)));
     return;

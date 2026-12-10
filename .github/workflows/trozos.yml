@@ -1,0 +1,39 @@
+# Trozos de datos (CanterMaps, rama partir-datos 2026-12-10): regenera trozos/ desde datos.json con herramientas/partir_datos.py
+# para que la web arranque con una base pequeña y baje el detalle después. datos.json sigue siendo la ÚNICA fuente: los agentes
+# no tienen que hacer nada; este workflow lo hace en cada push que toque datos.json.
+# Los pushes hechos por otros workflows con GITHUB_TOKEN (verificador, Espeleoíndex) NO disparan «push»: por eso también
+# workflow_run al acabar esos dos y una pasada cada 6 h de seguridad. Si trozos/ ya está al día, no hace commit.
+name: Trozos de datos
+on:
+  push:
+    branches: [main, partir-datos]   # partir-datos: solo para probarlo en la rama; quitarla al fusionar
+    paths: ['datos.json', 'herramientas/partir_datos.py', '.github/workflows/trozos.yml']
+  workflow_run:
+    workflows: ['Verificador de fuentes', 'Espeleoíndex (coordenadas aproximadas)']
+    types: [completed]
+  schedule: [{cron: '23 */6 * * *'}]
+  workflow_dispatch: {}
+permissions: {contents: write}
+concurrency:
+  group: trozos-${{ github.ref_name }}
+  cancel-in-progress: false
+jobs:
+  trozos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4   # workflow_run y schedule: siempre main
+      - name: Regenera y guarda (con reintentos si otro agente sube a la vez)
+        run: |
+          RAMA="$GITHUB_REF_NAME"   # main (workflow_run/schedule) o la rama del push
+          git config user.name "trozos-cantermaps"; git config user.email "verificador@cantermaps.com"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin "$RAMA" && git reset -q --hard "origin/$RAMA"   # siempre sobre lo último
+            python3 herramientas/partir_datos.py
+            git add -A trozos
+            if git diff --cached --quiet; then echo "trozos/ ya estaba al día"; exit 0; fi
+            git commit -qm "Trozos de datos regenerados desde datos.json ($(date -u +%F' '%H:%M) UTC, workflow)"
+            if git push -q origin "HEAD:$RAMA"; then echo "subido"; exit 0; fi
+            echo "push rechazado (otro agente subió a la vez): reintento $i"; sleep $((10 * i))
+          done
+          exit 1
