@@ -1,0 +1,2220 @@
+{
+"version": "2026-12-11 chat CanterMaps bienvenida y guías: primera versión (140 guías; solo datos bibliográficos y enlace de compra, de las fichas de Librería Desnivel y webs de editoriales)",
+"nota": "Cruces de guías en papel que NO se han aplicado: zonas generales (provincia, región, «N zonas»), coincidencias parciales o sin provincia segura, nombres sin fila en el mapa y actividades sin capa cruzable (alpinismo, esquí). Revisar a mano y pasar los ids buenos a «ids» de guias-papel.json.",
+"propuestas": [
+{
+"guia": "lleida-climbs-4",
+"termino": "Sant Llorenç de Montgai",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "lleida-climbs-4",
+"termino": "Terradets",
+"motivo": "coincidencia parcial o sin provincia segura",
+"filas": [
+[
+"c186998",
+"Défilé des Terradets",
+"Sierras catalanes"
+]
+]
+},
+{
+"guia": "lleida-climbs-4",
+"termino": "Collegats",
+"motivo": "coincidencia parcial o sin provincia segura",
+"filas": [
+[
+"c189700",
+"Congost de Collegats",
+"Luchon - Posets - Maladeta - Aigüestortes"
+],
+[
+"c154866",
+"Défilé des Collegats",
+"Sierras catalanes"
+]
+]
+},
+{
+"guia": "lleida-climbs-4",
+"termino": "La Cova de la Juncosa",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "montsant-vertiente-sur",
+"termino": "Escaladei (Enderrocada, El Trinquet)",
+"motivo": "coincidencia parcial o sin provincia segura",
+"filas": [
+[
+"n13698612912",
+"Totxo d'Escaladei",
+"la Morera de Montsant"
+]
+]
+},
+{
+"guia": "montsant-vertiente-sur",
+"termino": "Cornudella (Totxos de Sant Joan)",
+"motivo": "coincidencia parcial o sin provincia segura",
+"filas": [
+[
+"esc-montsant-cornudella-641",
+"Montsant (Cornudella)",
+"Cataluña (Catalunya)"
+]
+]
+},
+{
+"guia": "montsant-vertiente-sur",
+"termino": "Albarca (El Camell, Roca de les Hores)",
+"motivo": "coincidencia parcial o sin provincia segura",
+"filas": [
+[
+"esc-montsant-albarca-77143",
+"Montsant (Albarca)",
+"Cataluña (Catalunya)"
+]
+]
+},
+{
+"guia": "barcelona-alrededores-1",
+"termino": "Barcelona y alrededores parte sur (unas 40 zonas; sin Montserrat ni Sant Llorenç del Munt)",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "barcelona-alrededores-2",
+"termino": "Roques de Maçana",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "barcelona-alrededores-2",
+"termino": "L'Estoviada",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "barcelona-alrededores-2",
+"termino": "La Moretona",
+"motivo": "coincidencia parcial o sin provincia segura",
+"filas": [
+[
+"esc-moia-la-moretona-2788",
+"Moià (La Moretona)",
+"Cataluña (Catalunya)"
+]
+]
+},
+{
+"guia": "barcelona-alrededores-2",
+"termino": "Montbrú",
+"motivo": "coincidencia parcial o sin provincia segura",
+"filas": [
+[
+"c347794",
+"Moià - Montbrú",
+"Sierras catalanes"
+]
+]
+},
+{
+"guia": "barcelona-alrededores-2",
+"termino": "Puig Sobirà",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "barcelona-alrededores-2",
+"termino": "Les Credes",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "barcelona-alrededores-2",
+"termino": "La Soleia",
+"motivo": "coincidencia parcial o sin provincia segura",
+"filas": [
+[
+"w402029814",
+"Escola d'Escalada La Soleia de Sant Martí de Centelles",
+"l'Abella"
+]
+]
+},
+{
+"guia": "barcelona-alrededores-2",
+"termino": "Les Agudes",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "barcelona-alrededores-2",
+"termino": "Montgat",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "montserrat-cara-sur-1",
+"termino": "Bauma de Can Solà",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "montserrat-cara-sur-2",
+"termino": "Bauma de Can Solà",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "montserrat-cara-sur-2",
+"termino": "Cova de l'Arcada",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "montserrat-cara-sur-2",
+"termino": "Clot del Boixar",
+"motivo": "coincidencia parcial o sin provincia segura",
+"filas": [
+[
+"c188582",
+"Montserrat - Clot del Boixar - La Proa",
+"Sierras catalanes"
+]
+]
+},
+{
+"guia": "montserrat-cara-sur-2",
+"termino": "La Proa",
+"motivo": "coincidencia parcial o sin provincia segura",
+"filas": [
+[
+"c188582",
+"Montserrat - Clot del Boixar - La Proa",
+"Sierras catalanes"
+]
+]
+},
+{
+"guia": "montserrat-cara-sur-2",
+"termino": "El Faraó",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "montserrat-cara-sur-2",
+"termino": "Can Jorba",
+"motivo": "coincidencia parcial o sin provincia segura",
+"filas": [
+[
+"c188583",
+"Montserrat - Secteurs Can Jorba",
+"Sierras catalanes"
+]
+]
+},
+{
+"guia": "montserrat-cara-sur-2",
+"termino": "Montgròs-Plecs",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "montserrat-cara-sur-2",
+"termino": "La Vinya Nova",
+"motivo": "coincidencia parcial o sin provincia segura",
+"filas": [
+[
+"n13547133881",
+"Sector Recuperació (La Vinya Nova)",
+"Collbató"
+],
+[
+"n14123566838",
+"Placa Cangur (La Vinya Nova)",
+"Collbató"
+],
+[
+"c1491077",
+"Roca Gris / Plecs de la Vinya Nova",
+"Sierras catalanes"
+]
+]
+},
+{
+"guia": "montserrat-cara-sur-2",
+"termino": "L'Artiga Alta",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "montserrat-cara-sur-2",
+"termino": "El Clot de la Mònica",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "montserrat-cara-sur-2",
+"termino": "Torrent del Misser",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "montserrat-gorros",
+"termino": "Camí de les Ermites",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "montserrat-gorros",
+"termino": "Serra Llarga",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "montrebei",
+"termino": "Congost de Mont-rebei",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "montrebei",
+"termino": "Pared de Aragón (Pared de los Moros, Sector Muralla)",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "montrebei",
+"termino": "Paret de Catalunya",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "montrebei",
+"termino": "Agulla del Forat",
+"motivo": "coincidencia parcial o sin provincia segura",
+"filas": [
+[
+"c212796",
+"Montrebei - Agulla del Forat",
+"Sierras catalanes"
+]
+]
+},
+{
+"guia": "montrebei",
+"termino": "Aguja de San Martín",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "montrebei",
+"termino": "El Gendarme",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "montsec-oeste",
+"termino": "Montsec Oeste",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "montsec-oeste",
+"termino": "Canelles",
+"motivo": "coincidencia parcial o sin provincia segura",
+"filas": [
+[
+"c580767",
+"Paroi de Canelles",
+"Sierras de Aragón"
+]
+]
+},
+{
+"guia": "montsec-oeste",
+"termino": "Castell de Fals",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "montsec-oeste",
+"termino": "Corçà",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "montsec-oeste",
+"termino": "Camp de 300",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "montsec-oeste",
+"termino": "Castell de Sant Llorenç",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "montsec-oeste",
+"termino": "Paret de l'Observatori",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "montsec-oeste",
+"termino": "Sant Alís",
+"motivo": "coincidencia parcial o sin provincia segura",
+"filas": [
+[
+"c212526",
+"Montsec d'Ares - Penya de Sant Alís",
+"Sierras catalanes"
+]
+]
+},
+{
+"guia": "montsec-oeste",
+"termino": "Paret dels Sostres",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "montsec-oeste",
+"termino": "Paret de Xurulla",
+"motivo": "coincidencia parcial o sin provincia segura",
+"filas": [
+[
+"c1472515",
+"Montsec d'Ares - Paret de Xurulla",
+"Sierras catalanes"
+]
+]
+},
+{
+"guia": "montsec-oeste",
+"termino": "Puntals d'Àger",
+"motivo": "coincidencia parcial o sin provincia segura",
+"filas": [
+[
+"c1258262",
+"Montsec d'Ares - Puntals d'Ager",
+"Sierras catalanes"
+]
+]
+},
+{
+"guia": "montsec-oeste",
+"termino": "Paret de Sant Miquel",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "montsec-oeste",
+"termino": "Paret de Font Freda",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "montsec-oeste",
+"termino": "El Doll",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "escalades-ripolles",
+"termino": "Coll de Merolla",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "escalades-ripolles",
+"termino": "Agulles del Pla de la Pera",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "escalades-ripolles",
+"termino": "Pardinella",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "escalades-ripolles",
+"termino": "Diente de Rosell",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "escalades-ripolles",
+"termino": "Coma de Vaca",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "escalades-ripolles",
+"termino": "Cingle de la Palanca",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "els-ports-rock-climbs",
+"termino": "Prat de Comte",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "els-ports-rock-climbs",
+"termino": "Rocs de Benet",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "terradets-supercrack",
+"termino": "Terradets",
+"motivo": "coincidencia parcial o sin provincia segura",
+"filas": [
+[
+"c186998",
+"Défilé des Terradets",
+"Sierras catalanes"
+]
+]
+},
+{
+"guia": "escaladas-pirineos-1",
+"termino": "Pirineos desde el Cantábrico hasta Ordesa (selección de vías)",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "roca-caliente-pirineos",
+"termino": "Soperuny",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "roca-caliente-pirineos",
+"termino": "Serra de Lleràs",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "roca-caliente-pirineos",
+"termino": "Escales",
+"motivo": "coincidencia parcial o sin provincia segura",
+"filas": [
+[
+"c187969",
+"Paret d'Escales",
+"Sierras catalanes"
+]
+]
+},
+{
+"guia": "roca-caliente-pirineos",
+"termino": "Viuet",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "roca-caliente-pirineos",
+"termino": "Llauset",
+"motivo": "coincidencia parcial o sin provincia segura",
+"filas": [
+[
+"c1142499",
+"Pico W de la Solana de Llauset",
+"Luchon - Posets - Maladeta - Aigüestortes"
+]
+]
+},
+{
+"guia": "roca-caliente-pirineos",
+"termino": "Túnel de Vielha",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "roca-caliente-pirineos",
+"termino": "Naut Aran",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "roca-caliente-pirineos",
+"termino": "Baish Aran",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "riglos-vertical",
+"termino": "Mallos de Riglos",
+"motivo": "coincidencia parcial o sin provincia segura",
+"filas": [
+[
+"c102627",
+"Los Mallos de Riglos (couennes)",
+"Sierras de Aragón"
+]
+]
+},
+{
+"guia": "mallos-vertical",
+"termino": "Mallos de Agüero",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "rodellar-deportiva-boulder",
+"termino": "Rodellar",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "rodellar-deportiva-boulder",
+"termino": "Mascún",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "rodellar-deportiva-boulder",
+"termino": "Andrebot",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "rodellar-deportiva-boulder",
+"termino": "Alcanadre",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "rodellar-deportiva-boulder",
+"termino": "Zonas de boulder",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "vadiello-predicadera",
+"termino": "San Martín de la Val d'Onsera",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "vadiello-predicadera",
+"termino": "Peña Predicadera",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "valle-de-tena",
+"termino": "Valle de Tena",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "valle-de-tena",
+"termino": "Portalet",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "valle-de-anso",
+"termino": "Valle de Ansó",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "aragues-jasa",
+"termino": "Aragüés del Puerto",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "aragues-jasa",
+"termino": "Jasa",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "torcas-de-chodes",
+"termino": "Torcas de Chodes",
+"motivo": "coincidencia parcial o sin provincia segura",
+"filas": [
+[
+"r18459644",
+"Las Torcas de Chodes",
+"Chodes"
+],
+[
+"n13244978295",
+"Escuela de Escalada Las Torcas de Chodes",
+"Chodes"
+]
+]
+},
+{
+"guia": "maestrazgo-teruel-insolitas",
+"termino": "Maestrazgo de Teruel (escalada clásica)",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "costa-azahar-climb",
+"termino": "Provincia de Castellón (30 escuelas)",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "costa-blanca-climbs-2",
+"termino": "Vega Baja",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "costa-blanca-climbs-2",
+"termino": "Bajo Vinalopó",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "costa-blanca-climbs-2",
+"termino": "Medio Vinalopó",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "costa-blanca-climbs-2",
+"termino": "L'Alacantí",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "costa-blanca-climbs-2",
+"termino": "El Comtat",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "costa-blanca-climbs-2",
+"termino": "Marina Baixa",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "costa-blanca-climbs-2",
+"termino": "Marina Alta",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "rockfax-costa-blanca-5",
+"termino": "Costa Blanca",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "escaladas-en-alacant",
+"termino": "Provincia de Alicante (145 vías clásicas de varios largos)",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "escaladas-en-alicante-2",
+"termino": "Foradà",
+"motivo": "coincidencia parcial o sin provincia segura",
+"filas": [
+[
+"w625277243",
+"la Foradà, sud",
+""
+],
+[
+"w625277244",
+"la Foradà, nord",
+""
+]
+]
+},
+{
+"guia": "escaladas-en-alicante-2",
+"termino": "El Xaquetó (Gatxamiga)",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "escaladas-en-alicante-2",
+"termino": "Penya Muntesa (Rasos de Catí)",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "escaladas-en-alicante-2",
+"termino": "L'Almadrava",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "escaladas-en-alicante-2",
+"termino": "Penya del Corb",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "escaladas-en-alicante-2",
+"termino": "Penyes de Gorrit",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "escaladas-en-alicante-2",
+"termino": "Peñas de Marín",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "escaladas-en-alicante-2",
+"termino": "Peñas del Rey",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "escaladas-en-alicante-2",
+"termino": "Alto Don Pedro (Salinas)",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "escaladas-en-alicante-2",
+"termino": "Peña Bastañ",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "escaladas-en-alicante-2",
+"termino": "Barranc de Sanxet",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "escaladas-en-alicante-2",
+"termino": "Penyes Roges (Onil)",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "alto-mijares-olba",
+"termino": "Alto Mijares",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "alto-palancia",
+"termino": "Teresa",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "alto-palancia",
+"termino": "Altura",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "escalada-en-castellon",
+"termino": "El Castellet",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "escalada-en-castellon",
+"termino": "Barranc de la Guitarra",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "escalada-en-castellon",
+"termino": "Sarratella",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "escalada-en-castellon",
+"termino": "Torreblanca",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "escalada-en-castellon",
+"termino": "Xert",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "escalada-en-castellon",
+"termino": "Rossell",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "escalada-en-castellon",
+"termino": "La Gotera",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "litoral-murciano",
+"termino": "Litoral murciano",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "sierra-espuna",
+"termino": "Sierra Espuña",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "ponotx",
+"termino": "Ponoig (Ponotx)",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "rockfax-el-chorro",
+"termino": "El Chorro (Frontales, Escalera Árabe, Las Encantadas, The Gorge, Los Cotos, El Polvorín, Makinódromo)",
+"motivo": "coincidencia parcial o sin provincia segura",
+"filas": [
+[
+"boja-gaitanes01",
+"Desfiladero Norte (Desfiladero de los Gaitanes, El Chorro)",
+"Ardales / Álora / Antequera (Málaga) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): Escalada libre solo por debajo de la pasarela del Caminito del Rey (paredes oeste y este, sectores Bañeras y Bufones); prohibida por encima. Prohibido acceder por la vía del tren Málaga-Bobadilla (ADIF). Fuera de las zonas designadas hace falta autorización; abrir o equipar vías nuevas, también. Consulta la resolución antes de ir"
+],
+[
+"boja-gaitanes02",
+"Los Albercones Bajos (Desfiladero de los Gaitanes, El Chorro)",
+"Ardales / Álora / Antequera (Málaga) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): Escalada libre (zona de libre realización). Prohibido acceder por la vía del tren Málaga-Bobadilla (ADIF). Fuera de las zonas designadas hace falta autorización; abrir o equipar vías nuevas, también. Consulta la resolución antes de ir"
+],
+[
+"boja-gaitanes03",
+"Paredes Frontales (Desfiladero de los Gaitanes, El Chorro)",
+"Ardales / Álora / Antequera (Málaga) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): Escalada libre (zona de libre realización). Prohibido acceder por la vía del tren Málaga-Bobadilla (ADIF). Fuera de las zonas designadas hace falta autorización; abrir o equipar vías nuevas, también. Consulta la resolución antes de ir"
+],
+[
+"boja-gaitanes04",
+"Placas de Atrás centro (Desfiladero de los Gaitanes, El Chorro)",
+"Ardales / Álora / Antequera (Málaga) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): Escalada libre (zona de libre realización). Prohibido acceder por la vía del tren Málaga-Bobadilla (ADIF). Fuera de las zonas designadas hace falta autorización; abrir o equipar vías nuevas, también. Consulta la resolución antes de ir"
+],
+[
+"boja-gaitanes18",
+"El Corral (Desfiladero de los Gaitanes, El Chorro)",
+"Ardales / Álora / Antequera (Málaga) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): Escalada libre a efectos ambientales pero con permiso de la propiedad de los terrenos. Además, solo del 1 de octubre al 28 de febrero (el resto del año, prohibida). Prohibido acceder por la vía del tren Málaga-Bobadilla (ADIF). Fuera de las zonas designadas hace falta autorización; abrir o equipar vías nuevas, también. Consulta la resolución antes de ir"
+],
+[
+"boja-gaitanes19",
+"Donde y Rocabella (Desfiladero de los Gaitanes, El Chorro)",
+"Ardales / Álora / Antequera (Málaga) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): Escalada libre a efectos ambientales pero con permiso de la propiedad de los terrenos. Prohibido acceder por la vía del tren Málaga-Bobadilla (ADIF). Fuera de las zonas designadas hace falta autorización; abrir o equipar vías nuevas, también. Consulta la resolución antes de ir"
+],
+[
+"boja-gaitanes20",
+"Placas de Atrás oeste (Desfiladero de los Gaitanes, El Chorro)",
+"Ardales / Álora / Antequera (Málaga) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): Escalada libre a efectos ambientales pero con permiso de la propiedad de los terrenos. Prohibido acceder por la vía del tren Málaga-Bobadilla (ADIF). Fuera de las zonas designadas hace falta autorización; abrir o equipar vías nuevas, también. Consulta la resolución antes de ir"
+],
+[
+"boja-gaitanes21",
+"Placas de Atrás este (Desfiladero de los Gaitanes, El Chorro)",
+"Ardales / Álora / Antequera (Málaga) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): Escalada libre a efectos ambientales pero con permiso de la propiedad de los terrenos. Prohibido acceder por la vía del tren Málaga-Bobadilla (ADIF). Fuera de las zonas designadas hace falta autorización; abrir o equipar vías nuevas, también. Consulta la resolución antes de ir"
+],
+[
+"boja-gaitanes26",
+"Pared este Desfiladero Sur (Desfiladero de los Gaitanes, El Chorro) — ESCALADA PROHIBIDA",
+"Ardales / Álora / Antequera (Málaga) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): ESCALADA PROHIBIDA (zona de prohibición). Prohibido acceder por la vía del tren Málaga-Bobadilla (ADIF). Fuera de las zonas designadas hace falta autorización; abrir o equipar vías nuevas, también. Consulta la resolución antes de ir"
+],
+[
+"boja-gaitanes27",
+"Cerro Cristo Norte (Desfiladero de los Gaitanes, El Chorro) — ESCALADA PROHIBIDA",
+"Ardales / Álora / Antequera (Málaga) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): ESCALADA PROHIBIDA (zona de prohibición). Prohibido acceder por la vía del tren Málaga-Bobadilla (ADIF). Fuera de las zonas designadas hace falta autorización; abrir o equipar vías nuevas, también. Consulta la resolución antes de ir"
+],
+[
+"boja-gaitanes28",
+"Tajos del Almorchón (Desfiladero de los Gaitanes, El Chorro) — ESCALADA PROHIBIDA",
+"Ardales / Álora / Antequera (Málaga) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): ESCALADA PROHIBIDA (zona de prohibición). Prohibido acceder por la vía del tren Málaga-Bobadilla (ADIF). Fuera de las zonas designadas hace falta autorización; abrir o equipar vías nuevas, también. Consulta la resolución antes de ir"
+],
+[
+"boja-gaitanes29",
+"Petit Desfiladero (Desfiladero de los Gaitanes, El Chorro) — ESCALADA PROHIBIDA",
+"Ardales / Álora / Antequera (Málaga) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): ESCALADA PROHIBIDA (zona de prohibición). Prohibido acceder por la vía del tren Málaga-Bobadilla (ADIF). Fuera de las zonas designadas hace falta autorización; abrir o equipar vías nuevas, también. Consulta la resolución antes de ir"
+],
+[
+"boja-gaitanes30",
+"Belladona (Desfiladero de los Gaitanes, El Chorro) — ESCALADA PROHIBIDA",
+"Ardales / Álora / Antequera (Málaga) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): ESCALADA PROHIBIDA (zona de prohibición). Prohibido acceder por la vía del tren Málaga-Bobadilla (ADIF). Fuera de las zonas designadas hace falta autorización; abrir o equipar vías nuevas, también. Consulta la resolución antes de ir"
+],
+[
+"boja-gaitanes31",
+"Tajo de Ballesteros (Desfiladero de los Gaitanes, El Chorro) — ESCALADA PROHIBIDA",
+"Ardales / Álora / Antequera (Málaga) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): ESCALADA PROHIBIDA (zona de prohibición). Prohibido acceder por la vía del tren Málaga-Bobadilla (ADIF). Fuera de las zonas designadas hace falta autorización; abrir o equipar vías nuevas, también. Consulta la resolución antes de ir"
+],
+[
+"boja-gaitanes37",
+"Desfiladero Sur, Cerro Cristo Sur y Placa de Los Venenos (Desfiladero de los Gaitanes, El Chorro)",
+"Ardales / Álora / Antequera (Málaga) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): Escalada libre salvo por encima de la pasarela colgada y de las vías existentes en las lajas verticales de la cara sur de Cerro Cristo, donde está prohibida. Prohibido acceder por la vía del tren Málaga-Bobadilla (ADIF). Fuera de las zonas designadas hace falta autorización; abrir o equipar vías nuevas, también. Consulta la resolución antes de ir"
+]
+]
+},
+{
+"guia": "rockfax-el-chorro",
+"termino": "Turón",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "rockfax-el-chorro",
+"termino": "El Torcal",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "rockfax-el-chorro",
+"termino": "Villanueva del Cauche",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "el-chorro-mancera-hofer",
+"termino": "El Chorro",
+"motivo": "coincidencia parcial o sin provincia segura",
+"filas": [
+[
+"boja-gaitanes01",
+"Desfiladero Norte (Desfiladero de los Gaitanes, El Chorro)",
+"Ardales / Álora / Antequera (Málaga) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): Escalada libre solo por debajo de la pasarela del Caminito del Rey (paredes oeste y este, sectores Bañeras y Bufones); prohibida por encima. Prohibido acceder por la vía del tren Málaga-Bobadilla (ADIF). Fuera de las zonas designadas hace falta autorización; abrir o equipar vías nuevas, también. Consulta la resolución antes de ir"
+],
+[
+"boja-gaitanes02",
+"Los Albercones Bajos (Desfiladero de los Gaitanes, El Chorro)",
+"Ardales / Álora / Antequera (Málaga) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): Escalada libre (zona de libre realización). Prohibido acceder por la vía del tren Málaga-Bobadilla (ADIF). Fuera de las zonas designadas hace falta autorización; abrir o equipar vías nuevas, también. Consulta la resolución antes de ir"
+],
+[
+"boja-gaitanes03",
+"Paredes Frontales (Desfiladero de los Gaitanes, El Chorro)",
+"Ardales / Álora / Antequera (Málaga) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): Escalada libre (zona de libre realización). Prohibido acceder por la vía del tren Málaga-Bobadilla (ADIF). Fuera de las zonas designadas hace falta autorización; abrir o equipar vías nuevas, también. Consulta la resolución antes de ir"
+],
+[
+"boja-gaitanes04",
+"Placas de Atrás centro (Desfiladero de los Gaitanes, El Chorro)",
+"Ardales / Álora / Antequera (Málaga) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): Escalada libre (zona de libre realización). Prohibido acceder por la vía del tren Málaga-Bobadilla (ADIF). Fuera de las zonas designadas hace falta autorización; abrir o equipar vías nuevas, también. Consulta la resolución antes de ir"
+],
+[
+"boja-gaitanes18",
+"El Corral (Desfiladero de los Gaitanes, El Chorro)",
+"Ardales / Álora / Antequera (Málaga) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): Escalada libre a efectos ambientales pero con permiso de la propiedad de los terrenos. Además, solo del 1 de octubre al 28 de febrero (el resto del año, prohibida). Prohibido acceder por la vía del tren Málaga-Bobadilla (ADIF). Fuera de las zonas designadas hace falta autorización; abrir o equipar vías nuevas, también. Consulta la resolución antes de ir"
+],
+[
+"boja-gaitanes19",
+"Donde y Rocabella (Desfiladero de los Gaitanes, El Chorro)",
+"Ardales / Álora / Antequera (Málaga) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): Escalada libre a efectos ambientales pero con permiso de la propiedad de los terrenos. Prohibido acceder por la vía del tren Málaga-Bobadilla (ADIF). Fuera de las zonas designadas hace falta autorización; abrir o equipar vías nuevas, también. Consulta la resolución antes de ir"
+],
+[
+"boja-gaitanes20",
+"Placas de Atrás oeste (Desfiladero de los Gaitanes, El Chorro)",
+"Ardales / Álora / Antequera (Málaga) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): Escalada libre a efectos ambientales pero con permiso de la propiedad de los terrenos. Prohibido acceder por la vía del tren Málaga-Bobadilla (ADIF). Fuera de las zonas designadas hace falta autorización; abrir o equipar vías nuevas, también. Consulta la resolución antes de ir"
+],
+[
+"boja-gaitanes21",
+"Placas de Atrás este (Desfiladero de los Gaitanes, El Chorro)",
+"Ardales / Álora / Antequera (Málaga) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): Escalada libre a efectos ambientales pero con permiso de la propiedad de los terrenos. Prohibido acceder por la vía del tren Málaga-Bobadilla (ADIF). Fuera de las zonas designadas hace falta autorización; abrir o equipar vías nuevas, también. Consulta la resolución antes de ir"
+],
+[
+"boja-gaitanes26",
+"Pared este Desfiladero Sur (Desfiladero de los Gaitanes, El Chorro) — ESCALADA PROHIBIDA",
+"Ardales / Álora / Antequera (Málaga) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): ESCALADA PROHIBIDA (zona de prohibición). Prohibido acceder por la vía del tren Málaga-Bobadilla (ADIF). Fuera de las zonas designadas hace falta autorización; abrir o equipar vías nuevas, también. Consulta la resolución antes de ir"
+],
+[
+"boja-gaitanes27",
+"Cerro Cristo Norte (Desfiladero de los Gaitanes, El Chorro) — ESCALADA PROHIBIDA",
+"Ardales / Álora / Antequera (Málaga) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): ESCALADA PROHIBIDA (zona de prohibición). Prohibido acceder por la vía del tren Málaga-Bobadilla (ADIF). Fuera de las zonas designadas hace falta autorización; abrir o equipar vías nuevas, también. Consulta la resolución antes de ir"
+],
+[
+"boja-gaitanes28",
+"Tajos del Almorchón (Desfiladero de los Gaitanes, El Chorro) — ESCALADA PROHIBIDA",
+"Ardales / Álora / Antequera (Málaga) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): ESCALADA PROHIBIDA (zona de prohibición). Prohibido acceder por la vía del tren Málaga-Bobadilla (ADIF). Fuera de las zonas designadas hace falta autorización; abrir o equipar vías nuevas, también. Consulta la resolución antes de ir"
+],
+[
+"boja-gaitanes29",
+"Petit Desfiladero (Desfiladero de los Gaitanes, El Chorro) — ESCALADA PROHIBIDA",
+"Ardales / Álora / Antequera (Málaga) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): ESCALADA PROHIBIDA (zona de prohibición). Prohibido acceder por la vía del tren Málaga-Bobadilla (ADIF). Fuera de las zonas designadas hace falta autorización; abrir o equipar vías nuevas, también. Consulta la resolución antes de ir"
+],
+[
+"boja-gaitanes30",
+"Belladona (Desfiladero de los Gaitanes, El Chorro) — ESCALADA PROHIBIDA",
+"Ardales / Álora / Antequera (Málaga) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): ESCALADA PROHIBIDA (zona de prohibición). Prohibido acceder por la vía del tren Málaga-Bobadilla (ADIF). Fuera de las zonas designadas hace falta autorización; abrir o equipar vías nuevas, también. Consulta la resolución antes de ir"
+],
+[
+"boja-gaitanes31",
+"Tajo de Ballesteros (Desfiladero de los Gaitanes, El Chorro) — ESCALADA PROHIBIDA",
+"Ardales / Álora / Antequera (Málaga) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): ESCALADA PROHIBIDA (zona de prohibición). Prohibido acceder por la vía del tren Málaga-Bobadilla (ADIF). Fuera de las zonas designadas hace falta autorización; abrir o equipar vías nuevas, también. Consulta la resolución antes de ir"
+],
+[
+"boja-gaitanes37",
+"Desfiladero Sur, Cerro Cristo Sur y Placa de Los Venenos (Desfiladero de los Gaitanes, El Chorro)",
+"Ardales / Álora / Antequera (Málaga) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): Escalada libre salvo por encima de la pasarela colgada y de las vías existentes en las lajas verticales de la cara sur de Cerro Cristo, donde está prohibida. Prohibido acceder por la vía del tren Málaga-Bobadilla (ADIF). Fuera de las zonas designadas hace falta autorización; abrir o equipar vías nuevas, también. Consulta la resolución antes de ir"
+]
+]
+},
+{
+"guia": "malaga-sur",
+"termino": "Puerto del Viento",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "malaga-sur",
+"termino": "Turón",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "malaga-sur",
+"termino": "Puerto Rico",
+"motivo": "coincidencia parcial o sin provincia segura",
+"filas": [
+[
+"w1341003086",
+"Los Abrigos de Puerto Rico",
+"Ojén"
+]
+]
+},
+{
+"guia": "malaga-sur",
+"termino": "Benalmádena",
+"motivo": "coincidencia parcial o sin provincia segura",
+"filas": [
+[
+"esc-estupa-benalmadena-60575",
+"Estupa Benalmádena",
+"Andalucía"
+]
+]
+},
+{
+"guia": "malaga-sur",
+"termino": "San Antón",
+"motivo": "coincidencia parcial o sin provincia segura",
+"filas": [
+[
+"esc-pinares-de-san-anton-70084",
+"Pinares de San Antón.",
+"Málaga · Andalucía"
+]
+]
+},
+{
+"guia": "malaga-sur",
+"termino": "Busca",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "malaga-sur",
+"termino": "Tajo del Abanico",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "guia-escalada-malaga",
+"termino": "Tajo Alto",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "guia-escalada-malaga",
+"termino": "Buda",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "guia-escalada-malaga",
+"termino": "Pinares Antiguo",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "guia-escalada-malaga",
+"termino": "Pinares Nuevo",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "guia-escalada-malaga",
+"termino": "Sector Secreto",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "guia-escalada-malaga",
+"termino": "Sierra Ortegícar",
+"motivo": "coincidencia parcial o sin provincia segura",
+"filas": [
+[
+"gch3-87",
+"Las Cuevecillas-Sierra Ortegicar",
+"Málaga (Andalucía)"
+]
+]
+},
+{
+"guia": "guia-escalada-malaga",
+"termino": "Valle del Turón Sur",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "guia-escalada-malaga",
+"termino": "Villanueva del Cauche",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "granada-deportiva-2",
+"termino": "Cerro del Toro",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "granada-deportiva-2",
+"termino": "Darro",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "granada-deportiva-2",
+"termino": "Los Cahorros",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "granada-deportiva-2",
+"termino": "Los Vados",
+"motivo": "coincidencia parcial o sin provincia segura",
+"filas": [
+[
+"boja-vados01",
+"Los Naranjos (Rambla de Los Guájares, Tajo de los Vados)",
+"Los Guájares (Granada) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): Permitida todo el año según el anexo de la resolución. Consulta la resolución antes de ir"
+],
+[
+"boja-vados02",
+"La Comarca (Rambla de Los Guájares, Tajo de los Vados)",
+"Los Guájares (Granada) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): Permitida todo el año según el anexo de la resolución. Consulta la resolución antes de ir"
+],
+[
+"boja-vados03",
+"Escalate 1. Placas Eduardo (Tajo Escalate, Tajo de los Vados)",
+"Vélez de Benaudalla (Granada) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): Permitida todo el año según el anexo de la resolución. Tajo Escalate: área prioritaria de conservación del águila perdicera, prohibido escalar todo el año en 2024 y hasta nuevo aviso (afecta a la pared sobre Escalate 1 y 2: comprobar). Consulta la resolución antes de ir"
+],
+[
+"boja-vados04",
+"Escalate 2 (Tajo Escalate, Tajo de los Vados)",
+"Vélez de Benaudalla (Granada) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): Permitida todo el año según el anexo de la resolución. Tajo Escalate: área prioritaria de conservación del águila perdicera, prohibido escalar todo el año en 2024 y hasta nuevo aviso (afecta a la pared sobre Escalate 1 y 2: comprobar). Consulta la resolución antes de ir"
+],
+[
+"boja-vados05",
+"Escenario (Tajo Escalate, Tajo de los Vados)",
+"Vélez de Benaudalla (Granada) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): Permitida todo el año según el anexo de la resolución. Tajo Escalate: área prioritaria de conservación del águila perdicera, prohibido escalar todo el año en 2024 y hasta nuevo aviso (afecta a la pared sobre Escalate 1 y 2: comprobar). Consulta la resolución antes de ir"
+],
+[
+"boja-vados06",
+"Mordor (Tajo de la Toba, Tajo de los Vados)",
+"Salobreña (Granada) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): Permitida todo el año según el anexo de la resolución. Tajo de la Toba: área prioritaria de conservación del águila perdicera, prohibido escalar del 15 de diciembre al 30 de enero (todo el año si cría). Consulta la resolución antes de ir"
+],
+[
+"boja-vados07",
+"Ola (Tajo de la Isla, Tajo de los Vados)",
+"Salobreña (Granada) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): Permitida todo el año según el anexo de la resolución. Consulta la resolución antes de ir"
+],
+[
+"boja-vados08",
+"Buitrera (Tajo de la Isla, Tajo de los Vados)",
+"Salobreña (Granada) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): Permitida todo el año según el anexo de la resolución. Consulta la resolución antes de ir"
+],
+[
+"boja-vados09",
+"Guardería (Tajo de la Isla, Tajo de los Vados)",
+"Salobreña (Granada) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): Permitida todo el año según el anexo de la resolución. Consulta la resolución antes de ir"
+],
+[
+"boja-vados10",
+"Río (Tajo de la Isla, Tajo de los Vados)",
+"Salobreña (Granada) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): Permitida todo el año según el anexo de la resolución. Consulta la resolución antes de ir"
+],
+[
+"boja-vados11",
+"Matrix (Tajo de la Virgen, Tajo de los Vados)",
+"Salobreña (Granada) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): Permitida todo el año según el anexo de la resolución. Consulta la resolución antes de ir"
+],
+[
+"boja-vados12",
+"Espeluznante (Tajo de la Virgen, Tajo de los Vados)",
+"Salobreña (Granada) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): Permitida todo el año según el anexo de la resolución. Consulta la resolución antes de ir"
+],
+[
+"boja-vados13",
+"Diedro Blanco (Tajo de la Virgen, Tajo de los Vados)",
+"Salobreña (Granada) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): Permitida todo el año según el anexo de la resolución. Consulta la resolución antes de ir"
+],
+[
+"boja-vados14",
+"Orión (Tajo de la Virgen, Tajo de los Vados)",
+"Salobreña (Granada) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): Permitida todo el año según el anexo de la resolución. Consulta la resolución antes de ir"
+],
+[
+"boja-vados15",
+"Sáez Linares (Tajo de la Virgen, Tajo de los Vados)",
+"Salobreña (Granada) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): Permitida todo el año según el anexo de la resolución. Consulta la resolución antes de ir"
+],
+[
+"boja-vados16",
+"Carretera (Tajo de la Canal, Tajo de los Vados)",
+"Motril (Granada) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): Permitida todo el año según el anexo de la resolución. Consulta la resolución antes de ir"
+],
+[
+"boja-vados17",
+"Minotauro (Tajo de la Canal, Tajo de los Vados)",
+"Motril (Granada) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): Permitida todo el año según el anexo de la resolución. Consulta la resolución antes de ir"
+],
+[
+"boja-vados18",
+"Límbico (Tajo de la Canal, Tajo de los Vados)",
+"Motril (Granada) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): Permitida todo el año según el anexo de la resolución. Consulta la resolución antes de ir"
+],
+[
+"boja-vados19",
+"Berríos (Tajo de la Canal, Tajo de los Vados)",
+"Motril (Granada) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): Permitida todo el año según el anexo de la resolución. Consulta la resolución antes de ir"
+],
+[
+"boja-vados20",
+"Albatros (Tajo de la Canal, Tajo de los Vados)",
+"Motril (Granada) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): Permitida todo el año según el anexo de la resolución. Consulta la resolución antes de ir"
+],
+[
+"boja-vados21",
+"Canal (Tajo de la Canal, Tajo de los Vados)",
+"Motril (Granada) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): Permitida todo el año según el anexo de la resolución. Consulta la resolución antes de ir"
+],
+[
+"boja-vados22",
+"Techos (Tajo de la Canal, Tajo de los Vados)",
+"Motril (Granada) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): Permitida todo el año según el anexo de la resolución. Consulta la resolución antes de ir"
+],
+[
+"boja-vados23",
+"Placas Rojas (Tajo de la Canal, Tajo de los Vados)",
+"Motril (Granada) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): Permitida todo el año según el anexo de la resolución. Consulta la resolución antes de ir"
+],
+[
+"boja-vados24",
+"Placas Blancas (Tajo de la Canal, Tajo de los Vados)",
+"Motril (Granada) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): Permitida todo el año según el anexo de la resolución. Consulta la resolución antes de ir"
+],
+[
+"boja-vados25",
+"Placas Negras (Tajo de la Canal, Tajo de los Vados)",
+"Motril (Granada) · ⚠ Regulación oficial (Junta de Andalucía, BOJA): Permitida todo el año según el anexo de la resolución. Consulta la resolución antes de ir"
+]
+]
+},
+{
+"guia": "granada-deportiva-2",
+"termino": "Montefrío",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "granada-deportiva-2",
+"termino": "Peña Cabrera",
+"motivo": "coincidencia parcial o sin provincia segura",
+"filas": [
+[
+"gch3-73",
+"Naranjito. Peña Cabrera",
+"Granada (Andalucía)"
+]
+]
+},
+{
+"guia": "granada-deportiva-2",
+"termino": "Piñar",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "granada-deportiva-2",
+"termino": "Víznar",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "granada-deportiva-2",
+"termino": "Zújar",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "granada-deportiva-2",
+"termino": "Juviles",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "granada-deportiva-2",
+"termino": "Tiena",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "patones-2026",
+"termino": "Pontón de la Oliva",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "patones-2026",
+"termino": "Hoz del Lozoya",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "patones-2026",
+"termino": "Los Alcores",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "patones-2026",
+"termino": "Peñarrubia",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "patones-2026",
+"termino": "Barranco de las Cuevas (Cañón de Uceda)",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "cuenca-deportiva-5",
+"termino": "Cuenca",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "gredos-deportiva",
+"termino": "La Corbera de Navalmoral",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "gredos-deportiva",
+"termino": "Sierra de Gredos",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "gredos-occidental-clasica",
+"termino": "Gredos occidental",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "circo-de-gredos",
+"termino": "Circo de Gredos",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "zamora-escalada-roca",
+"termino": "Provincia de Zamora",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "cordillera-cantabrica-5750",
+"termino": "Asturias",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "cordillera-cantabrica-5750",
+"termino": "Norte de León",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "cordillera-cantabrica-5750",
+"termino": "Occidente de Cantabria",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "roca-verde-3a",
+"termino": "Cordillera Cantábrica",
+"motivo": "coincidencia parcial o sin provincia segura",
+"filas": [
+[
+"c1127259",
+"Cuevas del Mar",
+"Picos de Europa - Cordillera Cantábrica"
+],
+[
+"c1127244",
+"Carbes",
+"Picos de Europa - Cordillera Cantábrica"
+],
+[
+"c1127242",
+"Berodia",
+"Picos de Europa - Cordillera Cantábrica"
+],
+[
+"c1109193",
+"Ramales de la Victoria - Pared del Eco",
+"Picos de Europa - Cordillera Cantábrica"
+],
+[
+"c1109156",
+"Ramales de la Victoria - Pirámide",
+"Picos de Europa - Cordillera Cantábrica"
+],
+[
+"c369121",
+"Peñas del Prado",
+"Picos de Europa - Cordillera Cantábrica"
+],
+[
+"c305891",
+"Garganta de Cares",
+"Picos de Europa - Cordillera Cantábrica"
+],
+[
+"c214687",
+"Santa Gadea",
+"Picos de Europa - Cordillera Cantábrica"
+],
+[
+"c189220",
+"Villanueva de Valdegovía",
+"Picos de Europa - Cordillera Cantábrica"
+],
+[
+"c176915",
+"Aguja de las Gaviotas",
+"Picos de Europa - Cordillera Cantábrica"
+],
+[
+"c40113",
+"Valle de las Moñetas",
+"Picos de Europa - Cordillera Cantábrica"
+]
+]
+},
+{
+"guia": "la-hermida-2",
+"termino": "Desfiladero de La Hermida",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "la-hermida-2",
+"termino": "Carcalosa",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "la-hermida-2",
+"termino": "Cicera",
+"motivo": "coincidencia parcial o sin provincia segura",
+"filas": [
+[
+"gch3-169",
+"Los Pegotes del rio Cicera",
+"Cantabria (Cantabria)"
+]
+]
+},
+{
+"guia": "la-hermida-2",
+"termino": "Cueva Hermida",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "picos-macizo-central-libre",
+"termino": "Macizo Central de Picos de Europa",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "picos-macizo-central-libre",
+"termino": "Picu Urriellu (Naranjo de Bulnes)",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "andara",
+"termino": "Macizo Oriental de Picos de Europa - Ándara (vertiente norte)",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "cabrales-aventura",
+"termino": "Cabrales",
+"motivo": "coincidencia parcial o sin provincia segura",
+"filas": [
+[
+"esc-poo-de-cabrales-16359",
+"Póo de Cabrales",
+"Principado de Asturias"
+]
+]
+},
+{
+"guia": "cabrales-aventura",
+"termino": "Desfiladero del Cares",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "cabrales-aventura",
+"termino": "Desfiladero del Duje",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "cabrales-aventura",
+"termino": "Peña Fresnidiellu (Sotres)",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "navarra-velazquez-2022",
+"termino": "Navarra (29 zonas)",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "euskalarria-2",
+"termino": "País Vasco (16 escuelas)",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "rocha-nai-2",
+"termino": "Galicia",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "rockfax-mallorca-sport-climbs",
+"termino": "Mallorca",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "rockfax-mallorca-2020",
+"termino": "Mallorca (deportiva y psicobloc)",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "ibiza-sport-climbs",
+"termino": "Ibiza (costa norte)",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "escalada-tenerife-2",
+"termino": "Guaria",
+"motivo": "coincidencia parcial o sin provincia segura",
+"filas": [
+[
+"esc-sector-oscuro-de-guaria-22668",
+"Sector Oscuro de Guaria",
+"Guía de Isora · Santa Cruz de Tenerife · Canarias"
+]
+]
+},
+{
+"guia": "escalada-tenerife-2",
+"termino": "El Capricho (P.N. El Teide)",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "entre-roques-y-alisios",
+"termino": "Tenerife (roques y paredes)",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "gran-canaria-deportiva",
+"termino": "Gran Canaria",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "albarracin-bouldering-2025",
+"termino": "34 zonas de boulder",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "albarracin-bouldering-bezas",
+"termino": "Bezas",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "albarracin-bouldering-bezas",
+"termino": "33 áreas de boulder",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "boulder-albarracin-desnivel",
+"termino": "Pinares de Rodeno",
+"motivo": "coincidencia parcial o sin provincia segura",
+"filas": [
+[
+"c109500",
+"Los Pinares de Rodeno (Albarracin)",
+"Sistema Ibérico"
+]
+]
+},
+{
+"guia": "boulder-a-ponent",
+"termino": "Ponent de Lleida",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "boulder-a-ponent",
+"termino": "33 zonas de boulder en arenisca",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "boulder-asturias",
+"termino": "Asturias (zonas de costa e interior)",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "boulder-en-espana-355",
+"termino": "355 zonas de toda España",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "boulder-en-espana-355",
+"termino": "Jaizkibel",
+"motivo": "coincidencia parcial o sin provincia segura",
+"filas": [
+[
+"n10870395153",
+"Las Olas, Jaizkibel",
+"Lezo"
+],
+[
+"n10870392048",
+"Origenes Jaizkibel",
+"Lezo"
+]
+]
+},
+{
+"guia": "boulder-galicia-norte",
+"termino": "Ferrol",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "boulder-galicia-norte",
+"termino": "A Coruña",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "boulder-galicia-norte",
+"termino": "Costa da Morte",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "boulder-galicia-norte",
+"termino": "Lugo",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "boulder-galicia-norte",
+"termino": "Mens",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "boulder-galicia-norte",
+"termino": "Monte Xalo",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "boulder-galicia-norte",
+"termino": "Prior",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "boulder-galicia-norte",
+"termino": "Eume",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "boulder-galicia-norte",
+"termino": "Lobadiz",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "boulder-galicia-norte",
+"termino": "Xistral",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "boulder-galicia-norte",
+"termino": "Vilalba",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "boulder-galicia-norte",
+"termino": "Parga",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "boulder-navalosa",
+"termino": "Navarrevisca",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "iberian-boulder",
+"termino": "Agua Dulce",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "iberian-boulder",
+"termino": "El Puertecito (La Muela)",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "pedriza-bloque",
+"termino": "Quebrantaherraduras",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "pedriza-bloque",
+"termino": "Cantocochino",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "pedriza-bloque",
+"termino": "El Tranco",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "bouldertopo-espana",
+"termino": "Targasonne (Francia)",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "bouldertopo-espana",
+"termino": "Savassona",
+"motivo": "coincidencia parcial o sin provincia segura",
+"filas": [
+[
+"n4273377548",
+"Sant Feliuet de Savassona",
+"Tavèrnoles"
+]
+]
+},
+{
+"guia": "bouldertopo-espana",
+"termino": "Burguillo",
+"motivo": "coincidencia parcial o sin provincia segura",
+"filas": [
+[
+"gch2-14",
+"El Burguillo",
+"Ávila"
+]
+]
+},
+{
+"guia": "savassona",
+"termino": "Savassona (Les Guilleries)",
+"motivo": "coincidencia parcial o sin provincia segura",
+"filas": [
+[
+"n4273377548",
+"Sant Feliuet de Savassona",
+"Tavèrnoles"
+]
+]
+},
+{
+"guia": "bloc-muntanyes-prades",
+"termino": "Muntanyes de Prades",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "bloc-muntanyes-prades",
+"termino": "Albarca",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "bloc-muntanyes-prades",
+"termino": "Siurana",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "bloc-muntanyes-prades",
+"termino": "Serra del Montsant",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "psicobloc-mallorca",
+"termino": "Psicobloc en Mallorca",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "psicobloc-mallorca",
+"termino": "Escuelas deportivas y de bloque de Mallorca",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "mallorca-dws-rockfax",
+"termino": "Deep water soloing en Mallorca",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "40-barrancos-asturias",
+"termino": "40 barrancos de Asturias",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "50-barrancos-pirineo",
+"termino": "50 barrancos del Pirineo",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "aran-barrancos",
+"termino": "Val de Toran",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "aran-barrancos",
+"termino": "Varradós",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "aran-barrancos",
+"termino": "Artiga de Lin",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "aran-barrancos",
+"termino": "Vielha",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "aran-barrancos",
+"termino": "Mijarán",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "aran-barrancos",
+"termino": "Val d'Unhola",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "aran-barrancos",
+"termino": "Val de Ruda",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "aran-barrancos",
+"termino": "Pallars Sobirà",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "aran-barrancos",
+"termino": "Francia",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "barrancos-andalucia-30",
+"termino": "30 descensos de Andalucía",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "canones-andalucia-vol1",
+"termino": "Sevilla",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "canones-andalucia-vol1",
+"termino": "Cádiz",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "canones-andalucia-vol1",
+"termino": "Málaga",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "barrancos-lejano-oeste",
+"termino": "A Coruña",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "barrancos-lejano-oeste",
+"termino": "Lugo",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "barrancos-lejano-oeste",
+"termino": "Ourense",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "barrancos-lejano-oeste",
+"termino": "Pontevedra",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "barrancos-lejano-oeste",
+"termino": "Norte de Portugal",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "barrancos-euskal-herria-1",
+"termino": "85 descensos de Euskal Herria",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "barrancos-euskal-herria-1",
+"termino": "Iparralde",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "barrancos-euskal-herria-2",
+"termino": "101 descensos de Euskal Herria",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "barrancs-pirineu-girona",
+"termino": "Ripollès",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "barrancs-pirineu-girona",
+"termino": "Garrotxa",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "barrancs-pirineu-girona",
+"termino": "Alt Empordà",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "barrancs-pirineu-girona",
+"termino": "Cerdanya",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "barrancos-ribagorza",
+"termino": "Alto Noguera Ribagorzana",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "barrancos-ribagorza",
+"termino": "Valle de Isábena",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "barrancos-ribagorza",
+"termino": "40 descensos",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "barrancos-benasque",
+"termino": "Gorgas Galantes",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "barrancos-benasque",
+"termino": "36 descensos del valle de Benasque",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "barrancos-guara-salamero",
+"termino": "Sierra de Guara (por cuencas hidrográficas)",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "canyonisme-guara",
+"termino": "Sierra de Guara",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "barrancos-cataluna-barrabes",
+"termino": "Cataluña",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "barrancos-sistema-central",
+"termino": "Serranía de Cuenca",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "barrancos-sistema-central",
+"termino": "Sierra de Ayllón",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "barrancos-sistema-central",
+"termino": "Valle del Jerte-Gredos",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "barrancos-sistema-central",
+"termino": "La Vera",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "barrancos-sistema-central",
+"termino": "Alto Tiétar",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "barrancos-sistema-central",
+"termino": "Las Hurdes",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "ferratas-levante",
+"termino": "Maigmó",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "ferratas-levante",
+"termino": "Charco Azul",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "ferratas-levante",
+"termino": "Andilla",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "ferratas-levante",
+"termino": "Embalse de Loriguilla",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "ferratas-levante",
+"termino": "Villahermosa del Río",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "ferratas-levante",
+"termino": "Serra d'en Galceran",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "ferratas-levante",
+"termino": "Cabezo de la Porpuz",
+"motivo": "sin fila en el mapa con ese nombre"
+},
+{
+"guia": "millors-ferrades-catalunya",
+"termino": "35 vías ferratas de Cataluña y Aragón oriental",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "ferratas-pirineo-prepirineo",
+"termino": "Aragón",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "ferratas-pirineo-prepirineo",
+"termino": "Catalunya",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "ferratas-pirineo-prepirineo",
+"termino": "Andorra",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "ferratas-pirineo-prepirineo",
+"termino": "Francia",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "ferratas-pirineos-lectio",
+"termino": "42 vías ferratas: Andorra, Aragón, Cataluña, Francia",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "ferratas-caminos-equipados",
+"termino": "65 itinerarios en la Península Ibérica",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "ferratas-50-mejores",
+"termino": "50 vías ferratas de España",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "ferratas-anaya-2025",
+"termino": "Vías ferratas de España",
+"motivo": "zona general: no se cruza fila a fila"
+},
+{
+"guia": "crestas-pirenaicas",
+"motivo": "actividad sin capa de zonas cruzable (alpinismo/esquí): cruzar a mano",
+"cubre": [
+"34 crestas del Pirineo oriental",
+"Pica d'Estats"
+]
+},
+{
+"guia": "a-tota-cresta",
+"motivo": "actividad sin capa de zonas cruzable (alpinismo/esquí): cruzar a mano",
+"cubre": [
+"30 crestas del Pirineo"
+]
+},
+{
+"guia": "aneto-5-vias",
+"motivo": "actividad sin capa de zonas cruzable (alpinismo/esquí): cruzar a mano",
+"cubre": [
+"Aneto por los Portillones y el glaciar",
+"Por Vallibierna y Coronas",
+"Cresta suroeste del Aneto",
+"Desde la Maladeta al Aneto",
+"Integral Palenques-Tempestades"
+]
+},
+{
+"guia": "naranjo-5-vias",
+"motivo": "actividad sin capa de zonas cruzable (alpinismo/esquí): cruzar a mano",
+"cubre": [
+"Naranjo de Bulnes (Picu Urriellu)"
+]
+},
+{
+"guia": "sierra-nevada-invernales",
+"motivo": "actividad sin capa de zonas cruzable (alpinismo/esquí): cruzar a mano",
+"cubre": [
+"Sierra Nevada",
+"Sierra Mágina",
+"La Sagra"
+]
+},
+{
+"guia": "guadarrama-alpinismo-invernal",
+"motivo": "actividad sin capa de zonas cruzable (alpinismo/esquí): cruzar a mano",
+"cubre": [
+"Sierra de Guadarrama",
+"Circo de Peñalara"
+]
+},
+{
+"guia": "gredos-hielo-mixto",
+"motivo": "actividad sin capa de zonas cruzable (alpinismo/esquí): cruzar a mano",
+"cubre": [
+"Sierra de Gredos (cascadas de hielo y corredores)"
+]
+},
+{
+"guia": "corredores-pedraforca-cadi",
+"motivo": "actividad sin capa de zonas cruzable (alpinismo/esquí): cruzar a mano",
+"cubre": [
+"Pedraforca",
+"Cadí",
+"Cerdanya",
+"Serra Pedregosa"
+]
+},
+{
+"guia": "corredores-cantabrica-picos",
+"motivo": "actividad sin capa de zonas cruzable (alpinismo/esquí): cruzar a mano",
+"cubre": [
+"Picos de Europa",
+"Alto Campoo",
+"Sierra del Cordel",
+"Pico Cornón",
+"Fuentes Carrionas",
+"Espigüete",
+"Curavacas"
+]
+},
+{
+"guia": "crestas-gredos",
+"motivo": "actividad sin capa de zonas cruzable (alpinismo/esquí): cruzar a mano",
+"cubre": [
+"19 crestas de Gredos"
+]
+},
+{
+"guia": "esqui-aneto-posets",
+"motivo": "actividad sin capa de zonas cruzable (alpinismo/esquí): cruzar a mano",
+"cubre": [
+"Parque Posets-Maladeta",
+"Aneto",
+"Posets",
+"Maldito"
+]
+},
+{
+"guia": "rutas-esquis-pirineo-aragones-1",
+"motivo": "actividad sin capa de zonas cruzable (alpinismo/esquí): cruzar a mano",
+"cubre": [
+"Linza (Ansó)",
+"Portalet",
+"67 recorridos"
+]
+},
+{
+"guia": "50-itineraris-esqui-pirineu",
+"motivo": "actividad sin capa de zonas cruzable (alpinismo/esquí): cruzar a mano",
+"cubre": [
+"Canigó",
+"Rosselló",
+"Pirineo catalán",
+"Andorra",
+"Val d'Aran"
+]
+},
+{
+"guia": "val-daran-esqui",
+"motivo": "actividad sin capa de zonas cruzable (alpinismo/esquí): cruzar a mano",
+"cubre": [
+"Val d'Aran",
+"Tuc de Salana",
+"Montardo",
+"Vacivèr",
+"Tuc dera Pincèla"
+]
+},
+{
+"guia": "esqui-libre-belagua-gavarnie",
+"motivo": "actividad sin capa de zonas cruzable (alpinismo/esquí): cruzar a mano",
+"cubre": [
+"Pirineo occidental de Belagua a Gavarnie"
+]
+},
+{
+"guia": "esqui-ubina",
+"motivo": "actividad sin capa de zonas cruzable (alpinismo/esquí): cruzar a mano",
+"cubre": [
+"Macizo de Ubiña"
+]
+},
+{
+"guia": "picoski",
+"motivo": "actividad sin capa de zonas cruzable (alpinismo/esquí): cruzar a mano",
+"cubre": [
+"Babia",
+"Ubiñas",
+"Aramo",
+"Pajares",
+"Vegarada",
+"San Isidro",
+"Mampodre"
+]
+},
+{
+"guia": "esqui-gredos",
+"motivo": "actividad sin capa de zonas cruzable (alpinismo/esquí): cruzar a mano",
+"cubre": [
+"Macizo Central de Gredos (Puerto del Pico–Tornavacas)",
+"Macizo Occidental (Tornavacas–Béjar)"
+]
+},
+{
+"guia": "gredos-esqui-infinito",
+"motivo": "actividad sin capa de zonas cruzable (alpinismo/esquí): cruzar a mano",
+"cubre": [
+"Sierra de Gredos (100 descensos)"
+]
+},
+{
+"guia": "rutas-esquis-sierra-nevada",
+"motivo": "actividad sin capa de zonas cruzable (alpinismo/esquí): cruzar a mano",
+"cubre": [
+"Sierra Nevada granadina"
+]
+},
+{
+"guia": "esqui-montana-sierra-nevada",
+"motivo": "actividad sin capa de zonas cruzable (alpinismo/esquí): cruzar a mano",
+"cubre": [
+"Sierra Nevada"
+]
+}
+]
+}
