@@ -1,3 +1,4 @@
+// CanterMaps v3.54 (2026-12-10 23:53, chat CanterMaps avisos de material; encargo de Rafael 2026-12-10 23:14): sección «⚠️ Avisos de material» — avisos de seguridad y retiradas de material de montaña (solo fuentes oficiales) con buscador «Comprueba tu material», navegación por tipo y marca y los de los últimos 6 meses destacados (botón en el panel y línea en la bienvenida). Código en avisos-material.js; datos en avisos-material.json; propuestas en propuestas/avisos-material-nuevos.json.
 // CanterMaps v3.53 (2026-12-10 23:50, chat CanterMaps bienvenida y guías; Rafael 23:12): BIENVENIDA con el texto «¿Qué es CanterMaps?» y GUÍAS EN PAPEL — sección «📚 Guías en papel» en la ficha (título, autores, editorial, año y «dónde conseguirla») con guias-papel.json (cada guía con los ids de filas que cubre; cruces dudosos en propuestas/guias-papel-propuestas.json).
 // CanterMaps v3.52 (2026-12-10 23:55, Rafael 23:01 y 23:25, chat CanterMaps encuesta): ENCUESTAS en el «¿Fuiste?» — escalada (solo lo que falta o es estimado: tipo, roca, orientación, vías, grados, altura, equipada, parking, aproximación, restricciones, croquis) y barrancos (estado con fecha: acceso, salida, agua, mojarse, caudal, instalaciones + parkings, combinación y tiempos si faltan); «🌊 Último estado reportado» en la ficha del barranco, según usuarios y aparte de la fuente. Los datos van como propuesta (no cambian el mapa); el croquis espera en el móvil al tipo «encuesta» del servidor.
 // CanterMaps v3.51 (2026-12-10, chat CanterMaps estimaciones, encargo de Rafael 23:01): ROCA y ORIENTACIÓN ESTIMADAS en las zonas de escalada de España que no las traían: la ficha dice «Roca (estimada por el mapa geológico IGME)» / «Orientación (estimada por el relieve, MDT IGN)», con «≈», enlace a la fuente y «estimación automática, compruébala». Datos: ro_est / ori_est (otras fuentes y Camptocamp) y columnas 30-31 de escalada.json.
@@ -2287,7 +2288,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.53';
+const APP_V = 'v3.54';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);

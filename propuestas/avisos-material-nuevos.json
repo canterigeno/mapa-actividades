@@ -1,0 +1,673 @@
+{
+ "_nota": "Avisos de material con indicios pero SIN fuente oficial leída (2026-12-10). Revisar antes de publicar en avisos-material.json.",
+ "pendientes": [
+  "Petzl GRILLON – alerta y petición de inspección (2024-01-04): https://www.petzl.com/US/en/Operators/safety-alerts/2024-1-4/GRILLON-safety-alert--request-for-inspection (fallo al leer)",
+  "Petzl TRAC CLUB (poleas de parque, 2022-03-22, según lista UIAA) – no leído",
+  "Petzl SWAN EASYFIT y NEWTON (arneses anticaídas de trabajo, 2025-03-04) – fuera de alcance, listados en https://www.petzl.com/ca/en/operators/safety-alerts",
+  "Petzl ZIGZAG/ZIGZAG PLUS/ZILLON (Health Canada): https://recalls-rappels.canada.ca/en/alert-recall/zigzag-zigzag-plus-and-zillon-recalled-due-possible-slippage-and-fall-hazard – no leído",
+  "Beal BIRDIE 1ª generación – inspección (2021-02-10, según UIAA) – no leído",
+  "Beal TRACT UP – retirada voluntaria (2021-07-06, según UIAA): https://www.ukclimbing.com/news/press/product_recall_beal_tract_up_rope_clamp-13773 – no leída fuente oficial",
+  "Wild Country Friends 2, 3 y 4 – aviso de inspección 31/03/2017 (aparece en el índice https://www.wildcountry.com/product-recall, pero el PDF con lotes y defecto no se leyó)",
+  "DMM Nexus (giratorio) – recall para inspección (2019-10-21 según UIAA): https://www.treestuff.com/content/pdf/Important Safety Notice- Nexus recall for inspection.pdf – no leído",
+  "Edelrid MEGA JUL – fecha (nov-2023/ene-2024 según UIAA/BMC) no confirmada en la web oficial",
+  "Mammut Skywalker Pro – comunicado original de marzo 2025 (prezly) no leído; datos de lotes tomados de la llamada a inspección del 2025-11-03",
+  "Black Diamond Recon LT 2023 – página oficial https://blackdiamondequipment.com/pages/recon-lt-recal no leída (datos de CPSC)",
+  "Edelrid CONECTO – suplemento 2018-09-20 al aviso (excluye productos desde 2014), no incluido",
+  "Ocun Captur (set de vía ferrata), 2022-05 según la UIAA, sin enlace oficial; ver https://www.alpenverein.de/bergsport/sicherheit/warnhinweise/rueckruf-des-klettersteigsets-ocun-captur_aid_38433.html",
+  "Edelweiss Kinetic 1ª generación (llamada a inspección), 2021-02: https://www.bergundsteigen.blog/wp-content/uploads/2021/03/Inspection-KINETIC.pdf (error de descarga)",
+  "Wild Country (Salewa USA) Superlight Rocks 1-6, 2023: https://www.wildcountry.com/media/pdf/64/d0/4f/wildcountry_recall_2023.pdf (error) / https://www.cpsc.gov/Recalls/2023/Salewa-USA-Recalls-Wild-Country-Superlight-Rocks-Cable-Wire-Chocks-Used-for-Climbing-Due-to-Fall-Hazard",
+  "Climbing Technology ROLLNLOCK 2D652 (llamada a inspección, 2021-11-02) y Q-Link 08 (2021-04-07): https://climbingtechnology.com/en/alerts (páginas de detalle no leídas)",
+  "Grivel GX LT / GX Hybrid LT: el banner de la web menciona una retirada, posiblemente la de la Bi-Fold Bar: https://grivel.com/pages/safety-alerts",
+  "Camp: aviso del fabricante sobre X-Dream (https://www.camp.it/d/ot/en/corporate/content/3168) y Nimbus Lock (https://www.camp.it/d/ot/en/corporate/content/2959), solo con JavaScript",
+  "Kong: PDF 'Kong Karabiner Rückruf 27.08.2020' en un CDN de una tienda Shopify, emisor no verificado: https://cdn.shopify.com/s/files/1/0570/0845/5855/files/Kong_Karabiner_Ruckruf_27.08.2020.pdf",
+  "Singing Rock: un foro menciona una retirada de sets de vía ferrata (probablemente anterior a 2016): https://www.via-ferrata.de/forums/topic/weiterer-rueckruf-von-klettersteigsets-diesmal-singing-rock/",
+  "Safety Gate: no se pudo consultar ninguna alerta directamente (web solo con JavaScript)"
+ ],
+ "nuevos": [
+  {
+   "detectado": "2026-12-10",
+   "marca": "Black Diamond",
+   "url": "https://blackdiamondequipment.com/collections/snow-safety",
+   "titulo": "Snow Safety",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "Black Diamond",
+   "url": "https://blackdiamondequipment.com/pages/embedded-battery-notice",
+   "titulo": "Battery Embedded Products",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "Pieps",
+   "url": "https://www.pieps.com/safety-check-mode-failure/?lang=de",
+   "titulo": "PIEPS PRO BT | PIEPS POWDER BT | PIEPS MICRO – Call for product review",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "Pieps",
+   "url": "https://www.pieps.com/dsp/",
+   "titulo": "PIEPS DSP SPORT – PIEPS DSP PRO – PIEPS DSP PRO ICE – Voluntary product recall harness system",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "Pieps",
+   "url": "https://www.pieps.com/en/legal-notice/",
+   "titulo": "Legal notice",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "Edelrid",
+   "url": "https://edelrid.com/ch-en/professional/work-safety-harness-shop",
+   "titulo": "Harnesses",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "Edelrid",
+   "url": "https://edelrid.com/ch-en/vertical-freedom/edelrid-news/blog/press-new-produkts-work-safety-2026",
+   "titulo": "",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "Edelrid",
+   "url": "https://edelrid.com/ch-en/service/recalls/precautionary-call-for-retrofit-tree-care-harnesses",
+   "titulo": "View now",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "Edelrid",
+   "url": "https://edelrid.com/ch-en/service/recalls/statement-triple-lock-buckle",
+   "titulo": "View now",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "Edelrid",
+   "url": "https://edelrid.com/ch-en/service/recalls/warning-conecto",
+   "titulo": "View now",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "Edelrid",
+   "url": "https://edelrid.com/ch-en/service/recalls/call-for-exchange-action-of-the-talon-tree-climbing",
+   "titulo": "View now",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "Edelrid",
+   "url": "https://edelrid.com/ch-en/service/recalls/statement-strangulation",
+   "titulo": "View now",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "Edelrid",
+   "url": "https://edelrid.com/ch-en/service/recalls/precautionary-recall-of-edelrid-via-ferrata-sets-with-a-rope-brake",
+   "titulo": "View now",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "Edelrid",
+   "url": "https://edelrid.com/ch-en/service/recalls/via-ferrata-edelrid-2012",
+   "titulo": "View now",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "Edelrid",
+   "url": "https://edelrid.com/ch-en/legal-notice",
+   "titulo": "Legal Notice",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "Mammut",
+   "url": "https://help.mammut.com/en/article/0b1be2-why-is-there-a-precautionary-call-for-inspection-for-the-mammut-skywalker-pro",
+   "titulo": "Why is there a precautionary call for inspection for the Mammut Skywalker Pro Via Ferrata Set?",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "Mammut",
+   "url": "https://help.mammut.com/en/article/ad3c75-why-is-there-a-recall-for-barryvox-2-and-s2",
+   "titulo": "Why is there a recall for Barryvox 2 and S2?",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "Mammut",
+   "url": "https://help.mammut.com/en/article/aa99dc-how-do-i-perform-a-safety-check-on-the-mammut-airbag-system-3-0",
+   "titulo": "How do I perform a safety check on the Mammut Airbag System 3.0?",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "DMM",
+   "url": "https://eu.dmmwales.com/pages/dmm-product-recall",
+   "titulo": "EU Shop",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "DMM",
+   "url": "https://us.dmmwales.com/pages/dmm-product-recall",
+   "titulo": "US Store",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "DMM",
+   "url": "https://dmmwales.com/customer_authentication/login?return_to=%2Fpages%2Fdmm-product-recall&locale=en&ui_hint=full®ion_country=GB",
+   "titulo": "Login",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "DMM",
+   "url": "https://dmmwales.com/pages/recall-info",
+   "titulo": "Product Recalls",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "Climbing Technology",
+   "url": "https://www.climbingtechnology.com/fr/alerte",
+   "titulo": "Français",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "Climbing Technology",
+   "url": "https://www.climbingtechnology.com/de/warnung",
+   "titulo": "Deutsch",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "Climbing Technology",
+   "url": "https://www.climbingtechnology.com/es/alerta",
+   "titulo": "Español",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "Climbing Technology",
+   "url": "https://www.climbingtechnology.com/en/ppe",
+   "titulo": "PPE INSPECTION",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "Grivel",
+   "url": "https://grivel.com/blogs/communication/corrective-action-rambo-4-cramp-o-matic-evo",
+   "titulo": "16 January 2026, CORRECTIVE ACTION NOTICE (SEE OFFICIAL COMMUNICATION)",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "Salewa",
+   "url": "https://www.salewa.com/climbing-belay-security-devices",
+   "titulo": "Belay & Security Devices",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "Salewa",
+   "url": "https://www.salewa.com/imprint",
+   "titulo": "Legal Notice",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "Austrialpin",
+   "url": "https://www.austrialpin.at/en/service/important-note-recall/",
+   "titulo": "here!",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "Arva",
+   "url": "https://us.arva-equipment.com/module/arvaextra/productrecall2026",
+   "titulo": "Mandatory safety check | NEO BT PRO",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "Arva",
+   "url": "https://us.arva-equipment.com/quiz/q7-snow-safety-program.html",
+   "titulo": "Test my knowledge",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "Arva",
+   "url": "https://us.arva-equipment.com/content/708-snow-safety-program",
+   "titulo": "INTRO",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "Arva",
+   "url": "https://us.arva-equipment.com/content/710-snow-safety-program-in-the-field-11",
+   "titulo": "COURSE 1 : In the field",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "Arva",
+   "url": "https://us.arva-equipment.com/content/975-snow-safety-program-human-factors-12",
+   "titulo": "COURSE 2 : HUMAN FACTORS",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "Arva",
+   "url": "https://us.arva-equipment.com/content/775-snow-safety-program-rescues-14",
+   "titulo": "COURSE 3 : Rescues",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "Arva",
+   "url": "https://us.arva-equipment.com/module/arvaextra/productrecall",
+   "titulo": "Europe (EU)",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "Arva",
+   "url": "https://www.arva-equipment.com/img/cms/CHECK-NEO-BT-PRO/FORM-RECALL-EN.pdf",
+   "titulo": "NEO BT PRO Recall Form",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "Arva",
+   "url": "https://us.arva-equipment.com/content/10-legal-notice",
+   "titulo": "Legal notice",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "Arva",
+   "url": "https://www.arva-equipment.com/fr/content/1488-recall",
+   "titulo": "Français",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "UIAA",
+   "url": "https://www.theuiaa.org/inside-the-uiaa/commissions/safecom/",
+   "titulo": "Safety",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "UIAA",
+   "url": "https://theuiaa.org/safety/",
+   "titulo": "Safety",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "UIAA",
+   "url": "https://theuiaa.org/safety/uiaa-safety-label/",
+   "titulo": "UIAA Safety Label",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "UIAA",
+   "url": "https://theuiaa.org/safety-label-holders/",
+   "titulo": "Safety Label Holders",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "UIAA",
+   "url": "https://theuiaa.org/safety/certified-equipment/",
+   "titulo": "Certified Equipment",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "UIAA",
+   "url": "https://safety.theuiaa.org/front/",
+   "titulo": "Safety Label Login",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "UIAA",
+   "url": "https://www.theuiaa.org/uiaa-mountain-safety-symposium/",
+   "titulo": "Mountain Safety Symposium",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "UIAA",
+   "url": "https://theuiaa.org/safety/safety-standards/",
+   "titulo": "Safety Standards",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "UIAA",
+   "url": "https://theuiaa.org/safety/accredited-labs/",
+   "titulo": "Accredited Labs",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "UIAA",
+   "url": "https://www.theuiaa.org/safety/rockanchors/",
+   "titulo": "Rock Anchors",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "UIAA",
+   "url": "http://theuiaa.org",
+   "titulo": "Safety Databases",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "UIAA",
+   "url": "https://www.theuiaa.org/documents/safety/Namah-Ropes-8.4mm-Recall-Notice.pdf",
+   "titulo": "Namah Ropes",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "UIAA",
+   "url": "https://www.theuiaa.org/documents/safety/Recall_Condor_HMS%20Triple_EN.pdf",
+   "titulo": "OCUN",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "UIAA",
+   "url": "https://www.beal-planet.com/cdn/shop/files/2025_Recall_notice_EN.pdf",
+   "titulo": "BEAL",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "UIAA",
+   "url": "https://www.theuiaa.org/documents/safety/Lappas_Safety_UIAA_2025.pdf",
+   "titulo": "Lappas",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "UIAA",
+   "url": "https://www.theuiaa.org/equipment-recall-black-diamond-equipment-recon-lt-avalanche-transceiver/",
+   "titulo": "Black Diamond",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "UIAA",
+   "url": "https://cdn.shopify.com/s/files/1/0564/7381/3103/files/BLUE_ICE_AERO_Recall_CONSO_EN.pdf",
+   "titulo": "Blue Ice",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "UIAA",
+   "url": "https://adventurerms.org.uk/wp-content/uploads/2021/07/AFFICHETTE-RAPPEL-TRACT-UP-EN.pdf",
+   "titulo": "Beal",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "UIAA",
+   "url": "https://www.beal-planet.com/img/cms/PDF%20rappels%20produits/Inspection%20BIRDIE%202021%20EN.pdf",
+   "titulo": "Beal",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "UIAA",
+   "url": "https://www.decathlon.ch/media/recall/P200242_Store_Poster_recall_vitalink_EN.pdf",
+   "titulo": "Decathlon - Simond",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "UIAA",
+   "url": "https://www.theuiaa.org/https://dmmclimbing.com/Recall-Info/Nexus-recall-for-inspection",
+   "titulo": "DMM",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "UIAA",
+   "url": "https://www.theuiaa.org/https://www.decathlon.de/static/landing/produktrueckruf/pdf/produktrueckruf-simond-rocky.pdf",
+   "titulo": "Simond",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "UIAA",
+   "url": "https://www.theuiaa.org/www.ocun.com/data/files/74/108/311letterrecallanvf-torq2.pdf",
+   "titulo": "OCUN",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "UIAA",
+   "url": "https://www.decathlon.de/static/landing/produktrueckruf/pdf/produktrueckruf-simond-toucan-light.pdf",
+   "titulo": "Simond",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "UIAA",
+   "url": "https://www.theuiaa.org/www.omegapac.com/notices-and-recalls",
+   "titulo": "Omega Pacific",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "UIAA",
+   "url": "https://www.theuiaa.org/https://www.fixeclimbing.com/public/RECALL-FIXE%2024-10-2017_EN.pdf",
+   "titulo": "FIXE",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "UIAA",
+   "url": "https://www.theuiaa.org/http:/trango.com/t-product-alerts.asp",
+   "titulo": "Trango",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "UIAA",
+   "url": "https://www.wildcountry.com/media/pdf/bb/85/54/Wild-Country-CPSC-Syncro-Recall-Alert-FINAL.pdf",
+   "titulo": "Wild Country",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "UIAA",
+   "url": "https://www.wildcountry.com/media/pdf/db/27/a0/Wild-Country-Syncro-Harness-Recall-VOLUNTARY-RECALL-NOTICE-ISSUED-20-06-2016.pdf",
+   "titulo": "Wild Country",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "UIAA",
+   "url": "https://www.theuiaa.org/category/recalls/",
+   "titulo": "Climbing Equipment Recalls",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "UIAA",
+   "url": "https://www.theuiaa.org/namah-ropes-lynx/",
+   "titulo": "Namah Ropes product safety recall: Lynx 8.4 mm Dynamic Climbing Rope",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "UIAA",
+   "url": "https://www.theuiaa.org/c-a-m-p-technical-ice-axe-recall/",
+   "titulo": "",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "UIAA",
+   "url": "https://www.theuiaa.org/recall-of-simond-alpinism-vertika-quickdraws/",
+   "titulo": "",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "UIAA",
+   "url": "https://theuiaa.org/safety-label/",
+   "titulo": "Safety Label",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "Ocun",
+   "url": "https://www.cpsc.gov/Recalls/2026/OCUN-NA-Recalls-Condor-HMS-Triple-Carabiners-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard",
+   "titulo": "OCUN NA Recalls Condor HMS Triple Carabiners Due to Risk of Serious Injury or Death from Fall Hazard (2026-04-02)",
+   "origen": "CPSC",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "Petzl",
+   "url": "https://www.cpsc.gov/Recalls/2026/Petzl-America-Recalls-ASTRO-BOD-FAST-ASTRO-SIT-FAST-and-CANYON-GUIDE-Harnesses-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard",
+   "titulo": "Petzl America Recalls ASTRO BOD FAST, ASTRO SIT FAST and CANYON GUIDE Harnesses Due to Risk of Serious Injury or Death from Fall Hazard (2026-05-14)",
+   "origen": "CPSC",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "Petzl",
+   "url": "https://www.cpsc.gov/Recalls/2026/Petzl-America-Recalls-SIMBA-and-SWAN-EASYFIT-Harnesses-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard",
+   "titulo": "Petzl America Recalls SIMBA and SWAN EASYFIT Harnesses Due to Risk of Serious Injury or Death from Fall Hazard (2026-05-14)",
+   "origen": "CPSC",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "CPSC",
+   "url": "https://cpsc.gov/Recalls/2027/Hunt-Arsenal-Recalls-Climbing-Stick-Aiders-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard",
+   "titulo": "Hunt Arsenal Recalls Climbing Stick Aiders Due to Risk of Serious Injury or Death from Fall Hazard (2026-12-03)",
+   "origen": "CPSC",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2026/Wichard-Groupe-North-America-Recalls-Courant-Spliced-Kalimba-Climbing-Ropes-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard",
+   "titulo": "Wichard Groupe North America Recalls Courant Spliced Kalimba Climbing Ropes Due to Risk of Serious Injury or Death from Fall Hazard (2026-08-06)",
+   "origen": "CPSC",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-10",
+   "marca": "Petzl",
+   "url": "https://www.cpsc.gov/Recalls/2026/Petzl-America-Recalls-Nomic-and-Ergonomic-Ice-Climbing-Axes-Due-to-Fall-Hazard-Risk-of-Serious-Injury-or-Death",
+   "titulo": "Petzl America Recalls Nomic and Ergonomic Ice Climbing Axes Due to Fall Hazard; Risk of Serious Injury or Death (2026-03-26)",
+   "origen": "CPSC",
+   "estado": "por revisar"
+  }
+ ],
+ "descartados": [],
+ "ultima_revision": "2026-12-10",
+ "problemas_ultima_revision": [
+  "Petzl: https://www.petzl.com/US/en/Sport/safety-alerts → HTTP Error 403: Forbidden"
+ ]
+}

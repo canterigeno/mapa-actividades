@@ -43,3 +43,8 @@ Si un parking no es un punto que la fuente marque para ESE barranco (por ejemplo
 - Los trozos llevan el municipio de cada fila (`_g`). La web ya no descarga `geo/T.json` cuando hay trozos.
 - La ruta de emergencia `?datos=datos.json` (o cuando no hay `trozos/`) solo lee `datos.json`, sin las cuevas ocultas.
 - `verificador/verifica.py`, `verificador/aplica_enlaces.py` y el panel `admin/` también leen `datos-extra/`.
+
+## Avisos de material (desde v3.54, 2026-12-10 23:53, chat CanterMaps avisos de material)
+
+- `avisos-material.json`: avisos de seguridad y retiradas de material de montaña. SOLO fuentes oficiales (fabricante, Safety Gate, CPSC, organismos oficiales, UIAA); resumen con palabras propias + enlace; si un dato no está claro en la fuente, se deja vacío. `estado: "cerrado"` solo si la marca lo da por terminado. Lo pinta `avisos-material.js` (sección «⚠️ Avisos de material», `#avisos-material`).
+- `propuestas/avisos-material-nuevos.json`: «pendientes» (indicios sin fuente oficial leída) y «nuevos» (enlaces que encuentra cada lunes `herramientas/avisos_material.py` con el workflow «Avisos de material», que abre un issue si hay nuevos). Nada se publica solo: se lee el comunicado y se pasa a mano a `avisos-material.json` (subiendo la fecha `actualizado`); lo descartado va a «descartados» para que no vuelva a salir.
