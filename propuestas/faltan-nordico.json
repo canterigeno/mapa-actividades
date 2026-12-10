@@ -1,0 +1,62 @@
+{
+ "version": "faltan-nordico v1 (2026-12-10 13:43, deportista local cat)",
+ "nota": "Estaciones o circuitos de esquí nórdico de España que faltan en el tipo nuevo «Esquí nórdico» porque OpenStreetMap no tiene la estación ni sus pistas nordic (sin coordenadas reutilizables). Para revisar: confirmar que siguen abiertas y su posición.",
+ "faltan": [
+  {
+   "nombre": "Virós-Vallferrera (esquí nòrdic)",
+   "actividad": "esquí nórdico",
+   "municipio": "Alins (Lleida)",
+   "enlace": "https://www.openstreetmap.org/search?query=Virós-Vallferrera",
+   "estado": "sin objeto ni pistas nordic en OSM (2026-12-10); conocida por guías y webs de turismo, sin verificar apertura"
+  },
+  {
+   "nombre": "Bonabé (esquí nòrdic)",
+   "actividad": "esquí nórdico",
+   "municipio": "Alt Àneu (Lleida)",
+   "enlace": "https://www.openstreetmap.org/search?query=Bonabé",
+   "estado": "sin objeto ni pistas nordic en OSM (2026-12-10); conocida por guías y webs de turismo, sin verificar apertura"
+  },
+  {
+   "nombre": "Tavascan — Pleta del Prat (fons)",
+   "actividad": "esquí nórdico",
+   "municipio": "Lladorre (Lleida)",
+   "enlace": "https://www.openstreetmap.org/search?query=Tavascan",
+   "estado": "sin objeto ni pistas nordic en OSM (2026-12-10); conocida por guías y webs de turismo, sin verificar apertura"
+  },
+  {
+   "nombre": "Pineta (esquí de fondo)",
+   "actividad": "esquí nórdico",
+   "municipio": "Bielsa (Huesca)",
+   "enlace": "https://www.openstreetmap.org/search?query=Pineta",
+   "estado": "sin objeto ni pistas nordic en OSM (2026-12-10); conocida por guías y webs de turismo, sin verificar apertura"
+  },
+  {
+   "nombre": "Linza (esquí de fondo)",
+   "actividad": "esquí nórdico",
+   "municipio": "Ansó (Huesca)",
+   "enlace": "https://www.openstreetmap.org/search?query=Linza",
+   "estado": "sin objeto ni pistas nordic en OSM (2026-12-10); conocida por guías y webs de turismo, sin verificar apertura"
+  },
+  {
+   "nombre": "Abodi (esquí nórdico)",
+   "actividad": "esquí nórdico",
+   "municipio": "Ochagavía/Izalzu (Navarra)",
+   "enlace": "https://www.openstreetmap.org/search?query=Abodi",
+   "estado": "sin objeto ni pistas nordic en OSM (2026-12-10); conocida por guías y webs de turismo, sin verificar apertura"
+  },
+  {
+   "nombre": "Puerto de la Ragua (estación recreativa, fondo)",
+   "actividad": "esquí nórdico",
+   "municipio": "Granada/Almería",
+   "enlace": "https://www.openstreetmap.org/search?query=Puerto+de+la+Ragua",
+   "estado": "sin objeto ni pistas nordic en OSM (2026-12-10); conocida por guías y webs de turismo, sin verificar apertura"
+  },
+  {
+   "nombre": "Griegos (esquí de fondo)",
+   "actividad": "esquí nórdico",
+   "municipio": "Griegos (Teruel)",
+   "enlace": "https://www.openstreetmap.org/search?query=Griegos",
+   "estado": "sin objeto ni pistas nordic en OSM (2026-12-10); conocida por guías y webs de turismo, sin verificar apertura"
+  }
+ ]
+}

@@ -1,3 +1,4 @@
+// CanterMaps v3.44 (2026-12-10 13:43, decisión de Rafael 13:29): tipo nuevo ESQUÍ NÓRDICO (t = n): casilla «🎿 Esquí nórdico» en Actividades, icono propio (fondista, turquesa), leyenda, contador de la cabecera, buscador (nórdico/fondo) y ficha con km de circuitos, altitud y servicios; 14 estaciones de España y Andorra (OpenStreetMap, ODbL) y 166 domaines nordiques de Francia (Data ES, Licence Ouverte 2.0)
 // CanterMaps v3.43 (2026-12-10 13:50, Rafael 13:31): FILTROS DE ESCALADA en el panel «🧗 Escalada»: tipo de escalada, grado desde/hasta, nº de vías mínimo, roca, orientación (sol/sombra), vía más larga / varios largos, regulación (ocultar prohibidas o con fechas / solo reguladas) y «solo con croquis»; valen para OSM, otras fuentes y Camptocamp; «Incluir las que no tienen el dato» marcada por defecto.
 // CanterMaps v3.42 (2026-12-10 13:35, coordinador): los grados que solo vienen de 27crags se marcan aproximados («≈ 6a a 7b+ (aproximados, 27crags)»); antes de crear una zona nueva se buscan duplicados también en las escuelas de Camptocamp.
 // CanterMaps v3.41 (2026-12-10 13:40, decisión de Rafael 13:16): las zonas de escalada que faltaban entran con la posición de theCrag o 27crags (u otra fuente), y la ficha lo dice en «Origen del punto: posición: theCrag/27crags» con su enlace.
@@ -142,7 +143,7 @@
 'use strict';
 const DATOS_PARAM = new URLSearchParams(location.search).get('datos'), DATOS_URL = DATOS_PARAM || 'datos.json';
 const COL = {verde:'#2e9e4f',azul:'#2f6fd0',rojo:'#d23a2f',morado:'#8a3fc4',negro:'#111',gris:'#8a8f8c'};
-const PCOL = {ac:'#e08a00',cam:'#a0632a',nat:'#3aa6a0'}, CUEVA = '#4a4f55', REFU = '#c2185b';
+const PCOL = {ac:'#e08a00',cam:'#a0632a',nat:'#3aa6a0'}, CUEVA = '#4a4f55', REFU = '#c2185b', NORD = '#0097a7';   // v3.42: NORD = esquí nórdico (turquesa)
 const LV = ['I','II','III','IV','V','VI'], LVC = {I:'verde',II:'verde',III:'azul',IV:'rojo',V:'morado',VI:'negro'};
 const KS = ['K1','K2','K3','K4','K5','K6',''], KC = {K1:'verde',K2:'verde',K3:'azul',K4:'rojo',K5:'morado',K6:'negro','':'gris'};
 const CSVMAP = {tipo:'t',zona_provincia:'zona',parking_lat:'plat',parking_lon:'plon',compromiso_I_VI:'lv',t_aprox_min:'ta',t_actividad_min:'td',t_retorno_min:'tr',combinacion_coches:'comb',restricciones:'restr',pernocta_tipo:'pt',pago:'pg',descripcion:'desc',provincia:'prov',comunidad:'ccaa',parking_nota:'pnota',parking_fuente:'pfu',enlace_fuente:'url',enlace_caudales:'caudal'};
@@ -404,9 +405,9 @@ async function cargar() {
 }
 function arranca(filas, info, desdeCache) {
   P = filas.filter(o => !o.oculto).map(normal).filter(p => p.la != null && p.lo != null);   // E-064: los ocultados por la actualización mensual (con motivo) no se pintan
-  const n = {b:0,f:0,c:0,p:0,r:0}; P.forEach(p => n[p.t] = (n[p.t] || 0) + 1); NSI = P.filter(p => p.si).length; NND = P.filter(p => p.nd && !p.si).length;   // E-114a; v1.97 NND
+  const n = {b:0,f:0,c:0,p:0,r:0,n:0}; P.forEach(p => n[p.t] = (n[p.t] || 0) + 1); NSI = P.filter(p => p.si).length; NND = P.filter(p => p.nd && !p.si).length;   // E-114a; v1.97 NND
   const nx = (!EXTRA.hecho && info.nx) || {si: 0, nd: 0}; NSI += nx.si; NND += nx.nd; n.c += nx.si + nx.nd;   // v3.36: cuevas ocultas aún sin bajar (recuento de indice.json)
-  $('fuente').innerHTML = `<small><b>España:</b> ${n.b} barrancos · ${n.f} ferratas · ${n.c - NSI - NND} cuevas${NND ? ` (+${NND} sin interés deportivo)` : ''}${NSI ? ` (+${NSI} sin información, ocultas)` : ''} · ${n.p} pernocta · ${n.r} refugios${info.version ? ' · datos ' + esc(String(info.version).split(' (')[0]) : ''}${desdeCache ? ' · <b>copia sin conexión</b>' : ''}</small>`;
+  $('fuente').innerHTML = `<small><b>España:</b> ${n.b} barrancos · ${n.f} ferratas · ${n.c - NSI - NND} cuevas${NND ? ` (+${NND} sin interés deportivo)` : ''}${NSI ? ` (+${NSI} sin información, ocultas)` : ''} · ${n.p} pernocta · ${n.r} refugios${n.n ? ' · ' + n.n + ' esquí nórdico' : ''}${info.version ? ' · datos ' + esc(String(info.version).split(' (')[0]) : ''}${desdeCache ? ' · <b>copia sin conexión</b>' : ''}</small>`;
   $('lic').textContent = info.licencias || '';
   { const fs = (String(info.version || '').split(' · antes')[0] + ' ' + String(info.generado || '')).match(/\d{4}-\d{2}-\d{2}/g) || []; const f1 = fs.sort().pop(); const ft = f1 ? f1.split('-').reverse().map((x, i) => i < 2 ? +x : x).join('-') : '';   // la fecha más reciente de la tabla   // E-102
     const t = (ft ? 'Actualizado el ' + ft + ' · ' : '') + novMiles(P.length + nx.si + nx.nd) + ' puntos en la tabla de España'; if ($('actu')) $('actu').textContent = t;
@@ -647,7 +648,7 @@ setTimeout(geoArranca, 20000);   // por si la base tarda muchísimo
 
 // ---------- marcadores y ficha ----------
 let MK = [];
-function color(p) { if (p.t === 'r') return REFU; if (p.t === 'p') return PCOL[p.pt] || PCOL.nat; if (p.t === 'c') return CUEVA; if (p.t === 'f') return COL[KC[p.K] || 'gris']; return COL[LVC[p.lv]] || COL.gris; }
+function color(p) { if (p.t === 'n') return NORD; if (p.t === 'r') return REFU; if (p.t === 'p') return PCOL[p.pt] || PCOL.nat; if (p.t === 'c') return CUEVA; if (p.t === 'f') return COL[KC[p.K] || 'gris']; return COL[LVC[p.lv]] || COL.gris; }
 function ficha(p) {
   const min = v => v == null ? null : v === 0 ? 'inmediato' : v + ' min';
   const R = [['Zona', p.z], p.g != null && GEO.L ? ['Municipio', geoTexto(p.g)] : null, p.pr && !String(p.z).includes(p.pr) ? ['Provincia', p.pr + (p.cc ? ' (' + p.cc + ')' : '')] : null,
@@ -659,6 +660,9 @@ function ficha(p) {
     min(p.ta) ? ['Aproximación', min(p.ta)] : null, min(p.td) ? [p.t === 'b' ? 'Descenso' : 'Actividad', min(p.td)] : null, min(p.tr) ? ['Retorno', min(p.tr)] : null,
     p.comb ? ['Combinación de coches', p.comb] : null, p.restr ? ['Restricciones', p.restr] : null,
     p.t === 'r' ? ['Estado', p.est || 'sin dato'] : null,
+    p.t === 'n' ? ['Circuitos de fondo', p.V != null ? p.V.toLocaleString('es-ES') + ' km' : 'sin dato de km'] : null,   // v3.42: esquí nórdico (V = km de pistas, A = altitud, C = servicios)
+    p.t === 'n' && p.A != null ? ['Altitud', p.A.toLocaleString('es-ES') + ' m'] : null,
+    p.t === 'n' ? ['Servicios', p.C || 'sin dato (alquiler, raquetas…)'] : null,
     p.t === 'p' ? ['Tipo', {ac:'Área de autocaravanas', cam:'Camping', nat:'Zona natural / acampada'}[p.pt]] : null,
     p.t === 'p' ? ['Pago', {g:'Gratis', p:'De pago', '?':'Sin dato'}[p.pg]] : null,
     p.t === 'p' ? ['Calidad', ['0/5 negro', '1/5 morado', '2/5 rojo', '3/5 azul', '4/5 verde', '5/5 verde'][calidad(p)] + ' — servicios + gratis'] : null,
@@ -959,6 +963,7 @@ const ACT_SVG = {
 // G agua = grifo con gota · B barranco = descensor en ocho con la cuerda · K cueva = casco con frontal · Q refugio = casa · T camping = tienda
 // V vaciado = flecha al desagüe · D ducha = alcachofa con gotas
 Object.assign(ACT_SVG, {
+  N: c => `<circle cx='10' cy='10' r='8.8' fill='${c}' stroke='#fff' stroke-width='1.3'/><g stroke='#fff' stroke-width='1.6' stroke-linecap='round' fill='none'><path d='M3.6 14.6h12.8M4.4 16.6h12.8M12 6.4 9.8 9.6l2.4 1.8-1.4 3.2M8.2 8.2l1.6 1.4M13.6 8 14.4 14'/></g><circle cx='12.6' cy='4.4' r='1.6' fill='#fff'/>`,   // v3.42: esquí nórdico = fondista con sus dos esquís
   G: c => `<path d='M2.4 7.4H9V5.9H7V3.6h6v2.3h-2v1.5h3.4a3.2 3.2 0 0 1 3.2 3.2v1.8h-3.2v-1.6H2.4z' fill='${c}' stroke='#fff' stroke-width='1.3' stroke-linejoin='round'/>`
     + `<path d='M16 13.4c0 0-1.8 2.3-1.8 3.4a1.8 1.8 0 0 0 3.6 0c0-1.1-1.8-3.4-1.8-3.4z' fill='${c}' stroke='#fff' stroke-width='1.1'/>`,
   B: c => `<g fill='none' stroke='#fff' stroke-width='5'><circle cx='10' cy='12.4' r='4.6'/><circle cx='10' cy='4.3' r='2.3'/></g>`
@@ -976,7 +981,7 @@ Object.assign(ACT_SVG, {
   D: c => `<circle cx='10' cy='10' r='8.6' fill='${c}' stroke='#fff' stroke-width='1.3'/><path d='M5 5.2h4.4A2.6 2.6 0 0 1 12 7.8v.6' fill='none' stroke='#fff' stroke-width='1.7' stroke-linecap='round'/>`
     + `<path d='M8.6 8.4h6.8l-1.2 2H9.8z' fill='#fff'/><path d='M10 12.6V14M12 12.6V15M14 12.6V14' stroke='#fff' stroke-width='1.3' stroke-linecap='round'/>`});
 function icoX(k) { return icoAct(k === 'v' ? 'V' : k === 'h' ? 'D' : 'G', XK[k].c); }   // agua, vaciado y duchas (capas aparte)
-function icoTipo(p) { return p.t === 'c' ? icoAct('K', CUEVA) : p.t === 'r' ? icoAct('Q', REFU) : icoAct('B', color(p)); }   // barrancos, cuevas y refugios
+function icoTipo(p) { return p.t === 'c' ? icoAct('K', CUEVA) : p.t === 'r' ? icoAct('Q', REFU) : p.t === 'n' ? icoAct('N', NORD) : icoAct('B', color(p)); }   // v3.42: N esquí nórdico   // barrancos, cuevas y refugios
 // TOQUE FÁCIL (v1.90): en pantallas táctiles cada icono tiene ~44 px de zona de toque (CSS ::before) y, si caen varios puntos bajo el
 // dedo, se abre el MÁS CERCANO al toque (tq). Si el toque cae en el mapa pero a menos de TQ_R px de un punto, se abre ese punto.
 const TQ_R = (() => { try { return matchMedia('(pointer: coarse)').matches ? 28 : 12; } catch (e) { return 12; } })();
@@ -1735,7 +1740,7 @@ function aplicar() {
 // ---------- alrededor de mí / de un punto ----------
 let CEN = null, circ = null, cenMk = null, pick = false, CERCA_N = 0;   // E-114 v1.92: CERCA_N = puntos dentro del radio
 function distKm(a, b, c, d) { const r = Math.PI / 180, x = (d - b) * r * Math.cos((a + c) / 2 * r), y = (c - a) * r; return 6371 * Math.hypot(x, y); }
-const TIPO = {b: 'Barranco', f: 'Ferrata', c: 'Cueva', p: 'Pernocta', r: 'Refugio'};
+const TIPO = {b: 'Barranco', f: 'Ferrata', c: 'Cueva', p: 'Pernocta', r: 'Refugio', n: 'Esquí nórdico'};
 function pintaCerca(cerca, R) {
   if (circ) { circ.remove(); circ = null; }
   CERCA_N = cerca.length;
@@ -2074,8 +2079,8 @@ ponModo('mapa', false);   // v2.36: al abrir, siempre solo el mapa
 // PUEBLO (municipios sacados de la columna «zona» de los propios datos, sin servicios externos: funciona sin cobertura), centra el
 // mapa allí y enseña lo cercano con «Buscar alrededor» (25 km). Agua y vaciados entran solo si su capa está encendida.
 const fold = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9ñ]+/g, ' ').trim();
-const BICO = {b: '🏞', f: '🧗', c: '🕳', p: '🚐', r: '🏠', a: '💧', v: '🚽', l: '📍', m: '⛰', y: '🛖', h: '🚿', z: '🧗'};
-const BNOM = {b: 'Barranco', f: 'Ferrata', c: 'Cueva', p: 'Pernocta', r: 'Refugio', a: 'Agua', v: 'Vaciado', l: 'Pueblo / lugar'};
+const BICO = {b: '🏞', f: '🧗', c: '🕳', p: '🚐', r: '🏠', n: '🎿', a: '💧', v: '🚽', l: '📍', m: '⛰', y: '🛖', h: '🚿', z: '🧗'};
+const BNOM = {b: 'Barranco', f: 'Ferrata', c: 'Cueva', p: 'Pernocta', r: 'Refugio', n: 'Esquí nórdico', a: 'Agua', v: 'Vaciado', l: 'Pueblo / lugar'};
 let BI = [], BL = [];   // BI: índice de actividades; BL: lugares (municipios) con su centro
 function muniDe(z) { const s = String(z || '').split(/\s*[,(]\s*/)[0].trim(); return s.length >= 3 ? s : ''; }
 function indiceBusca() {
@@ -2121,7 +2126,7 @@ function puntoPal(t, ws) { let best = 0;
 // Palabras vacías (no cuentan si hay otras) y palabras de TIPO («barranco vero», «cueva valporquero»): filtran por tipo, no por nombre.
 const BVAC = new Set(['de', 'del', 'la', 'las', 'el', 'los', 'y', 'd', 'l', 'en', 'a', 'al', 'o']);
 const BTIPO = {barranco: 'b', barrancos: 'b', canon: 'b', canones: 'b', barranc: 'b', cueva: 'c', cuevas: 'c', sima: 'c', simas: 'c', torca: 'c', cavidad: 'c', cova: 'c', grotte: 'c',
-  ferrata: 'f', ferratas: 'f', via: 'f', camping: 'p', area: 'p', autocaravanas: 'p', pernocta: 'p', furgo: 'p', refugio: 'r', refugios: 'r', refuge: 'r', fuente: 'a', agua: 'a', vaciado: 'v', ducha: 'h', duchas: 'h', escalada: 'z', escuela: 'z', escalar: 'z', sector: 'z', boulder: 'z', bloque: 'z'};   // v1.84: h duchas, z escalada
+  ferrata: 'f', ferratas: 'f', via: 'f', camping: 'p', area: 'p', autocaravanas: 'p', pernocta: 'p', furgo: 'p', refugio: 'r', refugios: 'r', refuge: 'r', fuente: 'a', agua: 'a', vaciado: 'v', ducha: 'h', duchas: 'h', escalada: 'z', escuela: 'z', escalar: 'z', sector: 'z', boulder: 'z', bloque: 'z', nordico: 'n', fondo: 'n', nordique: 'n', nordic: 'n'};   // v3.42: n esquí nórdico   // v1.84: h duchas, z escalada
 function busca(qr, lim = 12) {
   const q = fold(qr), t0 = q.split(' ').filter(Boolean); if (!t0.length || q.length < 2) return [];
   const ts = t0.filter(t => !BVAC.has(t)).length ? t0.filter(t => !BVAC.has(t)) : t0;
@@ -2238,7 +2243,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.43';
+const APP_V = 'v3.44';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
@@ -2767,7 +2772,7 @@ function actSync() {
   [['z', A.has('s')], ['m', A.size > 0]].forEach(([v, on]) => { const e = document.querySelector('#yInt .cy[value=' + v + ']'); if (e && e.checked !== on) { e.checked = on; e.dispatchEvent(new Event('change')); } });
 }
 document.querySelectorAll('.act').forEach(e => e.addEventListener('change', actSync));
-if ($('leyIco2')) $('leyIco2').innerHTML = [['B', COL.azul, 'barranco (descensor en ocho)'], ['K', CUEVA, 'cueva (casco con frontal)'], ['Q', REFU, 'refugio'],
+if ($('leyIco2')) $('leyIco2').innerHTML = [['B', COL.azul, 'barranco (descensor en ocho)'], ['K', CUEVA, 'cueva (casco con frontal)'], ['Q', REFU, 'refugio'], ['N', NORD, 'esquí nórdico (estación o circuitos de fondo)'],
   ['T', COL.verde, 'camping'], ['G', XK.f.c, 'agua (grifo)'], ['V', XK.v.c, 'vaciado'], ['D', DU_AZ, 'ducha (consta que se puede usar)'], ['D', XK.h.c, 'ducha (sin constancia; lo normal es que sí)']]
   .map(([k, c, t]) => '<span style="white-space:nowrap">' + actSvg(k, c, 16) + ' ' + t + '</span>').join(' · ');   // v1.90
 if ($('leyIco')) $('leyIco').innerHTML = [['s', 'escalada (mosquetón)'], ['e', 'esquí de travesía'], ['r', 'raquetas'], ['a', 'alpinismo (crampón)'], ['c', 'crestas'], ['h', 'hielo y mixto'], ['f', 'vía ferrata (escalera)']]
@@ -2999,7 +3004,7 @@ function novTexto(n, hoy) {
 }
 function novFuera(f) {   // v2.07: lo que hay fuera de España (la línea de siempre solo cuenta la tabla de España)
   if (!f) return '';
-  const p = [[f.barrancos, 'barrancos'], [f.ferratas, 'ferratas'], [f.cuevas, 'cuevas'], [f.escalada, 'zonas de escalada'], [f.montana, 'rutas de montaña'], [f.refugios, 'refugios'], [f.pernocta, 'pernocta']]
+  const p = [[f.barrancos, 'barrancos'], [f.ferratas, 'ferratas'], [f.cuevas, 'cuevas'], [f.escalada, 'zonas de escalada'], [f.montana, 'rutas de montaña'], [f.refugios, 'refugios'], [f.pernocta, 'pernocta'], [f.nordico, 'estaciones de esquí nórdico']]
     .filter(x => x[0] > 0).map(x => novMiles(x[0]) + ' ' + x[1]);
   return p.length ? 'Fuera de España: ' + p.join(' · ') : '';
 }
