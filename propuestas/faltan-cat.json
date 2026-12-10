@@ -1,6 +1,6 @@
 {
- "version": "faltan-cat v5 (2026-12-10 13:20, deportista local cat) · antes: faltan-cat v4 (2026-12-10 13:17, deportista local cat)",
- "nota": "Sitios de Cataluña y Andorra que faltan en CanterMaps y solo aparecen en fuentes con derechos o sin coordenadas reutilizables: NO se han puesto en el mapa; solo nombre, actividad, municipio y enlace, para revisión. Al final, posibles duplicados o datos dudosos vistos al revisar (no se han tocado filas ajenas). v3: más posibles duplicados y coordenadas aproximadas vistos al repasar barrancos, ferratas y cuevas de Cataluña. v4: 56 itinerarios de raquetas y esquí de montaña (skimo) de Andorra de Visit Andorra que no están en las rutas de invierno. v5: la capa de Camptocamp (montaña) tiene 52 itinerarios en Andorra; solo 2 se parecen a los de Visit Andorra (Port de Cabús, Vallcivera) y se apuntan en su fila.",
+ "version": "faltan-cat v6 (2026-12-10 13:20, deportista local cat) · antes: faltan-cat v5 (2026-12-10 13:20, deportista local cat)",
+ "nota": "Sitios de Cataluña y Andorra que faltan en CanterMaps y solo aparecen en fuentes con derechos o sin coordenadas reutilizables: NO se han puesto en el mapa; solo nombre, actividad, municipio y enlace, para revisión. Al final, posibles duplicados o datos dudosos vistos al revisar (no se han tocado filas ajenas). v3: más posibles duplicados y coordenadas aproximadas vistos al repasar barrancos, ferratas y cuevas de Cataluña. v4: 56 itinerarios de raquetas y esquí de montaña (skimo) de Andorra de Visit Andorra que no están en las rutas de invierno. v5: la capa de Camptocamp (montaña) tiene 52 itinerarios en Andorra; solo 2 se parecen a los de Visit Andorra (Port de Cabús, Vallcivera) y se apuntan en su fila. v6: 5 estaciones de esquí nórdico de Cataluña y Andorra (Lles, Aransa, Guils-Fontanera, Sant Joan de l'Erm, Naturland) con coordenadas de OSM, para decidir si entran como raquetas.",
  "faltan": [
   {
    "nombre": "Via ferrata Teresina",
@@ -1001,6 +1001,66 @@
    "enlace": "https://visitandorra.com/ca/natura-esports/skimo-vallcivera/",
    "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
    "estado": "no está en invierno.json; en la capa de Camptocamp (montaña) hay un itinerario parecido, revisar si es el mismo: Tossal de la Muga — volta per les valls de la Muga i de Vallcivera (https://www.camptocamp.org/routes/400472)"
+  },
+  {
+   "nombre": "Estació d'esquí de fons de Lles",
+   "actividad": "estación de esquí nórdico (fondo; suele tener circuitos de raquetas: comprobar)",
+   "municipio": "Lles de Cerdanya (Lleida)",
+   "enlace": "https://www.openstreetmap.org/node/2004740613",
+   "fuente": "OpenStreetMap (ODbL): coordenadas reutilizables",
+   "coordenadas": [
+    42.43118,
+    1.66701
+   ],
+   "estado": "no está en invierno.json (que no recoge pistas de fondo: en Cataluña solo hay 26 rutas de invierno de OSM). Se deja aquí y no en el mapa porque CanterMaps no tiene tipo «estación nórdica»; decidir si añadirlo como punto de raquetas"
+  },
+  {
+   "nombre": "Estació d'esquí nòrdic d'Aransa",
+   "actividad": "estación de esquí nórdico (fondo; suele tener circuitos de raquetas: comprobar)",
+   "municipio": "Lles de Cerdanya (Lleida)",
+   "enlace": "https://www.openstreetmap.org/node/2004939747",
+   "fuente": "OpenStreetMap (ODbL): coordenadas reutilizables",
+   "coordenadas": [
+    42.42248,
+    1.63615
+   ],
+   "estado": "no está en invierno.json (que no recoge pistas de fondo: en Cataluña solo hay 26 rutas de invierno de OSM). Se deja aquí y no en el mapa porque CanterMaps no tiene tipo «estación nórdica»; decidir si añadirlo como punto de raquetas"
+  },
+  {
+   "nombre": "Estació d'esquí de fons de Guils-Fontanera",
+   "actividad": "estación de esquí nórdico (fondo; suele tener circuitos de raquetas: comprobar)",
+   "municipio": "Guils de Cerdanya (Girona)",
+   "enlace": "https://www.openstreetmap.org/node/1668637864",
+   "fuente": "OpenStreetMap (ODbL): coordenadas reutilizables",
+   "coordenadas": [
+    42.45869,
+    1.84503
+   ],
+   "estado": "no está en invierno.json (que no recoge pistas de fondo: en Cataluña solo hay 26 rutas de invierno de OSM). Se deja aquí y no en el mapa porque CanterMaps no tiene tipo «estación nórdica»; decidir si añadirlo como punto de raquetas"
+  },
+  {
+   "nombre": "Estació de Sant Joan de l'Erm",
+   "actividad": "estación de esquí nórdico (fondo; suele tener circuitos de raquetas: comprobar)",
+   "municipio": "Montferrer i Castellbò (Lleida)",
+   "enlace": "https://www.openstreetmap.org/node/2008666598",
+   "fuente": "OpenStreetMap (ODbL): coordenadas reutilizables",
+   "coordenadas": [
+    42.41753,
+    1.28747
+   ],
+   "estado": "no está en invierno.json (que no recoge pistas de fondo: en Cataluña solo hay 26 rutas de invierno de OSM). Se deja aquí y no en el mapa porque CanterMaps no tiene tipo «estación nórdica»; decidir si añadirlo como punto de raquetas"
+  },
+  {
+   "nombre": "Naturland — la Rabassa",
+   "actividad": "estación de esquí nórdico (fondo; suele tener circuitos de raquetas: comprobar)",
+   "municipio": "Sant Julià de Lòria (Andorra)",
+   "enlace": "https://www.openstreetmap.org/node/321679777",
+   "fuente": "OpenStreetMap (ODbL): coordenadas reutilizables",
+   "coordenadas": [
+    42.43534,
+    1.52072
+   ],
+   "estado": "no está en invierno.json (que no recoge pistas de fondo: en Cataluña solo hay 26 rutas de invierno de OSM). Se deja aquí y no en el mapa porque CanterMaps no tiene tipo «estación nórdica»; decidir si añadirlo como punto de raquetas"
   }
  ],
  "revisar": [
