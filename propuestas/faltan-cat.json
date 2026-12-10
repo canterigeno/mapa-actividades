@@ -1,5 +1,5 @@
 {
- "version": "faltan-cat v8 (2026-12-10 23:55, CanterMaps invierno: los 56 itinerarios de raquetas y skimo de Visit Andorra pasan al mapa —invierno.json, fuente «o», con el punto de salida que publica Visit Andorra—; los circuitos de estaciones FGC siguen sin posición) · antes: faltan-cat v7 (2026-12-10 13:43, deportista local cat) · antes: faltan-cat v6 (2026-12-10 13:20, deportista local cat)",
+ "version": "faltan-cat v8 (2026-12-10 23:36, CanterMaps invierno: los 56 itinerarios de raquetas y skimo de Visit Andorra pasan al mapa —invierno.json, fuente «o», con el punto de salida que publica Visit Andorra—; los circuitos de estaciones FGC siguen sin posición) · antes: faltan-cat v7 (2026-12-10 13:43, deportista local cat) · antes: faltan-cat v6 (2026-12-10 13:20, deportista local cat)",
  "nota": "Sitios de Cataluña y Andorra que faltan en CanterMaps y solo aparecen en fuentes con derechos o sin coordenadas reutilizables: NO se han puesto en el mapa; solo nombre, actividad, municipio y enlace, para revisión. Al final, posibles duplicados o datos dudosos vistos al revisar (no se han tocado filas ajenas). v3: más posibles duplicados y coordenadas aproximadas vistos al repasar barrancos, ferratas y cuevas de Cataluña. v4: 56 itinerarios de raquetas y esquí de montaña (skimo) de Andorra de Visit Andorra que no están en las rutas de invierno. v5: la capa de Camptocamp (montaña) tiene 52 itinerarios en Andorra; solo 2 se parecen a los de Visit Andorra (Port de Cabús, Vallcivera) y se apuntan en su fila. v6: 5 estaciones de esquí nórdico de Cataluña y Andorra (Lles, Aransa, Guils-Fontanera, Sant Joan de l'Erm, Naturland) con coordenadas de OSM, para decidir si entran como raquetas. v7: las 5 estaciones nórdicas pasan al mapa (tipo nuevo «Esquí nórdico», decisión de Rafael 13:29).",
  "faltan": [
   {
@@ -151,7 +151,7 @@
     "max_height": 2460,
     "dificultad": "Mitjana"
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.4771, 0.869774) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:36 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.4771, 0.869774) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Les Mussoles",
@@ -166,7 +166,7 @@
     "max_height": 2751,
     "dificultad": "Difícil"
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.4771, 0.869774) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:36 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.4771, 0.869774) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Torllussà",
@@ -181,7 +181,7 @@
     "max_height": 2751,
     "dificultad": "Difícil"
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.4771, 0.869774) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:36 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.4771, 0.869774) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "El Llop - La Pala",
@@ -196,7 +196,7 @@
     "max_height": 2286,
     "dificultad": "Difícil"
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.564126, 1.093954) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:36 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.564126, 1.093954) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Creu de l'Eixol",
@@ -211,7 +211,7 @@
     "max_height": 2230,
     "dificultad": "Fàcil"
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.564126, 1.093954) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:36 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.564126, 1.093954) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Les Creus",
@@ -226,7 +226,7 @@
     "max_height": 2254,
     "dificultad": "Mitjana"
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.397721, 2.15871) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:36 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.397721, 2.15871) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Mosquera",
@@ -241,7 +241,7 @@
     "max_height": 1935,
     "dificultad": "Mitjana"
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.564126, 1.093954) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:36 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.564126, 1.093954) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Clot de la Bassa",
@@ -256,7 +256,7 @@
     "max_height": 2286,
     "dificultad": "Fàcil"
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.564126, 1.093954) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:36 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.564126, 1.093954) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Bassetes",
@@ -271,7 +271,7 @@
     "max_height": 2279,
     "dificultad": "Fàcil"
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.4771, 0.869774) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:36 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.4771, 0.869774) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Mulleres",
@@ -286,7 +286,7 @@
     "max_height": 2254,
     "dificultad": "Mitjana"
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.397721, 2.15871) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:36 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.397721, 2.15871) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Alabau - Torrent",
@@ -301,7 +301,7 @@
     "max_height": 2199,
     "dificultad": "Mitjana"
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.336696, 1.942802) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:36 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.336696, 1.942802) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Baixant del Bosc",
@@ -316,7 +316,7 @@
     "max_height": 1970,
     "dificultad": "Difícil"
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.428325, 1.211841) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:36 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.428325, 1.211841) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Kilòmetre Vertical Hivern",
@@ -331,7 +331,7 @@
     "max_height": 2310,
     "dificultad": "Difícil"
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.564126, 1.093954) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:36 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.564126, 1.093954) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Comalforn",
@@ -346,7 +346,7 @@
     "max_height": 2425,
     "dificultad": "Mitjana"
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.428325, 1.211841) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:36 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.428325, 1.211841) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Rabasta",
@@ -361,7 +361,7 @@
     "max_height": 2425,
     "dificultad": "Fàcil"
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.428325, 1.211841) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:36 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.428325, 1.211841) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Vilalta",
@@ -376,7 +376,7 @@
     "max_height": 2076,
     "dificultad": "Difícil"
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.336696, 1.942802) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:36 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.336696, 1.942802) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "La Tosa",
@@ -391,7 +391,7 @@
     "max_height": 2525,
     "dificultad": "Difícil"
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.336696, 1.942802) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:36 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.336696, 1.942802) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Itinerari de l'Orri",
@@ -404,7 +404,7 @@
     "min_height": 1930,
     "max_height": 1930
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.564126, 1.093954) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:36 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.564126, 1.093954) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Itinerari Creu de L'Eixol",
@@ -415,7 +415,7 @@
    "datos": {
     "longitude": 900
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.564126, 1.093954) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:36 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.564126, 1.093954) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Itinerari Camí de Roní",
@@ -427,7 +427,7 @@
     "longitude": 6150,
     "max_height": 2000
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.428325, 1.211841) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:36 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.428325, 1.211841) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Itinerari Pic d l'Orri",
@@ -441,7 +441,7 @@
     "min_height": 2000,
     "max_height": 2440
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.428325, 1.211841) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:36 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.428325, 1.211841) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Itinerari Comes de Rubió",
@@ -455,7 +455,7 @@
     "min_height": 1956,
     "max_height": 2440
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.428325, 1.211841) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:36 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.428325, 1.211841) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Itinerari Picardes",
@@ -466,7 +466,7 @@
    "datos": {
     "longitude": 3500
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.564126, 1.093954) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:36 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.564126, 1.093954) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Mirador del Canal",
@@ -478,7 +478,7 @@
     "longitude": 2300,
     "slope": "200"
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.397721, 2.15871) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:36 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.397721, 2.15871) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Antic trampolí",
@@ -490,7 +490,7 @@
     "longitude": 360,
     "slope": "68"
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.397721, 2.15871) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:36 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.397721, 2.15871) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Mirador del llac",
@@ -502,7 +502,7 @@
     "longitude": 1600,
     "slope": "100"
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.397721, 2.15871) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:36 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.397721, 2.15871) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Pont Escudé",
@@ -514,7 +514,7 @@
     "longitude": 3500,
     "slope": "260"
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.397721, 2.15871) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:36 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.397721, 2.15871) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Descoberta de la Fauna",
@@ -526,7 +526,7 @@
     "longitude": 4400,
     "slope": "167"
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.336696, 1.942802) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:36 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.336696, 1.942802) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Itinerari Port Ainé",
@@ -540,7 +540,7 @@
     "min_height": 2000,
     "max_height": 2100
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.428325, 1.211841) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:36 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.428325, 1.211841) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   },
   {
    "nombre": "Circuit dels ponts",
@@ -552,7 +552,7 @@
     "longitude": 1100,
     "slope": "25"
    },
-   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:55 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.397721, 2.15871) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
+   "estado": "datos abiertos pero SIN coordenadas del circuito (solo la estación): falta trazado para ponerlo en el mapa (longitude = longitud en m; slope = desnivel en m) · 2026-12-10 23:36 (CanterMaps invierno): buscado de nuevo, tampoco en OpenStreetMap ni en la web de la estación; Sin trazado publicado: no está en OSM con ese nombre ni en los datos abiertos FGC. Posición de la ESTACIÓN (no del circuito) según FGC dades obertes: (42.397721, 2.15871) — https://dadesobertes.fgc.cat/explore/dataset/informacio-tecnica-estacions-turistics-dev/"
   }
  ],
  "revisar": [

@@ -1,4 +1,4 @@
-// Service worker — CanterMaps v3.50 (2026-12-10 23:55, CanterMaps invierno — deportista local): rutas de invierno de otras fuentes y aviso de regulación; SHELL cm-app-v268, caché datos-v217 (+82 rutas de invierno, regulación en 154 de Camptocamp)
+// Service worker — CanterMaps v3.50 (2026-12-10 23:36, CanterMaps invierno — deportista local): rutas de invierno de otras fuentes y aviso de regulación; SHELL cm-app-v268, caché datos-v217 (+82 rutas de invierno, regulación en 154 de Camptocamp)
 // Service worker — datos (agente-deportista, 2026-12-10 23:07): caché datos-v216; Ragua: provincia corregida
 // Service worker — datos (agente-deportista, 2026-12-10 23:05): caché datos-v215; esquí nórdico: Puerto de la Ragua
 // Service worker — CanterMaps v3.49 (2026-12-10, chat CanterMaps continuación): origen del punto de blogs de escalada; SHELL = 'cm-app-v266' → +1
