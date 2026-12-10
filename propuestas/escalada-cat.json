@@ -1,6 +1,6 @@
 {
  "zona": "Cataluña y Andorra",
- "generado": "2026-12-10 14:06",
+ "generado": "2026-12-10 14:28",
  "nota": "Propuestas del escalador local cat para el integrador. Solo datos factuales en palabras propias (roca, estilo, nº de vías aproximado, grados, altura) y ENLACES; no se copia ninguna reseña, croquis ni imagen. Formatos como en escalada.json: estilos con las letras de la web (d deportiva, c clásica, b bloque, l varios largos, w psicobloc, t top-rope, x mixta, h hielo); roca en inglés como OSM (limestone, conglomerate, granite…); orient con puntos cardinales (N, S, E, O, NE…; «todas» si la fuente dice todas). «origen» = portal oficial del que salió el punto (se conserva solo como origen). Un campo que no está es que no hay fuente fiable para él.",
  "items": [
   {
@@ -3463,6 +3463,527 @@
    ],
    "confianza": "alta",
    "nota": "Orientación sin poner: Visit Andorra dice este y climbingaway oeste. Visit Andorra (web que ya tiene la fila) da 18 vías 5–7c y GPX; theCrag 22 vías 4b–7c+. Altura 40 m según climbingaway (theCrag: 30 m)."
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "ceec0816660003",
+    "nombre": "Malanyeu i Roc de Lluna",
+    "lat": 42.217266,
+    "lon": 1.962958
+   },
+   "campos": {
+    "nombre": "Malanyeu i Roc de Lluna",
+    "zona": "Malanyeu (la Nou de Berguedà, Berguedà)",
+    "estilos": "dcl",
+    "nv": 77,
+    "gmin": "4a",
+    "gmax": "8a",
+    "long_max": 110,
+    "web": "https://www.thecrag.com/es/escalar/spain/malanyeu-y-roc-de-lluna",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/malanyeu-y-roc-de-lluna",
+    "origen": "https://analisi.transparenciacatalunya.cat/resource/5zd6-bk6r.json?ref_ins=0816660003"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/malanyeu-y-roc-de-lluna"
+   ],
+   "confianza": "alta",
+   "nota": "Deportiva y clásica; la Paret de l'Altar llega a 110 m (theCrag)."
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-118",
+    "nombre": "Mont-ral",
+    "lat": 41.283999,
+    "lon": 1.095886
+   },
+   "campos": {
+    "zona": "Mont-ral (Alt Camp)",
+    "web": "https://www.thecrag.com/es/escalar/spain/mont-ral"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/mont-ral"
+   ],
+   "confianza": "baja",
+   "nota": "Estas filas vienen de My Maps de BLOQUE; theCrag tiene Mont-ral como escuela deportiva de caliza (309 vías, 3b+–8a, hasta 48 m, aparcamiento en el antiguo campo de fútbol). No se pasan esos datos porque puede ser otra zona (bloque); solo enlace. Revisar también si las dos filas son la misma."
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch1-25",
+    "nombre": "Mont-ral",
+    "lat": 41.287868,
+    "lon": 1.09726
+   },
+   "campos": {
+    "zona": "Mont-ral (Alt Camp)",
+    "web": "https://www.thecrag.com/es/escalar/spain/mont-ral"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/mont-ral"
+   ],
+   "confianza": "baja",
+   "nota": "Estas filas vienen de My Maps de BLOQUE; theCrag tiene Mont-ral como escuela deportiva de caliza (309 vías, 3b+–8a, hasta 48 m, aparcamiento en el antiguo campo de fútbol). No se pasan esos datos porque puede ser otra zona (bloque); solo enlace. Revisar también si las dos filas son la misma."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n6539013028",
+    "nombre": "Llosa Negra",
+    "lat": 41.31373,
+    "lon": 1.15485
+   },
+   "campos": {
+    "zona": "La Riba (Alt Camp)",
+    "estilos": "d",
+    "web": "https://www.thecrag.com/es/escalar/spain/la-riba",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/la-riba"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/la-riba",
+    "https://www.thecrag.com/es/escalar/spain/la-riba/penya-roja",
+    "https://www.thecrag.com/es/escalar/spain/la-riba/la-xina"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n10605513952",
+    "nombre": "Lo Terrall",
+    "lat": 41.31206,
+    "lon": 1.15359
+   },
+   "campos": {
+    "zona": "La Riba (Alt Camp)",
+    "estilos": "d",
+    "web": "https://www.thecrag.com/es/escalar/spain/la-riba",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/la-riba"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/la-riba",
+    "https://www.thecrag.com/es/escalar/spain/la-riba/penya-roja",
+    "https://www.thecrag.com/es/escalar/spain/la-riba/la-xina"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n8748431517",
+    "nombre": "La Platgeta",
+    "lat": 41.31686,
+    "lon": 1.16053
+   },
+   "campos": {
+    "zona": "La Riba (Alt Camp)",
+    "estilos": "d",
+    "web": "https://www.thecrag.com/es/escalar/spain/la-riba",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/la-riba"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/la-riba",
+    "https://www.thecrag.com/es/escalar/spain/la-riba/penya-roja",
+    "https://www.thecrag.com/es/escalar/spain/la-riba/la-xina"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n10605533190",
+    "nombre": "La Conxinxina",
+    "lat": 41.32227,
+    "lon": 1.16372
+   },
+   "campos": {
+    "zona": "La Riba (Alt Camp)",
+    "estilos": "d",
+    "web": "https://www.thecrag.com/es/escalar/spain/la-riba",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/la-riba"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/la-riba",
+    "https://www.thecrag.com/es/escalar/spain/la-riba/penya-roja",
+    "https://www.thecrag.com/es/escalar/spain/la-riba/la-xina"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n8748409762",
+    "nombre": "La Penya darrera el Piló",
+    "lat": 41.31792,
+    "lon": 1.15888
+   },
+   "campos": {
+    "zona": "La Riba (Alt Camp)",
+    "estilos": "d",
+    "web": "https://www.thecrag.com/es/escalar/spain/la-riba",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/la-riba"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/la-riba",
+    "https://www.thecrag.com/es/escalar/spain/la-riba/penya-roja",
+    "https://www.thecrag.com/es/escalar/spain/la-riba/la-xina"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n6164597666",
+    "nombre": "Castell Dalmau",
+    "lat": 41.3082,
+    "lon": 1.16015
+   },
+   "campos": {
+    "zona": "La Riba (Alt Camp)",
+    "estilos": "d",
+    "web": "https://www.thecrag.com/es/escalar/spain/la-riba",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/la-riba"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/la-riba",
+    "https://www.thecrag.com/es/escalar/spain/la-riba/penya-roja",
+    "https://www.thecrag.com/es/escalar/spain/la-riba/la-xina"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n10605544506",
+    "nombre": "El Toll de la Paret",
+    "lat": 41.32005,
+    "lon": 1.18391
+   },
+   "campos": {
+    "zona": "La Riba (Alt Camp)",
+    "estilos": "d",
+    "web": "https://www.thecrag.com/es/escalar/spain/la-riba",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/la-riba"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/la-riba",
+    "https://www.thecrag.com/es/escalar/spain/la-riba/penya-roja",
+    "https://www.thecrag.com/es/escalar/spain/la-riba/la-xina"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n8748420039",
+    "nombre": "Penya Roja",
+    "lat": 41.31709,
+    "lon": 1.15857
+   },
+   "campos": {
+    "zona": "La Riba (Alt Camp)",
+    "estilos": "d",
+    "web": "https://www.thecrag.com/es/escalar/spain/la-riba",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/la-riba"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/la-riba",
+    "https://www.thecrag.com/es/escalar/spain/la-riba/penya-roja",
+    "https://www.thecrag.com/es/escalar/spain/la-riba/la-xina"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n5241244411",
+    "nombre": "Barranc dels Tres Pilans",
+    "lat": 41.30891,
+    "lon": 1.15368
+   },
+   "campos": {
+    "zona": "La Riba (Alt Camp)",
+    "estilos": "d",
+    "web": "https://www.thecrag.com/es/escalar/spain/la-riba",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/la-riba"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/la-riba",
+    "https://www.thecrag.com/es/escalar/spain/la-riba/penya-roja",
+    "https://www.thecrag.com/es/escalar/spain/la-riba/la-xina"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n8748419598",
+    "nombre": "Els Tres Grans",
+    "lat": 41.3174,
+    "lon": 1.15963
+   },
+   "campos": {
+    "zona": "La Riba (Alt Camp)",
+    "estilos": "d",
+    "web": "https://www.thecrag.com/es/escalar/spain/la-riba",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/la-riba"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/la-riba",
+    "https://www.thecrag.com/es/escalar/spain/la-riba/penya-roja",
+    "https://www.thecrag.com/es/escalar/spain/la-riba/la-xina"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n6164576915",
+    "nombre": "La Xina",
+    "lat": 41.31886,
+    "lon": 1.15887
+   },
+   "campos": {
+    "zona": "La Riba (Alt Camp)",
+    "estilos": "d",
+    "web": "https://www.thecrag.com/es/escalar/spain/la-riba",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/la-riba"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/la-riba",
+    "https://www.thecrag.com/es/escalar/spain/la-riba/penya-roja",
+    "https://www.thecrag.com/es/escalar/spain/la-riba/la-xina"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n6138738093",
+    "nombre": "Castell Dalmau",
+    "lat": 41.30815,
+    "lon": 1.16007
+   },
+   "campos": {
+    "zona": "La Riba (Alt Camp)",
+    "estilos": "d",
+    "web": "https://www.thecrag.com/es/escalar/spain/la-riba",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/la-riba"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/la-riba",
+    "https://www.thecrag.com/es/escalar/spain/la-riba/penya-roja",
+    "https://www.thecrag.com/es/escalar/spain/la-riba/la-xina"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n8748409128",
+    "nombre": "Piló Suicida",
+    "lat": 41.31757,
+    "lon": 1.15876
+   },
+   "campos": {
+    "zona": "La Riba (Alt Camp)",
+    "estilos": "d",
+    "web": "https://www.thecrag.com/es/escalar/spain/la-riba",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/la-riba"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/la-riba",
+    "https://www.thecrag.com/es/escalar/spain/la-riba/penya-roja",
+    "https://www.thecrag.com/es/escalar/spain/la-riba/la-xina"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n6723801300",
+    "nombre": "Clot d'en Goda",
+    "lat": 41.31742,
+    "lon": 1.16664
+   },
+   "campos": {
+    "zona": "La Riba (Alt Camp)",
+    "estilos": "d",
+    "web": "https://www.thecrag.com/es/escalar/spain/la-riba",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/la-riba"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/la-riba",
+    "https://www.thecrag.com/es/escalar/spain/la-riba/penya-roja",
+    "https://www.thecrag.com/es/escalar/spain/la-riba/la-xina"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-135",
+    "nombre": "La Riba, Prades",
+    "lat": 41.315691,
+    "lon": 1.156569
+   },
+   "campos": {
+    "zona": "La Riba (Alt Camp)",
+    "estilos": "db",
+    "web": "https://www.thecrag.com/es/escalar/spain/la-riba",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/la-riba"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/la-riba",
+    "https://thecrag.com/pt/escalando/spain/la-riba/area/6583280121"
+   ],
+   "confianza": "media",
+   "nota": "La Riba: sectores deportivos (Penya Roja, La Xina, Cal Galliner, Penya darrere el Piló, Els Tres Pilons…) y una zona de bloque con más de cien bloques (theCrag)."
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-81",
+    "nombre": "La Riba",
+    "lat": 41.314354,
+    "lon": 1.189141
+   },
+   "campos": {
+    "zona": "La Riba (Alt Camp)",
+    "estilos": "db",
+    "web": "https://www.thecrag.com/es/escalar/spain/la-riba",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/la-riba"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/la-riba",
+    "https://thecrag.com/pt/escalando/spain/la-riba/area/6583280121"
+   ],
+   "confianza": "media",
+   "nota": "La Riba: sectores deportivos (Penya Roja, La Xina, Cal Galliner, Penya darrere el Piló, Els Tres Pilons…) y una zona de bloque con más de cien bloques (theCrag)."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w35161869",
+    "nombre": "La Foixarda",
+    "lat": 41.36575,
+    "lon": 2.14655
+   },
+   "campos": {
+    "zona": "Montjuïc (Barcelona)",
+    "web": "https://www.thecrag.com/en/climbing/spain/barcelona-area/area/1663111122"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/barcelona-area/area/1663111122"
+   ],
+   "confianza": "media",
+   "nota": "theCrag registra «Climbat La Foixarda» como rocódromo (gym), no como escalada en roca natural: dejarla oculta o marcarla como rocódromo."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w457957782",
+    "nombre": "Banyadores",
+    "lat": 41.53825,
+    "lon": 2.37912
+   },
+   "campos": {
+    "nombre": "Banyadores",
+    "zona": "Banyadores (Cabrera de Mar, Maresme)",
+    "estilos": "d",
+    "roca": "granite",
+    "nv": 79,
+    "gmin": "3b+",
+    "gmax": "7c",
+    "long_max": 20,
+    "acceso": "Desde la carretera que sube por encima de Cabrera de Mar: aparcamiento grande a la izquierda donde acaba el asfalto y 5–10 min de subida fuerte (theCrag).",
+    "web": "https://www.thecrag.com/es/escalar/spain/banyadores",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/banyadores"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/banyadores"
+   ],
+   "confianza": "alta",
+   "nota": "Placas de granito equipadas; theCrag no indica restricciones."
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "ceec0823030013",
+    "nombre": "Roques de l'Ignasi",
+    "lat": 41.511911,
+    "lon": 2.333427
+   },
+   "campos": {
+    "nombre": "Roques de l'Ignasi",
+    "zona": "Roques de l'Ignasi (Maresme)",
+    "estilos": "d",
+    "nv": 28,
+    "gmin": "4a",
+    "gmax": "7b",
+    "long_max": 10,
+    "web": "https://www.thecrag.com/es/escalar/spain/barcelona-area/area/1007621847",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/barcelona-area/area/1007621847",
+    "origen": "https://analisi.transparenciacatalunya.cat/resource/5zd6-bk6r.json?ref_ins=0823030013"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/barcelona-area/area/1007621847"
+   ],
+   "confianza": "alta",
+   "nota": "Bloques grandes / paredes cortas (5–10 m) equipadas (theCrag)."
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch1-30",
+    "nombre": "Can Bruguera",
+    "lat": 41.574361,
+    "lon": 2.448235
+   },
+   "campos": {
+    "zona": "Can Bruguera (Maresme)",
+    "estilos": "b",
+    "web": "https://www.thecrag.com/es/escalar/spain/barcelona-area/area/11317485330"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/barcelona-area/area/11317485330"
+   ],
+   "confianza": "media",
+   "nota": "theCrag solo registra unos pocos bloques (9–12, 5A–6B); los blogs que ya enlaza la fila son la fuente local. «Can Burguera» y «Can Bruguera» parecen el mismo sitio: revisar si se unen."
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-145",
+    "nombre": "Can Burguera",
+    "lat": 41.571857,
+    "lon": 2.441711
+   },
+   "campos": {
+    "zona": "Can Bruguera (Maresme)",
+    "estilos": "b",
+    "web": "https://www.thecrag.com/es/escalar/spain/barcelona-area/area/11317485330"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/barcelona-area/area/11317485330"
+   ],
+   "confianza": "media",
+   "nota": "theCrag solo registra unos pocos bloques (9–12, 5A–6B); los blogs que ya enlaza la fila son la fuente local. «Can Burguera» y «Can Bruguera» parecen el mismo sitio: revisar si se unen."
   },
   {
    "ref": {
