@@ -1,5 +1,5 @@
 {
- "version": "parkings-aproximados-arn v2 (2026-12-10, chat CanterMaps jueves): + parkings compartidos de barrancos vecinos y nombres dudosos · antes: parkings-aproximados-arn v1 (2026-12-10 14:03, chat CanterMaps jueves)",
+ "version": "parkings-aproximados-arn v3 (2026-12-10, chat CanterMaps jueves): + parking más cercano de otro barranco de Descente-Canyon (deducido) y Parrizal (oficial, sin coordenadas) · antes: parkings-aproximados-arn v2 (2026-12-10, chat CanterMaps jueves): + parkings compartidos de barrancos vecinos y nombres dudosos · antes: parkings-aproximados-arn v1 (2026-12-10 14:03, chat CanterMaps jueves)",
  "nota": "Parkings de barrancos de Aragón (sin combinación de coches) que NO entran al mapa: la posición es de una fuente, pero no está claro que sea el mismo barranco o el mismo tramo, o es deducida. Revisar a mano antes de aplicar. Solo posición y enlace a la fuente.",
  "filas": [
   {
@@ -199,6 +199,330 @@
    "lo": -0.251055,
    "fuente": "Descente-Canyon (parking de «Huevo», Santa Eulalia la Mayor) · https://www.descente-canyon.com/canyoning/canyon/2815/Huevo.html",
    "motivo": "Deducido: parking del barranco vecino (a ~2 km); Descente-Canyon no da parking de Cuevas de la Reina."
+  },
+  {
+   "id": "B-IB-0057",
+   "nombre": "Barranco de la Virgen",
+   "k": "ps",
+   "la": 42.282326,
+   "lo": -0.077795,
+   "fuente": "Descente-Canyon (parking «parking_amont» de «Mascùn [Final del]») · https://www.descente-canyon.com/canyoning/canyon/2812/Mascun-Final-del.html",
+   "motivo": "Deducido: es el parking más cercano de OTRO barranco de Descente-Canyon, a 1.0 km del punto del mapa; puede servir o no."
+  },
+  {
+   "id": "B-IB-0121",
+   "nombre": "Barranco de Na Graus",
+   "k": "ps",
+   "la": 40.832546,
+   "lo": 0.216036,
+   "fuente": "Descente-Canyon (parking «parking» de «Penyagalera») · https://www.descente-canyon.com/canyoning/canyon/2562/Penyagalera.html",
+   "motivo": "Deducido: es el parking más cercano de OTRO barranco de Descente-Canyon, a 1.4 km del punto del mapa; puede servir o no."
+  },
+  {
+   "id": "B-IB-0136",
+   "nombre": "Barranco de Maclac",
+   "k": "ps",
+   "la": 40.81295,
+   "lo": 0.244809,
+   "fuente": "Descente-Canyon (parking «parking» de «Costa de la Llosa») · https://www.descente-canyon.com/canyoning/canyon/22076/Costa-de-la-Llosa.html",
+   "motivo": "Deducido: es el parking más cercano de OTRO barranco de Descente-Canyon, a 1.0 km del punto del mapa; puede servir o no."
+  },
+  {
+   "id": "B-IB-0772",
+   "nombre": "Barranco de Rinero",
+   "k": "ps",
+   "la": 42.622101,
+   "lo": 0.537257,
+   "fuente": "Descente-Canyon (parking «parking» de «Sacs») · https://www.descente-canyon.com/canyoning/canyon/21981/Sacs.html",
+   "motivo": "Deducido: es el parking más cercano de OTRO barranco de Descente-Canyon, a 1.5 km del punto del mapa; puede servir o no."
+  },
+  {
+   "id": "B-IB-0773",
+   "nombre": "Canal de Chuisé",
+   "k": "ps",
+   "la": 42.622101,
+   "lo": 0.537257,
+   "fuente": "Descente-Canyon (parking «parking» de «Sacs») · https://www.descente-canyon.com/canyoning/canyon/21981/Sacs.html",
+   "motivo": "Deducido: es el parking más cercano de OTRO barranco de Descente-Canyon, a 1.1 km del punto del mapa; puede servir o no."
+  },
+  {
+   "id": "B-IB-0776",
+   "nombre": "Gorgas de Alba",
+   "k": "ps",
+   "la": 42.666862,
+   "lo": 0.578188,
+   "fuente": "Descente-Canyon (parking «parking» de «Literola (inferior)») · https://www.descente-canyon.com/canyoning/canyon/22119/Literola-inferior.html",
+   "motivo": "Deducido: es el parking más cercano de OTRO barranco de Descente-Canyon, a 1.2 km del punto del mapa; puede servir o no."
+  },
+  {
+   "id": "B-IB-0789",
+   "nombre": "Barranco la Valle",
+   "k": "ps",
+   "la": 42.507057,
+   "lo": 0.125023,
+   "fuente": "Descente-Canyon (parking «parking» de «Los Pueyos») · https://www.descente-canyon.com/canyoning/canyon/21049/Los-Pueyos.html",
+   "motivo": "Deducido: es el parking más cercano de OTRO barranco de Descente-Canyon, a 1.1 km del punto del mapa; puede servir o no."
+  },
+  {
+   "id": "B-IB-0792",
+   "nombre": "Afluente Mirabal",
+   "k": "ps",
+   "la": 42.576138,
+   "lo": 0.156555,
+   "fuente": "Descente-Canyon (parking «parking_aval» de «Miraval») · https://www.descente-canyon.com/canyoning/canyon/2961/Miraval.html",
+   "motivo": "Deducido: es el parking más cercano de OTRO barranco de Descente-Canyon, a 1.1 km del punto del mapa; puede servir o no."
+  },
+  {
+   "id": "B-IB-0833",
+   "nombre": "Barranco de Rutaviesas",
+   "k": "ps",
+   "la": 42.755962,
+   "lo": -0.314612,
+   "fuente": "Descente-Canyon (parking «parking» de «Portet») · https://www.descente-canyon.com/canyoning/canyon/21548/Portet.html",
+   "motivo": "Deducido: es el parking más cercano de OTRO barranco de Descente-Canyon, a 1.0 km del punto del mapa; puede servir o no."
+  },
+  {
+   "id": "B-IB-0837",
+   "nombre": "Barranco de Campaniles",
+   "k": "ps",
+   "la": 42.714512,
+   "lo": -0.525756,
+   "fuente": "Descente-Canyon (parking «parking_aval» de «Aguaré») · https://www.descente-canyon.com/canyoning/canyon/21433/Aguare.html",
+   "motivo": "Deducido: es el parking más cercano de OTRO barranco de Descente-Canyon, a 0.8 km del punto del mapa; puede servir o no."
+  },
+  {
+   "id": "B-IB-0876",
+   "nombre": "Barranco de la Predicadera",
+   "k": "ps",
+   "la": 42.249043,
+   "lo": -0.251055,
+   "fuente": "Descente-Canyon (parking «parking» de «Huevo») · https://www.descente-canyon.com/canyoning/canyon/2815/Huevo.html",
+   "motivo": "Deducido: es el parking más cercano de OTRO barranco de Descente-Canyon, a 0.9 km del punto del mapa; puede servir o no."
+  },
+  {
+   "id": "B-IB-0879",
+   "nombre": "Barranco San Juan",
+   "k": "ps",
+   "la": 42.212929,
+   "lo": -0.061283,
+   "fuente": "Descente-Canyon (parking «parking» de «Alborzeral») · https://www.descente-canyon.com/canyoning/canyon/2821/Alborzeral.html",
+   "motivo": "Deducido: es el parking más cercano de OTRO barranco de Descente-Canyon, a 1.1 km del punto del mapa; puede servir o no."
+  },
+  {
+   "id": "B-IB-0897",
+   "nombre": "Barranco de Los Paules",
+   "k": "ps",
+   "la": 42.21965,
+   "lo": 0.045383,
+   "fuente": "Descente-Canyon (parking «parking» de «Argatìn (inferior) ») · https://www.descente-canyon.com/canyoning/canyon/2823/Argatin-inferior-.html",
+   "motivo": "Deducido: es el parking más cercano de OTRO barranco de Descente-Canyon, a 1.2 km del punto del mapa; puede servir o no."
+  },
+  {
+   "id": "B-IB-0963",
+   "nombre": "Racó Sant Antoni",
+   "k": "ps",
+   "la": 40.832546,
+   "lo": 0.216036,
+   "fuente": "Descente-Canyon (parking «parking» de «Penyagalera») · https://www.descente-canyon.com/canyoning/canyon/2562/Penyagalera.html",
+   "motivo": "Deducido: es el parking más cercano de OTRO barranco de Descente-Canyon, a 1.4 km del punto del mapa; puede servir o no."
+  },
+  {
+   "id": "B-IB-1374",
+   "nombre": "Barranco de Gabieto",
+   "k": "ps",
+   "la": 42.695526,
+   "lo": -0.105639,
+   "fuente": "Descente-Canyon (parking «parking» de «Lapazosa») · https://www.descente-canyon.com/canyoning/canyon/21048/Lapazosa.html",
+   "motivo": "Deducido: es el parking más cercano de OTRO barranco de Descente-Canyon, a 1.1 km del punto del mapa; puede servir o no."
+  },
+  {
+   "id": "B-IB-1395",
+   "nombre": "Barranco del Picholón",
+   "k": "ps",
+   "la": 42.762444,
+   "lo": -0.233009,
+   "fuente": "Descente-Canyon (parking «parking» de «Caldarés») · https://www.descente-canyon.com/canyoning/canyon/23059/Caldares.html",
+   "motivo": "Deducido: es el parking más cercano de OTRO barranco de Descente-Canyon, a 1.4 km del punto del mapa; puede servir o no."
+  },
+  {
+   "id": "B-IB-1398",
+   "nombre": "Barranco Cuesta Barón",
+   "k": "ps",
+   "la": 42.702545,
+   "lo": 0.200339,
+   "fuente": "Descente-Canyon (parking «parking» de «Barrosa») · https://www.descente-canyon.com/canyoning/canyon/2866/Barrosa.html",
+   "motivo": "Deducido: es el parking más cercano de OTRO barranco de Descente-Canyon, a 0.6 km del punto del mapa; puede servir o no."
+  },
+  {
+   "id": "B-IB-1404",
+   "nombre": "Barranco de Gargalluso",
+   "k": "ps",
+   "la": 42.512634,
+   "lo": 0.371175,
+   "fuente": "Descente-Canyon (parking «parking» de «Bilse (superior)») · https://www.descente-canyon.com/canyoning/canyon/21549/Bilse-superior.html",
+   "motivo": "Deducido: es el parking más cercano de OTRO barranco de Descente-Canyon, a 0.6 km del punto del mapa; puede servir o no."
+  },
+  {
+   "id": "B-IB-1408",
+   "nombre": "Barranco de Pegueras",
+   "k": "ps",
+   "la": 42.598129,
+   "lo": 0.238749,
+   "fuente": "Descente-Canyon (parking «parking» de «Foz de la Canal») · https://www.descente-canyon.com/canyoning/canyon/2965/Foz-de-la-Canal.html",
+   "motivo": "Deducido: es el parking más cercano de OTRO barranco de Descente-Canyon, a 0.8 km del punto del mapa; puede servir o no."
+  },
+  {
+   "id": "B-IB-1711",
+   "nombre": "Canal d Arrancapets",
+   "k": "ps",
+   "la": 40.832546,
+   "lo": 0.216036,
+   "fuente": "Descente-Canyon (parking «parking» de «Penyagalera») · https://www.descente-canyon.com/canyoning/canyon/2562/Penyagalera.html",
+   "motivo": "Deducido: es el parking más cercano de OTRO barranco de Descente-Canyon, a 0.9 km del punto del mapa; puede servir o no."
+  },
+  {
+   "id": "B-IB-2057",
+   "nombre": "Barranco de Losera",
+   "k": "ps",
+   "la": 42.729584,
+   "lo": -0.277748,
+   "fuente": "Descente-Canyon (parking «parking» de «Forronías») · https://www.descente-canyon.com/canyoning/canyon/21502/Forronias.html",
+   "motivo": "Deducido: es el parking más cercano de OTRO barranco de Descente-Canyon, a 1.5 km del punto del mapa; puede servir o no."
+  },
+  {
+   "id": "B-DC-0006",
+   "nombre": "Cantera Antona",
+   "k": "ps",
+   "la": 42.701088,
+   "lo": 0.182381,
+   "fuente": "Descente-Canyon (parking «parking» de «Los Corners») · https://www.descente-canyon.com/canyoning/canyon/23465/Los-Corners.html",
+   "motivo": "Deducido: es el parking más cercano de OTRO barranco de Descente-Canyon, a 1.3 km del punto del mapa; puede servir o no."
+  },
+  {
+   "id": "B-OC-0030",
+   "nombre": "Loma de Guega",
+   "k": "ps",
+   "la": 42.212929,
+   "lo": -0.061283,
+   "fuente": "Descente-Canyon (parking «parking» de «Alborzeral») · https://www.descente-canyon.com/canyoning/canyon/2821/Alborzeral.html",
+   "motivo": "Deducido: es el parking más cercano de OTRO barranco de Descente-Canyon, a 1.3 km del punto del mapa; puede servir o no."
+  },
+  {
+   "id": "B-OC-0190",
+   "nombre": "Galantes",
+   "k": "ps",
+   "la": 42.622101,
+   "lo": 0.537257,
+   "fuente": "Descente-Canyon (parking «parking» de «Sacs») · https://www.descente-canyon.com/canyoning/canyon/21981/Sacs.html",
+   "motivo": "Deducido: es el parking más cercano de OTRO barranco de Descente-Canyon, a 0.8 km del punto del mapa; puede servir o no."
+  },
+  {
+   "id": "B-OC-0252",
+   "nombre": "Santa Isabel",
+   "k": "ps",
+   "la": 42.544987,
+   "lo": 0.255904,
+   "fuente": "Descente-Canyon (parking «parking_aval» de «Saravillo») · https://www.descente-canyon.com/canyoning/canyon/21536/Saravillo.html",
+   "motivo": "Deducido: es el parking más cercano de OTRO barranco de Descente-Canyon, a 1.1 km del punto del mapa; puede servir o no."
+  },
+  {
+   "id": "B-OC-0257",
+   "nombre": "San Clemente",
+   "k": "ps",
+   "la": 42.533752,
+   "lo": -0.166626,
+   "fuente": "Descente-Canyon (parking «parking» de «Bergazo») · https://www.descente-canyon.com/canyoning/canyon/24149/Bergazo.html",
+   "motivo": "Deducido: es el parking más cercano de OTRO barranco de Descente-Canyon, a 0.0 km del punto del mapa; puede servir o no."
+  },
+  {
+   "id": "B-OC-0286",
+   "nombre": "Gradiello (Upper)",
+   "k": "ps",
+   "la": 42.544987,
+   "lo": 0.255904,
+   "fuente": "Descente-Canyon (parking «parking_aval» de «Saravillo») · https://www.descente-canyon.com/canyoning/canyon/21536/Saravillo.html",
+   "motivo": "Deducido: es el parking más cercano de OTRO barranco de Descente-Canyon, a 1.0 km del punto del mapa; puede servir o no."
+  },
+  {
+   "id": "B-OC-0295",
+   "nombre": "Trillas",
+   "k": "ps",
+   "la": 42.212929,
+   "lo": -0.061283,
+   "fuente": "Descente-Canyon (parking «parking» de «Alborzeral») · https://www.descente-canyon.com/canyoning/canyon/2821/Alborzeral.html",
+   "motivo": "Deducido: es el parking más cercano de OTRO barranco de Descente-Canyon, a 1.5 km del punto del mapa; puede servir o no."
+  },
+  {
+   "id": "B-OC-0313",
+   "nombre": "Arnales",
+   "k": "ps",
+   "la": 42.762444,
+   "lo": -0.233009,
+   "fuente": "Descente-Canyon (parking «parking» de «Caldarés») · https://www.descente-canyon.com/canyoning/canyon/23059/Caldares.html",
+   "motivo": "Deducido: es el parking más cercano de OTRO barranco de Descente-Canyon, a 0.4 km del punto del mapa; puede servir o no."
+  },
+  {
+   "id": "B-OC-0333",
+   "nombre": "Espigantosa",
+   "k": "ps",
+   "la": 42.613995,
+   "lo": 0.478303,
+   "fuente": "Descente-Canyon (parking «parking_amont» de «Eriste III (med)») · https://www.descente-canyon.com/canyoning/canyon/22622/Eriste-III-med.html",
+   "motivo": "Deducido: es el parking más cercano de OTRO barranco de Descente-Canyon, a 0.3 km del punto del mapa; puede servir o no."
+  },
+  {
+   "id": "B-OC-0386",
+   "nombre": "Piatra",
+   "k": "ps",
+   "la": 42.228043,
+   "lo": -0.179214,
+   "fuente": "Descente-Canyon (parking «parking» de «Chorroteras») · https://www.descente-canyon.com/canyoning/canyon/22535/Chorroteras.html",
+   "motivo": "Deducido: es el parking más cercano de OTRO barranco de Descente-Canyon, a 1.1 km del punto del mapa; puede servir o no."
+  },
+  {
+   "id": "B-OC-0409",
+   "nombre": "IP BARRANCO TRAMO MEDIO BESERA",
+   "k": "ps",
+   "la": 42.721825,
+   "lo": -0.524597,
+   "fuente": "Descente-Canyon (parking «parking_amont» de «Aguaré») · https://www.descente-canyon.com/canyoning/canyon/21433/Aguare.html",
+   "motivo": "Deducido: es el parking más cercano de OTRO barranco de Descente-Canyon, a 0.2 km del punto del mapa; puede servir o no."
+  },
+  {
+   "id": "B-OC-0411",
+   "nombre": "IP Barranco Inferior",
+   "k": "ps",
+   "la": 42.721825,
+   "lo": -0.524597,
+   "fuente": "Descente-Canyon (parking «parking_amont» de «Aguaré») · https://www.descente-canyon.com/canyoning/canyon/21433/Aguare.html",
+   "motivo": "Deducido: es el parking más cercano de OTRO barranco de Descente-Canyon, a 1.3 km del punto del mapa; puede servir o no."
+  },
+  {
+   "id": "B-ARC-0003",
+   "nombre": "Barranco Torla",
+   "k": "ps",
+   "la": 42.212929,
+   "lo": -0.061283,
+   "fuente": "Descente-Canyon (parking «parking» de «Alborzeral») · https://www.descente-canyon.com/canyoning/canyon/2821/Alborzeral.html",
+   "motivo": "Deducido: es el parking más cercano de OTRO barranco de Descente-Canyon, a 1.3 km del punto del mapa; puede servir o no."
+  },
+  {
+   "id": "B-ARC-0009",
+   "nombre": "Barranco Viñamatriz",
+   "k": "ps",
+   "la": 42.190628,
+   "lo": 0.051799,
+   "fuente": "Descente-Canyon (parking «parking» de «Alpan») · https://www.descente-canyon.com/canyoning/canyon/21455/Alpan.html",
+   "motivo": "Deducido: es el parking más cercano de OTRO barranco de Descente-Canyon, a 1.4 km del punto del mapa; puede servir o no."
+  },
+  {
+   "id": "B-IB-0119",
+   "nombre": "El Parrizal de Beceite - Canal de las Peonias",
+   "k": "ps",
+   "la": null,
+   "lo": null,
+   "fuente": "Gobierno de Aragón, «Río Matarraña. El Parrizal (Beceite)» · https://www.aragon.es/-/rio-matarra%C3%B1a-el-parrizal-beceite",
+   "motivo": "Fuente oficial: «una pista parcialmente asfaltada nos lleva después de 6 kilómetros de recorrido a un amplio aparcamiento», sin coordenadas; acceso regulado por el Ayuntamiento de Beceite. También vale para B-OC-0374 «Parrisal»."
   }
  ]
 }
