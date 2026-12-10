@@ -1094,6 +1094,24 @@
     "F-OSM-0079"
    ],
    "cambio": "Ferratas de Sobrón (Cresta Sobrón tramos 1-3 y Harri Gorri): zona «Burgos, Castilla y León» → «Sobrón, Lantarón (Araba/Álava)»; tramo 1 tenía provincia Burgos/Castilla y León. Están en la orilla alavesa del embalse (municipio Lantarón, como ya decía geo/T.json)."
+  },
+  {
+   "ids": [
+    "gch3-152",
+    "gch2-26",
+    "gch1-120",
+    "gch1-121",
+    "gch1-501"
+   ],
+   "archivo": "otras-fuentes-escalada.json",
+   "cambio": "Zona (provincia) corregida: Zazpi-Iturri (Amezketa) → Gipuzkoa; Larraona → Navarra; Laxia y Mondarrain → Pyrénées-Atlantiques (Lapurdi, Francia); El Bernacho → Burgos."
+  },
+  {
+   "ids": [
+    "gch3-51"
+   ],
+   "archivo": "otras-fuentes-escalada.json",
+   "cambio": "SIN CORREGIR, para revisar: «Patones» (enlace lazonasucia.wordpress.com/patones) está puesto en 42.4153, -1.3953 (Bardenas/Cinco Villas, Navarra-Aragón). Patones es una zona de Madrid: la posición del My Maps parece errónea."
   }
  ],
  "licencias_revisadas": [
