@@ -1,0 +1,492 @@
+{
+"version": "2026-12-10 12:38 (deportista local gal: +53 zonas de escalada de Galicia de theCrag que no están en el mapa)",
+"nota": "Sitios que un deportista local de Galicia, Asturias, Cantabria y León echa en falta en CanterMaps y que SOLO aparecen en fuentes con derechos (guías, webs, apps) sin coordenadas reutilizables: aquí solo nombre, actividad, municipio/zona y enlace a su ficha, para revisión. No se copian textos, fotos, topos ni coordenadas de esas fuentes. Si se confirma la posición con una fuente abierta (OSM, datos oficiales) o con permiso, se pueden pasar al mapa.",
+"cols": [
+"nombre",
+"actividad",
+"municipio o zona (orientativo; sin coordenadas)",
+"region",
+"enlace",
+"fuente",
+"nota"
+],
+"rows": [
+[
+"Cabo Ortegal / Torre de A Lonxa",
+"escalada",
+"Cariño (A Coruña)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/1294920336",
+"theCrag (contenido con derechos; solo enlace)",
+"12 vías según theCrag"
+],
+[
+"Punta do Limo",
+"escalada",
+"Cariño (A Coruña)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/7792161195",
+"theCrag (contenido con derechos; solo enlace)",
+"5 vías según theCrag"
+],
+[
+"Serra da Capelada",
+"escalada",
+"Cariño / Cedeira (A Coruña)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/12819279552",
+"theCrag (contenido con derechos; solo enlace)",
+"1 vías según theCrag"
+],
+[
+"Lobadiz",
+"escalada",
+"Ferrol (A Coruña)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6588329148",
+"theCrag (contenido con derechos; solo enlace)",
+"82 vías según theCrag"
+],
+[
+"A Calliqueira",
+"escalada",
+"Ferrol (A Coruña)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/11025453297",
+"theCrag (contenido con derechos; solo enlace)",
+"7 vías según theCrag"
+],
+[
+"Cheiván - As Pontes",
+"escalada",
+"As Pontes de García Rodríguez (A Coruña)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/9048982584",
+"theCrag (contenido con derechos; solo enlace)",
+"5 vías según theCrag"
+],
+[
+"Forgoselo",
+"escalada",
+"A Capela / As Pontes (A Coruña)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/9639231900",
+"theCrag (contenido con derechos; solo enlace)",
+"6 vías según theCrag"
+],
+[
+"O Carazo - Igrexafeita / Penas do Rei Mouro",
+"escalada",
+"San Sadurniño (A Coruña)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/3028471863",
+"theCrag (contenido con derechos; solo enlace)",
+"51 vías según theCrag"
+],
+[
+"Mera",
+"escalada",
+"Oleiros (A Coruña)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/3685490019",
+"theCrag (contenido con derechos; solo enlace)",
+"30 vías según theCrag"
+],
+[
+"A Coruña - Paseo Marítimo",
+"escalada",
+"A Coruña",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6588720717",
+"theCrag (contenido con derechos; solo enlace)",
+"7 vías según theCrag"
+],
+[
+"Nostián",
+"escalada",
+"A Coruña",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6588693438",
+"theCrag (contenido con derechos; solo enlace)",
+"50 vías según theCrag"
+],
+[
+"Meirama - Encrobas",
+"escalada",
+"Cerceda (A Coruña)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/8597040885",
+"theCrag (contenido con derechos; solo enlace)",
+"7 vías según theCrag"
+],
+[
+"Bregua",
+"escalada",
+"Culleredo (A Coruña)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/8597083035",
+"theCrag (contenido con derechos; solo enlace)",
+"15 vías según theCrag"
+],
+[
+"Boedo",
+"escalada",
+"sin dato (theCrag no lo da en el listado)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6593372367",
+"theCrag (contenido con derechos; solo enlace)",
+"71 vías según theCrag"
+],
+[
+"Celas",
+"escalada",
+"Culleredo (A Coruña)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6593231607",
+"theCrag (contenido con derechos; solo enlace)",
+"97 vías según theCrag"
+],
+[
+"Cerceda",
+"escalada",
+"Cerceda (A Coruña)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/9048990834",
+"theCrag (contenido con derechos; solo enlace)",
+"17 vías según theCrag"
+],
+[
+"Parga",
+"escalada",
+"Guitiriz (Lugo)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6588695271",
+"theCrag (contenido con derechos; solo enlace)",
+"48 vías según theCrag"
+],
+[
+"Vilalba / Penalba",
+"escalada",
+"Vilalba (Lugo)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/9639207780",
+"theCrag (contenido con derechos; solo enlace)",
+"35 vías según theCrag"
+],
+[
+"Xistral",
+"escalada",
+"Serra do Xistral (Lugo)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6588701379",
+"theCrag (contenido con derechos; solo enlace)",
+"22 vías según theCrag"
+],
+[
+"Monte Castelo / Castelo",
+"escalada",
+"sin dato (theCrag no lo da en el listado)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/4951547997",
+"theCrag (contenido con derechos; solo enlace)",
+"38 vías según theCrag"
+],
+[
+"Monte Frouxeira",
+"escalada",
+"sin dato (theCrag no lo da en el listado)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/1295001828",
+"theCrag (contenido con derechos; solo enlace)",
+"19 vías según theCrag"
+],
+[
+"Monte Pombeiro",
+"escalada",
+"sin dato (theCrag no lo da en el listado)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/8245831065",
+"theCrag (contenido con derechos; solo enlace)",
+"11 vías según theCrag"
+],
+[
+"Baleira",
+"escalada",
+"Baleira (Lugo)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/11127115497",
+"theCrag (contenido con derechos; solo enlace)",
+"38 vías según theCrag"
+],
+[
+"O Veral",
+"escalada",
+"sin dato (theCrag no lo da en el listado)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6588659016",
+"theCrag (contenido con derechos; solo enlace)",
+"18 vías según theCrag"
+],
+[
+"Baralla",
+"escalada",
+"Baralla (Lugo)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/9639240702",
+"theCrag (contenido con derechos; solo enlace)",
+"10 vías según theCrag"
+],
+[
+"Portomarín",
+"escalada",
+"Portomarín (Lugo)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/9639240756",
+"theCrag (contenido con derechos; solo enlace)",
+"12 vías según theCrag"
+],
+[
+"Buxán / O Incio",
+"escalada",
+"O Incio (Lugo)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6605127456",
+"theCrag (contenido con derechos; solo enlace)",
+"36 vías según theCrag"
+],
+[
+"Cabo Vilán",
+"escalada",
+"Camariñas (A Coruña)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6588675165",
+"theCrag (contenido con derechos; solo enlace)",
+"34 vías según theCrag"
+],
+[
+"Playa Niñons",
+"escalada",
+"Ponteceso (A Coruña)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/1277531508",
+"theCrag (contenido con derechos; solo enlace)",
+"5 vías según theCrag"
+],
+[
+"Camelle",
+"escalada",
+"Camariñas (A Coruña)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6588703464",
+"theCrag (contenido con derechos; solo enlace)",
+"11 vías según theCrag"
+],
+[
+"Vimianzo",
+"escalada",
+"Vimianzo (A Coruña)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/9049062336",
+"theCrag (contenido con derechos; solo enlace)",
+"10 vías según theCrag"
+],
+[
+"Treos - Baio",
+"escalada",
+"Vimianzo / Zas (A Coruña)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/9639724449",
+"theCrag (contenido con derechos; solo enlace)",
+"7 vías según theCrag"
+],
+[
+"Baíñas",
+"escalada",
+"Vimianzo (A Coruña)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/9639724503",
+"theCrag (contenido con derechos; solo enlace)",
+"2 vías según theCrag"
+],
+[
+"Torea",
+"escalada",
+"sin dato (theCrag no lo da en el listado)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/9639724557",
+"theCrag (contenido con derechos; solo enlace)",
+"4 vías según theCrag"
+],
+[
+"Pedra Serpal",
+"escalada",
+"sin dato (theCrag no lo da en el listado)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/3780659055",
+"theCrag (contenido con derechos; solo enlace)",
+"35 vías según theCrag"
+],
+[
+"Tambre",
+"escalada",
+"río Tambre (A Coruña)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/3780651567",
+"theCrag (contenido con derechos; solo enlace)",
+"45 vías según theCrag"
+],
+[
+"Portomeiro",
+"escalada",
+"sin dato (theCrag no lo da en el listado)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6605131368",
+"theCrag (contenido con derechos; solo enlace)",
+"36 vías según theCrag"
+],
+[
+"Santiago de Compostela",
+"escalada",
+"Santiago de Compostela (A Coruña)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/9049013694",
+"theCrag (contenido con derechos; solo enlace)",
+"23 vías según theCrag"
+],
+[
+"Carnota - Bico do Santo",
+"escalada",
+"Carnota (A Coruña)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/9639755502",
+"theCrag (contenido con derechos; solo enlace)",
+"6 vías según theCrag"
+],
+[
+"O Pindo",
+"escalada",
+"Carnota (A Coruña)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/1294938087",
+"theCrag (contenido con derechos; solo enlace)",
+"48 vías según theCrag"
+],
+[
+"A Illa de Arousa",
+"escalada",
+"A Illa de Arousa (Pontevedra)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6309822897",
+"theCrag (contenido con derechos; solo enlace)",
+"10 vías según theCrag"
+],
+[
+"Verdugo",
+"escalada",
+"sin dato (theCrag no lo da en el listado)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6588657192",
+"theCrag (contenido con derechos; solo enlace)",
+"20 vías según theCrag"
+],
+[
+"Monteferro",
+"escalada",
+"Nigrán (Pontevedra)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/monteferro",
+"theCrag (contenido con derechos; solo enlace)",
+"67 vías según theCrag"
+],
+[
+"Sanxenxo / Punta Faxilda",
+"escalada",
+"Sanxenxo (Pontevedra)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/8101670313",
+"theCrag (contenido con derechos; solo enlace)",
+"18 vías según theCrag"
+],
+[
+"Monte Aloia",
+"escalada",
+"Tui (Pontevedra)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/9637799226",
+"theCrag (contenido con derechos; solo enlace)",
+"70 vías según theCrag"
+],
+[
+"A Picaraña",
+"escalada",
+"sin dato (theCrag no lo da en el listado)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/9691730985",
+"theCrag (contenido con derechos; solo enlace)",
+"122 vías según theCrag"
+],
+[
+"Oia",
+"escalada",
+"Oia (Pontevedra)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/4889649423",
+"theCrag (contenido con derechos; solo enlace)",
+"94 vías según theCrag"
+],
+[
+"Penedo do Garabullo",
+"escalada",
+"sin dato (theCrag no lo da en el listado)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/8245831119",
+"theCrag (contenido con derechos; solo enlace)",
+"35 vías según theCrag"
+],
+[
+"Montealegre - La Cruz",
+"escalada",
+"sin dato (theCrag no lo da en el listado)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/8058374820",
+"theCrag (contenido con derechos; solo enlace)",
+"36 vías según theCrag"
+],
+[
+"Cañón del Sil",
+"escalada",
+"Ribeira Sacra (Ourense / Lugo)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/canon-del-sil",
+"theCrag (contenido con derechos; solo enlace)",
+"170 vías según theCrag"
+],
+[
+"A Rúa: Roblido y Seadur",
+"escalada",
+"A Rúa (Ourense)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6588702693",
+"theCrag (contenido con derechos; solo enlace)",
+"19 vías según theCrag"
+],
+[
+"Aguioncha",
+"escalada",
+"sin dato (theCrag no lo da en el listado)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/6594567705",
+"theCrag (contenido con derechos; solo enlace)",
+"22 vías según theCrag"
+],
+[
+"Loira",
+"escalada",
+"sin dato (theCrag no lo da en el listado)",
+"Galicia",
+"https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/12817819941",
+"theCrag (contenido con derechos; solo enlace)",
+"30 vías según theCrag"
+]
+]
+}
