@@ -1,5 +1,5 @@
 {
-"version": "2026-12-10 12:49 (deportista local gal: +21 zonas de escalada de Cantabria de theCrag que no están en el mapa)",
+"version": "2026-12-10 13:02 (deportista local gal: + 5 cuevas del Anexo VII y 1 refugio-vivac del PRUG de Picos de Europa que no están en el mapa) · antes: 2026-12-10 12:49 (+21 zonas de escalada de Cantabria de theCrag)",
 "nota": "Sitios que un deportista local de Galicia, Asturias, Cantabria y León echa en falta en CanterMaps y que SOLO aparecen en fuentes con derechos (guías, webs, apps) sin coordenadas reutilizables: aquí solo nombre, actividad, municipio/zona y enlace a su ficha, para revisión. No se copian textos, fotos, topos ni coordenadas de esas fuentes. Si se confirma la posición con una fuente abierta (OSM, datos oficiales) o con permiso, se pueden pasar al mapa.",
 "cols": [
 "nombre",
@@ -1594,6 +1594,60 @@
 "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/5223708603",
 "theCrag (contenido con derechos; solo enlace)",
 "12 vías según theCrag"
+],
+[
+"Cueva Buseco (Anexo VII del PRUG de Picos de Europa)",
+"cueva",
+"Oseja de Sajambre (León)",
+"Castilla y León",
+"https://bocyl.jcyl.es/boletines/2025/12/15/pdf/BOCYL-D-15122025-1.pdf",
+"PRUG Picos de Europa (Decreto 17/2025 CyL, BOCyL 15-12-2025; texto normativo, coordenadas oficiales reutilizables)",
+"Una de las 9 cavidades del Parque Nacional donde se puede AUTORIZAR el uso deportivo (todas las demás, solo investigación). No está en CanterMaps. Coordenadas oficiales del decreto: 43.14280, -5.03282 (UTM ETRS89 30N 334690 4778679). No se mete en el mapa por la regla de no añadir cuevas sin datos deportivos: decidir si esta regulación cuenta como dato deportivo."
+],
+[
+"Cueva Cuarmada (Anexo VII del PRUG de Picos de Europa)",
+"cueva",
+"Cabrales (Asturias)",
+"Asturias",
+"https://bocyl.jcyl.es/boletines/2025/12/15/pdf/BOCYL-D-15122025-1.pdf",
+"PRUG Picos de Europa (Decreto 17/2025 CyL, BOCyL 15-12-2025; texto normativo, coordenadas oficiales reutilizables)",
+"Una de las 9 cavidades del Parque Nacional donde se puede AUTORIZAR el uso deportivo (todas las demás, solo investigación). No está en CanterMaps. Coordenadas oficiales del decreto: 43.25130, -4.87286 (UTM ETRS89 30N 347968 4790425). No se mete en el mapa por la regla de no añadir cuevas sin datos deportivos: decidir si esta regulación cuenta como dato deportivo."
+],
+[
+"Cueva Culiembru (Anexo VII del PRUG de Picos de Europa)",
+"cueva",
+"Cabrales (Asturias)",
+"Asturias",
+"https://bocyl.jcyl.es/boletines/2025/12/15/pdf/BOCYL-D-15122025-1.pdf",
+"PRUG Picos de Europa (Decreto 17/2025 CyL, BOCyL 15-12-2025; texto normativo, coordenadas oficiales reutilizables)",
+"Una de las 9 cavidades del Parque Nacional donde se puede AUTORIZAR el uso deportivo (todas las demás, solo investigación). No está en CanterMaps. Coordenadas oficiales del decreto: 43.24271, -4.89210 (UTM ETRS89 30N 346385 4789506). No se mete en el mapa por la regla de no añadir cuevas sin datos deportivos: decidir si esta regulación cuenta como dato deportivo."
+],
+[
+"Cueva Pregüeles (Anexo VII del PRUG de Picos de Europa)",
+"cueva",
+"Cabrales (Asturias)",
+"Asturias",
+"https://bocyl.jcyl.es/boletines/2025/12/15/pdf/BOCYL-D-15122025-1.pdf",
+"PRUG Picos de Europa (Decreto 17/2025 CyL, BOCyL 15-12-2025; texto normativo, coordenadas oficiales reutilizables)",
+"Una de las 9 cavidades del Parque Nacional donde se puede AUTORIZAR el uso deportivo (todas las demás, solo investigación). No está en CanterMaps. Coordenadas oficiales del decreto: 43.25593, -4.85764 (UTM ETRS89 30N 349215 4790911). No se mete en el mapa por la regla de no añadir cuevas sin datos deportivos: decidir si esta regulación cuenta como dato deportivo."
+],
+[
+"Cueva Beresna (Anexo VII del PRUG de Picos de Europa)",
+"cueva",
+"Onís (Asturias)",
+"Asturias",
+"https://bocyl.jcyl.es/boletines/2025/12/15/pdf/BOCYL-D-15122025-1.pdf",
+"PRUG Picos de Europa (Decreto 17/2025 CyL, BOCyL 15-12-2025; texto normativo, coordenadas oficiales reutilizables)",
+"Una de las 9 cavidades del Parque Nacional donde se puede AUTORIZAR el uso deportivo (todas las demás, solo investigación). No está en CanterMaps. Coordenadas oficiales del decreto: 43.26459, -4.90059 (UTM ETRS89 30N 345751 4791952). No se mete en el mapa por la regla de no añadir cuevas sin datos deportivos: decidir si esta regulación cuenta como dato deportivo."
+],
+[
+"Casa de la Mina de Llaete (refugio-vivac, PRUG de Picos de Europa)",
+"refugio",
+"Oseja de Sajambre (León), Macizo Occidental",
+"Castilla y León",
+"https://bocyl.jcyl.es/boletines/2025/12/15/pdf/BOCYL-D-15122025-1.pdf",
+"PRUG Picos de Europa, Anexo X (BOCyL 15-12-2025)",
+"Refugio-vivac oficial del Parque (15 plazas, 1.360 m). No está en CanterMaps ni en OSM con ese nombre y el decreto no da coordenadas: buscar la posición en una fuente abierta."
 ]
 ]
 }
