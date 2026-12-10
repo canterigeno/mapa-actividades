@@ -1,5 +1,5 @@
 {
-"version": "2026-12-10 13:02 (deportista local gal: + 5 cuevas del Anexo VII y 1 refugio-vivac del PRUG de Picos de Europa que no están en el mapa) · antes: 2026-12-10 12:49 (+21 zonas de escalada de Cantabria de theCrag)",
+"version": "2026-12-10 14:20 (deportista local gal: + 12 cuevas BIC de Cantabria sin pareja en el mapa) · antes: 2026-12-10 13:02 (deportista local gal: + 5 cuevas del Anexo VII y 1 refugio-vivac del PRUG de Picos de Europa que no están en el mapa) · antes: 2026-12-10 12:49 (+21 zonas de escalada de Cantabria de theCrag)",
 "nota": "Sitios que un deportista local de Galicia, Asturias, Cantabria y León echa en falta en CanterMaps y que SOLO aparecen en fuentes con derechos (guías, webs, apps) sin coordenadas reutilizables: aquí solo nombre, actividad, municipio/zona y enlace a su ficha, para revisión. No se copian textos, fotos, topos ni coordenadas de esas fuentes. Si se confirma la posición con una fuente abierta (OSM, datos oficiales) o con permiso, se pueden pasar al mapa.",
 "cols": [
 "nombre",
@@ -1648,6 +1648,114 @@
 "https://bocyl.jcyl.es/boletines/2025/12/15/pdf/BOCYL-D-15122025-1.pdf",
 "PRUG Picos de Europa, Anexo X (BOCyL 15-12-2025)",
 "Refugio-vivac oficial del Parque (15 plazas, 1.360 m). No está en CanterMaps ni en OSM con ese nombre y el decreto no da coordenadas: buscar la posición en una fuente abierta."
+],
+[
+"Cueva de Arco A, (BIC, Cantabria)",
+"cueva",
+"Ramales de la Victoria (Cantabria)",
+"Cantabria",
+"https://geoservicios.cantabria.es/inspire/rest/services/Patrimonio_y_Cultura/MapServer/0",
+"Gobierno de Cantabria, Patrimonio y Cultura (licencia de uso no comercial, Decreto 87/2013)",
+"Cueva declarada Bien de Interés Cultural (Zona arqueológica) que no está en CanterMaps con un nombre reconocible. Posición de la capa oficial: 43.25489, -3.39450. Acceso y espeleología solo con autorización (Ley 11/1998, art. 77 ter). No se mete en el mapa por la regla de no añadir cuevas sin datos deportivos."
+],
+[
+"Cuevas de Arco B y Arco C (BIC, Cantabria)",
+"cueva",
+"Ramales de la Victoria (Cantabria)",
+"Cantabria",
+"https://geoservicios.cantabria.es/inspire/rest/services/Patrimonio_y_Cultura/MapServer/0",
+"Gobierno de Cantabria, Patrimonio y Cultura (licencia de uso no comercial, Decreto 87/2013)",
+"Cueva declarada Bien de Interés Cultural (Zona arqueológica) que no está en CanterMaps con un nombre reconocible. Posición de la capa oficial: 43.25500, -3.39452. Acceso y espeleología solo con autorización (Ley 11/1998, art. 77 ter). No se mete en el mapa por la regla de no añadir cuevas sin datos deportivos."
+],
+[
+"Cueva de Convanegra-Sotarriza (BIC, Cantabria)",
+"cueva",
+"Ramales de la Victoria (Cantabria)",
+"Cantabria",
+"https://geoservicios.cantabria.es/inspire/rest/services/Patrimonio_y_Cultura/MapServer/0",
+"Gobierno de Cantabria, Patrimonio y Cultura (licencia de uso no comercial, Decreto 87/2013)",
+"Cueva declarada Bien de Interés Cultural (Zona arqueológica) que no está en CanterMaps con un nombre reconocible. Posición de la capa oficial: 43.25474, -3.40292. Acceso y espeleología solo con autorización (Ley 11/1998, art. 77 ter). No se mete en el mapa por la regla de no añadir cuevas sin datos deportivos."
+],
+[
+"Cueva del Morro del Oridillo (BIC, Cantabria)",
+"cueva",
+"Ramales de la Victoria (Cantabria)",
+"Cantabria",
+"https://geoservicios.cantabria.es/inspire/rest/services/Patrimonio_y_Cultura/MapServer/0",
+"Gobierno de Cantabria, Patrimonio y Cultura (licencia de uso no comercial, Decreto 87/2013)",
+"Cueva declarada Bien de Interés Cultural (Zona arqueológica) que no está en CanterMaps con un nombre reconocible. Posición de la capa oficial: 43.25673, -3.40171. Acceso y espeleología solo con autorización (Ley 11/1998, art. 77 ter). No se mete en el mapa por la regla de no añadir cuevas sin datos deportivos."
+],
+[
+"Cueva de La Pondra (BIC, Cantabria)",
+"cueva",
+"Ramales de la Victoria (Cantabria)",
+"Cantabria",
+"https://geoservicios.cantabria.es/inspire/rest/services/Patrimonio_y_Cultura/MapServer/0",
+"Gobierno de Cantabria, Patrimonio y Cultura (licencia de uso no comercial, Decreto 87/2013)",
+"Cueva declarada Bien de Interés Cultural (Zona arqueológica) que no está en CanterMaps con un nombre reconocible. Posición de la capa oficial: 43.25593, -3.39690. Acceso y espeleología solo con autorización (Ley 11/1998, art. 77 ter). No se mete en el mapa por la regla de no añadir cuevas sin datos deportivos."
+],
+[
+"Cueva de la Estación (BIC, Cantabria)",
+"cueva",
+"Reocín (Cantabria)",
+"Cantabria",
+"https://geoservicios.cantabria.es/inspire/rest/services/Patrimonio_y_Cultura/MapServer/0",
+"Gobierno de Cantabria, Patrimonio y Cultura (licencia de uso no comercial, Decreto 87/2013)",
+"Cueva declarada Bien de Interés Cultural (Zona arqueológica) que no está en CanterMaps con un nombre reconocible. Posición de la capa oficial: 43.35879, -4.11193. Acceso y espeleología solo con autorización (Ley 11/1998, art. 77 ter). No se mete en el mapa por la regla de no añadir cuevas sin datos deportivos."
+],
+[
+"Cueva de la Clotilde (BIC, Cantabria)",
+"cueva",
+"Reocín (Cantabria)",
+"Cantabria",
+"https://geoservicios.cantabria.es/inspire/rest/services/Patrimonio_y_Cultura/MapServer/0",
+"Gobierno de Cantabria, Patrimonio y Cultura (licencia de uso no comercial, Decreto 87/2013)",
+"Cueva declarada Bien de Interés Cultural (Zona arqueológica) que no está en CanterMaps con un nombre reconocible. Posición de la capa oficial: 43.35922, -4.10984. Acceso y espeleología solo con autorización (Ley 11/1998, art. 77 ter). No se mete en el mapa por la regla de no añadir cuevas sin datos deportivos."
+],
+[
+"Cueva del Porquerizo (BIC, Cantabria)",
+"cueva",
+"Rionansa (Cantabria)",
+"Cantabria",
+"https://geoservicios.cantabria.es/inspire/rest/services/Patrimonio_y_Cultura/MapServer/0",
+"Gobierno de Cantabria, Patrimonio y Cultura (licencia de uso no comercial, Decreto 87/2013)",
+"Cueva declarada Bien de Interés Cultural (Zona arqueológica) que no está en CanterMaps con un nombre reconocible. Posición de la capa oficial: 43.27987, -4.43404. Acceso y espeleología solo con autorización (Ley 11/1998, art. 77 ter). No se mete en el mapa por la regla de no añadir cuevas sin datos deportivos."
+],
+[
+"Cueva del Patatal (BIC, Cantabria)",
+"cueva",
+"Ruesga (Cantabria)",
+"Cantabria",
+"https://geoservicios.cantabria.es/inspire/rest/services/Patrimonio_y_Cultura/MapServer/0",
+"Gobierno de Cantabria, Patrimonio y Cultura (licencia de uso no comercial, Decreto 87/2013)",
+"Cueva declarada Bien de Interés Cultural (Zona arqueológica) que no está en CanterMaps con un nombre reconocible. Posición de la capa oficial: 43.31594, -3.59763. Acceso y espeleología solo con autorización (Ley 11/1998, art. 77 ter). No se mete en el mapa por la regla de no añadir cuevas sin datos deportivos."
+],
+[
+"Cueva de Sovilla (BIC, Cantabria)",
+"cueva",
+"San Felices de Buelna (Cantabria)",
+"Cantabria",
+"https://geoservicios.cantabria.es/inspire/rest/services/Patrimonio_y_Cultura/MapServer/0",
+"Gobierno de Cantabria, Patrimonio y Cultura (licencia de uso no comercial, Decreto 87/2013)",
+"Cueva declarada Bien de Interés Cultural (Zona arqueológica) que no está en CanterMaps con un nombre reconocible. Posición de la capa oficial: 43.28635, -4.06787. Acceso y espeleología solo con autorización (Ley 11/1998, art. 77 ter). No se mete en el mapa por la regla de no añadir cuevas sin datos deportivos."
+],
+[
+"Cueva de las Brujas (BIC, Cantabria)",
+"cueva",
+"Suances (Cantabria)",
+"Cantabria",
+"https://geoservicios.cantabria.es/inspire/rest/services/Patrimonio_y_Cultura/MapServer/0",
+"Gobierno de Cantabria, Patrimonio y Cultura (licencia de uso no comercial, Decreto 87/2013)",
+"Cueva declarada Bien de Interés Cultural (Zona arqueológica) que no está en CanterMaps con un nombre reconocible. Posición de la capa oficial: 43.41937, -4.05259. Acceso y espeleología solo con autorización (Ley 11/1998, art. 77 ter). No se mete en el mapa por la regla de no añadir cuevas sin datos deportivos."
+],
+[
+"Cueva de La Luz (BIC, Cantabria)",
+"cueva",
+"Ramales de la Victoria (Cantabria)",
+"Cantabria",
+"https://geoservicios.cantabria.es/inspire/rest/services/Patrimonio_y_Cultura/MapServer/0",
+"Gobierno de Cantabria, Patrimonio y Cultura (licencia de uso no comercial, Decreto 87/2013)",
+"Cueva declarada Bien de Interés Cultural (Zona arqueológica) que no está en CanterMaps con un nombre reconocible. Posición de la capa oficial: 43.24326, -3.45151. Acceso y espeleología solo con autorización (Ley 11/1998, art. 77 ter). No se mete en el mapa por la regla de no añadir cuevas sin datos deportivos."
 ]
 ]
 }
