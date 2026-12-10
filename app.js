@@ -1631,8 +1631,21 @@ document.addEventListener('toggle', e => { const d = e.target; if (!d || d.tagNa
 ['sinComb', 'conComb'].forEach((id, i, a) => $(id).addEventListener('change', () => { if ($(id).checked) $(a[1 - i]).checked = false; }, true));   // v2.74: una u otra
 $('side').addEventListener('change', ev => { const el = ev.target; if (!el || el.tagName !== 'INPUT' && el.tagName !== 'SELECT') return;   // v2.19: qué filtros se tocan (una vez por visita)
   const k = el.id || ((el.className || 'f').split(' ')[0] + '-' + el.value); gcEv('filtro/' + k + (el.type === 'checkbox' ? (el.checked ? '-on' : '-off') : ''), 'Filtro', true); });
-map.on('moveend', () => { if (map.getZoom() < 7) return; const c = map.getCenter();   // v2.19: zona mirada en celdas de 5° (no la posición de nadie)
-  gcEv('zona/' + (Math.floor(c.lat / 5) * 5) + '_' + (Math.floor(c.lng / 5) * 5), 'Zona del mapa', true); });
+// v3.30 (Rafael 2026-12-10 08:19, punto 9b): ZONA DEL MAPA que se mira, más concreta: celdas de 0,25° (~25 km) en vez de 5°. Es el CENTRO
+// DE LA VISTA DEL MAPA, nunca la posición GPS de nadie. Solo si el mapa está acercado (zoom ≥ 9) y quieto 3 s, cada celda una vez por visita
+// y como mucho ZONA_MAX celdas por visita (para no llenar las estadísticas). Antes (v2.19): «zona/» en celdas de 5° con zoom ≥ 7.
+const ZONA_MAX = 6; let ZONA_T = null;
+map.on('movestart', () => clearTimeout(ZONA_T));
+map.on('moveend', () => { clearTimeout(ZONA_T); if (map.getZoom() < 9) return; ZONA_T = setTimeout(() => { try {
+  const c = map.getCenter(), q = v => (Math.floor(v * 4) / 4).toFixed(2).replace(/\.?0+$/, ''), r = 'zona2/' + q(c.lat) + '_' + q(c.lng);
+  let n = 0; try { n = +sessionStorage.getItem('gc_zonas') || 0; } catch (e) {}
+  if (n >= ZONA_MAX) return; try { if (sessionStorage.getItem('gc1_' + r)) return; sessionStorage.setItem('gc_zonas', String(n + 1)); } catch (e) {}
+  gcEv(r, 'Zona del mapa', true); } catch (e) {} }, 3000); });
+// v3.30 (punto 9a): QUÉ ACTIVIDADES TIENE ENCENDIDAS la gente: una vez por persona y día, un evento ligero «activa/<casilla>» por cada
+// actividad o capa encendida (t-b = Barrancos, act-s = Escalada, cap-a = Agua…). Sin datos personales; el panel hace el ranking.
+setTimeout(() => { try { if (!window.GC || !GC.activo || !GC.diario) return;
+  document.querySelectorAll('#side input.t:checked, #side input.act:checked, #side input.cap:checked, #side input.cy:checked').forEach(e => {
+    const k = (e.className.split(' ')[0]) + '-' + e.value; GC.diario('activa-' + k, () => GC.evento('activa/' + k, 'Actividad encendida')); }); } catch (e) {} }, 8000);
 document.addEventListener('click', ev => { const el = ev.target && ev.target.closest && ev.target.closest('#cafeA,#cafeB,#cafeH,#cafeDA'); if (el) gcEv('cafe/' + el.id, 'Café'); }, true);   // v2.19
 
 // ---------- ubicación ----------
@@ -1956,9 +1969,11 @@ function pintaBusca() {
   $('bx').hidden = !q;
   if (!q.trim() || fold(q).length < 2) { box.hidden = true; box.innerHTML = ''; return; }
   box.innerHTML = Bsel.res.length ? Bsel.res.map(filaBusca).join('') : '<div class="bnada"><small>Nada con ese nombre. Prueba con el pueblo, el río o la sierra.</small></div>';
+  clearTimeout(BUSCA_SIN_T); if (!Bsel.res.length && fold(q).length >= 3) BUSCA_SIN_T = setTimeout(() => { if (!Bsel.res.length) gcEv('buscar/sin-resultados', 'Búsqueda sin resultados', true); }, 2500);   // v3.30: solo que no hubo resultados, nunca el texto
   box.hidden = false; map.getContainer().classList.add('busca-on');
 }
 new MutationObserver(() => { if ($('bres').hidden) map.getContainer().classList.remove('busca-on'); }).observe(document.body, {subtree: true, attributes: true, attributeFilter: ['hidden']});
+var BUSCA_SIN_T = null;
 function eligeBusca(n) {
   const r = Bsel.res[n]; if (!r) return;
   try { if (window.GC) { if (r.k === 'l') GC.busca('lugar', r.l.m); else if (r.k === 'p') GC.busca(BNOM[P[r.i].t] || P[r.i].t, P[r.i].n); else if (r.k === 'y') GC.busca('capa', Y[r.j].n); else if (r.k === 'e') GC.busca('europa', r.r[0]); else if (r.k === 'ye') GC.busca('capa', r.r[0]); else GC.busca('agua-servicios', X[r.j].n); } } catch (e) {}   // E-102: lo elegido, no lo escrito
@@ -1999,7 +2014,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.29';
+const APP_V = 'v3.30';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);

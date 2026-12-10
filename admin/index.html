@@ -59,9 +59,13 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:12px;background:#0b141b
   <section id="t-res"><div class="kpis" id="kpis"></div><div class="tar"><h2>Visitas por día — últimos 30 días</h2><p class="mut">Visitas a páginas (sin eventos) de las rutas que entran en el top 100 de GoatCounter: es orientativo; las cifras de arriba salen del total y son las buenas.</p><div id="graf"></div></div><p id="resErr" class="mut"></p></section>
   <section id="t-pai" hidden><div class="tar"><h2>Países — últimos 30 días</h2><div id="paises"></div></div><div class="tar"><h2>Idiomas (navegador y elegido en el mapa) — últimos 30 días</h2><p class="mut">Desde la v3.29, una vez por persona y día.</p><div id="idiomas"></div></div>
     <div class="tar"><h2>Dispositivos — últimos 30 días</h2><div id="sistemas"></div></div><div class="tar"><h2>De dónde llegan — últimos 30 días</h2><div id="refs"></div></div></section>
-  <section id="t-mir" hidden><div class="tar"><h2>Tipos de ficha abiertos — últimos 30 días</h2><div id="tipos"></div></div><div class="tar"><h2>Zonas más miradas (celdas de 5°) — últimos 30 días</h2><div id="zonasMapa" class="mini" style="height:260px"></div><div id="zonas"></div></div>
-    <div class="tar"><h2>Filtros más usados — últimos 30 días</h2><div id="filtros"></div></div><div class="tar"><h2>Búsquedas — últimos 30 días</h2><div id="busquedas"></div></div></section>
-  <section id="t-int" hidden><div class="tar"><h2>Interacción — últimos 30 días</h2><div id="inter"></div></div></section>
+  <section id="t-mir" hidden><div class="tar"><h2>Qué actividad se mira más — fichas abiertas por tipo</h2><p class="mut">Últimos 30 días</p><div id="tipos"></div><p class="mut">Últimos 7 días</p><div id="tipos7"></div></div>
+    <div class="tar"><h2>Actividades y capas encendidas — últimos 30 días</h2><p class="mut">Una vez por persona y día por cada actividad encendida (desde la v3.30) más las veces que se encienden.</p><div id="activas"></div></div>
+    <div class="tar"><h2>Fichas más vistas — últimos 30 días</h2><div id="fichasTop"></div></div>
+    <div class="tar"><h2>Zonas del mapa más miradas — últimos 30 días</h2><p class="mut" id="zonasNota"></p><div id="zonasMapa" class="mini" style="height:300px"></div><div id="zonas"></div></div>
+    <div class="tar"><h2>Filtros más usados — últimos 30 días</h2><p class="mut">Una vez por visita y casilla.</p><div id="filtros"></div></div>
+    <div class="tar"><h2>Búsquedas — últimos 30 días</h2><p class="mut">Qué tipo de resultado se elige (nunca el texto escrito) y búsquedas sin resultados.</p><div id="buscaTipos"></div><p class="mut">Sitios elegidos</p><div id="busquedas"></div></div></section>
+  <section id="t-int" hidden><div class="kpis"><div class="kpi"><b id="instN">…</b><span>Instalaciones de la app (30 días)</span></div></div><div class="tar"><h2>Interacción — últimos 30 días</h2><div id="inter"></div></div></section>
   <section id="t-edi" hidden><div id="ediciones"></div></section>
   <section id="t-his" hidden><div class="tar"><h2>Cambios aprobados, rechazados y deshechos</h2><div id="historial"></div></div></section>
   <section id="t-buz" hidden><div id="buzon"></div></section>
@@ -69,6 +73,6 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:12px;background:#0b141b
 </main>
 </div>
 <script src="../vendor/leaflet.min.js"></script>
-<script src="panel.js?v=3.29"></script>
+<script src="panel.js?v=3.30"></script>
 </body>
 </html>

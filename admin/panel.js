@@ -170,7 +170,7 @@ async function paginas(desde) {   // visitas a páginas (sin eventos) desde esa 
 // versión, puntos— no espera a GoatCounter, y si un bloque falla los demás siguen). Las visitas salen del total (sin eventos).
 async function resumen() {
   const K = [['pend', 'Ediciones pendientes'], ['buz', 'Buzón sin revisar'], ['fal', 'Fallos nuevos'], ['hoy', 'Visitas hoy (UTC)'], ['d7', 'Visitas últimos 7 días'],
-    ['d30', 'Visitas últimos 30 días'], ['ini', 'Visitas totales (desde el inicio)'], ['ver', 'Versión publicada'], ['pts', 'Puntos del mapa']];
+    ['d30', 'Visitas últimos 30 días'], ['ini', 'Visitas totales (desde el inicio)'], ['sem', 'Visitas semana anterior (días 7 a 13 atrás)'], ['ver', 'Versión publicada'], ['pts', 'Puntos del mapa']];
   $('kpis').innerHTML = K.map(([id, t]) => `<div class="kpi"><b id="kpi-${id}">…</b><span>${esc(t)}</span></div>`).join('');
   $('resErr').textContent = ''; $('graf').innerHTML = '<p class="vacio">Cargando…</p>';
   const pon = (id, v) => { const el = $('kpi-' + id); if (el) el.textContent = typeof v === 'number' ? v.toLocaleString('es-ES') : String(v); };
@@ -190,6 +190,10 @@ async function resumen() {
     const dias = Object.keys(porDia).sort(); if (id === 'ini') return '?'; if (id === 'hoy') return (porDia[hoy] || 0) + ' *';
     return dias.slice(id === 'd7' ? -7 : -30).reduce((a, x) => a + porDia[x], 0) + ' *'; });
   T.push(...[['hoy', hoy], ['d7', diaUTC(6)], ['d30', null], ['ini', INICIO_WEB]].map(tot));
+  T.push(tarea('sem', async () => {   // v3.30: semana anterior (días −13 a −7) y cambio frente a los últimos 7 días
+    const d = await st('total', {desde: diaUTC(13), hasta: diaUTC(7)}); if (!d || typeof d.total !== 'number') return '?';
+    const ant = Math.max(0, d.total - (d.total_events || 0)); let ya = null; try { ya = await paginas(diaUTC(6)); } catch (e) {}
+    return ant.toLocaleString('es-ES') + (ya != null && ant ? ' (' + (ya >= ant ? '+' : '') + Math.round((ya - ant) / ant * 100) + ' % ahora)' : ''); }));
   T.push(hitsPag().then(hs => { const porDia = {};
     for (const h of hs) for (const s of h.stats || []) porDia[s.day] = (porDia[s.day] || 0) + (s.daily || 0);
     grafDias($('graf'), Object.keys(porDia).sort().map(d => [d, porDia[d]])); })
@@ -198,36 +202,121 @@ async function resumen() {
   await Promise.all(T);
   if (sinTot && !sinStats) $('resErr').textContent = '* Sin el total de GoatCounter: suma de la lista de las 100 rutas principales (puede quedarse corta).';
 }
-const evs = (hs, pre) => { const m = {}; for (const h of hs) if (h.event && h.path.indexOf(pre) === 0) { const k = h.path.slice(pre.length); m[k] = (m[k] || 0) + (h.count || sumaDias(h)); } return Object.entries(m).sort((a, b) => b[1] - a[1]); };
+const evs = (hs, pre) => { const m = {}; for (const h of hs) if (h.event && h.path.replace(/^\//, '').indexOf(pre) === 0) { const k = h.path.replace(/^\//, '').slice(pre.length); m[k] = (m[k] || 0) + (h.count || sumaDias(h)); } return Object.entries(m).sort((a, b) => b[1] - a[1]); };
 const lista = d => ((d && d.stats) || []).map(s => [s.name || s.id || '?', s.count || 0]);
+const pct = filas => { const t = filas.reduce((a, f) => a + f[1], 0) || 1; return filas.map(f => [f[0], f[1], Math.round(f[1] / t * 1000) / 10]); };
+function barrasPct(el, filas, max) {   // v3.30: con porcentaje
+  filas = pct(filas.filter(f => f[1] > 0)).slice(0, max || 15);
+  if (!filas.length) { el.innerHTML = '<p class="vacio">Sin datos todavía.</p>'; return; }
+  const m = Math.max(...filas.map(f => f[1]));
+  el.innerHTML = filas.map(f => `<div class="barra"><span>${esc(f[0])}</span><i style="width:${Math.max(1, f[1] / m * 100)}%"></i><em>${f[1].toLocaleString('es-ES')} · ${f[2].toLocaleString('es-ES')} %</em></div>`).join('');
+}
+// ---------- v3.30 (Rafael 2026-12-10 08:18, punto 8b): NOMBRES HUMANOS en vez de códigos internos ----------
+// Tabla fija con lo principal + etiquetas sacadas solas de ../index.html (la misma clave que manda la web: id de la casilla o
+// «clase-valor», con el texto de su etiqueta y su apartado). Si no hay traducción, se enseña el código tal cual.
+const NOMBRES = {
+  't-b': 'Barrancos', 't-f': 'Ferratas', 't-c': 'Cuevas', 't-p': 'Pernocta', 't-r': 'Refugios',
+  'act-s': 'Escalada', 'act-e': 'Esquí de travesía', 'act-r': 'Raquetas', 'act-a': 'Alpinismo', 'act-c': 'Crestas', 'act-h': 'Hielo y mixto',
+  'cap-a': 'Agua', 'cap-s': 'Vaciado furgo/AC', 'cap-h': 'Duchas', 'cy-r': 'Refugios libres (Refuges.info)', 'cy-z': 'Escalada (zonas)', 'cy-m': 'Montaña (Camptocamp)',
+  'lv-I': 'Barrancos compromiso I', 'lv-II': 'Barrancos compromiso II', 'lv-III': 'Barrancos compromiso III', 'lv-IV': 'Barrancos compromiso IV', 'lv-V': 'Barrancos compromiso V', 'lv-VI': 'Barrancos compromiso VI',
+  'pt-ac': 'Pernocta: áreas AC', 'pt-cam': 'Pernocta: campings', 'pt-nat': 'Pernocta: naturales', 'pg-g': 'Pernocta: gratis', 'pg-p': 'Pernocta: de pago', 'pg-?': 'Pernocta: precio sin dato',
+  're-l': 'Refugios libres', 're-g': 'Refugios guardados', 're-x': 'Refugios cerrados / privados', 're-?': 'Refugios sin dato',
+  'xk-f': 'Fuentes potables', 'xk-g': 'Grifos', 'xk-d': 'Llenado de depósito', 'xk-m': 'Manantiales potables', 'xk-x': 'Manantiales sin confirmar', 'xk-v': 'Vaciado (grises / WC químico)', 'xk-h': 'Duchas',
+  'xg-g': 'Servicios: gratis', 'xg-p': 'Servicios: de pago', 'xg-?': 'Servicios: precio sin dato',
+  incSin: 'Barrancos: incluir los que no tienen el dato', sinComb: 'Barrancos sin combinación de coches', conComb: 'Barrancos con combinación de coches', rSin: 'Barrancos: ocultar sin rápel máximo',
+  verP: 'Ver parkings', soloTopo: 'Cuevas: solo con topografía', soloDep: 'Cuevas: solo interés deportivo', sinInfo: 'Cuevas sin información', escSin: 'Escalada: zonas sin datos', duPlaya: 'Duchas de playa', ydup: 'Refugios libres: ocultar repetidos',
+  vmax: 'Barrancos: dificultad V máx.', amax: 'Barrancos: dificultad A máx.', ret: 'Barrancos: retorno máx.', apx: 'Barrancos: aproximación máx.', dsc: 'Barrancos: descenso máx.', rdesde: 'Barrancos: rápel desde', rhasta: 'Barrancos: rápel hasta',
+  'filtros/abrir': 'Abrir los filtros'
+};
+for (const k of ['K1', 'K2', 'K3', 'K4', 'K5', 'K6', '?']) NOMBRES['k-' + k] = 'Ferratas ' + (k === '?' ? 'sin K' : k);
+const TIPO_FICHA = {Barranco: 'Barrancos', Ferrata: 'Ferratas', 'Vía ferrata': 'Ferratas', Cueva: 'Cuevas', Pernocta: 'Pernocta', Refugio: 'Refugios', 'Refugio guardado': 'Refugios', 'Refugio libre / cabaña': 'Refugios libres',
+  Agua: 'Agua', Vaciado: 'Vaciado', Camping: 'Pernocta', 'Pueblo / lugar': 'Lugares'};
+let NOMBRES_WEB = null;
+async function nombresWeb() {   // etiquetas de las casillas de ../index.html
+  if (NOMBRES_WEB) return NOMBRES_WEB; NOMBRES_WEB = {};
+  try { const d = new DOMParser().parseFromString(await (await fetch('../index.html', {cache: 'no-store'})).text(), 'text/html');
+    d.querySelectorAll('#side input, #side select').forEach(e => {
+      const k = e.id || ((e.getAttribute('class') || 'f').split(' ')[0] + '-' + e.value); const l = e.closest('label');
+      let t = ''; if (l) { const c = l.cloneNode(true); c.querySelectorAll('small,input,select,button').forEach(x => x.remove()); t = c.textContent.replace(/\s+/g, ' ').trim(); }
+      if (!t) { const dv = e.closest('div'), b = dv && dv.querySelector('b'); t = b ? b.textContent.trim() : (e.getAttribute('aria-label') || ''); }
+      const fs = e.closest('fieldset'), lg = fs && fs.querySelector('legend'); if (t) NOMBRES_WEB[k] = (lg && lg.textContent.trim() && !t.includes(lg.textContent.trim()) ? lg.textContent.trim() + ': ' : '') + t; });
+  } catch (e) {} return NOMBRES_WEB;
+}
+function nomFiltro(k) {   // «t-b-off» → «Barrancos (apagada)»
+  const m = /^(.*?)(-on|-off)?$/.exec(k), base = m[1], suf = m[2] === '-on' ? ' (encendida/marcada)' : m[2] === '-off' ? ' (apagada/desmarcada)' : '';
+  const n = NOMBRES[base] || (NOMBRES_WEB && NOMBRES_WEB[base]); return n ? n + suf : k;
+}
+const nomCasilla = k => NOMBRES[k] || (NOMBRES_WEB && NOMBRES_WEB[k]) || k;
+// ---------- v3.30 (punto 9b): nombre de cada zona del mapa (la VISTA del mapa, no la posición de nadie) ----------
+let LUG = null, ADM = null;
+async function indicesGeo() { if (!LUG) { try { LUG = (await (await fetch('../lugares.json')).json()).rows || []; } catch (e) { LUG = []; } try { ADM = await (await fetch('../geo/lugares-admin.json')).json(); } catch (e) { ADM = null; } } }
+function nombreZona(la, lo) {   // centro de la celda → «cerca de Pueblo (provincia/región)» o las regiones de esa celda de 1°
+  let mejor = null, dm = 1e9; const cl = Math.cos(la * Math.PI / 180);
+  for (const r of LUG || []) { const dx = (r[1] - lo) * cl, dy = r[0] - la, d = dx * dx + dy * dy * 1 - (r[3] === 'c' ? 0.004 : r[3] === 't' ? 0.0015 : 0); if (d < dm) { dm = d; mejor = r; } }
+  const km = mejor ? Math.round(Math.sqrt(Math.max(0, ((mejor[1] - lo) * cl) ** 2 + (mejor[0] - la) ** 2)) * 111) : 1e9;
+  let reg = ''; try { const c = Math.floor(la) + '_' + Math.floor(lo); const rs = (ADM && ADM.regiones || []).filter(r => (r[3] || []).includes(c)).map(r => r[1]); reg = rs.length === 1 ? rs[0] : '';   /* con varias regiones en esa celda de 1° no se adivina */ } catch (e) {}
+  if (mejor && km <= 25) return 'cerca de ' + mejor[2] + (reg ? ' (' + reg + ')' : '');
+  return reg || (la.toFixed(2) + '°, ' + lo.toFixed(2) + '°');
+}
 async function paises() {
   let hs; try { hs = await hits(); } catch (e) { avisaStats('pai', e); for (const id of ['paises', 'idiomas', 'sistemas', 'refs']) $(id).innerHTML = '<p class="vacio">—</p>'; return; }
-  barras($('paises'), lista(await st('locations').catch(() => null)), 25);
+  barrasPct($('paises'), lista(await st('locations').catch(() => null)), 25);
   const idi = {};
   for (const [k, n] of evs(hs, 'idioma-nav/')) idi['navegador ' + k] = n;
   for (const [k, n] of evs(hs, 'idioma/')) idi['elegido ' + k] = n;
-  barras($('idiomas'), Object.entries(idi).sort((a, b) => b[1] - a[1]), 20);
-  barras($('sistemas'), lista(await st('systems').catch(() => null)), 10);
-  barras($('refs'), lista(await st('toprefs').catch(() => null)), 15);
+  barrasPct($('idiomas'), Object.entries(idi).sort((a, b) => b[1] - a[1]), 20);
+  barrasPct($('sistemas'), lista(await st('systems').catch(() => null)), 10);
+  barrasPct($('refs'), lista(await st('toprefs').catch(() => null)), 15);
 }
 let ZMAP = null;
+// v3.30 (puntos 8 y 9a): QUÉ ACTIVIDAD se mira más (fichas abiertas por tipo y actividades encendidas, con %), últimos 7 y 30 días;
+// fichas más vistas con su nombre; filtros con nombres humanos; búsquedas (antes nunca salía nada: el panel leía «buscado/» y la web
+// manda «busca/<tipo>/<sitio elegido>» desde la v1.52 —E-102—; además ahora cuenta «buscar/sin-resultados», sin el texto).
+function actividades(hs) {   // [[nombre, n]] uniendo fichas por tipo y actividades encendidas
+  const m = {}; const suma = (k, n) => { m[k] = (m[k] || 0) + n; };
+  for (const [k, n] of evs(hs, 'tipo/')) suma(TIPO_FICHA[k] || k, n);
+  return Object.entries(m).sort((a, b) => b[1] - a[1]);
+}
+const encendidas = hs => { const m = {}; for (const [k, n] of evs(hs, 'activa/')) { const nm = nomCasilla(k); m[nm] = (m[nm] || 0) + n; }
+  for (const [k, n] of evs(hs, 'filtro/')) { const r = /^((t|act|cap|cy)-[^-]+)-on$/.exec(k); if (r) { const nm = nomCasilla(r[1]); m[nm] = (m[nm] || 0) + n; } } return Object.entries(m).sort((a, b) => b[1] - a[1]); };
 async function miran() {
-  let hs; try { hs = await hits(); } catch (e) { avisaStats('mir', e); for (const id of ['tipos', 'filtros', 'busquedas', 'zonas']) $(id).innerHTML = '<p class="vacio">—</p>'; $('zonasMapa').hidden = true; return; }
-  $('zonasMapa').hidden = false;
-  barras($('tipos'), evs(hs, 'tipo/'), 15); barras($('filtros'), evs(hs, 'filtro/'), 20); barras($('busquedas'), evs(hs, 'buscado/'), 25);
-  const z = evs(hs, 'zona/'); barras($('zonas'), z.map(([k, n]) => [k.replace('_', '°N ') + '°E', n]), 12);
+  let hs; try { hs = await hits(); } catch (e) { avisaStats('mir', e); for (const id of ['tipos', 'tipos7', 'activas', 'fichasTop', 'filtros', 'busquedas', 'buscaTipos', 'zonas']) if ($(id)) $(id).innerHTML = '<p class="vacio">—</p>'; $('zonasMapa').hidden = true; return; }
+  await nombresWeb(); $('zonasMapa').hidden = false;
+  barrasPct($('tipos'), actividades(hs), 15);
+  st('hits', {desde: diaUTC(6)}).then(d => barrasPct($('tipos7'), actividades((d && d.hits) || []), 15)).catch(e => { $('tipos7').innerHTML = `<p class="err">${esc(e.message || e)}</p>`; });
+  barrasPct($('activas'), encendidas(hs), 20);
+  const fi = hs.filter(h => h.event && /^\/?ficha\//.test(h.path)).map(h => [(h.title || h.path.replace(/^\/?ficha\//, '')) + (h.title ? ' · ' + h.path.replace(/^\/?ficha\//, '') : ''), h.count || sumaDias(h)]).sort((a, b) => b[1] - a[1]);
+  barras($('fichasTop'), fi, 25);
+  barras($('filtros'), evs(hs, 'filtro/').map(([k, n]) => [nomFiltro(k), n]), 25);
+  const bt = {}; let bTot = 0; for (const [k, n] of evs(hs, 'busca/')) { const t = k.split('/')[0]; bt[t] = (bt[t] || 0) + n; bTot += n; }
+  for (const [k, n] of evs(hs, 'buscar/')) if (k === 'sin-resultados') bt['(sin resultados)'] = (bt['(sin resultados)'] || 0) + n;
+  barrasPct($('buscaTipos'), Object.entries(bt).sort((a, b) => b[1] - a[1]), 12);
+  barras($('busquedas'), evs(hs, 'busca/').map(([k, n]) => [k.split('/').slice(1).join(' / ') + ' (' + k.split('/')[0] + ')', n]), 25);
+  // zonas: celdas de 0,25° (v3.30) y, si no hay, las antiguas de 5°
+  await indicesGeo();
+  const z2 = evs(hs, 'zona2/').map(([k, n]) => { const [la, lo] = k.split('_').map(Number); return {la, lo, n, t: 0.25}; }).filter(z => isFinite(z.la) && isFinite(z.lo));
+  const z5 = evs(hs, 'zona/').map(([k, n]) => { const [la, lo] = k.split('_').map(Number); return {la, lo, n, t: 5}; }).filter(z => isFinite(z.la) && isFinite(z.lo));
+  const Z = z2.length ? z2 : z5;
+  $('zonasNota').textContent = z2.length ? 'Celdas de 0,25° (~25 km) del centro de la vista del mapa (no es la posición de nadie).' : 'Aún sin celdas finas (llegan desde la v3.30): se ven las antiguas de 5°.';
+  barras($('zonas'), Z.map(z => [z.t < 1 ? nombreZona(z.la + z.t / 2, z.lo + z.t / 2) : z.la + '°N ' + z.lo + '°E (5°)', z.n]), 20);
   if (ZMAP) { try { ZMAP.remove(); } catch (e) {} ZMAP = null; }   // v3.29: al repintar con los datos nuevos
-  ZMAP = L.map('zonasMapa', {attributionControl: true}).setView([40, -3], 3);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 8, referrerPolicy: 'strict-origin', attribution: '© OpenStreetMap'}).addTo(ZMAP);
-  const m = Math.max(1, ...z.map(x => x[1]));
-  for (const [k, n] of z) { const [la, lo] = k.split('_').map(Number); if (isFinite(la) && isFinite(lo)) L.rectangle([[la, lo], [la + 5, lo + 5]], {color: '#e65100', weight: 1, fillOpacity: 0.15 + 0.6 * n / m}).bindTooltip(n + ' vistas').addTo(ZMAP); }
+  ZMAP = L.map('zonasMapa', {attributionControl: true}).setView([40, -3], 5);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 12, referrerPolicy: 'strict-origin', attribution: '© OpenStreetMap'}).addTo(ZMAP);
+  const m = Math.max(1, ...Z.map(x => x.n)), bb = [];
+  for (const z of Z) { L.rectangle([[z.la, z.lo], [z.la + z.t, z.lo + z.t]], {color: '#e65100', weight: 1, fillOpacity: 0.15 + 0.6 * z.n / m}).bindTooltip((z.t < 1 ? nombreZona(z.la + z.t / 2, z.lo + z.t / 2) + ': ' : '') + z.n + ' vistas').addTo(ZMAP); bb.push([z.la, z.lo], [z.la + z.t, z.lo + z.t]); }
+  if (bb.length) ZMAP.fitBounds(bb, {padding: [20, 20], maxZoom: 9});
 }
 async function interaccion() {
   let hs; try { hs = await hits(); } catch (e) { avisaStats('int', e); $('inter').innerHTML = '<p class="vacio">—</p>'; return; }
+  const G = {cafe: '☕ Café', guardar: '📲 Guardar / instalar', propuesta: '📤 Propuesta', fuiste: '❓ ¿Fuiste?', compartir: '🔗 Compartir', edicion: '✏️ Edición enviada', nota: '⭐ Nota', fallo: '🐞 Aviso de fallo'};
+  const SUB = {'abre-android': 'abre la hoja (Android)', 'abre-iphone': 'abre la hoja (iPhone)', 'abre-ios': 'pantalla de instalar (iPhone)', 'abre-ios-ipad': 'pantalla de instalar (iPad)', 'abre-ios-otro': 'pantalla de instalar (otro navegador iOS)',
+    'abre-ios-app': 'pantalla de instalar (dentro de otra app)', 'pulsa-instalar': 'pulsa «Instalar»', acepta: 'acepta instalar', rechaza: 'rechaza instalar', instalado: 'app instalada', 'boton-instalar': 'botón «Instalar» de arriba',
+    'ya-lo-tengo': '«Ya lo tengo»', copia: 'copia el enlace', manda: 'se lo manda', 'franja-ahora-no': 'franja «Ahora no»', mapa: 'el mapa', ficha: 'una ficha', abre: 'abre el formulario'};
   const f = [];
-  const grupo = (pre, nom) => { for (const [k, n] of evs(hs, pre)) f.push([nom + ' · ' + k, n]); };
-  grupo('cafe/', '☕ Café'); grupo('guardar/', '📲 Guardar / instalar'); grupo('propuesta/', '📤 Propuesta'); grupo('fuiste/', '❓ ¿Fuiste?'); grupo('compartir/', '🔗 Compartir');
-  barras($('inter'), f.sort((a, b) => b[1] - a[1]), 40);
+  for (const g of Object.keys(G)) for (const [k, n] of evs(hs, g + '/')) f.push([G[g] + ' · ' + (SUB[k] || k.replace(/^gps-/, 'GPS con ')), n]);
+  barras($('inter'), f.sort((a, b) => b[1] - a[1]), 50);
+  const inst = evs(hs, 'guardar/').filter(([k]) => k === 'instalado' || k === 'acepta').reduce((a, x) => a + x[1], 0);
+  $('instN').textContent = inst.toLocaleString('es-ES');
 }
 
 // ---------- ediciones ----------
