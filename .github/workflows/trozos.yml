@@ -1,13 +1,16 @@
+# v3.39 (2026-12-10, Rafael 12:44): ANTES de partir, herramientas/recoloca.py mueve las cuevas ocultas por defecto (nd/sinInfo) que los
+# agentes añadan a datos.json a datos-extra/<PREF>.json (y sustituye las que ya estén allí si llega una fila con el mismo id), con
+# geo/T.json alineado. Así datos.json no crece sin límite. Ver herramientas/tabla.py y LEEME-DATOS.md.
 # Trozos de datos (CanterMaps, rama partir-datos 2026-12-10): regenera trozos/ desde datos.json con herramientas/partir_datos.py
-# para que la web arranque con una base pequeña y baje el detalle después. datos.json sigue siendo la ÚNICA fuente: los agentes
-# no tienen que hacer nada; este workflow lo hace en cada push que toque datos.json.
+# para que la web arranque con una base pequeña y baje el detalle después. La fuente es datos.json + datos-extra/: los agentes
+# siguen añadiendo en datos.json y no tienen que hacer nada más; este workflow lo hace en cada push que toque la tabla.
 # Los pushes hechos por otros workflows con GITHUB_TOKEN (verificador, Espeleoíndex) NO disparan «push»: por eso también
 # workflow_run al acabar esos dos y una pasada cada 6 h de seguridad. Si trozos/ ya está al día, no hace commit.
 name: Trozos de datos
 on:
   push:
     branches: [main]
-    paths: ['datos.json', 'herramientas/partir_datos.py', '.github/workflows/trozos.yml']
+    paths: ['datos.json', 'datos-extra/**', 'geo/T.json', 'geo/lugares-admin.json', 'herramientas/partir_datos.py', 'herramientas/recoloca.py', 'herramientas/tabla.py', '.github/workflows/trozos.yml']
   workflow_run:
     workflows: ['Verificador de fuentes', 'Espeleoíndex (coordenadas aproximadas)']
     types: [completed]
@@ -29,10 +32,11 @@ jobs:
           git config user.name "trozos-cantermaps"; git config user.email "verificador@cantermaps.com"
           for i in 1 2 3 4 5; do
             git fetch -q origin "$RAMA" && git reset -q --hard "origin/$RAMA"   # siempre sobre lo último
+            python3 herramientas/recoloca.py
             python3 herramientas/partir_datos.py
-            git add -A trozos
+            git add -A trozos datos.json datos-extra geo/T.json
             if git diff --cached --quiet; then echo "trozos/ ya estaba al día"; exit 0; fi
-            git commit -qm "Trozos de datos regenerados desde datos.json ($(date -u +%F' '%H:%M) UTC, workflow)"
+            git commit -qm "Trozos de datos regenerados (y cuevas ocultas recolocadas en datos-extra/) ($(date -u +%F' '%H:%M) UTC, workflow)"
             if git push -q origin "HEAD:$RAMA"; then echo "subido"; exit 0; fi
             echo "push rechazado (otro agente subió a la vez): reintento $i"; sleep $((10 * i))
           done

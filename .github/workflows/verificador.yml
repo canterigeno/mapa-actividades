@@ -57,7 +57,7 @@ jobs:
         run: |
           python3 verificador/enlaces.py est/informe/incidencias.csv enlaces-fuente.json
           python3 verificador/aplica_enlaces.py   # v3.19: arreglo en los DATOS, no solo en la lista
-          git add -A enlaces-fuente.json datos.json capas.json escalada.json invierno.json eu escalada-eu; git commit -qm "Enlaces arreglados en los datos $(date -u +%F) (verificador)" || exit 0
+          git add -A enlaces-fuente.json datos.json datos-extra capas.json escalada.json invierno.json eu escalada-eu; git commit -qm "Enlaces arreglados en los datos $(date -u +%F) (verificador)" || exit 0
           git pull -q --rebase origin main && git push -q origin HEAD:main
       - name: Espeleoíndex — sincroniza las cavidades de Cataluña con cavitats.json (permiso de Espeleoíndex, 2026-12-10)
         if: always()

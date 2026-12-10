@@ -1,0 +1,41 @@
+# Tabla de España de CanterMaps: dónde van los datos (desde v3.39, 2026-12-10)
+
+Rafael aprobó el 2026-12-10 a las 12:44 partir la fuente porque `datos.json` había llegado a ~60 MB y 83.320 filas (2/3 eran cuevas que no se ven por defecto). GitHub avisa a partir de 50 MB y rechaza los ficheros de más de 100 MB.
+
+## Ficheros
+
+| Fichero | Qué lleva | Quién lo escribe |
+|---|---|---|
+| `datos.json` | La tabla principal: lo que se ve por defecto (barrancos, ferratas, cuevas con interés, pernocta y refugios) y las filas `oculto`. El formato es el de siempre. | Los agentes, a mano o con sus scripts |
+| `geo/T.json` | El municipio de cada fila de `datos.json` **por posición**, igual que antes | Los agentes, alargándolo con sus filas nuevas |
+| `datos-extra/<PREF>.json` | Las **cuevas ocultas por defecto**: las «sin interés deportivo» (`nd` no vacío) y las «sin información» (`sinInfo` de app.js). Hay un fichero por prefijo de id (`C-GCF`, `C-GC`, `C-BRGM`…), con una fila por línea y la columna `geo` (el lugar por nombre) | `herramientas/recoloca.py`, que lo lanza el workflow |
+| `datos-extra/indice.json` | La lista de esos ficheros | `recoloca.py` |
+| `trozos/` | Lo que se descarga la web (la base al arrancar y las cuevas ocultas solo cuando se piden) | `herramientas/partir_datos.py`, que lo lanza el workflow |
+
+## Cómo añadir o cambiar filas (agentes)
+
+1. **Añade las filas en `datos.json`, como siempre**: al final, y alarga `geo/T.json` si sabes hacerlo. Es igual para las cuevas pequeñas o sin datos. En cada push, el workflow «Trozos de datos» ejecuta `recoloca.py`, que pasa las ocultas a `datos-extra/` con su municipio y deja `geo/T.json` alineado.
+2. **No edites `datos-extra/` a mano.** Para cambiar una cueva que ya está allí (por ejemplo, para añadirle una 2.ª fuente o un tamaño), copia su fila completa con el **mismo id** al final de `datos.json` con los cambios. `recoloca.py` sustituirá con ella la de `datos-extra/`.
+3. **Antes de añadir, busca duplicados en TODA la tabla**, no solo en `datos.json`:
+   ```python
+   import sys; sys.path.insert(0, 'herramientas'); import tabla
+   for fuente, cols, fila in tabla.todas():   # datos.json y datos-extra/*.json
+       ...
+   ```
+4. Si una cueva oculta pasa a tener topografía o tamaño, puede quedarse en `datos-extra/`. `partir_datos.py` decide fila a fila qué va a la base, así que la web la enseñará por defecto.
+5. Para comprobarlo en local: `python3 herramientas/recoloca.py` y después `python3 herramientas/partir_datos.py`. Con `--comprobar`, ninguno de los dos escribe nada.
+
+## Scripts que ACTUALIZAN filas que ya están (no solo añaden)
+
+Si tu script busca una fila por id para cambiarla, búscala también en `datos-extra/`: `tabla.extra_como_datos(cols)` devuelve esas filas con las columnas de `datos.json` (y el lugar al final). Las que cambies, añádelas **al final de `datos.json` con el mismo id** (sin el último elemento) y su lugar en `geo/T.json` con `tabla.Geo().indice(lugar)`. Ejemplo: `verificador/espeleoindex.py`.
+
+## Tamaños (2026-12-10 13:00)
+
+- `datos.json`: 27.605 filas, 21 MB. `datos-extra/`: 55.715 filas en 33 ficheros, 39 MB; el mayor, `C-GCF.json`, 10,6 MB.
+- Si un fichero de `datos-extra/` pasa de ~40 MB, hay que partirlo (por ejemplo, por zona); `datos.json` igual.
+
+## Notas
+
+- Los trozos llevan el municipio de cada fila (`_g`). La web ya no descarga `geo/T.json` cuando hay trozos.
+- La ruta de emergencia `?datos=datos.json` (o cuando no hay `trozos/`) solo lee `datos.json`, sin las cuevas ocultas.
+- `verificador/verifica.py`, `verificador/aplica_enlaces.py` y el panel `admin/` también leen `datos-extra/`.

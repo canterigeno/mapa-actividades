@@ -117,6 +117,12 @@ def main():
     nuestras = {}; ultimo = -1
     for j, r in enumerate(rows):
         if str(r[I['id']]).startswith('C-EI-'): nuestras[int(r[I['id']][5:])] = r; ultimo = j
+    # v3.39: las cuevas ocultas por defecto están en datos-extra/ (herramientas/tabla.py): también se actualizan; las que cambien
+    # se añaden al final de datos.json con el MISMO id y herramientas/recoloca.py (workflow «Trozos de datos») las devuelve allí.
+    sys.path.insert(0, os.path.join(RAIZ, 'herramientas')); import tabla as TB
+    EXTRA = [(f, firma) for f, firma in TB.extra_como_datos(C) if str(f[I['id']]).startswith(('C-EI-', 'C-OSM', 'C-WD'))]
+    for f, _ in EXTRA:
+        if str(f[I['id']]).startswith('C-EI-') and int(f[I['id']][5:]) not in nuestras: nuestras[int(f[I['id']][5:])] = f
     # provincia de las nuevas: la de su municipio (o comarca) en las que ya están
     pm, pc = {}, {}
     for n, r in nuestras.items():
@@ -163,7 +169,7 @@ def main():
     hoy = datetime.date.today().isoformat()
     for r in nuevas:
         la, lo = r[I['lat']], r[I['lon']]
-        for o in rows:
+        for o in rows + [f for f, _ in EXTRA]:
             if o[I['t']] != 'c' or str(o[I['id']]).startswith('C-EI-') or o[I['oculto']] or o[I['lat']] in (None, ''): continue
             if not str(o[I['id']]).startswith(('C-OSM', 'C-WD')): continue
             if abs(o[I['lat']] - la) > 0.003 or abs(o[I['lon']] - lo) > 0.004: continue
@@ -188,6 +194,11 @@ def main():
     # Las nuevas van AL FINAL: geo/T.json (municipio de cada punto para el filtro de lugar) va por posición de fila.
     rows.extend(nuevas)
     amplia_T(rows, I, len(rows) - len(nuevas))
+    vuelven = [f for f, firma in EXTRA if TB.js(f) != firma]   # filas de datos-extra/ cambiadas: al final, con su lugar en geo/T.json
+    if vuelven:
+        G = TB.Geo(); rt = os.path.join(RAIZ, 'geo', 'T.json'); T = json.load(open(rt, encoding='utf-8')) if os.path.exists(rt) else None
+        if T is not None and len(T['i']) == len(rows): T['i'] += [G.indice(f[-1]) for f in vuelven]; open(rt, 'w', encoding='utf-8').write(TB.js(T))
+        rows.extend(f[:-1] for f in vuelven); print(f'  {len(vuelven)} filas de datos-extra/ actualizadas (van al final de datos.json; recoloca.py las devuelve)')
     m = re.match(r'tabla v(\d+)', d['version']); nv = int(m.group(1)) + 1 if m else 0
     from zoneinfo import ZoneInfo
     hora = datetime.datetime.now(ZoneInfo('Europe/Madrid')).strftime('%Y-%m-%d %H:%M')

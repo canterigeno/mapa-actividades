@@ -1,50 +1,46 @@
 #!/usr/bin/env python3
-"""Parte datos.json en trozos para que la web arranque rápido en el móvil (CanterMaps, rama partir-datos, 2026-12-10).
+"""Parte la tabla de España en trozos para que la web arranque rápido en el móvil (CanterMaps; partir-datos 2026-12-10, v3.39).
 
-datos.json SIGUE SIENDO LA ÚNICA FUENTE: los agentes lo editan como siempre y este script (o el workflow
-.github/workflows/trozos.yml en cada push a main) regenera la carpeta trozos/. No se edita nada a mano en trozos/.
+FUENTES (las edita la gente/los agentes; ver herramientas/tabla.py): datos.json (tabla principal) y datos-extra/<PREF>.json (cuevas
+ocultas por defecto, recolocadas por herramientas/recoloca.py). Este script (o el workflow .github/workflows/trozos.yml en cada push)
+regenera la carpeta trozos/. No se edita nada a mano en trozos/.
 
-  trozos/indice.json       pequeño, sin hash: versión, licencias, nombre de la base y de cada trozo de detalle.
-  trozos/base-<hash>.json  lo necesario para PINTAR, FILTRAR y BUSCAR (sin las filas ocultas), por columnas:
-                           {"n", "gi": saltos de posición, "c": {columna: [valores]}}. Se baja al arrancar.
-  trozos/dNN-<hash>.json   el detalle de las fichas (descripción, enlaces, fuentes, topografías…) por tramos de
-                           posición (gi): se baja en segundo plano, o antes si se abre la ficha de un punto de ese tramo.
-  trozos/xNN-<hash>.json   (v3.36) las cuevas OCULTAS POR DEFECTO —«sin interés deportivo» (nd) o «sin información» (sinInfo)—,
-                           con el mismo formato que la base, por tramos de posición: NO se bajan al arrancar, solo al desmarcar
-                           «Solo interés deportivo», marcar «Cuevas sin información», abrir un enlace a una de ellas o buscar con
-                           esas casillas así. indice.json lleva sus recuentos (nx) para la cabecera sin bajarlas.
-  trozos/xdNN-<hash>.json  el detalle de esas cuevas ocultas (solo se baja después de cargar las xNN).
+  trozos/indice.json            pequeño, sin hash: versión, licencias, recuentos y la lista de trozos.
+  trozos/base-<hash>.json       lo necesario para PINTAR, FILTRAR y BUSCAR lo que se ve por defecto, por columnas:
+                                {"n", "gi": saltos de posición, "c": {columna: [valores]}}. Se baja al arrancar.
+  trozos/dNN-<hash>.json        detalle de las fichas (descripción, enlaces, fuentes, topografías…) de lo de la base, por tramos de
+                                posición: se baja en segundo plano, o antes si se abre la ficha de un punto de ese tramo.
+  trozos/x-<F>-<k>-<hash>.json  (v3.36) cuevas OCULTAS POR DEFECTO —«sin interés deportivo» (nd) o «sin información» (sinInfo)—, mismo
+                                formato que la base, por fichero fuente F y tramo k: NO se bajan al arrancar (solo al desmarcar «Solo
+                                interés deportivo», marcar «Cuevas sin información», buscar con ellas a la vista o abrir un enlace a una).
+  trozos/xd-<F>-<k>-<hash>.json su detalle (después de las x). indice.json lleva sus recuentos (nx) para la cabecera sin bajarlas.
 
-Cada fila lleva en la 1.ª columna su posición gi en datos.json: geo/T.json (municipio de cada fila POR POSICIÓN)
-sigue valiendo tal cual. Los nombres llevan hash del contenido: si un tramo no cambia, el móvil no lo vuelve a bajar.
-Columnas nuevas de datos.json que este script no conozca van al detalle (y se avisa), así nada se pierde.
+gi (posición) de cada fila: en datos.json, su posición (0, 1, 2…); en el fichero extra número e (orden alfabético), 1.000.000·(e+1) + su
+posición. Los trozos x/xd guardan la posición DENTRO de su fichero y el índice da el desplazamiento (g0): si otro fichero crece, sus
+hashes no cambian. Columna _g: el municipio/región de cada fila (índice de geo/lugares-admin.json, como geo/T.json): de geo/T.json por
+posición en datos.json y de la columna «geo» (por nombre) en datos-extra/. Así la web ya no necesita bajar geo/T.json.
+Los nombres llevan hash del contenido: si un trozo no cambia, el móvil no lo vuelve a bajar.
+Columnas nuevas que este script no conozca van al detalle (y se avisa), así nada se pierde.
 
 Uso: python3 herramientas/partir_datos.py [--comprobar]   (--comprobar: no escribe; falla si trozos/ no está al día)
 """
 import hashlib, json, os, re, sys, glob
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import tabla as TB
 
-RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATOS, SALIDA, APP = os.path.join(RAIZ, 'datos.json'), os.path.join(RAIZ, 'trozos'), os.path.join(RAIZ, 'app.js')
-FILAS_TROZO = 2000
-EXTRA_TROZO = 20000    # v3.36: tramo de posiciones de cada xNN (cuevas ocultas por defecto)
-XDET_TROZO = 10000     # y de cada xdNN (su detalle)
+RAIZ = TB.RAIZ
+SALIDA = os.path.join(RAIZ, 'trozos')
+FILAS_TROZO = 2000     # tramo de posiciones de cada dNN (detalle de la base, datos.json)
+EXTRA_TROZO = 10000    # filas de cada x-<F>-<k> (también las ocultas que sigan en datos.json: x-datos-<k>)
+XDET_TROZO = 4000      # filas de cada xd-<F>-<k>
+G0 = 1000000           # desplazamiento de gi por fichero extra
 # Lo que la web necesita al arrancar (marcadores, iconos, filtros, buscador, contadores). desc solo en pernocta: calidad() la usa para el color.
 BASE = ['id', 't', 'nombre', 'zona', 'lat', 'lon', 'plat', 'plon', 'lv', 'V', 'A', 'C', 'K', 'ta', 'td', 'tr', 'comb', 'pt', 'pg',
         'prov', 'ccaa', 'ps_lat', 'ps_lon', 'pi_lat', 'pi_lon', 'rm', 'nd', 'restr', 'pnota']
 DETALLE = ['desc', 'url', 'caudal', 'fuente', 'pfu', 'ps_fu', 'pi_fu', 'topo', 'acceso', 'epoca']
-NO_WEB = ['oculto', 'color', 'fija', 'posm']   # la web no los usa (oculto: esas filas ni se publican en los trozos)
+NO_WEB = ['oculto', 'color', 'fija', 'posm', 'geo']   # la web no los usa (oculto: esas filas ni se publican; geo → _g)
 PERNOCTA = ('p', 'pernocta')
-
-
-def si_re():
-    """La MISMA expresión que app.js (const SI_RE = /…/i) para «sin información»: se lee de app.js para no desincronizarse."""
-    m = re.search(r'const SI_RE = /(.+?)/([a-z]*);', open(APP, encoding='utf-8').read())
-    if not m: sys.exit('No encuentro «const SI_RE = /…/» en app.js')
-    return re.compile(m.group(1), re.I if 'i' in m.group(2) else 0)
-
-
-def js(o):
-    return json.dumps(o, ensure_ascii=False, separators=(',', ':'))
+js = TB.js
 
 
 def h(texto):
@@ -52,70 +48,83 @@ def h(texto):
 
 
 def genera():
-    crudo = open(DATOS, 'rb').read()
+    crudo = open(TB.DATOS, 'rb').read()
     d = json.loads(crudo)
-    cols, rows = d['cols'], d['rows']
-    I = {k: i for i, k in enumerate(cols)}
-    for k in ('id', 't', 'lat', 'lon'):
-        if k not in I: sys.exit(f'datos.json sin la columna {k}')
-    nuevas = [k for k in cols if k not in BASE + DETALLE + NO_WEB]
-    if nuevas: print('⚠ columnas nuevas en datos.json (van al detalle; si la web las necesita al arrancar, añádelas a BASE):', nuevas)
-    base_c = [k for k in BASE if k in I]
-    det_c = [k for k in DETALLE if k in I] + nuevas
-    SI = si_re()
-    g = lambda r, k: r[I[k]] if k in I else None
-    base_rows, det_rows, extra_rows, xdet_rows = [], {}, {}, {}
-    nx = {'si': 0, 'nd': 0}
-    for gi, r in enumerate(rows):
-        if k_oc := g(r, 'oculto'):
-            continue
-        t = g(r, 't')
-        fila = [gi] + [r[I[k]] for k in base_c]
-        topo = str(g(r, 'topo') or '')
-        # sinInfo() de app.js: cueva sin topo y sin desarrollo/profundidad… en descripción, acceso, restricciones ni nombre
-        tt = {'cueva': 'c'}.get(t, t)
-        si = 1 if tt == 'c' and not topo.strip() and not SI.search(' '.join(str(g(r, k) or '') for k in ('desc', 'acceso', 'restr', 'nombre'))) else 0
-        nt = sum(1 for x in topo.split(' ‖ ') if len(x.split('|')) >= 3 and re.match(r'https?:', x.split('|')[2]))   # = enl(topo).length
-        fila += [r[I['desc']] if t in PERNOCTA and 'desc' in I else None, si, nt]
-        # v3.36: oculta por defecto en la web (app.js aplicar(): p.si sin «Cuevas sin información», o p.nd con «Solo interés deportivo»)
-        oculta = tt == 'c' and (si or str(g(r, 'nd') or ''))
-        if oculta:
-            extra_rows.setdefault(gi // EXTRA_TROZO, []).append(fila)
-            if si: nx['si'] += 1
-            else: nx['nd'] += 1   # = NND de app.js (nd y no sinInfo)
-        else: base_rows.append(fila)
-        dr = [gi] + [r[I[k]] for k in det_c]
-        while len(dr) > 1 and dr[-1] in (None, ''): dr.pop()
-        if len(dr) > 1:
-            if oculta: xdet_rows.setdefault(gi // XDET_TROZO, []).append(dr)
-            else: det_rows.setdefault(gi // FILAS_TROZO, []).append(dr)
-    T = os.path.join(RAIZ, 'geo', 'T.json')
-    nT = len(json.load(open(T, encoding='utf-8'))['i']) if os.path.exists(T) else None
-    if nT is not None and nT != len(rows):
-        print(f'⚠ geo/T.json tiene {nT} filas y datos.json {len(rows)}: el municipio de las filas que falten no saldrá hasta regenerarlo')
+    fuentes = [('datos', 0, d['cols'], d['rows'])]   # (nombre, g0, cols, filas)
+    sha = hashlib.sha1(crudo)
+    for e, (ruta, n) in enumerate(TB.extras()):
+        b = open(ruta, 'rb').read(); sha.update(b); x = json.loads(b)
+        fuentes.append((n, G0 * (e + 1), x['cols'], x['rows']))
+    todas_c = []
+    for _, _, cols, _ in fuentes:
+        for k in ('id', 't', 'lat', 'lon'):
+            if k not in cols: sys.exit(f'una fuente sin la columna {k}')
+        todas_c += [k for k in cols if k not in todas_c]
+    nuevas = [k for k in todas_c if k not in BASE + DETALLE + NO_WEB]
+    if nuevas: print('⚠ columnas nuevas en la tabla (van al detalle; si la web las necesita al arrancar, añádelas a BASE):', nuevas)
+    base_c = [k for k in BASE if k in todas_c]
+    det_c = [k for k in DETALLE if k in todas_c] + nuevas
+    SI = TB.si_re(); G = TB.Geo()
+    Ti = json.load(open(TB.T_JSON, encoding='utf-8'))['i'] if os.path.exists(TB.T_JSON) else []
+    if len(Ti) != len(d['rows']):
+        print(f'⚠ geo/T.json tiene {len(Ti)} filas y datos.json {len(d["rows"])}: el municipio de las filas que falten no saldrá hasta regenerarlo')
+    base_rows = []                 # filas con gi absoluto (de todas las fuentes)
+    det, extra, xdet = {}, {}, {}  # (fuente, k) → filas con posición relativa a su fuente
+    nx = {'si': 0, 'nd': 0}; n_total = 0
+    for nombre, g0, cols, rows in fuentes:
+        I = {k: i for i, k in enumerate(cols)}
+        for pos, r in enumerate(rows):
+            n_total += 1
+            g = lambda k: r[I[k]] if k in I else None
+            if g('oculto'): continue
+            t = g('t')
+            topo = str(g('topo') or '')
+            si = 1 if TB.sin_info(g, SI) else 0
+            nt = sum(1 for x in topo.split(' ‖ ') if len(x.split('|')) >= 3 and re.match(r'https?:', x.split('|')[2]))   # = enl(topo).length
+            geo = (Ti[pos] if pos < len(Ti) else None) if nombre == 'datos' else G.indice(g('geo'))
+            vals = [g(k) for k in base_c] + [g('desc') if t in PERNOCTA else None, si, nt, geo]
+            dr = [pos] + [g(k) for k in det_c]
+            while len(dr) > 1 and dr[-1] in (None, ''): dr.pop()
+            if TB.oculta_web(g, SI):   # = app.js aplicar(): p.si sin «Cuevas sin información», o p.nd con «Solo interés deportivo»
+                if si: nx['si'] += 1
+                else: nx['nd'] += 1     # = NND de app.js (nd y no sinInfo)
+                extra.setdefault((nombre, None), []).append([pos] + vals)
+                if len(dr) > 1: xdet.setdefault((nombre, None), []).append(dr)
+            else:
+                base_rows.append([g0 + pos] + vals)
+                if len(dr) > 1: det.setdefault((nombre, pos // FILAS_TROZO if nombre == 'datos' else None), []).append(dr)
+    g0de = {n: g0 for n, g0, _, _ in fuentes}
     archivos = {}
-    # Base POR COLUMNAS (comprime ~20 % mejor que por filas) y gi como saltos desde la fila anterior (casi todo 1).
-    bcols = base_c + ['desc', '_si', '_nt']
-    def por_columnas(filas):   # gi en saltos desde la anterior; la 1.ª, desde -1 (posición absoluta + 1)
+    bcols = base_c + ['desc', '_si', '_nt', '_g']
+    def por_columnas(filas):   # gi en saltos desde la anterior; la 1.ª, desde -1
         gis = [f[0] for f in filas]
         return js({'n': len(filas), 'gi': [b - a for a, b in zip([-1] + gis, gis)],
                    'c': {k: [f[i + 1] for f in filas] for i, k in enumerate(bcols)}})
     base_txt = por_columnas(base_rows)
     nb = f'base-{h(base_txt)}.json'; archivos[nb] = base_txt
-    def tramos(filas_por_k, prefijo, paso, hace):
+    det_txt = lambda rs: js({'cols': ['gi'] + det_c, 'rows': rs})
+    def trozos(grupos, pref_datos, pref, tam, hace, paso_datos=None):
         out = []
-        for k in sorted(filas_por_k):
-            txt = hace(filas_por_k[k])
-            n = f'{prefijo}{k:02d}-{h(txt)}.json'; archivos[n] = txt
-            out.append({'f': n, 'desde': k * paso, 'hasta': (k + 1) * paso, 'n': len(filas_por_k[k])})
+        for (nombre, k) in sorted(grupos, key=lambda x: (x[0] != 'datos', x[0], x[1] or 0)):
+            filas = grupos[(nombre, k)]
+            if nombre == 'datos' and paso_datos:   # datos.json: por tramos de posición (como siempre)
+                partes = [(k, filas, k * paso_datos, (k + 1) * paso_datos)]
+            else:                                   # resto: cada fuente en partes de «tam» filas
+                partes = [(i // tam, filas[i:i + tam], filas[i][0], filas[min(i + tam, len(filas)) - 1][0] + 1) for i in range(0, len(filas), tam)]
+            for kk, fs, desde, hasta in partes:
+                txt = hace(fs)
+                f = (f'{pref_datos}{kk:02d}-{h(txt)}.json' if nombre == 'datos' and pref_datos else f'{pref}-{nombre}-{kk}-{h(txt)}.json')
+                archivos[f] = txt; g0 = g0de[nombre]
+                e = {'f': f, 'desde': g0 + desde, 'hasta': g0 + hasta, 'n': len(fs)}
+                if g0: e['g0'] = g0
+                out.append(e)
         return out
-    detalle = tramos(det_rows, 'd', FILAS_TROZO, lambda rs: js({'cols': ['gi'] + det_c, 'rows': rs}))
-    extra = tramos(extra_rows, 'x', EXTRA_TROZO, por_columnas)
-    xdetalle = tramos(xdet_rows, 'xd', XDET_TROZO, lambda rs: js({'cols': ['gi'] + det_c, 'rows': rs}))
-    indice = {'v': 1, 'n': len(rows), 'visibles': len(base_rows), 'fuente_sha1': hashlib.sha1(crudo).hexdigest(),
+    detalle = trozos(det, 'd', 'dx', XDET_TROZO, det_txt, FILAS_TROZO)
+    extra_l = trozos(extra, None, 'x', EXTRA_TROZO, por_columnas)
+    xdetalle = trozos(xdet, None, 'xd', XDET_TROZO, det_txt)
+    indice = {'v': 2, 'n': n_total, 'visibles': len(base_rows), 'fuente_sha1': sha.hexdigest(),
               'version': d.get('version', ''), 'generado': d.get('generado', ''), 'licencias': d.get('licencias', ''),
-              'filas_trozo': FILAS_TROZO, 'base': nb, 'detalle': detalle,
-              'extra': extra, 'xdetalle': xdetalle, 'nx': nx}
+              'filas_trozo': FILAS_TROZO, 'geo': 1, 'base': nb, 'detalle': detalle, 'extra': extra_l, 'xdetalle': xdetalle, 'nx': nx}
     archivos['indice.json'] = json.dumps(indice, ensure_ascii=False, separators=(',', ':'))
     return archivos
 
@@ -127,7 +136,7 @@ def main():
     cambia = [n for n, t in archivos.items() if n not in ya or open(os.path.join(SALIDA, n), encoding='utf-8').read() != t]
     sobra = sorted(ya - set(archivos))
     if comprobar:
-        if cambia or sobra: sys.exit(f'trozos/ NO está al día con datos.json: {len(cambia)} por escribir, {len(sobra)} por borrar')
+        if cambia or sobra: sys.exit(f'trozos/ NO está al día con la tabla: {len(cambia)} por escribir, {len(sobra)} por borrar')
         print('trozos/ al día'); return
     os.makedirs(SALIDA, exist_ok=True)
     for n in cambia:

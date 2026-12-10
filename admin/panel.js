@@ -363,6 +363,9 @@ async function cargaRef() {
   try { const d = await (await fetch('../datos.json', {cache: 'no-cache'})).json(), I = {}; d.cols.forEach((k, i) => I[k] = i);
     const inv = Object.fromEntries(Object.entries(TIPO_P).map(([c, t]) => [t, c]));
     for (const r of d.rows) { const c = inv[r[I.t]]; if (c) pon(c, r[I.nombre], r[I.lat], r[I.lon], 'ya en el mapa'); } } catch (e) {}
+  try { const ix = await (await fetch('../datos-extra/indice.json', {cache: 'no-cache'})).json();   // v3.36: cuevas ocultas por defecto, fuera de datos.json
+    for (const f of ix.archivos || []) { const d = await (await fetch('../datos-extra/' + f, {cache: 'no-cache'})).json(), I = {}; d.cols.forEach((k, i) => I[k] = i);
+      for (const r of d.rows) pon('cueva', r[I.nombre], r[I.lat], r[I.lon], 'ya en el mapa (oculta por defecto)'); } } catch (e) {}
   try { const d = await (await fetch('../capas.json', {cache: 'no-cache'})).json();
     for (const r of d.rows) for (const [c, ks] of Object.entries(CLASES_X)) if (ks.includes(r[2])) pon(c, r[3], r[0], r[1], 'ya en el mapa'); } catch (e) {}
   try { const j = await (await fetch(SRV + '?a=aprobadas', {cache: 'no-cache'})).json();

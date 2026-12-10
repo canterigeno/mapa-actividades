@@ -1,3 +1,4 @@
+// CanterMaps v3.39 (2026-12-10 13:15, aprobado por Rafael 12:44): la FUENTE también se parte: las cuevas ocultas por defecto viven en datos-extra/<PREF>.json (herramientas/recoloca.py, LEEME-DATOS.md); los trozos x/xd van por fichero fuente con desplazamiento g0 y todos llevan el municipio de cada fila (_g), así que la web ya no baja geo/T.json.
 // CanterMaps v3.38 (2026-12-10 13:30, petición de Rafael 12:47): ficha de ESCALADA útil para un escalador — botón «🧗 Web de escaladores» y «📄 Croquis», el portal oficial solo como «Origen del punto», tipo de escalada, roca, orientación, nº de vías, grados, longitud, aproximación, parking y aviso visible de regulación (prohibida / temporal); ver «v3.38».
 // CanterMaps v3.37 (2026-12-10 12:58, PRUEBAS): «🛖 Refugios libres» también enseña los refugios LIBRES de la tabla (aunque «Refugios» esté desmarcado) y oculta los de Refuges.info que coinciden (< 150 m) con un refugio visible de la tabla. Fallo de usuario: Refugio la Cantina y Guarrinza (Selva de Oza) no salían.
 // CanterMaps v3.36 (2026-12-10, aprobado por Rafael 12:29): las cuevas ocultas por defecto (sin interés deportivo / sin información, ~2/3 de la tabla) van en trozos aparte (trozos/xNN) y no se bajan al arrancar; ver «v3.36» abajo.
@@ -365,7 +366,7 @@ function normal(o) {
     comb:String(o.comb || '').toLowerCase(), restr:o.restr || '', ep:o.epoca || '', pt, pg, de:o.desc || '', url:o.url || '', cau:o.caudal || '', fu:o.fuente || '', pr:o.prov || '', cc:o.ccaa || '', pn:o.pnota || '', pf:o.pfu || '', est, ek,
     ps: num(o.ps_lat) != null ? {la: num(o.ps_lat), lo: num(o.ps_lon), fu: o.ps_fu || ''} : null,
     pi: num(o.pi_lat) != null ? {la: num(o.pi_lat), lo: num(o.pi_lon), fu: o.pi_fu || ''} : null,
-    topo: enl(o.topo), acc: enl(o.acceso), si: o._si != null ? !!o._si : sinInfo(o, t), nt: o._nt != null ? +o._nt : enl(o.topo).length, det: o._si == null, nd: t === 'c' ? String(o.nd || '') : '', rm: t === 'b' ? num(o.rm) : null};   // v2.26: rm = rápel máximo (m)   // v1.97: nd = motivo de «sin interés deportivo»
+    topo: enl(o.topo), acc: enl(o.acceso), si: o._si != null ? !!o._si : sinInfo(o, t), nt: o._nt != null ? +o._nt : enl(o.topo).length, det: o._si == null, g: o._g, nd: t === 'c' ? String(o.nd || '') : '', rm: t === 'b' ? num(o.rm) : null};   // v2.26: rm = rápel máximo (m)   // v1.97: nd = motivo de «sin interés deportivo»
 }
 // E-063: enlaces «fuente|texto|url ‖ …» (topografías y accesos; solo enlaces a la web de origen, en el orden de la tabla: Espeleoclub Viana primero)
 function enl(v) { return String(v || '').split(' ‖ ').map(x => x.split('|')).filter(x => x.length >= 3 && /^https?:/.test(x[2])).map(x => ({fu: x[0], t: x[1], u: x.slice(2).join('|')})); }
@@ -454,7 +455,7 @@ function trozosSigue() {
 function trozoDe(gi, x) { const t = TROZOS.ix && (x ? TROZOS.ix.xdetalle || [] : TROZOS.ix.detalle).find(d => gi >= d.desde && gi < d.hasta); return t ? trozoCarga(t) : Promise.resolve(); }
 function trozoCarga(t) {
   if (TROZOS.prom[t.f]) return TROZOS.prom[t.f];
-  return (TROZOS.prom[t.f] = trozoLee(t.f).then(j => { if (!j) { TROZOS.prom[t.f] = null; return false; } detalleAplica(j, t.f.startsWith('xd')); TROZOS.hechos.add(t.f); TROZOS.cargados = TROZOS.hechos.size; return true; }));
+  return (TROZOS.prom[t.f] = trozoLee(t.f).then(j => { if (!j) { TROZOS.prom[t.f] = null; return false; } if (t.g0) j.rows.forEach(r => { r[0] += t.g0; }); detalleAplica(j, t.f.startsWith('xd')); TROZOS.hechos.add(t.f); TROZOS.cargados = TROZOS.hechos.size; return true; }));
 }
 // ---------- v3.36 (2026-12-10, aprobado por Rafael 12:29): CUEVAS OCULTAS POR DEFECTO EN TROZOS APARTE (trozos/xNN-<hash>.json) ----------
 // Las cuevas «sin interés deportivo» (nd) y «sin información» (sinInfo) eran ~2/3 de la tabla y no se ven por defecto: ya no van en la base.
@@ -464,7 +465,7 @@ function trozoCarga(t) {
 const EXTRA = {hecho: false, prom: null};
 const extraHay = () => !!(TROZOS.ix && TROZOS.ix.extra && TROZOS.ix.extra.length && !EXTRA.hecho);
 const extraFalta = () => extraHay() && ($('sinInfo').checked || !$('soloDep').checked);
-function filasColumnas(base) { const C = base.c, ks = Object.keys(C), filas = new Array(base.n); let gi = -1;
+function filasColumnas(base, g0) { const C = base.c, ks = Object.keys(C), filas = new Array(base.n); let gi = -1 + (g0 || 0);   // g0: desplazamiento del fichero fuente (datos-extra/)
   for (let i = 0; i < base.n; i++) { gi += base.gi[i]; const o = {_gi: gi}; for (const k of ks) { const v = C[k][i]; if (v != null) o[k] = v; } filas[i] = o; }
   return filas; }
 function extraCarga() {
@@ -474,9 +475,9 @@ function extraCarga() {
   return (EXTRA.prom = (async () => {
     const js = await Promise.all(TROZOS.ix.extra.map(t => trozoLee(t.f)));
     if (js.some(j => !j)) { EXTRA.prom = null; estado('Sin conexión: las cuevas ocultas aún no están guardadas en este móvil.'); addEventListener('online', () => { if (extraFalta()) aplicar(); }, {once: true}); return false; }
-    const filas = [].concat(...js.map(filasColumnas)); filas.forEach(o => TROZOS.base.set(o._gi, o));
+    const filas = [].concat(...js.map((j, k) => filasColumnas(j, TROZOS.ix.extra[k].g0))); filas.forEach(o => TROZOS.base.set(o._gi, o));
     const nuevos = filas.map(normal).filter(p => p.la != null && p.lo != null), T = GEO.idx.T;
-    nuevos.forEach(p => { p.x = true; p.ps0 = p.ps; p.pi0 = p.pi; if (T && p.gi != null) p.g = T[p.gi]; TROZOS.porGi.set(p.gi, p); });
+    nuevos.forEach(p => { p.x = true; p.ps0 = p.ps; p.pi0 = p.pi; if (!geoPorFila() && T && p.gi != null) p.g = T[p.gi]; TROZOS.porGi.set(p.gi, p); });
     P.push(...nuevos); MK.push(...nuevos.map(marcador));   // MK[i] sigue siendo el marcador de P[i]
     EXTRA.hecho = true; TROZOS.total = trozosLista().length;
     aplicaMios(); indiceBusca(); estado(''); aplicar(); trozosSigue();
@@ -529,7 +530,8 @@ function geoCeldas() {   // celdas de 1° de lo elegido (para bajar solo eso fue
   const RS = GS.m.size ? new Set([...GS.m].map(m => GEO.munR[m])) : GS.r.size ? GS.r : null, c = new Set();
   GEO.L.regiones.forEach((r, i) => { if (RS ? RS.has(i) : GS.p.has(r[0])) r[3].forEach(k => c.add(k)); });
   GEO.csig = s; GEO.celdas = c; return c; }
-function geoP() { const T = GEO.idx.T; if (T) P.forEach(p => { if (p.gi != null) p.g = T[p.gi]; }); }
+const geoPorFila = () => !!(TROZOS.ix && TROZOS.ix.geo);   // v3.36: los trozos ya traen el municipio de cada fila (_g): sin geo/T.json
+function geoP() { if (geoPorFila()) return; const T = GEO.idx.T; if (T) P.forEach(p => { if (p.gi != null) p.g = T[p.gi]; }); }
 const geoN = n => n.toLocaleString('es-ES');
 function geoRellena() {
   const L0 = GEO.L, ip = $('cc').value, ir = $('pr').value, im = $('mu').value, qm = fold($('muq').value.trim());
@@ -624,7 +626,7 @@ async function geoInicio() {
   const t = await leeY(GEO_DIR + 'lugares-admin.json');
   if (!t) { $('cc').title = 'Sin cobertura y sin copia guardada: el filtro por país aún no está disponible.'; return; }
   GEO.L = JSON.parse(t); GEO.regP = GEO.L.regiones.map(r => r[0]); GEO.munR = GEO.L.municipios.map(m => m[0]); geoRellena(); selGeoIni();
-  if (await geoIdx('T')) { geoP(); if (GS) aplicar(); }
+  if (geoPorFila()) { if (GS) aplicar(); } else if (await geoIdx('T')) { geoP(); if (GS) aplicar(); }
 }
 function rellenaCC() { geoP(); }   // los desplegables ya no salen de la tabla: los rellena geoInicio()
 const ord = (x, y) => x.localeCompare(y, 'es');
@@ -2174,7 +2176,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.38';
+const APP_V = 'v3.39';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
@@ -2225,7 +2227,7 @@ if ('serviceWorker' in navigator && !/\.translate\.goog$/.test(location.hostname
 addEventListener('offline', () => { estado('Sin conexión: se usa lo guardado.'); eligeBase(); });
 addEventListener('online', () => { estado(''); eligeBase(); euPronto();
   if (!GEO.L) geoInicio().catch(e => console.warn('GEO', e));
-  else if (!GEO.idx.T) geoIdx('T').then(i => { if (i) { geoP(); if (GS) aplicar(); } }); });
+  else if (!GEO.idx.T && !geoPorFila()) geoIdx('T').then(i => { if (i) { geoP(); if (GS) aplicar(); } }); });
 
 cargar();
 

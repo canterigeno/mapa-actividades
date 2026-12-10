@@ -76,11 +76,13 @@ def carga_puntos():
     P = []
     def pon(pid, capa, t, n, la, lo, refs, extra=None):
         if refs: P.append({'id': pid, 'capa': capa, 't': t, 'n': n or '', 'la': la, 'lo': lo, 'refs': list(dict.fromkeys(refs)), 'x': extra or {}})
-    d = json.load(open(os.path.join(RAIZ, 'datos.json'), encoding='utf-8')); I = {k: i for i, k in enumerate(d['cols'])}
-    for r in d['rows']:
-        if r[I['lat']] in (None, ''): continue
-        refs = refs_de_urls(r[I['url']])
-        pon(r[I['id']], 'espana', r[I['t']], r[I['nombre']], float(r[I['lat']]), float(r[I['lon']]), refs, {'restr': r[I['restr']] or '', 'fuente': r[I['fuente']] or ''})
+    # v3.36: la tabla de España es datos.json + datos-extra/*.json (cuevas ocultas por defecto; ver herramientas/tabla.py)
+    for fd in [os.path.join(RAIZ, 'datos.json')] + sorted(f for f in glob.glob(os.path.join(RAIZ, 'datos-extra', '*.json')) if not f.endswith('indice.json')):
+        d = json.load(open(fd, encoding='utf-8')); I = {k: i for i, k in enumerate(d['cols'])}
+        for r in d['rows']:
+            if r[I['lat']] in (None, ''): continue
+            refs = refs_de_urls(r[I['url']] if 'url' in I else '')
+            pon(r[I['id']], 'espana', r[I['t']], r[I['nombre']], float(r[I['lat']]), float(r[I['lon']]), refs, {'restr': (r[I['restr']] if 'restr' in I else '') or '', 'fuente': (r[I['fuente']] if 'fuente' in I else '') or ''})
     for f in sorted(glob.glob(os.path.join(RAIZ, 'eu', '[a-z]', '*.json'))):
         for r in json.load(open(f, encoding='utf-8')).get('rows', []):
             m = RE_OSM_ID.match(str(r[4] or ''))

@@ -6,7 +6,7 @@ import json, glob, sys, os
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(RAIZ)
 E = json.load(open('enlaces-fuente.json', encoding='utf-8'))['enlaces']
-FICH = ['datos.json', 'capas.json', 'escalada.json', 'invierno.json'] + sorted(glob.glob('eu/**/*.json', recursive=True)) + sorted(glob.glob('escalada-eu/**/*.json', recursive=True))
+FICH = ['datos.json'] + sorted(f for f in glob.glob('datos-extra/*.json') if not f.endswith('indice.json')) + ['capas.json', 'escalada.json', 'invierno.json'] + sorted(glob.glob('eu/**/*.json', recursive=True)) + sorted(glob.glob('escalada-eu/**/*.json', recursive=True))
 usados = {}
 def tok(u):
     e = E.get(u)
@@ -37,7 +37,11 @@ for f in FICH:
     sep = (',', ':') if '":' in txt[:2000] or '],[' in txt[:2000] else (', ', ': ')
     nuevo = anda(j)
     if nuevo == j: continue
-    out = json.dumps(nuevo, ensure_ascii=False, separators=sep)
+    if f.startswith('datos-extra/'):   # v3.36: una fila por línea (herramientas/tabla.py)
+        import importlib.util as _iu; _sp = _iu.spec_from_file_location('tabla', os.path.join(RAIZ, 'herramientas', 'tabla.py')); _tb = _iu.module_from_spec(_sp); _sp.loader.exec_module(_tb)
+        out = _tb.texto_extra(nuevo).rstrip('\n')
+    else:
+        out = json.dumps(nuevo, ensure_ascii=False, separators=sep)
     if json.dumps(j, ensure_ascii=False, separators=sep) != txt.rstrip('\n'):
         print('AVISO formato distinto, se reescribe compacto:', f)
     cambiados.append(f)
