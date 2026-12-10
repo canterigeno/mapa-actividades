@@ -1,8 +1,943 @@
 {
  "zona": "Comunitat Valenciana, Región de Murcia e Islas Baleares",
- "generado": "2026-12-10 13:13",
+ "generado": "2026-12-10 13:14",
  "nota": "Propuestas del agente «escalada lev» para el integrador. Datos factuales resumidos con palabras propias (nº de vías, grados, roca, orientación, altura); nada copiado: textos, croquis e imágenes solo por ENLACE. estilos con los códigos de escalada.json (d deportiva, c clásica, b bloque, t top-rope, l varios largos, x mixta, h hielo, w psicobloc), roca en castellano. Coordenadas de ref: las de la fila existente; en filas «nuevo», coordenadas publicadas abiertamente en la ficha de la FEMECV (punto de la zona/aparcamiento según la ficha). «parking» solo si la fuente lo da. Las regulaciones cambian cada año: el enlace manda.",
  "items": [
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n12848810331",
+    "nombre": "Panal",
+    "lat": 38.27913,
+    "lon": -0.83521
+   },
+   "campos": {
+    "nombre": "Crevillent — Panal",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/4496149272",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/4496149272",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Crevillent (Alicante)",
+    "nota": "Zona Crevillent de theCrag: 212 vías"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/4496149272"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n12848824074",
+    "nombre": "Techos",
+    "lat": 38.27558,
+    "lon": -0.84397
+   },
+   "campos": {
+    "nombre": "Crevillent — Techos",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/4496149272",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/4496149272",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Crevillent (Alicante)",
+    "nota": "Zona Crevillent de theCrag: 212 vías"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/4496149272"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n11479221899",
+    "nombre": "La Escola",
+    "lat": 38.27705,
+    "lon": -0.84491
+   },
+   "campos": {
+    "nombre": "Crevillent — La Escola",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/4496149272",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/4496149272",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Crevillent (Alicante)",
+    "nota": "Zona Crevillent de theCrag: 212 vías"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/4496149272"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n12848774897",
+    "nombre": "Pinos",
+    "lat": 38.69144,
+    "lon": -0.00021
+   },
+   "campos": {
+    "nombre": "Los Pinos",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/405229719",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/405229719",
+    "origen": null,
+    "regulacion": null,
+    "nota": "theCrag Los Pinos: 43 vías; comprobar que es la misma"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/405229719"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n12848811727",
+    "nombre": "45 Grados",
+    "lat": 38.81703,
+    "lon": -0.2126
+   },
+   "campos": {
+    "nombre": "45 Grados",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/9025626771",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/9025626771",
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/9025626771"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n12848783876",
+    "nombre": "Cova den Moragues",
+    "lat": 38.81201,
+    "lon": -0.23788
+   },
+   "campos": {
+    "nombre": "Benialí — Cova d'en Moragues",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": 9,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/3903599310",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/3903599310",
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/3903599310"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n1323476623",
+    "nombre": "Pego",
+    "lat": 38.83052,
+    "lon": -0.12967
+   },
+   "campos": {
+    "nombre": "Pego",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": 28,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/692789736",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/692789736",
+    "origen": null,
+    "regulacion": null,
+    "nota": "Duplicado cercano: n1323476626"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/692789736"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n1323476626",
+    "nombre": "Pego",
+    "lat": 38.82912,
+    "lon": -0.13335
+   },
+   "campos": {
+    "nombre": "Pego",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/692789736",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/692789736",
+    "origen": null,
+    "regulacion": null,
+    "nota": "Duplicado cercano de n1323476623"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/692789736"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1137230966",
+    "nombre": "Penya Roja",
+    "lat": 38.75006,
+    "lon": 0.00396
+   },
+   "campos": {
+    "nombre": "Llíber — Penya Roja",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": 106,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/penya-roja",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/penya-roja",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Llíber (Alicante)",
+    "oculta": 0
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/penya-roja"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1136242019",
+    "nombre": "Racó del corv",
+    "lat": 38.63202,
+    "lon": 0.011
+   },
+   "campos": {
+    "nombre": "Toix — Racó del Corb",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": 8,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/sierra-de-toix",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/sierra-de-toix",
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/sierra-de-toix"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n4481200714",
+    "nombre": "Olta South",
+    "lat": 38.65291,
+    "lon": 0.0223
+   },
+   "campos": {
+    "nombre": "Olta — sur",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/olta",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/olta",
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/olta"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n3426413772",
+    "nombre": "Penya l'Alcala - Right",
+    "lat": 38.67701,
+    "lon": -0.19511
+   },
+   "campos": {
+    "nombre": "Guadalest — Penya l'Alcalà",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/el-flare-guadalest",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/el-flare-guadalest",
+    "origen": null,
+    "regulacion": null,
+    "nota": "Duplicado exacto de n3426422283: quitar uno"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/el-flare-guadalest"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n10568511781",
+    "nombre": "Marin, sector cueva",
+    "lat": 38.49476,
+    "lon": -0.82972
+   },
+   "campos": {
+    "nombre": "Peñas de Marín — Cueva",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/marin",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/marin",
+    "origen": null,
+    "regulacion": null,
+    "nota": "Duplicado de w490267416 (20 m)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/marin"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "r18940628",
+    "nombre": "Mas de la Penya",
+    "lat": 38.74184,
+    "lon": -0.46618
+   },
+   "campos": {
+    "nombre": "Mas de la Penya (Cocentaina)",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/7819328823",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/7819328823",
+    "origen": null,
+    "regulacion": null,
+    "nota": "Duplicado de w801284043 (mismas coordenadas)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/7819328823"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n9366063055",
+    "nombre": "Aventador",
+    "lat": 38.96414,
+    "lon": -0.48871
+   },
+   "campos": {
+    "nombre": "L'Aventador",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/aventador",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/aventador",
+    "origen": null,
+    "regulacion": null,
+    "nota": "Duplicado cercano de w534348253"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/aventador"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w971353389",
+    "nombre": "Pisuke",
+    "lat": 39.90856,
+    "lon": -0.57295
+   },
+   "campos": {
+    "nombre": "Jérica — Pisuke",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": [
+     39.908196,
+     -0.574366
+    ],
+    "web": "https://www.thecrag.com/en/climbing/spain/jerica",
+    "croquis": "https://www.thecrag.com/en/climbing/spain/jerica",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Jérica (Castellón)",
+    "nota": "Junto al aparcamiento de la escuela de Jérica de theCrag (Pared de la Torre / Pared de Enfrente); en Jérica se permite dormir en furgoneta en el aparcamiento (theCrag)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/jerica"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w971353391",
+    "nombre": "Peña de la Tajada",
+    "lat": 39.90914,
+    "lon": -0.57426
+   },
+   "campos": {
+    "nombre": "Jérica — Peña de la Tajada",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": [
+     39.908196,
+     -0.574366
+    ],
+    "web": "https://www.thecrag.com/en/climbing/spain/jerica",
+    "croquis": "https://www.thecrag.com/en/climbing/spain/jerica",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Jérica (Castellón)",
+    "nota": "Junto al aparcamiento de la escuela de Jérica de theCrag (Pared de la Torre / Pared de Enfrente); en Jérica se permite dormir en furgoneta en el aparcamiento (theCrag)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/jerica"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w514588446",
+    "nombre": "Instints primats",
+    "lat": 39.91004,
+    "lon": -0.57524
+   },
+   "campos": {
+    "nombre": "Jérica — Instints primats",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": [
+     39.908196,
+     -0.574366
+    ],
+    "web": "https://www.thecrag.com/en/climbing/spain/jerica",
+    "croquis": "https://www.thecrag.com/en/climbing/spain/jerica",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Jérica (Castellón)",
+    "nota": "Junto al aparcamiento de la escuela de Jérica de theCrag (Pared de la Torre / Pared de Enfrente); en Jérica se permite dormir en furgoneta en el aparcamiento (theCrag)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/jerica"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w971353392",
+    "nombre": "Los Huajolotes",
+    "lat": 39.90916,
+    "lon": -0.57634
+   },
+   "campos": {
+    "nombre": "Jérica — Los Huajolotes",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": [
+     39.908196,
+     -0.574366
+    ],
+    "web": "https://www.thecrag.com/en/climbing/spain/jerica",
+    "croquis": "https://www.thecrag.com/en/climbing/spain/jerica",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Jérica (Castellón)",
+    "nota": "Junto al aparcamiento de la escuela de Jérica de theCrag (Pared de la Torre / Pared de Enfrente); en Jérica se permite dormir en furgoneta en el aparcamiento (theCrag)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/jerica"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w499718025",
+    "nombre": "Peña de la Tajada",
+    "lat": 39.90827,
+    "lon": -0.57423
+   },
+   "campos": {
+    "nombre": "Jérica — Peña de la Tajada",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": [
+     39.908196,
+     -0.574366
+    ],
+    "web": "https://www.thecrag.com/en/climbing/spain/jerica",
+    "croquis": "https://www.thecrag.com/en/climbing/spain/jerica",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Jérica (Castellón)",
+    "nota": "Junto al aparcamiento de la escuela de Jérica de theCrag (Pared de la Torre / Pared de Enfrente); en Jérica se permite dormir en furgoneta en el aparcamiento (theCrag)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/jerica"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w971353387",
+    "nombre": "Arabe loco",
+    "lat": 39.90831,
+    "lon": -0.57333
+   },
+   "campos": {
+    "nombre": "Jérica — Arabe loco",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": [
+     39.908196,
+     -0.574366
+    ],
+    "web": "https://www.thecrag.com/en/climbing/spain/jerica",
+    "croquis": "https://www.thecrag.com/en/climbing/spain/jerica",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Jérica (Castellón)",
+    "nota": "Junto al aparcamiento de la escuela de Jérica de theCrag (Pared de la Torre / Pared de Enfrente); en Jérica se permite dormir en furgoneta en el aparcamiento (theCrag)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/jerica"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w971353390",
+    "nombre": "Peña de la Tajada",
+    "lat": 39.90889,
+    "lon": -0.57431
+   },
+   "campos": {
+    "nombre": "Jérica — Peña de la Tajada",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": [
+     39.908196,
+     -0.574366
+    ],
+    "web": "https://www.thecrag.com/en/climbing/spain/jerica",
+    "croquis": "https://www.thecrag.com/en/climbing/spain/jerica",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Jérica (Castellón)",
+    "nota": "Junto al aparcamiento de la escuela de Jérica de theCrag (Pared de la Torre / Pared de Enfrente); en Jérica se permite dormir en furgoneta en el aparcamiento (theCrag)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/jerica"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w971353388",
+    "nombre": "Centinela de la torre",
+    "lat": 39.90803,
+    "lon": -0.57387
+   },
+   "campos": {
+    "nombre": "Jérica — Centinela de la torre",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": [
+     39.908196,
+     -0.574366
+    ],
+    "web": "https://www.thecrag.com/en/climbing/spain/jerica",
+    "croquis": "https://www.thecrag.com/en/climbing/spain/jerica",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Jérica (Castellón)",
+    "nota": "Junto al aparcamiento de la escuela de Jérica de theCrag (Pared de la Torre / Pared de Enfrente); en Jérica se permite dormir en furgoneta en el aparcamiento (theCrag)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/jerica"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n9446046950",
+    "nombre": "Zona d'escalada de la Roca Roja",
+    "lat": 40.2961,
+    "lon": -0.02884
+   },
+   "campos": {
+    "nombre": "Los Rosildos — Barranc de la Roca Roja (bloque)",
+    "estilos": "b",
+    "roca": null,
+    "orient": null,
+    "nv": 65,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/castellon/area/3915770334",
+    "croquis": "https://www.thecrag.com/en/climbing/spain/castellon/area/3915770334",
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/castellon/area/3915770334"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n702836447",
+    "nombre": "Hairpin Wall",
+    "lat": 39.77882,
+    "lon": 2.89799
+   },
+   "campos": {
+    "nombre": "Caimari — Hairpin Wall",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/mallorca/area/1641145572",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/mallorca/area/1641145572",
+    "origen": null,
+    "regulacion": "Paratge Natural de la Serra de Tramuntana: autorización obligatoria (gratuita, anual, sede electrónica CAIB) — https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/",
+    "zona": "Selva (Mallorca)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/mallorca/area/1641145572",
+    "https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n702856767",
+    "nombre": "Caimari, Sector Adalt",
+    "lat": 39.78219,
+    "lon": 2.89817
+   },
+   "campos": {
+    "nombre": "Caimari — Sector Adalt",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/mallorca/area/1641145572",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/mallorca/area/1641145572",
+    "origen": null,
+    "regulacion": "Paratge Natural de la Serra de Tramuntana: autorización obligatoria (gratuita, anual, sede electrónica CAIB) — https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/",
+    "zona": "Selva (Mallorca)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/mallorca/area/1641145572",
+    "https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n702856733",
+    "nombre": "Caimari, Sector Es Raconet",
+    "lat": 39.78128,
+    "lon": 2.89836
+   },
+   "campos": {
+    "nombre": "Caimari — Sector Es Raconet",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/mallorca/area/1641145572",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/mallorca/area/1641145572",
+    "origen": null,
+    "regulacion": "Paratge Natural de la Serra de Tramuntana: autorización obligatoria (gratuita, anual, sede electrónica CAIB) — https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/",
+    "zona": "Selva (Mallorca)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/mallorca/area/1641145572",
+    "https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n702876824",
+    "nombre": "es Queixal",
+    "lat": 39.83486,
+    "lon": 2.7705
+   },
+   "campos": {
+    "nombre": "Es Queixal",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/mallorca/area/1641145572",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/mallorca/area/1641145572",
+    "origen": null,
+    "regulacion": "Paratge Natural de la Serra de Tramuntana: autorización obligatoria (gratuita, anual, sede electrónica CAIB) — https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/",
+    "zona": "Serra de Tramuntana (Mallorca)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/mallorca/area/1641145572",
+    "https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n1353508034",
+    "nombre": "Puig de Sant Martí Crag",
+    "lat": 39.83211,
+    "lon": 3.09781
+   },
+   "campos": {
+    "nombre": "Puig de Sant Martí",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": 19,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://thetopo.com/crags/puig-st-marti",
+    "croquis": "https://thetopo.com/crags/puig-st-marti",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Alcúdia (Mallorca)"
+   },
+   "fuentes": [
+    "https://thetopo.com/crags/puig-st-marti"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n4046697678",
+    "nombre": "Cas Catala",
+    "lat": 39.55093,
+    "lon": 2.5875
+   },
+   "campos": {
+    "nombre": "Ca's Català",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": 36,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://thetopo.com/crags/ca-s-catala",
+    "croquis": "https://thetopo.com/crags/ca-s-catala",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Calvià (Mallorca)"
+   },
+   "fuentes": [
+    "https://thetopo.com/crags/ca-s-catala"
+   ],
+   "confianza": "media"
+  },
   {
    "ref": {
     "fichero": "nuevo",
@@ -4928,11 +5863,6 @@
    "enlace": "https://www.thecrag.com/en/climbing/spain/menorca/es-sotil"
   },
   {
-   "nombre": "Jérica (deportiva, Pared de la Torre y Pared de Enfrente; theCrag la cuenta con 287 vías en Alto Palancia)",
-   "municipio": "Jérica (Castellón)",
-   "enlace": "https://www.thecrag.com/en/climbing/spain/jerica"
-  },
-  {
    "nombre": "Morella / Forcall (231 vías)",
    "municipio": "Morella / Forcall (Castellón)",
    "enlace": "https://www.thecrag.com/en/climbing/spain/castellon/area/13512018966"
@@ -4991,11 +5921,6 @@
    "nombre": "Mas de Domingo / Roca de l'Assester (65 vías)",
    "municipio": "Plana Alta (Castellón)",
    "enlace": "https://www.thecrag.com/en/climbing/spain/castellon/area/2541264936"
-  },
-  {
-   "nombre": "Los Rosildos / Barranc de la Roca Roja (65 bloques; quizá la fila oculta «Zona d'escalada de la Roca Roja» n9446046950)",
-   "municipio": "Plana Alta (Castellón)",
-   "enlace": "https://www.thecrag.com/en/climbing/spain/castellon/area/3915770334"
   },
   {
    "nombre": "Borriol / Racó de Farol (62 vías)",
