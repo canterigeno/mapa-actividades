@@ -1,62 +1,48 @@
 {
- "version": "faltan-nordico v1 (2026-12-10 13:43, deportista local cat)",
- "nota": "Estaciones o circuitos de esquí nórdico de España que faltan en el tipo nuevo «Esquí nórdico» porque OpenStreetMap no tiene la estación ni sus pistas nordic (sin coordenadas reutilizables). Para revisar: confirmar que siguen abiertas y su posición.",
+ "version": "faltan-nordico v2 (2026-12-10 13:50, deportista local cat) · antes: faltan-nordico v1 (2026-12-10 13:43, deportista local cat)",
+ "nota": "Estaciones o circuitos de esquí nórdico de España que faltan en el tipo nuevo «Esquí nórdico» porque OpenStreetMap no tiene la estación ni sus pistas nordic (sin coordenadas reutilizables). Para revisar: confirmar que siguen abiertas y su posición. v2: Tavascan y Virós-Vallferrera pasan al mapa con la posición de Wikidata; Bonabé, Pineta, Linza, Abodi, La Ragua y Griegos siguen aquí con su estado.",
  "faltan": [
-  {
-   "nombre": "Virós-Vallferrera (esquí nòrdic)",
-   "actividad": "esquí nórdico",
-   "municipio": "Alins (Lleida)",
-   "enlace": "https://www.openstreetmap.org/search?query=Virós-Vallferrera",
-   "estado": "sin objeto ni pistas nordic en OSM (2026-12-10); conocida por guías y webs de turismo, sin verificar apertura"
-  },
   {
    "nombre": "Bonabé (esquí nòrdic)",
    "actividad": "esquí nórdico",
    "municipio": "Alt Àneu (Lleida)",
-   "enlace": "https://www.openstreetmap.org/search?query=Bonabé",
-   "estado": "sin objeto ni pistas nordic en OSM (2026-12-10); conocida por guías y webs de turismo, sin verificar apertura"
+   "enlace": "https://www.wikidata.org/wiki/Q2909884",
+   "estado": "Wikidata tiene su posición, pero NO figura en el dossier oficial de la temporada 2025-26 de la Diputació de Lleida (que lista Aransa, Lles, Sant Joan de l'Erm, Tavascan, Tuixent-la Vansa, Virós-Vallferrera y Baqueira): probablemente cerrada; no se pone en el mapa hasta confirmarlo"
   },
   {
-   "nombre": "Tavascan — Pleta del Prat (fons)",
-   "actividad": "esquí nórdico",
-   "municipio": "Lladorre (Lleida)",
-   "enlace": "https://www.openstreetmap.org/search?query=Tavascan",
-   "estado": "sin objeto ni pistas nordic en OSM (2026-12-10); conocida por guías y webs de turismo, sin verificar apertura"
-  },
-  {
-   "nombre": "Pineta (esquí de fondo)",
+   "nombre": "Espacio Nórdico Pineta",
    "actividad": "esquí nórdico",
    "municipio": "Bielsa (Huesca)",
-   "enlace": "https://www.openstreetmap.org/search?query=Pineta",
-   "estado": "sin objeto ni pistas nordic en OSM (2026-12-10); conocida por guías y webs de turismo, sin verificar apertura"
+   "enlace": "https://www.hoteles.net/huesca/bielsa/espacio-nordico-pineta-huesca.html",
+   "estado": "activo según prensa de 2023-2024 (no oficial); sin posición en fuentes oficiales ni Wikidata"
   },
   {
-   "nombre": "Linza (esquí de fondo)",
+   "nombre": "Linza (esquí de fondo, refugio de Linza)",
    "actividad": "esquí nórdico",
    "municipio": "Ansó (Huesca)",
-   "enlace": "https://www.openstreetmap.org/search?query=Linza",
-   "estado": "sin objeto ni pistas nordic en OSM (2026-12-10); conocida por guías y webs de turismo, sin verificar apertura"
+   "enlace": "https://www.sportaragon.com/linza-escenario-del-campeonato-de-espana-de-esqui-de-fondo",
+   "estado": "circuitos junto al refugio de Linza, sede de campeonatos según prensa deportiva; sin web oficial de estación ni posición oficial o en Wikidata"
   },
   {
    "nombre": "Abodi (esquí nórdico)",
    "actividad": "esquí nórdico",
    "municipio": "Ochagavía/Izalzu (Navarra)",
-   "enlace": "https://www.openstreetmap.org/search?query=Abodi",
-   "estado": "sin objeto ni pistas nordic en OSM (2026-12-10); conocida por guías y webs de turismo, sin verificar apertura"
+   "enlace": "https://www.escapadarural.com/que-hacer/ochagavia-otsagabia/abodi-irati",
+   "estado": "no se ha podido confirmar que siga funcionando ni su posición oficial; Wikidata solo tiene el monte y un dolmen"
   },
   {
    "nombre": "Puerto de la Ragua (estación recreativa, fondo)",
    "actividad": "esquí nórdico",
-   "municipio": "Granada/Almería",
-   "enlace": "https://www.openstreetmap.org/search?query=Puerto+de+la+Ragua",
-   "estado": "sin objeto ni pistas nordic en OSM (2026-12-10); conocida por guías y webs de turismo, sin verificar apertura"
+   "municipio": "Nevada (Granada), límite con Almería",
+   "enlace": "https://www.puertodelaragua.com/",
+   "estado": "existe (ficha oficial de spain.info/Turespaña, web puertodelaragua.com, unos 2.000 m) pero ni la ficha oficial ni Wikidata dan la posición; OSM la tiene como «Puerto de la Ragua» (w1572030292): decidir si vale OSM"
   },
   {
    "nombre": "Griegos (esquí de fondo)",
    "actividad": "esquí nórdico",
    "municipio": "Griegos (Teruel)",
    "enlace": "https://www.openstreetmap.org/search?query=Griegos",
-   "estado": "sin objeto ni pistas nordic en OSM (2026-12-10); conocida por guías y webs de turismo, sin verificar apertura"
+   "estado": "no se encuentra ninguna estación ni circuito de fondo activo en fuentes oficiales ni en prensa: probablemente no existe o es histórico; quitar de la lista si se confirma"
   }
  ]
 }
