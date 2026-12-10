@@ -1,5 +1,5 @@
 {
-"version": "2026-12-10 13:52 (deportista local gal: + 2 refugios de Asturias de vivirasturias.com) · antes: 2026-12-10 13:52 (deportista local gal: + 2 refugios de Asturias de vivirasturias.com) · antes: 2026-12-10 13:58 (deportista local gal: + 28 zonas de escalada del directorio zonasdeescalada.com que faltan) · antes: 2026-12-10 13:22 (deportista local gal: + 12 cuevas BIC de Cantabria sin pareja en el mapa) · antes: 2026-12-10 13:02 (deportista local gal: + 5 cuevas del Anexo VII y 1 refugio-vivac del PRUG de Picos de Europa que no están en el mapa) · antes: 2026-12-10 12:49 (+21 zonas de escalada de Cantabria de theCrag)",
+"version": "2026-12-10 14:20 (deportista local gal: 14 propuestas marcadas como YA EN EL MAPA) · antes: 2026-12-10 13:52 (deportista local gal: + 2 refugios de Asturias de vivirasturias.com) · antes: 2026-12-10 13:52 (deportista local gal: + 2 refugios de Asturias de vivirasturias.com) · antes: 2026-12-10 13:58 (deportista local gal: + 28 zonas de escalada del directorio zonasdeescalada.com que faltan) · antes: 2026-12-10 13:22 (deportista local gal: + 12 cuevas BIC de Cantabria sin pareja en el mapa) · antes: 2026-12-10 13:02 (deportista local gal: + 5 cuevas del Anexo VII y 1 refugio-vivac del PRUG de Picos de Europa que no están en el mapa) · antes: 2026-12-10 12:49 (+21 zonas de escalada de Cantabria de theCrag)",
 "nota": "Sitios que un deportista local de Galicia, Asturias, Cantabria y León echa en falta en CanterMaps y que SOLO aparecen en fuentes con derechos (guías, webs, apps) sin coordenadas reutilizables: aquí solo nombre, actividad, municipio/zona y enlace a su ficha, para revisión. No se copian textos, fotos, topos ni coordenadas de esas fuentes. Si se confirma la posición con una fuente abierta (OSM, datos oficiales) o con permiso, se pueden pasar al mapa.",
 "cols": [
 "nombre",
@@ -189,7 +189,7 @@
 "Galicia",
 "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/4951547997",
 "theCrag (contenido con derechos; solo enlace)",
-"38 vías según theCrag"
+"38 vías según theCrag · YA ESTÁ EN EL MAPA (2026-12-10 14:20, añadida después por otro agente o tanda) como «Monte Castelo (El Camino, La Capilla)»: comprobar que es la misma y quitar de esta lista."
 ],
 [
 "Monte Frouxeira",
@@ -243,7 +243,7 @@
 "Galicia",
 "https://www.thecrag.com/es/escalar/spain/vigo-a-coruna-area/area/9639240756",
 "theCrag (contenido con derechos; solo enlace)",
-"12 vías según theCrag"
+"12 vías según theCrag · YA ESTÁ EN EL MAPA (2026-12-10 14:20, añadida después por otro agente o tanda) como «Portomarín»: comprobar que es la misma y quitar de esta lista."
 ],
 [
 "Buxán / O Incio",
@@ -1296,7 +1296,7 @@
 "León",
 "https://www.thecrag.com/es/escalar/spain/fragas-del-boeza",
 "theCrag (contenido con derechos; solo enlace)",
-"sin vías listadas en theCrag"
+"sin vías listadas en theCrag · YA ESTÁ EN EL MAPA (2026-12-10 14:20, añadida después por otro agente o tanda) como «Fragas del Boeza»: comprobar que es la misma y quitar de esta lista."
 ],
 [
 "Pena Abelleira",
@@ -1305,7 +1305,7 @@
 "León",
 "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6588651792",
 "theCrag (contenido con derechos; solo enlace)",
-"37 vías según theCrag"
+"37 vías según theCrag · YA ESTÁ EN EL MAPA (2026-12-10 14:20, añadida después por otro agente o tanda) como «Peña Abelleira»: comprobar que es la misma y quitar de esta lista."
 ],
 [
 "Barrios de Luna / Cuatrovalles",
@@ -1314,7 +1314,7 @@
 "León",
 "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/5428503864",
 "theCrag (contenido con derechos; solo enlace)",
-"391 vías según theCrag"
+"391 vías según theCrag · YA ESTÁ EN EL MAPA (2026-12-10 14:20, añadida después por otro agente o tanda) como «Barrios de Luna / Cuatrovalles»: comprobar que es la misma y quitar de esta lista."
 ],
 [
 "Genicera",
@@ -1332,7 +1332,7 @@
 "León",
 "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/2923448265",
 "theCrag (contenido con derechos; solo enlace)",
-"sin vías listadas en theCrag"
+"sin vías listadas en theCrag · YA ESTÁ EN EL MAPA (2026-12-10 14:20, añadida después por otro agente o tanda) como «Cerulleda»: comprobar que es la misma y quitar de esta lista."
 ],
 [
 "Redipollos",
@@ -1341,7 +1341,7 @@
 "León",
 "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/2923457736",
 "theCrag (contenido con derechos; solo enlace)",
-"36 vías según theCrag"
+"36 vías según theCrag · YA ESTÁ EN EL MAPA (2026-12-10 14:20, añadida después por otro agente o tanda) como «Redipollos»: comprobar que es la misma y quitar de esta lista."
 ],
 [
 "La Uña",
@@ -1350,7 +1350,7 @@
 "León",
 "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/2923450992",
 "theCrag (contenido con derechos; solo enlace)",
-"sin vías listadas en theCrag"
+"sin vías listadas en theCrag · YA ESTÁ EN EL MAPA (2026-12-10 14:20, añadida después por otro agente o tanda) como «La Uña»: comprobar que es la misma y quitar de esta lista."
 ],
 [
 "Aleje",
@@ -1359,7 +1359,7 @@
 "León",
 "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/2923390479",
 "theCrag (contenido con derechos; solo enlace)",
-"22 vías según theCrag"
+"22 vías según theCrag · YA ESTÁ EN EL MAPA (2026-12-10 14:20, añadida después por otro agente o tanda) como «Aleje»: comprobar que es la misma y quitar de esta lista."
 ],
 [
 "Alejico",
@@ -1377,7 +1377,7 @@
 "León",
 "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/2923431093",
 "theCrag (contenido con derechos; solo enlace)",
-"6 vías según theCrag"
+"6 vías según theCrag · YA ESTÁ EN EL MAPA (2026-12-10 14:20, añadida después por otro agente o tanda) como «Olleros de Sabero»: comprobar que es la misma y quitar de esta lista."
 ],
 [
 "Sabero / El Castillo",
@@ -1395,7 +1395,7 @@
 "León",
 "https://www.thecrag.com/es/escalar/spain/toledo-salamanca-area/area/6565365030",
 "theCrag (contenido con derechos; solo enlace)",
-"92 vías según theCrag"
+"92 vías según theCrag · YA ESTÁ EN EL MAPA (2026-12-10 14:20, añadida después por otro agente o tanda) como «Llombera»: comprobar que es la misma y quitar de esta lista."
 ],
 [
 "Arco de Valdeteja / Hoces de Valdeteja",
@@ -1431,7 +1431,7 @@
 "Cantabria",
 "https://www.thecrag.com/es/escalar/spain/bilbao-burgos-area/area/4866267984",
 "theCrag (contenido con derechos; solo enlace)",
-"36 vías según theCrag"
+"36 vías según theCrag · YA ESTÁ EN EL MAPA (2026-12-10 14:20, añadida después por otro agente o tanda) como «Caldas Del Besaya»: comprobar que es la misma y quitar de esta lista."
 ],
 [
 "Cueto Agero",
@@ -1845,7 +1845,7 @@
 "Asturias",
 "https://www.zonasdeescalada.com/zona/cueva-de-bollu-campo-caso/",
 "zonasdeescalada.com (Desnivel; contenido con derechos; solo enlace)",
-"Zona del directorio de zonasdeescalada.com que no está en el mapa ni en las otras listas de propuestas (nombre comparado con escalada.json, otras fuentes, Camptocamp, theCrag y escalada-nor.json); sin coordenadas."
+"Zona del directorio de zonasdeescalada.com que no está en el mapa ni en las otras listas de propuestas (nombre comparado con escalada.json, otras fuentes, Camptocamp, theCrag y escalada-nor.json); sin coordenadas. · YA ESTÁ EN EL MAPA (2026-12-10 14:20, añadida después por otro agente o tanda) como «Cueva Bollu»: comprobar que es la misma y quitar de esta lista."
 ],
 [
 "El Peño (Fresno del Rio)",
@@ -1899,7 +1899,7 @@
 "Castilla y León",
 "https://www.zonasdeescalada.com/zona/mallo-de-luna-mallo-de-luna/",
 "zonasdeescalada.com (Desnivel; contenido con derechos; solo enlace)",
-"Zona del directorio de zonasdeescalada.com que no está en el mapa ni en las otras listas de propuestas (nombre comparado con escalada.json, otras fuentes, Camptocamp, theCrag y escalada-nor.json); sin coordenadas."
+"Zona del directorio de zonasdeescalada.com que no está en el mapa ni en las otras listas de propuestas (nombre comparado con escalada.json, otras fuentes, Camptocamp, theCrag y escalada-nor.json); sin coordenadas. · YA ESTÁ EN EL MAPA (2026-12-10 14:20, añadida después por otro agente o tanda) como «Mallo de Luna»: comprobar que es la misma y quitar de esta lista."
 ],
 [
 "Mesa, La y Las Planas (Tuiza)",
