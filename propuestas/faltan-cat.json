@@ -1,6 +1,6 @@
 {
- "version": "faltan-cat v2 (2026-12-10 12:49, deportista local cat)",
- "nota": "Sitios de Cataluña y Andorra que faltan en CanterMaps y solo aparecen en fuentes con derechos o sin coordenadas reutilizables: NO se han puesto en el mapa; solo nombre, actividad, municipio y enlace, para revisión. Al final, posibles duplicados o datos dudosos vistos al revisar (no se han tocado filas ajenas).",
+ "version": "faltan-cat v3 (2026-12-10 13:14, deportista local cat) · antes: faltan-cat v2 (2026-12-10 12:49, deportista local cat)",
+ "nota": "Sitios de Cataluña y Andorra que faltan en CanterMaps y solo aparecen en fuentes con derechos o sin coordenadas reutilizables: NO se han puesto en el mapa; solo nombre, actividad, municipio y enlace, para revisión. Al final, posibles duplicados o datos dudosos vistos al revisar (no se han tocado filas ajenas). v3: más posibles duplicados y coordenadas aproximadas vistos al repasar barrancos, ferratas y cuevas de Cataluña.",
  "faltan": [
   {
    "nombre": "Via ferrata Teresina",
@@ -595,6 +595,30 @@
   {
    "filas": "B-IB-0502 «Santa Caterina Inf o Font Seca», B-OC-0247 «Font Seca» y B-OC-0227 «Santa Caterina»",
    "nota": "mismo sistema en dos fuentes sin unir"
+  },
+  {
+   "filas": "B-OC-0110 «M80» y B-OC-0200 «Jom» (a 0 m)",
+   "nota": "mismas coordenadas para dos barrancos distintos en OpenCanyon: al menos uno está mal situado"
+  },
+  {
+   "filas": "B-OC-0238 «Grutes», B-OC-0246 «Coma d'en Pastor», B-OC-0264 «Roce del Tambor» y B-OC-0255 «Tambor» (Montserrat, a 20–160 m)",
+   "nota": "canales de Montserrat de OpenCanyon casi en el mismo punto: coordenadas aproximadas (de la zona, no de cada canal); «Tambor» y «Roce del Tambor» pueden ser el mismo"
+  },
+  {
+   "filas": "B-OC-0185 «Coma Naps» y B-OC-0253 «Portella (Montserrat)» (a 30 m)",
+   "nota": "dos canales de Montserrat en el mismo punto: coordenadas aproximadas"
+  },
+  {
+   "filas": "C-OSM-1837 y C-EI-03497 «Cova Foradada»; C-OSM-1842 y C-EI-03505 «Cova del Pirata» (Portbou/Cerbère)",
+   "nota": "misma cueva en OSM y Espeleoíndex sin unir, justo en la frontera (una fila queda en Francia y otra en Cataluña)"
+  },
+  {
+   "filas": "F-OSM-0023 «Escales…», F-OSM-0131 «Variant al pont…», F-OSM-0132 «Variante de la Tosquera» y F-OSM-0138 «variant fàcil» (Baumes Corcades, Centelles)",
+   "nota": "tramos y variantes de la misma vía ferrata (Wikidata Q-ítem «Via ferrada de les Baumes Corcades»): valorar agrupar en una ficha"
+  },
+  {
+   "filas": "F-MMD-0016 «Eth Taro d'Arties», F-MMD-0017 «Le Circ de la Lune» y F-MMD-0018 «Le Circ du Soleil» (Arties, a <80 m)",
+   "nota": "tres ferratas del mismo complejo con la misma posición: revisar si son recorridos distintos con el mismo punto de inicio"
   }
  ]
 }
