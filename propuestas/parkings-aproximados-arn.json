@@ -1,0 +1,60 @@
+{
+ "version": "parkings-aproximados-arn v1 (2026-12-10 14:03, chat CanterMaps jueves)",
+ "nota": "Parkings de barrancos de Aragón (sin combinación de coches) que NO entran al mapa: la posición es de una fuente, pero no está claro que sea el mismo barranco o el mismo tramo, o es deducida. Revisar a mano antes de aplicar. Solo posición y enlace a la fuente.",
+ "filas": [
+  {
+   "id": "B-IB-0414",
+   "nombre": "Estrechos del Balcez",
+   "k": "ps",
+   "la": 42.240021,
+   "lo": -0.063322,
+   "fuente": "Descente-Canyon (parking de «Balcez [Estrechos del]») · https://www.descente-canyon.com/canyoning/canyon/2807/Balcez-Estrechos-del.html",
+   "motivo": "El punto del mapa está a ~3 km del inicio de Descente-Canyon; ya se aplicó este parking a B-OC-0009 «Estrechos de Balces». Puede ser un duplicado con la posición mal o otro tramo."
+  },
+  {
+   "id": "B-ARC-0004",
+   "nombre": "Barranco Estrecho Balced",
+   "k": "ps",
+   "la": 42.240021,
+   "lo": -0.063322,
+   "fuente": "Descente-Canyon · https://www.descente-canyon.com/canyoning/canyon/2807/Balcez-Estrechos-del.html",
+   "motivo": "Nombre parecido a «Estrechos del Balcez», pero el punto está a ~3 km; sin confirmar que sea el mismo."
+  },
+  {
+   "id": "B-IB-0859",
+   "nombre": "Gorgas de San Julián",
+   "k": "ps",
+   "la": 42.266098,
+   "lo": -0.451555,
+   "fuente": "Descente-Canyon (parking de «San Julian») · https://www.descente-canyon.com/canyoning/canyon/21538/San-Julian.html",
+   "motivo": "Descente-Canyon «San Julian» ya está unido a B-IB-0860 «Barranco de San Julián» (a 0,8 km). No está claro si las Gorgas son el mismo barranco o otro tramo."
+  },
+  {
+   "id": "B-IB-1409",
+   "nombre": "Barranco de Trigás Superior",
+   "k": "ps",
+   "la": 42.516933,
+   "lo": 0.377827,
+   "fuente": "Descente-Canyon (parking amont de «Trigas») · https://www.descente-canyon.com/canyoning/canyon/22589/Trigas.html",
+   "motivo": "Es el parking del tramo de Descente-Canyon (unido a B-IB-0779 «Barranco de Trigás»); el Superior empieza ~2,5 km más arriba."
+  },
+  {
+   "id": "B-IB-0797",
+   "nombre": "Barranco Gallinés Sup",
+   "k": "ps",
+   "la": 42.558834,
+   "lo": 0.28234,
+   "fuente": "Descente-Canyon (parking amont de «Gallines (inférieur)») · https://www.descente-canyon.com/canyoning/canyon/21535/Gallines-inferieur.html",
+   "motivo": "Es el parking del tramo inferior; el superior empieza más arriba (~1,5 km)."
+  },
+  {
+   "id": "B-IB-0898",
+   "nombre": "Barranco Argatín Sup",
+   "k": "ps",
+   "la": 42.21965,
+   "lo": 0.045383,
+   "fuente": "Descente-Canyon (parking de «Argatìn (inferior)») · https://www.descente-canyon.com/canyoning/canyon/2823/Argatin-inferior-.html",
+   "motivo": "Es el parking del tramo inferior (a ~0,6 km); el superior de Descente-Canyon (22694) no tiene parking."
+  }
+ ]
+}
