@@ -1,5 +1,5 @@
 {
-"version": "2026-12-10 13:58 (deportista local gal: + 28 zonas de escalada del directorio zonasdeescalada.com que faltan) · antes: 2026-12-10 13:22 (deportista local gal: + 12 cuevas BIC de Cantabria sin pareja en el mapa) · antes: 2026-12-10 13:02 (deportista local gal: + 5 cuevas del Anexo VII y 1 refugio-vivac del PRUG de Picos de Europa que no están en el mapa) · antes: 2026-12-10 12:49 (+21 zonas de escalada de Cantabria de theCrag)",
+"version": "2026-12-10 13:52 (deportista local gal: + 2 refugios de Asturias de vivirasturias.com) · antes: 2026-12-10 13:58 (deportista local gal: + 28 zonas de escalada del directorio zonasdeescalada.com que faltan) · antes: 2026-12-10 13:22 (deportista local gal: + 12 cuevas BIC de Cantabria sin pareja en el mapa) · antes: 2026-12-10 13:02 (deportista local gal: + 5 cuevas del Anexo VII y 1 refugio-vivac del PRUG de Picos de Europa que no están en el mapa) · antes: 2026-12-10 12:49 (+21 zonas de escalada de Cantabria de theCrag)",
 "nota": "Sitios que un deportista local de Galicia, Asturias, Cantabria y León echa en falta en CanterMaps y que SOLO aparecen en fuentes con derechos (guías, webs, apps) sin coordenadas reutilizables: aquí solo nombre, actividad, municipio/zona y enlace a su ficha, para revisión. No se copian textos, fotos, topos ni coordenadas de esas fuentes. Si se confirma la posición con una fuente abierta (OSM, datos oficiales) o con permiso, se pueden pasar al mapa.",
 "cols": [
 "nombre",
@@ -2017,6 +2017,24 @@
 "https://www.madboulder.org/mens",
 "madboulder.org (contenido con derechos; solo enlace)",
 "Zona de boulder de granito que no está en el mapa ni en las listas de propuestas; sin coordenadas."
+],
+[
+"Refugio del Llano",
+"refugio",
+"Quirós (Asturias)",
+"Asturias",
+"https://www.vivirasturias.com/refugios-asturias/i/54690993/refugio-del-llano",
+"vivirasturias.com (contenido con derechos; solo enlace)",
+"Refugio en El Llano (Quirós), junto al Camín Real de la Mesa; no está en el mapa con ese nombre. Sin coordenadas abiertas: buscar en OSM o en datos oficiales."
+],
+[
+"Albergue de Fayacaba",
+"refugio",
+"Bimenes (Asturias)",
+"Asturias",
+"https://www.vivirasturias.com/refugios-asturias/i/54691045/albergue-de-fayacaba",
+"vivirasturias.com (contenido con derechos; solo enlace)",
+"Albergue/refugio en Melendreros (Bimenes); en OSM solo está el lugar «Fayacava», sin el albergue."
 ]
 ]
 }
