@@ -1,12 +1,21 @@
 {
   "_LEEME": "Configuración del servidor de CanterMaps (Apps Script v5). El servidor la lee cada 10 minutos desde la web de pruebas. Cambiar aquí tipos de envío, campos, límites, lectura pública, avisos y dominios del proxy SIN tocar Apps Script. Lo que nunca se puede hacer público (correo, teléfono, móvil…) está fijado en el código. Para aplicarlo al momento: panel → g_config_recargar.",
-  "version": "2026-12-10a",
+  "version": "2026-12-10b",
   "mantenimiento": false,
   "publico": {
     "cuentas_visibles": false,
     "fuiste_por_servidor": true
   },
   "proxy": [],
+  "comentarios": {
+    "_LEEME": "Servidor v5.3. Filtro de los comentarios de «¿Fuiste?»: los que lleven alguna de las «palabras» no se publican hasta que Rafael los apruebe en el panel (Comentarios). Sin tildes; «*» al final = empieza por; se admiten frases. «palabras» SUSTITUYE a la lista de fábrica del servidor; «palabras_mas» se SUMA. denuncias_ocultar: con cuántas denuncias se oculta solo. filtro: false lo apaga.",
+    "filtro": true,
+    "denuncias_ocultar": 2,
+    "denuncias_disp_dia": 10,
+    "denuncias_dia": 300,
+    "palabras_mas": [],
+    "palabras": ["puta", "putas", "puto", "putos", "hijoputa", "hijoputas", "hijodeputa", "hijo de puta", "hija de puta", "gilipollas", "cabron", "cabrona", "cabrones", "mierda", "maricon", "maricones", "subnormal", "subnormales", "imbecil", "imbeciles", "idiota", "idiotas", "zorra", "polla", "coño", "joder", "follar", "pendejo", "capullo", "mamon", "estafa", "estafador", "estafadores", "fill de puta", "cabro", "merda", "collons", "malparit", "malparida", "putakume", "kabroi", "ergel", "astakilo", "carallo", "fillo de puta", "pailan", "merde", "putain", "connard", "connasse", "salope", "encule", "pute", "batard", "fils de pute", "fuck*", "shit", "bitch", "asshole", "bastard", "cunt", "dick", "nigger", "faggot", "whore", "slut", "scam", "scammer", "viagra", "bitcoin", "crypto", "criptomonedas", "onlyfans", "porno", "porn", "sexo", "whatsapp", "telegram", "gana dinero", "te voy a matar", "nazi", "nazis"]
+  },
   "tipos": {
     "validacion": {
       "desc": "«¿Fuiste?» de las fichas (con estrellas y preguntas cortas)",

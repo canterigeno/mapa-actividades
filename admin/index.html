@@ -53,7 +53,7 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:12px;background:#0b141b
 <header><h1>CanterMaps · panel</h1><button id="recargar" type="button">↻</button><button id="salir" type="button">Salir</button></header>
 <nav id="tabs">
   <button data-t="res" class="on">📊 Resumen</button><button data-t="pai">🌍 Países e idiomas</button><button data-t="mir">👀 Qué miran</button>
-  <button data-t="int">☕ Interacción</button><button data-t="edi">✏️ Ediciones<span class="n" id="nPend">0</span></button><button data-t="his">🕘 Historial</button><button data-t="buz">📬 Buzón</button><button data-t="fal">🐞 Fallos</button>
+  <button data-t="int">☕ Interacción</button><button data-t="edi">✏️ Ediciones<span class="n" id="nPend">0</span></button><button data-t="his">🕘 Historial</button><button data-t="buz">📬 Buzón</button><button data-t="fal">🐞 Fallos</button><button data-t="com">💬 Comentarios<span class="n" id="nCom" hidden>0</span></button>
 </nav>
 <main>
   <section id="t-res"><div class="kpis" id="kpis"></div><div class="tar"><h2>Visitas por día — últimos 30 días</h2><p class="mut">Visitas a páginas (sin eventos) de las rutas que entran en el top 100 de GoatCounter: es orientativo; las cifras de arriba salen del total y son las buenas.</p><div id="graf"></div></div><p id="resErr" class="mut"></p></section>
@@ -70,9 +70,10 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:12px;background:#0b141b
   <section id="t-his" hidden><div class="tar"><h2>Cambios aprobados, rechazados y deshechos</h2><div id="historial"></div></div></section>
   <section id="t-buz" hidden><div id="buzon"></div></section>
   <section id="t-fal" hidden><div id="fallos"></div></section>
+  <section id="t-com" hidden><div class="tar"><h2>Comentarios para revisar</h2><p class="mut">Comentarios de «¿Fuiste?» que el filtro automático ha retenido (insultos o palabras sospechosas) o que han recibido 2 denuncias. Mientras están aquí NO se ven en la web (sus estrellas sí cuentan). «Aprobar» lo vuelve a mostrar; «Borrar» lo quita para siempre.</p></div><div id="comentarios"></div></section>
 </main>
 </div>
 <script src="../vendor/leaflet.min.js"></script>
-<script src="panel.js?v=3.30b"></script>
+<script src="panel.js?v=3.32"></script>
 </body>
 </html>

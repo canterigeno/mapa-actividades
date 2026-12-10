@@ -27,7 +27,7 @@ let ESQ = null, PEND = [], TODAS = [];
 //    {ok:false, error:'sin_conexion'} (no se pierde nada: la tarjeta sigue ahí para repetir). El servidor ya protege las repeticiones
 //    (buzon_pasar → ya_pasada; deshacer → no_aprobada; decidir solo reescribe el mismo estado).
 const API_INTENTOS = 4, API_ESPERA = [1000, 2000, 4000, 8000], API_LIMITE = 30000;
-const LECTURAS = new Set(['stats', 'pendientes', 'lista', 'historial', 'buzon', 'fallos', 'foto', 'fallo_foto']);
+const LECTURAS = new Set(['stats', 'pendientes', 'lista', 'historial', 'buzon', 'fallos', 'foto', 'fallo_foto', 'com_lista']);
 const API_MEM = {}, API_VUELO = {}, API_TABS = {}, CACHE_PRE = 'cm-admin-c-';
 let TAB_ACT = 'res';
 function redEstado(txt) { let el = $('redEst'); if (!el) { el = document.createElement('div'); el.id = 'redEst'; el.setAttribute('role', 'status');
@@ -109,7 +109,7 @@ function abreTab(t) {
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
   document.querySelectorAll('main section').forEach(s => s.hidden = s.id !== 't-' + t);
   if (!CARGA[t]) { CARGA[t] = 1; TAB_ACT = t; delete VIEJO[t];
-    ({res: resumen, pai: paises, mir: miran, int: interaccion, edi: ediciones, his: historial, buz: buzon, fal: fallos})[t]().then(() => notaViejo(t)).catch(e => { delete CARGA[t]; avisa(t, e); }); }
+    ({res: resumen, pai: paises, mir: miran, int: interaccion, edi: ediciones, his: historial, buz: buzon, fal: fallos, com: comentarios})[t]().then(() => notaViejo(t)).catch(e => { delete CARGA[t]; avisa(t, e); }); }
   if (t === 'mir' && ZMAP) setTimeout(() => ZMAP.invalidateSize(), 50);
 }
 function avisa(t, e) { const s = $('t-' + t); s.insertAdjacentHTML('afterbegin', `<p class="err">${esc(e.message || e)} <button type="button" class="btn gris" data-a="reintenta" data-t="${esc(t)}">Reintentar</button></p>`); }   // v3.29: con «Reintentar»
@@ -572,13 +572,32 @@ async function fallos() {
 async function faFoto(i, b) { const j = await api('fallo_foto', {id: FALLOS[i].id}); const d = b.closest('.tar').querySelector('.fafoto'); d.innerHTML = j.ok ? `<img src="${j.data}" alt="captura" style="max-width:100%">` : '<p class="err">Sin captura.</p>'; }
 async function faEst(i, b) { const j = await api('fallo_estado', {id: FALLOS[i].id, estado: b.dataset.e}); if (j.ok) { FALLOS[i].estado = b.dataset.e; delete CARGA.fal; abreTab('fal'); } else b.insertAdjacentHTML('afterend', `<span class="err">${esc(j.error)}</span>`); }
 
+// ---------- v3.32 (Rafael 2026-12-10 09:13): COMENTARIOS PARA REVISAR (servidor v5.3: com_lista / com_decidir) ----------
+let COMENT = [];
+async function comentarios() {
+  const j = await api('com_lista');
+  if (!j.ok) { $('comentarios').innerHTML = j.error === 'accion' ? '<p class="err">El servidor aún no tiene la revisión de comentarios (hace falta la v5.3).</p>' : `<p class="err">${esc(j.error || 'error')}</p>`; return; }
+  COMENT = j.comentarios || []; const n = $('nCom'); if (n) { n.textContent = COMENT.length; n.hidden = !COMENT.length; }
+  $('comentarios').innerHTML = COMENT.length ? COMENT.map((c, i) => `<div class="tar"><div class="cab"><b>💬 ${esc(c.fecha)}</b> <span class="mut">${esc(c.nombre || c.punto || '')}${c.punto ? ' (' + esc(c.punto) + ')' : ''}${c.nota ? ' · ' + '★'.repeat(Math.max(0, Math.min(5, +c.nota || 0))) : ''}</span></div>
+      <p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(c.texto)}</p><p class="mut">Retenido por: ${esc(c.motivo)}${c.denuncias ? ' · ' + esc(c.denuncias) + ' denuncia' + (+c.denuncias === 1 ? '' : 's') : ''}</p>
+      <p><button data-a="comAprobar" data-i="${i}">✅ Aprobar (se vuelve a mostrar)</button> <button data-a="comBorrar" data-i="${i}">🗑 Borrar</button></p></div>`).join('') : '<p class="vacio">Ningún comentario para revisar.</p>';
+}
+async function comDecide(i, decision, b) {
+  const c = COMENT[i]; if (!c) return;
+  if (decision === 'borrar' && !confirm('¿Borrar este comentario para siempre? (la nota de estrellas se conserva)')) return;
+  b.disabled = true; const j = await api('com_decidir', {cid: c.cid, t: c.t, decision});
+  if (j.ok) { Object.keys(API_MEM).forEach(k => { if (k.indexOf('com_lista') === 0) delete API_MEM[k]; }); delete CARGA.com; abreTab('com'); }
+  else { b.disabled = false; b.insertAdjacentHTML('afterend', ` <span class="err">${esc(j.error === 'sin_conexion' ? 'Sin conexión: inténtalo otra vez.' : j.error)}</span>`); }
+}
+async function contarCom() { try { const j = await api('com_lista'); const n = $('nCom'); if (j.ok && n) { n.textContent = (j.comentarios || []).length; n.hidden = !(j.comentarios || []).length; } } catch (e) {} }
+
 document.addEventListener('click', ev => { const b = ev.target.closest && ev.target.closest('[data-a]'); if (!b) return; const i = +b.dataset.i;
   ({foto: () => verFoto(i), aprobar: () => decide(i, 'aprobar'), rechazar: () => decide(i, 'rechazar'), editar: () => editaAntes(i), hist: () => verHist(i),
-    aprobarEd: () => apruebaEditado(i), deshacer: () => deshaz(b.dataset.id, b), faFoto: () => faFoto(i, b), faEst: () => faEst(i, b),
+    aprobarEd: () => apruebaEditado(i), deshacer: () => deshaz(b.dataset.id, b), faFoto: () => faFoto(i, b), faEst: () => faEst(i, b), comAprobar: () => comDecide(i, 'aprobar', b), comBorrar: () => comDecide(i, 'borrar', b),
     reintenta: () => { const t = b.dataset.t; delete CARGA[t]; Object.keys(API_MEM).forEach(k => { if (API_TABS[k] && API_TABS[k].has(t)) delete API_MEM[k]; }); STATS = {}; limpiaSec(t); abreTab(t); },
     bzAprobar: () => bzPasar(i, true, b), bzEditar: () => bzPasar(i, false, b), bzRechazar: () => bzEstado(i, 'rechazada', b), bzHecha: () => bzEstado(i, 'hecha', b), bzArchivar: () => bzEstado(i, 'archivada', b)})[b.dataset.a]();
 });
 // ---------- arranque ----------
-function arranca() { $('login').hidden = true; $('app').hidden = false; contarPend(); abreTab('res'); }
+function arranca() { $('login').hidden = true; $('app').hidden = false; contarPend(); contarCom(); abreTab('res'); }
 if (!SRV) { $('login').hidden = false; $('le').textContent = 'El servidor aún no está configurado.'; }
 else if (SES) arranca(); else $('login').hidden = false;

@@ -1,3 +1,5 @@
+// CanterMaps v3.32 (2026-12-10, Rafael 09:13: COMENTARIOS de otros usuarios en la ficha —los de «¿Fuiste?», ya filtrados por el servidor v5.3— con botón
+// «Denunciar» junto a cada uno: una denuncia por dispositivo y comentario; con 2 el servidor lo oculta y pasa a revisión en el panel). Antes:
 // CanterMaps v2.57 (2026-12-08, E-114 cola 14:19: burbujas que se quedaban invisibles al cambiar filtros varias veces; ver «E-114 v2.57» abajo).
 // CanterMaps v2.47 (2026-12-07, E-114 cola 15:05–17:11, DEPURACIÓN: contador «Ver mapa» con fuera de España, radio con casilla editable
 // y barra de 1 km, «Ver mapa» encuadra el grueso de puntos sin aislados, icono roto del punto añadido, nombre opcional en pernocta y
@@ -2014,7 +2016,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.31';
+const APP_V = 'v3.32';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
@@ -2833,7 +2835,54 @@ addEventListener('load', () => setTimeout(() => { try { const u = window.CM_EDIC
     const filas = [].concat(a && a.ok && Array.isArray(a.filas) ? a.filas : [], b && b.ok && Array.isArray(b.filas) ? b.filas : []);
     if (!filas.length && !(a && a.ok)) return;
     filas.sort((x, y) => String(x.f).localeCompare(String(y.f)));
-    const M = notasCalcula(filas); for (const id in M) if (!/^(__proto__|constructor|prototype)$/.test(id)) VAL[id] = Object.assign(VAL[id] || {}, {st: M[id]}); window.NOTAS_FECHA = (b && b.fecha) || (a && a.fecha) || ''; }); } catch (e) {} }, 1500));
+    const M = notasCalcula(filas); for (const id in M) if (!/^(__proto__|constructor|prototype)$/.test(id)) VAL[id] = Object.assign(VAL[id] || {}, {st: M[id]}); window.NOTAS_FECHA = (b && b.fecha) || (a && a.fecha) || ''; try { comCarga(b && b.ok && Array.isArray(b.filas) ? b.filas : []); } catch (e) {} }); } catch (e) {} }, 1500));
+// ---------- v3.32 (Rafael 2026-12-10 09:13): COMENTARIOS de usuarios en la ficha + «Denunciar» ----------
+// Salen los comentarios de «¿Fuiste?» que da el servidor (?a=leer&t=validacion) y SOLO los que traen «cid»: el servidor v5.3 se lo pone a los
+// que han pasado su filtro (sin teléfonos, correos ni enlaces; los que llevan insultos o tienen 2 denuncias no salen hasta que Rafael los
+// revise en el panel). Con un servidor más antiguo no sale ninguno. «Denunciar»: una vez por dispositivo y comentario (el servidor lo comprueba).
+let COMS = Object.create(null), COM_T0 = 0;
+const COM_DEN_K = 'cm-denunciados-v1', COM_MAX_FICHA = 8;
+function comDenLee() { try { const a = JSON.parse(localStorage.getItem(COM_DEN_K) || '[]'); return Array.isArray(a) ? a.map(String) : []; } catch (e) { return []; } }
+function comCarga(filas) {
+  const M = Object.create(null), MALO = /^(__proto__|constructor|prototype)$/;
+  for (const f of filas || []) { if (!f || !Array.isArray(f.items)) continue;
+    for (const it of f.items) { if (!it || typeof it.com !== 'string' || !it.com.trim() || typeof it.cid !== 'string' || !/^G\d{12,20}:(\d{1,3}|t)$/.test(it.cid)) continue;
+      const id = String(it.id || ''); if (!id || MALO.test(id)) continue;
+      (M[id] || (M[id] = [])).push({c: it.com.trim().slice(0, 500), f: String(f.f || '').slice(0, 10), cid: it.cid, n: +it.nota >= 1 && +it.nota <= 5 ? Math.round(+it.nota) : 0}); } }
+  for (const id in M) M[id].sort((x, y) => y.f.localeCompare(x.f));   // lo más reciente arriba
+  COMS = M; comPinta();
+}
+function comPinta() {   // pone (o quita) el bloque de comentarios en la ficha abierta, si es la del último valCand
+  const cuerpo = $('fichaC0'); if (!cuerpo || $('ficha').hidden) return;
+  const viejo = cuerpo.querySelector('.ucom'); if (viejo) viejo.remove();
+  if (!VALCAND || !FICHA_LL) return;
+  if (Math.abs(FICHA_LL[0] - VALCAND.la) > 1e-6 || Math.abs(FICHA_LL[1] - VALCAND.lo) > 1e-6) { if (!FICHA || FICHA.la !== VALCAND.la || FICHA.lo !== VALCAND.lo) return; }
+  const L = COMS[VALCAND.a[0]]; if (!L || !L.length) return;
+  const den = comDenLee(), caja = document.createElement('div'); caja.className = 'ucom'; caja.dataset.id = VALCAND.a[0];
+  const t = document.createElement('b'); t.textContent = '💬 Comentarios de usuarios'; caja.appendChild(t);
+  for (const c of L.slice(0, COM_MAX_FICHA)) { const d = document.createElement('div'); d.className = 'uc1';
+    const p = document.createElement('span'); p.className = 'uct'; p.textContent = c.c; d.appendChild(p);
+    const m = document.createElement('small'); m.textContent = (c.n ? '★'.repeat(c.n) + ' · ' : '') + valFecha(c.f); d.appendChild(m);
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'ucden'; b.dataset.cid = c.cid; b.title = 'Avisar de que este comentario no debería estar aquí';
+    if (den.indexOf(c.cid) >= 0) { b.textContent = 'Denunciado ✓'; b.disabled = true; } else b.textContent = '⚑ Denunciar';
+    d.appendChild(b); caja.appendChild(d); }
+  const pie = document.createElement('small'); pie.className = 'ucpie'; pie.textContent = 'Opiniones de otros usuarios. Si alguna no debería estar aquí, pulsa «Denunciar» y la revisamos.'; caja.appendChild(pie);
+  const buz = cuerpo.querySelector('.fbuz'); if (buz) cuerpo.insertBefore(caja, buz); else cuerpo.appendChild(caja);
+  COM_T0 = Date.now();
+}
+async function comDenuncia(b) {
+  const cid = b.dataset.cid, srv = window.CM_EDICION && window.CM_EDICION.srv; if (!cid || !srv || b.disabled) return;
+  if (!confirm('¿Denunciar este comentario?\n\nÚsalo si es ofensivo, publicidad, lleva datos personales o no tiene que ver con el sitio. Lo revisaremos.')) return;
+  b.disabled = true; const antes = b.textContent; b.textContent = 'Enviando…';
+  let j = null;
+  try { j = await (await (window.CM_FETCH || fetch)(srv, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'},
+    body: JSON.stringify({a: 'denunciar', cid, t: 'validacion', disp: dispositivo(), abierto_ms: Math.max(Date.now() - COM_T0, 1500), trampa: ''})})).json(); } catch (e) {}
+  if (j && j.ok) { const L = comDenLee(); if (L.indexOf(cid) < 0) L.push(cid); try { localStorage.setItem(COM_DEN_K, JSON.stringify(L.slice(-300))); } catch (e) {}
+    b.textContent = 'Denunciado ✓'; aviso('Gracias: revisaremos ese comentario.', 3500); return; }
+  b.disabled = false; b.textContent = antes;
+  aviso(j && j.error === 'limite' ? 'Has llegado al máximo de denuncias por hoy.' : j && j.error === 'cid' ? 'Ese comentario ya no está publicado.' : j && j.error === 'accion' ? 'Todavía no se puede denunciar desde aquí.' : 'No se ha podido enviar la denuncia. Inténtalo más tarde.', 4000);
+}
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('button.ucden'); if (b) comDenuncia(b); });
 function valDia(t) { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 function valFecha(s) { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(s || ''); return m ? m[3] + '/' + m[2] + '/' + m[1] : ''; }
 function valIdX(x) { return x.osm || (x.k + '@' + x.la + ',' + x.lo); }
@@ -2850,7 +2899,7 @@ function valMira(id, k, n, tp, la, lo) {
 // v2.53 (Rafael 2026-12-08 00:40): el «¿Fuiste?» ya NO se arma al abrir la ficha, sino al pulsar «Cómo llegar» (a ese sitio o a uno de sus
 // parkings) dentro de la ficha; sale a las VAL_HORAS (48 h). La ficha abierta deja su candidato; el clic lo confirma si sigue siendo esa ficha.
 let VALCAND = null;
-function valCand(id, k, n, tp, la, lo) { VALCAND = {a: [id, k, n, tp, la, lo], la, lo}; }
+function valCand(id, k, n, tp, la, lo) { VALCAND = {a: [id, k, n, tp, la, lo], la, lo}; setTimeout(() => { try { comPinta(); } catch (e) {} }, 0);   /* v3.32: comentarios de la ficha */ }
 document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href*="google.com/maps/dir"]'); if (!a || !a.closest('#ficha') || !VALCAND) return;
   const ll = FICHA_LL; if (!ll || Math.abs(ll[0] - VALCAND.la) > 1e-6 || Math.abs(ll[1] - VALCAND.lo) > 1e-6) { if (!FICHA || FICHA.la !== VALCAND.la || FICHA.lo !== VALCAND.lo) return; }
   valMira(...VALCAND.a); }, true);
