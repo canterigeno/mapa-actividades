@@ -1,3 +1,4 @@
+// CanterMaps v3.45 (2026-12-10 14:17, petición de Rafael 13:38): en la ficha de un barranco CON combinación de coches y sin parking de abajo (P↓), aviso «⚠️ Combinación de coches: falta el parking de abajo, márcalo si lo conoces» con el botón de marcarlo (antes salía «sin verificar — mira la reseña o Wikiloc»).
 // CanterMaps v3.44 (2026-12-10 13:43, decisión de Rafael 13:29): tipo nuevo ESQUÍ NÓRDICO (t = n): casilla «🎿 Esquí nórdico» en Actividades, icono propio (fondista, turquesa), leyenda, contador de la cabecera, buscador (nórdico/fondo) y ficha con km de circuitos, altitud y servicios; 14 estaciones de España y Andorra (OpenStreetMap, ODbL) y 166 domaines nordiques de Francia (Data ES, Licence Ouverte 2.0)
 // CanterMaps v3.43 (2026-12-10 13:50, Rafael 13:31): FILTROS DE ESCALADA en el panel «🧗 Escalada»: tipo de escalada, grado desde/hasta, nº de vías mínimo, roca, orientación (sol/sombra), vía más larga / varios largos, regulación (ocultar prohibidas o con fechas / solo reguladas) y «solo con croquis»; valen para OSM, otras fuentes y Camptocamp; «Incluir las que no tienen el dato» marcada por defecto.
 // CanterMaps v3.42 (2026-12-10 13:35, coordinador): los grados que solo vienen de 27crags se marcan aproximados («≈ 6a a 7b+ (aproximados, 27crags)»); antes de crear una zona nueva se buscan duplicados también en las escuelas de Camptocamp.
@@ -735,6 +736,8 @@ function fichaParkings(p) {
     if (!x && k === 'i' && p.t === 'f') return `<div class="pkr"><span class="pkb" style="background:${PK[k].col}">${PK[k].ic}</span> <b>${nom}</b> <small>(solo si es distinto del de inicio)</small> · ${marca}</div>`;
     // v2.77 (Rafael 2026-12-08 11:52): sin parking inferior conocido ya no se pinta como un segundo parking (P↓ «sin dato» parecía que había dos)
     if (!x && k === 'i' && p.t === 'b' && !comb) return `<div class="pkr pkno"><small>Combinación de coches: ${p.comb ? 'no hace falta' : 'sin dato'}${p.comb ? '' : ' (si la hay, puedes marcar el parking de salida)'}</small>${p.comb ? '' : marca}</div>`;
+    // v3.45 (Rafael 2026-12-10 13:38): barranco CON combinación de coches y sin parking de abajo → aviso claro para que lo marque quien lo conozca
+    if (!x && k === 'i' && p.t === 'b' && comb) return `<div class="pkr pkfalta"><span class="pkb" style="background:${PK[k].col}">${PK[k].ic}</span> <b>⚠️ Combinación de coches: falta el parking de abajo, márcalo si lo conoces</b> · ${marca}</div>`;
     if (!x) return false ? ''
       : `<div class="pkr"><span class="pkb" style="background:${PK[k].col}">${PK[k].ic}</span> <b>${nom}</b> <small>(${PK[k].sub})</small>: sin verificar — mira la reseña o Wikiloc · ${marca}</div>`;
     return `<div class="pkr"><span class="pkb" style="background:${PK[k].col}">${uno ? 'P' : PK[k].ic}</span> <b>${nom}</b>${uno ? '' : ` <small>(${PK[k].sub})</small>`}<br><a class="navb" href="${ir(x.la, x.lo)}" target="_blank" rel="noopener" title="Cómo llegar a este parking (GPS)" aria-label="Cómo llegar a este parking (GPS)">${GPSI} GPS</a> <button type="button" class="pkmap" data-on="verPk" data-a="${encA(p.id, k)}">🗺 Mapa</button> · ${marca}<br><small>Origen: ${origen(x.fu)}</small></div>`; };
@@ -2243,7 +2246,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.44';
+const APP_V = 'v3.45';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
