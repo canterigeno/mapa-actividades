@@ -22,7 +22,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Lee las fichas (despacio)
-        run: timeout 330m python3 -u verificador/espeleoindex_aprox.py --max-minutos 320 --pausa 1.2 ${{ github.event.inputs.todas == 'true' && '--todas' || '' }} || true
+        run: |
+          git fetch -q origin main && git reset -q --hard FETCH_HEAD   # lo último (también lo que guardó una pasada anterior)
+          timeout 330m python3 -u verificador/espeleoindex_aprox.py --max-minutos 320 --pausa 1.2 ${{ github.event.inputs.todas == 'true' && '--todas' || '' }} || true
       - name: Aplica a datos.json y guarda
         if: always()
         run: |
