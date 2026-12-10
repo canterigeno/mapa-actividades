@@ -1,0 +1,3549 @@
+{
+ "zona": "Cataluña y Andorra",
+ "generado": "2026-12-10 13:31",
+ "nota": "Propuestas del escalador local cat para el integrador. Solo datos factuales en palabras propias (roca, estilo, nº de vías aproximado, grados, altura) y ENLACES; no se copia ninguna reseña, croquis ni imagen. Formatos como en escalada.json: estilos con las letras de la web (d deportiva, c clásica, b bloque, l varios largos, w psicobloc, t top-rope, x mixta, h hielo); roca en inglés como OSM (limestone, conglomerate, granite…); orient con puntos cardinales (N, S, E, O, NE…; «todas» si la fuente dice todas). «origen» = portal oficial del que salió el punto (se conserva solo como origen). Un campo que no está es que no hay fuente fiable para él.",
+ "items": [
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "r18940644",
+    "nombre": "Siurana",
+    "lat": 41.26199,
+    "lon": 0.93803
+   },
+   "campos": {
+    "nombre": "Siurana",
+    "zona": "Siurana (Cornudella de Montsant, Priorat)",
+    "estilos": "d",
+    "roca": "limestone",
+    "orient": "todas",
+    "nv": 1000,
+    "gmin": "4b",
+    "gmax": "9b+",
+    "long_max": 90,
+    "acceso": "De 5 a 35 min a pie según el sector (climbingaway).",
+    "parking": [
+     41.258499,
+     0.936139
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/siurana",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/siurana",
+    "regulacion": "Zona muy concurrida: el Ayuntamiento de Cornudella controla el acceso de coches al pueblo de Siurana en días punta (diarimes 2021) y la Generalitat prepara el Parc Natural de les Muntanyes de Prades (arranque previsto a mediados de 2026). https://www.diarimes.com/es/camp-tarragona/170421/cornudella-evita-colapsos-siurana-con-primer-control-accesos_29448.html"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/siurana",
+    "https://climbingaway.fr/en/climbing-areas/siurana",
+    "https://www.diarimes.com/es/camp-tarragona/170421/cornudella-evita-colapsos-siurana-con-primer-control-accesos_29448.html",
+    "https://www.diarimes.com/ca/camp-tarragona/251022/parc-natural-les-muntanyes-prades-posara-marxa-mitjans-2026_196040.html"
+   ],
+   "confianza": "alta",
+   "nota": "Fila oculta hoy («solo nombre»): con estos datos debería verse. nº de vías: «más de 1.000» (climbingaway); la guía citada en theCrag habla de más de 2.000. Grado máx. 9b+ según la guía citada en theCrag; mín. 4b según climbingaway. Altura máx. 90 m (climbingaway; los sectores deportivos rondan 20–35 m)."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w182992398",
+    "nombre": "Can Marges",
+    "lat": 41.26078,
+    "lon": 0.94308
+   },
+   "campos": {
+    "zona": "Siurana (Cornudella de Montsant, Priorat)",
+    "estilos": "d",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/siurana",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/siurana",
+    "regulacion": "Zona muy concurrida: el Ayuntamiento de Cornudella controla el acceso de coches al pueblo de Siurana en días punta (diarimes 2021) y la Generalitat prepara el Parc Natural de les Muntanyes de Prades (arranque previsto a mediados de 2026). https://www.diarimes.com/es/camp-tarragona/170421/cornudella-evita-colapsos-siurana-con-primer-control-accesos_29448.html"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/siurana",
+    "https://climbingaway.fr/en/climbing-areas/siurana",
+    "https://www.diarimes.com/es/camp-tarragona/170421/cornudella-evita-colapsos-siurana-con-primer-control-accesos_29448.html",
+    "https://www.diarimes.com/ca/camp-tarragona/251022/parc-natural-les-muntanyes-prades-posara-marxa-mitjans-2026_196040.html"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n1933364128",
+    "nombre": "L'Herbolari",
+    "lat": 41.26431,
+    "lon": 0.92912
+   },
+   "campos": {
+    "zona": "Siurana (Cornudella de Montsant, Priorat)",
+    "estilos": "d",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/siurana",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/siurana",
+    "regulacion": "Zona muy concurrida: el Ayuntamiento de Cornudella controla el acceso de coches al pueblo de Siurana en días punta (diarimes 2021) y la Generalitat prepara el Parc Natural de les Muntanyes de Prades (arranque previsto a mediados de 2026). https://www.diarimes.com/es/camp-tarragona/170421/cornudella-evita-colapsos-siurana-con-primer-control-accesos_29448.html"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/siurana",
+    "https://climbingaway.fr/en/climbing-areas/siurana",
+    "https://www.diarimes.com/es/camp-tarragona/170421/cornudella-evita-colapsos-siurana-con-primer-control-accesos_29448.html",
+    "https://www.diarimes.com/ca/camp-tarragona/251022/parc-natural-les-muntanyes-prades-posara-marxa-mitjans-2026_196040.html"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w294870070",
+    "nombre": "Can Marges",
+    "lat": 41.26059,
+    "lon": 0.94354
+   },
+   "campos": {
+    "zona": "Siurana (Cornudella de Montsant, Priorat)",
+    "estilos": "d",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/siurana",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/siurana",
+    "regulacion": "Zona muy concurrida: el Ayuntamiento de Cornudella controla el acceso de coches al pueblo de Siurana en días punta (diarimes 2021) y la Generalitat prepara el Parc Natural de les Muntanyes de Prades (arranque previsto a mediados de 2026). https://www.diarimes.com/es/camp-tarragona/170421/cornudella-evita-colapsos-siurana-con-primer-control-accesos_29448.html"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/siurana",
+    "https://climbingaway.fr/en/climbing-areas/siurana",
+    "https://www.diarimes.com/es/camp-tarragona/170421/cornudella-evita-colapsos-siurana-con-primer-control-accesos_29448.html",
+    "https://www.diarimes.com/ca/camp-tarragona/251022/parc-natural-les-muntanyes-prades-posara-marxa-mitjans-2026_196040.html"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1225394196",
+    "nombre": "Espero Primavera",
+    "lat": 41.26419,
+    "lon": 0.93895
+   },
+   "campos": {
+    "zona": "Siurana (Cornudella de Montsant, Priorat)",
+    "estilos": "d",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/siurana",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/siurana",
+    "regulacion": "Zona muy concurrida: el Ayuntamiento de Cornudella controla el acceso de coches al pueblo de Siurana en días punta (diarimes 2021) y la Generalitat prepara el Parc Natural de les Muntanyes de Prades (arranque previsto a mediados de 2026). https://www.diarimes.com/es/camp-tarragona/170421/cornudella-evita-colapsos-siurana-con-primer-control-accesos_29448.html"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/siurana",
+    "https://climbingaway.fr/en/climbing-areas/siurana",
+    "https://www.diarimes.com/es/camp-tarragona/170421/cornudella-evita-colapsos-siurana-con-primer-control-accesos_29448.html",
+    "https://www.diarimes.com/ca/camp-tarragona/251022/parc-natural-les-muntanyes-prades-posara-marxa-mitjans-2026_196040.html"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n3170888736",
+    "nombre": "Recingle del Tití",
+    "lat": 41.2627,
+    "lon": 0.93193
+   },
+   "campos": {
+    "zona": "Siurana (Cornudella de Montsant, Priorat)",
+    "estilos": "d",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/siurana",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/siurana",
+    "regulacion": "Zona muy concurrida: el Ayuntamiento de Cornudella controla el acceso de coches al pueblo de Siurana en días punta (diarimes 2021) y la Generalitat prepara el Parc Natural de les Muntanyes de Prades (arranque previsto a mediados de 2026). https://www.diarimes.com/es/camp-tarragona/170421/cornudella-evita-colapsos-siurana-con-primer-control-accesos_29448.html"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/siurana",
+    "https://climbingaway.fr/en/climbing-areas/siurana",
+    "https://www.diarimes.com/es/camp-tarragona/170421/cornudella-evita-colapsos-siurana-con-primer-control-accesos_29448.html",
+    "https://www.diarimes.com/ca/camp-tarragona/251022/parc-natural-les-muntanyes-prades-posara-marxa-mitjans-2026_196040.html"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n10925756404",
+    "nombre": "El Didot",
+    "lat": 41.26694,
+    "lon": 0.95902
+   },
+   "campos": {
+    "zona": "Siurana (Cornudella de Montsant, Priorat)",
+    "estilos": "d",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/siurana",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/siurana",
+    "regulacion": "Zona muy concurrida: el Ayuntamiento de Cornudella controla el acceso de coches al pueblo de Siurana en días punta (diarimes 2021) y la Generalitat prepara el Parc Natural de les Muntanyes de Prades (arranque previsto a mediados de 2026). https://www.diarimes.com/es/camp-tarragona/170421/cornudella-evita-colapsos-siurana-con-primer-control-accesos_29448.html"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/siurana",
+    "https://climbingaway.fr/en/climbing-areas/siurana",
+    "https://www.diarimes.com/es/camp-tarragona/170421/cornudella-evita-colapsos-siurana-con-primer-control-accesos_29448.html",
+    "https://www.diarimes.com/ca/camp-tarragona/251022/parc-natural-les-muntanyes-prades-posara-marxa-mitjans-2026_196040.html"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1224837581",
+    "nombre": "Duc",
+    "lat": 41.24001,
+    "lon": 0.93504
+   },
+   "campos": {
+    "zona": "Arbolí / Siurana (Baix Camp)",
+    "estilos": "d",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/arboli",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/arboli"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/arboli",
+    "https://climbingaway.fr/en/climbing-areas/arboli"
+   ],
+   "confianza": "baja",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n9568248610",
+    "nombre": "El Falcó",
+    "lat": 41.25079,
+    "lon": 0.94491
+   },
+   "campos": {
+    "zona": "Arbolí / Siurana (Baix Camp)",
+    "estilos": "d",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/arboli",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/arboli"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/arboli",
+    "https://climbingaway.fr/en/climbing-areas/arboli"
+   ],
+   "confianza": "baja",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1294657854",
+    "nombre": "Can Simiro",
+    "lat": 41.2426,
+    "lon": 0.9353
+   },
+   "campos": {
+    "zona": "Arbolí / Siurana (Baix Camp)",
+    "estilos": "d",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/arboli",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/arboli"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/arboli",
+    "https://climbingaway.fr/en/climbing-areas/arboli"
+   ],
+   "confianza": "baja",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n11348344785",
+    "nombre": "Placa Duc",
+    "lat": 41.24038,
+    "lon": 0.93595
+   },
+   "campos": {
+    "zona": "Arbolí / Siurana (Baix Camp)",
+    "estilos": "d",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/arboli",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/arboli"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/arboli",
+    "https://climbingaway.fr/en/climbing-areas/arboli"
+   ],
+   "confianza": "baja",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n13698404246",
+    "nombre": "El Falconet",
+    "lat": 41.25807,
+    "lon": 0.75609
+   },
+   "campos": {
+    "zona": "Margalef (Priorat)",
+    "estilos": "d",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "regulacion": "Acceso en coche por las pistas de las escuelas de pago (5 €/día por entrada), sistema del Ajuntament de Margalef (https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de). Parc Natural de la Serra de Montsant: escalada regulada desde 2006 por nidificación de rapaces (águila perdicera, águila real, halcón peregrino) con zonas libres, condicionadas y prohibidas; ver el mapa oficial antes de ir: https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/margalef",
+    "https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de",
+    "https://turismepriorat.org/en/climbing-montsant-massif",
+    "https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w834234471",
+    "nombre": "Cingle dels Torroners",
+    "lat": 41.27528,
+    "lon": 0.76802
+   },
+   "campos": {
+    "zona": "Margalef (Priorat)",
+    "estilos": "d",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "regulacion": "Acceso en coche por las pistas de las escuelas de pago (5 €/día por entrada), sistema del Ajuntament de Margalef (https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de). Parc Natural de la Serra de Montsant: escalada regulada desde 2006 por nidificación de rapaces (águila perdicera, águila real, halcón peregrino) con zonas libres, condicionadas y prohibidas; ver el mapa oficial antes de ir: https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/margalef",
+    "https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de",
+    "https://turismepriorat.org/en/climbing-montsant-massif",
+    "https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1044163293",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 41.29852,
+    "lon": 0.77095
+   },
+   "campos": {
+    "zona": "Margalef (Priorat)",
+    "estilos": "d",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "regulacion": "Acceso en coche por las pistas de las escuelas de pago (5 €/día por entrada), sistema del Ajuntament de Margalef (https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de). Parc Natural de la Serra de Montsant: escalada regulada desde 2006 por nidificación de rapaces (águila perdicera, águila real, halcón peregrino) con zonas libres, condicionadas y prohibidas; ver el mapa oficial antes de ir: https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/margalef",
+    "https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de",
+    "https://turismepriorat.org/en/climbing-montsant-massif",
+    "https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona. Punto OSM sin nombre: el nombre del sector no se sabe; no se propone nombre."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n9337249400",
+    "nombre": "Bombo Taronja",
+    "lat": 41.30069,
+    "lon": 0.78246
+   },
+   "campos": {
+    "zona": "Margalef (Priorat)",
+    "estilos": "d",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "regulacion": "Acceso en coche por las pistas de las escuelas de pago (5 €/día por entrada), sistema del Ajuntament de Margalef (https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de). Parc Natural de la Serra de Montsant: escalada regulada desde 2006 por nidificación de rapaces (águila perdicera, águila real, halcón peregrino) con zonas libres, condicionadas y prohibidas; ver el mapa oficial antes de ir: https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/margalef",
+    "https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de",
+    "https://turismepriorat.org/en/climbing-montsant-massif",
+    "https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n9337277052",
+    "nombre": "La Mainadera",
+    "lat": 41.30102,
+    "lon": 0.77678
+   },
+   "campos": {
+    "zona": "Margalef (Priorat)",
+    "estilos": "d",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "regulacion": "Acceso en coche por las pistas de las escuelas de pago (5 €/día por entrada), sistema del Ajuntament de Margalef (https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de). Parc Natural de la Serra de Montsant: escalada regulada desde 2006 por nidificación de rapaces (águila perdicera, águila real, halcón peregrino) con zonas libres, condicionadas y prohibidas; ver el mapa oficial antes de ir: https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/margalef",
+    "https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de",
+    "https://turismepriorat.org/en/climbing-montsant-massif",
+    "https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n13698310174",
+    "nombre": "Can xixanta",
+    "lat": 41.2609,
+    "lon": 0.74014
+   },
+   "campos": {
+    "zona": "Margalef (Priorat)",
+    "estilos": "d",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "regulacion": "Acceso en coche por las pistas de las escuelas de pago (5 €/día por entrada), sistema del Ajuntament de Margalef (https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de). Parc Natural de la Serra de Montsant: escalada regulada desde 2006 por nidificación de rapaces (águila perdicera, águila real, halcón peregrino) con zonas libres, condicionadas y prohibidas; ver el mapa oficial antes de ir: https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/margalef",
+    "https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de",
+    "https://turismepriorat.org/en/climbing-montsant-massif",
+    "https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n14321974385",
+    "nombre": "Cami del l'Ermita",
+    "lat": 41.27562,
+    "lon": 0.77505
+   },
+   "campos": {
+    "zona": "Margalef (Priorat)",
+    "estilos": "d",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "regulacion": "Acceso en coche por las pistas de las escuelas de pago (5 €/día por entrada), sistema del Ajuntament de Margalef (https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de). Parc Natural de la Serra de Montsant: escalada regulada desde 2006 por nidificación de rapaces (águila perdicera, águila real, halcón peregrino) con zonas libres, condicionadas y prohibidas; ver el mapa oficial antes de ir: https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/margalef",
+    "https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de",
+    "https://turismepriorat.org/en/climbing-montsant-massif",
+    "https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n9337249401",
+    "nombre": "Bona Vista",
+    "lat": 41.30038,
+    "lon": 0.78182
+   },
+   "campos": {
+    "zona": "Margalef (Priorat)",
+    "estilos": "d",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "regulacion": "Acceso en coche por las pistas de las escuelas de pago (5 €/día por entrada), sistema del Ajuntament de Margalef (https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de). Parc Natural de la Serra de Montsant: escalada regulada desde 2006 por nidificación de rapaces (águila perdicera, águila real, halcón peregrino) con zonas libres, condicionadas y prohibidas; ver el mapa oficial antes de ir: https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/margalef",
+    "https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de",
+    "https://turismepriorat.org/en/climbing-montsant-massif",
+    "https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n9337269274",
+    "nombre": "Puntas Espadelles",
+    "lat": 41.30212,
+    "lon": 0.77225
+   },
+   "campos": {
+    "zona": "Margalef (Priorat)",
+    "estilos": "d",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "regulacion": "Acceso en coche por las pistas de las escuelas de pago (5 €/día por entrada), sistema del Ajuntament de Margalef (https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de). Parc Natural de la Serra de Montsant: escalada regulada desde 2006 por nidificación de rapaces (águila perdicera, águila real, halcón peregrino) con zonas libres, condicionadas y prohibidas; ver el mapa oficial antes de ir: https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/margalef",
+    "https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de",
+    "https://turismepriorat.org/en/climbing-montsant-massif",
+    "https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n6827870841",
+    "nombre": "Neorural",
+    "lat": 41.29174,
+    "lon": 0.77892
+   },
+   "campos": {
+    "zona": "Margalef (Priorat)",
+    "estilos": "d",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "regulacion": "Acceso en coche por las pistas de las escuelas de pago (5 €/día por entrada), sistema del Ajuntament de Margalef (https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de). Parc Natural de la Serra de Montsant: escalada regulada desde 2006 por nidificación de rapaces (águila perdicera, águila real, halcón peregrino) con zonas libres, condicionadas y prohibidas; ver el mapa oficial antes de ir: https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/margalef",
+    "https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de",
+    "https://turismepriorat.org/en/climbing-montsant-massif",
+    "https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n6814184965",
+    "nombre": "La Visera",
+    "lat": 41.28863,
+    "lon": 0.78126
+   },
+   "campos": {
+    "zona": "Margalef (Priorat)",
+    "estilos": "d",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "regulacion": "Acceso en coche por las pistas de las escuelas de pago (5 €/día por entrada), sistema del Ajuntament de Margalef (https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de). Parc Natural de la Serra de Montsant: escalada regulada desde 2006 por nidificación de rapaces (águila perdicera, águila real, halcón peregrino) con zonas libres, condicionadas y prohibidas; ver el mapa oficial antes de ir: https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/margalef",
+    "https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de",
+    "https://turismepriorat.org/en/climbing-montsant-massif",
+    "https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n13698288938",
+    "nombre": "Els tormegals",
+    "lat": 41.2577,
+    "lon": 0.74137
+   },
+   "campos": {
+    "zona": "Margalef (Priorat)",
+    "estilos": "d",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "regulacion": "Acceso en coche por las pistas de las escuelas de pago (5 €/día por entrada), sistema del Ajuntament de Margalef (https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de). Parc Natural de la Serra de Montsant: escalada regulada desde 2006 por nidificación de rapaces (águila perdicera, águila real, halcón peregrino) con zonas libres, condicionadas y prohibidas; ver el mapa oficial antes de ir: https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/margalef",
+    "https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de",
+    "https://turismepriorat.org/en/climbing-montsant-massif",
+    "https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n6827870839",
+    "nombre": "Racó de la Taverna",
+    "lat": 41.29475,
+    "lon": 0.78878
+   },
+   "campos": {
+    "zona": "Margalef (Priorat)",
+    "estilos": "d",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "regulacion": "Acceso en coche por las pistas de las escuelas de pago (5 €/día por entrada), sistema del Ajuntament de Margalef (https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de). Parc Natural de la Serra de Montsant: escalada regulada desde 2006 por nidificación de rapaces (águila perdicera, águila real, halcón peregrino) con zonas libres, condicionadas y prohibidas; ver el mapa oficial antes de ir: https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/margalef",
+    "https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de",
+    "https://turismepriorat.org/en/climbing-montsant-massif",
+    "https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n9337265048",
+    "nombre": "Cova del Cavall",
+    "lat": 41.30087,
+    "lon": 0.77942
+   },
+   "campos": {
+    "zona": "Margalef (Priorat)",
+    "estilos": "d",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "regulacion": "Acceso en coche por las pistas de las escuelas de pago (5 €/día por entrada), sistema del Ajuntament de Margalef (https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de). Parc Natural de la Serra de Montsant: escalada regulada desde 2006 por nidificación de rapaces (águila perdicera, águila real, halcón peregrino) con zonas libres, condicionadas y prohibidas; ver el mapa oficial antes de ir: https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/margalef",
+    "https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de",
+    "https://turismepriorat.org/en/climbing-montsant-massif",
+    "https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n6827870874",
+    "nombre": "Racó de la Taverna II",
+    "lat": 41.29379,
+    "lon": 0.78983
+   },
+   "campos": {
+    "zona": "Margalef (Priorat)",
+    "estilos": "d",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "regulacion": "Acceso en coche por las pistas de las escuelas de pago (5 €/día por entrada), sistema del Ajuntament de Margalef (https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de). Parc Natural de la Serra de Montsant: escalada regulada desde 2006 por nidificación de rapaces (águila perdicera, águila real, halcón peregrino) con zonas libres, condicionadas y prohibidas; ver el mapa oficial antes de ir: https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/margalef",
+    "https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de",
+    "https://turismepriorat.org/en/climbing-montsant-massif",
+    "https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n9337225066",
+    "nombre": "Racó de les Espadelles",
+    "lat": 41.30183,
+    "lon": 0.77431
+   },
+   "campos": {
+    "zona": "Margalef (Priorat)",
+    "estilos": "d",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "regulacion": "Acceso en coche por las pistas de las escuelas de pago (5 €/día por entrada), sistema del Ajuntament de Margalef (https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de). Parc Natural de la Serra de Montsant: escalada regulada desde 2006 por nidificación de rapaces (águila perdicera, águila real, halcón peregrino) con zonas libres, condicionadas y prohibidas; ver el mapa oficial antes de ir: https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/margalef",
+    "https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de",
+    "https://turismepriorat.org/en/climbing-montsant-massif",
+    "https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n6827870826",
+    "nombre": "Ca la Marta",
+    "lat": 41.29599,
+    "lon": 0.7862
+   },
+   "campos": {
+    "zona": "Margalef (Priorat)",
+    "estilos": "d",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "regulacion": "Acceso en coche por las pistas de las escuelas de pago (5 €/día por entrada), sistema del Ajuntament de Margalef (https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de). Parc Natural de la Serra de Montsant: escalada regulada desde 2006 por nidificación de rapaces (águila perdicera, águila real, halcón peregrino) con zonas libres, condicionadas y prohibidas; ver el mapa oficial antes de ir: https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/margalef",
+    "https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de",
+    "https://turismepriorat.org/en/climbing-montsant-massif",
+    "https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n14322039106",
+    "nombre": "Totxo del Vi",
+    "lat": 41.29545,
+    "lon": 0.78634
+   },
+   "campos": {
+    "zona": "Margalef (Priorat)",
+    "estilos": "d",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "regulacion": "Acceso en coche por las pistas de las escuelas de pago (5 €/día por entrada), sistema del Ajuntament de Margalef (https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de). Parc Natural de la Serra de Montsant: escalada regulada desde 2006 por nidificación de rapaces (águila perdicera, águila real, halcón peregrino) con zonas libres, condicionadas y prohibidas; ver el mapa oficial antes de ir: https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/margalef",
+    "https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de",
+    "https://turismepriorat.org/en/climbing-montsant-massif",
+    "https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n4131006207",
+    "nombre": "La Catedral",
+    "lat": 41.29018,
+    "lon": 0.78001
+   },
+   "campos": {
+    "zona": "Margalef (Priorat)",
+    "estilos": "d",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "regulacion": "Acceso en coche por las pistas de las escuelas de pago (5 €/día por entrada), sistema del Ajuntament de Margalef (https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de). Parc Natural de la Serra de Montsant: escalada regulada desde 2006 por nidificación de rapaces (águila perdicera, águila real, halcón peregrino) con zonas libres, condicionadas y prohibidas; ver el mapa oficial antes de ir: https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/margalef",
+    "https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de",
+    "https://turismepriorat.org/en/climbing-montsant-massif",
+    "https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1044163296",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 41.29778,
+    "lon": 0.7771
+   },
+   "campos": {
+    "zona": "Margalef (Priorat)",
+    "estilos": "d",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "regulacion": "Acceso en coche por las pistas de las escuelas de pago (5 €/día por entrada), sistema del Ajuntament de Margalef (https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de). Parc Natural de la Serra de Montsant: escalada regulada desde 2006 por nidificación de rapaces (águila perdicera, águila real, halcón peregrino) con zonas libres, condicionadas y prohibidas; ver el mapa oficial antes de ir: https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/margalef",
+    "https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de",
+    "https://turismepriorat.org/en/climbing-montsant-massif",
+    "https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona. Punto OSM sin nombre: el nombre del sector no se sabe; no se propone nombre."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1292564281",
+    "nombre": "Can Gueli",
+    "lat": 41.29598,
+    "lon": 0.78203
+   },
+   "campos": {
+    "zona": "Margalef (Priorat)",
+    "estilos": "d",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "regulacion": "Acceso en coche por las pistas de las escuelas de pago (5 €/día por entrada), sistema del Ajuntament de Margalef (https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de). Parc Natural de la Serra de Montsant: escalada regulada desde 2006 por nidificación de rapaces (águila perdicera, águila real, halcón peregrino) con zonas libres, condicionadas y prohibidas; ver el mapa oficial antes de ir: https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/margalef",
+    "https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de",
+    "https://turismepriorat.org/en/climbing-montsant-massif",
+    "https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n6814184974",
+    "nombre": "Racó de la Coma Closa",
+    "lat": 41.28803,
+    "lon": 0.78153
+   },
+   "campos": {
+    "zona": "Margalef (Priorat)",
+    "estilos": "d",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "regulacion": "Acceso en coche por las pistas de las escuelas de pago (5 €/día por entrada), sistema del Ajuntament de Margalef (https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de). Parc Natural de la Serra de Montsant: escalada regulada desde 2006 por nidificación de rapaces (águila perdicera, águila real, halcón peregrino) con zonas libres, condicionadas y prohibidas; ver el mapa oficial antes de ir: https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/margalef",
+    "https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de",
+    "https://turismepriorat.org/en/climbing-montsant-massif",
+    "https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n14322053605",
+    "nombre": "Baobab",
+    "lat": 41.28346,
+    "lon": 0.76034
+   },
+   "campos": {
+    "zona": "Margalef (Priorat)",
+    "estilos": "d",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "regulacion": "Acceso en coche por las pistas de las escuelas de pago (5 €/día por entrada), sistema del Ajuntament de Margalef (https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de). Parc Natural de la Serra de Montsant: escalada regulada desde 2006 por nidificación de rapaces (águila perdicera, águila real, halcón peregrino) con zonas libres, condicionadas y prohibidas; ver el mapa oficial antes de ir: https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/margalef",
+    "https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de",
+    "https://turismepriorat.org/en/climbing-montsant-massif",
+    "https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n13698255917",
+    "nombre": "Els solans",
+    "lat": 41.25382,
+    "lon": 0.72997
+   },
+   "campos": {
+    "zona": "Margalef (Priorat)",
+    "estilos": "d",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "regulacion": "Acceso en coche por las pistas de las escuelas de pago (5 €/día por entrada), sistema del Ajuntament de Margalef (https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de). Parc Natural de la Serra de Montsant: escalada regulada desde 2006 por nidificación de rapaces (águila perdicera, águila real, halcón peregrino) con zonas libres, condicionadas y prohibidas; ver el mapa oficial antes de ir: https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/margalef",
+    "https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de",
+    "https://turismepriorat.org/en/climbing-montsant-massif",
+    "https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n14313685616",
+    "nombre": "Can Mansettes",
+    "lat": 41.29566,
+    "lon": 0.78615
+   },
+   "campos": {
+    "zona": "Margalef (Priorat)",
+    "estilos": "d",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "regulacion": "Acceso en coche por las pistas de las escuelas de pago (5 €/día por entrada), sistema del Ajuntament de Margalef (https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de). Parc Natural de la Serra de Montsant: escalada regulada desde 2006 por nidificación de rapaces (águila perdicera, águila real, halcón peregrino) con zonas libres, condicionadas y prohibidas; ver el mapa oficial antes de ir: https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/margalef",
+    "https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de",
+    "https://turismepriorat.org/en/climbing-montsant-massif",
+    "https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1290597880",
+    "nombre": "Can Verdures",
+    "lat": 41.29598,
+    "lon": 0.77289
+   },
+   "campos": {
+    "zona": "Margalef (Priorat)",
+    "estilos": "d",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "regulacion": "Acceso en coche por las pistas de las escuelas de pago (5 €/día por entrada), sistema del Ajuntament de Margalef (https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de). Parc Natural de la Serra de Montsant: escalada regulada desde 2006 por nidificación de rapaces (águila perdicera, águila real, halcón peregrino) con zonas libres, condicionadas y prohibidas; ver el mapa oficial antes de ir: https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/margalef",
+    "https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de",
+    "https://turismepriorat.org/en/climbing-montsant-massif",
+    "https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n13698251151",
+    "nombre": "Lo paredón",
+    "lat": 41.25754,
+    "lon": 0.75115
+   },
+   "campos": {
+    "zona": "Margalef (Priorat)",
+    "estilos": "d",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "regulacion": "Acceso en coche por las pistas de las escuelas de pago (5 €/día por entrada), sistema del Ajuntament de Margalef (https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de). Parc Natural de la Serra de Montsant: escalada regulada desde 2006 por nidificación de rapaces (águila perdicera, águila real, halcón peregrino) con zonas libres, condicionadas y prohibidas; ver el mapa oficial antes de ir: https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/margalef",
+    "https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de",
+    "https://turismepriorat.org/en/climbing-montsant-massif",
+    "https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1290597879",
+    "nombre": "Can Pesafigues",
+    "lat": 41.29654,
+    "lon": 0.77236
+   },
+   "campos": {
+    "zona": "Margalef (Priorat)",
+    "estilos": "d",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "regulacion": "Acceso en coche por las pistas de las escuelas de pago (5 €/día por entrada), sistema del Ajuntament de Margalef (https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de). Parc Natural de la Serra de Montsant: escalada regulada desde 2006 por nidificación de rapaces (águila perdicera, águila real, halcón peregrino) con zonas libres, condicionadas y prohibidas; ver el mapa oficial antes de ir: https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/margalef",
+    "https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de",
+    "https://turismepriorat.org/en/climbing-montsant-massif",
+    "https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n4131058211",
+    "nombre": "Can Regino",
+    "lat": 41.29318,
+    "lon": 0.77975
+   },
+   "campos": {
+    "zona": "Margalef (Priorat)",
+    "estilos": "d",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "regulacion": "Acceso en coche por las pistas de las escuelas de pago (5 €/día por entrada), sistema del Ajuntament de Margalef (https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de). Parc Natural de la Serra de Montsant: escalada regulada desde 2006 por nidificación de rapaces (águila perdicera, águila real, halcón peregrino) con zonas libres, condicionadas y prohibidas; ver el mapa oficial antes de ir: https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/margalef",
+    "https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de",
+    "https://turismepriorat.org/en/climbing-montsant-massif",
+    "https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n13698251102",
+    "nombre": "totxos del camí",
+    "lat": 41.25176,
+    "lon": 0.73094
+   },
+   "campos": {
+    "zona": "Margalef (Priorat)",
+    "estilos": "d",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "regulacion": "Acceso en coche por las pistas de las escuelas de pago (5 €/día por entrada), sistema del Ajuntament de Margalef (https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de). Parc Natural de la Serra de Montsant: escalada regulada desde 2006 por nidificación de rapaces (águila perdicera, águila real, halcón peregrino) con zonas libres, condicionadas y prohibidas; ver el mapa oficial antes de ir: https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/margalef",
+    "https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de",
+    "https://turismepriorat.org/en/climbing-montsant-massif",
+    "https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1290597881",
+    "nombre": "Cova Soleiada",
+    "lat": 41.29566,
+    "lon": 0.77348
+   },
+   "campos": {
+    "zona": "Margalef (Priorat)",
+    "estilos": "d",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "regulacion": "Acceso en coche por las pistas de las escuelas de pago (5 €/día por entrada), sistema del Ajuntament de Margalef (https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de). Parc Natural de la Serra de Montsant: escalada regulada desde 2006 por nidificación de rapaces (águila perdicera, águila real, halcón peregrino) con zonas libres, condicionadas y prohibidas; ver el mapa oficial antes de ir: https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/margalef",
+    "https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de",
+    "https://turismepriorat.org/en/climbing-montsant-massif",
+    "https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n9337277051",
+    "nombre": "Soledad",
+    "lat": 41.30074,
+    "lon": 0.77832
+   },
+   "campos": {
+    "zona": "Margalef (Priorat)",
+    "estilos": "d",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "regulacion": "Acceso en coche por las pistas de las escuelas de pago (5 €/día por entrada), sistema del Ajuntament de Margalef (https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de). Parc Natural de la Serra de Montsant: escalada regulada desde 2006 por nidificación de rapaces (águila perdicera, águila real, halcón peregrino) con zonas libres, condicionadas y prohibidas; ver el mapa oficial antes de ir: https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/margalef",
+    "https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de",
+    "https://turismepriorat.org/en/climbing-montsant-massif",
+    "https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1290597872",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 41.29528,
+    "lon": 0.77482
+   },
+   "campos": {
+    "zona": "Margalef (Priorat)",
+    "estilos": "d",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/margalef",
+    "regulacion": "Acceso en coche por las pistas de las escuelas de pago (5 €/día por entrada), sistema del Ajuntament de Margalef (https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de). Parc Natural de la Serra de Montsant: escalada regulada desde 2006 por nidificación de rapaces (águila perdicera, águila real, halcón peregrino) con zonas libres, condicionadas y prohibidas; ver el mapa oficial antes de ir: https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/margalef",
+    "https://margalef.altanet.org/noticies/lajuntament-de-margalef-inicia-la-implantacio-del-sistema-de-regulacio-daccessos-de",
+    "https://turismepriorat.org/en/climbing-montsant-massif",
+    "https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona. Punto OSM sin nombre: el nombre del sector no se sabe; no se propone nombre."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n13698759504",
+    "nombre": "El Trinquet",
+    "lat": 41.26961,
+    "lon": 0.81025
+   },
+   "campos": {
+    "zona": "Montsant (la Morera de Montsant / Escaladei, Priorat)",
+    "estilos": "d",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/montsant",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/montsant",
+    "regulacion": "Según theCrag: los sectores al oeste de Sant Joan, prohibidos del 31-dic al 1-jul, y algunos sectores entre L'Escletxa y El Trinquet, cerrados todo el año por las aves (hay carteles). Parc Natural de la Serra de Montsant: escalada regulada desde 2006 por nidificación de rapaces (águila perdicera, águila real, halcón peregrino) con zonas libres, condicionadas y prohibidas; ver el mapa oficial antes de ir: https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/montsant",
+    "https://turismepriorat.org/en/climbing-montsant-massif",
+    "https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf",
+    "https://www.turismepriorat.org/sites/default/files/inline-files/Consells%20escalada_Montsant-2.pdf"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n13698612912",
+    "nombre": "Totxo d'Escaladei",
+    "lat": 41.26318,
+    "lon": 0.80808
+   },
+   "campos": {
+    "zona": "Montsant (la Morera de Montsant / Escaladei, Priorat)",
+    "estilos": "d",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/montsant",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/montsant",
+    "regulacion": "Según theCrag: los sectores al oeste de Sant Joan, prohibidos del 31-dic al 1-jul, y algunos sectores entre L'Escletxa y El Trinquet, cerrados todo el año por las aves (hay carteles). Parc Natural de la Serra de Montsant: escalada regulada desde 2006 por nidificación de rapaces (águila perdicera, águila real, halcón peregrino) con zonas libres, condicionadas y prohibidas; ver el mapa oficial antes de ir: https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/montsant",
+    "https://turismepriorat.org/en/climbing-montsant-massif",
+    "https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf",
+    "https://www.turismepriorat.org/sites/default/files/inline-files/Consells%20escalada_Montsant-2.pdf"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n13698571632",
+    "nombre": "L'Escletxa",
+    "lat": 41.26667,
+    "lon": 0.79998
+   },
+   "campos": {
+    "zona": "Montsant (la Morera de Montsant / Escaladei, Priorat)",
+    "estilos": "d",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/montsant",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/montsant",
+    "regulacion": "Según theCrag: los sectores al oeste de Sant Joan, prohibidos del 31-dic al 1-jul, y algunos sectores entre L'Escletxa y El Trinquet, cerrados todo el año por las aves (hay carteles). Parc Natural de la Serra de Montsant: escalada regulada desde 2006 por nidificación de rapaces (águila perdicera, águila real, halcón peregrino) con zonas libres, condicionadas y prohibidas; ver el mapa oficial antes de ir: https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/montsant",
+    "https://turismepriorat.org/en/climbing-montsant-massif",
+    "https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf",
+    "https://www.turismepriorat.org/sites/default/files/inline-files/Consells%20escalada_Montsant-2.pdf"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n6397121948",
+    "nombre": "Grau de l'Enderrocada",
+    "lat": 41.26214,
+    "lon": 0.78148
+   },
+   "campos": {
+    "zona": "Montsant (la Morera de Montsant / Escaladei, Priorat)",
+    "estilos": "d",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/montsant",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/montsant",
+    "regulacion": "Según theCrag: los sectores al oeste de Sant Joan, prohibidos del 31-dic al 1-jul, y algunos sectores entre L'Escletxa y El Trinquet, cerrados todo el año por las aves (hay carteles). Parc Natural de la Serra de Montsant: escalada regulada desde 2006 por nidificación de rapaces (águila perdicera, águila real, halcón peregrino) con zonas libres, condicionadas y prohibidas; ver el mapa oficial antes de ir: https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/montsant",
+    "https://turismepriorat.org/en/climbing-montsant-massif",
+    "https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf",
+    "https://www.turismepriorat.org/sites/default/files/inline-files/Consells%20escalada_Montsant-2.pdf"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n13698572851",
+    "nombre": "Els Codinals",
+    "lat": 41.26161,
+    "lon": 0.79163
+   },
+   "campos": {
+    "zona": "Montsant (la Morera de Montsant / Escaladei, Priorat)",
+    "estilos": "d",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/montsant",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/montsant",
+    "regulacion": "Según theCrag: los sectores al oeste de Sant Joan, prohibidos del 31-dic al 1-jul, y algunos sectores entre L'Escletxa y El Trinquet, cerrados todo el año por las aves (hay carteles). Parc Natural de la Serra de Montsant: escalada regulada desde 2006 por nidificación de rapaces (águila perdicera, águila real, halcón peregrino) con zonas libres, condicionadas y prohibidas; ver el mapa oficial antes de ir: https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/montsant",
+    "https://turismepriorat.org/en/climbing-montsant-massif",
+    "https://www.turismepriorat.org/sites/default/files/inline-files/Mapa_regulacio%20escalda_Montsant-1.pdf",
+    "https://www.turismepriorat.org/sites/default/files/inline-files/Consells%20escalada_Montsant-2.pdf"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "r19513589",
+    "nombre": "Montserrat",
+    "lat": 41.58953,
+    "lon": 1.82683
+   },
+   "campos": {
+    "nombre": "Montserrat",
+    "zona": "Montserrat (Bages / Baix Llobregat / Anoia)",
+    "estilos": "dcl",
+    "roca": "conglomerate",
+    "nv": 3000,
+    "gmin": "2a",
+    "gmax": "9a+",
+    "long_max": 150,
+    "web": "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/montserrat/topos",
+    "regulacion": "Parc Natural de la Muntanya de Montserrat: escalada prohibida por zonas que el Patronat actualiza (mapa dinámico https://www.gencat.cat/patronatmontserrat/MapaRegEscPNMM/index.html y mapa en https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/); la canal equipada de Les Dames necesita autorización previa; en abril de 2026 se prohibió el acceso a 5 vías tras un accidente mortal (https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "https://montanaregulada.org/area/montserrat",
+    "https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/",
+    "https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html"
+   ],
+   "confianza": "alta",
+   "nota": "nº de vías ≈3.059 en theCrag (mayoría deportivas; 261 de clásica en Montserrat Oest). Altura máx. 150 m es el dato de theCrag para la zona Ecos; hay paredes con vías de varios largos más largas que theCrag no recoge en ese dato."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "r19513594",
+    "nombre": "Portella Petita",
+    "lat": 41.6062,
+    "lon": 1.78059
+   },
+   "campos": {
+    "zona": "Montserrat",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/montserrat/topos",
+    "regulacion": "Parc Natural de la Muntanya de Montserrat: escalada prohibida por zonas que el Patronat actualiza (mapa dinámico https://www.gencat.cat/patronatmontserrat/MapaRegEscPNMM/index.html y mapa en https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/); la canal equipada de Les Dames necesita autorización previa; en abril de 2026 se prohibió el acceso a 5 vías tras un accidente mortal (https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "https://montanaregulada.org/area/montserrat",
+    "https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/",
+    "https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "r19513588",
+    "nombre": "Gorros",
+    "lat": 41.58953,
+    "lon": 1.82683
+   },
+   "campos": {
+    "zona": "Montserrat",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/montserrat/topos",
+    "regulacion": "Parc Natural de la Muntanya de Montserrat: escalada prohibida por zonas que el Patronat actualiza (mapa dinámico https://www.gencat.cat/patronatmontserrat/MapaRegEscPNMM/index.html y mapa en https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/); la canal equipada de Les Dames necesita autorización previa; en abril de 2026 se prohibió el acceso a 5 vías tras un accidente mortal (https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "https://montanaregulada.org/area/montserrat",
+    "https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/",
+    "https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "r19513585",
+    "nombre": "Magdalena Inferior",
+    "lat": 41.58907,
+    "lon": 1.82781
+   },
+   "campos": {
+    "zona": "Montserrat",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/montserrat/topos",
+    "regulacion": "Parc Natural de la Muntanya de Montserrat: escalada prohibida por zonas que el Patronat actualiza (mapa dinámico https://www.gencat.cat/patronatmontserrat/MapaRegEscPNMM/index.html y mapa en https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/); la canal equipada de Les Dames necesita autorización previa; en abril de 2026 se prohibió el acceso a 5 vías tras un accidente mortal (https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "https://montanaregulada.org/area/montserrat",
+    "https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/",
+    "https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "r19513586",
+    "nombre": "Magdalena Superior",
+    "lat": 41.58945,
+    "lon": 1.82648
+   },
+   "campos": {
+    "zona": "Montserrat",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/montserrat/topos",
+    "regulacion": "Parc Natural de la Muntanya de Montserrat: escalada prohibida por zonas que el Patronat actualiza (mapa dinámico https://www.gencat.cat/patronatmontserrat/MapaRegEscPNMM/index.html y mapa en https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/); la canal equipada de Les Dames necesita autorización previa; en abril de 2026 se prohibió el acceso a 5 vías tras un accidente mortal (https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "https://montanaregulada.org/area/montserrat",
+    "https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/",
+    "https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "r19513587",
+    "nombre": "Gorro Frigi",
+    "lat": 41.59009,
+    "lon": 1.82618
+   },
+   "campos": {
+    "zona": "Montserrat",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/montserrat/topos",
+    "regulacion": "Parc Natural de la Muntanya de Montserrat: escalada prohibida por zonas que el Patronat actualiza (mapa dinámico https://www.gencat.cat/patronatmontserrat/MapaRegEscPNMM/index.html y mapa en https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/); la canal equipada de Les Dames necesita autorización previa; en abril de 2026 se prohibió el acceso a 5 vías tras un accidente mortal (https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "https://montanaregulada.org/area/montserrat",
+    "https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/",
+    "https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n7985105178",
+    "nombre": "Placa de l'Indi",
+    "lat": 41.57563,
+    "lon": 1.82308
+   },
+   "campos": {
+    "zona": "Montserrat",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/montserrat/topos",
+    "regulacion": "Parc Natural de la Muntanya de Montserrat: escalada prohibida por zonas que el Patronat actualiza (mapa dinámico https://www.gencat.cat/patronatmontserrat/MapaRegEscPNMM/index.html y mapa en https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/); la canal equipada de Les Dames necesita autorización previa; en abril de 2026 se prohibió el acceso a 5 vías tras un accidente mortal (https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "https://montanaregulada.org/area/montserrat",
+    "https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/",
+    "https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n13547078598",
+    "nombre": "Placa del Pi",
+    "lat": 41.57572,
+    "lon": 1.8228
+   },
+   "campos": {
+    "zona": "Montserrat",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/montserrat/topos",
+    "regulacion": "Parc Natural de la Muntanya de Montserrat: escalada prohibida por zonas que el Patronat actualiza (mapa dinámico https://www.gencat.cat/patronatmontserrat/MapaRegEscPNMM/index.html y mapa en https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/); la canal equipada de Les Dames necesita autorización previa; en abril de 2026 se prohibió el acceso a 5 vías tras un accidente mortal (https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "https://montanaregulada.org/area/montserrat",
+    "https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/",
+    "https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n5502211695",
+    "nombre": "Salamandra Via Normal",
+    "lat": 41.6011,
+    "lon": 1.80657
+   },
+   "campos": {
+    "zona": "Montserrat",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/montserrat/topos",
+    "regulacion": "Parc Natural de la Muntanya de Montserrat: escalada prohibida por zonas que el Patronat actualiza (mapa dinámico https://www.gencat.cat/patronatmontserrat/MapaRegEscPNMM/index.html y mapa en https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/); la canal equipada de Les Dames necesita autorización previa; en abril de 2026 se prohibió el acceso a 5 vías tras un accidente mortal (https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "https://montanaregulada.org/area/montserrat",
+    "https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/",
+    "https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w187762055",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 41.60161,
+    "lon": 1.8292
+   },
+   "campos": {
+    "zona": "Montserrat",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/montserrat/topos",
+    "regulacion": "Parc Natural de la Muntanya de Montserrat: escalada prohibida por zonas que el Patronat actualiza (mapa dinámico https://www.gencat.cat/patronatmontserrat/MapaRegEscPNMM/index.html y mapa en https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/); la canal equipada de Les Dames necesita autorización previa; en abril de 2026 se prohibió el acceso a 5 vías tras un accidente mortal (https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "https://montanaregulada.org/area/montserrat",
+    "https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/",
+    "https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona. Punto OSM sin nombre: el nombre del sector no se sabe; no se propone nombre."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n13768934908",
+    "nombre": "Sector El Beat",
+    "lat": 41.57575,
+    "lon": 1.82414
+   },
+   "campos": {
+    "zona": "Montserrat",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/montserrat/topos",
+    "regulacion": "Parc Natural de la Muntanya de Montserrat: escalada prohibida por zonas que el Patronat actualiza (mapa dinámico https://www.gencat.cat/patronatmontserrat/MapaRegEscPNMM/index.html y mapa en https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/); la canal equipada de Les Dames necesita autorización previa; en abril de 2026 se prohibió el acceso a 5 vías tras un accidente mortal (https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "https://montanaregulada.org/area/montserrat",
+    "https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/",
+    "https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w414956502",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 41.59098,
+    "lon": 1.83472
+   },
+   "campos": {
+    "zona": "Montserrat",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/montserrat/topos",
+    "regulacion": "Parc Natural de la Muntanya de Montserrat: escalada prohibida por zonas que el Patronat actualiza (mapa dinámico https://www.gencat.cat/patronatmontserrat/MapaRegEscPNMM/index.html y mapa en https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/); la canal equipada de Les Dames necesita autorización previa; en abril de 2026 se prohibió el acceso a 5 vías tras un accidente mortal (https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "https://montanaregulada.org/area/montserrat",
+    "https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/",
+    "https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona. Punto OSM sin nombre: el nombre del sector no se sabe; no se propone nombre."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n13547133881",
+    "nombre": "Sector Recuperació (La Vinya Nova)",
+    "lat": 41.58508,
+    "lon": 1.81152
+   },
+   "campos": {
+    "zona": "Montserrat",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/montserrat/topos",
+    "regulacion": "Parc Natural de la Muntanya de Montserrat: escalada prohibida por zonas que el Patronat actualiza (mapa dinámico https://www.gencat.cat/patronatmontserrat/MapaRegEscPNMM/index.html y mapa en https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/); la canal equipada de Les Dames necesita autorización previa; en abril de 2026 se prohibió el acceso a 5 vías tras un accidente mortal (https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "https://montanaregulada.org/area/montserrat",
+    "https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/",
+    "https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w393507848",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 41.59411,
+    "lon": 1.83736
+   },
+   "campos": {
+    "zona": "Montserrat",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/montserrat/topos",
+    "regulacion": "Parc Natural de la Muntanya de Montserrat: escalada prohibida por zonas que el Patronat actualiza (mapa dinámico https://www.gencat.cat/patronatmontserrat/MapaRegEscPNMM/index.html y mapa en https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/); la canal equipada de Les Dames necesita autorización previa; en abril de 2026 se prohibió el acceso a 5 vías tras un accidente mortal (https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "https://montanaregulada.org/area/montserrat",
+    "https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/",
+    "https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona. Punto OSM sin nombre: el nombre del sector no se sabe; no se propone nombre."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w187762062",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 41.59627,
+    "lon": 1.83578
+   },
+   "campos": {
+    "zona": "Montserrat",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/montserrat/topos",
+    "regulacion": "Parc Natural de la Muntanya de Montserrat: escalada prohibida por zonas que el Patronat actualiza (mapa dinámico https://www.gencat.cat/patronatmontserrat/MapaRegEscPNMM/index.html y mapa en https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/); la canal equipada de Les Dames necesita autorización previa; en abril de 2026 se prohibió el acceso a 5 vías tras un accidente mortal (https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "https://montanaregulada.org/area/montserrat",
+    "https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/",
+    "https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona. Punto OSM sin nombre: el nombre del sector no se sabe; no se propone nombre."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w393507850",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 41.59345,
+    "lon": 1.83586
+   },
+   "campos": {
+    "zona": "Montserrat",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/montserrat/topos",
+    "regulacion": "Parc Natural de la Muntanya de Montserrat: escalada prohibida por zonas que el Patronat actualiza (mapa dinámico https://www.gencat.cat/patronatmontserrat/MapaRegEscPNMM/index.html y mapa en https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/); la canal equipada de Les Dames necesita autorización previa; en abril de 2026 se prohibió el acceso a 5 vías tras un accidente mortal (https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "https://montanaregulada.org/area/montserrat",
+    "https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/",
+    "https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona. Punto OSM sin nombre: el nombre del sector no se sabe; no se propone nombre."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n13307569022",
+    "nombre": "cadena",
+    "lat": 41.60348,
+    "lon": 1.81566
+   },
+   "campos": {
+    "zona": "Montserrat",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/montserrat/topos",
+    "regulacion": "Parc Natural de la Muntanya de Montserrat: escalada prohibida por zonas que el Patronat actualiza (mapa dinámico https://www.gencat.cat/patronatmontserrat/MapaRegEscPNMM/index.html y mapa en https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/); la canal equipada de Les Dames necesita autorización previa; en abril de 2026 se prohibió el acceso a 5 vías tras un accidente mortal (https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "https://montanaregulada.org/area/montserrat",
+    "https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/",
+    "https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w187762050",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 41.60182,
+    "lon": 1.82683
+   },
+   "campos": {
+    "zona": "Montserrat",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/montserrat/topos",
+    "regulacion": "Parc Natural de la Muntanya de Montserrat: escalada prohibida por zonas que el Patronat actualiza (mapa dinámico https://www.gencat.cat/patronatmontserrat/MapaRegEscPNMM/index.html y mapa en https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/); la canal equipada de Les Dames necesita autorización previa; en abril de 2026 se prohibió el acceso a 5 vías tras un accidente mortal (https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "https://montanaregulada.org/area/montserrat",
+    "https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/",
+    "https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona. Punto OSM sin nombre: el nombre del sector no se sabe; no se propone nombre."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n7985105177",
+    "nombre": "totxo de l'estel",
+    "lat": 41.57571,
+    "lon": 1.82298
+   },
+   "campos": {
+    "zona": "Montserrat",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/montserrat/topos",
+    "regulacion": "Parc Natural de la Muntanya de Montserrat: escalada prohibida por zonas que el Patronat actualiza (mapa dinámico https://www.gencat.cat/patronatmontserrat/MapaRegEscPNMM/index.html y mapa en https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/); la canal equipada de Les Dames necesita autorización previa; en abril de 2026 se prohibió el acceso a 5 vías tras un accidente mortal (https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "https://montanaregulada.org/area/montserrat",
+    "https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/",
+    "https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w835476491",
+    "nombre": "The Mama's and The Papa`s",
+    "lat": 41.5775,
+    "lon": 1.81723
+   },
+   "campos": {
+    "zona": "Montserrat",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/montserrat/topos",
+    "regulacion": "Parc Natural de la Muntanya de Montserrat: escalada prohibida por zonas que el Patronat actualiza (mapa dinámico https://www.gencat.cat/patronatmontserrat/MapaRegEscPNMM/index.html y mapa en https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/); la canal equipada de Les Dames necesita autorización previa; en abril de 2026 se prohibió el acceso a 5 vías tras un accidente mortal (https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "https://montanaregulada.org/area/montserrat",
+    "https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/",
+    "https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w187762059",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 41.59862,
+    "lon": 1.83378
+   },
+   "campos": {
+    "zona": "Montserrat",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/montserrat/topos",
+    "regulacion": "Parc Natural de la Muntanya de Montserrat: escalada prohibida por zonas que el Patronat actualiza (mapa dinámico https://www.gencat.cat/patronatmontserrat/MapaRegEscPNMM/index.html y mapa en https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/); la canal equipada de Les Dames necesita autorización previa; en abril de 2026 se prohibió el acceso a 5 vías tras un accidente mortal (https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "https://montanaregulada.org/area/montserrat",
+    "https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/",
+    "https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona. Punto OSM sin nombre: el nombre del sector no se sabe; no se propone nombre."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n4239379606",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 41.59143,
+    "lon": 1.79276
+   },
+   "campos": {
+    "zona": "Montserrat",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/montserrat/topos",
+    "regulacion": "Parc Natural de la Muntanya de Montserrat: escalada prohibida por zonas que el Patronat actualiza (mapa dinámico https://www.gencat.cat/patronatmontserrat/MapaRegEscPNMM/index.html y mapa en https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/); la canal equipada de Les Dames necesita autorización previa; en abril de 2026 se prohibió el acceso a 5 vías tras un accidente mortal (https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "https://montanaregulada.org/area/montserrat",
+    "https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/",
+    "https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona. Punto OSM sin nombre: el nombre del sector no se sabe; no se propone nombre."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n2470096440",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 41.58916,
+    "lon": 1.79787
+   },
+   "campos": {
+    "zona": "Montserrat",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/montserrat/topos",
+    "regulacion": "Parc Natural de la Muntanya de Montserrat: escalada prohibida por zonas que el Patronat actualiza (mapa dinámico https://www.gencat.cat/patronatmontserrat/MapaRegEscPNMM/index.html y mapa en https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/); la canal equipada de Les Dames necesita autorización previa; en abril de 2026 se prohibió el acceso a 5 vías tras un accidente mortal (https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "https://montanaregulada.org/area/montserrat",
+    "https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/",
+    "https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona. Punto OSM sin nombre: el nombre del sector no se sabe; no se propone nombre."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n14123566838",
+    "nombre": "Placa Cangur (La Vinya Nova)",
+    "lat": 41.58413,
+    "lon": 1.81359
+   },
+   "campos": {
+    "zona": "Montserrat",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/montserrat/topos",
+    "regulacion": "Parc Natural de la Muntanya de Montserrat: escalada prohibida por zonas que el Patronat actualiza (mapa dinámico https://www.gencat.cat/patronatmontserrat/MapaRegEscPNMM/index.html y mapa en https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/); la canal equipada de Les Dames necesita autorización previa; en abril de 2026 se prohibió el acceso a 5 vías tras un accidente mortal (https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "https://montanaregulada.org/area/montserrat",
+    "https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/",
+    "https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w835476490",
+    "nombre": "The Mama's and The Papa`s",
+    "lat": 41.57705,
+    "lon": 1.81682
+   },
+   "campos": {
+    "zona": "Montserrat",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/montserrat/topos",
+    "regulacion": "Parc Natural de la Muntanya de Montserrat: escalada prohibida por zonas que el Patronat actualiza (mapa dinámico https://www.gencat.cat/patronatmontserrat/MapaRegEscPNMM/index.html y mapa en https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/); la canal equipada de Les Dames necesita autorización previa; en abril de 2026 se prohibió el acceso a 5 vías tras un accidente mortal (https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "https://montanaregulada.org/area/montserrat",
+    "https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/",
+    "https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n9350338039",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 41.57499,
+    "lon": 1.82485
+   },
+   "campos": {
+    "zona": "Montserrat",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/montserrat/topos",
+    "regulacion": "Parc Natural de la Muntanya de Montserrat: escalada prohibida por zonas que el Patronat actualiza (mapa dinámico https://www.gencat.cat/patronatmontserrat/MapaRegEscPNMM/index.html y mapa en https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/); la canal equipada de Les Dames necesita autorización previa; en abril de 2026 se prohibió el acceso a 5 vías tras un accidente mortal (https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "https://montanaregulada.org/area/montserrat",
+    "https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/",
+    "https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona. Punto OSM sin nombre: el nombre del sector no se sabe; no se propone nombre."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n7985305628",
+    "nombre": "els Graus",
+    "lat": 41.57554,
+    "lon": 1.82396
+   },
+   "campos": {
+    "zona": "Montserrat",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/montserrat/topos",
+    "regulacion": "Parc Natural de la Muntanya de Montserrat: escalada prohibida por zonas que el Patronat actualiza (mapa dinámico https://www.gencat.cat/patronatmontserrat/MapaRegEscPNMM/index.html y mapa en https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/); la canal equipada de Les Dames necesita autorización previa; en abril de 2026 se prohibió el acceso a 5 vías tras un accidente mortal (https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "https://montanaregulada.org/area/montserrat",
+    "https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/",
+    "https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w414956509",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 41.59075,
+    "lon": 1.83581
+   },
+   "campos": {
+    "zona": "Montserrat",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/montserrat/topos",
+    "regulacion": "Parc Natural de la Muntanya de Montserrat: escalada prohibida por zonas que el Patronat actualiza (mapa dinámico https://www.gencat.cat/patronatmontserrat/MapaRegEscPNMM/index.html y mapa en https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/); la canal equipada de Les Dames necesita autorización previa; en abril de 2026 se prohibió el acceso a 5 vías tras un accidente mortal (https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "https://montanaregulada.org/area/montserrat",
+    "https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/",
+    "https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona. Punto OSM sin nombre: el nombre del sector no se sabe; no se propone nombre."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w187762052",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 41.5975,
+    "lon": 1.8355
+   },
+   "campos": {
+    "zona": "Montserrat",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/montserrat/topos",
+    "regulacion": "Parc Natural de la Muntanya de Montserrat: escalada prohibida por zonas que el Patronat actualiza (mapa dinámico https://www.gencat.cat/patronatmontserrat/MapaRegEscPNMM/index.html y mapa en https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/); la canal equipada de Les Dames necesita autorización previa; en abril de 2026 se prohibió el acceso a 5 vías tras un accidente mortal (https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "https://montanaregulada.org/area/montserrat",
+    "https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/",
+    "https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona. Punto OSM sin nombre: el nombre del sector no se sabe; no se propone nombre."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w641963627",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 41.60039,
+    "lon": 1.82331
+   },
+   "campos": {
+    "zona": "Montserrat",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/montserrat/topos",
+    "regulacion": "Parc Natural de la Muntanya de Montserrat: escalada prohibida por zonas que el Patronat actualiza (mapa dinámico https://www.gencat.cat/patronatmontserrat/MapaRegEscPNMM/index.html y mapa en https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/); la canal equipada de Les Dames necesita autorización previa; en abril de 2026 se prohibió el acceso a 5 vías tras un accidente mortal (https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "https://montanaregulada.org/area/montserrat",
+    "https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/",
+    "https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona. Punto OSM sin nombre: el nombre del sector no se sabe; no se propone nombre."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n5640425421",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 41.59073,
+    "lon": 1.80188
+   },
+   "campos": {
+    "zona": "Montserrat",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/montserrat/topos",
+    "regulacion": "Parc Natural de la Muntanya de Montserrat: escalada prohibida por zonas que el Patronat actualiza (mapa dinámico https://www.gencat.cat/patronatmontserrat/MapaRegEscPNMM/index.html y mapa en https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/); la canal equipada de Les Dames necesita autorización previa; en abril de 2026 se prohibió el acceso a 5 vías tras un accidente mortal (https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "https://montanaregulada.org/area/montserrat",
+    "https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/",
+    "https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona. Punto OSM sin nombre: el nombre del sector no se sabe; no se propone nombre."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1565169178",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 41.60958,
+    "lon": 1.78408
+   },
+   "campos": {
+    "zona": "Montserrat",
+    "roca": "conglomerate",
+    "web": "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/montserrat/topos",
+    "regulacion": "Parc Natural de la Muntanya de Montserrat: escalada prohibida por zonas que el Patronat actualiza (mapa dinámico https://www.gencat.cat/patronatmontserrat/MapaRegEscPNMM/index.html y mapa en https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/); la canal equipada de Les Dames necesita autorización previa; en abril de 2026 se prohibió el acceso a 5 vías tras un accidente mortal (https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/montserrat",
+    "https://montanaregulada.org/area/montserrat",
+    "https://muntanyamontserrat.gencat.cat/ca/el_parc/escalada/mapa/",
+    "https://naciodigital.cat/manresa/societat/montserrat-prohibeix-accedir-a-cinc-vies-descalada-despres-de-laccident-mortal-dun-jove-2026-04-14.html"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona. Punto OSM sin nombre: el nombre del sector no se sabe; no se propone nombre."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n5584710853",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 42.04703,
+    "lon": 0.8888
+   },
+   "campos": {
+    "zona": "Terradets (Congost de Terradets, Àger / Castell de Mur)",
+    "estilos": "dl",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/terradets",
+    "croquis": "https://climbingaway.fr/en/climbing-areas/terradets-les-bruixes",
+    "acceso": "Referencia: la pared de les Bruixes está a unos 10 min de subida fuerte desde su aparcamiento junto a la carretera (climbingaway); el sector de cada punto no se sabe."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/terradets",
+    "https://climbingaway.fr/en/climbing-areas/terradets-les-bruixes"
+   ],
+   "confianza": "baja",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona. Punto OSM sin nombre: el nombre del sector no se sabe; no se propone nombre."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n5584710854",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 42.04718,
+    "lon": 0.88642
+   },
+   "campos": {
+    "zona": "Terradets (Congost de Terradets, Àger / Castell de Mur)",
+    "estilos": "dl",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/terradets",
+    "croquis": "https://climbingaway.fr/en/climbing-areas/terradets-les-bruixes",
+    "acceso": "Referencia: la pared de les Bruixes está a unos 10 min de subida fuerte desde su aparcamiento junto a la carretera (climbingaway); el sector de cada punto no se sabe."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/terradets",
+    "https://climbingaway.fr/en/climbing-areas/terradets-les-bruixes"
+   ],
+   "confianza": "baja",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona. Punto OSM sin nombre: el nombre del sector no se sabe; no se propone nombre."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n5584710855",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 42.04736,
+    "lon": 0.88453
+   },
+   "campos": {
+    "zona": "Terradets (Congost de Terradets, Àger / Castell de Mur)",
+    "estilos": "dl",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/terradets",
+    "croquis": "https://climbingaway.fr/en/climbing-areas/terradets-les-bruixes",
+    "acceso": "Referencia: la pared de les Bruixes está a unos 10 min de subida fuerte desde su aparcamiento junto a la carretera (climbingaway); el sector de cada punto no se sabe."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/terradets",
+    "https://climbingaway.fr/en/climbing-areas/terradets-les-bruixes"
+   ],
+   "confianza": "baja",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona. Punto OSM sin nombre: el nombre del sector no se sabe; no se propone nombre."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w259879514",
+    "nombre": "Oliana",
+    "lat": 42.07941,
+    "lon": 1.28704
+   },
+   "campos": {
+    "nombre": "Oliana",
+    "zona": "Oliana / Peramola (Alt Urgell)",
+    "estilos": "dl",
+    "nv": 104,
+    "gmin": "6a",
+    "gmax": "9b+",
+    "long_max": 190,
+    "web": "https://www.thecrag.com/es/escalar/spain/lleida-area/area/260077710",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/lleida-area/area/260077710",
+    "regulacion": "Prohibido escalar en el entorno de las pinturas rupestres del Roc del Rumbau (sector Contrafort del Rumbau), Acuerdo GOV/300/2025 de la Generalitat; hoy vallado unos 15 m alrededor. https://montanaregulada.org/area/oliana"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/lleida-area/area/260077710",
+    "https://montanaregulada.org/area/oliana"
+   ],
+   "confianza": "alta",
+   "nota": "Altura máx. 190 m: vías de varios largos del sector Sant Honorat (theCrag); el desplome deportivo ronda 30–45 m."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w746636336",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 42.17659,
+    "lon": 1.31055
+   },
+   "campos": {
+    "zona": "Coll de Nargó (Alt Urgell)",
+    "estilos": "dl",
+    "roca": "limestone;conglomerate",
+    "nv": 270,
+    "long_max": 120,
+    "acceso": "Por la pista señalizada que sale del Dinoesfera de Coll de Nargó (hormigón y luego tierra); se aparca en la cuneta y, si está lleno, en el pueblo (theCrag).",
+    "web": "https://www.thecrag.com/es/escalar/spain/coll-de-nargo",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/coll-de-nargo"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/coll-de-nargo",
+    "https://climbingaway.fr/en/climbing-areas/coll-de-nargo"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona. Punto OSM sin nombre: el nombre del sector no se sabe; no se propone nombre."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w426725721",
+    "nombre": "Paret del Grau",
+    "lat": 42.17643,
+    "lon": 1.29819
+   },
+   "campos": {
+    "zona": "Coll de Nargó (Alt Urgell)",
+    "estilos": "dl",
+    "roca": "limestone;conglomerate",
+    "nv": 270,
+    "long_max": 120,
+    "acceso": "Por la pista señalizada que sale del Dinoesfera de Coll de Nargó (hormigón y luego tierra); se aparca en la cuneta y, si está lleno, en el pueblo (theCrag).",
+    "web": "https://www.thecrag.com/es/escalar/spain/coll-de-nargo",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/coll-de-nargo"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/coll-de-nargo",
+    "https://climbingaway.fr/en/climbing-areas/coll-de-nargo"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w469371606",
+    "nombre": "Coll Piquer",
+    "lat": 42.17667,
+    "lon": 1.30728
+   },
+   "campos": {
+    "zona": "Coll de Nargó (Alt Urgell)",
+    "estilos": "dl",
+    "roca": "limestone;conglomerate",
+    "nv": 270,
+    "long_max": 120,
+    "acceso": "Por la pista señalizada que sale del Dinoesfera de Coll de Nargó (hormigón y luego tierra); se aparca en la cuneta y, si está lleno, en el pueblo (theCrag).",
+    "web": "https://www.thecrag.com/es/escalar/spain/coll-de-nargo",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/coll-de-nargo"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/coll-de-nargo",
+    "https://climbingaway.fr/en/climbing-areas/coll-de-nargo"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n2416792794",
+    "nombre": "Coll Piquer",
+    "lat": 42.17722,
+    "lon": 1.30539
+   },
+   "campos": {
+    "zona": "Coll de Nargó (Alt Urgell)",
+    "estilos": "dl",
+    "roca": "limestone;conglomerate",
+    "nv": 270,
+    "long_max": 120,
+    "acceso": "Por la pista señalizada que sale del Dinoesfera de Coll de Nargó (hormigón y luego tierra); se aparca en la cuneta y, si está lleno, en el pueblo (theCrag).",
+    "web": "https://www.thecrag.com/es/escalar/spain/coll-de-nargo",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/coll-de-nargo"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/coll-de-nargo",
+    "https://climbingaway.fr/en/climbing-areas/coll-de-nargo"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w965435266",
+    "nombre": "Paret dels Heretges",
+    "lat": 41.90474,
+    "lon": 0.89089
+   },
+   "campos": {
+    "zona": "Camarasa (Noguera)",
+    "estilos": "dc",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/camarasa",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/camarasa",
+    "acceso": "Desde el pueblo, carretera al norte y puente sobre el río; Las Crestas por la pista de la izquierda pasado el puente (theCrag)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/camarasa"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w965435273",
+    "nombre": "San Juan",
+    "lat": 41.901,
+    "lon": 0.88734
+   },
+   "campos": {
+    "zona": "Camarasa (Noguera)",
+    "estilos": "dc",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/camarasa",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/camarasa",
+    "acceso": "Desde el pueblo, carretera al norte y puente sobre el río; Las Crestas por la pista de la izquierda pasado el puente (theCrag)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/camarasa"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w965435262",
+    "nombre": "El Perrancot",
+    "lat": 41.9048,
+    "lon": 0.89019
+   },
+   "campos": {
+    "zona": "Camarasa (Noguera)",
+    "estilos": "dc",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/camarasa",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/camarasa",
+    "acceso": "Desde el pueblo, carretera al norte y puente sobre el río; Las Crestas por la pista de la izquierda pasado el puente (theCrag)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/camarasa"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w965435259",
+    "nombre": "Capricho de Vicho",
+    "lat": 41.90061,
+    "lon": 0.88879
+   },
+   "campos": {
+    "zona": "Camarasa (Noguera)",
+    "estilos": "dc",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/camarasa",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/camarasa",
+    "acceso": "Desde el pueblo, carretera al norte y puente sobre el río; Las Crestas por la pista de la izquierda pasado el puente (theCrag)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/camarasa"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w965435265",
+    "nombre": "El Puro",
+    "lat": 41.9052,
+    "lon": 0.89121
+   },
+   "campos": {
+    "zona": "Camarasa (Noguera)",
+    "estilos": "dc",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/camarasa",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/camarasa",
+    "acceso": "Desde el pueblo, carretera al norte y puente sobre el río; Las Crestas por la pista de la izquierda pasado el puente (theCrag)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/camarasa"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w965435257",
+    "nombre": "Sector Dexter",
+    "lat": 41.89981,
+    "lon": 0.88807
+   },
+   "campos": {
+    "zona": "Camarasa (Noguera)",
+    "estilos": "dc",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/camarasa",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/camarasa",
+    "acceso": "Desde el pueblo, carretera al norte y puente sobre el río; Las Crestas por la pista de la izquierda pasado el puente (theCrag)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/camarasa"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w965435276",
+    "nombre": "Sector Emotion",
+    "lat": 41.89986,
+    "lon": 0.88665
+   },
+   "campos": {
+    "zona": "Camarasa (Noguera)",
+    "estilos": "dc",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/camarasa",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/camarasa",
+    "acceso": "Desde el pueblo, carretera al norte y puente sobre el río; Las Crestas por la pista de la izquierda pasado el puente (theCrag)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/camarasa"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w965435263",
+    "nombre": "Paret dels Heretges",
+    "lat": 41.90421,
+    "lon": 0.89052
+   },
+   "campos": {
+    "zona": "Camarasa (Noguera)",
+    "estilos": "dc",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/camarasa",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/camarasa",
+    "acceso": "Desde el pueblo, carretera al norte y puente sobre el río; Las Crestas por la pista de la izquierda pasado el puente (theCrag)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/camarasa"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w965435269",
+    "nombre": "La Pera",
+    "lat": 41.90405,
+    "lon": 0.89026
+   },
+   "campos": {
+    "zona": "Camarasa (Noguera)",
+    "estilos": "dc",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/camarasa",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/camarasa",
+    "acceso": "Desde el pueblo, carretera al norte y puente sobre el río; Las Crestas por la pista de la izquierda pasado el puente (theCrag)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/camarasa"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w965435272",
+    "nombre": "Marcant Estil",
+    "lat": 41.90299,
+    "lon": 0.88871
+   },
+   "campos": {
+    "zona": "Camarasa (Noguera)",
+    "estilos": "dc",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/camarasa",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/camarasa",
+    "acceso": "Desde el pueblo, carretera al norte y puente sobre el río; Las Crestas por la pista de la izquierda pasado el puente (theCrag)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/camarasa"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w965435267",
+    "nombre": "La Pera",
+    "lat": 41.90404,
+    "lon": 0.89036
+   },
+   "campos": {
+    "zona": "Camarasa (Noguera)",
+    "estilos": "dc",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/camarasa",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/camarasa",
+    "acceso": "Desde el pueblo, carretera al norte y puente sobre el río; Las Crestas por la pista de la izquierda pasado el puente (theCrag)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/camarasa"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w965435274",
+    "nombre": "la Font",
+    "lat": 41.90066,
+    "lon": 0.88783
+   },
+   "campos": {
+    "zona": "Camarasa (Noguera)",
+    "estilos": "dc",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/camarasa",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/camarasa",
+    "acceso": "Desde el pueblo, carretera al norte y puente sobre el río; Las Crestas por la pista de la izquierda pasado el puente (theCrag)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/camarasa"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w965435275",
+    "nombre": "La Blanca",
+    "lat": 41.90039,
+    "lon": 0.88728
+   },
+   "campos": {
+    "zona": "Camarasa (Noguera)",
+    "estilos": "dc",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/camarasa",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/camarasa",
+    "acceso": "Desde el pueblo, carretera al norte y puente sobre el río; Las Crestas por la pista de la izquierda pasado el puente (theCrag)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/camarasa"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w965435277",
+    "nombre": "Kuestelon la France",
+    "lat": 41.89953,
+    "lon": 0.88569
+   },
+   "campos": {
+    "zona": "Camarasa (Noguera)",
+    "estilos": "dc",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/camarasa",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/camarasa",
+    "acceso": "Desde el pueblo, carretera al norte y puente sobre el río; Las Crestas por la pista de la izquierda pasado el puente (theCrag)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/camarasa"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w965435261",
+    "nombre": "Cingle de la Llum",
+    "lat": 41.9028,
+    "lon": 0.8899
+   },
+   "campos": {
+    "zona": "Camarasa (Noguera)",
+    "estilos": "dc",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/camarasa",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/camarasa",
+    "acceso": "Desde el pueblo, carretera al norte y puente sobre el río; Las Crestas por la pista de la izquierda pasado el puente (theCrag)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/camarasa"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w965435258",
+    "nombre": "Sector Fashion",
+    "lat": 41.89944,
+    "lon": 0.88797
+   },
+   "campos": {
+    "zona": "Camarasa (Noguera)",
+    "estilos": "dc",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/camarasa",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/camarasa",
+    "acceso": "Desde el pueblo, carretera al norte y puente sobre el río; Las Crestas por la pista de la izquierda pasado el puente (theCrag)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/camarasa"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w500949051",
+    "nombre": "La Selva",
+    "lat": 41.8989,
+    "lon": 0.88763
+   },
+   "campos": {
+    "zona": "Camarasa (Noguera)",
+    "estilos": "dc",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/camarasa",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/camarasa",
+    "acceso": "Desde el pueblo, carretera al norte y puente sobre el río; Las Crestas por la pista de la izquierda pasado el puente (theCrag)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/camarasa"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-147",
+    "nombre": "Santa Linya",
+    "lat": 41.90825,
+    "lon": 0.820713
+   },
+   "campos": {
+    "zona": "Santa Linya (les Avellanes i Santa Linya, Noguera)",
+    "estilos": "d",
+    "roca": "limestone",
+    "nv": 162,
+    "gmin": "4a",
+    "gmax": "9b",
+    "long_max": 26,
+    "web": "https://www.thecrag.com/es/escalar/spain/santa-linya",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/santa-linya",
+    "regulacion": "La Cova Gran de Santa Linya es yacimiento arqueológico: hay limitaciones de escalada señalizadas (theCrag)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/santa-linya",
+    "https://climbingaway.fr/es/escuela-escalada/santa-linya"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n13904227441",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 41.96275,
+    "lon": 0.84177
+   },
+   "campos": {
+    "zona": "Santa Linya (les Avellanes i Santa Linya, Noguera)",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/santa-linya",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/santa-linya",
+    "regulacion": "La Cova Gran de Santa Linya es yacimiento arqueológico: hay limitaciones de escalada señalizadas (theCrag)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/santa-linya"
+   ],
+   "confianza": "baja",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona. Punto OSM sin nombre: el nombre del sector no se sabe; no se propone nombre."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1525462833",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 41.95935,
+    "lon": 0.84231
+   },
+   "campos": {
+    "zona": "Santa Linya (les Avellanes i Santa Linya, Noguera)",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/santa-linya",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/santa-linya",
+    "regulacion": "La Cova Gran de Santa Linya es yacimiento arqueológico: hay limitaciones de escalada señalizadas (theCrag)."
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/santa-linya"
+   ],
+   "confianza": "baja",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona. Punto OSM sin nombre: el nombre del sector no se sabe; no se propone nombre."
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "ceec2504320010",
+    "nombre": "Cavallers, Caldes de Boí",
+    "lat": 42.60977,
+    "lon": 0.77431
+   },
+   "campos": {
+    "zona": "Cavallers (Vall de Boí, Alta Ribagorça)",
+    "estilos": "dcbl",
+    "roca": "granite",
+    "nv": 753,
+    "gmin": "2c+",
+    "gmax": "9a",
+    "long_max": 210,
+    "web": "https://www.thecrag.com/es/escalar/spain/cavallers",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/cavallers",
+    "regulacion": "Zona periférica del Parc Nacional d'Aigüestortes i Estany de Sant Maurici: acampada regulada en el parque. https://montanaregulada.org/area/acampada-en-p-n-de-aigueestortes-i-estany-de-sant-maurici",
+    "origen": "https://equipaments.esport.gencat.cat/ceeree/equipaments/4718"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/cavallers"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-24",
+    "nombre": "Caballers",
+    "lat": 42.576596,
+    "lon": 0.85247
+   },
+   "campos": {
+    "zona": "Cavallers (Vall de Boí, Alta Ribagorça)",
+    "estilos": "dcbl",
+    "roca": "granite",
+    "nv": 753,
+    "gmin": "2c+",
+    "gmax": "9a",
+    "long_max": 210,
+    "web": "https://www.thecrag.com/es/escalar/spain/cavallers",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/cavallers",
+    "regulacion": "Zona periférica del Parc Nacional d'Aigüestortes i Estany de Sant Maurici: acampada regulada en el parque. https://montanaregulada.org/area/acampada-en-p-n-de-aigueestortes-i-estany-de-sant-maurici"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/cavallers"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-133",
+    "nombre": "La Mussara, Prades",
+    "lat": 41.251387,
+    "lon": 1.029496
+   },
+   "campos": {
+    "nombre": "La Mussara",
+    "zona": "La Mussara (Vilaplana, Baix Camp)",
+    "estilos": "db",
+    "roca": "limestone",
+    "orient": "O;SO;S;SE;E",
+    "nv": 748,
+    "gmin": "4a",
+    "gmax": "8b+",
+    "long_max": 40,
+    "acceso": "Unos 15 min de bajada fuerte desde el aparcamiento grande (climbingaway; theCrag da el mismo punto).",
+    "parking": [
+     41.24309,
+     1.06156
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/la-mussara",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/la-mussara",
+    "origen": "https://equipaments.esport.gencat.cat/ceeree/equipaments/13943"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/la-mussara",
+    "https://climbingaway.fr/en/climbing-areas/la-mussara"
+   ],
+   "confianza": "alta",
+   "nota": "nº de vías y grados de theCrag (748, 4a–8b+); climbingaway da «más de 200», 4b–8a y 40 m de altura máx."
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-80",
+    "nombre": "La Musara",
+    "lat": 41.252839,
+    "lon": 1.027479
+   },
+   "campos": {
+    "nombre": "La Mussara",
+    "zona": "La Mussara (Vilaplana, Baix Camp)",
+    "estilos": "db",
+    "roca": "limestone",
+    "orient": "O;SO;S;SE;E",
+    "nv": 748,
+    "gmin": "4a",
+    "gmax": "8b+",
+    "long_max": 40,
+    "acceso": "Unos 15 min de bajada fuerte desde el aparcamiento grande (climbingaway; theCrag da el mismo punto).",
+    "parking": [
+     41.24309,
+     1.06156
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/la-mussara",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/la-mussara"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/la-mussara",
+    "https://climbingaway.fr/en/climbing-areas/la-mussara"
+   ],
+   "confianza": "media",
+   "nota": "Parece la misma zona que gch3-133 (La Mussara): revisar si se unen."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1175927718",
+    "nombre": "Can Pistola",
+    "lat": 41.24011,
+    "lon": 1.06223
+   },
+   "campos": {
+    "zona": "La Mussara (Vilaplana, Baix Camp)",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/la-mussara",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/la-mussara",
+    "parking": [
+     41.24309,
+     1.06156
+    ]
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/la-mussara",
+    "https://climbingaway.fr/en/climbing-areas/la-mussara"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w309871320",
+    "nombre": "Cingle de la Cova Llonga",
+    "lat": 41.24479,
+    "lon": 1.05564
+   },
+   "campos": {
+    "zona": "La Mussara (Vilaplana, Baix Camp)",
+    "roca": "limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/la-mussara",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/la-mussara",
+    "parking": [
+     41.24309,
+     1.06156
+    ]
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/la-mussara",
+    "https://climbingaway.fr/en/climbing-areas/la-mussara"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-132",
+    "nombre": "Arboli, Prades",
+    "lat": 41.244321,
+    "lon": 0.950146
+   },
+   "campos": {
+    "nombre": "Arbolí",
+    "zona": "Arbolí (Baix Camp)",
+    "estilos": "dbc",
+    "roca": "limestone",
+    "orient": "todas",
+    "nv": 735,
+    "gmin": "3b+",
+    "gmax": "8c",
+    "long_max": 45,
+    "acceso": "De 5 a 15 min de subida (climbingaway).",
+    "parking": [
+     41.242901,
+     0.933637
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/arboli",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/arboli",
+    "origen": "https://equipaments.esport.gencat.cat/ceeree/equipaments/10085"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/arboli",
+    "https://climbingaway.fr/en/climbing-areas/arboli"
+   ],
+   "confianza": "alta",
+   "nota": "nº de vías y grados de theCrag (735, 3b+–8c; mayoría deportiva, algo de bloque y clásica); climbingaway: más de 200, 3c–8b, 45 m."
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-21",
+    "nombre": "Arboli",
+    "lat": 41.241675,
+    "lon": 0.946198
+   },
+   "campos": {
+    "nombre": "Arbolí",
+    "zona": "Arbolí (Baix Camp)",
+    "estilos": "dbc",
+    "roca": "limestone",
+    "orient": "todas",
+    "nv": 735,
+    "gmin": "3b+",
+    "gmax": "8c",
+    "long_max": 45,
+    "acceso": "De 5 a 15 min de subida (climbingaway).",
+    "parking": [
+     41.242901,
+     0.933637
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/arboli",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/arboli"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/arboli",
+    "https://climbingaway.fr/en/climbing-areas/arboli"
+   ],
+   "confianza": "media",
+   "nota": "Parece la misma zona que gch3-132 (Arbolí): revisar si se unen."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n4144177338",
+    "nombre": "Vilanova de Prades",
+    "lat": 41.35507,
+    "lon": 0.96491
+   },
+   "campos": {
+    "nombre": "Vilanova de Prades",
+    "zona": "Vilanova de Prades (Conca de Barberà)",
+    "estilos": "d",
+    "roca": "conglomerate;limestone",
+    "orient": "S;SE",
+    "nv": 191,
+    "long_max": 23,
+    "acceso": "Sectores encima del pueblo: pista por debajo y por encima de las paredes, o 15 min a pie desde el pueblo o el cámping (theCrag).",
+    "web": "https://www.thecrag.com/es/escalar/spain/vilanova-de-prades",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/vilanova-de-prades"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/vilanova-de-prades",
+    "https://climbingaway.fr/es/escuela-escalada/vilanova-de-prades"
+   ],
+   "confianza": "alta",
+   "nota": "nº de vías = suma de los 5 sectores de theCrag (191). Muy conocida también por el bloque, que theCrag lleva aparte."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n4144192708",
+    "nombre": "Sector Penya Alta",
+    "lat": 41.34947,
+    "lon": 0.94564
+   },
+   "campos": {
+    "zona": "Vilanova de Prades (Conca de Barberà)",
+    "roca": "conglomerate;limestone",
+    "web": "https://www.thecrag.com/es/escalar/spain/vilanova-de-prades",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/vilanova-de-prades"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/vilanova-de-prades"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n8822315853",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 42.28127,
+    "lon": 2.59095
+   },
+   "campos": {
+    "zona": "Sadernes (Sales de Llierca, Alta Garrotxa)",
+    "estilos": "d",
+    "roca": "limestone",
+    "orient": "todas",
+    "acceso": "De 2 a 50 min según el sector (climbingaway).",
+    "parking": [
+     42.2822,
+     2.59092
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/sadernes",
+    "croquis": "https://www.altagarrotxa.org/wp-content/uploads/2020/04/info-basica-escalda-es.pdf",
+    "regulacion": "Consorci de l'Alta Garrotxa: Atlantis y El Galliner solo del 15-ago al 15-ene; Intramon y Gitarriu solo del 15-jul al 15-feb (nidificación); aparcar y entrar en coche en la vall de Sant Aniol–Sadernes exige reserva previa en temporada. https://montanaregulada.org/area/sadernes · https://altagarrotxa.org/normatives/regulacions-activitats/"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/sadernes",
+    "https://climbingaway.fr/en/climbing-areas/sadernes",
+    "https://montanaregulada.org/area/sadernes",
+    "https://altagarrotxa.org/normatives/regulacions-activitats/",
+    "https://www.altagarrotxa.org/wp-content/uploads/2020/04/info-basica-escalda-es.pdf"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona. Punto OSM sin nombre: el nombre del sector no se sabe; no se propone nombre."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n8822315854",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 42.28078,
+    "lon": 2.58892
+   },
+   "campos": {
+    "zona": "Sadernes (Sales de Llierca, Alta Garrotxa)",
+    "estilos": "d",
+    "roca": "limestone",
+    "orient": "todas",
+    "acceso": "De 2 a 50 min según el sector (climbingaway).",
+    "parking": [
+     42.2822,
+     2.59092
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/sadernes",
+    "croquis": "https://www.altagarrotxa.org/wp-content/uploads/2020/04/info-basica-escalda-es.pdf",
+    "regulacion": "Consorci de l'Alta Garrotxa: Atlantis y El Galliner solo del 15-ago al 15-ene; Intramon y Gitarriu solo del 15-jul al 15-feb (nidificación); aparcar y entrar en coche en la vall de Sant Aniol–Sadernes exige reserva previa en temporada. https://montanaregulada.org/area/sadernes · https://altagarrotxa.org/normatives/regulacions-activitats/"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/sadernes",
+    "https://climbingaway.fr/en/climbing-areas/sadernes",
+    "https://montanaregulada.org/area/sadernes",
+    "https://altagarrotxa.org/normatives/regulacions-activitats/",
+    "https://www.altagarrotxa.org/wp-content/uploads/2020/04/info-basica-escalda-es.pdf"
+   ],
+   "confianza": "media",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona. Punto OSM sin nombre: el nombre del sector no se sabe; no se propone nombre."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n8912222587",
+    "nombre": "Paret del malpàs",
+    "lat": 42.2677,
+    "lon": 2.08367
+   },
+   "campos": {
+    "zona": "Montgrony (Gombrèn, Ripollès)",
+    "estilos": "d",
+    "web": "https://www.thecrag.com/climbing/spain/montgrony/area/155573",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/montgrony"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/montgrony"
+   ],
+   "confianza": "media",
+   "nota": "Sector de Montgrony; los grados 5–8a+ que ya tiene la fila se mantienen."
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-143",
+    "nombre": "Montgrony",
+    "lat": 42.264924,
+    "lon": 2.073412
+   },
+   "campos": {
+    "zona": "Montgrony (Gombrèn, Ripollès)",
+    "estilos": "d",
+    "nv": 381,
+    "gmin": "4a",
+    "gmax": "8c+",
+    "long_max": 33,
+    "web": "https://www.thecrag.com/es/escalar/spain/montgrony",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/montgrony"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/montgrony",
+    "https://climbingaway.fr/en/climbing-areas/montgrony"
+   ],
+   "confianza": "alta",
+   "nota": "Datos de toda la escuela de Montgrony (theCrag: 381 vías deportivas, 4a–8c+, 33 m)."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1331387555",
+    "nombre": "Totxo del Refugi Dreta",
+    "lat": 42.24873,
+    "lon": 2.04221
+   },
+   "campos": {
+    "zona": "Montgrony (Gombrèn, Ripollès)",
+    "web": "https://www.thecrag.com/es/escalar/spain/montgrony"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/montgrony"
+   ],
+   "confianza": "baja",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1331387342",
+    "nombre": "Totxo del Refugi Esquerra",
+    "lat": 42.24828,
+    "lon": 2.04172
+   },
+   "campos": {
+    "zona": "Montgrony (Gombrèn, Ripollès)",
+    "web": "https://www.thecrag.com/es/escalar/spain/montgrony"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/montgrony"
+   ],
+   "confianza": "baja",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-22",
+    "nombre": "Can Boquet",
+    "lat": 41.570765,
+    "lon": 2.462311
+   },
+   "campos": {
+    "zona": "Can Boquet (Vilassar de Dalt / Cabrils, Maresme)",
+    "estilos": "b",
+    "roca": "granite",
+    "web": "https://madboulder.org/download/can-boquet/can-boquet-bouldering-guide.pdf",
+    "croquis": "https://madboulder.org/download/can-boquet/can-boquet-bouldering-guide.pdf",
+    "regulacion": "Prohibido escalar en los abrigos prehistóricos (Castell de Pedra, cova del Pont, cova d'en Joan, cova d'en Pau y cova de la Granota): Parc de la Serralada Litoral, Diputació de Barcelona. https://montanaregulada.org/area/can-boquet"
+   },
+   "fuentes": [
+    "https://madboulder.org/download/can-boquet/can-boquet-bouldering-guide.pdf",
+    "https://montanaregulada.org/area/can-boquet"
+   ],
+   "confianza": "alta",
+   "nota": "Guía de bloque gratuita de MadBoulder (PDF). Dos filas de Can Boquet: revisar si se unen."
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch1-31",
+    "nombre": "Can Boquet",
+    "lat": 41.532098,
+    "lon": 2.341976
+   },
+   "campos": {
+    "zona": "Can Boquet (Vilassar de Dalt / Cabrils, Maresme)",
+    "estilos": "b",
+    "roca": "granite",
+    "web": "https://madboulder.org/download/can-boquet/can-boquet-bouldering-guide.pdf",
+    "croquis": "https://madboulder.org/download/can-boquet/can-boquet-bouldering-guide.pdf",
+    "regulacion": "Prohibido escalar en los abrigos prehistóricos (Castell de Pedra, cova del Pont, cova d'en Joan, cova d'en Pau y cova de la Granota): Parc de la Serralada Litoral, Diputació de Barcelona. https://montanaregulada.org/area/can-boquet"
+   },
+   "fuentes": [
+    "https://madboulder.org/download/can-boquet/can-boquet-bouldering-guide.pdf",
+    "https://montanaregulada.org/area/can-boquet"
+   ],
+   "confianza": "alta",
+   "nota": "Guía de bloque gratuita de MadBoulder (PDF). Dos filas de Can Boquet: revisar si se unen."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w505918278",
+    "nombre": "Penyes de Can Marcer",
+    "lat": 41.26854,
+    "lon": 1.80848
+   },
+   "campos": {
+    "zona": "Garraf (Parc del Garraf)",
+    "roca": "limestone",
+    "regulacion": "Zona A.2: solo se puede escalar del 1-jun al 15-ene (https://montanaregulada.org/area/penyes-de-can-marcer). Acuerdo FEEC–Diputació de Barcelona de regulación de la escalada en el Parc del Garraf: fuera de las zonas marcadas en el mapa hace falta informe favorable del parque. https://parcs.diba.cat/documents/182160/5262967/2630-20737-2016+Regulaci%c3%b3%20de+l'escalada+Garraf+BAIXA.pdf/f723a0fe-4c8f-4d4c-8bee-73365f44b543"
+   },
+   "fuentes": [
+    "https://montanaregulada.org/area/penyes-de-can-marcer"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w394443173",
+    "nombre": "Penya Ginesta",
+    "lat": 41.27158,
+    "lon": 1.92037
+   },
+   "campos": {
+    "zona": "Garraf (Parc del Garraf)",
+    "roca": "limestone",
+    "regulacion": "Penya Ginesta está en el Parc del Garraf: comprobar en el mapa del parque si el sector está permitido. Acuerdo FEEC–Diputació de Barcelona de regulación de la escalada en el Parc del Garraf: fuera de las zonas marcadas en el mapa hace falta informe favorable del parque. https://parcs.diba.cat/documents/182160/5262967/2630-20737-2016+Regulaci%c3%b3%20de+l'escalada+Garraf+BAIXA.pdf/f723a0fe-4c8f-4d4c-8bee-73365f44b543"
+   },
+   "fuentes": [
+    "https://parcs.diba.cat/documents/182160/5262967/2630-20737-2016+Regulaci%c3%b3%20de+l'escalada+Garraf+BAIXA.pdf/f723a0fe-4c8f-4d4c-8bee-73365f44b543"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w598162902",
+    "nombre": "Roc de l'Alou",
+    "lat": 42.11214,
+    "lon": 1.82681
+   },
+   "campos": {
+    "zona": "Queralt (Berga, Berguedà)",
+    "regulacion": "Serra de Queralt (Berga): según el POUM de Berga (2004) solo se puede escalar en el Roc de l'Alou y en les Agulles del Mercadal; el resto de paredes, prohibido (Ajuntament de Berga, 2020: https://www.aquibergueda.cat/2020/12/10/el-govern-de-berga-adverteix-que-des-del-2004-nomes-es-pot-escalar-al-roc-de-lalou-i-al-mercadal/)."
+   },
+   "fuentes": [
+    "https://montanaregulada.org/area/queralt",
+    "https://www.aquibergueda.cat/2020/12/10/el-govern-de-berga-adverteix-que-des-del-2004-nomes-es-pot-escalar-al-roc-de-lalou-i-al-mercadal/"
+   ],
+   "confianza": "alta",
+   "nota": "Es uno de los dos sectores PERMITIDOS de la Serra de Queralt."
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "ceec0802290008",
+    "nombre": "Berga",
+    "lat": 42.132178,
+    "lon": 1.829401
+   },
+   "campos": {
+    "zona": "Queralt (Berga, Berguedà)",
+    "regulacion": "Serra de Queralt (Berga): según el POUM de Berga (2004) solo se puede escalar en el Roc de l'Alou y en les Agulles del Mercadal; el resto de paredes, prohibido (Ajuntament de Berga, 2020: https://www.aquibergueda.cat/2020/12/10/el-govern-de-berga-adverteix-que-des-del-2004-nomes-es-pot-escalar-al-roc-de-lalou-i-al-mercadal/).",
+    "origen": "https://analisi.transparenciacatalunya.cat/resource/5zd6-bk6r.json?ref_ins=0802290008"
+   },
+   "fuentes": [
+    "https://montanaregulada.org/area/queralt"
+   ],
+   "confianza": "media",
+   "nota": "Punto del censo CEEC «Berga»: en Queralt solo están permitidos el Roc de l'Alou y les Agulles del Mercadal."
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-155",
+    "nombre": "Sant Llorenc",
+    "lat": 41.67663,
+    "lon": 2.004747
+   },
+   "campos": {
+    "zona": "Sant Llorenç del Munt i l'Obac (Vallès Occidental / Bages)",
+    "estilos": "dcl",
+    "roca": "conglomerate",
+    "regulacion": "Parc Natural de Sant Llorenç del Munt i l'Obac (acuerdo FEEC–Diputació, 2001): zonas donde se escala todo el año; Fogueroses, Roca Mur (paredes bajas), Cavall Bernat de la Vall, Emprius, Falconera/Sabatera y Roca Petanta cerradas del 1-ene al 31-jul; prohibido todo el año en la serra de l'Obac al oeste de la BV-1221 (salvo Morral del Llop, Placa Sibarit, Pola–coll de Tres Creus, Foradades y Pedritxes), en los riscos del norte de Sant Llorenç (de la cova del Drac a la Vall, salvo los Òbits) y en la vertiente este del camí de la Senyora (Cova Roja, Castellassa del Dalmau). https://montanaregulada.org/area/sant-llorenc-del-munt-i-l-obac",
+    "origen": "https://equipaments.esport.gencat.cat/ceeree/equipaments/30467"
+   },
+   "fuentes": [
+    "https://montanaregulada.org/area/sant-llorenc-del-munt-i-l-obac",
+    "https://naciodigital.cat/esports/aquestes-son-les-zones-del-parc-natural-de-sant-llorenc-del-munt-i-lobac-on-lescalada-esta-prohibida-.html"
+   ],
+   "confianza": "media",
+   "nota": "Roca y estilos: conglomerado como Montserrat (dato general de la sierra; sin ficha de escuela comprobada)."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n13646967299",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 41.42779,
+    "lon": 1.87352
+   },
+   "campos": {
+    "zona": "Gelida (Alt Penedès)",
+    "regulacion": "Desequipado todo el sector Classic (45 vías a la derecha del sector principal) por nidificación y falta de permiso del propietario; sin escalada por tiempo indefinido. https://montanaregulada.org/area/gelida"
+   },
+   "fuentes": [
+    "https://montanaregulada.org/area/gelida"
+   ],
+   "confianza": "baja",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona. Punto OSM sin nombre: el nombre del sector no se sabe; no se propone nombre."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w434341455",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 41.41554,
+    "lon": 1.8139
+   },
+   "campos": {
+    "zona": "Gelida (Alt Penedès)",
+    "regulacion": "Desequipado todo el sector Classic (45 vías a la derecha del sector principal) por nidificación y falta de permiso del propietario; sin escalada por tiempo indefinido. https://montanaregulada.org/area/gelida"
+   },
+   "fuentes": [
+    "https://montanaregulada.org/area/gelida"
+   ],
+   "confianza": "baja",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona. Punto OSM sin nombre: el nombre del sector no se sabe; no se propone nombre."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n13646967298",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 41.42733,
+    "lon": 1.8743
+   },
+   "campos": {
+    "zona": "Gelida (Alt Penedès)",
+    "regulacion": "Desequipado todo el sector Classic (45 vías a la derecha del sector principal) por nidificación y falta de permiso del propietario; sin escalada por tiempo indefinido. https://montanaregulada.org/area/gelida"
+   },
+   "fuentes": [
+    "https://montanaregulada.org/area/gelida"
+   ],
+   "confianza": "baja",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona. Punto OSM sin nombre: el nombre del sector no se sabe; no se propone nombre."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w434341456",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 41.41775,
+    "lon": 1.8145
+   },
+   "campos": {
+    "zona": "Gelida (Alt Penedès)",
+    "regulacion": "Desequipado todo el sector Classic (45 vías a la derecha del sector principal) por nidificación y falta de permiso del propietario; sin escalada por tiempo indefinido. https://montanaregulada.org/area/gelida"
+   },
+   "fuentes": [
+    "https://montanaregulada.org/area/gelida"
+   ],
+   "confianza": "baja",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona. Punto OSM sin nombre: el nombre del sector no se sabe; no se propone nombre."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n13646967300",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 41.42903,
+    "lon": 1.8715
+   },
+   "campos": {
+    "zona": "Gelida (Alt Penedès)",
+    "regulacion": "Desequipado todo el sector Classic (45 vías a la derecha del sector principal) por nidificación y falta de permiso del propietario; sin escalada por tiempo indefinido. https://montanaregulada.org/area/gelida"
+   },
+   "fuentes": [
+    "https://montanaregulada.org/area/gelida"
+   ],
+   "confianza": "baja",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona. Punto OSM sin nombre: el nombre del sector no se sabe; no se propone nombre."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n11869883371",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 40.88278,
+    "lon": 0.29523
+   },
+   "campos": {
+    "zona": "Arnes / Els Ports (Terra Alta)",
+    "regulacion": "Parc Natural dels Ports: zonas libres, prohibidas todo el año y de prohibición temporal. En Estrets d'Arnes, sector la Falconera (entre la vía Atemporal y Another day in paradise) cerrado del 15-feb al 31-may por nidificación (https://montanaregulada.org/area/estrets-d-arnes); Forat de la Vella, prohibido todo el año (https://montanaregulada.org/area/forat-de-la-vella)."
+   },
+   "fuentes": [
+    "https://montanaregulada.org/area/estrets-d-arnes",
+    "https://montanaregulada.org/area/forat-de-la-vella"
+   ],
+   "confianza": "baja",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona. Punto OSM sin nombre: el nombre del sector no se sabe; no se propone nombre."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n11869883373",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 40.89574,
+    "lon": 0.29164
+   },
+   "campos": {
+    "zona": "Arnes / Els Ports (Terra Alta)",
+    "regulacion": "Parc Natural dels Ports: zonas libres, prohibidas todo el año y de prohibición temporal. En Estrets d'Arnes, sector la Falconera (entre la vía Atemporal y Another day in paradise) cerrado del 15-feb al 31-may por nidificación (https://montanaregulada.org/area/estrets-d-arnes); Forat de la Vella, prohibido todo el año (https://montanaregulada.org/area/forat-de-la-vella)."
+   },
+   "fuentes": [
+    "https://montanaregulada.org/area/estrets-d-arnes",
+    "https://montanaregulada.org/area/forat-de-la-vella"
+   ],
+   "confianza": "baja",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona. Punto OSM sin nombre: el nombre del sector no se sabe; no se propone nombre."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n11869878258",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 40.89848,
+    "lon": 0.30756
+   },
+   "campos": {
+    "zona": "Arnes / Els Ports (Terra Alta)",
+    "regulacion": "Parc Natural dels Ports: zonas libres, prohibidas todo el año y de prohibición temporal. En Estrets d'Arnes, sector la Falconera (entre la vía Atemporal y Another day in paradise) cerrado del 15-feb al 31-may por nidificación (https://montanaregulada.org/area/estrets-d-arnes); Forat de la Vella, prohibido todo el año (https://montanaregulada.org/area/forat-de-la-vella)."
+   },
+   "fuentes": [
+    "https://montanaregulada.org/area/estrets-d-arnes",
+    "https://montanaregulada.org/area/forat-de-la-vella"
+   ],
+   "confianza": "baja",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona. Punto OSM sin nombre: el nombre del sector no se sabe; no se propone nombre."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n11869883372",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 40.88888,
+    "lon": 0.29633
+   },
+   "campos": {
+    "zona": "Arnes / Els Ports (Terra Alta)",
+    "regulacion": "Parc Natural dels Ports: zonas libres, prohibidas todo el año y de prohibición temporal. En Estrets d'Arnes, sector la Falconera (entre la vía Atemporal y Another day in paradise) cerrado del 15-feb al 31-may por nidificación (https://montanaregulada.org/area/estrets-d-arnes); Forat de la Vella, prohibido todo el año (https://montanaregulada.org/area/forat-de-la-vella)."
+   },
+   "fuentes": [
+    "https://montanaregulada.org/area/estrets-d-arnes",
+    "https://montanaregulada.org/area/forat-de-la-vella"
+   ],
+   "confianza": "baja",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona. Punto OSM sin nombre: el nombre del sector no se sabe; no se propone nombre."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n11869878257",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 40.89557,
+    "lon": 0.29406
+   },
+   "campos": {
+    "zona": "Arnes / Els Ports (Terra Alta)",
+    "regulacion": "Parc Natural dels Ports: zonas libres, prohibidas todo el año y de prohibición temporal. En Estrets d'Arnes, sector la Falconera (entre la vía Atemporal y Another day in paradise) cerrado del 15-feb al 31-may por nidificación (https://montanaregulada.org/area/estrets-d-arnes); Forat de la Vella, prohibido todo el año (https://montanaregulada.org/area/forat-de-la-vella)."
+   },
+   "fuentes": [
+    "https://montanaregulada.org/area/estrets-d-arnes",
+    "https://montanaregulada.org/area/forat-de-la-vella"
+   ],
+   "confianza": "baja",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona. Punto OSM sin nombre: el nombre del sector no se sabe; no se propone nombre."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n11869878256",
+    "nombre": "Zona de escalada sin nombre",
+    "lat": 40.88973,
+    "lon": 0.31488
+   },
+   "campos": {
+    "zona": "Arnes / Els Ports (Terra Alta)",
+    "regulacion": "Parc Natural dels Ports: zonas libres, prohibidas todo el año y de prohibición temporal. En Estrets d'Arnes, sector la Falconera (entre la vía Atemporal y Another day in paradise) cerrado del 15-feb al 31-may por nidificación (https://montanaregulada.org/area/estrets-d-arnes); Forat de la Vella, prohibido todo el año (https://montanaregulada.org/area/forat-de-la-vella)."
+   },
+   "fuentes": [
+    "https://montanaregulada.org/area/estrets-d-arnes",
+    "https://montanaregulada.org/area/forat-de-la-vella"
+   ],
+   "confianza": "baja",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona. Punto OSM sin nombre: el nombre del sector no se sabe; no se propone nombre."
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "ceec4307120007",
+    "nombre": "Ports de Beseit",
+    "lat": 40.963915,
+    "lon": 0.312867
+   },
+   "campos": {
+    "zona": "Els Ports (Terra Alta / Baix Ebre)",
+    "regulacion": "Parc Natural dels Ports: zonas libres, prohibidas todo el año y de prohibición temporal. En Estrets d'Arnes, sector la Falconera (entre la vía Atemporal y Another day in paradise) cerrado del 15-feb al 31-may por nidificación (https://montanaregulada.org/area/estrets-d-arnes); Forat de la Vella, prohibido todo el año (https://montanaregulada.org/area/forat-de-la-vella).",
+    "origen": "https://analisi.transparenciacatalunya.cat/resource/5zd6-bk6r.json?ref_ins=4307120007"
+   },
+   "fuentes": [
+    "https://montanaregulada.org/area/estrets-d-arnes",
+    "https://montanaregulada.org/area/forat-de-la-vella",
+    "https://montanaregulada.org/area/roques-de-benet"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n8953744091",
+    "nombre": "Sant Antoni de la Grella",
+    "lat": 42.52748,
+    "lon": 1.52033
+   },
+   "campos": {
+    "zona": "Sant Antoni de la Grella (La Massana / Escaldes-Engordany, Andorra)",
+    "estilos": "d",
+    "roca": "limestone",
+    "nv": 22,
+    "gmin": "4b",
+    "gmax": "7c+",
+    "long_max": 40,
+    "acceso": "Por la CG-3 hacia La Massana: pasado el primer túnel se aparca junto al puente de Sant Antoni y se sigue el camino marcado; unos 10 min llanos (Visit Andorra, climbingaway).",
+    "parking": [
+     42.525002,
+     1.52044
+    ],
+    "web": "https://www.thecrag.com/es/escalar/europe/area/1846830864",
+    "croquis": "https://www.thecrag.com/es/escalar/europe/area/1846830864"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/europe/area/1846830864",
+    "https://visitandorra.com/en/nature/the-sant-antoni-de-la-grella-climbing-area/",
+    "https://climbingaway.fr/en/climbing-areas/sant-antoni-de-la-grella"
+   ],
+   "confianza": "alta",
+   "nota": "Orientación sin poner: Visit Andorra dice este y climbingaway oeste. Visit Andorra (web que ya tiene la fila) da 18 vías 5–7c y GPX; theCrag 22 vías 4b–7c+. Altura 40 m según climbingaway (theCrag: 30 m)."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w831367020",
+    "nombre": "L'Obsessió de Tibar",
+    "lat": 41.92892,
+    "lon": 0.71154
+   },
+   "campos": {
+    "zona": "Tartareu (les Avellanes i Santa Linya, Noguera)",
+    "estilos": "d",
+    "web": "https://climbingaway.fr/es/escuela-escalada/tartareu"
+   },
+   "fuentes": [
+    "https://climbingaway.fr/es/escuela-escalada/tartareu",
+    "https://www.thecrag.com/es/escalar/spain/tartareu"
+   ],
+   "confianza": "baja",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w831356869",
+    "nombre": "Jet Lag & Guacamole",
+    "lat": 41.93112,
+    "lon": 0.71079
+   },
+   "campos": {
+    "zona": "Tartareu (les Avellanes i Santa Linya, Noguera)",
+    "estilos": "d",
+    "web": "https://climbingaway.fr/es/escuela-escalada/tartareu"
+   },
+   "fuentes": [
+    "https://climbingaway.fr/es/escuela-escalada/tartareu",
+    "https://www.thecrag.com/es/escalar/spain/tartareu"
+   ],
+   "confianza": "baja",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w831367022",
+    "nombre": "Bombó Suis",
+    "lat": 41.92663,
+    "lon": 0.71302
+   },
+   "campos": {
+    "zona": "Tartareu (les Avellanes i Santa Linya, Noguera)",
+    "estilos": "d",
+    "web": "https://climbingaway.fr/es/escuela-escalada/tartareu"
+   },
+   "fuentes": [
+    "https://climbingaway.fr/es/escuela-escalada/tartareu",
+    "https://www.thecrag.com/es/escalar/spain/tartareu"
+   ],
+   "confianza": "baja",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w831367023",
+    "nombre": "Ànima Negra",
+    "lat": 41.92757,
+    "lon": 0.71234
+   },
+   "campos": {
+    "zona": "Tartareu (les Avellanes i Santa Linya, Noguera)",
+    "estilos": "d",
+    "web": "https://climbingaway.fr/es/escuela-escalada/tartareu"
+   },
+   "fuentes": [
+    "https://climbingaway.fr/es/escuela-escalada/tartareu",
+    "https://www.thecrag.com/es/escalar/spain/tartareu"
+   ],
+   "confianza": "baja",
+   "nota": "Sector o punto de la zona: se dan solo los datos comunes de la zona (roca, estilo, web, croquis, regulación), no los del sector; asignado por cercanía (<6 km) al núcleo de la zona."
+  }
+ ],
+ "faltan": []
+}
