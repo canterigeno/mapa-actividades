@@ -465,6 +465,20 @@ const BZ_SERV = {agua: 'Agua potable', grises: 'Vaciado de grises', negras: 'Vac
   wifi: 'Wifi', cobertura: 'Cobertura 4G/5G', sombra: 'Sombra', tranquilo: 'Tranquilo de noche', grande: 'Apto furgo / autocaravana grande'};
 const BZ_EST = {pasada: '➡️ Pasada a Ediciones (pendiente)', aprobada: '✅ Aprobada', rechazada: '❌ Rechazada', archivada: '🗄 Archivada', hecha: '✅ Atendida'};
 const BZ_VAL = {bien: 'Bien', regular: 'Regular', cerrado: 'Cerrado o no existe', precio: 'Precio distinto'};
+// v3.50 (2026-12-10, chat CanterMaps encuesta): ENCUESTAS de escalada y barrancos dentro del «¿Fuiste?» (item.enc = {t, e: estado con fecha fd, d: datos propuestos}).
+// Los DATOS (enc.d) son propuestas: no cambian el mapa; aquí se ven con «👥 N coinciden» cuando varias personas dicen lo mismo del mismo sitio.
+// El ESTADO del barranco (enc.e) sale ya en la ficha como «Último estado reportado»; para retirarlo hace falta el servidor v5.4 (ecid + denuncia).
+const ENC_NOM = {es: 'Tipo de escalada', ro: 'Roca', ori: 'Orientación', nv: 'Nº de vías (≈)', gmin: 'Grado mín.', gmax: 'Grado máx.', lm: 'Altura (m) / L = largos', eq: 'Equipada', ap: 'Aproximación (min, ≤)', reg: 'Restricciones',
+  acc: 'Acceso', sal: 'Salida', agua: 'Agua', moj: 'Mojarse', cau: 'Caudal', ins: 'Instalaciones', comb: 'Combinación de coches', ta: 'T. aproximación (min, ≤)', td: 'T. descenso (min, ≤)', tr: 'T. retorno (min, ≤)', pk_s: 'Parking (arriba)', pk_i: 'Parking (abajo)', pk_z: 'Parking'};
+function encCoinc(id, c, v) { let n = 0; const s = JSON.stringify(v);
+  for (const x of BUZ || []) { let o = {}; try { o = JSON.parse(x.json); } catch (e) {} if (o.tipo !== 'validacion') continue;
+    for (const it of o.items || []) if (it.id === id && it.enc && it.enc.d && it.enc.d[c] != null && (/^pk_/.test(c) ? Math.abs(it.enc.d[c][0] - v[0]) < 0.002 && Math.abs(it.enc.d[c][1] - v[1]) < 0.002 : JSON.stringify(it.enc.d[c]) === s)) n++; }
+  return n; }
+function encTxt(it) { const en = it.enc; if (!en || typeof en !== 'object') return '';
+  const e = en.e ? '<br>🌊 <b>Estado</b> (' + esc(en.fd || '') + '): ' + Object.keys(en.e).map(c => esc((ENC_NOM[c] || c) + ': ' + en.e[c])).join(' · ') : '';
+  const d = en.d ? '<br>📝 <b>Propuesta de datos</b> (no cambia el mapa): ' + Object.keys(en.d).map(c => { const v = en.d[c], n = encCoinc(it.id, c, v);
+    return esc(ENC_NOM[c] || c) + ': ' + (/^pk_/.test(c) && Array.isArray(v) ? coordTxt(esc(v[0]), esc(v[1])) : esc(String(v))) + (n > 1 ? ' <b style="color:#2e7d32">👥 ' + n + ' coinciden</b>' : ''); }).join(' · ') : '';
+  return e + d; }
 const metros = (a, b, c, d) => { const R = 6371000, r = Math.PI / 180, x = (d - b) * r * Math.cos((a + c) / 2 * r), y = (c - a) * r; return Math.round(Math.sqrt(x * x + y * y) * R); };
 const distTxt = m => m >= 1000 ? (m / 1000).toLocaleString('es-ES', {maximumFractionDigits: 1}) + ' km' : m + ' m';
 const coordTxt = (la, lo) => `${la}, ${lo} · <a href="https://www.openstreetmap.org/?mlat=${encodeURIComponent(la)}&mlon=${encodeURIComponent(lo)}#map=17/${encodeURIComponent(la)}/${encodeURIComponent(lo)}" target="_blank" rel="noopener">ver en el mapa</a>`;
@@ -504,8 +518,8 @@ function humano(o, x) {   // [título, html del cuerpo]
     ${o.descripcion ? `<tr><th>Descripción</th><td colspan="2">${esc(o.descripcion)}</td></tr>` : ''}<tr><th>Ubicación</th><td colspan="2">${coordTxt(esc(o.la), esc(o.lo))}${o.dist_al_existente_m != null ? ' · a ' + distTxt(+o.dist_al_existente_m) + ' del que había' : ''}</td></tr></table>`];
   if (t === 'buzon') return [`📬 ${esc(BZ_ASUNTO[o.asunto] || o.asunto || 'Mensaje')}${o.punto_nombre ? ' · «' + esc(o.punto_nombre) + '»' : ''}`,
     `<p style="white-space:pre-wrap">${esc(o.mensaje || '')}</p>${o.correo ? `<p>✉ <a href="mailto:${esc(o.correo)}">${esc(o.correo)}</a> (quiere respuesta)</p>` : ''}${o.la != null ? `<p class="mut">Punto: ${coordTxt(esc(o.la), esc(o.lo))}${o.punto_id ? ' · ' + esc(o.punto_id) : ''}</p>` : ''}`];
-  if (t === 'validacion') return [`❓ ¿Fuiste? · ${(o.items || []).length} respuesta(s)`,
-    `<ul>${(o.items || []).map(v => `<li><b>${esc(v.n || v.id)}</b>: ${esc(BZ_VAL[v.est] || v.est || 'fue')}${v.com ? ' — «' + esc(v.com) + '»' : ''} <span class="mut">(mirado ${esc(v.visto || '')})</span></li>`).join('')}</ul>`];
+  if (t === 'validacion') return [`❓ ¿Fuiste? · ${(o.items || []).length} respuesta(s)${(o.items || []).some(v => v && v.enc) ? ' · 📋 con encuesta' : ''}`,
+    `<ul>${(o.items || []).map(v => `<li><b>${esc(v.n || v.id)}</b>: ${esc(BZ_VAL[v.est] || v.est || 'fue')}${v.com ? ' — «' + esc(v.com) + '»' : ''} <span class="mut">(mirado ${esc(v.visto || '')})</span>${encTxt(v)}</li>`).join('')}</ul>`];
   return [`📍 ${esc(t || 'Propuesta')} · ${esc(o.nombre || '')}`, `<table>${Object.keys(o).filter(k => !['v', 'disp', 'app', 'fecha'].includes(k)).map(k => `<tr><th>${esc(k)}</th><td>${esc(typeof o[k] === 'object' ? JSON.stringify(o[k]) : o[k])}</td></tr>`).join('')}</table>`];
 }
 async function buzon() {

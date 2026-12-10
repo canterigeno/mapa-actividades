@@ -1,3 +1,4 @@
+// CanterMaps v3.52 (2026-12-10 23:55, Rafael 23:01 y 23:25, chat CanterMaps encuesta): ENCUESTAS en el «¿Fuiste?» — escalada (solo lo que falta o es estimado: tipo, roca, orientación, vías, grados, altura, equipada, parking, aproximación, restricciones, croquis) y barrancos (estado con fecha: acceso, salida, agua, mojarse, caudal, instalaciones + parkings, combinación y tiempos si faltan); «🌊 Último estado reportado» en la ficha del barranco, según usuarios y aparte de la fuente. Los datos van como propuesta (no cambian el mapa); el croquis espera en el móvil al tipo «encuesta» del servidor.
 // CanterMaps v3.51 (2026-12-10, chat CanterMaps estimaciones, encargo de Rafael 23:01): ROCA y ORIENTACIÓN ESTIMADAS en las zonas de escalada de España que no las traían: la ficha dice «Roca (estimada por el mapa geológico IGME)» / «Orientación (estimada por el relieve, MDT IGN)», con «≈», enlace a la fuente y «estimación automática, compruébala». Datos: ro_est / ori_est (otras fuentes y Camptocamp) y columnas 30-31 de escalada.json.
 // CanterMaps v3.50 (2026-12-10 23:36, CanterMaps invierno — deportista local): rutas de invierno y montaña de OTRAS FUENTES (fu = 'o': Visit Andorra, OSM…; fuente y enlace en x.fn/x.fu, qué es el punto en x.pt, duración x.du, época x.ep, acceso x.ac, más fuentes x.fx) y AVISO DE REGULACIÓN (x.reg + x.ru) en las fichas de invierno y en las de Camptocamp (columna 18 de su capa); el hielo/mixto de otras fuentes se reconoce por x.gr.
 // CanterMaps v3.49 (2026-12-10, chat CanterMaps continuación): en las fichas de escalada, el «Origen del punto» de La Zona Sucia y otros blogs ya no sale como «portal oficial» (sale «blog La Zona Sucia» o el dominio).
@@ -506,7 +507,7 @@ function detalleAplica(j, x) {
     if (p.t === 'c') { delete p.cv; cuevas = true; } p.det = true; }
   for (const p of TROZOS.porGi.values()) if (!p.det && !p.x === !x && j.rows.length && p.gi >= j.rows[0][0] && p.gi <= j.rows[j.rows.length - 1][0]) p.det = true;   // sin nada de detalle en el tramo
   if (siCambia || (cuevas && cvFiltro().activo)) aplicar();
-  if (FICHA_PEND && FICHA_PEND.det && FICHA === FICHA_PEND) { const p = FICHA_PEND, ll = FICHA_LL; abreFicha(ficha(p), ll, p); }
+  if (FICHA_PEND && FICHA_PEND.det && FICHA === FICHA_PEND) { const p = FICHA_PEND, ll = FICHA_LL; abreFicha(ficha(p), ll, p); setTimeout(() => { try { comPinta(); } catch (e) {} try { valFichaBotones(); } catch (e) {} try { estPinta(); } catch (e) {} }, 0); }   // v3.50: al llegar el detalle del trozo la ficha se repintaba sin «Estuve aquí», comentarios ni estado
 }
 async function trozosFin() {   // todo el detalle está: puntos sin fila de detalle quedan completos; se limpian copias de trozos viejos
   P.forEach(p => { p.det = true; });
@@ -1076,6 +1077,7 @@ function cargaY(k) {
   return YCARGA[k];
 }
 function fichaY(y) {
+  if (y.y === 'z') valCand(zVid(y), 'Z', y.n, 'Zona de escalada', y.la, y.lo); else if (y.y === 'b') valCand('OC' + y.id, 'Yb', y.n, 'Barranco', y.la, y.lo);   // v3.50: «¿Fuiste?» y encuesta
   const gm = `<a href="https://www.google.com/maps/dir/?api=1&destination=${y.la},${y.lo}" target="_blank" rel="noopener" class="gps" title="Cómo llegar (GPS)" aria-label="Cómo llegar (GPS)">${GPSI} GPS</a> · <a href="#" data-on="alrededor" data-a="${encA(y.la, y.lo, String(y.n ?? '').replace(/'/g, ''))}">Buscar alrededor</a>`;
   const tabla = R => `<table>${R.filter(Boolean).map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}${r[2] && r[2].h || ''}</td></tr>`).join('')}</table>`;   // v3.51: r[2] = {h: HTML} de la fuente (roca u orientación estimadas)
   if (y.y === 'b') {   // E-114b: barranco de OpenCanyon (CC BY-NC-SA 4.0)
@@ -2269,7 +2271,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.51';
+const APP_V = 'v3.52';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
@@ -3091,7 +3093,7 @@ addEventListener('load', () => setTimeout(() => { try { const u = window.CM_EDIC
     const filas = [].concat(a && a.ok && Array.isArray(a.filas) ? a.filas : [], b && b.ok && Array.isArray(b.filas) ? b.filas : []);
     if (!filas.length && !(a && a.ok)) return;
     filas.sort((x, y) => String(x.f).localeCompare(String(y.f)));
-    const M = notasCalcula(filas); for (const id in M) if (!/^(__proto__|constructor|prototype)$/.test(id)) VAL[id] = Object.assign(VAL[id] || {}, {st: M[id]}); window.NOTAS_FECHA = (b && b.fecha) || (a && a.fecha) || ''; try { comCarga(b && b.ok && Array.isArray(b.filas) ? b.filas : []); } catch (e) {} }); } catch (e) {} }, 1500));
+    const M = notasCalcula(filas); for (const id in M) if (!/^(__proto__|constructor|prototype)$/.test(id)) VAL[id] = Object.assign(VAL[id] || {}, {st: M[id]}); window.NOTAS_FECHA = (b && b.fecha) || (a && a.fecha) || ''; try { comCarga(b && b.ok && Array.isArray(b.filas) ? b.filas : []); } catch (e) {} try { estCarga(b && b.ok && Array.isArray(b.filas) ? b.filas : []); } catch (e) {} }); } catch (e) {} }, 1500));
 // ---------- v3.32 (Rafael 2026-12-10 09:13): COMENTARIOS de usuarios en la ficha + «Denunciar» ----------
 // Salen los comentarios de «¿Fuiste?» que da el servidor (?a=leer&t=validacion) y SOLO los que traen «cid»: el servidor v5.3 se lo pone a los
 // que han pasado su filtro (sin teléfonos, correos ni enlaces; los que llevan insultos o tienen 2 denuncias no salen hasta que Rafael los
@@ -3163,7 +3165,7 @@ function valMira(id, k, n, tp, la, lo, m) {
 // v2.53 (Rafael 2026-12-08 00:40): el «¿Fuiste?» ya NO se arma al abrir la ficha, sino al pulsar «Cómo llegar» (a ese sitio o a uno de sus
 // parkings) dentro de la ficha; sale a las VAL_HORAS (48 h). La ficha abierta deja su candidato; el clic lo confirma si sigue siendo esa ficha.
 let VALCAND = null;
-function valCand(id, k, n, tp, la, lo) { VALCAND = {a: [id, k, n, tp, la, lo], la, lo}; setTimeout(() => { try { comPinta(); } catch (e) {} try { valFichaBotones(); } catch (e) {} }, 0);   /* v3.32: comentarios de la ficha; v3.33: «Estuve aquí» */
+function valCand(id, k, n, tp, la, lo) { VALCAND = {a: [id, k, n, tp, la, lo], la, lo}; setTimeout(() => { try { comPinta(); } catch (e) {} try { valFichaBotones(); } catch (e) {} try { estPinta(); } catch (e) {} }, 0);   /* v3.32: comentarios de la ficha; v3.33: «Estuve aquí» */
   try { valDias(id, VALCAND.a); } catch (e) {} }
 // ---------- v3.33 (Rafael 2026-12-10 11:25): más formas de armar el «¿Fuiste?» (misma espera de 48 h, una vez al día, repregunta a 15 días) ----------
 const VAL_FD = 'cm-ficha-dias-v1', VAL_CERCA_KM = 0.3;
@@ -3207,7 +3209,8 @@ document.addEventListener('click', e => { const a = e.target.closest && e.target
   valMira(...VALCAND.a, 'llegar'); }, true);
 const VAL_MINV = 1;   // v3.05: en la web de PRUEBAS desde 1 voto (Rafael 14:39); en la estable sigue en 3 — NO copiar este valor al pasar a cantermaps.com
 // v2.39 preguntas cortas (tabla generada desde E-114-FUI2\preguntas.py): {tipo: [[código, pregunta, [respuestas]]]}
-const VQ = {"b": [["avance", "¿Se avanza bien?", ["Sin problema", "Algo de maleza", "Cuesta mucho", "Zarzal infernal"]], ["agua", "¿Llevaba agua?", ["Seco", "Charcos", "Poca", "Mucha"]], ["equipo", "Equipamiento", ["Bien", "Regular", "Mal"]], ["recom", "¿Lo recomiendas?", ["Sí", "No"]]], "c": [["aguac", "¿Agua dentro?", ["Seco", "Charcos", "Hay que mojarse", "Sifones"]], ["estrechos", "Pasos estrechos", ["Ninguno", "Alguno", "Muchos"]], ["instal", "Instalaciones o equipamiento", ["Bien", "Regular", "Mal", "No hay"]], ["acceso", "¿Acceso abierto?", ["Libre", "Cerrado", "Con permiso"]]], "f": [["cable", "Estado del cable", ["Bien", "Regular", "Mal"]], ["gente", "Gente", ["Tranquilo", "Normal", "Masificado"]], ["recom", "¿Lo recomiendas?", ["Sí", "No"]]], "p": [["cobertura", "Cobertura móvil", ["Buena", "Regular", "Sin cobertura"]], ["servicios", "Bares o servicios cerca", ["Al lado", "A menos de 1 km", "Lejos"]], ["aguap", "Punto de agua", ["Potable", "No potable", "No hay"]], ["grises", "Descarga de grises", ["Sí", "No"]], ["dormir", "¿Se pudo dormir?", ["Sí, tranquilo", "Con ruido", "Nos echaron", "Prohibido"]], ["llano", "Llano", ["Plano", "Algo inclinado", "Muy inclinado"]], ["limpieza", "Limpieza", ["Limpio", "Normal", "Sucio"]], ["gentep", "Gente", ["Solos", "Algunos", "Lleno"]]]};
+// v3.50: en barrancos, «avance», «agua» y «equipo» pasan a la ENCUESTA de barrancos (acceso, salida, agua, mojarse, caudal, instalaciones, con fecha)
+const VQ = {"b": [["recom", "¿Lo recomiendas?", ["Sí", "No"]]], "c": [["aguac", "¿Agua dentro?", ["Seco", "Charcos", "Hay que mojarse", "Sifones"]], ["estrechos", "Pasos estrechos", ["Ninguno", "Alguno", "Muchos"]], ["instal", "Instalaciones o equipamiento", ["Bien", "Regular", "Mal", "No hay"]], ["acceso", "¿Acceso abierto?", ["Libre", "Cerrado", "Con permiso"]]], "f": [["cable", "Estado del cable", ["Bien", "Regular", "Mal"]], ["gente", "Gente", ["Tranquilo", "Normal", "Masificado"]], ["recom", "¿Lo recomiendas?", ["Sí", "No"]]], "p": [["cobertura", "Cobertura móvil", ["Buena", "Regular", "Sin cobertura"]], ["servicios", "Bares o servicios cerca", ["Al lado", "A menos de 1 km", "Lejos"]], ["aguap", "Punto de agua", ["Potable", "No potable", "No hay"]], ["grises", "Descarga de grises", ["Sí", "No"]], ["dormir", "¿Se pudo dormir?", ["Sí, tranquilo", "Con ruido", "Nos echaron", "Prohibido"]], ["llano", "Llano", ["Plano", "Algo inclinado", "Muy inclinado"]], ["limpieza", "Limpieza", ["Limpio", "Normal", "Sucio"]], ["gentep", "Gente", ["Solos", "Algunos", "Lleno"]]]};
 // v3.33 (Rafael 2026-12-10 11:15 y 11:20): qué significa cada pregunta corta (se despliega con «ⓘ» junto a la pregunta y en «Más información»)
 const VQ_EXP = {avance: 'Si se avanza con facilidad por el cauce y la aproximación, o si la maleza, las zarzas o los bloques frenan mucho.',
   agua: 'Cuánta agua bajaba por el barranco el día que fuiste (el caudal).', equipo: 'Estado de las instalaciones fijas: anclajes, reuniones y pasamanos.',
@@ -3285,25 +3288,168 @@ let SRV_V5 = null;
 async function srvV5(u) { if (SRV_V5 !== null) return SRV_V5;
   try { const j = await (await (window.CM_FETCH || fetch)(u + '?a=ping', {cache: 'no-cache'})).json(); SRV_V5 = !!(j && j.ok && j.v >= 5); } catch (e) { return false; }
   return SRV_V5; }
-addEventListener('online', valManda);
+addEventListener('online', valManda); addEventListener('online', () => setTimeout(encMandaPend, 3000));   // v3.50
 function valAbre(L, manual) {   // v3.33: manual = «Estuve aquí» (no gasta el aviso del día)
   const d = $('validD'); if (!d || !L.length) return false; valVolverQuita();
   $('validL').innerHTML = L.map(([id, v]) => `<div class="vit" data-id="${esc(id)}"><b>${esc(v.n || v.tp || 'Servicio')}</b><small>${esc(v.tp || '')} · ${esc(valMotivo(v))} el ${esc(valFecha(valDia(v.t)))}${v.ra ? ' · te lo preguntamos otra vez (la última)' : ''}</small>
     <button type="button" class="vinf" data-vinf="1" aria-expanded="false">ⓘ Más información</button><div class="vinfc" hidden>${valInfo(id, v)}</div>
     <div class="vbt" data-q="fue"><button type="button" data-v="si">Sí</button><button type="button" data-v="no">No fui</button><button type="button" data-v="td">Todavía no</button></div>
-    <div class="vest" hidden>${/^P/.test(v.k) ? '' : `<small>¿Cómo estaba?</small><div class="vbt" data-q="est"><button type="button" data-v="bien">Bien</button><button type="button" data-v="regular">Regular</button><button type="button" data-v="cerrado">Cerrado o no existe</button><button type="button" data-v="precio">Precio distinto</button></div>`}
+    <div class="vest" hidden>${valAct(v.k) ? '' : `<small>¿Cómo estaba?</small><div class="vbt" data-q="est"><button type="button" data-v="bien">Bien</button><button type="button" data-v="regular">Regular</button><button type="button" data-v="cerrado">Cerrado o no existe</button><button type="button" data-v="precio">Precio distinto</button></div>`}
     <small>¿Qué nota le das? (opcional)</small><div class="vbt vnota" data-q="nota">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-v="${n}" aria-label="${n} de 5">${'★'.repeat(n)}</button>`).join('')}</div>
     ${/^P/.test(v.k) && VQ[v.k.slice(1)] ? `<div class="vq" data-t="${esc(v.k.slice(1))}"></div>` : ''}
-    <input class="vcom" type="text" maxlength="200" placeholder="Comentario (opcional): precio, horario, estado…" aria-label="Comentario"></div></div>`).join('');
+    ${encHtml(id, v)}<input class="vcom" type="text" maxlength="200" placeholder="Comentario (opcional): precio, horario, estado…" aria-label="Comentario"></div></div>`).join('');   // v3.50: encuesta de escalada / barrancos
   $('validL').querySelectorAll('.vq').forEach(el => { el._i = 0; el._q = {}; vqPinta(el); });   // v2.39
   $('validL').querySelectorAll('.vbt button').forEach(b => b.onclick = () => {
     const g = b.parentNode; g.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
     if (g.dataset.q === 'fue') g.parentNode.querySelector('.vest').hidden = b.dataset.v !== 'si';
   });
+  if (manual) $('validL').querySelectorAll('[data-q=fue] [data-v=si]').forEach(b => b.click());   // v3.50: «Estuve aquí» ya es «Sí» y abre la encuesta
   d.hidden = false; if (!manual) try { localStorage.setItem(VAL_DIA, valDia(Date.now())); } catch (e) {}   // una vez al día, aunque se cierre sin contestar
   return true;
 }
 function valCierra() { if ($('validD')) $('validD').hidden = true; valVolverQuita(); }
+// ---------- v3.50 (Rafael 2026-12-10 23:01 y 23:25): ENCUESTAS de ESCALADA y BARRANCOS dentro del «¿Fuiste?» ----------
+// Salen al contestar «Sí» (o con «📍 Estuve aquí», que ya marca «Sí»). Todo opcional, desplegables con «No lo sé» y «ⓘ» en cada pregunta.
+// · Escalada: SOLO lo que falta en la ficha o está marcado como estimado. Son DATOS: van como propuesta (enc.d) y no cambian el mapa solos.
+// · Barrancos: ESTADO con fecha (acceso, salida, agua, mojarse, caudal, instalaciones; enc.e) + datos que falten (parkings, combinación,
+//   tiempos). El estado sale en la ficha como «Último estado reportado — según usuarios», aparte de los datos de la fuente.
+// Viajan dentro del «¿Fuiste?» (tipo validacion del servidor: items JSON, ya admitido). El enlace a un croquis es texto libre: NO va en el
+// «¿Fuiste?» público; se guarda en el móvil y se envía como tipo «encuesta» (privado) cuando el servidor lo admita (servidor/ENCUESTAS-servidor.md).
+// Nada de lo que se escribe va a la analítica (solo «encuesta/z» o «encuesta/b»).
+const ENC_NS = 'No lo sé';
+const ENC_G = ['3', '4', '4+', '5', '5+', '6a', '6a+', '6b', '6b+', '6c', '6c+', '7a', '7a+', '7b', '7b+', '7c', '7c+', '8a', '8a+', '8b', '8b+', '8c', '8c+', '9a', '9a+'];
+const ENC_MIN = [['5', '< 5 min'], ['15', '5–15 min'], ['30', '15–30 min'], ['60', '30 min–1 h'], ['120', '1–2 h'], ['180', 'más de 2 h']];
+// [código, pregunta, [[valor, texto]…], explicación, ¿estado con fecha?]
+const ENC_Q = {
+  z: [['es', 'Tipo de escalada', [['d', 'Deportiva'], ['c', 'Clásica / autoprotección'], ['l', 'Varios largos'], ['b', 'Bloque (boulder)'], ['x', 'Mixta (deportiva y clásica)'], ['w', 'Psicobloc']], 'La escalada que se hace allí. Si hay de varios tipos, elige la principal.'],
+    ['ro', 'Roca', [['caliza', 'Caliza'], ['granito', 'Granito'], ['arenisca', 'Arenisca'], ['conglomerado', 'Conglomerado'], ['cuarcita', 'Cuarcita'], ['gneis', 'Gneis'], ['volcánica', 'Volcánica'], ['otra', 'Otra']], 'El tipo de roca de las paredes.'],
+    ['ori', 'Orientación', [['N', 'Norte (sombra)'], ['NE', 'Noreste'], ['E', 'Este (sol de mañana)'], ['SE', 'Sureste'], ['S', 'Sur (sol)'], ['SO', 'Suroeste'], ['O', 'Oeste (sol de tarde)'], ['NO', 'Noroeste'], ['var', 'Varias orientaciones']], 'Hacia dónde mira la pared: dice cuándo da el sol.'],
+    ['nv', 'Nº de vías (aproximado)', [['5', 'Menos de 10'], ['20', '10 a 30'], ['60', '30 a 100'], ['200', '100 a 300'], ['400', 'Más de 300']], 'Cuántas vías o problemas hay, a ojo.'],
+    ['gmin', 'Grado más fácil', ENC_G.map(g => [g, g]), 'La vía más fácil que viste (grado francés).'],
+    ['gmax', 'Grado más difícil', ENC_G.map(g => [g, g]), 'La vía más difícil que viste (grado francés).'],
+    ['lm', 'Altura o largos', [['10', 'Menos de 15 m'], ['20', '15 a 25 m'], ['35', '25 a 40 m'], ['50', 'Más de 40 m (un largo)'], ['L', 'Varios largos']], 'Lo que miden las vías: metros de un largo, o si son de varios largos.'],
+    ['eq', '¿Está equipada?', [['bien', 'Sí, bien equipada'], ['parcial', 'En parte o con seguros viejos'], ['no', 'No (autoprotección)']], 'Si las vías tienen chapas y reuniones fijas, y en qué estado.'],
+    ['ap', 'Aproximación', ENC_MIN, 'Lo que se tarda andando desde el coche hasta el pie de vía.'],
+    ['reg', 'Restricciones o cierres', [['no', 'No vi ninguna'], ['fechas', 'Sí, por fechas (aves, nidificación)'], ['prohib', 'Sí, prohibido o cerrado'], ['permiso', 'Hace falta permiso']], 'Carteles o normas que limiten escalar o acceder (aves, propiedad privada, espacio protegido).']],
+  b: [['acc', 'Acceso (aproximación)', [['limpio', 'Fácil y limpio'], ['veg', 'Algo de vegetación'], ['matorral', 'Mucho matorral («jabalinada»)'], ['machete', 'Hace falta machete o tijera'], ['perdido', 'Camino perdido']], 'Cómo está el camino desde el parking hasta la entrada del barranco.', 1],
+    ['sal', 'Salida (retorno)', [['limpio', 'Fácil y limpio'], ['veg', 'Algo de vegetación'], ['matorral', 'Mucho matorral («jabalinada»)'], ['machete', 'Hace falta machete o tijera'], ['perdido', 'Camino perdido']], 'Cómo está el camino de vuelta desde el final del barranco hasta el coche.', 1],
+    ['agua', 'Agua', [['seco', 'Seco del todo'], ['pozas', 'Pozas sueltas'], ['poca', 'Poca agua'], ['corriente', 'Agua corriente'], ['mucha', 'Mucha agua']], 'Cuánta agua había en el cauce el día que fuiste.', 1],
+    ['moj', '¿Hay que mojarse?', [['no', 'No'], ['evitable', 'Se puede evitar'], ['si', 'Sí, obligatorio (nado o caminar por el agua)']], 'Si hay pozas o tramos en los que no queda más remedio que meterse en el agua.', 1],
+    ['cau', 'Nivel del caudal', [['seco', 'Seco'], ['bajo', 'Bajo'], ['medio', 'Medio'], ['alto', 'Alto'], ['peligro', 'Peligroso']], 'La fuerza del agua: con caudal alto o peligroso los rápeles y saltos se complican mucho.', 1],
+    ['ins', 'Instalaciones', [['bien', 'Bien'], ['dudosa', 'Alguna dudosa'], ['mal', 'Mal, hay que reequipar']], 'Estado de los anclajes, reuniones y pasamanos.', 1],
+    ['comb', '¿Hace falta combinación de coches?', [['s', 'Sí'], ['n', 'No (se vuelve andando)']], 'Si hay que dejar un coche abajo, en la salida, porque la vuelta a pie es larga o no existe.'],
+    ['ta', 'Tiempo de aproximación', ENC_MIN, 'Desde el parking de arriba hasta la entrada.'],
+    ['td', 'Tiempo de descenso', [['60', 'Menos de 1 h'], ['120', '1–2 h'], ['180', '2–3 h'], ['300', '3–5 h'], ['400', 'Más de 5 h']], 'Lo que se tarda en bajar el barranco, de la entrada a la salida.'],
+    ['tr', 'Tiempo de retorno', ENC_MIN, 'Desde la salida del barranco hasta el coche.']]
+};
+const ENC_EST = {acc: 1, sal: 1, agua: 1, moj: 1, cau: 1, ins: 1};
+const ENC_PEND = 'cm-enc-pend-v1', ENC_MIOS = 'cm-enc-mios-v1';
+function encTipo(k) { return k === 'Z' ? 'z' : k === 'Pb' || k === 'Yb' ? 'b' : ''; }
+function valAct(k) { return /^P/.test(k) || k === 'Z' || k === 'Yb'; }   // actividades: sin «¿cómo estaba?» de servicio
+function zVid(y) { return 'Z:' + (y.c2c ? 'c2c-' : '') + (y.osm || (y.la + ',' + y.lo)); }
+function encZona(id) { return typeof Y !== 'undefined' ? Y.find(y => y.y === 'z' && zVid(y) === id) || null : null; }
+function encEstim(y, c) {   // ¿el dato está marcado como estimado? (otra tarea de 2026-12-10 añade roca y orientación estimadas)
+  const x = y.x || {}, e = x.est || x.estim || y.est || '';
+  const L = typeof e === 'string' ? e.split(/[\s,;]+/) : Array.isArray(e) ? e.map(String) : Object.keys(e || {});
+  if ((c === 'ro' && y.roe) || (c === 'ori' && y.ore)) return true;   // v3.51: roe / ore = roca / orientación estimadas (IGME, MDT IGN)
+  return L.includes(c) || !!(x[c + 'E'] || x[c + '_est'] || y[c + 'E']) || /estimad|≈|\?$/.test(String(y[c] || ''));
+}
+function encFaltan(t, id, k) {   // qué preguntas de datos hacen falta en ESA ficha (el estado de barranco se pregunta siempre)
+  const Q = ENC_Q[t] || [];
+  if (t === 'z') { const y = encZona(id); if (!y) return Q.map(q => q[0]);
+    const d = zDat(y), x = y.x || {}, f = {es: !y.es, ro: !y.ro, ori: !y.ori, nv: !y.nv || !!y.nva, gmin: !y.gmin || !!y.gap, gmax: !y.gmax || !!y.gap, lm: !y.lm, eq: !x.eq, ap: !d.ap && !y.ac, reg: !d.reg};
+    return Q.map(q => q[0]).filter(c => f[c] || (c === 'ro' || c === 'ori') && encEstim(y, c)); }
+  const p = /^P/.test(k) && typeof P !== 'undefined' ? P.find(x => x.id === id) : null, yb = k === 'Yb' && typeof Y !== 'undefined' ? Y.find(y => y.y === 'b' && 'OC' + y.id === id) : null, o = p || yb || {};
+  return Q.map(q => q[0]).filter(c => ENC_EST[c] || (c === 'comb' ? !o.comb : (c === 'ta' || c === 'td' || c === 'tr') ? o[c] == null || o[c] === '' : true));
+}
+function encPkFalta(t, id, k) {   // [arriba, abajo] o [parking] que falta
+  if (t === 'z') { const y = encZona(id); return y && zDat(y).pk ? [] : ['z']; }
+  const p = /^P/.test(k) && typeof P !== 'undefined' ? P.find(x => x.id === id) : null, yb = k === 'Yb' && typeof Y !== 'undefined' ? Y.find(y => y.y === 'b' && 'OC' + y.id === id) : null;
+  if (p) return [!p.ps ? 's' : '', !p.pi && !String(p.comb || '').startsWith('n') ? 'i' : ''].filter(Boolean);
+  if (yb) return [!yb.ps ? 's' : '', !yb.pi ? 'i' : ''].filter(Boolean);
+  return ['s', 'i'];
+}
+function encHtml(id, v) {
+  const t = encTipo(v.k); if (!t) return '';
+  const fal = new Set(encFaltan(t, id, v.k)), Q = ENC_Q[t].filter(q => fal.has(q[0])), pk = encPkFalta(t, id, v.k), hoy = valDia(Date.now());
+  const fila = ([c, l, o, ex]) => `<div class="encf"><label><span>${esc(l)} <button type="button" class="vqi" data-enci="1" aria-expanded="false" aria-label="Más información" title="Más información">ⓘ</button></span>
+    <select data-enc="${esc(c)}"><option value="">—</option>${o.map(([a, b]) => `<option value="${esc(a)}">${esc(b)}</option>`).join('')}<option value="ns">${ENC_NS}</option></select></label><small class="vqe" hidden>${esc(ex)}</small></div>`;
+  const est = Q.filter(q => q[4]), dat = Q.filter(q => !q[4]);
+  const pkN = {s: t === 'b' ? '🅿️↑ Parking de arriba' : '', i: '🅿️↓ Parking de abajo', z: '🅿️ Parking'};
+  const pkB = pk.length ? `<div class="encpk"><small>¿Sabes dónde se aparca? (opcional)</small>${pk.map(x => `<button type="button" data-encpk="${x}">${pkN[x]}: 📍 Marcar</button>`).join('')}<small class="encpkok" hidden></small></div>` : '';
+  if (!Q.length && !pk.length && t !== 'z') return '';
+  return `<div class="enc" data-t="${t}"><b class="enct">${t === 'b' ? '🌊 ¿Cómo estaba el barranco?' : '🧗 Ayúdanos con lo que falta de esta zona'}</b>
+    <small class="encs">${t === 'b' ? 'Todo opcional. El estado sale en la ficha con su fecha («según usuarios»); los datos los revisamos antes de ponerlos.' : 'Todo opcional. Solo preguntamos lo que no tenemos o es estimado; lo revisamos antes de ponerlo en el mapa.'}</small>
+    ${est.length ? `<div class="encg">${est.map(fila).join('')}</div><label class="encfd">Fecha en que fuiste <input type="date" data-encfd="1" max="${hoy}" value="${esc(valDia(v.t))}"></label>` : ''}
+    ${dat.length ? `<div class="encg">${dat.map(fila).join('')}</div>` : ''}${pkB}
+    ${t === 'z' ? `<label class="encf encq">Enlace a un croquis que conozcas <button type="button" class="vqi" data-enci="1" aria-expanded="false" aria-label="Más información" title="Más información">ⓘ</button><input type="url" data-enccq="1" maxlength="300" inputmode="url" placeholder="https://… (opcional)"></label><small class="vqe" hidden>Una web con el croquis o la reseña de las vías (no subas fotos ni datos personales). Lo revisamos antes de enlazarlo.</small>` : ''}</div>`;
+}
+function encLee(el) {   // → {t, fd?, e?, d?, cq?} o null si no contestó nada
+  const box = el.querySelector('.enc'); if (!box) return null; const t = box.dataset.t, e = {}, d = {};
+  box.querySelectorAll('select[data-enc]').forEach(s => { const v = s.value, c = s.dataset.enc; if (!v || v === 'ns') return; const ok = (ENC_Q[t].find(q => q[0] === c) || [, , []])[2].some(o => o[0] === v); if (!ok) return; (ENC_EST[c] && t === 'b' ? e : d)[c] = v; });
+  if (box._pk) for (const k in box._pk) d['pk_' + k] = box._pk[k];
+  const out = {t}; if (Object.keys(e).length) { out.e = e; const fd = (box.querySelector('[data-encfd]') || {}).value || ''; out.fd = /^\d{4}-\d\d-\d\d$/.test(fd) && fd <= valDia(Date.now()) ? fd : valDia(Date.now()); }
+  if (Object.keys(d).length) out.d = d;
+  const cq = ((box.querySelector('[data-enccq]') || {}).value || '').trim(); if (/^https?:\/\/[^\s<>"']{4,300}$/i.test(cq)) out.cq = cq;
+  return out.e || out.d || out.cq ? out : null;
+}
+// Parking desde la encuesta: barrancos de la tabla → el «📍 Marcar parking» de siempre (se esconde el «¿Fuiste?» con «↩ Volver»);
+// escalada y OpenCanyon → la posición GPS del móvil en ese momento, solo si la pide (la ubicación va como propuesta de parking, nada más).
+function encPk(b) {
+  const it = b.closest('.vit'), box = b.closest('.enc'), id = it.dataset.id, v = valLee()[id], k = b.dataset.encpk; if (!v) return;
+  if (/^P/.test(v.k) && typeof marcaParking === 'function' && P.find(x => x.id === id)) { const e = encLee(it); try { sessionStorage.setItem('cm-enc-borr', JSON.stringify({id, e})); } catch (x) {}
+    $('validD').hidden = true; let vb = $('validVolver');
+    if (!vb) { vb = document.createElement('button'); vb.id = 'validVolver'; vb.type = 'button'; vb.textContent = '↩ Volver a «¿Fuiste?»'; vb.onclick = () => { valVolverQuita(); $('validD').hidden = false; }; document.body.appendChild(vb); }
+    vb.hidden = false; marcaParking(id, k); return; }
+  const ok = box.querySelector('.encpkok'); if (!navigator.geolocation) { ok.hidden = false; ok.textContent = 'Este móvil no da la ubicación.'; return; }
+  ok.hidden = false; ok.textContent = '📡 Buscando tu GPS… (ponte en el parking)';
+  navigator.geolocation.getCurrentPosition(pos => { const {latitude: la, longitude: lo, accuracy: ac} = pos.coords, dk = distKm(la, lo, v.la, v.lo);
+    if (dk > 10) { ok.textContent = '⛔ Estás a ' + dk.toFixed(1) + ' km del sitio: no parece su parking. No se guarda.'; return; }
+    box._pk = Object.assign(box._pk || {}, {[k]: [+la.toFixed(5), +lo.toFixed(5), Math.round(ac)]}); ok.textContent = '✅ Parking apuntado (±' + Math.round(ac) + ' m). Se envía con «Enviar».'; },
+    () => { ok.textContent = 'No se ha podido leer tu GPS.'; }, {enableHighAccuracy: true, timeout: 20000, maximumAge: 0});
+}
+function encClick(e) {
+  const i = e.target.closest && e.target.closest('[data-enci]'); if (i) { const f = i.closest('.encf'), x = f && (f.querySelector('.vqe') || (f.nextElementSibling && f.nextElementSibling.classList.contains('vqe') ? f.nextElementSibling : null)); if (x) { x.hidden = !x.hidden; i.setAttribute('aria-expanded', String(!x.hidden)); } e.preventDefault(); return; }
+  const b = e.target.closest && e.target.closest('[data-encpk]'); if (b) encPk(b);
+}
+function encPendMete(x) { let L = []; try { L = JSON.parse(localStorage.getItem(ENC_PEND) || '[]') || []; } catch (e) {} L.push(x); try { localStorage.setItem(ENC_PEND, JSON.stringify(L.slice(-50))); } catch (e) {} }
+async function encMandaPend() {   // tipo «encuesta» (privado): hoy el servidor no lo admite → se queda guardado en el móvil y se reintenta
+  let L = []; try { L = JSON.parse(localStorage.getItem(ENC_PEND) || '[]') || []; } catch (e) {} if (!L.length || !navigator.onLine) return;
+  const srv = window.CM_EDICION && window.CM_EDICION.srv; if (!srv || !(await srvV5(srv))) return; const quedan = [];
+  for (const x of L) { try { const j = await (await (window.CM_FETCH || fetch)(srv, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'},
+      body: JSON.stringify({a: 'guardar', t: 'encuesta', uid: x.uid, disp: dispositivo(), abierto_ms: 60000, datos: {id: x.id, k: x.k, n: x.n, cq: x.cq, app: APP_V, fecha: x.fecha}})})).json();
+      if (!(j && j.ok)) quedan.push(x); } catch (e) { quedan.push(x); } }
+  try { localStorage.setItem(ENC_PEND, JSON.stringify(quedan)); } catch (e) {}
+}
+// «Último estado reportado» en la ficha del barranco: lo de los usuarios (servidor + lo que mandó este móvil), separado de la fuente
+let ESTS = Object.create(null);
+const ENC_TX = {}; for (const t in ENC_Q) for (const [c, , o] of ENC_Q[t]) ENC_TX[c] = Object.fromEntries(o);
+function estCarga(filas) {
+  const M = Object.create(null), MALO = /^(__proto__|constructor|prototype)$/;
+  for (const f of filas || []) { if (!f || !Array.isArray(f.items)) continue;
+    for (const it of f.items) { const en = it && it.enc; if (!en || en.t !== 'b' || !en.e || typeof en.e !== 'object') continue; const id = String(it.id || ''); if (!id || MALO.test(id)) continue;
+      const e = {}; for (const c in ENC_EST) if (ENC_TX[c][en.e[c]]) e[c] = en.e[c]; if (!Object.keys(e).length) continue;
+      const fd = /^\d{4}-\d\d-\d\d$/.test(en.fd || '') ? en.fd : String(f.f || '').slice(0, 10);
+      (M[id] || (M[id] = [])).push({fd, e, cid: typeof it.ecid === 'string' && /^G\d{12,20}:(\d{1,3}|e\d{1,3})$/.test(it.ecid) ? it.ecid : ''}); } }
+  ESTS = M; estPinta();
+}
+function estMios(id) { try { const M = JSON.parse(localStorage.getItem(ENC_MIOS) || '{}') || {}; return Array.isArray(M[id]) ? M[id] : []; } catch (e) { return []; } }
+function estPinta() {
+  const cuerpo = $('fichaC0'); if (!cuerpo || $('ficha').hidden) return; const viejo = cuerpo.querySelector('.uest'); if (viejo) viejo.remove();
+  if (!valCandOk() || encTipo(VALCAND.a[1]) !== 'b') return; const id = VALCAND.a[0];
+  const L = (ESTS[id] || []).concat(estMios(id).map(x => Object.assign({mio: 1}, x))).sort((a, b) => b.fd.localeCompare(a.fd)); if (!L.length) return;
+  const txt = e => Object.keys(ENC_EST).filter(c => e[c]).map(c => ({acc: 'Acceso', sal: 'Salida', agua: 'Agua', moj: 'Mojarse', cau: 'Caudal', ins: 'Instalaciones'})[c] + ': ' + ENC_TX[c][e[c]]).join(' · ');
+  const ult = L.filter(x => valDia(Date.now()) >= x.fd).slice(0, 3);
+  const choca = ult.length > 1 && ['acc', 'sal', 'agua', 'cau'].some(c => new Set(ult.map(x => x.e[c]).filter(Boolean)).size > 1);
+  const mostrar = choca ? ult : ult.slice(0, 1), caja = document.createElement('div'); caja.className = 'uest';
+  const h = document.createElement('b'); h.textContent = '🌊 Último estado reportado'; caja.appendChild(h);
+  const s = document.createElement('small'); s.className = 'uestsub'; s.textContent = 'Según usuarios, no según la fuente. Cambia con el tiempo y la lluvia: compruébalo antes de ir.' + (choca ? ' Hay reportes distintos: salen los últimos con su fecha.' : ''); caja.appendChild(s);
+  for (const x of mostrar) { const d = document.createElement('div'); d.className = 'ue1'; const f = document.createElement('b'); f.textContent = 'Según usuarios, ' + valFecha(x.fd) + (x.mio ? ' (tu reporte)' : '') + ': '; d.appendChild(f);
+    d.appendChild(document.createTextNode(txt(x.e)));
+    if (x.cid) { const b = document.createElement('button'); b.type = 'button'; b.className = 'ucden'; b.dataset.cid = x.cid; b.textContent = comDenLee().indexOf(x.cid) >= 0 ? 'Denunciado ✓' : '⚑ Denunciar'; b.disabled = comDenLee().indexOf(x.cid) >= 0; d.appendChild(document.createTextNode(' ')); d.appendChild(b); }
+    caja.appendChild(d); }
+  const ref = cuerpo.querySelector('.ucom') || cuerpo.querySelector('.vaqui') || cuerpo.querySelector('.fbuz'); if (ref) cuerpo.insertBefore(caja, ref); else cuerpo.appendChild(caja);
+}
 // v3.33 (Rafael 2026-12-10 11:15 y 11:20): «ⓘ Más información» en cada sitio del «¿Fuiste?»: qué tipo de sitio es, nombre, municipio/zona,
 // cuándo se pulsó «Cómo llegar», coordenadas, enlace a la fuente, qué significa cada pregunta y «Ver en el mapa» (abre su ficha; el diálogo
 // se esconde sin perder lo contestado y un botón «↩ Volver a ¿Fuiste?» lo trae de vuelta).
@@ -3347,7 +3493,8 @@ function valEnvia() {
   $('validL').querySelectorAll('.vit').forEach(el => {
     const id = el.dataset.id, v = V[id]; if (!v) return;
     const fue = (el.querySelector('[data-q=fue] .on') || {}).dataset?.v, est = (el.querySelector('[data-q=est] .on') || {}).dataset?.v;
-    const act = /^P/.test(v.k);   // v2.39: actividad o pernocta (sin «¿cómo estaba?» de servicio)
+    const act = valAct(v.k);   // v3.50: también escalada (Z) y barrancos de OpenCanyon (Yb)
+    const en = fue === 'si' ? encLee(el) : null;   // v3.50: encuesta   // v2.39: actividad o pernocta (sin «¿cómo estaba?» de servicio)
     if (!fue || (fue === 'si' && !est && !act)) return;   // sin contestar: se puede volver a preguntar otro día
     v.rt = v.t;   // contestado: no se repite esta visita
     if (fue === 'si') delete v.ra;
@@ -3356,7 +3503,10 @@ function valEnvia() {
     gcEv('fuiste/' + fue + (est ? '-' + est : ''), '¿Fuiste? ' + fue);   // v2.19
     const nota = +((el.querySelector('[data-q=nota] .on') || {}).dataset?.v || 0);   // v2.35: estrellas 1–5 (opcional)
     const vq = el.querySelector('.vq'), q = vq && vq._q && Object.keys(vq._q).length ? vq._q : null;   // v2.39
-    if (fue === 'si') items.push(Object.assign({id, k: v.k, n: v.n, la: v.la, lo: v.lo, visto: valDia(v.t), est: est || (act ? 'fui' : ''), com: (el.querySelector('.vcom').value || '').trim().slice(0, 200)}, nota >= 1 && nota <= 5 ? {nota} : {}, q ? {q} : {}));
+    if (fue === 'si') items.push(Object.assign({id, k: v.k, n: v.n, la: v.la, lo: v.lo, visto: valDia(v.t), est: est || (act ? 'fui' : ''), com: (el.querySelector('.vcom').value || '').trim().slice(0, 200)}, nota >= 1 && nota <= 5 ? {nota} : {}, q ? {q} : {}, en && (en.e || en.d) ? {enc: Object.assign({t: en.t}, en.e ? {e: en.e, fd: en.fd} : {}, en.d ? {d: en.d} : {})} : {}));
+    if (en) { gcEv('encuesta/' + en.t, 'Encuesta ' + (en.t === 'b' ? 'barranco' : 'escalada'));   // sin nada de lo escrito
+      if (en.cq) encPendMete({uid: 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8), id, k: v.k, n: v.n, cq: en.cq, fecha: new Date().toISOString()});
+      if (en.e) { try { const M = JSON.parse(localStorage.getItem(ENC_MIOS) || '{}') || {}; M[id] = [{fd: en.fd, e: en.e}].concat(Array.isArray(M[id]) ? M[id] : []).slice(0, 3); localStorage.setItem(ENC_MIOS, JSON.stringify(M)); } catch (e) {} } }
   });
   valGuarda(V);
   if (items.length) {
@@ -3364,7 +3514,7 @@ function valEnvia() {
     try { localStorage.setItem(VAL_COLA, JSON.stringify(c.slice(-20))); } catch (e) {}
     cafeTrasAporte();
     // v3.24 (informe Dot): solo «Gracias» si el envío salió; si falla, se dice y queda guardado para reintentarlo solo
-    valManda().then(ok => aviso(ok ? '✅ ¡Gracias! Tu respuesta ayuda a mantener el mapa al día.' : navigator.onLine ? '⚠️ No se ha podido enviar ahora. Queda guardada en tu móvil y se enviará sola más tarde.' : '📴 Sin conexión: queda guardada y se enviará sola al volver la cobertura.', 4500));
+    valManda().then(ok => { encMandaPend(); return ok; }).then(ok => aviso(ok ? '✅ ¡Gracias! Tu respuesta ayuda a mantener el mapa al día.' : navigator.onLine ? '⚠️ No se ha podido enviar ahora. Queda guardada en tu móvil y se enviará sola más tarde.' : '📴 Sin conexión: queda guardada y se enviará sola al volver la cobertura.', 4500));
   }
   valCierra();
 }
@@ -3372,13 +3522,14 @@ if ($('validD')) {
   // v3.24 (Rafael 2026-12-08 18:09, informe Dot): SOLO «Enviar» envía. La ✕, «Ahora no», tocar fuera o Escape cierran SIN enviar
   // (lo no enviado se puede volver a preguntar otro día). Antes (v2.39) cerrar también enviaba lo contestado.
   $('validOk').onclick = valEnvia; $('validX').onclick = valCierra; $('validNo').onclick = valCierra;
-  $('validL').addEventListener('click', vqClick);   // v2.39: burbuja de preguntas
+  $('validL').addEventListener('click', vqClick);
+  $('validL').addEventListener('click', encClick);   // v3.50: «ⓘ» y parking de la encuesta   // v2.39: burbuja de preguntas
   $('validL').addEventListener('click', e => {   // v3.33: «ⓘ Más información» y «Ver en el mapa»
     const i = e.target.closest && e.target.closest('[data-vinf]'); if (i) { const c = i.nextElementSibling; c.hidden = !c.hidden; i.setAttribute('aria-expanded', String(!c.hidden)); return; }
     const m = e.target.closest && e.target.closest('[data-vmapa]'); if (m) valVerMapa(m.dataset.vmapa); });
   $('validD').addEventListener('click', e => { if (e.target === $('validD')) valCierra(); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !$('validD').hidden) valCierra(); });
-  setTimeout(valManda, 5000);
+  setTimeout(valManda, 5000); setTimeout(encMandaPend, 7000);   // v3.50: croquis guardados en el móvil
   let intentos = 0;
   const valMira0 = () => {
     if (filHoy()) return;   // v2.16: el día del reinicio de filtros no se pregunta
