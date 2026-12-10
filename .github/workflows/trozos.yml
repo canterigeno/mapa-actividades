@@ -6,7 +6,7 @@
 name: Trozos de datos
 on:
   push:
-    branches: [main, partir-datos]   # partir-datos: solo para probarlo en la rama; quitarla al fusionar
+    branches: [main]
     paths: ['datos.json', 'herramientas/partir_datos.py', '.github/workflows/trozos.yml']
   workflow_run:
     workflows: ['Verificador de fuentes', 'Espeleoíndex (coordenadas aproximadas)']
