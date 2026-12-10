@@ -1,3 +1,4 @@
+// CanterMaps v3.51 (2026-12-10, chat CanterMaps estimaciones, encargo de Rafael 23:01): ROCA y ORIENTACIÓN ESTIMADAS en las zonas de escalada de España que no las traían: la ficha dice «Roca (estimada por el mapa geológico IGME)» / «Orientación (estimada por el relieve, MDT IGN)», con «≈», enlace a la fuente y «estimación automática, compruébala». Datos: ro_est / ori_est (otras fuentes y Camptocamp) y columnas 30-31 de escalada.json.
 // CanterMaps v3.50 (2026-12-10 23:36, CanterMaps invierno — deportista local): rutas de invierno y montaña de OTRAS FUENTES (fu = 'o': Visit Andorra, OSM…; fuente y enlace en x.fn/x.fu, qué es el punto en x.pt, duración x.du, época x.ep, acceso x.ac, más fuentes x.fx) y AVISO DE REGULACIÓN (x.reg + x.ru) en las fichas de invierno y en las de Camptocamp (columna 18 de su capa); el hielo/mixto de otras fuentes se reconoce por x.gr.
 // CanterMaps v3.49 (2026-12-10, chat CanterMaps continuación): en las fichas de escalada, el «Origen del punto» de La Zona Sucia y otros blogs ya no sale como «portal oficial» (sale «blog La Zona Sucia» o el dominio).
 // CanterMaps v3.48 (2026-12-10 19:55, Rafael 19:48): las filas de otras fuentes de escalada se pueden ocultar (extra.oc / extra.mo, p. ej. «Duplicado de …»): salen solo con «Zonas sin datos» y la ficha dice por qué.
@@ -1043,11 +1044,11 @@ function cargaY(k) {
       pa: r[14], cc: PAISN[r[14]] || r[14], pr: r[15] || '', ps: r[16], pi: r[17], ini: r[18], fin: r[19]}));   // E-114b
     else if (k === 'z') j.rows.forEach((r, gi) => nuevos.push({gi, y: 'z', la: r[0], lo: r[1], osm: r[2], n: r[3], zn: r[4], nv: r[5], gmin: r[6], gmax: r[7], c: r[8], es: r[9], ro: r[10], ori: r[11],
       lm: r[12], web: r[13], wp: r[14], de: r[15], ac: r[16], pr: pv[r[17]][0], cc: pv[r[17]][1], oc: r[18], mo: r[19], vias: r[20] || [],
-      wesc: r[21] || '', cq: r[22] || '', og: r[23] || '', reg: r[24] || '', pk: r[25] || null, ap: r[26] || '', ne: r[27] || '', gap: r[28] || '', nva: r[29] || 0}));   // E-114 v1.84   // v3.38: datos de escalador (web, croquis, origen, regulación, parking, aproximación, nombre de escaladores)
+      wesc: r[21] || '', cq: r[22] || '', og: r[23] || '', reg: r[24] || '', pk: r[25] || null, ap: r[26] || '', ne: r[27] || '', gap: r[28] || '', nva: r[29] || 0, roe: r[30] || 0, ore: r[31] || 0}));   // E-114 v1.84   // v3.51: roe / ore = roca / orientación estimadas   // v3.38: datos de escalador (web, croquis, origen, regulación, parking, aproximación, nombre de escaladores)
     else if (k === 'k') { C2U = j.unir || {}; j.rows.forEach((r, gi) => nuevos.push({gi, y: 'z', c2c: 1, la: r[0], lo: r[1], osm: r[2], n: r[3], zn: r[4], ma: r[4], nv: r[5], gmin: r[6], gmax: r[7], c: r[8], es: r[9],
-      ro: r[10], ori: r[11], lm: r[12], web: r[13], wp: r[14], de: r[15], ac: r[16], pr: pv[r[17]][0], cc: pv[r[17]][1], oc: r[18], mo: r[19], vias: [], x: r[21] || {}})); nuevos.forEach(y => { const x = y.x; if (x.web || x.cq || x.reg) Object.assign(y, {wesc: x.web || '', cq: x.cq || '', og: '', reg: x.reg || '', pk: x.pk || null, ap: x.ap || '', ne: x.ne || ''}); }); }   // v3.38: datos de escalador también en Camptocamp   // v1.99
+      ro: r[10], ori: r[11], lm: r[12], web: r[13], wp: r[14], de: r[15], ac: r[16], pr: pv[r[17]][0], cc: pv[r[17]][1], oc: r[18], mo: r[19], vias: [], x: r[21] || {}, roe: (r[21] || {}).ro_est || 0, ore: (r[21] || {}).ori_est || 0})); nuevos.forEach(y => { const x = y.x; if (x.web || x.cq || x.reg) Object.assign(y, {wesc: x.web || '', cq: x.cq || '', og: '', reg: x.reg || '', pk: x.pk || null, ap: x.ap || '', ne: x.ne || ''}); }); }   // v3.38: datos de escalador también en Camptocamp   // v1.99
     else if (k === 'g') { GGF = j.fuentes || []; GGU = j.unir || {}; j.rows.forEach((r, gi) => { const x = r[7] || {}; nuevos.push({gi, y: 'z', mmg: 1, la: r[0], lo: r[1], osm: r[2], n: r[3], tg: r[4], fu: r[5] || [], ln: r[6] || [],
-      zn: '', nv: x.nv || 0, gmin: x.gmin || '', gmax: x.gmax || '', c: r[9] ?? 5, es: x.es || (r[4] === 'b' ? 'b' : ''), ro: x.ro || '', ori: x.ori || '', lm: x.hm || '', web: '', wp: '', de: '', ac: '', pr: r[8] || '', cc: '', oc: x.oc ? 1 : 0, mo: x.mo || '', vias: [], x,
+      zn: '', nv: x.nv || 0, gmin: x.gmin || '', gmax: x.gmax || '', c: r[9] ?? 5, es: x.es || (r[4] === 'b' ? 'b' : ''), ro: x.ro || '', ori: x.ori || '', roe: x.ro_est || 0, ore: x.ori_est || 0, lm: x.hm || '', web: '', wp: '', de: '', ac: '', pr: r[8] || '', cc: '', oc: x.oc ? 1 : 0, mo: x.mo || '', vias: [], x,
       wesc: x.web || '', cq: x.cq || '', og: x.or || '', reg: x.reg || '', pk: x.pk || null, ap: x.ap || '', ne: x.ne || '', gap: x.gap || '', nva: x.nva || 0});
       const y = nuevos[nuevos.length - 1], i = y.pr.indexOf(' · ⚠ '); if (i >= 0) { if (!y.reg) y.reg = y.pr.slice(i + 5); y.pr = y.pr.slice(0, i); } }); }   // v3.38: datos de escalador; la regulación que venía pegada a la zona, aparte   // v3.28: otras fuentes de escalada (lote del jueves 2026-12-10)
     else if (k === 'n') j.rows.forEach((r, gi) => nuevos.push({gi, y: 'n', la: r[0], lo: r[1], osm: String(r[2]).split(';'), n: r[3], gg: r[4], tp: r[5], dif: r[6], c: r[7], web: r[8],
@@ -1076,7 +1077,7 @@ function cargaY(k) {
 }
 function fichaY(y) {
   const gm = `<a href="https://www.google.com/maps/dir/?api=1&destination=${y.la},${y.lo}" target="_blank" rel="noopener" class="gps" title="Cómo llegar (GPS)" aria-label="Cómo llegar (GPS)">${GPSI} GPS</a> · <a href="#" data-on="alrededor" data-a="${encA(y.la, y.lo, String(y.n ?? '').replace(/'/g, ''))}">Buscar alrededor</a>`;
-  const tabla = R => `<table>${R.filter(Boolean).map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>`;
+  const tabla = R => `<table>${R.filter(Boolean).map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}${r[2] && r[2].h || ''}</td></tr>`).join('')}</table>`;   // v3.51: r[2] = {h: HTML} de la fuente (roca u orientación estimadas)
   if (y.y === 'b') {   // E-114b: barranco de OpenCanyon (CC BY-NC-SA 4.0)
     const u = `https://www.opencanyon.org/es/canyon/${y.id}`, mn = v => v == null ? null : v === 0 ? 'inmediato' : v >= 60 ? (Math.floor(v / 60) + ' h' + (v % 60 ? ' ' + v % 60 + ' min' : '')) : v + ' min';
     const gm2 = p => `<a href="https://www.google.com/maps/dir/?api=1&destination=${p[0]},${p[1]}" target="_blank" rel="noopener" class="gps" title="Cómo llegar (GPS)" aria-label="Cómo llegar (GPS)">${GPSI} GPS</a>`;
@@ -1093,7 +1094,7 @@ function fichaY(y) {
     const gr = y.gmin && y.gmax ? (y.gmin === y.gmax ? y.gmin : y.gmin + ' a ' + y.gmax) : (y.gmax || y.gmin || ''), fs = (y.fu || []).map(i => GGF[i]).filter(Boolean), x = y.x || {}, d = zDat(y), ex = zExtra(y, d);
     const obs = fs.some(f => f[2] !== 'mm' && /Observatorio/.test(f[0])), lo = (y.ln || []).filter(u => ZOFI.test(u)), lc = (y.ln || []).filter(u => !ZOFI.test(u) && u !== d.web && u !== d.cq);
     const R = [['Tipo', y.tg === 'b' ? 'Zona de boulder (bloque)' : 'Escuela / sector de escalada'], ...ex.R, y.es ? ['Tipo de escalada', [...y.es].map(c => ZEST[c] || c).join(', ')] : null,
-      y.ro ? ['Roca', zRo(y.ro)] : null, y.ori ? ['Orientación', y.ori] : null, y.nv ? ['Nº de vías', (y.nva ? '≈ ' : '') + y.nv + (y.nva ? ' (aproximado)' : '') + (obs && !d.web ? ' (según el Observatorio)' : '')] : null, gr ? ['Grados', (y.gap ? '≈ ' : '') + gr + (y.gap ? ' (aproximados, ' + y.gap + ')' : '')] : null,
+      zRoF(y), zOrF(y), y.nv ? ['Nº de vías', (y.nva ? '≈ ' : '') + y.nv + (y.nva ? ' (aproximado)' : '') + (obs && !d.web ? ' (según el Observatorio)' : '')] : null, gr ? ['Grados', (y.gap ? '≈ ' : '') + gr + (y.gap ? ' (aproximados, ' + y.gap + ')' : '')] : null,
       y.lm ? ['Altura / vía más larga', y.lm + ' m'] : null, y.pr ? ['Zona', y.pr] : null,
       y.oc ? ['Oculta', y.mo || 'oculta'] : null,
       ['Ojo', d.web || d.cq ? 'Resumen de webs de escaladores: mira su web y el croquis, y comprueba accesos y restricciones (aves, propiedad) antes de ir.' : y.nv || y.gmax ? 'Datos resumidos de la fuente: mira sus enlaces (reseñas, croquis) y comprueba accesos y restricciones (aves, propiedad) antes de ir.' : 'De esta fuente solo tenemos el sitio y el nombre: mira sus enlaces (reseñas, croquis) y el mapa de origen, y comprueba accesos y restricciones (aves, propiedad) antes de ir.']];
@@ -1105,7 +1106,7 @@ function fichaY(y) {
     const u = `https://www.camptocamp.org/waypoints/${y.osm.slice(1)}`, x = y.x || {};
     const gr = y.gmin && y.gmax ? (y.gmin === y.gmax ? y.gmin : y.gmin + ' a ' + y.gmax) : (y.gmax || y.gmin || '');
     const R = [['Tipo', 'Escuela de escalada (Camptocamp)'], y.zn ? ['Macizo', y.zn] : null, ['Vías', y.nv ? y.nv + ' (según Camptocamp)' : 'sin número en Camptocamp'], gr ? ['Grados', (y.gap ? '≈ ' : '') + gr + (y.gap ? ' (aproximados, ' + y.gap + ')' : '')] : null,
-      x.tp ? ['Tipo de vías', x.tp] : null, x.pf ? ['Perfil', x.pf] : null, y.ro ? ['Roca', zRo(y.ro)] : null, y.ori ? ['Orientación', y.ori] : null,
+      x.tp ? ['Tipo de vías', x.tp] : null, x.pf ? ['Perfil', x.pf] : null, zRoF(y), zOrF(y),
       y.lm ? ['Altura máxima', y.lm + ' m'] : null, x.am ? ['Altura media', x.am + ' m'] : null, x.eq ? ['Equipamiento', x.eq] : null, y.ac ? ['Aproximación', y.ac] : null,
       x.alt ? ['Altitud', x.alt + ' m'] : null, x.me ? ['Mejores meses', x.me] : null, x.ni ? ['Con niños', x.ni] : null, x.ll ? ['Lluvia', x.ll] : null, ['País', y.pr],
       y.oc ? ['Ojo', 'Ficha de Camptocamp sin vías, grados ni descripción'] : null,
@@ -1118,7 +1119,7 @@ function fichaY(y) {
     const t = ({n: 'node', w: 'way', r: 'relation'})[y.osm[0]], u = `https://www.openstreetmap.org/${t}/${y.osm.slice(1)}`, oc = `https://openclimbing.org/${t}/${y.osm.slice(1)}`;
     const gr = y.gmin && y.gmax ? (y.gmin === y.gmax ? y.gmin : y.gmin + ' a ' + y.gmax) : (y.gmax || y.gmin || '');
     const d = zDat(y), ex = zExtra(y, d);   // v3.38
-    const R = [['Tipo', 'Zona de escalada (OpenStreetMap)'], y.zn ? ['Zona / escuela', y.zn] : null, ...ex.R, y.es ? ['Tipo de escalada', [...y.es].map(c => ZEST[c] || c).join(', ')] : null, y.ro ? ['Roca', zRo(y.ro)] : null, y.ori ? ['Orientación', y.ori] : null,
+    const R = [['Tipo', 'Zona de escalada (OpenStreetMap)'], y.zn ? ['Zona / escuela', y.zn] : null, ...ex.R, y.es ? ['Tipo de escalada', [...y.es].map(c => ZEST[c] || c).join(', ')] : null, zRoF(y), zOrF(y),
       y.nv ? ['Nº de vías', (y.nva ? '≈ ' + y.nv + ' (aproximado)' : y.nv + (y.vias.length ? ' (en OSM)' : ''))] : ['Vías en OSM', 'ninguna cartografiada'], gr ? ['Grados', (y.gap ? '≈ ' : '') + gr + (y.gap ? ' (aproximados, ' + y.gap + ')' : '')] : null,
       y.lm ? ['Vía más larga', y.lm + (/m$/.test(y.lm) ? '' : ' m')] : null, y.ac ? ['Acceso', y.ac] : null, y.eu ? ['País', y.pr] : ['Provincia', y.pr + (y.cc ? ' (' + y.cc + ')' : '')],
       y.oc ? ['Ojo', 'Zona con pocos datos en OpenStreetMap (' + (y.mo || 'sin datos') + ')'] : null,
@@ -1260,6 +1261,12 @@ function zIco(y) {   // marcador de escalada con insignia ⛔ / ⚠ si hay regul
   const k = zRegK(zDat(y).reg); if (k !== 'r' && k !== 'n') return icoAct('s', YCOL[y.c]);
   const key = 'zr' + k + y.c; if (ACTI[key]) return ACTI[key];
   return (ACTI[key] = L.divIcon({className: 'ytri', html: actSvg('s', YCOL[y.c], 20) + `<span class="zbad ${k}">${k === 'r' ? '⛔' : '⚠'}</span>`, iconSize: [20, 20], iconAnchor: [10, 10]})); }
+// v3.51 (Rafael 2026-12-10 23:01): ROCA Y ORIENTACIÓN ESTIMADAS en zonas de España que no las traían de ninguna fuente: roca del mapa geológico del IGME
+// (MAGNA 50; si no, GEODE) en el punto y en la pared; orientación de la ladera más empinada a menos de 250 m en el MDT05 del IGN. Se ven con «≈» y «(estimada…)».
+const ZE_IGME = 'https://info.igme.es/cartografiadigital/geologica/Magna50.aspx', ZE_MDT = 'https://centrodedescargas.cnig.es/CentroDescargas/modelos-digitales-elevaciones';
+const zEstL = (u, t) => ({h: ` <small class="zest">(estimación automática, compruébala · <a href="${u}" target="_blank" rel="noopener">${t}</a>)</small>`});
+const zRoF = y => y.ro ? (y.roe ? ['Roca (estimada por el mapa geológico IGME)', '≈ ' + zRo(y.ro), zEstL(ZE_IGME, 'origen de los datos: © CN IGME-CSIC, MAGNA 50 / GEODE')] : ['Roca', zRo(y.ro)]) : null;
+const zOrF = y => y.ori ? (y.ore ? ['Orientación (estimada por el relieve, MDT IGN)', '≈ ' + y.ori, zEstL(ZE_MDT, 'MDT05 © IGN, CC BY 4.0 scne.es')] : ['Orientación', y.ori]) : null;
 const ZROCA = {limestone: 'caliza', granite: 'granito', sandstone: 'arenisca', conglomerate: 'conglomerado', quartzite: 'cuarcita', gneiss: 'gneis', basalt: 'basalto', volcanic: 'volcánica', schist: 'esquisto', slate: 'pizarra', marble: 'mármol', dolomite: 'dolomía', gabbro: 'gabro', rhyolite: 'riolita', andesite: 'andesita', tuff: 'toba', porphyry: 'pórfido', serpentinite: 'serpentina', ophite: 'ofita', no: ''};
 const zRo = r => String(r || '').split(/\s*[;,]\s*/).map(v => ZROCA[v.toLowerCase()] ?? v).filter(Boolean).join(', ');   // v3.38: roca en castellano (OSM la da en inglés)
 const zRegLista = y => { const k = zRegK(zDat(y).reg); return k === 'r' ? ' · ⛔ prohibido (todo o parte)' : k === 'n' ? ' · ⚠ restricción por fechas' : ''; };
@@ -2262,7 +2269,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.50';
+const APP_V = 'v3.51';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
