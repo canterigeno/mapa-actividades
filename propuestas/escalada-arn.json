@@ -1,6 +1,6 @@
 {
  "zona": "Aragón, Navarra, País Vasco y La Rioja",
- "generado": "2026-12-10 13:13",
+ "generado": "2026-12-10 13:15",
  "nota": "Propuestas del escalador local arn (CanterMaps jueves). Solo datos factuales con palabras propias + enlaces; nada copiado (ni reseñas ni croquis). Campos null = sin dato verificado (no cambiar lo que haya). «origen» = enlace del portal oficial que dio el punto (no usar como enlace principal). Fichero «cc-by-sa/escuelas-camptocamp.json» = filas de Camptocamp que la web ya muestra (ids c…).",
  "items": [
   {
@@ -6769,66 +6769,6 @@
   {
    "ref": {
     "fichero": "escalada.json",
-    "id": "n13411544684",
-    "nombre": "Atxorrotx",
-    "lat": 43.00051,
-    "lon": -2.54069
-   },
-   "campos": {
-    "nombre": "Atxorrotx (Eskoriatza)",
-    "estilos": null,
-    "roca": null,
-    "orient": null,
-    "nv": null,
-    "gmin": null,
-    "gmax": null,
-    "long_max": null,
-    "acceso": null,
-    "parking": null,
-    "web": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8404511082",
-    "croquis": "https://goiena.tok-md.com/pdfak/WEB_ATXORROTZ_FEB2020.pdf",
-    "origen": null,
-    "regulacion": null
-   },
-   "fuentes": [
-    "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8404511082",
-    "https://goiena.tok-md.com/pdfak/WEB_ATXORROTZ_FEB2020.pdf"
-   ],
-   "confianza": "media"
-  },
-  {
-   "ref": {
-    "fichero": "escalada.json",
-    "id": "n10865023850",
-    "nombre": "Arkale",
-    "lat": 43.31385,
-    "lon": -1.84612
-   },
-   "campos": {
-    "nombre": "Arkale (Oiartzun)",
-    "estilos": null,
-    "roca": null,
-    "orient": null,
-    "nv": null,
-    "gmin": null,
-    "gmax": null,
-    "long_max": null,
-    "acceso": null,
-    "parking": null,
-    "web": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/6467874750",
-    "croquis": null,
-    "origen": null,
-    "regulacion": "Sector Fuertia: escalada prohibida provisionalmente por patrimonio arqueológico: https://montanaregulada.org/area/arkale"
-   },
-   "fuentes": [
-    "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/6467874750",
-    "https://montanaregulada.org/area/arkale"
-   ],
-   "confianza": "media"
-  },
-  {
-   "ref": {
-    "fichero": "escalada.json",
     "id": "n11948614277",
     "nombre": "Putakio Eskalada",
     "lat": 43.33523,
@@ -6854,35 +6794,6 @@
     "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8405099013"
    ],
    "confianza": "baja"
-  },
-  {
-   "ref": {
-    "fichero": "escalada.json",
-    "id": "n7932324426",
-    "nombre": "Santa Barbara",
-    "lat": 43.26234,
-    "lon": -1.99299
-   },
-   "campos": {
-    "nombre": "Santa Bárbara (Hernani)",
-    "estilos": null,
-    "roca": null,
-    "orient": null,
-    "nv": null,
-    "gmin": null,
-    "gmax": null,
-    "long_max": null,
-    "acceso": null,
-    "parking": null,
-    "web": "https://www.thecrag.com/en/climbing/spain/santa-barbara",
-    "croquis": null,
-    "origen": null,
-    "regulacion": null
-   },
-   "fuentes": [
-    "https://www.thecrag.com/en/climbing/spain/santa-barbara"
-   ],
-   "confianza": "media"
   },
   {
    "ref": {
@@ -7004,35 +6915,6 @@
   {
    "ref": {
     "fichero": "otras-fuentes-escalada.json",
-    "id": "gch3-152",
-    "nombre": "Zazpi-Iturri (Amezketa)",
-    "lat": 43.036446,
-    "lon": -2.083824
-   },
-   "campos": {
-    "nombre": "Zazpiturri (Amezketa)",
-    "estilos": null,
-    "roca": null,
-    "orient": null,
-    "nv": null,
-    "gmin": null,
-    "gmax": null,
-    "long_max": null,
-    "acceso": null,
-    "parking": null,
-    "web": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/5535097929",
-    "croquis": null,
-    "origen": null,
-    "regulacion": null
-   },
-   "fuentes": [
-    "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/5535097929"
-   ],
-   "confianza": "media"
-  },
-  {
-   "ref": {
-    "fichero": "otras-fuentes-escalada.json",
     "id": "gch3-153",
     "nombre": "Villanueva de Valdegovía",
     "lat": 42.850611,
@@ -7085,35 +6967,6 @@
    },
    "fuentes": [
     "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8066102463"
-   ],
-   "confianza": "baja"
-  },
-  {
-   "ref": {
-    "fichero": "otras-fuentes-escalada.json",
-    "id": "euscid58142401",
-    "nombre": "Aizkorri (Berastegi/Elduain)",
-    "lat": 43.189158,
-    "lon": -1.958227
-   },
-   "campos": {
-    "nombre": "Aizkorri",
-    "estilos": null,
-    "roca": null,
-    "orient": null,
-    "nv": null,
-    "gmin": null,
-    "gmax": null,
-    "long_max": null,
-    "acceso": null,
-    "parking": null,
-    "web": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8404995078",
-    "croquis": null,
-    "origen": null,
-    "regulacion": null
-   },
-   "fuentes": [
-    "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8404995078"
    ],
    "confianza": "baja"
   },
@@ -8522,6 +8375,543 @@
     "https://www.thecrag.com/es/escalar/spain/morata-de-jalon"
    ],
    "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "euscid58142401",
+    "nombre": "Aizkorri (Berastegi/Elduain)",
+    "lat": 43.189158,
+    "lon": -1.958227
+   },
+   "campos": {
+    "nombre": "Aizkorri",
+    "estilos": "d",
+    "roca": "conglomerate",
+    "orient": "SE",
+    "nv": 29,
+    "gmin": "IV+",
+    "gmax": "6b+",
+    "long_max": 40,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8404995078",
+    "croquis": "https://www.dropbox.com/s/w1pl3qnkgzjwai8/WEB%20AIZKORRI.pdf?dl=0",
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.gmf.eus/zonas-gmf/",
+    "https://www.dropbox.com/s/w1pl3qnkgzjwai8/WEB%20AIZKORRI.pdf?dl=0",
+    "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8404995078"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "gmf-amasola-leitzaran",
+    "nombre": "Amasola – Leitzaran (Andoain)",
+    "lat": 43.18893,
+    "lon": -2.00421,
+    "coord_fuente": "UTM 30N ETRS89 publicada por la GMF en la ficha técnica de la zona (convertida a WGS84)"
+   },
+   "campos": {
+    "nombre": "Amasola – Leitzaran (Andoain)",
+    "estilos": "d",
+    "roca": "sandstone",
+    "orient": "SE",
+    "nv": 40,
+    "gmin": "IV",
+    "gmax": "7b+",
+    "long_max": 40,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/2957867187",
+    "croquis": "https://www.dropbox.com/s/d861yzykkqx5ujm/WEB%20AMASOLA.pdf?dl=0",
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.gmf.eus/zonas-gmf/",
+    "https://www.dropbox.com/s/d861yzykkqx5ujm/WEB%20AMASOLA.pdf?dl=0",
+    "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/2957867187"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "gmf-araotz",
+    "nombre": "Araotz (Oñati)",
+    "lat": 43.00091,
+    "lon": -2.43587,
+    "coord_fuente": "UTM 30N ETRS89 publicada por la GMF en la ficha técnica de la zona (convertida a WGS84)"
+   },
+   "campos": {
+    "nombre": "Araotz (Oñati)",
+    "estilos": "d",
+    "roca": "limestone",
+    "orient": null,
+    "nv": 399,
+    "gmin": "4b",
+    "gmax": "9a",
+    "long_max": 35,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/aratoz-onati",
+    "croquis": "https://www.dropbox.com/s/c9ni6dpc6qu1v68/WEB%20Araotz%20kalitatea%20asko%20jetsita.pdf?dl=0",
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.gmf.eus/zonas-gmf/",
+    "https://www.dropbox.com/s/c9ni6dpc6qu1v68/WEB%20Araotz%20kalitatea%20asko%20jetsita.pdf?dl=0",
+    "https://www.thecrag.com/en/climbing/spain/aratoz-onati"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "gmf-aritxulegi",
+    "nombre": "Aritxulegi (Oiartzun)",
+    "lat": 43.27497,
+    "lon": -1.79563,
+    "coord_fuente": "UTM 30N ETRS89 publicada por la GMF en la ficha técnica de la zona (convertida a WGS84)"
+   },
+   "campos": {
+    "nombre": "Aritxulegi (Oiartzun)",
+    "estilos": "d",
+    "roca": "granite",
+    "orient": "S",
+    "nv": 113,
+    "gmin": "III",
+    "gmax": "8a",
+    "long_max": 200,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/5172569403",
+    "croquis": "https://www.dropbox.com/s/2zqiqjx22gba45f/WEB%20ARITXULEGI.pdf?dl=0",
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.gmf.eus/zonas-gmf/",
+    "https://www.dropbox.com/s/2zqiqjx22gba45f/WEB%20ARITXULEGI.pdf?dl=0",
+    "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/5172569403"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n10865023850",
+    "nombre": "Arkale",
+    "lat": 43.31385,
+    "lon": -1.84612
+   },
+   "campos": {
+    "nombre": "Arkale (Oiartzun)",
+    "estilos": "d",
+    "roca": "conglomerate",
+    "orient": "S",
+    "nv": 35,
+    "gmin": "IV+",
+    "gmax": "7a",
+    "long_max": 15,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/6467874750",
+    "croquis": "https://www.dropbox.com/s/wdqwgcdl3ovltrv/WEB%20ARKALE.pdf?dl=0",
+    "origen": null,
+    "regulacion": "Sector Fuertia: escalada prohibida provisionalmente por patrimonio arqueológico: https://montanaregulada.org/area/arkale"
+   },
+   "fuentes": [
+    "https://www.gmf.eus/zonas-gmf/",
+    "https://www.dropbox.com/s/wdqwgcdl3ovltrv/WEB%20ARKALE.pdf?dl=0",
+    "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/6467874750"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n13411544684",
+    "nombre": "Atxorrotx",
+    "lat": 43.00051,
+    "lon": -2.54069
+   },
+   "campos": {
+    "nombre": "Atxorrotx (Eskoriatza)",
+    "estilos": "d",
+    "roca": "limestone",
+    "orient": null,
+    "nv": 24,
+    "gmin": "V",
+    "gmax": "7c",
+    "long_max": 25,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8404511082",
+    "croquis": "https://www.dropbox.com/s/5857saae7jbtu7t/WEB%20ATXORROTX%20%28%20A%20eta%20B%20debekuarekin%29.pdf?dl=0",
+    "origen": null,
+    "regulacion": "El croquis técnico de la GMF marca prohibición en los sectores A y B (ver PDF): https://www.dropbox.com/s/5857saae7jbtu7t/WEB%20ATXORROTX%20%28%20A%20eta%20B%20debekuarekin%29.pdf?dl=0"
+   },
+   "fuentes": [
+    "https://www.gmf.eus/zonas-gmf/",
+    "https://www.dropbox.com/s/5857saae7jbtu7t/WEB%20ATXORROTX%20%28%20A%20eta%20B%20debekuarekin%29.pdf?dl=0",
+    "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8404511082"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "gmf-atxuri",
+    "nombre": "Atxuri",
+    "lat": 42.99576,
+    "lon": -2.41635,
+    "coord_fuente": "UTM 30N ETRS89 publicada por la GMF en la ficha técnica de la zona (convertida a WGS84)"
+   },
+   "campos": {
+    "nombre": "Atxuri",
+    "estilos": "d",
+    "roca": "limestone",
+    "orient": "SW",
+    "nv": 42,
+    "gmin": "IV",
+    "gmax": "8a",
+    "long_max": 60,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8988187323",
+    "croquis": "https://www.dropbox.com/s/zuxzbf7voshhyq8/WEB%20ATXURI.pdf?dl=0",
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.gmf.eus/zonas-gmf/",
+    "https://www.dropbox.com/s/zuxzbf7voshhyq8/WEB%20ATXURI.pdf?dl=0",
+    "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8988187323"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "gmf-ausa-gaztelu",
+    "nombre": "Ausa Gaztelu",
+    "lat": 43.016,
+    "lon": -2.11469,
+    "coord_fuente": "UTM 30N ETRS89 publicada por la GMF en la ficha técnica de la zona (convertida a WGS84)"
+   },
+   "campos": {
+    "nombre": "Ausa Gaztelu",
+    "estilos": "d",
+    "roca": "limestone",
+    "orient": "SE",
+    "nv": 21,
+    "gmin": "IV",
+    "gmax": "7c",
+    "long_max": 100,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8404929150",
+    "croquis": "https://www.dropbox.com/s/j0cag9a7sj3tey6/WEB%20AUSA%20GAZTELU.pdf?dl=0",
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.gmf.eus/zonas-gmf/",
+    "https://www.dropbox.com/s/j0cag9a7sj3tey6/WEB%20AUSA%20GAZTELU.pdf?dl=0",
+    "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8404929150"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n10862146589",
+    "nombre": "Tximistarri",
+    "lat": 43.34569,
+    "lon": -1.86578
+   },
+   "campos": {
+    "nombre": "Ezkue – Tximistarri (Jaizkibel)",
+    "estilos": "d",
+    "roca": "sandstone",
+    "orient": "S",
+    "nv": 8,
+    "gmin": "V+",
+    "gmax": "6c",
+    "long_max": 8,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.gmf.eus/zonas-gmf/",
+    "croquis": "https://www.dropbox.com/s/9tkpiuh27culocy/WEB%20TXIMISTARRI.pdf?dl=0",
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.gmf.eus/zonas-gmf/",
+    "https://www.dropbox.com/s/9tkpiuh27culocy/WEB%20TXIMISTARRI.pdf?dl=0"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "gmf-garagartza",
+    "nombre": "Garagartza",
+    "lat": 42.92834,
+    "lon": -2.24931,
+    "coord_fuente": "UTM 30N ETRS89 publicada por la GMF en la ficha técnica de la zona (convertida a WGS84)"
+   },
+   "campos": {
+    "nombre": "Garagartza",
+    "estilos": "d",
+    "roca": "limestone",
+    "orient": "S",
+    "nv": 13,
+    "gmin": "III",
+    "gmax": "8a",
+    "long_max": 85,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8404964121",
+    "croquis": "https://www.dropbox.com/s/ddld4i067kh2gs1/WEB%20GARAGARTZA.pdf?dl=0",
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.gmf.eus/zonas-gmf/",
+    "https://www.dropbox.com/s/ddld4i067kh2gs1/WEB%20GARAGARTZA.pdf?dl=0",
+    "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8404964121"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "gmf-jentilbaratza",
+    "nombre": "Jentilbaratza (Ataun)",
+    "lat": 43.00141,
+    "lon": -2.1695,
+    "coord_fuente": "UTM 30N ETRS89 publicada por la GMF en la ficha técnica de la zona (convertida a WGS84)"
+   },
+   "campos": {
+    "nombre": "Jentilbaratza (Ataun)",
+    "estilos": "d",
+    "roca": "limestone",
+    "orient": "S",
+    "nv": 118,
+    "gmin": "III+",
+    "gmax": "8a",
+    "long_max": 100,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/gentilbarzarta",
+    "croquis": "https://www.dropbox.com/s/5t97r6i8yjicm2f/WEB%20JENTILBARATZA.pdf?dl=0",
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.gmf.eus/zonas-gmf/",
+    "https://www.dropbox.com/s/5t97r6i8yjicm2f/WEB%20JENTILBARATZA.pdf?dl=0",
+    "https://www.thecrag.com/en/climbing/spain/gentilbarzarta"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "gmf-muganix-aiako-harria",
+    "nombre": "Muganix – Aiako Harria",
+    "lat": 43.28658,
+    "lon": -1.79315,
+    "coord_fuente": "UTM 30N ETRS89 publicada por la GMF en la ficha técnica de la zona (convertida a WGS84)"
+   },
+   "campos": {
+    "nombre": "Muganix – Aiako Harria",
+    "estilos": "d",
+    "roca": "granite",
+    "orient": "W",
+    "nv": 13,
+    "gmin": "IV",
+    "gmax": "6c+",
+    "long_max": 85,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8405162631",
+    "croquis": "https://www.dropbox.com/s/pm1ippjgph4tluh/WEB%20MUGANIX.pdf?dl=0",
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.gmf.eus/zonas-gmf/",
+    "https://www.dropbox.com/s/pm1ippjgph4tluh/WEB%20MUGANIX.pdf?dl=0",
+    "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8405162631"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "gmf-olatz-kobalde",
+    "nombre": "Olatz – Kobalde",
+    "lat": 43.28739,
+    "lon": -2.40681,
+    "coord_fuente": "UTM 30N ETRS89 publicada por la GMF en la ficha técnica de la zona (convertida a WGS84)"
+   },
+   "campos": {
+    "nombre": "Olatz – Kobalde",
+    "estilos": "d",
+    "roca": "limestone",
+    "orient": null,
+    "nv": 19,
+    "gmin": "V",
+    "gmax": "7b+",
+    "long_max": 20,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8401269768",
+    "croquis": "https://www.dropbox.com/s/t3wyaqfvpvsxxhe/WEB%20OLATZ.pdf?dl=0",
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.gmf.eus/zonas-gmf/",
+    "https://www.dropbox.com/s/t3wyaqfvpvsxxhe/WEB%20OLATZ.pdf?dl=0",
+    "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8401269768"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n7932324426",
+    "nombre": "Santa Barbara",
+    "lat": 43.26234,
+    "lon": -1.99299
+   },
+   "campos": {
+    "nombre": "Santa Bárbara (Hernani)",
+    "estilos": "d",
+    "roca": "limestone",
+    "orient": "W",
+    "nv": 138,
+    "gmin": "IV",
+    "gmax": "8a+",
+    "long_max": 30,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/santa-barbara",
+    "croquis": "https://www.dropbox.com/s/15mvdglhe70lvj4/WEB%20SANTA.pdf?dl=0",
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.gmf.eus/zonas-gmf/",
+    "https://www.dropbox.com/s/15mvdglhe70lvj4/WEB%20SANTA.pdf?dl=0",
+    "https://www.thecrag.com/en/climbing/spain/santa-barbara"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "gmf-saturraran",
+    "nombre": "Saturraran",
+    "lat": 43.32111,
+    "lon": -2.41208,
+    "coord_fuente": "UTM 30N ETRS89 publicada por la GMF en la ficha técnica de la zona (convertida a WGS84)"
+   },
+   "campos": {
+    "nombre": "Saturraran",
+    "estilos": "d",
+    "roca": "conglomerate",
+    "orient": "N",
+    "nv": 18,
+    "gmin": "IV+",
+    "gmax": "6b+",
+    "long_max": 10,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8139284901",
+    "croquis": "https://www.dropbox.com/s/rgf39k1r231bs6m/WEB%20SATURRARAN.pdf?dl=0",
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.gmf.eus/zonas-gmf/",
+    "https://www.dropbox.com/s/rgf39k1r231bs6m/WEB%20SATURRARAN.pdf?dl=0",
+    "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8139284901"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "nuevo",
+    "id": "gmf-txindoki",
+    "nombre": "Txindoki",
+    "lat": 43.02384,
+    "lon": -2.09372,
+    "coord_fuente": "UTM 30N ETRS89 publicada por la GMF en la ficha técnica de la zona (convertida a WGS84)"
+   },
+   "campos": {
+    "nombre": "Txindoki",
+    "estilos": "d",
+    "roca": "limestone",
+    "orient": "S",
+    "nv": 53,
+    "gmin": "IV",
+    "gmax": "7a+",
+    "long_max": 160,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/6432465450",
+    "croquis": "https://www.dropbox.com/s/wfblw38ldx8pul9/WEB%20TXINDOKI.pdf?dl=0",
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.gmf.eus/zonas-gmf/",
+    "https://www.dropbox.com/s/wfblw38ldx8pul9/WEB%20TXINDOKI.pdf?dl=0",
+    "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/6432465450"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-152",
+    "nombre": "Zazpi-Iturri (Amezketa)",
+    "lat": 43.036446,
+    "lon": -2.083824
+   },
+   "campos": {
+    "nombre": "Zazpiturri (Amezketa)",
+    "estilos": "d",
+    "roca": "limestone",
+    "orient": null,
+    "nv": 53,
+    "gmin": "III",
+    "gmax": "8a",
+    "long_max": 30,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/5535097929",
+    "croquis": "https://www.dropbox.com/s/kbpbmmsylbpadcd/WEB%20ZAZPITURRI.pdf?dl=0",
+    "origen": null,
+    "regulacion": null
+   },
+   "fuentes": [
+    "https://www.gmf.eus/zonas-gmf/",
+    "https://www.dropbox.com/s/kbpbmmsylbpadcd/WEB%20ZAZPITURRI.pdf?dl=0",
+    "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/5535097929"
+   ],
+   "confianza": "alta"
   }
  ],
  "faltan": [
@@ -8670,12 +9060,6 @@
    "vias_thecrag": 18
   },
   {
-   "nombre": "Aritxulegi",
-   "municipio": "Oiartzun (Gipuzkoa)",
-   "enlace": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/5172569403",
-   "vias_thecrag": 102
-  },
-  {
    "nombre": "Untzillaitz Sur",
    "municipio": "Aramaio/Abadiño",
    "enlace": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/5402929521",
@@ -8687,12 +9071,6 @@
    "municipio": "Álava/La Rioja",
    "enlace": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/9507843798",
    "vias_thecrag": 304
-  },
-  {
-   "nombre": "Jentilbaratza",
-   "municipio": "Ataun (Gipuzkoa)",
-   "enlace": "https://www.thecrag.com/en/climbing/spain/gentilbarzarta",
-   "vias_thecrag": 128
   },
   {
    "nombre": "Trucios / Turtzioz",
@@ -8722,12 +9100,6 @@
    "regulacion": "Prohibido escalar del 1/3 al 15/8 en la escuela de El Convento. https://montanaregulada.org/area/el-convento-de-pierola"
   },
   {
-   "nombre": "Txindoki",
-   "municipio": "Abaltzisketa/Amezketa (Gipuzkoa)",
-   "enlace": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/6432465450",
-   "vias_thecrag": 54
-  },
-  {
    "nombre": "Mugarra",
    "municipio": "Mañaria (Bizkaia)",
    "enlace": "https://www.thecrag.com/en/climbing/spain/mugarra",
@@ -8752,18 +9124,6 @@
    "municipio": "Dima (Bizkaia)",
    "enlace": "https://www.thecrag.com/en/climbing/spain/lamindano",
    "vias_thecrag": 44
-  },
-  {
-   "nombre": "Amasola Leitzaran",
-   "municipio": "Andoain (Gipuzkoa)",
-   "enlace": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/2957867187",
-   "vias_thecrag": 43
-  },
-  {
-   "nombre": "Atxuri",
-   "municipio": "Bizkaia",
-   "enlace": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8988187323",
-   "vias_thecrag": 43
   },
   {
    "nombre": "Azpeitiko kantera",
@@ -8838,12 +9198,6 @@
    "enlace": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/9901061778",
    "vias_thecrag": 22,
    "regulacion": "Prohibido escalar de marzo a agosto por nidificación. https://montanaregulada.org/area/sastarrain-sastarrainen"
-  },
-  {
-   "nombre": "Ausa Gaztelu",
-   "municipio": "Gipuzkoa",
-   "enlace": "https://www.thecrag.com/en/climbing/spain/pamplona-vitoria-gasteiz-area/area/8404929150",
-   "vias_thecrag": 21
   },
   {
    "nombre": "Clavijo",
