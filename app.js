@@ -1,3 +1,4 @@
+// CanterMaps v3.36 (2026-12-10, aprobado por Rafael 12:29): las cuevas ocultas por defecto (sin interés deportivo / sin información, ~2/3 de la tabla) van en trozos aparte (trozos/xNN) y no se bajan al arrancar; ver «v3.36» abajo.
 // CanterMaps v3.35 (2026-12-10 11:55, Rafael por voz 11:51): datos por trozos (rama partir-datos) metidos en la web de PRUEBAS.
 // CanterMaps v3.34 (2026-12-10 11:33, agente-deportista invierno: la ficha de las RUTAS DE INVIERNO dice la fuente y licencia de cada punto —OpenStreetMap, Data ES o Camptocamp— con su enlace; + 72 itinerarios de raquetas del censo oficial Data ES de Francia; + 15 itinerarios de esquí de montaña nuevos de Camptocamp en su capa).
 // CanterMaps v3.33t RAMA «partir-datos» (2026-12-10): datos por trozos —trozos/ generado de datos.json por herramientas/partir_datos.py—; ver «partir-datos» abajo.
@@ -397,10 +398,11 @@ async function cargar() {
 function arranca(filas, info, desdeCache) {
   P = filas.filter(o => !o.oculto).map(normal).filter(p => p.la != null && p.lo != null);   // E-064: los ocultados por la actualización mensual (con motivo) no se pintan
   const n = {b:0,f:0,c:0,p:0,r:0}; P.forEach(p => n[p.t] = (n[p.t] || 0) + 1); NSI = P.filter(p => p.si).length; NND = P.filter(p => p.nd && !p.si).length;   // E-114a; v1.97 NND
+  const nx = (!EXTRA.hecho && info.nx) || {si: 0, nd: 0}; NSI += nx.si; NND += nx.nd; n.c += nx.si + nx.nd;   // v3.36: cuevas ocultas aún sin bajar (recuento de indice.json)
   $('fuente').innerHTML = `<small><b>España:</b> ${n.b} barrancos · ${n.f} ferratas · ${n.c - NSI - NND} cuevas${NND ? ` (+${NND} sin interés deportivo)` : ''}${NSI ? ` (+${NSI} sin información, ocultas)` : ''} · ${n.p} pernocta · ${n.r} refugios${info.version ? ' · datos ' + esc(String(info.version).split(' (')[0]) : ''}${desdeCache ? ' · <b>copia sin conexión</b>' : ''}</small>`;
   $('lic').textContent = info.licencias || '';
   { const fs = (String(info.version || '').split(' · antes')[0] + ' ' + String(info.generado || '')).match(/\d{4}-\d{2}-\d{2}/g) || []; const f1 = fs.sort().pop(); const ft = f1 ? f1.split('-').reverse().map((x, i) => i < 2 ? +x : x).join('-') : '';   // la fecha más reciente de la tabla   // E-102
-    const t = (ft ? 'Actualizado el ' + ft + ' · ' : '') + novMiles(P.length) + ' puntos en la tabla de España'; if ($('actu')) $('actu').textContent = t;
+    const t = (ft ? 'Actualizado el ' + ft + ' · ' : '') + novMiles(P.length + nx.si + nx.nd) + ' puntos en la tabla de España'; if ($('actu')) $('actu').textContent = t;
     $('fuente').insertAdjacentHTML('beforeend', `<br><small>${esc(t)}</small>`); }
   const conR = P.filter(p => p.t === 'b' && p.rm != null).length, conV = P.filter(p => p.t === 'b' && p.V != null).length, conT = P.filter(p => p.t === 'b' && p.tr != null).length;
   $('notaB').textContent = `Con V/A: ${conV} de ${n.b}; con tiempos: ${conT}. Graduación, compromiso y tiempos de Descente-Canyon (CC BY-NC-SA) donde existen; en el resto, el compromiso es provisional (dificultad de Infobarrancos). Rápel máximo: ${conR} de ${n.b}, de OpenCanyon (CC BY-NC-SA).`;
@@ -412,7 +414,7 @@ function arranca(filas, info, desdeCache) {
 // si hay), base-<hash>.json (pintar, filtrar y buscar; por columnas) y dNN-<hash>.json (detalle de las fichas por tramos de 2.000
 // posiciones). Se pinta con la base y el detalle llega en segundo plano (o antes, el de la ficha que se abre). Los <hash> no cambian
 // de contenido: se leen primero de la copia guardada. Sin trozos (404) o con ?datos=, se baja datos.json entero como antes.
-const TROZOS = {ix: null, total: 0, cargados: 0, hechos: new Set(), prom: {}, porGi: null, base: null, cola: null};
+const TROZOS = {ix: null, total: 0, cargados: 0, hechos: new Set(), prom: {}, porGi: null, base: null, cola: null, corre: false};
 let FICHA_PEND = null;
 const trozoUrl = f => new URL('trozos/' + f, location.href).href;
 async function trozoLee(f, red) {   // red: primero la red (indice.json); si no, primero la copia (archivos con hash)
@@ -429,24 +431,56 @@ async function cargarTrozos() {
   if (!ix || !base) return false;
   geoArranca();
   TROZOS.ix = ix; TROZOS.total = ix.detalle.length;
-  const C = base.c, ks = Object.keys(C), filas = new Array(base.n); let gi = -1;
-  for (let i = 0; i < base.n; i++) { gi += base.gi[i]; const o = {_gi: gi}; for (const k of ks) { const v = C[k][i]; if (v != null) o[k] = v; } filas[i] = o; }
+  const filas = filasColumnas(base);
   TROZOS.base = new Map(filas.map(o => [o._gi, o]));
   const desdeCache = !navigator.onLine;
   arranca(filas, ix, desdeCache);
   TROZOS.porGi = new Map(P.map(p => [p.gi, p]));
   P.forEach(p => { p.ps0 = p.ps; p.pi0 = p.pi; });   // los parkings de la fuente (aplicaMios/edición pueden poner otros encima)
-  const sigue = () => { const t = ix.detalle.find(d => !TROZOS.hechos.has(d.f)); if (!t) return trozosFin();
-    trozoCarga(t).then(ok => { if (ok) { if (window.requestIdleCallback) requestIdleCallback(sigue, {timeout: 1500}); else setTimeout(sigue, 50); } else addEventListener('online', sigue, {once: true}); }); };   // sin red: sigue al volver
-  setTimeout(sigue, 300);   // detalle en segundo plano, uno detrás de otro, sin estorbar al primer pintado
+  setTimeout(trozosSigue, 300);   // detalle en segundo plano, uno detrás de otro, sin estorbar al primer pintado
   return true;
 }
-function trozoDe(gi) { const t = TROZOS.ix && TROZOS.ix.detalle.find(d => gi >= d.desde && gi < d.hasta); return t ? trozoCarga(t) : Promise.resolve(); }
+// v3.36: lista de detalle pendiente = el de la base y, si ya se bajaron las cuevas ocultas (xNN), también el suyo (xdNN).
+const trozosLista = () => TROZOS.ix.detalle.concat(EXTRA.hecho ? TROZOS.ix.xdetalle || [] : []);
+function trozosSigue() {
+  if (TROZOS.corre) return; TROZOS.corre = true;
+  const sigue = () => { const t = trozosLista().find(d => !TROZOS.hechos.has(d.f)); if (!t) { TROZOS.corre = false; return trozosFin(); }
+    trozoCarga(t).then(ok => { if (ok) { if (window.requestIdleCallback) requestIdleCallback(sigue, {timeout: 1500}); else setTimeout(sigue, 50); }
+      else { TROZOS.corre = false; addEventListener('online', trozosSigue, {once: true}); } }); };   // sin red: sigue al volver
+  sigue();
+}
+function trozoDe(gi, x) { const t = TROZOS.ix && (x ? TROZOS.ix.xdetalle || [] : TROZOS.ix.detalle).find(d => gi >= d.desde && gi < d.hasta); return t ? trozoCarga(t) : Promise.resolve(); }
 function trozoCarga(t) {
   if (TROZOS.prom[t.f]) return TROZOS.prom[t.f];
-  return (TROZOS.prom[t.f] = trozoLee(t.f).then(j => { if (!j) { TROZOS.prom[t.f] = null; return false; } detalleAplica(j); TROZOS.hechos.add(t.f); TROZOS.cargados = TROZOS.hechos.size; return true; }));
+  return (TROZOS.prom[t.f] = trozoLee(t.f).then(j => { if (!j) { TROZOS.prom[t.f] = null; return false; } detalleAplica(j, t.f.startsWith('xd')); TROZOS.hechos.add(t.f); TROZOS.cargados = TROZOS.hechos.size; return true; }));
 }
-function detalleAplica(j) {
+// ---------- v3.36 (2026-12-10, aprobado por Rafael 12:29): CUEVAS OCULTAS POR DEFECTO EN TROZOS APARTE (trozos/xNN-<hash>.json) ----------
+// Las cuevas «sin interés deportivo» (nd) y «sin información» (sinInfo) eran ~2/3 de la tabla y no se ven por defecto: ya no van en la base.
+// Se bajan (una vez, y quedan guardadas para usar sin conexión) solo al desmarcar «Solo interés deportivo» o marcar «Cuevas sin
+// información» (aplicar()), al buscar con esas casillas así (pintaBusca) o al abrir un enlace ?id=/?ll= a una de ellas. La cabecera
+// cuenta las que faltan con indice.json (nx). Su detalle (xdNN) se baja después, en segundo plano, o al abrir su ficha.
+const EXTRA = {hecho: false, prom: null};
+const extraHay = () => !!(TROZOS.ix && TROZOS.ix.extra && TROZOS.ix.extra.length && !EXTRA.hecho);
+const extraFalta = () => extraHay() && ($('sinInfo').checked || !$('soloDep').checked);
+function filasColumnas(base) { const C = base.c, ks = Object.keys(C), filas = new Array(base.n); let gi = -1;
+  for (let i = 0; i < base.n; i++) { gi += base.gi[i]; const o = {_gi: gi}; for (const k of ks) { const v = C[k][i]; if (v != null) o[k] = v; } filas[i] = o; }
+  return filas; }
+function extraCarga() {
+  if (!extraHay()) return Promise.resolve(EXTRA.hecho);
+  if (EXTRA.prom) return EXTRA.prom;
+  const nx = TROZOS.ix.nx || {}; estado(`Cargando ${novMiles((nx.si || 0) + (nx.nd || 0))} cuevas ocultas…`);
+  return (EXTRA.prom = (async () => {
+    const js = await Promise.all(TROZOS.ix.extra.map(t => trozoLee(t.f)));
+    if (js.some(j => !j)) { EXTRA.prom = null; estado('Sin conexión: las cuevas ocultas aún no están guardadas en este móvil.'); addEventListener('online', () => { if (extraFalta()) aplicar(); }, {once: true}); return false; }
+    const filas = [].concat(...js.map(filasColumnas)); filas.forEach(o => TROZOS.base.set(o._gi, o));
+    const nuevos = filas.map(normal).filter(p => p.la != null && p.lo != null), T = GEO.idx.T;
+    nuevos.forEach(p => { p.x = true; p.ps0 = p.ps; p.pi0 = p.pi; if (T && p.gi != null) p.g = T[p.gi]; TROZOS.porGi.set(p.gi, p); });
+    P.push(...nuevos); MK.push(...nuevos.map(marcador));   // MK[i] sigue siendo el marcador de P[i]
+    EXTRA.hecho = true; TROZOS.total = trozosLista().length;
+    aplicaMios(); indiceBusca(); estado(''); aplicar(); trozosSigue();
+    return true; })());
+}
+function detalleAplica(j, x) {
   const cs = j.cols; let siCambia = false, cuevas = false;
   for (const r of j.rows) { const p = TROZOS.porGi.get(r[0]), b = TROZOS.base.get(r[0]); if (!p || !b) continue;
     const o = Object.assign({}, b); delete o._si; delete o._nt; for (let i = 1; i < cs.length; i++) if (r[i] != null) o[cs[i]] = r[i];
@@ -455,14 +489,14 @@ function detalleAplica(j) {
     if (p.si !== q.si) { p.si = q.si; siCambia = true; }
     if (p.ps0 && q.ps) p.ps0.fu = q.ps.fu; if (p.pi0 && q.pi) p.pi0.fu = q.pi.fu;
     if (p.t === 'c') { delete p.cv; cuevas = true; } p.det = true; }
-  for (const p of TROZOS.porGi.values()) if (!p.det && j.rows.length && p.gi >= j.rows[0][0] && p.gi <= j.rows[j.rows.length - 1][0]) p.det = true;   // sin nada de detalle en el tramo
+  for (const p of TROZOS.porGi.values()) if (!p.det && !p.x === !x && j.rows.length && p.gi >= j.rows[0][0] && p.gi <= j.rows[j.rows.length - 1][0]) p.det = true;   // sin nada de detalle en el tramo
   if (siCambia || (cuevas && cvFiltro().activo)) aplicar();
   if (FICHA_PEND && FICHA_PEND.det && FICHA === FICHA_PEND) { const p = FICHA_PEND, ll = FICHA_LL; abreFicha(ficha(p), ll, p); }
 }
 async function trozosFin() {   // todo el detalle está: puntos sin fila de detalle quedan completos; se limpian copias de trozos viejos
   P.forEach(p => { p.det = true; });
   if (!navigator.onLine || !('caches' in window)) return;
-  const vale = new Set([TROZOS.ix.base, ...TROZOS.ix.detalle.map(d => d.f), 'indice.json'].map(trozoUrl));
+  const vale = new Set([TROZOS.ix.base, ...[...TROZOS.ix.detalle, ...TROZOS.ix.extra || [], ...TROZOS.ix.xdetalle || []].map(d => d.f), 'indice.json'].map(trozoUrl));   // v3.36: las ocultas ya guardadas se conservan
   try { for (const k of await caches.keys()) { const c = await caches.open(k); for (const q of await c.keys()) if (q.url.includes('/trozos/') && !vale.has(q.url.split('?')[0])) await c.delete(q); } } catch (e) {}
 }
 // ---------- E-114 (v1.79, orden de Rafael 2026-12-02 17:01): FILTRO POR PAÍS → PROVINCIA / REGIÓN → MUNICIPIO ----------
@@ -785,7 +819,7 @@ function abreFicha(html, ll, p) {   // E-056 v1.93: botón del buzón al final d
   pintaParkings(VIS);
 }
 function gcEv(r, t, u) { try { if (window.GC && window.GC.activo && window.GC.evento) window.GC.evento(r, t, u); } catch (e) {} }   // v2.19: estadísticas sin datos personales
-function fichaDe(p) { abreFicha(ficha(p), [p.la, p.lo], p); if (p && !p.det && TROZOS.ix) { FICHA_PEND = p; trozoDe(p.gi); } if (p && p.id && VQ[p.t] && p.la != null) valCand(p.id, 'P' + p.t, p.n, VQ_T[p.t], p.la, p.lo); /* v2.39; v2.53: se apunta al pulsar «Cómo llegar» */ try { window.GC && GC.ficha(p.id, p.n); } catch (e) {} gcEv('tipo/' + (BNOM[p.t] || p.t), 'Ficha de ' + (BNOM[p.t] || p.t)); }   // E-102: cuenta la ficha abierta; v2.19: y su tipo
+function fichaDe(p) { abreFicha(ficha(p), [p.la, p.lo], p); if (p && !p.det && TROZOS.ix) { FICHA_PEND = p; trozoDe(p.gi, p.x); } if (p && p.id && VQ[p.t] && p.la != null) valCand(p.id, 'P' + p.t, p.n, VQ_T[p.t], p.la, p.lo); /* v2.39; v2.53: se apunta al pulsar «Cómo llegar» */ try { window.GC && GC.ficha(p.id, p.n); } catch (e) {} gcEv('tipo/' + (BNOM[p.t] || p.t), 'Ficha de ' + (BNOM[p.t] || p.t)); }   // E-102: cuenta la ficha abierta; v2.19: y su tipo
 window.verFicha = id => { const p = P.find(x => x.id === id); if (p) fichaDe(p); };
 function cierraFicha() { pkSel.remove(); $('ficha').hidden = true; $('fichaC0').innerHTML = ''; FICHA = null; FICHA_LL = null; selMk.remove(); pintaParkings(VIS); }
 $('fichaX').onclick = cierraFicha;
@@ -800,9 +834,9 @@ function calidad(p) { const d = (p.de + ' ' + p.pn).toLowerCase(); let q = 0;
   if (/agua/.test(d)) q++; if (/vaciado/.test(d)) q++; if (/electric|luz/.test(d)) q++; if (/aseo|ducha|wc/.test(d)) q++; if (p.pg === 'g') q++; return q; }
 const VAN = c => `<svg viewBox="0 0 26 18" width="24" height="17"><path d="M2 4h13l5 4h3a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" fill="${c}" stroke="#fff" stroke-width="1.2"/><rect x="4" y="6" width="5" height="3" fill="#fff" opacity=".85"/><rect x="11" y="6" width="4" height="3" fill="#fff" opacity=".85"/><circle cx="7" cy="15" r="2.2" fill="#222" stroke="#fff"/><circle cx="19" cy="15" r="2.2" fill="#222" stroke="#fff"/></svg>`;
 const ICOVAN = {}; Object.keys(COL).forEach(k => ICOVAN[k] = L.divIcon({className: 'van', html: VAN(COL[k]), iconSize: [24, 17], iconAnchor: [12, 9]}));
-function construir() {
-  MK = P.map(p => { const m = p.t === 'p' ? L.marker([p.la, p.lo], {icon: p.pt === 'cam' ? icoAct('T', COL[QCOL[calidad(p)]]) : ICOVAN[QCOL[calidad(p)]], title: p.n}) : p.t === 'f' ? L.marker([p.la, p.lo], {icon: icoAct('f', color(p)), title: p.n}) : L.marker([p.la, p.lo], {icon: icoTipo(p), title: p.n + (p.nd ? ' (sin interés deportivo)' : ''), opacity: p.nd ? 0.5 : 1});   // v1.97: atenuada si no tiene interés deportivo
-    tq(m, () => fichaDe(p)); m._p = p; return m; });   // E-087: panel propio, no popup de Leaflet
+function construir() { MK = P.map(marcador); }
+function marcador(p) { const m = p.t === 'p' ? L.marker([p.la, p.lo], {icon: p.pt === 'cam' ? icoAct('T', COL[QCOL[calidad(p)]]) : ICOVAN[QCOL[calidad(p)]], title: p.n}) : p.t === 'f' ? L.marker([p.la, p.lo], {icon: icoAct('f', color(p)), title: p.n}) : L.marker([p.la, p.lo], {icon: icoTipo(p), title: p.n + (p.nd ? ' (sin interés deportivo)' : ''), opacity: p.nd ? 0.5 : 1});   // v1.97: atenuada si no tiene interés deportivo
+    tq(m, () => fichaDe(p)); m._p = p; return m;   // E-087: panel propio, no popup de Leaflet
 }
 
 // ---------- E-073 (v1.45): CAPAS APARTE de AGUA y de SERVICIOS para furgonetas/autocaravanas (OpenStreetMap) ----------
@@ -1537,6 +1571,7 @@ function atFicha(o, t) {   // estado de los filtros marcados en la ficha
 document.addEventListener('click', e => { if (e.target && e.target.id === 'atAnade') { e.preventDefault(); const b = $('fichaEd'); if (b) b.click(); } });
 function aplicar() {
   selGuarda();   // E-114 v1.88
+  if (extraFalta()) extraCarga();   // v3.36: piden ver las cuevas ocultas → se bajan (al llegar, extraCarga vuelve a llamar a aplicar)
   const T = vals('t'), LVs = vals('lv'), Ks = vals('k'), PT = vals('pt'), PG = vals('pg'), q = $('q').value.trim().toLowerCase();
   const vmax = num($('vmax').value), amax = num($('amax').value), ret = num($('ret').value), apx = num($('apx').value), dsc = num($('dsc').value), okR = rapOk(), CVF = cvFiltro();
   const sinComb = $('sinComb').checked, conComb = $('conComb').checked, inc = $('incSin').checked, CC = $('cc').value, PR = $('pr').value;
@@ -2052,6 +2087,7 @@ function filaBusca(r, idx) {
 }
 function pintaBusca() {
   const q = $('bq').value, box = $('bres');
+  if (q.trim() && extraFalta()) extraCarga().then(ok => { if (ok && $('bq').value) pintaBusca(); });   // v3.36: con las ocultas a la vista, el buscador las espera
   Bsel.res = busca(q); if (Bsel.act >= Bsel.res.length) Bsel.act = -1;
   $('bx').hidden = !q;
   if (!q.trim() || fold(q).length < 2) { box.hidden = true; box.innerHTML = ''; return; }
@@ -2101,7 +2137,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.35';
+const APP_V = 'v3.36';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
@@ -2582,10 +2618,11 @@ function abreDesdeEnlace() {
     const s = q2.toString(); history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + location.hash); } catch (e) {}   // al recargar, mapa normal
   if ($('app').classList.contains('m-filtros')) ponModo('normal', false);
   if (id) {
+    const abre = p => { if (!p) { estado('El enlace apunta a un punto que ya no está en el mapa.'); return; }
+      fichaDe(p); setTimeout(() => { map.invalidateSize(); map.setView([p.la, p.lo], Math.max(map.getZoom(), 14)); }, 120); };
     const p = P.find(x => x.id === id);
-    if (!p) { estado('El enlace apunta a un punto que ya no está en el mapa.'); return; }
-    fichaDe(p); setTimeout(() => { map.invalidateSize(); map.setView([p.la, p.lo], Math.max(map.getZoom(), 14)); }, 120);
-    return;
+    if (!p && extraHay()) { extraCarga().then(() => abre(P.find(x => x.id === id))); return; }   // v3.36: puede ser una cueva oculta aún sin bajar
+    abre(p); return;
   }
   const m = /^(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)$/.exec(ll.trim());
   if (!m) return;
@@ -2600,7 +2637,9 @@ function abreDesdeEnlace() {
 async function abreLL(c, k, o) {
   const cerca = (la, lo) => distKm(c[0], c[1], la, lo) < 0.015, mejor = (arr, f) => { let b = null, bd = 1e9; for (const e of arr) { const [la, lo] = f(e); const d = distKm(c[0], c[1], la, lo); if (d < bd) { bd = d; b = e; } } return bd < 0.015 ? b : null; };
   const ir = (ll, html) => { abreFicha(html, ll, null); setTimeout(() => { map.invalidateSize(); map.setView(ll, Math.max(map.getZoom(), 15)); }, 120); return true; };
-  if (!k) { const p = mejor(P.filter(p => p.la != null && cerca(p.la, p.lo)), p => [p.la, p.lo]); if (p) { fichaDe(p); setTimeout(() => { map.invalidateSize(); map.setView([p.la, p.lo], Math.max(map.getZoom(), 14)); }, 120); return true; } }
+  if (!k) { let p = mejor(P.filter(p => p.la != null && cerca(p.la, p.lo)), p => [p.la, p.lo]);
+    if (!p && extraHay() && await extraCarga()) p = mejor(P.filter(p => p.x && cerca(p.la, p.lo)), p => [p.la, p.lo]);   // v3.36
+    if (p) { fichaDe(p); setTimeout(() => { map.invalidateSize(); map.setView([p.la, p.lo], Math.max(map.getZoom(), 14)); }, 120); return true; } }
   if (k === 'x') { if (await cargaCapas()) { const x = mejor(X, x => [x.la, x.lo]); if (x) return ir([x.la, x.lo], fichaX(x)); } return false; }
   if (k[0] === 'y' && k.length > 1) { if ((await Promise.all((k === 'yz' ? ['z', 'k'] : [k.slice(1)]).map(cargaY))).some(Boolean)) { const y = mejor(Y.filter(y => y.y === k.slice(1)), y => [y.la, y.lo]); if (y) return ir([y.la, y.lo], fichaY(y)); } return false; }
   if (!EUI && !(await euIndice())) return false;

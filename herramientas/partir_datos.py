@@ -9,6 +9,11 @@ datos.json SIGUE SIENDO LA ÚNICA FUENTE: los agentes lo editan como siempre y e
                            {"n", "gi": saltos de posición, "c": {columna: [valores]}}. Se baja al arrancar.
   trozos/dNN-<hash>.json   el detalle de las fichas (descripción, enlaces, fuentes, topografías…) por tramos de
                            posición (gi): se baja en segundo plano, o antes si se abre la ficha de un punto de ese tramo.
+  trozos/xNN-<hash>.json   (v3.36) las cuevas OCULTAS POR DEFECTO —«sin interés deportivo» (nd) o «sin información» (sinInfo)—,
+                           con el mismo formato que la base, por tramos de posición: NO se bajan al arrancar, solo al desmarcar
+                           «Solo interés deportivo», marcar «Cuevas sin información», abrir un enlace a una de ellas o buscar con
+                           esas casillas así. indice.json lleva sus recuentos (nx) para la cabecera sin bajarlas.
+  trozos/xdNN-<hash>.json  el detalle de esas cuevas ocultas (solo se baja después de cargar las xNN).
 
 Cada fila lleva en la 1.ª columna su posición gi en datos.json: geo/T.json (municipio de cada fila POR POSICIÓN)
 sigue valiendo tal cual. Los nombres llevan hash del contenido: si un tramo no cambia, el móvil no lo vuelve a bajar.
@@ -21,6 +26,8 @@ import hashlib, json, os, re, sys, glob
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATOS, SALIDA, APP = os.path.join(RAIZ, 'datos.json'), os.path.join(RAIZ, 'trozos'), os.path.join(RAIZ, 'app.js')
 FILAS_TROZO = 2000
+EXTRA_TROZO = 20000    # v3.36: tramo de posiciones de cada xNN (cuevas ocultas por defecto)
+XDET_TROZO = 10000     # y de cada xdNN (su detalle)
 # Lo que la web necesita al arrancar (marcadores, iconos, filtros, buscador, contadores). desc solo en pernocta: calidad() la usa para el color.
 BASE = ['id', 't', 'nombre', 'zona', 'lat', 'lon', 'plat', 'plon', 'lv', 'V', 'A', 'C', 'K', 'ta', 'td', 'tr', 'comb', 'pt', 'pg',
         'prov', 'ccaa', 'ps_lat', 'ps_lon', 'pi_lat', 'pi_lon', 'rm', 'nd', 'restr', 'pnota']
@@ -57,7 +64,8 @@ def genera():
     det_c = [k for k in DETALLE if k in I] + nuevas
     SI = si_re()
     g = lambda r, k: r[I[k]] if k in I else None
-    base_rows, det_rows = [], {}
+    base_rows, det_rows, extra_rows, xdet_rows = [], {}, {}, {}
+    nx = {'si': 0, 'nd': 0}
     for gi, r in enumerate(rows):
         if k_oc := g(r, 'oculto'):
             continue
@@ -69,10 +77,18 @@ def genera():
         si = 1 if tt == 'c' and not topo.strip() and not SI.search(' '.join(str(g(r, k) or '') for k in ('desc', 'acceso', 'restr', 'nombre'))) else 0
         nt = sum(1 for x in topo.split(' ‖ ') if len(x.split('|')) >= 3 and re.match(r'https?:', x.split('|')[2]))   # = enl(topo).length
         fila += [r[I['desc']] if t in PERNOCTA and 'desc' in I else None, si, nt]
-        base_rows.append(fila)
+        # v3.36: oculta por defecto en la web (app.js aplicar(): p.si sin «Cuevas sin información», o p.nd con «Solo interés deportivo»)
+        oculta = tt == 'c' and (si or str(g(r, 'nd') or ''))
+        if oculta:
+            extra_rows.setdefault(gi // EXTRA_TROZO, []).append(fila)
+            if si: nx['si'] += 1
+            else: nx['nd'] += 1   # = NND de app.js (nd y no sinInfo)
+        else: base_rows.append(fila)
         dr = [gi] + [r[I[k]] for k in det_c]
         while len(dr) > 1 and dr[-1] in (None, ''): dr.pop()
-        if len(dr) > 1: det_rows.setdefault(gi // FILAS_TROZO, []).append(dr)
+        if len(dr) > 1:
+            if oculta: xdet_rows.setdefault(gi // XDET_TROZO, []).append(dr)
+            else: det_rows.setdefault(gi // FILAS_TROZO, []).append(dr)
     T = os.path.join(RAIZ, 'geo', 'T.json')
     nT = len(json.load(open(T, encoding='utf-8'))['i']) if os.path.exists(T) else None
     if nT is not None and nT != len(rows):
@@ -80,18 +96,26 @@ def genera():
     archivos = {}
     # Base POR COLUMNAS (comprime ~20 % mejor que por filas) y gi como saltos desde la fila anterior (casi todo 1).
     bcols = base_c + ['desc', '_si', '_nt']
-    gis = [f[0] for f in base_rows]
-    base_txt = js({'n': len(base_rows), 'gi': [b - a for a, b in zip([-1] + gis, gis)],
-                   'c': {k: [f[i + 1] for f in base_rows] for i, k in enumerate(bcols)}})
+    def por_columnas(filas):   # gi en saltos desde la anterior; la 1.ª, desde -1 (posición absoluta + 1)
+        gis = [f[0] for f in filas]
+        return js({'n': len(filas), 'gi': [b - a for a, b in zip([-1] + gis, gis)],
+                   'c': {k: [f[i + 1] for f in filas] for i, k in enumerate(bcols)}})
+    base_txt = por_columnas(base_rows)
     nb = f'base-{h(base_txt)}.json'; archivos[nb] = base_txt
-    detalle = []
-    for k in sorted(det_rows):
-        txt = js({'cols': ['gi'] + det_c, 'rows': det_rows[k]})
-        n = f'd{k:02d}-{h(txt)}.json'; archivos[n] = txt
-        detalle.append({'f': n, 'desde': k * FILAS_TROZO, 'hasta': (k + 1) * FILAS_TROZO})
+    def tramos(filas_por_k, prefijo, paso, hace):
+        out = []
+        for k in sorted(filas_por_k):
+            txt = hace(filas_por_k[k])
+            n = f'{prefijo}{k:02d}-{h(txt)}.json'; archivos[n] = txt
+            out.append({'f': n, 'desde': k * paso, 'hasta': (k + 1) * paso, 'n': len(filas_por_k[k])})
+        return out
+    detalle = tramos(det_rows, 'd', FILAS_TROZO, lambda rs: js({'cols': ['gi'] + det_c, 'rows': rs}))
+    extra = tramos(extra_rows, 'x', EXTRA_TROZO, por_columnas)
+    xdetalle = tramos(xdet_rows, 'xd', XDET_TROZO, lambda rs: js({'cols': ['gi'] + det_c, 'rows': rs}))
     indice = {'v': 1, 'n': len(rows), 'visibles': len(base_rows), 'fuente_sha1': hashlib.sha1(crudo).hexdigest(),
               'version': d.get('version', ''), 'generado': d.get('generado', ''), 'licencias': d.get('licencias', ''),
-              'filas_trozo': FILAS_TROZO, 'base': nb, 'detalle': detalle}
+              'filas_trozo': FILAS_TROZO, 'base': nb, 'detalle': detalle,
+              'extra': extra, 'xdetalle': xdetalle, 'nx': nx}
     archivos['indice.json'] = json.dumps(indice, ensure_ascii=False, separators=(',', ':'))
     return archivos
 
