@@ -1,6 +1,6 @@
 {
  "zona": "Comunitat Valenciana, Región de Murcia e Islas Baleares",
- "generado": "2026-12-10 13:08",
+ "generado": "2026-12-10 13:10",
  "nota": "Propuestas del agente «escalada lev» para el integrador. Datos factuales resumidos con palabras propias (nº de vías, grados, roca, orientación, altura); nada copiado: textos, croquis e imágenes solo por ENLACE. estilos con los códigos de escalada.json (d deportiva, c clásica, b bloque, t top-rope, l varios largos, x mixta, h hielo, w psicobloc), roca en castellano. Coordenadas de ref: las de la fila existente; en filas «nuevo», coordenadas publicadas abiertamente en la ficha de la FEMECV (punto de la zona/aparcamiento según la ficha). «parking» solo si la fuente lo da. Las regulaciones cambian cada año: el enlace manda.",
  "items": [
   {
@@ -737,69 +737,6 @@
   },
   {
    "ref": {
-    "fichero": "escalada.json",
-    "id": "w359220763",
-    "nombre": "zona d'escalada Son Xanquet",
-    "lat": 39.95166,
-    "lon": 3.18377
-   },
-   "campos": {
-    "nombre": "Son Xanquet",
-    "estilos": null,
-    "roca": null,
-    "orient": null,
-    "nv": null,
-    "gmin": null,
-    "gmax": null,
-    "long_max": null,
-    "acceso": null,
-    "parking": null,
-    "web": "https://www.thecrag.com/en/climbing/spain/mallorca",
-    "croquis": null,
-    "origen": null,
-    "regulacion": "Lista oficial de zonas de uso público restringido del Paratge Natural de la Serra de Tramuntana: Son Xanquet PROHIBIDA todo el año (art. 63.1 PORN). La lista vigente de la CAIB ya no la cita: comprobar antes de ir — https://res.cloudinary.com/montanaregulada/image/upload/v1619366061/Llistat_zones_escalada_prohibides_cat_cast_ang_i_alem_vdlsw0.pdf ; https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/archivopub.do?ctrl=MCRST15886ZI493179&id=493179",
-    "zona": "Pollença (Mallorca)"
-   },
-   "fuentes": [
-    "https://res.cloudinary.com/montanaregulada/image/upload/v1619366061/Llistat_zones_escalada_prohibides_cat_cast_ang_i_alem_vdlsw0.pdf",
-    "https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/archivopub.do?ctrl=MCRST15886ZI493179&id=493179",
-    "https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/"
-   ],
-   "confianza": "media"
-  },
-  {
-   "ref": {
-    "fichero": "cc-by-sa/escuelas-camptocamp.json",
-    "id": "c347711",
-    "nombre": "Sa Creueta",
-    "lat": 39.93091,
-    "lon": 3.10485
-   },
-   "campos": {
-    "nombre": "Sa Creueta (La Creueta)",
-    "estilos": null,
-    "roca": null,
-    "orient": null,
-    "nv": null,
-    "gmin": null,
-    "gmax": null,
-    "long_max": null,
-    "acceso": null,
-    "parking": null,
-    "web": null,
-    "croquis": null,
-    "origen": null,
-    "regulacion": "Lista oficial de la Serra de Tramuntana: La Creueta (zonas norte y central) PROHIBIDA todo el año (art. 63.1 PORN). La lista vigente de la CAIB no la cita: comprobar — https://res.cloudinary.com/montanaregulada/image/upload/v1619366061/Llistat_zones_escalada_prohibides_cat_cast_ang_i_alem_vdlsw0.pdf ; https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/archivopub.do?ctrl=MCRST15886ZI493179&id=493179",
-    "zona": "Pollença (Mallorca)"
-   },
-   "fuentes": [
-    "https://res.cloudinary.com/montanaregulada/image/upload/v1619366061/Llistat_zones_escalada_prohibides_cat_cast_ang_i_alem_vdlsw0.pdf",
-    "https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/archivopub.do?ctrl=MCRST15886ZI493179&id=493179"
-   ],
-   "confianza": "media"
-  },
-  {
-   "ref": {
     "fichero": "otras-fuentes-escalada.json",
     "id": "gch3-101",
     "nombre": "Creveta",
@@ -825,97 +762,6 @@
    },
    "fuentes": [
     "https://res.cloudinary.com/montanaregulada/image/upload/v1619366061/Llistat_zones_escalada_prohibides_cat_cast_ang_i_alem_vdlsw0.pdf"
-   ],
-   "confianza": "media"
-  },
-  {
-   "ref": {
-    "fichero": "cc-by-sa/escuelas-camptocamp.json",
-    "id": "c820495",
-    "nombre": "Sa Gubia",
-    "lat": 39.69515,
-    "lon": 2.67311
-   },
-   "campos": {
-    "nombre": "Sa Gubia",
-    "estilos": null,
-    "roca": null,
-    "orient": null,
-    "nv": null,
-    "gmin": null,
-    "gmax": null,
-    "long_max": null,
-    "acceso": null,
-    "parking": null,
-    "web": null,
-    "croquis": null,
-    "origen": null,
-    "regulacion": "Paratge Natural de la Serra de Tramuntana: hace falta autorización (gratuita, anual, sede electrónica CAIB) y hay zonas con limitaciones que cambian — https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/ (comprobar si el sector está dentro del Paratge)",
-    "zona": "Bunyola (Mallorca)"
-   },
-   "fuentes": [
-    "https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/"
-   ],
-   "confianza": "media"
-  },
-  {
-   "ref": {
-    "fichero": "otras-fuentes-escalada.json",
-    "id": "gch3-104",
-    "nombre": "Fraguel",
-    "lat": 39.69563,
-    "lon": 2.721348
-   },
-   "campos": {
-    "nombre": "Fraguel",
-    "estilos": null,
-    "roca": null,
-    "orient": null,
-    "nv": null,
-    "gmin": null,
-    "gmax": null,
-    "long_max": null,
-    "acceso": null,
-    "parking": null,
-    "web": null,
-    "croquis": null,
-    "origen": null,
-    "regulacion": "Paratge Natural de la Serra de Tramuntana: hace falta autorización (gratuita, anual, sede electrónica CAIB) y hay zonas con limitaciones que cambian — https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/",
-    "zona": "Bunyola (Mallorca)"
-   },
-   "fuentes": [
-    "https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/"
-   ],
-   "confianza": "media"
-  },
-  {
-   "ref": {
-    "fichero": "escalada.json",
-    "id": "n1304330366",
-    "nombre": "Valldemossa",
-    "lat": 39.71771,
-    "lon": 2.59907
-   },
-   "campos": {
-    "nombre": "Valldemossa",
-    "estilos": null,
-    "roca": null,
-    "orient": null,
-    "nv": null,
-    "gmin": null,
-    "gmax": null,
-    "long_max": null,
-    "acceso": null,
-    "parking": null,
-    "web": null,
-    "croquis": null,
-    "origen": null,
-    "regulacion": "Paratge Natural de la Serra de Tramuntana: hace falta autorización (gratuita, anual, sede electrónica CAIB) y hay zonas con limitaciones que cambian — https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/",
-    "zona": "Valldemossa (Mallorca)",
-    "nota": "El enlace web actual (rockfax, «databases moved») no sirve al escalador"
-   },
-   "fuentes": [
-    "https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/"
    ],
    "confianza": "media"
   },
@@ -2122,6 +1968,1201 @@
     "https://www.femecv.com/sites/default/files/2025-06/REGULACIO%CC%81N%20BARRANCO%20DE%20CARCALI%CC%81N.pdf"
    ],
    "confianza": "baja"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n5318197300",
+    "nombre": "S'estret - Sector Mejicano",
+    "lat": 39.69269,
+    "lon": 2.63118
+   },
+   "campos": {
+    "nombre": "S'Estret (Valldemossa) — Son Matge / Mejicano",
+    "estilos": "db",
+    "roca": "caliza",
+    "orient": "umbría",
+    "nv": 285,
+    "gmin": "4a",
+    "gmax": "9a",
+    "long_max": 32,
+    "acceso": "Menos de 5 min",
+    "parking": [
+     39.693131,
+     2.634242
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/mallorca/sestret",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/mallorca/sestret",
+    "origen": null,
+    "regulacion": "Paratge Natural de la Serra de Tramuntana: autorización obligatoria (gratuita, anual, solo por sede electrónica de la CAIB desde 2020) — https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/ ; aviso activo en theCrag en el sector Cincuentón",
+    "zona": "Valldemossa (Mallorca)",
+    "oculta": 0,
+    "nota": "Hoy todos los sectores ocultos. theCrag S'Estret: 285 vías (casi todas deportivas) y ~46 bloques; sectores Cincuentón, Mejicano 29, Xurrasco 24, Outlet 21, Conguito 19, Cuarentón 17, Raska y Gana 16, All Right 14…"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/mallorca/sestret",
+    "https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n13583034693",
+    "nombre": "S'estret - All right",
+    "lat": 39.69181,
+    "lon": 2.63021
+   },
+   "campos": {
+    "nombre": "S'Estret — All Right",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": 14,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": [
+     39.693131,
+     2.634242
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/mallorca/sestret",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/mallorca/sestret",
+    "origen": null,
+    "regulacion": "Paratge Natural de la Serra de Tramuntana: autorización obligatoria (gratuita, anual, solo por sede electrónica de la CAIB desde 2020) — https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/",
+    "zona": "Valldemossa (Mallorca)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/mallorca/sestret"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n11499745493",
+    "nombre": "S'Estret - Sector Pasión",
+    "lat": 39.69094,
+    "lon": 2.63696
+   },
+   "campos": {
+    "nombre": "S'Estret — Pasión",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": 8,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": [
+     39.693131,
+     2.634242
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/mallorca/sestret",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/mallorca/sestret",
+    "origen": null,
+    "regulacion": "Paratge Natural de la Serra de Tramuntana: autorización obligatoria (gratuita, anual, solo por sede electrónica de la CAIB desde 2020) — https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/",
+    "zona": "Valldemossa (Mallorca)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/mallorca/sestret"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n5318241498",
+    "nombre": "S'estret - Sector Xurasco",
+    "lat": 39.69155,
+    "lon": 2.62974
+   },
+   "campos": {
+    "nombre": "S'Estret — Xurrasco",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": 24,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": [
+     39.693131,
+     2.634242
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/mallorca/sestret",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/mallorca/sestret",
+    "origen": null,
+    "regulacion": "Paratge Natural de la Serra de Tramuntana: autorización obligatoria (gratuita, anual, solo por sede electrónica de la CAIB desde 2020) — https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/",
+    "zona": "Valldemossa (Mallorca)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/mallorca/sestret"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n11499745492",
+    "nombre": "S'Estret - Sector Pipe",
+    "lat": 39.69117,
+    "lon": 2.63625
+   },
+   "campos": {
+    "nombre": "S'Estret — Pipe",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": 5,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": [
+     39.693131,
+     2.634242
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/mallorca/sestret",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/mallorca/sestret",
+    "origen": null,
+    "regulacion": "Paratge Natural de la Serra de Tramuntana: autorización obligatoria (gratuita, anual, solo por sede electrónica de la CAIB desde 2020) — https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/",
+    "zona": "Valldemossa (Mallorca)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/mallorca/sestret"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n1304332908",
+    "nombre": "S'Estret - Sector Cuarentón",
+    "lat": 39.69194,
+    "lon": 2.63639
+   },
+   "campos": {
+    "nombre": "S'Estret — Cuarentón",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": 17,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": [
+     39.693131,
+     2.634242
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/mallorca/sestret",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/mallorca/sestret",
+    "origen": null,
+    "regulacion": "Paratge Natural de la Serra de Tramuntana: autorización obligatoria (gratuita, anual, solo por sede electrónica de la CAIB desde 2020) — https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/",
+    "zona": "Valldemossa (Mallorca)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/mallorca/sestret"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n5318197043",
+    "nombre": "S'estret - Sector Cabra Zombi",
+    "lat": 39.693,
+    "lon": 2.63359
+   },
+   "campos": {
+    "nombre": "S'Estret — Cabra Zombie",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": 7,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": [
+     39.693131,
+     2.634242
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/mallorca/sestret",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/mallorca/sestret",
+    "origen": null,
+    "regulacion": "Paratge Natural de la Serra de Tramuntana: autorización obligatoria (gratuita, anual, solo por sede electrónica de la CAIB desde 2020) — https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/",
+    "zona": "Valldemossa (Mallorca)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/mallorca/sestret"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n13583034694",
+    "nombre": "S'estret - Raska Gana",
+    "lat": 39.69154,
+    "lon": 2.63079
+   },
+   "campos": {
+    "nombre": "S'Estret — Raska y Gana",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": 16,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": [
+     39.693131,
+     2.634242
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/mallorca/sestret",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/mallorca/sestret",
+    "origen": null,
+    "regulacion": "Paratge Natural de la Serra de Tramuntana: autorización obligatoria (gratuita, anual, solo por sede electrónica de la CAIB desde 2020) — https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/",
+    "zona": "Valldemossa (Mallorca)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/mallorca/sestret"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n1304332913",
+    "nombre": "S'Estret - Sector Mario",
+    "lat": 39.69159,
+    "lon": 2.63617
+   },
+   "campos": {
+    "nombre": "S'Estret — Mario",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": 6,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": [
+     39.693131,
+     2.634242
+    ],
+    "web": "https://www.thecrag.com/es/escalar/spain/mallorca/sestret",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/mallorca/sestret",
+    "origen": null,
+    "regulacion": "Paratge Natural de la Serra de Tramuntana: autorización obligatoria (gratuita, anual, solo por sede electrónica de la CAIB desde 2020) — https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/",
+    "zona": "Valldemossa (Mallorca)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/mallorca/sestret"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-33",
+    "nombre": "Sétret",
+    "lat": 39.712469,
+    "lon": 2.618866
+   },
+   "campos": {
+    "nombre": "S'Estret (bloque)",
+    "estilos": "b",
+    "roca": null,
+    "orient": null,
+    "nv": 46,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/mallorca/sestret",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/mallorca/sestret",
+    "origen": null,
+    "regulacion": "Paratge Natural de la Serra de Tramuntana: autorización obligatoria (gratuita, anual, solo por sede electrónica de la CAIB desde 2020) — https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/",
+    "zona": "Valldemossa (Mallorca)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/mallorca/sestret"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n11499702122",
+    "nombre": "Zona d'escalada - Paret de sa Porta",
+    "lat": 39.73331,
+    "lon": 2.79206
+   },
+   "campos": {
+    "nombre": "Castell d'Alaró — Paret de sa Porta",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/mallorca/area/1641145572",
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Castell d'Alaró: prohibido de febrero a julio por nidificación (halcón peregrino, águila calzada, vencejo real) SALVO Castell Alaró Nord y Paret de sa Porta (este sector queda abierto); autorización del Paratge — https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/archivopub.do?ctrl=MCRST15886ZI493179&id=493179",
+    "zona": "Alaró (Mallorca)"
+   },
+   "fuentes": [
+    "https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/archivopub.do?ctrl=MCRST15886ZI493179&id=493179",
+    "https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n5309918133",
+    "nombre": "Zona d'escalada - Sector Chorreras",
+    "lat": 39.72884,
+    "lon": 2.79512
+   },
+   "campos": {
+    "nombre": "Castell d'Alaró — sector Chorreras",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/mallorca/area/1641145572",
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Castell d'Alaró: escalada PROHIBIDA de febrero a julio por nidificación (todos los sectores salvo Castell Alaró Nord y Paret de sa Porta) — https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/archivopub.do?ctrl=MCRST15886ZI493179&id=493179",
+    "zona": "Alaró (Mallorca)"
+   },
+   "fuentes": [
+    "https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/archivopub.do?ctrl=MCRST15886ZI493179&id=493179"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n11499702121",
+    "nombre": "Zona d'escalada - Sector del Medio",
+    "lat": 39.7298,
+    "lon": 2.7946
+   },
+   "campos": {
+    "nombre": "Castell d'Alaró — sector del Medio",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/mallorca/area/1641145572",
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Castell d'Alaró: escalada PROHIBIDA de febrero a julio por nidificación (todos los sectores salvo Castell Alaró Nord y Paret de sa Porta) — https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/archivopub.do?ctrl=MCRST15886ZI493179&id=493179",
+    "zona": "Alaró (Mallorca)"
+   },
+   "fuentes": [
+    "https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/archivopub.do?ctrl=MCRST15886ZI493179&id=493179"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n3900551456",
+    "nombre": "Sector Calvià",
+    "lat": 39.57435,
+    "lon": 2.53204
+   },
+   "campos": {
+    "nombre": "Calvià",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": 19,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/mallorca/calvia",
+    "croquis": null,
+    "origen": null,
+    "regulacion": "Marcada como CERRADA en theCrag (no se pudo leer el motivo) — https://www.thecrag.com/es/escalar/spain/mallorca/area/1641145572",
+    "zona": "Calvià (Mallorca)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/mallorca/area/1641145572"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c820495",
+    "nombre": "Sa Gubia",
+    "lat": 39.69515,
+    "lon": 2.67311
+   },
+   "campos": {
+    "nombre": "Sa Gubia",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": 142,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/mallorca/sa-gubia",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/mallorca/sa-gubia",
+    "origen": null,
+    "regulacion": "Paratge Natural de la Serra de Tramuntana: autorización obligatoria (gratuita, anual, solo por sede electrónica de la CAIB desde 2020) — https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/",
+    "zona": "Bunyola (Mallorca)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/mallorca/area/1641145572",
+    "https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-104",
+    "nombre": "Fraguel",
+    "lat": 39.69563,
+    "lon": 2.721348
+   },
+   "campos": {
+    "nombre": "Fraguel (Fraguels)",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": 62,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/mallorca/fraguels",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/mallorca/fraguels",
+    "origen": null,
+    "regulacion": "Paratge Natural de la Serra de Tramuntana: autorización obligatoria (gratuita, anual, solo por sede electrónica de la CAIB desde 2020) — https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/",
+    "zona": "Bunyola (Mallorca)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/mallorca/area/1641145572",
+    "https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n1304330366",
+    "nombre": "Valldemossa",
+    "lat": 39.71771,
+    "lon": 2.59907
+   },
+   "campos": {
+    "nombre": "Valldemossa",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": 59,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/mallorca/valldemossa",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/mallorca/valldemossa",
+    "origen": null,
+    "regulacion": "Paratge Natural de la Serra de Tramuntana: autorización obligatoria (gratuita, anual, solo por sede electrónica de la CAIB desde 2020) — https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/",
+    "zona": "Valldemossa (Mallorca)",
+    "nota": "Sustituir el enlace actual (rockfax «databases moved»)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/mallorca/area/1641145572",
+    "https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n2426020343",
+    "nombre": "Port de Sóller",
+    "lat": 39.80293,
+    "lon": 2.69526
+   },
+   "campos": {
+    "nombre": "Port de Sóller",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": 71,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/mallorca/port-de-soller",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/mallorca/port-de-soller",
+    "origen": null,
+    "regulacion": "Paratge Natural de la Serra de Tramuntana: autorización obligatoria (gratuita, anual, solo por sede electrónica de la CAIB desde 2020) — https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/",
+    "zona": "Sóller (Mallorca)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/mallorca/area/1641145572",
+    "https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c820716",
+    "nombre": "Puig de Garrafa",
+    "lat": 39.56216,
+    "lon": 2.42455
+   },
+   "campos": {
+    "nombre": "Puig de Garrafa",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": 126,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/mallorca/puig-de-garrafa",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/mallorca/puig-de-garrafa",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Andratx (Mallorca)",
+    "nota": "theCrag 126 vías (Camptocamp 98, 2–8a+)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/mallorca/area/1641145572"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n2619183086",
+    "nombre": "Santa Ponça",
+    "lat": 39.50791,
+    "lon": 2.48259
+   },
+   "campos": {
+    "nombre": "Santa Ponça",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": 22,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/mallorca/santa-ponca",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/mallorca/santa-ponca",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Calvià (Mallorca)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/mallorca/area/1641145572"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n13515693403",
+    "nombre": "Can Ortigues",
+    "lat": 39.62463,
+    "lon": 2.42484
+   },
+   "campos": {
+    "nombre": "Can Ortigues",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": 20,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/mallorca/can-ortigues",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/mallorca/can-ortigues",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Andratx / Calvià (Mallorca)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/mallorca/area/1641145572"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n5321793230",
+    "nombre": "Sa Cova - Sector Es Verger",
+    "lat": 39.64825,
+    "lon": 2.56032
+   },
+   "campos": {
+    "nombre": "Es Verger (Sa Cova)",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": 47,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/mallorca/area/123205350",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/mallorca/area/123205350",
+    "origen": null,
+    "regulacion": "Paratge Natural de la Serra de Tramuntana: autorización obligatoria (gratuita, anual, solo por sede electrónica de la CAIB desde 2020) — https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/",
+    "zona": "Esporles (Mallorca)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/mallorca/area/1641145572"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-100",
+    "nombre": "Boquer",
+    "lat": 39.916846,
+    "lon": 3.075056
+   },
+   "campos": {
+    "nombre": "Vall de Bóquer",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": 32,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/mallorca/boquer-valley",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/mallorca/boquer-valley",
+    "origen": null,
+    "regulacion": "Paratge Natural de la Serra de Tramuntana: autorización obligatoria (gratuita, anual, solo por sede electrónica de la CAIB desde 2020) — https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/",
+    "zona": "Pollença (Mallorca)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/mallorca/area/1641145572",
+    "https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch3-105",
+    "nombre": "Torella",
+    "lat": 39.793633,
+    "lon": 2.733707
+   },
+   "campos": {
+    "nombre": "C'an Nyic / Torella",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": 11,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/mallorca/can-nyic",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/mallorca/can-nyic",
+    "origen": null,
+    "regulacion": "Paratge Natural de la Serra de Tramuntana: autorización obligatoria (gratuita, anual, solo por sede electrónica de la CAIB desde 2020) — https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/",
+    "zona": "Escorca / Fornalutx (Mallorca)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/mallorca/area/1641145572",
+    "https://www.caib.es/sites/espaisnaturalsprotegits/es/8_at_escalada_pn_tramuntana/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "cc-by-sa/escuelas-camptocamp.json",
+    "id": "c347711",
+    "nombre": "Sa Creueta",
+    "lat": 39.93091,
+    "lon": 3.10485
+   },
+   "campos": {
+    "nombre": "Sa Creueta (La Creveta)",
+    "estilos": "d",
+    "roca": null,
+    "orient": null,
+    "nv": 44,
+    "gmin": "4b+",
+    "gmax": "7a+",
+    "long_max": 37,
+    "acceso": "20–30 min desde el aparcamiento del mirador des Colomer; bajada final delicada (theCrag recomienda rapelar)",
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/mallorca/creveta",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/mallorca/creveta",
+    "origen": null,
+    "regulacion": "Sectores Norte y Central PROHIBIDOS todo el año (zona de exclusión, art. 63.1 PORN; aviso en theCrag y lista oficial anterior); el resto con autorización del Paratge — https://www.thecrag.com/es/escalar/spain/mallorca/creveta",
+    "zona": "Pollença (Mallorca)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/mallorca/creveta",
+    "https://res.cloudinary.com/montanaregulada/image/upload/v1619366061/Llistat_zones_escalada_prohibides_cat_cast_ang_i_alem_vdlsw0.pdf"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w359220763",
+    "nombre": "zona d'escalada Son Xanquet",
+    "lat": 39.95166,
+    "lon": 3.18377
+   },
+   "campos": {
+    "nombre": "Son Xanquet (Ca'n Txanquet)",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": 25,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/mallorca/son-xante",
+    "croquis": null,
+    "origen": null,
+    "regulacion": "PROHIBIDA todo el año: zona de exclusión del Paratge Natural de la Serra de Tramuntana (lista oficial; theCrag «Closed») — https://www.thecrag.com/es/escalar/spain/mallorca/son-xante",
+    "zona": "Pollença (Mallorca)",
+    "oculta": 1,
+    "motivo": "Escalada prohibida todo el año (art. 63.1 PORN Serra de Tramuntana; theCrag la marca cerrada)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/mallorca/son-xante",
+    "https://res.cloudinary.com/montanaregulada/image/upload/v1619366061/Llistat_zones_escalada_prohibides_cat_cast_ang_i_alem_vdlsw0.pdf"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w544912761",
+    "nombre": "Peña Rubia",
+    "lat": 38.60414,
+    "lon": -0.79885
+   },
+   "campos": {
+    "nombre": "Peña Rubia (Villena)",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": 54,
+    "gmin": "2a",
+    "gmax": "8a",
+    "long_max": null,
+    "acceso": "Salida de la A-31 hacia la CV-184; primera a la derecha tras el arco grande y pista arriba hasta el aparcamiento; senda de arena hasta la pared (theCrag)",
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/pena-rubia",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/pena-rubia",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Villena (Alicante)",
+    "nota": "La fila OSM tenía 8a+ como mín=máx y 70 vías: theCrag da 54 vías de 2a a 8a"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/pena-rubia"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w801284043",
+    "nombre": "Mas de la Penya",
+    "lat": 38.74184,
+    "lon": -0.46618
+   },
+   "campos": {
+    "nombre": "Mas de la Penya (Cocentaina)",
+    "estilos": "d",
+    "roca": "caliza",
+    "orient": null,
+    "nv": 88,
+    "gmin": null,
+    "gmax": null,
+    "long_max": 31,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/7819328823",
+    "croquis": "https://web.escalaralcoiaicomtat.org/",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Cocentaina (Alicante)",
+    "nota": "Sector de la zona Cocentaina de theCrag (196 vías, 4a–7c+: Mas de la Penya 88, Balconet 50, bloque Edificio 58). La fila OSM decía 70 vías y 7c+ como mín=máx; duplicado con r18940628"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/7819328823"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w1370488522",
+    "nombre": "Balconet",
+    "lat": 38.74643,
+    "lon": -0.45889
+   },
+   "campos": {
+    "nombre": "Balconet (Cocentaina)",
+    "estilos": "d",
+    "roca": null,
+    "orient": null,
+    "nv": 50,
+    "gmin": null,
+    "gmax": null,
+    "long_max": 30,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/7819328823",
+    "croquis": "https://web.escalaralcoiaicomtat.org/",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Cocentaina (Alicante)",
+    "oculta": 0
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/costa-blanca/area/7819328823"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w800555319",
+    "nombre": "La Víbora",
+    "lat": 38.14898,
+    "lon": -1.39703
+   },
+   "campos": {
+    "nombre": "Ricote — La Víbora",
+    "estilos": "d",
+    "roca": null,
+    "orient": null,
+    "nv": 42,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": "5–10 min (theCrag)",
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/area/8104952058",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/area/8104952058",
+    "origen": null,
+    "regulacion": "En la misma zona, Piedralisa cerrada del 1-ene al 30-jun por nidificación (theCrag; puede cambiar). Acampada solo en el área municipal El Invernadero pidiéndolo al Ayuntamiento de Ricote — https://www.thecrag.com/es/escalar/spain/area/8104952058",
+    "zona": "Ricote (Murcia)",
+    "nota": "Zona Ricote de theCrag: 122 vías deportivas de 4b a 8c (Piedralisa 59, La Víbora 42, El Peñón 21)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/area/8104952058"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w534348253",
+    "nombre": "L'Aventador",
+    "lat": 38.96487,
+    "lon": -0.48889
+   },
+   "campos": {
+    "nombre": "L'Aventador",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/aventador",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/aventador",
+    "origen": null,
+    "regulacion": null,
+    "zona": "La Costera (Valencia)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/aventador",
+    "https://www.mountainproject.com/area/122545654/aventador"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "otras-fuentes-escalada.json",
+    "id": "gch2-113",
+    "nombre": "Cavalleria",
+    "lat": 40.057578,
+    "lon": 4.073181
+   },
+   "campos": {
+    "nombre": "Cavalleria",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": 67,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/en/climbing/spain/menorca/caballeria",
+    "croquis": "https://www.thecrag.com/en/climbing/spain/menorca/caballeria",
+    "origen": null,
+    "regulacion": "Accesos que pueden cruzar fincas privadas: cuidado y respeto (theCrag Menorca); el plan Natura 2000 prevé limitar el tráfico en Cap de Cavalleria",
+    "zona": "Es Mercadal (Menorca)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/en/climbing/spain/menorca",
+    "https://www.menorca.info/menorca/local/2026/06/10/2646993/plan-natura-2000-preve-limitar-trafico-afluencia-personas-cap-cavalleria.html"
+   ],
+   "confianza": "media"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w551169488",
+    "nombre": "El Marín, Sector Placas pinchosas",
+    "lat": 38.49415,
+    "lon": -0.83052
+   },
+   "campos": {
+    "nombre": "Peñas de Marín — Placas pinchosas",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/marin",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/marin",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Elda (Alicante)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/marin",
+    "https://www.femecv.com/escalada/penas-de-marin"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "n8065996742",
+    "nombre": "El Marín, Sector Intermedio",
+    "lat": 38.49543,
+    "lon": -0.82818
+   },
+   "campos": {
+    "nombre": "Peñas de Marín — Intermedio",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/marin",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/marin",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Elda (Alicante)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/marin",
+    "https://www.femecv.com/escalada/penas-de-marin"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w551169485",
+    "nombre": "El Marín, Sector Juegos de verano",
+    "lat": 38.49465,
+    "lon": -0.83012
+   },
+   "campos": {
+    "nombre": "Peñas de Marín — Juegos de verano",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/marin",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/marin",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Elda (Alicante)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/marin",
+    "https://www.femecv.com/escalada/penas-de-marin"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w551169486",
+    "nombre": "El Marín - Sector Espolón",
+    "lat": 38.49443,
+    "lon": -0.83064
+   },
+   "campos": {
+    "nombre": "Peñas de Marín — Espolón",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/marin",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/marin",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Elda (Alicante)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/marin",
+    "https://www.femecv.com/escalada/penas-de-marin"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w865370744",
+    "nombre": "El Marín, Sector Senda",
+    "lat": 38.49669,
+    "lon": -0.82608
+   },
+   "campos": {
+    "nombre": "Peñas de Marín — Senda",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/marin",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/marin",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Elda (Alicante)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/marin",
+    "https://www.femecv.com/escalada/penas-de-marin"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "ref": {
+    "fichero": "escalada.json",
+    "id": "w551335518",
+    "nombre": "El Marín, Sector Clásico",
+    "lat": 38.49601,
+    "lon": -0.82717
+   },
+   "campos": {
+    "nombre": "Peñas de Marín — Clásico",
+    "estilos": null,
+    "roca": null,
+    "orient": null,
+    "nv": null,
+    "gmin": null,
+    "gmax": null,
+    "long_max": null,
+    "acceso": null,
+    "parking": null,
+    "web": "https://www.thecrag.com/es/escalar/spain/marin",
+    "croquis": "https://www.thecrag.com/es/escalar/spain/marin",
+    "origen": null,
+    "regulacion": null,
+    "zona": "Elda (Alicante)"
+   },
+   "fuentes": [
+    "https://www.thecrag.com/es/escalar/spain/marin",
+    "https://www.femecv.com/escalada/penas-de-marin"
+   ],
+   "confianza": "alta"
   }
  ],
  "faltan": [
@@ -2379,6 +3420,91 @@
    "nombre": "Ricote (122 vías; comprobar si «La Víbora» w800555319 es un sector)",
    "municipio": "Ricote (Murcia)",
    "enlace": "https://www.thecrag.com/es/escalar/spain/area/8104952058"
+  },
+  {
+   "nombre": "Gorg Blau (60 vías deportivas 4a–8c) — escalada prohibida en teoría según theCrag; chapas oxidadas que no se reponen",
+   "municipio": "Escorca (Mallorca)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/mallorca/gorg-blau"
+  },
+  {
+   "nombre": "La Vall Verda — CERRADA (theCrag)",
+   "municipio": "Mallorca (Serra de Tramuntana SO)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/mallorca/area/123205134"
+  },
+  {
+   "nombre": "Galilea — CERRADA (theCrag)",
+   "municipio": "Puigpunyent (Mallorca)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/mallorca/area/123205206"
+  },
+  {
+   "nombre": "Es Capdellà (73 vías)",
+   "municipio": "Calvià (Mallorca)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/mallorca/area/2107815135"
+  },
+  {
+   "nombre": "Mont Port / Puig de Migdia (62 vías)",
+   "municipio": "Andratx (Mallorca)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/mallorca/area/2107807371"
+  },
+  {
+   "nombre": "Penyal de Ca'n Fil (55 vías)",
+   "municipio": "Bunyola (Mallorca)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/mallorca/area/3032034069"
+  },
+  {
+   "nombre": "Ca'n Torrat (46 vías)",
+   "municipio": "Bunyola (Mallorca)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/mallorca/can-torrat"
+  },
+  {
+   "nombre": "Cala Llamp (35 vías)",
+   "municipio": "Andratx (Mallorca)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/mallorca/area/1001793954"
+  },
+  {
+   "nombre": "Penyal d'es Grau (33 vías)",
+   "municipio": "Valldemossa (Mallorca)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/mallorca/area/815980881"
+  },
+  {
+   "nombre": "Cala Tuent y Sa Calobra (28 vías)",
+   "municipio": "Escorca (Mallorca)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/mallorca/cala-tuent-sa-calobra"
+  },
+  {
+   "nombre": "El Fumat (26 vías)",
+   "municipio": "Pollença (Mallorca)",
+   "enlace": "https://www.thecrag.com/es/escalar/spain/mallorca/el-fumat"
+  },
+  {
+   "nombre": "Pared de Buda (157 vías; aviso activo en theCrag)",
+   "municipio": "Ibiza",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/ibiza/buda"
+  },
+  {
+   "nombre": "Penyal de l'Àguila (107 vías)",
+   "municipio": "Ibiza",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/ibiza/area/1680395598"
+  },
+  {
+   "nombre": "Egagropilas (75 vías)",
+   "municipio": "Ibiza",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/ibiza/egagropilas-tree"
+  },
+  {
+   "nombre": "Punta Xarraca (68 bloques)",
+   "municipio": "Sant Joan de Labritja (Ibiza)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/ibiza/area/4469379342"
+  },
+  {
+   "nombre": "Punta Aubarca (54 vías)",
+   "municipio": "Sant Joan de Labritja (Ibiza)",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/ibiza/punta-aubarca"
+  },
+  {
+   "nombre": "Es Sòtil (51 vías)",
+   "municipio": "Menorca",
+   "enlace": "https://www.thecrag.com/en/climbing/spain/menorca/es-sotil"
   }
  ]
 }
