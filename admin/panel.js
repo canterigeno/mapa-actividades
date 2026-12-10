@@ -159,7 +159,23 @@ const sumaDias = h => (h.stats || []).reduce((a, s) => a + (s.daily || 0), 0);
 // limit=100), y cuando los eventos (fichas, filtros, zonas…) llenaban ese top 100 las rutas de páginas se quedaban fuera y el número BAJABA.
 // Ahora salen del TOTAL de GoatCounter (stats/total, ya permitido por el servidor con desde/hasta): visitas a páginas = total − total_events.
 // Cada cifra lleva su periodo. Fechas en UTC, como el servidor y GoatCounter.
-const INICIO_WEB = '2026-11-01';   // antes de empezar a contar (GoatCounter desde 2026-11-29): «desde el inicio»
+// v3.30b (Rafael 08:26: «Visitas totales (desde el inicio)» salía «?»): GoatCounter empezó a contar el 2026-11-29 (comprobado con el
+// contador público: con start=2026-11-29 o antes da lo mismo; con 2026-11-30 baja). Pedir el total con «desde» 2026-11-01 fallaba en el
+// servidor desplegado (no lo he podido ver sin el token; lo más probable es que la API de GoatCounter rechace un inicio anterior a la
+// creación del sitio o un rango demasiado largo). Ahora: desde 2026-11-29 y por tramos de 30 días sumados; si aun así falla, la suma de
+// los contadores PÚBLICOS de las páginas («/» y «/mapa-actividades/», sin eventos) marcada con «≈» (caché de GoatCounter de hasta 4 h).
+const INICIO_WEB = '2026-11-29';
+const GC_PUB = 'https://mapa-actividades.goatcounter.com/counter/';
+async function paginasInicio() {
+  const tramos = []; for (let a = new Date(INICIO_WEB + 'T00:00:00Z'); a.getTime() <= Date.now(); a = new Date(a.getTime() + 30 * 864e5)) {
+    const b = new Date(Math.min(a.getTime() + 29 * 864e5, Date.now())); tramos.push([a.toISOString().slice(0, 10), b.toISOString().slice(0, 10)]); }
+  try { const v = await Promise.all(tramos.map(async ([d, h]) => { const x = await st('total', {desde: d, hasta: h}); if (!x || typeof x.total !== 'number') throw new Error('sin total'); return Math.max(0, x.total - (x.total_events || 0)); }));
+    return v.reduce((a, b) => a + b, 0); } catch (e) { if (e.sinToken) throw e; }
+  try { const n = await Promise.all(['%2F', '%2Fmapa-actividades%2F'].map(async p => { const r = await fetch(GC_PUB + p + '.json', {cache: 'no-store'}); if (r.status === 404) return 0; if (!r.ok) throw new Error(r.status);
+      return parseInt(String((await r.json()).count || '0').replace(/\D/g, ''), 10) || 0; }));
+    const t = n[0] + n[1]; if (t > 0) return '≈ ' + String(t).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); } catch (e) {}
+  return null;
+}
 const diaUTC = n => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
 async function paginas(desde) {   // visitas a páginas (sin eventos) desde esa fecha (UTC) hasta hoy; null si no se puede
   const d = await st('total', desde ? {desde} : null);
@@ -184,14 +200,14 @@ async function resumen() {
     tarea('pts', async () => { const n = await (await fetch('../novedades.json', {cache: 'no-store'})).json(); return n.total || 0; })];
   // estadísticas (más lentas): cada cifra por separado; si el total no llega, la suma de la lista marcada con «*»
   let sinTot = false, sinStats = false;
-  const tot = ([id, d]) => tarea(id, async () => { try { const v = await paginas(d); if (v != null) return v; } catch (e) { if (e.sinToken) { sinStats = true; avisaStats('res', e); return '—'; } }
+  const tot = ([id, d]) => tarea(id, async () => { try { const v = id === 'ini' ? await paginasInicio() : await paginas(d); if (v != null) return v; } catch (e) { if (e.sinToken) { sinStats = true; avisaStats('res', e); return '—'; } }
     sinTot = true; const hs = await hitsPag(), porDia = {};
     for (const h of hs) for (const s of h.stats || []) porDia[s.day] = (porDia[s.day] || 0) + (s.daily || 0);
     const dias = Object.keys(porDia).sort(); if (id === 'ini') return '?'; if (id === 'hoy') return (porDia[hoy] || 0) + ' *';
     return dias.slice(id === 'd7' ? -7 : -30).reduce((a, x) => a + porDia[x], 0) + ' *'; });
   T.push(...[['hoy', hoy], ['d7', diaUTC(6)], ['d30', null], ['ini', INICIO_WEB]].map(tot));
   T.push(tarea('sem', async () => {   // v3.30: semana anterior (días −13 a −7) y cambio frente a los últimos 7 días
-    const d = await st('total', {desde: diaUTC(13), hasta: diaUTC(7)}); if (!d || typeof d.total !== 'number') return '?';
+    const d = await st('total', {desde: diaUTC(13) < INICIO_WEB ? INICIO_WEB : diaUTC(13), hasta: diaUTC(7)});   // v3.30b: nunca antes del inicio de GoatCounter if (!d || typeof d.total !== 'number') return '?';
     const ant = Math.max(0, d.total - (d.total_events || 0)); let ya = null; try { ya = await paginas(diaUTC(6)); } catch (e) {}
     return ant.toLocaleString('es-ES') + (ya != null && ant ? ' (' + (ya >= ant ? '+' : '') + Math.round((ya - ant) / ant * 100) + ' % ahora)' : ''); }));
   T.push(hitsPag().then(hs => { const porDia = {};
