@@ -2014,7 +2014,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.30';
+const APP_V = 'v3.31';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
@@ -2812,20 +2812,20 @@ fetch('validaciones.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null
 //  · peso de cada móvil según su historial ACTUAL (el primer voto gana peso cuando luego vota en más sitios): 1 de base; +0,1 por sitio
 //    distinto (hasta +2); +1 si sus sitios están a más de 50 km entre sí (+0,5 si a más de 10 km); con 5 o más sitios todos en menos
 //    de 5 km (solo su zona) pesa la mitad; +0,5 a los votos con foto. Un voto nuevo cuenta siempre.
-function notasCalcula(filas) {
-  const ult = {}, hist = {};
-  for (const f of filas || []) { const d = f.d; if (!d || !Array.isArray(f.items)) continue;
-    for (const it of f.items) { const id = String(it && it.id || ''); if (!id) continue; const h = hist[d] || (hist[d] = {});
+function notasCalcula(filas) {   // v3.31 seguridad: tablas sin prototipo e ids peligrosos fuera (__proto__…)
+  const MALO = /^(__proto__|constructor|prototype)$/, ult = Object.create(null), hist = Object.create(null);
+  for (const f of filas || []) { const d = String(f.d || ''); if (!d || MALO.test(d) || !Array.isArray(f.items)) continue;
+    for (const it of f.items) { const id = String(it && it.id || ''); if (!id || MALO.test(id)) continue; const h = hist[d] || (hist[d] = Object.create(null));
       if (!h[id]) h[id] = isFinite(it.la) && isFinite(it.lo) && it.la !== null ? [+it.la, +it.lo] : null;
       const n = +it.nota; if (n >= 1 && n <= 5 && Math.round(n) === n) ult[d + '|' + id] = {n, foto: !!(it.foto || f.foto)}; } }
-  const peso = {};
+  const peso = Object.create(null);
   for (const d in hist) { const ids = Object.keys(hist[d]), pts = ids.map(x => hist[d][x]).filter(Boolean); let ext = 0;
     for (let a = 0; a < pts.length; a++) for (let b = a + 1; b < pts.length; b++) { const dy = (pts[a][0] - pts[b][0]) * 111, dx = (pts[a][1] - pts[b][1]) * 111 * Math.cos(pts[a][0] * Math.PI / 180); ext = Math.max(ext, Math.hypot(dx, dy)); }
     let w = 1 + Math.min(2, (ids.length - 1) * 0.1) + (ext > 50 ? 1 : ext > 10 ? 0.5 : 0); if (ids.length >= 5 && pts.length >= 5 && ext < 5) w *= 0.5; peso[d] = w; }
-  const sum = {};
+  const sum = Object.create(null);
   for (const k in ult) { const d = k.slice(0, k.indexOf('|')), id = k.slice(k.indexOf('|') + 1), w = (peso[d] || 1) + (ult[k].foto ? 0.5 : 0);
     const s = sum[id] || (sum[id] = [0, 0, 0]); s[0] += ult[k].n * w; s[1] += w; s[2]++; }
-  const out = {}; for (const id in sum) out[id] = [Math.round(sum[id][0] / sum[id][1] * 10) / 10, sum[id][2]]; return out; }
+  const out = Object.create(null); for (const id in sum) out[id] = [Math.round(sum[id][0] / sum[id][1] * 10) / 10, sum[id][2]]; return out; }
 addEventListener('load', () => setTimeout(() => { try { const u = window.CM_EDICION && window.CM_EDICION.srv; if (!u) return;
   // v3.25: junta lo del formulario antiguo (?a=datos) y lo del servidor v5 (?a=leer); el móvil sale cifrado igual en los dos
   const lee = q => fetch(u + q, {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).catch(() => null);
@@ -2833,7 +2833,7 @@ addEventListener('load', () => setTimeout(() => { try { const u = window.CM_EDIC
     const filas = [].concat(a && a.ok && Array.isArray(a.filas) ? a.filas : [], b && b.ok && Array.isArray(b.filas) ? b.filas : []);
     if (!filas.length && !(a && a.ok)) return;
     filas.sort((x, y) => String(x.f).localeCompare(String(y.f)));
-    const M = notasCalcula(filas); for (const id in M) VAL[id] = Object.assign(VAL[id] || {}, {st: M[id]}); window.NOTAS_FECHA = (b && b.fecha) || (a && a.fecha) || ''; }); } catch (e) {} }, 1500));
+    const M = notasCalcula(filas); for (const id in M) if (!/^(__proto__|constructor|prototype)$/.test(id)) VAL[id] = Object.assign(VAL[id] || {}, {st: M[id]}); window.NOTAS_FECHA = (b && b.fecha) || (a && a.fecha) || ''; }); } catch (e) {} }, 1500));
 function valDia(t) { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 function valFecha(s) { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(s || ''); return m ? m[3] + '/' + m[2] + '/' + m[1] : ''; }
 function valIdX(x) { return x.osm || (x.k + '@' + x.la + ',' + x.lo); }
