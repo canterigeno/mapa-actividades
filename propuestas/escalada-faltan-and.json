@@ -1,6 +1,6 @@
 {
  "zona": "Andalucía y Canarias",
- "generado": "2026-12-10 14:05",
+ "generado": "2026-12-10 13:49",
  "nota": "Agente «escalada faltan» (CanterMaps jueves, web de PRUEBAS). Decisión de Rafael 13:16: posiciones de theCrag/27crags citando la fuente. NO se han podido usar: theCrag responde 403 (Cloudflare) desde aquí; 27crags/thetopo.com prohíbe expresamente en su robots.txt a los agentes de Claude (Claude-User, ClaudeBot, anthropic-ai: «Disallow: /»), así que no se ha leído; climbing-history.org pide no extraer datos (ofrece extracto por correo: data@climbing-history.org); UKClimbing y planetmountain bloquean (Cloudflare); climbingaway.fr y sectorescalada.com no son accesibles desde aquí; OpenBeta apenas tiene España; Camptocamp y OSM ya estaban integrados. Por eso las posiciones nuevas salen de OpenStreetMap (ODbL): elementos sport=climbing que faltaban (confianza media) o, en pocos casos inequívocos, el topónimo del cabo/monte donde theCrag sitúa la zona (confianza baja, marcado en «nota»). Los enlaces a theCrag/27crags se dan solo como enlace. Sin duplicados: comprobado contra escalada.json, otras-fuentes-escalada.json, cc-by-sa/escuelas-camptocamp.json y propuestas/escalada-{and,nor,lev}.json (nombre y < 500 m).",
  "items": [
   {
