@@ -1,3 +1,4 @@
+// CanterMaps v3.49 (2026-12-10, chat CanterMaps continuación): en las fichas de escalada, el «Origen del punto» de La Zona Sucia y otros blogs ya no sale como «portal oficial» (sale «blog La Zona Sucia» o el dominio).
 // CanterMaps v3.48 (2026-12-10 19:55, Rafael 19:48): las filas de otras fuentes de escalada se pueden ocultar (extra.oc / extra.mo, p. ej. «Duplicado de …»): salen solo con «Zonas sin datos» y la ficha dice por qué.
 // CanterMaps v3.47 (2026-12-10 18:30, decisión de Rafael 18:25): POSIBLE PARKING — los parkings deducidos (ps_fu/pi_fu empieza por «[deducido…]»; la base de los trozos trae ps_d/pi_d) salen en NARANJA (#ef6c00) con borde discontinuo y «?» en el mapa, «Posible parking (deducido …)» en naranja en la ficha y línea en la leyenda; primeros: 7 barrancos de Aragón deducidos de la reseña de Descente-Canyon; ver «v3.47».
 // CanterMaps v3.46 (2026-12-10 18:30, coordinador): nº de vías aproximado («≈ 50 (aproximado)») cuando viene de ClimbingAway, que lo redondea.
@@ -1095,7 +1096,7 @@ function fichaY(y) {
       y.lm ? ['Altura / vía más larga', y.lm + ' m'] : null, y.pr ? ['Zona', y.pr] : null,
       y.oc ? ['Oculta', y.mo || 'oculta'] : null,
       ['Ojo', d.web || d.cq ? 'Resumen de webs de escaladores: mira su web y el croquis, y comprueba accesos y restricciones (aves, propiedad) antes de ir.' : y.nv || y.gmax ? 'Datos resumidos de la fuente: mira sus enlaces (reseñas, croquis) y comprueba accesos y restricciones (aves, propiedad) antes de ir.' : 'De esta fuente solo tenemos el sitio y el nombre: mira sus enlaces (reseñas, croquis) y el mapa de origen, y comprueba accesos y restricciones (aves, propiedad) antes de ir.']];
-    const bt = zBot(d) + ggLn(lc), ori = [x.pos ? [x.pos[1] || d.web || '#', 'posición: ' + x.pos[0]] : null, d.og ? [d.og, 'portal oficial'] : null, ...fs.filter(f => f[2] !== 'esc').map(f => [f[1], f[2] === 'mm' ? 'mapa de origen' : f[0].split(' (')[0].split(' — ')[0]]), ...lo.filter(u => u !== d.og).map(u => [u, ''])];   // v3.41: fuente de la posición (theCrag / 27crags…)
+    const bt = zBot(d) + ggLn(lc), ori = [x.pos ? [x.pos[1] || d.web || '#', 'posición: ' + x.pos[0]] : null, d.og ? [d.og, zOgL(d.og)] : null, ...fs.filter(f => f[2] !== 'esc').map(f => [f[1], f[2] === 'mm' ? 'mapa de origen' : f[0].split(' (')[0].split(' — ')[0]]), ...lo.filter(u => u !== d.og).map(u => [u, ''])];   // v3.41: fuente de la posición (theCrag / 27crags…)
     return `<div class="pop"><b>${esc(d.ne && !/\(/.test(y.n || '') ? d.ne : y.n || 'Zona de escalada')}</b>${zReg(d)}${bt ? `<div class="fts">${bt}</div>` : ''}${tabla(R)}${ex.pk}${zOri(ori)}
     ${gm}<p class="yat"><small>Fuente: ${ggCred(y.fu || [])}${d.web || d.cq ? ' · web y croquis: solo enlace a sus autores' : ''}</small></p></div>`;
   }
@@ -1123,7 +1124,7 @@ function fichaY(y) {
       ['Ojo', 'Datos de OpenStreetMap: comprueba la reseña, el estado del equipamiento y las restricciones (aves, propiedad) antes de ir.']];
     const V = y.vias.length ? `<details class="zvias"><summary>${y.vias.length} vías (OpenStreetMap)</summary><table>${y.vias.map(v => `<tr><td>${esc(v[0] || '(sin nombre)')}</td><td>${esc([v[1], v[2] ? v[2] + (/m$/.test(v[2]) ? '' : ' m') : '', v[3] ? v[3] + ' chapas' : '', v[4] ? v[4] + ' largos' : ''].filter(Boolean).join(' · '))}</td></tr>`).join('')}</table></details>` : '';
     const ws = [y.web && y.web !== d.web && y.web !== d.cq ? `<a class="ft" href="${esc(y.web)}" target="_blank" rel="noopener">Web</a>` : '', y.wp ? `<a class="ft" href="https://es.wikipedia.org/wiki/${encodeURIComponent(y.wp.replace(/^[a-z]{2}:/, ''))}" target="_blank" rel="noopener">Wikipedia</a>` : ''].join('');
-    return `<div class="pop"><b>${esc(y.n || y.zn || 'Zona de escalada')}</b>${zReg(d)}<div class="fts">${zBot(d)}<a class="ft" href="${oc}" target="_blank" rel="noopener">OpenClimbing${d.cq ? '' : ' (croquis)'}</a><a class="ft" href="${u}" target="_blank" rel="noopener">OpenStreetMap</a>${ws}</div>${y.de ? `<p class="yrs">${esc(y.de)}</p>` : ''}${tabla(R)}${ex.pk}${V}${c2Html(y)}${ggHtml(y)}${zOri(d.og ? [[d.og, 'portal oficial']] : [])}
+    return `<div class="pop"><b>${esc(y.n || y.zn || 'Zona de escalada')}</b>${zReg(d)}<div class="fts">${zBot(d)}<a class="ft" href="${oc}" target="_blank" rel="noopener">OpenClimbing${d.cq ? '' : ' (croquis)'}</a><a class="ft" href="${u}" target="_blank" rel="noopener">OpenStreetMap</a>${ws}</div>${y.de ? `<p class="yrs">${esc(y.de)}</p>` : ''}${tabla(R)}${ex.pk}${V}${c2Html(y)}${ggHtml(y)}${zOri(d.og ? [[d.og, zOgL(d.og)]] : [])}
     ${gm}<p class="yat"><small>Fuente: © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL) · vías cartografiadas a menudo con <a href="https://openclimbing.org" target="_blank" rel="noopener">OpenClimbing.org</a></small></p></div>`;
   }
   if (y.y === 'n') {   // E-114 v1.86: ruta de invierno de OpenStreetMap (ODbL)   // v3.33: cada punto con SU fuente y licencia (OSM, Data ES o Camptocamp)
@@ -1262,6 +1263,7 @@ const zRegLista = y => { const k = zRegK(zDat(y).reg); return k === 'r' ? ' · �
 function zExtra(y, d) {   // filas y bloques comunes
   const pk = d.pk && d.pk.length === 2 ? `<div class="pks">🅿️ Parking: <a href="https://www.google.com/maps/dir/?api=1&destination=${+d.pk[0]},${+d.pk[1]}" target="_blank" rel="noopener" class="gps" title="Cómo llegar al parking (GPS)">${GPSI} GPS</a></div>` : '';
   return {R: [d.ne && fold(d.ne) !== fold(y.n || '') ? ['Nombre entre escaladores', d.ne] : null, d.ap ? ['Aproximación', d.ap] : null], pk}; }
+const zOgL = u => /lazonasucia/i.test(u) ? 'blog La Zona Sucia' : /blogspot|wordpress|onbloc|noawe|iespana|openstreetmap/i.test(u) ? '' : 'portal oficial';   // v3.49: el «origen del punto» de un blog no es un portal oficial ('' = se ve el dominio)
 const zOri = ls => { ls = ls.filter(l => l && /^https?:\/\//i.test(l[0]));   // v3.41: «posición: theCrag» va la primera
  return ls.length ? `<p class="zor"><small>Origen del punto: ${ls.map(l => `<a href="${esc(l[0])}" target="_blank" rel="noopener">${esc(l[1] || l[0].replace(/^https?:\/\/(www\.)?/i, '').split('/')[0])}</a>`).join(' · ')}</small></p>` : ''; };
 // v3.43 (Rafael 13:31): FILTROS DE ESCALADA — tipo, grado, nº de vías, roca, orientación, vía más larga / varios largos, regulación y croquis.
@@ -2257,7 +2259,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.48';
+const APP_V = 'v3.49';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
