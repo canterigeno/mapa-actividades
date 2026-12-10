@@ -1,6 +1,6 @@
 {
- "version": "faltan-cat v4 (2026-12-10 13:17, deportista local cat) · antes: faltan-cat v3 (2026-12-10 13:14, deportista local cat)",
- "nota": "Sitios de Cataluña y Andorra que faltan en CanterMaps y solo aparecen en fuentes con derechos o sin coordenadas reutilizables: NO se han puesto en el mapa; solo nombre, actividad, municipio y enlace, para revisión. Al final, posibles duplicados o datos dudosos vistos al revisar (no se han tocado filas ajenas). v3: más posibles duplicados y coordenadas aproximadas vistos al repasar barrancos, ferratas y cuevas de Cataluña. v4: 56 itinerarios de raquetas y esquí de montaña (skimo) de Andorra de Visit Andorra que no están en las rutas de invierno.",
+ "version": "faltan-cat v5 (2026-12-10 13:20, deportista local cat) · antes: faltan-cat v4 (2026-12-10 13:17, deportista local cat)",
+ "nota": "Sitios de Cataluña y Andorra que faltan en CanterMaps y solo aparecen en fuentes con derechos o sin coordenadas reutilizables: NO se han puesto en el mapa; solo nombre, actividad, municipio y enlace, para revisión. Al final, posibles duplicados o datos dudosos vistos al revisar (no se han tocado filas ajenas). v3: más posibles duplicados y coordenadas aproximadas vistos al repasar barrancos, ferratas y cuevas de Cataluña. v4: 56 itinerarios de raquetas y esquí de montaña (skimo) de Andorra de Visit Andorra que no están en las rutas de invierno. v5: la capa de Camptocamp (montaña) tiene 52 itinerarios en Andorra; solo 2 se parecen a los de Visit Andorra (Port de Cabús, Vallcivera) y se apuntan en su fila.",
  "faltan": [
   {
    "nombre": "Via ferrata Teresina",
@@ -672,7 +672,7 @@
    "municipio": "Andorra (parroquia sin confirmar)",
    "enlace": "https://visitandorra.com/ca/natura-esports/raquetes-de-neu-port-de-cabus/",
    "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
+   "estado": "no está en invierno.json; en la capa de Camptocamp (montaña) hay un itinerario parecido, revisar si es el mismo: Pic de la Bassera — des de Tor pel port de Cabús (https://www.camptocamp.org/routes/1070809)"
   },
   {
    "nombre": "Raquetes: Estall serrer vall del madriu",
@@ -1000,7 +1000,7 @@
    "municipio": "Andorra (parroquia sin confirmar)",
    "enlace": "https://visitandorra.com/ca/natura-esports/skimo-vallcivera/",
    "fuente": "Visit Andorra (web con derechos: solo nombre y enlace; sin trazado ni coordenadas reutilizables)",
-   "estado": "no está en invierno.json (Andorra solo tiene 4 rutas de invierno de OSM: Camí de l'Obac, Pla de la Cot, Serra Superior, Guineu); comprobado por nombre 2026-12-10"
+   "estado": "no está en invierno.json; en la capa de Camptocamp (montaña) hay un itinerario parecido, revisar si es el mismo: Tossal de la Muga — volta per les valls de la Muga i de Vallcivera (https://www.camptocamp.org/routes/400472)"
   }
  ],
  "revisar": [
