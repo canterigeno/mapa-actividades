@@ -1,3 +1,4 @@
+// v3.66 (2026-12-11, chat mapa sin cobertura): connect-src + https://www.ign.es https://data.geopf.fr (descarga del mapa guardado, fondo-offline.js)
 // v3.55 (2026-12-11 00:08, chat CanterMaps aludes y meteo): connect-src + https://static.avalanche.report (nivel de peligro de aludes del día, datos abiertos de EAWS; sin cookies ni referer)
 // v2.48j (Rafael 23:12): la dirección antigua canterigeno.github.io/mapa-actividades manda a cantermaps.com (misma ruta, consulta y #).
 // v2.62 (Rafael 2026-12-08 10:04): WEB DE PRUEBAS. canterigeno.github.io/mapa-actividades/?pruebas abre la versión en pruebas y lo recuerda
@@ -23,7 +24,7 @@ try { if (location.hostname === 'canterigeno.github.io') document.addEventListen
     if (/\.translate\.goog$/.test(location.hostname) || location.protocol === 'file:') return;
     var m = document.createElement('meta');
     m.httpEquiv = 'Content-Security-Policy';
-    m.content = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://static.avalanche.report https://tile.openstreetmap.org https://*.goatcounter.com https://docs.google.com https://script.google.com https://script.googleusercontent.com https://cantermaps.com https://www.cantermaps.com https://canterigeno.github.io; worker-src 'self'; manifest-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com; frame-src 'none'";
+    m.content = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://www.ign.es https://data.geopf.fr https://static.avalanche.report https://tile.openstreetmap.org https://*.goatcounter.com https://docs.google.com https://script.google.com https://script.googleusercontent.com https://cantermaps.com https://www.cantermaps.com https://canterigeno.github.io; worker-src 'self'; manifest-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com; frame-src 'none'";
     document.head.appendChild(m);
     document.addEventListener('DOMContentLoaded', cfDeteccion);
   } catch (e) {}
