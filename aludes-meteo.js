@@ -102,10 +102,15 @@
   const fTxt = d => { const p = d.split('-'); const dd = new Date(+p[0], +p[1] - 1, +p[2]); return ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'][dd.getDay()] + ' ' + p[2] + '/' + p[1]; };
   const opc = {credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-cache', mode: 'cors'};
   function ratings(d) {
-    if (!RATS[d]) RATS[d] = fetch(RAT(d), opc).then(r => r.ok ? r.json() : null).then(j => j && j.maxDangerRatings || null).catch(() => null);
+    // v3.63 (revisión Codex): un fallo no se queda guardado: se borra RATS[d] y se reintenta al reabrir el panel o al volver la conexión
+    if (!RATS[d]) { const p = RATS[d] = fetch(RAT(d), opc).then(r => r.ok ? r.json() : null).then(j => j && j.maxDangerRatings || null).catch(() => null)
+      .then(v => { if (v == null && RATS[d] === p) delete RATS[d]; return v; }); }
     return RATS[d];
   }
-  function zonas() { if (!zonP) zonP = fetch('aludes-zonas.json?v=3.55').then(r => r.ok ? r.json() : null).then(j => (ZON = j && j.z || []), () => (ZON = [])); return zonP; }
+  function zonas() {   // v3.63: tras un fallo ZON queda [] para este momento pero zonP se borra: la siguiente llamada lo vuelve a intentar
+    if (!zonP) { const p = zonP = fetch('aludes-zonas.json?v=3.55').then(r => r.ok ? r.json() : null).catch(() => null)
+      .then(j => { if (j && j.z) return (ZON = j.z); if (zonP === p) zonP = null; return (ZON = ZON && ZON.length ? ZON : []); }); }
+    return zonP; }
   function dentro(la, lo, r) { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const xi = r[i][0], yi = r[i][1], xj = r[j][0], yj = r[j][1]; if ((yi > la) !== (yj > la) && lo < (xj - xi) * (la - yi) / (yj - yi) + xi) c = !c; } return c; }
   function region(la, lo) {
     if (!ZON) return null; let mejor = null, md = 0.015 * 0.015;

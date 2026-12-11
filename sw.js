@@ -1,3 +1,4 @@
+// Service worker — CanterMaps v3.63 (2026-12-11 12:22, chat arreglos revisión Codex (autorizado por Rafael 12:14)): guardaTrozos baja primero base y detalle y solo si TODO ha ido bien guarda el índice; índice y trozos en la caché fija cm-trozos-v1 (la misma que app.js), el índice no se guarda al pasar por la red; SHELL = 'cm-app-v279' → +1 (sin cambio de datos)
 // Service worker — CanterMaps v3.62 (2026-12-11 11:40, chat CanterMaps menú): barra de arriba = buscador + menú ☰ con todas las opciones (index.html, app.js); SHELL = 'cm-app-v278' → +1 (sin cambio de datos)
 // Service worker — CanterMaps v3.61 (2026-12-11 11:05, chat CanterMaps fotos reales avisos): FOTO REAL del modelo afectado (y del lote/nº de serie) en los avisos de material: 77 fotos de CPSC y Safety Gate en img/material/avisos/*.webp (fuera del shell, se cargan al abrir el aviso) y fotos incrustadas de los comunicados de los fabricantes (avisos-material.js en el shell; avisos-material.json, datos: primero la red); SHELL = 'cm-app-v277' → +1, DATOS = 'datos-v222' → +1
 // Service worker — CanterMaps v3.60 (2026-12-11 02:24, chat CanterMaps nieve filtros): filtros propios de nieve (app.js, index.html); +8 rutas de invierno (invierno.json) y servicios de 13 estaciones de nórdico (datos.json); SHELL = 'cm-app-v276' → +1, DATOS = 'datos-v221' → +1
@@ -253,8 +254,8 @@
 // Service worker — Mapa de actividades v1.47 (cachés app-v44/datos-v38; E-094: buscador general y lugares.json —pueblos de OSM— guardado con los datos; E-092: tabla v43).
 // Service worker — Mapa de actividades v1.46 (cachés app-v43/datos-v37; E-093: no borra «datos-v1», donde la app guarda la copia sin cobertura de «Guardar zona» y de agua/servicios).
 // Service worker — Mapa de actividades v1.45 (cachés app-v42/datos-v36; E-073: capas.json de agua y servicios, red primero como datos.json; E-087/E-088). Antes v1.44 (app-v41/datos-v35; E-077: sin LEEME, condiciones de uso, meta noai). Antes v1.43 (app-v40/datos-v35). Antes v1.42 (app-v39/datos-v34). Antes v1.41 (app-v38/datos-v33). Antes v1.40 (app-v37/datos-v32). Antes v1.39 (app-v36/datos-v31). Antes v1.38 (app-v35/datos-v30). Antes v1.37 (app-v34/datos-v29). Antes v1.36 (app-v33/datos-v28). Antes v1.35 (app-v32/datos-v27). Antes v1.34 (app-v31/datos-v26). Antes v1.33 (app-v30/datos-v25). Antes v1.32 (app-v29/datos-v24). Antes v1.31 (app-v28/datos-v23). Antes v1.30 (app-v27/datos-v22). Antes v1.29 (app-v26/datos-v21). Antes v1.28 (app-v25/datos-v20). Antes v1.27 (app-v24/datos-v19). Antes v1.26 (app-v23/datos-v18). Antes v1.25 (app-v22/datos-v17). Antes v1.24 (app-v21/datos-v16). Antes v1.23 (app-v20/datos-v15). Antes v1.22 (app-v19/datos-v14). Antes v1.21 (app-v18/datos-v13). Antes v1.20 (app-v17/datos-v12). Antes v1.19 (app-v16/datos-v11). Antes v1.18 (app-v15/datos-v10). Antes v1.17 (app-v14/datos-v9). Antes v1.16 (app-v13/datos-v8). Antes v1.13 (mapa base PMTiles sin cobertura, con peticiones por rangos). Antes v1.7 (E-056). Funciona sin cobertura con lo ya visto/guardado.
-const VERSION = 'v3.62';
-const SHELL = 'cm-app-v279', DATOS = 'datos-v223', TESELAS = 'teselas-v1', BASE = 'mapabase-v1', MAX_TESELAS = 3000;
+const VERSION = 'v3.63';
+const SHELL = 'cm-app-v280', DATOS = 'datos-v223', TESELAS = 'teselas-v1', BASE = 'mapabase-v1', MAX_TESELAS = 3000;
 const ARCHIVOS = ['./', 'index.html', 'condiciones.html', 'csp.js', 'app.js', 'avisos-material.js', 'img/material/anclaje.svg', 'img/material/arnes.svg', 'img/material/arva.svg', 'img/material/barranco.svg', 'img/material/casco.svg', 'img/material/cinta.svg', 'img/material/crampon.svg', 'img/material/cuerda.svg', 'img/material/descensor.svg', 'img/material/ferrata.svg', 'img/material/mosqueton.svg', 'img/material/otro.svg', 'img/material/piolet.svg', 'img/material/proteccion.svg', 'estado-barrancos.js', 'aludes-meteo.js', 'edicion.js', 'fallo.js', 'geo/contornos-sat.json', 'esquema-edicion.json', 'estadisticas.js', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png', 'icono-maskable-192.png', 'icono-maskable-512.png', 'apple-touch-icon.png',
   'favicon.svg', 'favicon-32.png', 'favicon-48.png', 'favicon.ico', 'logo-cantermaps.svg', 'logo-cantermaps-simple.svg', 'cc-by-sa/LICENCIA.html', 'cc-by-nc-sa/LICENCIA.html',
   'vendor/leaflet.min.js', 'vendor/protomaps-leaflet.js', 'vendor/leaflet.min.css', 'vendor/leaflet.markercluster.min.js',
@@ -280,13 +281,24 @@ async function preparaEnlaces() {
 // v3.36: las cuevas ocultas por defecto (trozos/xNN y su detalle xdNN) NO se bajan al instalar: solo cuando la web las pide; al pedirlas
 // pasan por TROZO_HASH y quedan guardadas en DATOS, así que después funcionan sin conexión.
 const TROZO_HASH = /\/trozos\/[^/?]+-[0-9a-f]{10}\.json$/;
+// v3.63 (revisión Codex): índice y trozos viven en UNA caché fija compartida con la web (TROZOS_C, la misma constante en app.js; no
+// cambia con DATOS ni se borra al activar). El índice nuevo se guarda SOLO cuando base y detalle ya están todos guardados; si algo falla
+// se queda el índice anterior con sus trozos. Las cuevas ocultas (x/xd) siguen bajándose solo al pedirlas.
+const TROZOS_C = 'cm-trozos-v1', INDICE_URL = () => new URL('trozos/indice.json', self.registration.scope).href;
+async function trozoGuarda(c, f) {   // true si el trozo (con hash, contenido fijo) queda en TROZOS_C
+  const u = new URL('trozos/' + f, self.registration.scope).href;
+  if (await c.match(u)) return true;
+  const v = await caches.match(u).catch(() => null); if (v) { await c.put(u, v); return true; }   // copia de una caché de datos anterior (mismo hash = mismo contenido)
+  try { const r = await fetch(u, {cache: 'reload'}); if (!r.ok) return false; await c.put(u, r); return true; } catch (e) { return false; }
+}
 async function guardaTrozos() {
-  const c = await caches.open(DATOS);
-  try {
-    const r = await fetch('trozos/indice.json', {cache: 'reload'}); if (!r.ok) throw new Error(r.status);
-    const ix = await r.clone().json(); await c.put(new URL('trozos/indice.json', self.registration.scope).href, r);
-    for (const f of [ix.base, ...ix.detalle.map(d => d.f)]) { const u = new URL('trozos/' + f, self.registration.scope).href; if (!(await caches.match(u))) await c.add(u).catch(() => {}); }
-  } catch (e) { await c.add('datos.json').catch(() => {}); }
+  const c = await caches.open(TROZOS_C);
+  let txt, ix;
+  try { const r = await fetch('trozos/indice.json', {cache: 'reload'}); if (!r.ok) throw new Error(r.status); txt = await r.text(); ix = JSON.parse(txt); }
+  catch (e) { if (!(await c.match(INDICE_URL()))) await (await caches.open(DATOS)).add('datos.json').catch(() => {}); return; }
+  const fs = [ix.base, ...ix.detalle.map(d => d.f)]; let ok = true, i = 0;
+  await Promise.all([0, 1, 2, 3].map(async () => { while (ok && i < fs.length) { if (!(await trozoGuarda(c, fs[i++]))) ok = false; } }));
+  if (ok) await c.put(INDICE_URL(), new Response(txt, {headers: {'Content-Type': 'application/json'}}));
 }
 self.addEventListener('install', e => e.waitUntil(Promise.all([caches.open(SHELL).then(async c => {
     await c.addAll(ARCHIVOS.map(a => new Request(a, {cache: 'reload'})));
@@ -354,8 +366,14 @@ self.addEventListener('fetch', e => {
       const r = await fetch(e.request); if (r.ok) { c.put(e.request.url, r.clone()); recorta(); } return r; }));
     return;
   }
-  if (TROZO_HASH.test(u.pathname)) {   // partir-datos: trozo con hash → primero la copia (de cualquier caché), si no la red y se guarda
-    e.respondWith(caches.match(e.request.url, {ignoreSearch: true}).then(m => m || fetch(e.request).then(r => { if (r.ok) { const k = r.clone(); caches.open(DATOS).then(c => c.put(u.origin + u.pathname, k)); } return r; })));
+  if (TROZO_HASH.test(u.pathname)) {   // partir-datos: trozo con hash → primero la copia de TROZOS_C (v3.63), si no la red y se guarda allí
+    e.respondWith(caches.open(TROZOS_C).then(async c => { const m = await c.match(canonica); if (m) return m;
+      const v = await caches.match(canonica).catch(() => null); if (v) { c.put(canonica, v.clone()).catch(() => {}); return v; }   // mismo hash = mismo contenido
+      const r = await fetch(e.request); if (r.ok) { const k = r.clone(); c.put(canonica, k).catch(() => {}); } return r; }));
+    return;
+  }
+  if (canonica === INDICE_URL()) {   // v3.63: índice → primero la red SIN guardarlo (lo guardan guardaTrozos o la web cuando ya tienen todos sus trozos); sin red, el de TROZOS_C
+    e.respondWith(fetch(e.request).catch(() => caches.open(TROZOS_C).then(c => c.match(canonica)).then(m => m || Response.error())));
     return;
   }
   if (/novedades\.json$|aludes-zonas\.json$|avisos-material\.json$|estado-barrancos\.json$|caudal\/[^/]+\.json$|guias-papel\.json$|trozos\/[^?]*\.json$|validaciones\.json$|datos\.json$|capas\.json$|escalada\.json$|invierno\.json$|escalada-eu\/[^/]+\.json$|lugares\.json$|cc-by-sa\/[^/]+\.json$|cc-by-nc-sa\/[^/]+\.json$|eu\/[^?]*\.json$|geo\/[^?]*\.json$|matienzo\/[^/]+\.json$|output=csv|\.csv$/.test(u.pathname + u.search) || u.searchParams.get('output') === 'csv') {   // datos: primero la red

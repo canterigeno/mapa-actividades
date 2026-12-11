@@ -1,3 +1,4 @@
+// CanterMaps v3.63 (2026-12-11 12:22, chat arreglos revisión Codex (autorizado por Rafael 12:14)): trozos de datos — índice y trozos en una caché fija compartida con sw.js (cm-trozos-v1); el índice solo se guarda con todos sus trozos de base y detalle; trozosFin no borra trozos del índice guardado. Además: aludes-meteo.js no deja fallos cacheados y fallo.js permite «Enviar de todas formas».
 // CanterMaps v3.62 (2026-12-11 11:40, chat CanterMaps menú; encargo de Rafael 11:09): MENÚ ☰ — la barra de arriba queda en buscador + ☰; el menú (panel lateral, botones grandes con descripción) tiene Actualizar, Proponer, Compartir, Guardar sin cobertura, Información, Idioma, Boletín de nieve (sección «Aludes y meteo») y Material a retirar (sección «Avisos de material», con nº y punto rojo en ☰ si hay avisos de los últimos 6 meses). Se cierra con ✕, tocando fuera, Esc o atrás. Los botones de antes quedan ocultos y el menú los pulsa (mismos manejadores).
 // CanterMaps v3.61 (2026-12-11 11:05, chat CanterMaps fotos reales avisos): FOTOS REALES en «⚠️ Avisos de material» (avisos-material.js/.json, img/material/avisos/); en app.js solo cambia APP_V.
 // CanterMaps v3.60 (2026-12-11 02:24, chat CanterMaps nieve filtros): FILTROS DE NIEVE en «Filtros ▾» de raquetas (nivel R, iniciación/familias, desnivel, km, horas, circular, altitud, exposición, orientación, regulación), esquí de travesía (nivel, Toponeige, desnivel, cumbre, orientación, exposición, un día), hielo y mixto (WI, M, global, cascada/goulotte, compromiso), alpinismo y crestas (global F–ED, desnivel, cumbre, compromiso, exposición) y esquí nórdico (km, altitud, alquiler, raquetas, escuela, skating, iluminado, gratis); «Incluir las que no tienen el dato» marcada de serie (propuestas/filtros-nieve.md).
@@ -443,17 +444,41 @@ function arranca(filas, info, desdeCache) {
 const TROZOS = {ix: null, total: 0, cargados: 0, hechos: new Set(), prom: {}, porGi: null, base: null, cola: null, corre: false};
 let FICHA_PEND = null;
 const trozoUrl = f => new URL('trozos/' + f, location.href).href;
-async function trozoLee(f, red) {   // red: primero la red (indice.json); si no, primero la copia (archivos con hash)
-  const u = trozoUrl(f), copia = async () => { try { const c = await caches.match(u); return c ? await c.json() : null; } catch (e) { return null; } };
-  if (!red && 'caches' in window) { const c = await copia(); if (c) return c; }
+// v3.63 (revisión Codex): índice y trozos se leen y escriben en UNA caché fija, la misma que usa sw.js (TROZOS_C). El índice solo se
+// guarda cuando ya están todos sus trozos de base y detalle (trozosIndiceGuarda, desde trozosFin); hasta entonces vale el guardado antes.
+const TROZOS_C = 'cm-trozos-v1';
+const trozosCache = () => caches.open(TROZOS_C);
+async function trozoCopia(f) {   // copia guardada; un trozo con hash (contenido fijo) puede venir de una caché de datos antigua y se pasa a TROZOS_C
+  if (!('caches' in window)) return null;
+  try { const u = trozoUrl(f), c = await trozosCache(); let m = await c.match(u);
+    if (!m && f !== 'indice.json') { m = await caches.match(u); if (m) c.put(u, m.clone()).catch(() => {}); }
+    return m ? await m.json() : null; } catch (e) { return null; }
+}
+async function trozoLee(f, red) {   // red: primero la red (indice.json, que NO se guarda aquí); si no, primero la copia (archivos con hash)
+  const u = trozoUrl(f), copia = () => trozoCopia(f);
+  if (!red) { const c = await copia(); if (c) return c; }
   try { const r = await fetch(u, {cache: red ? 'no-cache' : 'default'}); if (!r.ok) throw new Error(r.status);
-    const j = await r.clone().json(); if ('caches' in window) caches.open('datos-v1').then(c => c.put(u, r)).catch(() => {}); return j; }
+    const j = await r.clone().json(); if (f !== 'indice.json' && 'caches' in window) trozosCache().then(c => c.put(u, r)).catch(() => {}); return j; }
   catch (e) { return red ? await copia() : null; }
 }
+async function trozosIndiceGuarda() {   // el índice en uso pasa a ser el guardado (todos sus trozos de base y detalle ya están)
+  if (!('caches' in window) || !TROZOS.ix) return null;
+  try { const c = await trozosCache(), u = trozoUrl('indice.json'), g = await c.match(u).then(r => r && r.json()).catch(() => null);
+    // si mientras tanto el service worker guardó otro índice (más nuevo, bajado con todos sus trozos), se respeta
+    if (g && g.base !== (TROZOS.ixG && TROZOS.ixG.base) && g.base !== TROZOS.ix.base) return g;
+    if (!g || g.base !== TROZOS.ix.base || g.fuente_sha1 !== TROZOS.ix.fuente_sha1) {
+      const fs = [TROZOS.ix.base, ...TROZOS.ix.detalle.map(d => d.f)];
+      for (const f of fs) if (!(await c.match(trozoUrl(f)))) return g;   // falta alguno en la caché: no se toca el guardado
+      await c.put(u, new Response(JSON.stringify(TROZOS.ix), {headers: {'Content-Type': 'application/json'}}));
+    }
+    return TROZOS.ix;
+  } catch (e) { return null; }
+}
 async function cargarTrozos() {
+  const ixG = await trozoCopia('indice.json');   // el índice guardado (último completo)
   let ix = await trozoLee('indice.json', true), base = ix && await trozoLee(ix.base);
-  if (ix && !base) { const c = await caches.match(trozoUrl('indice.json')).then(r => r && r.json()).catch(() => null);   // índice nuevo y base sin bajar: la copia anterior entera
-    if (c && c.base !== ix.base) { const b = await trozoLee(c.base); if (b) { ix = c; base = b; } } }
+  if (ix && !base && ixG && ixG.base !== ix.base) { const b = await trozoLee(ixG.base); if (b) { ix = ixG; base = b; } }   // índice nuevo y base sin bajar: la copia anterior entera
+  TROZOS.ixG = ixG;
   if (!ix || !base) return false;
   geoArranca();
   TROZOS.ix = ix; TROZOS.total = ix.detalle.length;
@@ -519,10 +544,15 @@ function detalleAplica(j, x) {
   if (siCambia || (cuevas && cvFiltro().activo)) aplicar();
   if (FICHA_PEND && FICHA_PEND.det && FICHA === FICHA_PEND) { const p = FICHA_PEND, ll = FICHA_LL; abreFicha(ficha(p), ll, p); setTimeout(() => { try { comPinta(); } catch (e) {} try { valFichaBotones(); } catch (e) {} try { estPinta(); } catch (e) {} }, 0); }   // v3.50: al llegar el detalle del trozo la ficha se repintaba sin «Estuve aquí», comentarios ni estado
 }
-async function trozosFin() {   // todo el detalle está: puntos sin fila de detalle quedan completos; se limpian copias de trozos viejos
+async function trozosFin() {   // todo el detalle está: puntos sin fila de detalle quedan completos; se guarda el índice y se limpian copias de trozos viejos
   P.forEach(p => { p.det = true; });
-  if (!navigator.onLine || !('caches' in window)) return;
-  const vale = new Set([TROZOS.ix.base, ...[...TROZOS.ix.detalle, ...TROZOS.ix.extra || [], ...TROZOS.ix.xdetalle || []].map(d => d.f), 'indice.json'].map(trozoUrl));   // v3.36: las ocultas ya guardadas se conservan
+  if (!('caches' in window)) return;
+  const g = await trozosIndiceGuarda();
+  if (!navigator.onLine) return;
+  // v3.63: no se borra nada a lo que apunte el índice en uso NI el guardado en TROZOS_C (el que se usará sin conexión)
+  let gc = null; try { gc = await (await trozosCache()).match(trozoUrl('indice.json')).then(r => r && r.json()); } catch (e) {}
+  const vale = new Set(['indice.json'].map(trozoUrl));
+  for (const x of [TROZOS.ix, g, gc]) if (x) [x.base, ...[...x.detalle || [], ...x.extra || [], ...x.xdetalle || []].map(d => d.f)].forEach(f => vale.add(trozoUrl(f)));   // v3.36: las ocultas ya guardadas se conservan
   try { for (const k of await caches.keys()) { const c = await caches.open(k); for (const q of await c.keys()) if (q.url.includes('/trozos/') && !vale.has(q.url.split('?')[0])) await c.delete(q); } } catch (e) {}
 }
 // ---------- E-114 (v1.79, orden de Rafael 2026-12-02 17:01): FILTRO POR PAÍS → PROVINCIA / REGIÓN → MUNICIPIO ----------
@@ -2302,7 +2332,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.62';
+const APP_V = 'v3.63';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);

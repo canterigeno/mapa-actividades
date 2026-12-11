@@ -96,14 +96,19 @@ function abre() {
   try { window.GC && GC.evento && GC.evento('fallo/abre', 'Avisar de un fallo'); } catch (e) {}
 }
 function cierra() { const d = $f('falloD'); if (d) d.hidden = true; }
-async function envia() {
-  if (ENVIANDO) return; const est = $f('fa_est'), txt = ($f('fa_txt').value || '').trim(), mail = ($f('fa_mail').value || '').trim();
+// v3.63 (revisión Codex): la huella del «ya enviado» lleva también lo que había abierto (ficha/ubicación/diálogo) y la captura elegida;
+// si coincide no se bloquea: se ofrece «Enviar de todas formas».
+function huellaAviso(txt) { let q = {}; try { q = queHay(); } catch (e) {} const f = $f('fa_foto') && $f('fa_foto').files[0];
+  return huella([txt, q.punto_id || '', q.punto || '', q.ll || '', q.dialogo || '', f ? f.name + ':' + f.size : ''].join('\u0001')); }
+async function envia(forzar) {
+  if (ENVIANDO) return; forzar = forzar === true; const est = $f('fa_est'), txt = ($f('fa_txt').value || '').trim(), mail = ($f('fa_mail').value || '').trim();
   if (txt.length < 5) { est.textContent = 'Cuéntanos en unas palabras qué ha pasado.'; return; }
   if (mail && !/^[^\s@<>]{1,64}@[^\s@<>]{1,100}\.[a-z]{2,}$/i.test(mail)) { est.textContent = 'Ese correo no parece válido (o déjalo vacío).'; return; }
-  try { const u = JSON.parse(localStorage.getItem(ULT_K) || 'null'); if (u && u.h === huella(txt) && Date.now() - u.f < 30 * 60000) {
-    est.textContent = '✅ Este aviso ya se envió a las ' + new Date(u.f).toTimeString().slice(0, 5) + '. No hace falta mandarlo otra vez.'; return; } } catch (e) {}
+  if (!forzar) try { const u = JSON.parse(localStorage.getItem(ULT_K) || 'null'); if (u && u.h === huellaAviso(txt) && Date.now() - u.f < 30 * 60000) {
+    est.innerHTML = '✅ Este mismo aviso ya se envió a las ' + new Date(u.f).toTimeString().slice(0, 5) + '. No hace falta mandarlo otra vez. <button type="button" id="fa_otra">Enviar de todas formas</button>';
+    $f('fa_otra').addEventListener('click', () => envia(true)); return; } } catch (e) {}
   let bor = null; try { bor = JSON.parse(localStorage.getItem(BORR_K) || 'null'); } catch (e) {}
-  const idem = (bor && bor.idem) || nuevoIdem(), conFoto = !!($f('fa_foto') && $f('fa_foto').files[0]);
+  const hu = huellaAviso(txt), idem = (bor && bor.idem) || nuevoIdem(), conFoto = !!($f('fa_foto') && $f('fa_foto').files[0]);
   ENVIANDO = true; $f('fa_si').disabled = true; $f('fa_no').disabled = true; est.textContent = conFoto ? '⏳ Preparando la captura…' : '⏳ Enviando…';
   try {
     let img = null; try { img = await captura(); } catch (e) { img = null; }
@@ -114,7 +119,7 @@ async function envia() {
       body: JSON.stringify({a: 'fallo', disp: disp(), abierto_ms: Date.now() - ABIERTO, trampa: $f('fa_web').value || '', texto: txt, correo: mail, datos: dd, foto: img})},
       {intentos: 3, limite: img ? 90000 : 45000, sinReintentoTrasEspera: true, alReintentar: (i, n) => { est.textContent = '⏳ Sin conexión con el servidor; reintentando… (' + i + '/' + n + ')'; }});
     let r = null; try { r = await resp.json(); } catch (e) { r = {error: 'respuesta'}; }
-    if (r && r.ok) { try { localStorage.removeItem(BORR_K); localStorage.setItem(ULT_K, JSON.stringify({h: huella(txt), f: Date.now(), idem})); } catch (e) {}
+    if (r && r.ok) { try { localStorage.removeItem(BORR_K); localStorage.setItem(ULT_K, JSON.stringify({h: hu, f: Date.now(), idem})); } catch (e) {}
       try { const K = 'e114-mis-fallos', L0 = JSON.parse(localStorage.getItem(K) || '[]'); if (!L0.some(x => x.idem === idem)) L0.push({f: new Date().toISOString(), t: txt.slice(0, 140), id: r.id || '', idem});   // v2.80: «Mis propuestas» enseña también los avisos de fallo enviados
         localStorage.setItem(K, JSON.stringify(L0.slice(-50))); dispatchEvent(new Event('e114-fallo-enviado')); } catch (e) {}
       est.textContent = '✅ Enviado. ¡Gracias!' + (mail ? ' Te contestaremos a tu correo.' : ''); setTimeout(cierra, 2200); }
