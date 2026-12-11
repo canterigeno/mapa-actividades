@@ -1,0 +1,1806 @@
+{
+ "_meta": {
+  "tarea": "Fichas de ferratas — zona RESTO (CyL, CLM, Cantabria, Asturias, País Vasco, Navarra, La Rioja, Madrid, Murcia, Extremadura, Galicia, Canarias, Andorra)",
+  "generado": "2026-12-11 (Madrid), tarea en la nube trig_0118STbRfd6SorfcHB9P8rbp",
+  "campos": "K, ta/td/tr (minutos: aproximación/recorrido/regreso), restr, epoca = columnas de datos.json. Extra para la fusión (no son columnas; van a desc o donde decida la fusión): desnivel_m, longitud_m, orientacion, precio, web_oficial.",
+  "criterio": "Solo datos comprobados en la fuente citada (fuentes_por_campo). Sin textos copiados. No se han leído 27crags/thecrag/thetopo, Infobarrancos, Ropewiki, Wikiloc ni webs cuyo robots.txt bloquea a Claude (ferrataguide.com, summitpost.org). K: si la fuente no usa escala K, no se pone y se explica en nota. Avisos de cierre basados solo en comentarios de usuarios van en nota, no en restr, salvo que se indique.",
+  "total": 85
+ },
+ "ferratas": [
+  {
+   "id": "F-OSM-0020",
+   "nombre": "Vía ferrata de La Hermida",
+   "campos": {
+    "K": "K3",
+    "ta": 17,
+    "td": 135,
+    "tr": 70,
+    "restr": "Acceso libre (recomendado ir con guía si no hay experiencia)"
+   },
+   "fuentes": [
+    "https://geographica.es/uploads/viajes/v4612-ferratas-de-la-hermida-y-liebana.pdf",
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-de-la-hermida",
+    "https://cantabriaspain.co.uk/enjoy-it/sports/via-ferratas/"
+   ],
+   "fuentes_por_campo": {
+    "K": "https://geographica.es/uploads/viajes/v4612-ferratas-de-la-hermida-y-liebana.pdf",
+    "ta": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-de-la-hermida",
+    "td": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-de-la-hermida",
+    "tr": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-de-la-hermida",
+    "restr": "https://cantabriaspain.co.uk/enjoy-it/sports/via-ferratas/"
+   },
+   "nota": "K3 según programa de Geographica; via-ferrata.de da KS3 (B/C), MF+ (el K2 actual venía de OSM). ta: 17 min desde el aparcamiento junto a la subestación; td: 2¼ h hasta el fin del cable; tr = suma de los tramos de bajada que da via-ferrata.de (25+25+20 min). Desnivel total de la excursión 320 m (via-ferrata.de) y 360 m de subida (Geographica): no es el desnivel de la vía, por eso no se pone. Sin web oficial; Turismo de Cantabria la incluye en su lista de 14 ferratas con acceso libre. deandar no se pudo leer (bloqueo)."
+  },
+  {
+   "id": "F-OSM-0036",
+   "nombre": "Vía Ferrata Cresta Sobrón. Tramo 1 (K2)",
+   "campos": {
+    "K": "K2",
+    "longitud_m": 50,
+    "ta": 15,
+    "restr": "Acceso de uso restringido: ticket de acceso obligatorio con reserva online de franja horaria (30 min para entrar, aforo limitado); sanciones de 100 a 3.000 € por acceder sin ticket o sin material",
+    "precio": "2 €/persona en temporada baja (1 ene–15 mar y 16 sep–31 dic) y 3 €/persona en temporada alta (16 mar–15 sep), IVA incluido, por cada ferrata (año no indicado; web ©2025)",
+    "web_oficial": "https://www.viaferratasobron.com/"
+   },
+   "fuentes": [
+    "https://www.viaferratasobron.com/",
+    "https://www.viaferratasobron.com/ferrata-la-cresta/"
+   ],
+   "fuentes_por_campo": {
+    "K": "https://www.viaferratasobron.com/",
+    "longitud_m": "https://www.viaferratasobron.com/ferrata-la-cresta/",
+    "ta": "https://www.viaferratasobron.com/ferrata-la-cresta/",
+    "restr": "https://www.viaferratasobron.com/",
+    "precio": "https://www.viaferratasobron.com/",
+    "web_oficial": "https://www.viaferratasobron.com/"
+   },
+   "nota": "Es el tramo 1 de la Vía Ferrata La Cresta de Sobrón (3 tramos: K2 50 m, K3 250 m, K4 250 m; 550 m en total; con escapes al final de cada tramo). La web da una duración aproximada de 3 h para toda La Cresta, sin desglosar: no se asigna td al tramo. Edad mínima 10 años (menores acompañados) y altura mínima 1,30 m. Gestiona Aventura Sobrón."
+  },
+  {
+   "id": "F-OSM-0037",
+   "nombre": "Vía Ferrata Cresta Sobrón. Tramo 2 (K3)",
+   "campos": {
+    "K": "K3",
+    "longitud_m": 250,
+    "ta": 15,
+    "restr": "Acceso de uso restringido: ticket de acceso obligatorio con reserva online de franja horaria (30 min para entrar, aforo limitado); sanciones de 100 a 3.000 € por acceder sin ticket o sin material",
+    "precio": "2 €/persona en temporada baja (1 ene–15 mar y 16 sep–31 dic) y 3 €/persona en temporada alta (16 mar–15 sep), IVA incluido, por cada ferrata (año no indicado; web ©2025)",
+    "web_oficial": "https://www.viaferratasobron.com/"
+   },
+   "fuentes": [
+    "https://www.viaferratasobron.com/",
+    "https://www.viaferratasobron.com/ferrata-la-cresta/"
+   ],
+   "fuentes_por_campo": {
+    "K": "https://www.viaferratasobron.com/",
+    "longitud_m": "https://www.viaferratasobron.com/ferrata-la-cresta/",
+    "ta": "https://www.viaferratasobron.com/ferrata-la-cresta/",
+    "restr": "https://www.viaferratasobron.com/",
+    "precio": "https://www.viaferratasobron.com/",
+    "web_oficial": "https://www.viaferratasobron.com/"
+   },
+   "nota": "Es el tramo 2 de la Vía Ferrata La Cresta de Sobrón; el ticket y la reserva son de toda La Cresta. Duración de 3 h para toda la ferrata, sin desglose por tramos."
+  },
+  {
+   "id": "F-OSM-0038",
+   "nombre": "Vía Ferrata Cresta Sobrón. Tramo 3 (K4)",
+   "campos": {
+    "K": "K4",
+    "longitud_m": 250,
+    "ta": 15,
+    "restr": "Acceso de uso restringido: ticket de acceso obligatorio con reserva online de franja horaria (30 min para entrar, aforo limitado); sanciones de 100 a 3.000 € por acceder sin ticket o sin material",
+    "precio": "2 €/persona en temporada baja (1 ene–15 mar y 16 sep–31 dic) y 3 €/persona en temporada alta (16 mar–15 sep), IVA incluido, por cada ferrata (año no indicado; web ©2025)",
+    "web_oficial": "https://www.viaferratasobron.com/"
+   },
+   "fuentes": [
+    "https://www.viaferratasobron.com/",
+    "https://www.viaferratasobron.com/ferrata-la-cresta/"
+   ],
+   "fuentes_por_campo": {
+    "K": "https://www.viaferratasobron.com/",
+    "longitud_m": "https://www.viaferratasobron.com/ferrata-la-cresta/",
+    "ta": "https://www.viaferratasobron.com/ferrata-la-cresta/",
+    "restr": "https://www.viaferratasobron.com/",
+    "precio": "https://www.viaferratasobron.com/",
+    "web_oficial": "https://www.viaferratasobron.com/"
+   },
+   "nota": "Es el tramo 3 de la Vía Ferrata La Cresta de Sobrón (la web lo da como no apto para principiantes). Ticket y reserva de toda La Cresta. Duración de 3 h para toda la ferrata, sin desglose."
+  },
+  {
+   "id": "F-OSM-0053",
+   "nombre": "El Cáliz",
+   "campos": {
+    "ta": 5,
+    "td": 120,
+    "tr": 45,
+    "desnivel_m": 120,
+    "longitud_m": 300,
+    "restr": "Acceso libre con material propio; vía solo de subida; edad mínima recomendada 14 años acompañado de un adulto; prohibido con riesgo de tormenta",
+    "precio": "Guía 40 €/persona con material, mínimo 2 personas; alquiler de equipo completo 20 € con reserva previa (tarifas 2023)",
+    "web_oficial": "http://ferrataelcaliz.es/"
+   },
+   "fuentes": [
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-el-caliz",
+    "http://ferrataelcaliz.es/",
+    "http://ferrataelcaliz.es/tarifas.html"
+   ],
+   "fuentes_por_campo": {
+    "ta": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-el-caliz",
+    "td": "http://ferrataelcaliz.es/",
+    "tr": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-el-caliz",
+    "desnivel_m": "http://ferrataelcaliz.es/",
+    "longitud_m": "http://ferrataelcaliz.es/",
+    "restr": "http://ferrataelcaliz.es/",
+    "precio": "http://ferrataelcaliz.es/tarifas.html",
+    "web_oficial": "http://ferrataelcaliz.es/"
+   },
+   "nota": "La web oficial no usa la escala K: salida derecha «Algo difícil» y salida izquierda «Difícil» (puente tibetano opcional); via-ferrata.de da B/C. Se mantiene el K3 actual sin confirmar. td: «Horario 2 h» de la web oficial (no aclara si incluye aproximación y regreso). ta (5 min) y tr (45 min, bajando por la zona de Covalanas) son de via-ferrata.de."
+  },
+  {
+   "id": "F-OSM-0079",
+   "nombre": "Vía Ferrata Harri Gorri (K5)",
+   "campos": {
+    "K": "K5",
+    "longitud_m": 500,
+    "ta": 15,
+    "restr": "Acceso de uso restringido: ticket de acceso obligatorio con reserva online de franja horaria (30 min para entrar, aforo limitado); sanciones de 100 a 3.000 € por acceder sin ticket o sin material. Edad mínima 15 años y altura mínima 1,60 m; sin escapes después del primer puente",
+    "precio": "2 €/persona en temporada baja (1 ene–15 mar y 16 sep–31 dic) y 3 €/persona en temporada alta (16 mar–15 sep), IVA incluido, por cada ferrata (año no indicado; web ©2025)",
+    "web_oficial": "https://www.viaferratasobron.com/"
+   },
+   "fuentes": [
+    "https://www.viaferratasobron.com/ferrata-harri-gorri/",
+    "https://www.viaferratasobron.com/"
+   ],
+   "fuentes_por_campo": {
+    "K": "https://www.viaferratasobron.com/ferrata-harri-gorri/",
+    "longitud_m": "https://www.viaferratasobron.com/ferrata-harri-gorri/",
+    "ta": "https://www.viaferratasobron.com/ferrata-harri-gorri/",
+    "restr": "https://www.viaferratasobron.com/ferrata-harri-gorri/",
+    "precio": "https://www.viaferratasobron.com/",
+    "web_oficial": "https://www.viaferratasobron.com/"
+   },
+   "nota": "La web oficial da una duración aproximada de 3 h (no aclara si incluye aproximación y regreso; no se pone td). Tiene 3 puentes (dos de 45 m) y un descenso vertical de unos 100 m. Se recomiendan guantes y cabo de reposo."
+  },
+  {
+   "id": "F-OSM-0091",
+   "nombre": "Vía Ferrata Socastillo",
+   "campos": {
+    "K": "K3",
+    "ta": 15,
+    "td": 90,
+    "desnivel_m": 500,
+    "longitud_m": 900,
+    "restr": "Acceso libre (recomendado ir con guía si no hay experiencia)"
+   },
+   "fuentes": [
+    "https://turismodecantabria.com/wp-content/uploads/2023/06/f9ab27d7-13c5-f3f8-e85f-bdf28f3fac39.pdf",
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-sacastillo",
+    "https://cantabriaspain.co.uk/enjoy-it/sports/via-ferratas/"
+   ],
+   "fuentes_por_campo": {
+    "K": "https://turismodecantabria.com/wp-content/uploads/2023/06/f9ab27d7-13c5-f3f8-e85f-bdf28f3fac39.pdf",
+    "ta": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-sacastillo",
+    "td": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-sacastillo",
+    "desnivel_m": "https://turismodecantabria.com/wp-content/uploads/2023/06/f9ab27d7-13c5-f3f8-e85f-bdf28f3fac39.pdf",
+    "longitud_m": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-sacastillo",
+    "restr": "https://cantabriaspain.co.uk/enjoy-it/sports/via-ferratas/"
+   },
+   "nota": "Turismo de Cantabria (folleto de Liébana): K3 «Algo difícil», 1.900 m de ida y vuelta, desnivel 500 m y unas 2 h 30 min en total; sale del Mirador de Peñallana (Villaverde). via-ferrata.de: 900 m equipados, en sentido único, ta 15 min, 1,5 h de recorrido (acaba en el mismo mirador, sin regreso aparte), y 251 m de desnivel para toda la excursión, lo que no cuadra con los 500 m oficiales. Puente colgante de 50 m."
+  },
+  {
+   "id": "F-OSM-0098",
+   "nombre": "Vía Ferrata El Torreón de Liérganes",
+   "campos": {
+    "K": "K2 (tramo de iniciación) y K4 (tramo medio)",
+    "ta": 7,
+    "td": 20,
+    "tr": 35,
+    "desnivel_m": 70,
+    "restr": "Tirolina de 25 m obligatoria y sin escapes; para la zona de rápeles hacen falta 2 cuerdas de 40 m o 1 de 80 m; poca cobertura en el acceso",
+    "precio": "Con guía: K2 28 €, K4 35 €, K2+rápel 43 €, K4+rápel 50 € por persona (año no indicado)",
+    "web_oficial": "https://viaferrataeltorreonlierganes.com/"
+   },
+   "fuentes": [
+    "https://viaferrataeltorreonlierganes.com/",
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-el-torreon-de-lierganez"
+   ],
+   "fuentes_por_campo": {
+    "K": "https://viaferrataeltorreonlierganes.com/",
+    "ta": "https://viaferrataeltorreonlierganes.com/",
+    "td": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-el-torreon-de-lierganez",
+    "tr": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-el-torreon-de-lierganez",
+    "desnivel_m": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-el-torreon-de-lierganez",
+    "restr": "https://viaferrataeltorreonlierganes.com/",
+    "precio": "https://viaferrataeltorreonlierganes.com/",
+    "web_oficial": "https://viaferrataeltorreonlierganes.com/"
+   },
+   "nota": "Web oficial de Alto Miera Asón Aventura, que construyó la vía: dos tramos, K2 y K4; aproximación de 7 min (via-ferrata.de da 5 min). td 20 min, tr 35 min y unos 70 m de altura son de via-ferrata.de, que describe el tramo K2 (B/C). Se puede hacer por libre con material homologado."
+  },
+  {
+   "id": "F-OSM-0099",
+   "nombre": "Vía ferrata de Socueva",
+   "campos": {
+    "ta": 33,
+    "td": 180,
+    "tr": 53,
+    "desnivel_m": 250,
+    "longitud_m": 550,
+    "restr": "Acceso libre con material propio; vía solo de subida; se recomienda llevar una cuerda de 30 m; edad mínima recomendada 14 años acompañado de un adulto",
+    "precio": "Guía 60 €/persona con material, mínimo 2 personas; alquiler de equipo 20 € con reserva previa (tarifas 2022; la web pone «20222»)",
+    "web_oficial": "https://www.ferratadesocueva.es/"
+   },
+   "fuentes": [
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-en-socueva-arredondo",
+    "https://www.ferratadesocueva.es/",
+    "https://www.ferratadesocueva.es/tarifas.html"
+   ],
+   "fuentes_por_campo": {
+    "ta": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-en-socueva-arredondo",
+    "td": "https://www.ferratadesocueva.es/",
+    "tr": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-en-socueva-arredondo",
+    "desnivel_m": "https://www.ferratadesocueva.es/",
+    "longitud_m": "https://www.ferratadesocueva.es/",
+    "restr": "https://www.ferratadesocueva.es/",
+    "precio": "https://www.ferratadesocueva.es/tarifas.html",
+    "web_oficial": "https://www.ferratadesocueva.es/"
+   },
+   "nota": "La web oficial no da grado K: «Extremadamente difícil»; via-ferrata.de da KS4 (C/D), MD. Se mantiene el K5 actual sin confirmar. td: «Horario 3 h» de la web oficial (no aclara si incluye aproximación). ta = 30+3 min y tr = 30+3+20 min, sumando los tramos que da via-ferrata.de. Desnivel de toda la excursión según via-ferrata.de: 395 m."
+  },
+  {
+   "id": "F-OSM-0100",
+   "nombre": "Vía ferrata El Risco",
+   "campos": {
+    "td": 120,
+    "desnivel_m": 80,
+    "longitud_m": 250,
+    "restr": "Acceso libre con material propio; vía solo de subida; edad mínima recomendada 14 años acompañado de un adulto",
+    "precio": "Guía 40 €/persona con material, mínimo 2 personas; alquiler de equipo 20 € con reserva previa (tarifas 2022)",
+    "web_oficial": "http://www.ferrataelrisco.es/"
+   },
+   "fuentes": [
+    "http://www.ferrataelrisco.es/",
+    "http://www.ferrataelrisco.es/tarifas.html"
+   ],
+   "fuentes_por_campo": {
+    "td": "http://www.ferrataelrisco.es/",
+    "desnivel_m": "http://www.ferrataelrisco.es/",
+    "longitud_m": "http://www.ferrataelrisco.es/",
+    "restr": "http://www.ferrataelrisco.es/",
+    "precio": "http://www.ferrataelrisco.es/tarifas.html",
+    "web_oficial": "http://www.ferrataelrisco.es/"
+   },
+   "nota": "La web oficial no da grado K: «Difícil+ / MD-» (con puente nepalí opcional). Se mantiene el K4 actual sin confirmar. td: «Horario 2 h» de la web oficial. Está en Matienzo (Ruesga)."
+  },
+  {
+   "id": "F-OSM-0101",
+   "nombre": "Vía ferrata La Concha",
+   "campos": {
+    "td": 180,
+    "desnivel_m": 80,
+    "longitud_m": 750,
+    "restr": "Acceso libre con material propio; rápel obligatorio: hay que llevar 2 cuerdas de 60 m y polea tándem para cable; vía solo de subida; edad mínima recomendada 14 años",
+    "precio": "Alquiler de equipo 20 € (tarifas 2022; no da precio de guía)",
+    "web_oficial": "http://www.ferratadelaconcha.es/"
+   },
+   "fuentes": [
+    "http://www.ferratadelaconcha.es/",
+    "http://www.ferratadelaconcha.es/tarifas.html"
+   ],
+   "fuentes_por_campo": {
+    "td": "http://www.ferratadelaconcha.es/",
+    "desnivel_m": "http://www.ferratadelaconcha.es/",
+    "longitud_m": "http://www.ferratadelaconcha.es/",
+    "restr": "http://www.ferratadelaconcha.es/",
+    "precio": "http://www.ferratadelaconcha.es/tarifas.html",
+    "web_oficial": "http://www.ferratadelaconcha.es/"
+   },
+   "nota": "La web oficial no da grado K: «MD, Muy difícil», con 3 puentes, 2 tirolinas y 1 rápel. Se mantiene el K4 actual sin confirmar. td: «Horario 3 h» de la web oficial. Está en San Roque de Riomiera."
+  },
+  {
+   "id": "F-OSM-0102",
+   "nombre": "Vía ferrata Valderredible",
+   "campos": {},
+   "fuentes": [],
+   "fuentes_por_campo": {},
+   "nota": "Turismo de Cantabria (portal oficial en inglés) cuenta la ferrata de Valderredible, en Villaescusa de Ebro, entre las 14 de la región, con acceso libre. Un artículo de vivecamino.com (sin fecha) la da como proyectada, con 2 puentes tibetanos, y salida y regreso en la zona recreativa de Villaescusa de Ebro. No se encontraron grado, tiempos, desnivel ni longitud en una fuente que se pudiera leer; deandar estaba bloqueado."
+  },
+  {
+   "id": "F-OSM-0104",
+   "nombre": "Vía ferrata de Pandillo",
+   "campos": {
+    "desnivel_m": 140,
+    "longitud_m": 195,
+    "restr": "Edad mínima 14 años; material obligatorio: casco, arnés, disipador y calzado de montaña"
+   },
+   "fuentes": [
+    "https://turismodecantabria.com/noticias/marcano-inaugura-la-via-ferrata-de-pandillo-y-anuncia-su-apoyo-para-prolongar-con-dos-vias-mas-el-acceso-hasta-castro-valnera/"
+   ],
+   "fuentes_por_campo": {
+    "desnivel_m": "https://turismodecantabria.com/noticias/marcano-inaugura-la-via-ferrata-de-pandillo-y-anuncia-su-apoyo-para-prolongar-con-dos-vias-mas-el-acceso-hasta-castro-valnera/",
+    "longitud_m": "https://turismodecantabria.com/noticias/marcano-inaugura-la-via-ferrata-de-pandillo-y-anuncia-su-apoyo-para-prolongar-con-dos-vias-mas-el-acceso-hasta-castro-valnera/",
+    "restr": "https://turismodecantabria.com/noticias/marcano-inaugura-la-via-ferrata-de-pandillo-y-anuncia-su-apoyo-para-prolongar-con-dos-vias-mas-el-acceso-hasta-castro-valnera/"
+   },
+   "nota": "Noticia oficial de Turismo de Cantabria (8/04/2022) sobre la inauguración en Vega de Pas: 195 m de recorrido y 140 m de desnivel; no da grado ni tiempos. Se mantiene el K3 actual sin confirmar (Wikiloc la cita como K2-K3, pero no se pudo leer)."
+  },
+  {
+   "id": "F-OSM-0105",
+   "nombre": "Callejomadero",
+   "campos": {
+    "K": "K4 (física) / K5 (psicológica)",
+    "td": 120,
+    "desnivel_m": 75,
+    "longitud_m": 300,
+    "restr": "Acceso libre con material propio; rápel de 40 m obligatorio (2 cuerdas de 40 m, descensor y frontal); una vez abajo solo se sale por la propia vía; vía de sentido único; edad mínima recomendada 16 años acompañado de un adulto; barro permanente; prohibido salir de la zona acotada al pie del rápel",
+    "precio": "Guía: precio a consultar, mínimo 2 personas; alquiler de equipo 20 € y no se alquilan cuerdas (tarifas 2022)",
+    "web_oficial": "https://www.ferratasdecantabria.es/callejomadero/"
+   },
+   "fuentes": [
+    "https://www.ferratasdecantabria.es/callejomadero/",
+    "https://www.ferratasdecantabria.es/callejomadero/tarifas.html"
+   ],
+   "fuentes_por_campo": {
+    "K": "https://www.ferratasdecantabria.es/callejomadero/",
+    "td": "https://www.ferratasdecantabria.es/callejomadero/",
+    "desnivel_m": "https://www.ferratasdecantabria.es/callejomadero/",
+    "longitud_m": "https://www.ferratasdecantabria.es/callejomadero/",
+    "restr": "https://www.ferratasdecantabria.es/callejomadero/",
+    "precio": "https://www.ferratasdecantabria.es/callejomadero/tarifas.html",
+    "web_oficial": "https://www.ferratasdecantabria.es/callejomadero/"
+   },
+   "nota": "Web oficial: desnivel de 70 m de bajada y 75 m de subida (se pone 75), recorrido de 300 m y horario de 2 h. Puente tibetano de 30 m. via-ferrata.de da una dificultad D. Confirmado lo que sacó el otro agente (2 h)."
+  },
+  {
+   "id": "F-OSM-0106",
+   "nombre": "El Calera",
+   "campos": {
+    "K": "K4",
+    "td": 120,
+    "desnivel_m": 60,
+    "longitud_m": 350,
+    "restr": "Acceso libre con material propio; no entrar si el río lleva caudal (barranco que puede crecer con tormentas); sentido único de sur a norte; polea tándem para cable de 12 mm y cuerda de 30 m obligatorias; edad mínima recomendada 14 años",
+    "precio": "Guía 50 €/persona con material, mínimo 2 personas; alquiler de equipo 20 €, polea 10 € (tarifas 2022)",
+    "web_oficial": "http://www.ferratadelcalera.es/"
+   },
+   "fuentes": [
+    "http://www.ferratadelcalera.es/",
+    "http://www.ferratadelcalera.es/tarifas.html"
+   ],
+   "fuentes_por_campo": {
+    "K": "http://www.ferratadelcalera.es/",
+    "td": "http://www.ferratadelcalera.es/",
+    "desnivel_m": "http://www.ferratadelcalera.es/",
+    "longitud_m": "http://www.ferratadelcalera.es/",
+    "restr": "http://www.ferratadelcalera.es/",
+    "precio": "http://www.ferratadelcalera.es/tarifas.html",
+    "web_oficial": "http://www.ferratadelcalera.es/"
+   },
+   "nota": "La web oficial se leyó por http; por https falla el certificado. 2 puentes y 1 tirolina. td: «Horario 2 h»."
+  },
+  {
+   "id": "F-OSM-0110",
+   "nombre": "Vía ferrata Peñaruscos K6",
+   "campos": {
+    "K": "K6"
+   },
+   "fuentes": [
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-penarruscos"
+   ],
+   "fuentes_por_campo": {
+    "K": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-penarruscos"
+   },
+   "nota": "via-ferrata.de: clasificada K6 (E), corta, vertical y con desplomes; unas 1,5 h en total. Sale junto a Escalera al Cielo. No se encontraron desnivel, longitud ni tiempos parciales en fuentes que se pudieran leer. Turismo de Cantabria la incluye en su lista de ferratas con acceso libre."
+  },
+  {
+   "id": "F-OSM-0111",
+   "nombre": "Vía Ferrata Escalera al Cielo K3",
+   "campos": {
+    "K": "K3"
+   },
+   "fuentes": [
+    "https://www.canoaaventura.com/actividad/via-ferrata-escalera-al-cielo-y-el-milar/"
+   ],
+   "fuentes_por_campo": {
+    "K": "https://www.canoaaventura.com/actividad/via-ferrata-escalera-al-cielo-y-el-milar/"
+   },
+   "nota": "K3 según Canoa Aventura (empresa de guías); via-ferrata.de da B/C y una vuelta de 1 h en total. Es básicamente una escalera de unos 50 m casi vertical; se suele encadenar con El Milar (guiado: Canoa Aventura 2 h 30 min, desde 64 €; El Portal de Picos 4 h, 75 €/persona). No se encontraron desnivel ni longitud de la vía."
+  },
+  {
+   "id": "F-OSM-0139",
+   "nombre": "Vía ferrata El Milar",
+   "campos": {
+    "K": "K3",
+    "ta": 5,
+    "td": 30,
+    "tr": 23,
+    "longitud_m": 200,
+    "restr": "Acceso libre (recomendado ir con guía si no hay experiencia)"
+   },
+   "fuentes": [
+    "https://www.canoaaventura.com/actividad/via-ferrata-escalera-al-cielo-y-el-milar/",
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-de-pozo-del-milar",
+    "https://cantabriaspain.co.uk/enjoy-it/sports/via-ferratas/"
+   ],
+   "fuentes_por_campo": {
+    "K": "https://www.canoaaventura.com/actividad/via-ferrata-escalera-al-cielo-y-el-milar/",
+    "ta": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-de-pozo-del-milar",
+    "td": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-de-pozo-del-milar",
+    "tr": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-de-pozo-del-milar",
+    "longitud_m": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-de-pozo-del-milar",
+    "restr": "https://cantabriaspain.co.uk/enjoy-it/sports/via-ferratas/"
+   },
+   "nota": "K3 según Canoa Aventura y Geographica; via-ferrata.de da KS3 (B/C), MF+. Según via-ferrata.de es de 2014 y mide 200 m; la trepada es de unos 80 m de desnivel y se baja por una tirolina de 25 m sobre el Deva. tr = 15+8 min (tramos de via-ferrata.de). Desnivel total de la excursión: 120 m (via-ferrata.de) o 160 m (Geographica); no se pone como desnivel de la vía."
+  },
+  {
+   "id": "F-OSM-0112",
+   "nombre": "Vía Ferrata Ungino (tramo I)",
+   "campos": {
+    "K": "K2"
+   },
+   "fuentes": [
+    "https://pyrenaica.emf.eus/wp-content/uploads/hemeroteka/263/pdf/pyrenaica_263_10.pdf"
+   ],
+   "fuentes_por_campo": {
+    "K": "https://pyrenaica.emf.eus/wp-content/uploads/hemeroteka/263/pdf/pyrenaica_263_10.pdf"
+   },
+   "nota": "La revista Pyrenaica (federación vasca) cita la «Vía Ferrata de Ungino (K2)» como el único itinerario equipado de la provincia, pero no la divide en tramos. Este punto es el tramo I. No se encontraron tiempos, desnivel ni longitud."
+  },
+  {
+   "id": "F-OSM-0113",
+   "nombre": "Vía Ferrata Ungino (tramo sin equipar)",
+   "campos": {},
+   "fuentes": [],
+   "fuentes_por_campo": {},
+   "nota": "Es el tramo sin equipar entre los tramos I y II de la ferrata de Ungino (según OSM). No se le aplica grado; Pyrenaica da K2 para la ferrata en conjunto."
+  },
+  {
+   "id": "F-OSM-0114",
+   "nombre": "Vía Ferrata Ungino (tramo II)",
+   "campos": {
+    "K": "K2"
+   },
+   "fuentes": [
+    "https://pyrenaica.emf.eus/wp-content/uploads/hemeroteka/263/pdf/pyrenaica_263_10.pdf"
+   ],
+   "fuentes_por_campo": {
+    "K": "https://pyrenaica.emf.eus/wp-content/uploads/hemeroteka/263/pdf/pyrenaica_263_10.pdf"
+   },
+   "nota": "Es el tramo II de la ferrata de Ungino. El K2 lo da Pyrenaica para toda la ferrata, sin dividirla en tramos. No se encontraron más datos."
+  },
+  {
+   "id": "F-MM-0076",
+   "nombre": "Vía Ferrata de Camaleño",
+   "campos": {
+    "K": "K1–K5 según la variante (K1 iniciación, K2 sin puente tibetano, K4 con puente tibetano, K5 travesía)",
+    "desnivel_m": 120,
+    "longitud_m": 900,
+    "restr": "Acceso libre (recomendado ir con guía si no hay experiencia)"
+   },
+   "fuentes": [
+    "https://turismodecantabria.com/wp-content/uploads/2023/06/f9ab27d7-13c5-f3f8-e85f-bdf28f3fac39.pdf",
+    "https://cantabriaspain.co.uk/enjoy-it/sports/via-ferratas/"
+   ],
+   "fuentes_por_campo": {
+    "K": "https://turismodecantabria.com/wp-content/uploads/2023/06/f9ab27d7-13c5-f3f8-e85f-bdf28f3fac39.pdf",
+    "desnivel_m": "https://turismodecantabria.com/wp-content/uploads/2023/06/f9ab27d7-13c5-f3f8-e85f-bdf28f3fac39.pdf",
+    "longitud_m": "https://turismodecantabria.com/wp-content/uploads/2023/06/f9ab27d7-13c5-f3f8-e85f-bdf28f3fac39.pdf",
+    "restr": "https://cantabriaspain.co.uk/enjoy-it/sports/via-ferratas/"
+   },
+   "nota": "Folleto oficial de Turismo de Cantabria (Liébana): sale del aparcamiento de Los Llanos (Camaleño), 900 m de ida y vuelta, 120 m de desnivel y entre 1 y 2 h. Geographica da K3, 1 km y 70 m. via-ferrata.de: aproximación de 5–10 min y regreso de 15–20 min (son intervalos y no se ponen en ta/tr)."
+  },
+  {
+   "id": "F-MM-0077",
+   "nombre": "Vía Ferrata Vidosa",
+   "campos": {
+    "restr": "Dentro del parque de pago Vidosa Multiaventura; por libre hay que pagar la entrada",
+    "precio": "Por libre 12 € (entrada al parque y seguro, sin material ni monitor; año no indicado)",
+    "web_oficial": "https://vidosamultiaventura.com/"
+   },
+   "fuentes": [
+    "https://vidosamultiaventura.com/tarifas/",
+    "https://www.turismoasturias.es/es/organiza-tu-viaje/deporte-y-aventura/aventura/multiaventura-vidosa"
+   ],
+   "fuentes_por_campo": {
+    "restr": "https://vidosamultiaventura.com/tarifas/",
+    "precio": "https://vidosamultiaventura.com/tarifas/",
+    "web_oficial": "https://www.turismoasturias.es/es/organiza-tu-viaje/deporte-y-aventura/aventura/multiaventura-vidosa"
+   },
+   "nota": "Vidosa es un parque con 7 ferratas en el desfiladero de los Beyos (Ponga), sin escala K. Las que llevan el nombre Vidosa son «Vidosa por la Cascada» (F3: 300 m de recorrido, 3 h 30 min contando aproximación y descenso; la ficha la llama a la vez de muy alta y de media dificultad) y «Vidosa por el Espolón» (F4: dificultad alta, 400 m, 3 h 30 min). No se sabe a cuál corresponde este punto, así que no se ponen longitud ni tiempos. No hay fuente para el K6 actual."
+  },
+  {
+   "id": "F-EUS-0001",
+   "nombre": "Vía ferrata del Leitzaran",
+   "campos": {
+    "K": "K2",
+    "desnivel_m": 350,
+    "longitud_m": 220,
+    "restr": "Solo como visita guiada con reserva (incluye guía, material y seguro); altura mínima 140 cm y peso máximo 120 kg",
+    "precio": "42 € tarifa normal, con descuentos del 20% (año no indicado)",
+    "web_oficial": "https://www.leitzaran-andoain.eus/es/viaferrataleitzaran/"
+   },
+   "fuentes": [
+    "https://www.leitzaran-andoain.eus/",
+    "https://www.leitzaran-andoain.eus/es/viaferrataleitzaran/"
+   ],
+   "fuentes_por_campo": {
+    "K": "https://www.leitzaran-andoain.eus/",
+    "desnivel_m": "https://www.leitzaran-andoain.eus/",
+    "longitud_m": "https://www.leitzaran-andoain.eus/es/viaferrataleitzaran/",
+    "restr": "https://www.leitzaran-andoain.eus/es/viaferrataleitzaran/",
+    "precio": "https://www.leitzaran-andoain.eus/es/viaferrataleitzaran/",
+    "web_oficial": "https://www.leitzaran-andoain.eus/es/viaferrataleitzaran/"
+   },
+   "nota": "Web del Centro de Visitantes de Leitzaran (Andoain), que la gestiona. En euskera: K2, 320 m de distancia, 2–3 h y 350 m de desnivel acumulado (puede incluir el camino). En castellano: tirolina de unos 70 m sobre el río y luego 220 m de vía ferrata; se vuelve por pista hasta el centro. euskadi.eus la registra como «libre pagando entrada»."
+  },
+  {
+   "id": "F-OSM-0063",
+   "nombre": "Vía ferrata Pasarela de la Espeja",
+   "campos": {
+    "ta": 15,
+    "tr": 75,
+    "epoca": "Todo el año, evitando días de tormenta",
+    "restr": "Menores de 16 años solo acompañados de un adulto; rápel opcional de 29 m desde la pasarela"
+   },
+   "fuentes": [
+    "https://www.terranostrum.es/senderismo/soria/tierra-del-burgo/espeja-de-san-marcelino/via-ferrata-pasarela-de-espeja"
+   ],
+   "fuentes_por_campo": {
+    "ta": "https://www.terranostrum.es/senderismo/soria/tierra-del-burgo/espeja-de-san-marcelino/via-ferrata-pasarela-de-espeja",
+    "tr": "https://www.terranostrum.es/senderismo/soria/tierra-del-burgo/espeja-de-san-marcelino/via-ferrata-pasarela-de-espeja",
+    "epoca": "https://www.terranostrum.es/senderismo/soria/tierra-del-burgo/espeja-de-san-marcelino/via-ferrata-pasarela-de-espeja",
+    "restr": "https://www.terranostrum.es/senderismo/soria/tierra-del-burgo/espeja-de-san-marcelino/via-ferrata-pasarela-de-espeja"
+   },
+   "nota": "Ninguna fuente da grado K: Terranostrum la califica «Alta D+» por el tramo equipado y via-ferrata.de D/E con dos variantes (una fácil y otra nueva con dos puentes nepalíes). Terranostrum da 390 m de distancia, sin precisar los metros equipados. Duración total 1,5 h según via-ferrata.de. Ficha de Turismo Castilla y León sin datos técnicos. No se pudo leer deandar (permiso no concedido)."
+  },
+  {
+   "id": "F-OSM-0065",
+   "nombre": "Vai ferrata Flores y lagunas",
+   "campos": {
+    "K": "K2-K4",
+    "desnivel_m": 150,
+    "epoca": "Primavera, verano y otoño; cerrada en invierno",
+    "restr": "Uso con permiso previo de la junta vecinal (a partir de 10 años); máx. 50 usuarios/día; prohibida de noche y con hielo, nieve, lluvia o tormenta; no se usa en días hábiles de caza del rebeco",
+    "web_oficial": "https://www.naturocio.net"
+   },
+   "fuentes": [
+    "https://deandar.com/pdf/ferratas/floreslagunas-valledearbas-o.pdf"
+   ],
+   "fuentes_por_campo": {
+    "K": "https://deandar.com/pdf/ferratas/floreslagunas-valledearbas-o.pdf",
+    "desnivel_m": "https://deandar.com/pdf/ferratas/floreslagunas-valledearbas-o.pdf",
+    "epoca": "https://deandar.com/pdf/ferratas/floreslagunas-valledearbas-o.pdf",
+    "restr": "https://deandar.com/pdf/ferratas/floreslagunas-valledearbas-o.pdf",
+    "web_oficial": "https://deandar.com/pdf/ferratas/floreslagunas-valledearbas-o.pdf"
+   },
+   "nota": "Datos de la reseña PDF de Deandar: aproximación de 1 km (100 m de desnivel) y regreso de 2 km, sin tiempos por tramo; 2-3 h en total desde Cubillas de Arbas; 600 m de recorrido (Terranostrum dice unos 500 m). Los permisos los gestiona Naturocio Valle de Arbas. Terranostrum también cita las vedas de rebeco, corzo y lobo. No consta el cierre del 1 de mayo al 15 de julio (nidificación) que figura en el My Maps."
+  },
+  {
+   "id": "F-OSM-0066",
+   "nombre": "Via ferrata El Ranero",
+   "campos": {
+    "K": "K2-K3",
+    "tr": 60,
+    "desnivel_m": 25,
+    "longitud_m": 150
+   },
+   "fuentes": [
+    "https://www.terranostrum.es/senderismo/burgos/via-ferrata-el-ranero"
+   ],
+   "fuentes_por_campo": {
+    "K": "https://www.terranostrum.es/senderismo/burgos/via-ferrata-el-ranero",
+    "tr": "https://www.terranostrum.es/senderismo/burgos/via-ferrata-el-ranero",
+    "desnivel_m": "https://www.terranostrum.es/senderismo/burgos/via-ferrata-el-ranero",
+    "longitud_m": "https://www.terranostrum.es/senderismo/burgos/via-ferrata-el-ranero"
+   },
+   "nota": "Ranero I de Huerta de Rey. El conjunto tiene tres tramos combinables: Ranero I (K2-K3), Ranero II (K3-K4) y Ranero III (K4). via-ferrata.de confirma los grados y las longitudes. La longitud es la de recorrido que da Terranostrum."
+  },
+  {
+   "id": "F-OSM-0067",
+   "nombre": "Via ferrata El Ranero II",
+   "campos": {
+    "K": "K3-K4",
+    "tr": 90,
+    "desnivel_m": 25,
+    "longitud_m": 200
+   },
+   "fuentes": [
+    "https://www.terranostrum.es/senderismo/burgos/via-ferrata-el-ranero"
+   ],
+   "fuentes_por_campo": {
+    "K": "https://www.terranostrum.es/senderismo/burgos/via-ferrata-el-ranero",
+    "tr": "https://www.terranostrum.es/senderismo/burgos/via-ferrata-el-ranero",
+    "desnivel_m": "https://www.terranostrum.es/senderismo/burgos/via-ferrata-el-ranero",
+    "longitud_m": "https://www.terranostrum.es/senderismo/burgos/via-ferrata-el-ranero"
+   },
+   "nota": "Es el tramo Ranero II de la vía ferrata El Ranero (Huerta de Rey), más técnico que Ranero I. Existe además Ranero III (K4, 150 m, 40 m de desnivel). Grados confirmados también en via-ferrata.de."
+  },
+  {
+   "id": "F-OSM-0076",
+   "nombre": "Via ferrata Miraveche Silanes K3",
+   "campos": {
+    "K": "K3",
+    "desnivel_m": 50
+   },
+   "fuentes": [
+    "https://www.geographica.es/uploads/viajes/v3354-ferratas-de-las-merindades-y-el-sobron.pdf"
+   ],
+   "fuentes_por_campo": {
+    "K": "https://www.geographica.es/uploads/viajes/v3354-ferratas-de-las-merindades-y-el-sobron.pdf",
+    "desnivel_m": "https://www.geographica.es/uploads/viajes/v3354-ferratas-de-las-merindades-y-el-sobron.pdf"
+   },
+   "nota": "Vía del desfiladero de la Canaleja (Silanes). Programa de Geographica: K3 con un tramo K4 más reciente, unos 1 km de recorrido, +50/−50 m y dos escapes (antes de la pasarela y antes del péndulo). Digital de León da 1,5 h, sentido único, y menciona alquiler de equipo en Miraveche. Desde junio de 2025 existe además la «Vía Ferrata Cuestacer» de Silanes (K3+, 341 m): no está claro a qué trazado OSM corresponde."
+  },
+  {
+   "id": "F-OSM-0077",
+   "nombre": "Via ferrata Cigüenza",
+   "campos": {
+    "K": "K2",
+    "restr": "Recomendada para mayores de 14 años y más de 40 kg"
+   },
+   "fuentes": [
+    "https://digitaldeleon.com/castilla-y-leon/7-mejores-vias-ferratas"
+   ],
+   "fuentes_por_campo": {
+    "K": "https://digitaldeleon.com/castilla-y-leon/7-mejores-vias-ferratas",
+    "restr": "https://digitaldeleon.com/castilla-y-leon/7-mejores-vias-ferratas"
+   },
+   "nota": "Digital de León: nivel K2 con un resalte final K4 opcional, recorrido horizontal a 5 min de Villarcayo. No se encontraron tiempos, desnivel ni longitud en una fuente legible. No se pudo leer deandar (permiso no concedido)."
+  },
+  {
+   "id": "F-OSM-0080",
+   "nombre": "Via ferrata Cuerda la Graja",
+   "campos": {
+    "K": "K1 (variantes K2, K3 y K4)",
+    "desnivel_m": 100,
+    "restr": "De pago; registro previo en la caseta del aparcamiento de Castroviejo; gestión por concesión (Aventura Urbión, tel. 617 37 10 69)"
+   },
+   "fuentes": [
+    "https://www.terranostrum.es/senderismo/via-ferrata-cuerda-la-graja"
+   ],
+   "fuentes_por_campo": {
+    "K": "https://www.terranostrum.es/senderismo/via-ferrata-cuerda-la-graja",
+    "desnivel_m": "https://www.terranostrum.es/senderismo/via-ferrata-cuerda-la-graja",
+    "restr": "https://www.terranostrum.es/senderismo/via-ferrata-cuerda-la-graja"
+   },
+   "nota": "Duruelo de la Sierra. Terranostrum da 460 m de recorrido y 2 h 30 min en total; su texto solo menciona dos recorridos (K1 y K3), así que no cuadra del todo con la lista de variantes. via-ferrata.de: acceso restringido mediante Aventura Urbión, de pago (reseña de julio de 2024, sin importe). Otra ficha de Terranostrum sobre la actividad guiada de Aventura Urbión indica «cerrada temporalmente hasta nuevo aviso», sin fecha, y precios de la actividad guiada (adultos con tirolina 43 €), que no son tarifa de acceso."
+  },
+  {
+   "id": "F-OSM-0081",
+   "nombre": "Via ferrata Miraveche Silanes K4",
+   "campos": {},
+   "fuentes": [],
+   "fuentes_por_campo": {},
+   "nota": "Es la variante o tramo K4 de la ferrata de Miraveche-Silanes (desfiladero de la Canaleja). Geographica y Digital de León citan una alternativa K4 reciente, sin más datos. Podría tratarse de la nueva Vía Ferrata Cuestacer (K3+, 341 m, abierta en junio de 2025, PDF de Rocjumper), pero no está confirmado: no se aplican datos."
+  },
+  {
+   "id": "F-OSM-0083",
+   "nombre": "Vía Ferrata Lombera",
+   "campos": {
+    "K": "K3",
+    "restr": "Uso libre con material propio; edad mínima 14 años acompañados de un adulto"
+   },
+   "fuentes": [
+    "https://nuevecuatrouno.com/2023/02/17/via-ferrata-arnedillo-inaugura-primera-publica/"
+   ],
+   "fuentes_por_campo": {
+    "K": "https://nuevecuatrouno.com/2023/02/17/via-ferrata-arnedillo-inaugura-primera-publica/",
+    "restr": "https://nuevecuatrouno.com/2023/02/17/via-ferrata-arnedillo-inaugura-primera-publica/"
+   },
+   "nota": "Arnedillo, cresta norte sobre las ermitas de San Andrés y San Blas. Inaugurada el 17-02-2023 por el Gobierno de La Rioja como primera ferrata pública de la comunidad. Itinerario circular de poco menos de 2 km. La web de Arnedillo da 850 m como desnivel, pero en la noticia esa cifra es la altitud alcanzada, así que no se usa. No se encontraron tiempos."
+  },
+  {
+   "id": "F-OSM-0088",
+   "nombre": "Via Ferrata Cueva del Elefante - Cisterna",
+   "campos": {},
+   "fuentes": [],
+   "fuentes_por_campo": {},
+   "nota": "Cistierna, monte La Peralina. Diario de León (01-2023): puente tibetano de 60 m, la vía sube por una pared caliza de la cota 940 a la 1.080 m. Geographica la da como K2/K3 y via-ferrata.de cita dos variantes (moderada y muy difícil). Ninguna fuente oficial da el grado K. Según una reseña de mayo de 2024 era gratuita y el ayuntamiento estudiaba cobrar 4 € (no confirmado). Fuente: https://www.diariodeleon.es/leon/provincia/230117/766255/cistierna-puente-tibetano-60-metros.html"
+  },
+  {
+   "id": "F-OSM-0089",
+   "nombre": "Via Ferrata Portillo de la Reina-Pico Cabron",
+   "campos": {
+    "desnivel_m": 250,
+    "restr": "De pago con reserva en la web del pueblo (portilladelareina.es)",
+    "precio": "4 €"
+   },
+   "fuentes": [
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-pico-del-cabron-portilla-de-la-reina"
+   ],
+   "fuentes_por_campo": {
+    "desnivel_m": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-pico-del-cabron-portilla-de-la-reina",
+    "restr": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-pico-del-cabron-portilla-de-la-reina",
+    "precio": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-pico-del-cabron-portilla-de-la-reina"
+   },
+   "nota": "Portilla de la Reina, abierta en primavera de 2023. via-ferrata.de da el grado C/D, más de 500 m (550 m de distancia) y 1,5 h en total, con un escape en el tramo más difícil. Ofertas comerciales (Yumping) la anuncian como K4. No se pudo leer deandar ni la web del pueblo."
+  },
+  {
+   "id": "F-OSM-0090",
+   "nombre": "Vía Ferrata de Valdeón",
+   "campos": {
+    "K": "K4",
+    "restr": "Permiso individual obligatorio mediante formulario del ayuntamiento; grupos de máx. 6 con 15 min de separación; prohibida a menores de 10 años; uso desde 1 h después del amanecer hasta 1 h antes del ocaso; del 1 de marzo al 31 de julio hay restricciones y hace falta confirmación; cierre por mantenimiento los días 10 y 11 de octubre (año no indicado); Escape 3 cerrado por desprendimiento hasta nuevo aviso (web oficial, leída 2026-12-11)",
+    "precio": "6 € por persona y día (año no indicado)",
+    "web_oficial": "https://valdeon.org/turismo-en-valdeon/reserva-via-ferrata-de-valdeon/"
+   },
+   "fuentes": [
+    "https://valdeon.org/en/valdeon-tourism/via-ferrata-of-valdeon-reservation-form/",
+    "https://valdeon.org/turismo-en-valdeon/reserva-via-ferrata-de-valdeon/"
+   ],
+   "fuentes_por_campo": {
+    "K": "https://valdeon.org/en/valdeon-tourism/via-ferrata-of-valdeon-reservation-form/",
+    "restr": "https://valdeon.org/turismo-en-valdeon/reserva-via-ferrata-de-valdeon/",
+    "precio": "https://valdeon.org/en/valdeon-tourism/via-ferrata-of-valdeon-reservation-form/",
+    "web_oficial": "https://valdeon.org/en/valdeon-tourism/via-ferrata-of-valdeon-reservation-form/"
+   },
+   "nota": "Ayuntamiento de Posada de Valdeón, Picos de Europa. via-ferrata.de: unos 1.200 m, casi 350 m de desnivel, 3 h en total y dos escapes. Su precio de 3 € está desfasado frente a los 6 € de la web oficial. Una reseña de 2022 cita un cierre del tramo inicial por un alud. Ficha técnica oficial en valledevaldeon.es, no leída."
+  },
+  {
+   "id": "F-OSM-0092",
+   "nombre": "Vía Ferrata de Sabero",
+   "campos": {
+    "K": "K4",
+    "ta": 10
+   },
+   "fuentes": [
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-de-valdetorno-sahelices-de-sabero"
+   ],
+   "fuentes_por_campo": {
+    "K": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-de-valdetorno-sahelices-de-sabero",
+    "ta": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-de-valdetorno-sahelices-de-sabero"
+   },
+   "nota": "Vía ferrata de Valdetorno (Sahelices/Olleros de Sabero), con inicio a 42.8285,-5.1731, junto al punto OSM. Según via-ferrata.de: K4 (C/D), unos 400 m, 3 h en total; una reseña de 2024 habla de un pago de 4 €. Geographica: K4 oficial (K3 según los usuarios). Ese mismo PDF dice que se cerró en febrero de 2025 por un desprendimiento, sin confirmar la reapertura: comprobar el estado. No se pudo leer valledesabero.com (permiso no concedido)."
+  },
+  {
+   "id": "F-OSM-0116",
+   "nombre": "2º escape Vía Ferrata de Valdeón",
+   "campos": {},
+   "fuentes": [],
+   "fuentes_por_campo": {},
+   "nota": "No es una ferrata independiente: es el segundo escape de la Vía Ferrata de Valdeón (F-OSM-0090), que según via-ferrata.de tiene dos escapes. Le aplican las normas y el permiso de la vía principal (reserva en valdeon.org). Sin datos propios."
+  },
+  {
+   "id": "F-OSM-0124",
+   "nombre": "Vía Ferrata Tobera K3",
+   "campos": {
+    "web_oficial": "https://www.ciudaddefrias.es/sites/frias/files/Vía-Ferrata-TOBERA_0.pdf"
+   },
+   "fuentes": [
+    "https://www.ciudaddefrias.es/sites/frias/files/Vía-Ferrata-TOBERA_0.pdf"
+   ],
+   "fuentes_por_campo": {
+    "web_oficial": "https://www.ciudaddefrias.es/sites/frias/files/Vía-Ferrata-TOBERA_0.pdf"
+   },
+   "nota": "El Ayuntamiento de Frías publica un PDF de la Vía Ferrata de Tobera, pero no se pudo leer (error 403). No se encontraron datos técnicos en fuentes legibles."
+  },
+  {
+   "id": "F-OSM-0136",
+   "nombre": "Puente tibetano",
+   "campos": {
+    "K": "K3 / K4+ (dos variantes)",
+    "ta": 20,
+    "desnivel_m": 250,
+    "longitud_m": 400,
+    "restr": "Acceso libre y gratuito con material propio (casco, arnés y disipador); no subir con lluvia"
+   },
+   "fuentes": [
+    "https://www.hoteles.net/madrid/brunete/la-primera-via-ferrata-de-madrid-abre-en-san-martin-de-valdeiglesias.html"
+   ],
+   "fuentes_por_campo": {
+    "K": "https://www.hoteles.net/madrid/brunete/la-primera-via-ferrata-de-madrid-abre-en-san-martin-de-valdeiglesias.html",
+    "ta": "https://www.hoteles.net/madrid/brunete/la-primera-via-ferrata-de-madrid-abre-en-san-martin-de-valdeiglesias.html",
+    "desnivel_m": "https://www.hoteles.net/madrid/brunete/la-primera-via-ferrata-de-madrid-abre-en-san-martin-de-valdeiglesias.html",
+    "longitud_m": "https://www.hoteles.net/madrid/brunete/la-primera-via-ferrata-de-madrid-abre-en-san-martin-de-valdeiglesias.html",
+    "restr": "https://www.hoteles.net/madrid/brunete/la-primera-via-ferrata-de-madrid-abre-en-san-martin-de-valdeiglesias.html"
+   },
+   "nota": "Identificación probable, no segura: el trazado OSM se llama solo «Puente tibetano». Se asocia a la Vía Ferrata Carlos Molano (cerro Almodón, San Martín de Valdeiglesias, junto al embalse de San Juan), primera ferrata de Madrid, inaugurada el 28 de mayo de 2026, con un puente tibetano de 15 m. La gestiona el ayuntamiento con el Club Las Cabreras. Fuente periodística, no oficial."
+  },
+  {
+   "id": "F-MM-0078",
+   "nombre": "Vía Ferrata de Baztan/Beartzun",
+   "campos": {
+    "longitud_m": 200,
+    "restr": "Dentro del parque de aventura Baztan Abentura Park, con tarifas y reserva; edad mínima 8 años",
+    "web_oficial": "http://www.navarraaventura.com/index.php/es/"
+   },
+   "fuentes": [
+    "https://www.guide-du-paysbasque.com/es/turismo/descubrir/lugares-turisticos/parques-tematicos/bertiz-arana-479/baztan-abentura-park-4063.html"
+   ],
+   "fuentes_por_campo": {
+    "longitud_m": "https://www.guide-du-paysbasque.com/es/turismo/descubrir/lugares-turisticos/parques-tematicos/bertiz-arana-479/baztan-abentura-park-4063.html",
+    "restr": "https://www.guide-du-paysbasque.com/es/turismo/descubrir/lugares-turisticos/parques-tematicos/bertiz-arana-479/baztan-abentura-park-4063.html",
+    "web_oficial": "https://www.guide-du-paysbasque.com/es/turismo/descubrir/lugares-turisticos/parques-tematicos/bertiz-arana-479/baztan-abentura-park-4063.html"
+   },
+   "nota": "Ferrata de unos 200 m («más de 200 m») del Baztan Abentura Park (Elizondo), con grapas y línea de vida continua. Se supone que es la de Beartzun que da el My Maps, sin confirmación explícita. No se pudieron leer las tarifas de navarraaventura.com ni deandar (permiso no concedido). Sin grado K oficial."
+  },
+  {
+   "id": "F-MM-0079",
+   "nombre": "Vía Ferrata Larraona",
+   "campos": {},
+   "fuentes": [],
+   "fuentes_por_campo": {},
+   "nota": "Larraona (Navarra), vía de iniciación. Las ofertas guiadas (Picuco, Yumping) la califican de fácil o de iniciación, sin grado K, longitud ni desnivel. No se pudo leer deandar (permiso no concedido). Sin datos comprobables de la vía."
+  },
+  {
+   "id": "F-MM-0080",
+   "nombre": "Vía Ferrata el Confinamiento",
+   "campos": {
+    "K": "K2-K3",
+    "ta": 10
+   },
+   "fuentes": [
+    "https://www.manawa.com/en-GB/activity/spain/la-rioja/via-ferrata/via-ferrata-confinamiento-in-ribafrecha-near-logrono-la-rioja/16644"
+   ],
+   "fuentes_por_campo": {
+    "K": "https://www.manawa.com/en-GB/activity/spain/la-rioja/via-ferrata/via-ferrata-confinamiento-in-ribafrecha-near-logrono-la-rioja/16644",
+    "ta": "https://www.manawa.com/en-GB/activity/spain/la-rioja/via-ferrata/via-ferrata-confinamiento-in-ribafrecha-near-logrono-la-rioja/16644"
+   },
+   "nota": "Ribafrecha. Dos tramos: el primero K2 y el segundo K3, con escape; dos puentes colgantes. Datos de la ficha de la actividad guiada (Manawa). via-ferrata.de: grado B, unos 30 min ambos tramos, 1 h en total."
+  },
+  {
+   "id": "F-DEA-0022",
+   "nombre": "Vía ferrata Camino del Infierno",
+   "campos": {
+    "ta": 45,
+    "tr": 90,
+    "longitud_m": 175,
+    "epoca": "Recomendada del 1 de agosto al 31 de diciembre (fuera de la época de anidación de rapaces)",
+    "restr": "Fuera de servicio: se han retirado los anclajes. Evitar la época de nidificación de rapaces"
+   },
+   "fuentes": [
+    "https://www.terranostrum.es/senderismo/burgos/via-ferrata-camino-del-infierno"
+   ],
+   "fuentes_por_campo": {
+    "ta": "https://www.terranostrum.es/senderismo/burgos/via-ferrata-camino-del-infierno",
+    "tr": "https://www.terranostrum.es/senderismo/burgos/via-ferrata-camino-del-infierno",
+    "longitud_m": "https://www.terranostrum.es/senderismo/burgos/via-ferrata-camino-del-infierno",
+    "epoca": "https://www.terranostrum.es/senderismo/burgos/via-ferrata-camino-del-infierno",
+    "restr": "https://www.terranostrum.es/senderismo/burgos/via-ferrata-camino-del-infierno"
+   },
+   "nota": "Quintanilla de las Viñas (Arlanza). Terranostrum indica que la vía está fuera de servicio porque se retiraron los anclajes: comprobar antes de ir. Longitud = cable de acero de 175 m (500 m de distancia total). Dificultad «media-alta», sin grado K. Tiene una tirolina (Puente del Purgatorio, 30 m) según Digital de León."
+  },
+  {
+   "id": "F-MMD-0007",
+   "nombre": "Vía Ferrata de Araúzo de Miel",
+   "campos": {
+    "K": "K2-K4",
+    "tr": 60,
+    "desnivel_m": 25,
+    "longitud_m": 250
+   },
+   "fuentes": [
+    "https://www.terranostrum.es/senderismo/burgos/sierra-de-la-demanda/arauzo-de-miel/via-ferrata-arauzo-de-miel"
+   ],
+   "fuentes_por_campo": {
+    "K": "https://www.terranostrum.es/senderismo/burgos/sierra-de-la-demanda/arauzo-de-miel/via-ferrata-arauzo-de-miel",
+    "tr": "https://www.terranostrum.es/senderismo/burgos/sierra-de-la-demanda/arauzo-de-miel/via-ferrata-arauzo-de-miel",
+    "desnivel_m": "https://www.terranostrum.es/senderismo/burgos/sierra-de-la-demanda/arauzo-de-miel/via-ferrata-arauzo-de-miel",
+    "longitud_m": "https://www.terranostrum.es/senderismo/burgos/sierra-de-la-demanda/arauzo-de-miel/via-ferrata-arauzo-de-miel"
+   },
+   "nota": "Subidas K2, una bajada K2 y otra K3-K4. Tres puentes y un péndulo. Discrepancias: el listado de Terranostrum da 250 m de desnivel (frente a 25 m en su propia ficha) y Digital de León da 150 m de longitud. via-ferrata.de: grado B, 0,5 h, apta para principiantes."
+  },
+  {
+   "id": "F-OSM-0068",
+   "nombre": "Vía Ferrata de la Boca del Infierno",
+   "campos": {
+    "K": "K3",
+    "ta": 15,
+    "td": 60,
+    "tr": 15,
+    "desnivel_m": 80,
+    "longitud_m": 500,
+    "orientacion": "Este",
+    "epoca": "Julio a enero (según ficha Deandar)",
+    "restr": "De pago; autorización y llave en la oficina de turismo de Sacedón antes de entrar; cierres por nidificación de aves; tirolina con polea y cuerda propias (>40 m)",
+    "precio": "3 €/persona según Deandar (comentarios de usuarios hablan de 9 €, sin confirmar)",
+    "web_oficial": "https://turismosacedon.com/index.php/via-ferrata-boca-del-infierno"
+   },
+   "fuentes": [
+    "https://deandar.com/ferratas/via-ferrata-boca-infierno-sacedon"
+   ],
+   "fuentes_por_campo": {
+    "K": "https://deandar.com/ferratas/via-ferrata-boca-infierno-sacedon",
+    "ta": "https://deandar.com/ferratas/via-ferrata-boca-infierno-sacedon",
+    "td": "https://deandar.com/ferratas/via-ferrata-boca-infierno-sacedon",
+    "tr": "https://deandar.com/ferratas/via-ferrata-boca-infierno-sacedon",
+    "desnivel_m": "https://deandar.com/ferratas/via-ferrata-boca-infierno-sacedon",
+    "longitud_m": "https://deandar.com/ferratas/via-ferrata-boca-infierno-sacedon",
+    "orientacion": "https://deandar.com/ferratas/via-ferrata-boca-infierno-sacedon",
+    "epoca": "https://deandar.com/ferratas/via-ferrata-boca-infierno-sacedon",
+    "restr": "https://deandar.com/ferratas/via-ferrata-boca-infierno-sacedon",
+    "precio": "https://deandar.com/ferratas/via-ferrata-boca-infierno-sacedon",
+    "web_oficial": "https://deandar.com/ferratas/via-ferrata-boca-infierno-sacedon"
+   },
+   "nota": "Datos de la ficha de Deandar. K: Deandar la valora K2 pero cita K3 en el catálogo oficial (se deja K3). Época: la ficha dice julio-enero y el texto habla de primavera-otoño por restricciones ambientales; confirmar con turismo de Sacedón. Webs oficiales (turismosacedon.com y pasarela de pago) no se pudieron leer directamente."
+  },
+  {
+   "id": "F-OSM-0084",
+   "nombre": "Vía Ferrata Ventana del Diablo",
+   "campos": {
+    "K": "K3",
+    "ta": 2,
+    "td": 60,
+    "tr": 5,
+    "desnivel_m": 108,
+    "longitud_m": 740,
+    "orientacion": "Norte",
+    "epoca": "Todo el año",
+    "restr": "De pago con reserva obligatoria; permiso de 4 horas; tirolina opcional",
+    "precio": "12 € (6 € federados o con seguro), según Deandar",
+    "web_oficial": "https://www.ferratavillalbadelasierra.com/"
+   },
+   "fuentes": [
+    "https://deandar.com/ferratas/via-ferrata-ventano-diablo"
+   ],
+   "fuentes_por_campo": {
+    "K": "https://deandar.com/ferratas/via-ferrata-ventano-diablo",
+    "ta": "https://deandar.com/ferratas/via-ferrata-ventano-diablo",
+    "td": "https://deandar.com/ferratas/via-ferrata-ventano-diablo",
+    "tr": "https://deandar.com/ferratas/via-ferrata-ventano-diablo",
+    "desnivel_m": "https://deandar.com/ferratas/via-ferrata-ventano-diablo",
+    "longitud_m": "https://deandar.com/ferratas/via-ferrata-ventano-diablo",
+    "orientacion": "https://deandar.com/ferratas/via-ferrata-ventano-diablo",
+    "epoca": "https://deandar.com/ferratas/via-ferrata-ventano-diablo",
+    "restr": "https://deandar.com/ferratas/via-ferrata-ventano-diablo",
+    "precio": "https://deandar.com/ferratas/via-ferrata-ventano-diablo",
+    "web_oficial": "https://deandar.com/ferratas/via-ferrata-ventano-diablo"
+   },
+   "nota": "Deandar la gradúa K3 (el mapa tenía K4 convertido de OSM). Un comentario en Deandar dice que desde finales de mayo de 2026 solo se accede con guía: no verificado; la web oficial no se pudo leer. Confirmar en ferratavillalbadelasierra.com."
+  },
+  {
+   "id": "F-OSM-0093",
+   "nombre": "Vía ferrata de La Muela en La Garganta",
+   "campos": {},
+   "fuentes": [],
+   "fuentes_por_campo": {},
+   "nota": "Sin datos técnicos comprobables en fuentes legibles. spain.info (Turespaña) solo la anuncia como actividad guiada de Gecko Turismo Activo con niveles K1 a K4 (desde 35 €), no como ficha de la vía. ferrataguide.com bloquea a ClaudeBot (no leída); Wikiloc solo se cita. Se mantiene el aviso de mal estado del My Maps."
+  },
+  {
+   "id": "F-OSM-0130",
+   "nombre": "Vía ferrata (sin nombre en OSM)",
+   "campos": {
+    "restr": "Inscripción previa obligatoria y gratuita mediante formulario del Ayuntamiento de Caudete"
+   },
+   "fuentes": [
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-sierra-oliva-caudete?tab=reviews"
+   ],
+   "fuentes_por_campo": {
+    "restr": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-sierra-oliva-caudete?tab=reviews"
+   },
+   "nota": "Identificada por coordenadas: via-ferrata.de sitúa el inicio de la Vía Ferrata Sierra de Oliva (Caudete) en 38.7310, -1.0214, a ~600 m del punto OSM. Escala Hüsler en esa fuente: B/C en general, tramos hasta E/F con variante para el paso más duro (el K6 del mapa viene de OSM y no está confirmado). Recorrido total de 2 h, ~3 km y ~412 m de subida acumulada en el itinerario completo (no es el desnivel equipado). Puente tibetano de ~70 m y tirolina de ~60 m."
+  },
+  {
+   "id": "F-OSMR-009",
+   "nombre": "Vía Ferrata del Estrecho de Arcos de la Sierra",
+   "campos": {
+    "K": "K2",
+    "ta": 1,
+    "td": 20,
+    "tr": 5,
+    "desnivel_m": 55,
+    "longitud_m": 190,
+    "orientacion": "Suroeste",
+    "epoca": "Todo el año",
+    "precio": "Gratuita"
+   },
+   "fuentes": [
+    "https://deandar.com/ferratas/via-ferrata-estrecho-arcos-sierra"
+   ],
+   "fuentes_por_campo": {
+    "K": "https://deandar.com/ferratas/via-ferrata-estrecho-arcos-sierra",
+    "ta": "https://deandar.com/ferratas/via-ferrata-estrecho-arcos-sierra",
+    "td": "https://deandar.com/ferratas/via-ferrata-estrecho-arcos-sierra",
+    "tr": "https://deandar.com/ferratas/via-ferrata-estrecho-arcos-sierra",
+    "desnivel_m": "https://deandar.com/ferratas/via-ferrata-estrecho-arcos-sierra",
+    "longitud_m": "https://deandar.com/ferratas/via-ferrata-estrecho-arcos-sierra",
+    "orientacion": "https://deandar.com/ferratas/via-ferrata-estrecho-arcos-sierra",
+    "epoca": "https://deandar.com/ferratas/via-ferrata-estrecho-arcos-sierra",
+    "precio": "https://deandar.com/ferratas/via-ferrata-estrecho-arcos-sierra"
+   },
+   "nota": "Datos de Deandar. Equipada por el Ayuntamiento de Arcos de la Sierra (2019). Deandar tiene una alerta de «Precaución» sobre su estado (20-10-2022). Sin web oficial."
+  },
+  {
+   "id": "F-MM-0034",
+   "nombre": "Vía Ferrata Fuertescusa - El castillo o Piedra del castillo",
+   "campos": {
+    "K": "K2",
+    "ta": 10,
+    "td": 35,
+    "tr": 15,
+    "desnivel_m": 60,
+    "longitud_m": 145,
+    "orientacion": "Sur",
+    "epoca": "Todo el año",
+    "restr": "Regulada por ordenanza municipal: edad mínima 10 años (menores con autorización), federado o seguro privado que cubra la actividad",
+    "precio": "Gratuita, sin aviso previo"
+   },
+   "fuentes": [
+    "https://deandar.com/ferratas/via-ferrata-fuertescusa-castillo"
+   ],
+   "fuentes_por_campo": {
+    "K": "https://deandar.com/ferratas/via-ferrata-fuertescusa-castillo",
+    "ta": "https://deandar.com/ferratas/via-ferrata-fuertescusa-castillo",
+    "td": "https://deandar.com/ferratas/via-ferrata-fuertescusa-castillo",
+    "tr": "https://deandar.com/ferratas/via-ferrata-fuertescusa-castillo",
+    "desnivel_m": "https://deandar.com/ferratas/via-ferrata-fuertescusa-castillo",
+    "longitud_m": "https://deandar.com/ferratas/via-ferrata-fuertescusa-castillo",
+    "orientacion": "https://deandar.com/ferratas/via-ferrata-fuertescusa-castillo",
+    "epoca": "https://deandar.com/ferratas/via-ferrata-fuertescusa-castillo",
+    "restr": "https://deandar.com/ferratas/via-ferrata-fuertescusa-castillo",
+    "precio": "https://deandar.com/ferratas/via-ferrata-fuertescusa-castillo"
+   },
+   "nota": "Datos de Deandar. Sin web oficial propia."
+  },
+  {
+   "id": "F-MM-0035",
+   "nombre": "Vía Ferrata Monte Ardal Yeste",
+   "campos": {
+    "ta": 5,
+    "restr": "De pago; inscripción y seguro de accidentes obligatorios, reserva en ferratayeste.com; tirolina de 55 m con freno automático",
+    "precio": "Unos 3 €/persona (reseña de usuario, octubre 2024)",
+    "web_oficial": "https://ferratayeste.com/"
+   },
+   "fuentes": [
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-monte-ardal-de-yeste"
+   ],
+   "fuentes_por_campo": {
+    "ta": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-monte-ardal-de-yeste",
+    "restr": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-monte-ardal-de-yeste",
+    "precio": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-monte-ardal-de-yeste",
+    "web_oficial": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-monte-ardal-de-yeste"
+   },
+   "nota": "Fuente: via-ferrata.de (escala Hüsler B/C; recorrido total ~1,5 h; regreso menos de 10 min). El precio procede de una reseña de usuario. La web oficial ferratayeste.com no se pudo leer directamente; una reseña de oct. 2024 dice que la reserva online fallaba."
+  },
+  {
+   "id": "F-MM-0036",
+   "nombre": "Vía Ferrata Puente de Vadillos",
+   "campos": {
+    "K": "K2",
+    "ta": 15,
+    "td": 45,
+    "tr": 25,
+    "desnivel_m": 50,
+    "longitud_m": 270,
+    "orientacion": "Suroeste",
+    "epoca": "Todo el año",
+    "restr": "De pago, no es de acceso libre; tirolina solo con guías; no apta para niños",
+    "precio": "15 € individual; 35 € con guía (según Deandar)",
+    "web_oficial": "http://www.parquenaturalaventura.es/"
+   },
+   "fuentes": [
+    "https://deandar.com/ferratas/via-ferrata-puente-vadillos"
+   ],
+   "fuentes_por_campo": {
+    "K": "https://deandar.com/ferratas/via-ferrata-puente-vadillos",
+    "ta": "https://deandar.com/ferratas/via-ferrata-puente-vadillos",
+    "td": "https://deandar.com/ferratas/via-ferrata-puente-vadillos",
+    "tr": "https://deandar.com/ferratas/via-ferrata-puente-vadillos",
+    "desnivel_m": "https://deandar.com/ferratas/via-ferrata-puente-vadillos",
+    "longitud_m": "https://deandar.com/ferratas/via-ferrata-puente-vadillos",
+    "orientacion": "https://deandar.com/ferratas/via-ferrata-puente-vadillos",
+    "epoca": "https://deandar.com/ferratas/via-ferrata-puente-vadillos",
+    "restr": "https://deandar.com/ferratas/via-ferrata-puente-vadillos",
+    "precio": "https://deandar.com/ferratas/via-ferrata-puente-vadillos",
+    "web_oficial": "https://deandar.com/ferratas/via-ferrata-puente-vadillos"
+   },
+   "nota": "Datos de Deandar (equipador y gestor: Parque Natural Aventura). Comentarios de 2022-2023 en Deandar hablan de cierre por reformas y línea de vida desmontada; Deandar la marca «Bien» pero con alerta antigua: confirmar estado."
+  },
+  {
+   "id": "F-MM-0037",
+   "nombre": "Vía Ferrata El Zarzalar",
+   "campos": {
+    "ta": 10,
+    "td": 120,
+    "tr": 15,
+    "desnivel_m": 60,
+    "longitud_m": 620
+   },
+   "fuentes": [
+    "https://climbing.place/ferrata/detail/location/via-ferrata-del-zarzalar-9553"
+   ],
+   "fuentes_por_campo": {
+    "ta": "https://climbing.place/ferrata/detail/location/via-ferrata-del-zarzalar-9553",
+    "td": "https://climbing.place/ferrata/detail/location/via-ferrata-del-zarzalar-9553",
+    "tr": "https://climbing.place/ferrata/detail/location/via-ferrata-del-zarzalar-9553",
+    "desnivel_m": "https://climbing.place/ferrata/detail/location/via-ferrata-del-zarzalar-9553",
+    "longitud_m": "https://climbing.place/ferrata/detail/location/via-ferrata-del-zarzalar-9553"
+   },
+   "nota": "Datos de climbing.place (agregador, autor no identificado; dificultad D/E en su escala). spain.info la ofrece como actividad guiada de Akawi Adventure de 3 h, desde 35 €/persona, con puente tibetano de 60 m y tirolina de 140 m (https://www.spain.info/en/activities/via-ferrata-zarzalar-albacete/). La web turismonerpio.com no se pudo leer."
+  },
+  {
+   "id": "F-MM-0038",
+   "nombre": "Vía Ferrata Estrecho de Priego",
+   "campos": {
+    "K": "K3",
+    "ta": 1,
+    "td": 45,
+    "tr": 12,
+    "desnivel_m": 60,
+    "longitud_m": 280,
+    "orientacion": "Sur",
+    "epoca": "Consultar (posibles cierres por nidificación)",
+    "restr": "Reserva y pago obligatorios; posibles cierres por nidificación (en 2016, de mediados de febrero al 15 de julio)",
+    "precio": "6 € (2023)",
+    "web_oficial": "https://www.priegoactivo.es"
+   },
+   "fuentes": [
+    "https://deandar.com/ferratas/via-ferrata-hoces-priego-estrecho"
+   ],
+   "fuentes_por_campo": {
+    "K": "https://deandar.com/ferratas/via-ferrata-hoces-priego-estrecho",
+    "ta": "https://deandar.com/ferratas/via-ferrata-hoces-priego-estrecho",
+    "td": "https://deandar.com/ferratas/via-ferrata-hoces-priego-estrecho",
+    "tr": "https://deandar.com/ferratas/via-ferrata-hoces-priego-estrecho",
+    "desnivel_m": "https://deandar.com/ferratas/via-ferrata-hoces-priego-estrecho",
+    "longitud_m": "https://deandar.com/ferratas/via-ferrata-hoces-priego-estrecho",
+    "orientacion": "https://deandar.com/ferratas/via-ferrata-hoces-priego-estrecho",
+    "epoca": "https://deandar.com/ferratas/via-ferrata-hoces-priego-estrecho",
+    "restr": "https://deandar.com/ferratas/via-ferrata-hoces-priego-estrecho",
+    "precio": "https://deandar.com/ferratas/via-ferrata-hoces-priego-estrecho",
+    "web_oficial": "https://deandar.com/ferratas/via-ferrata-hoces-priego-estrecho"
+   },
+   "nota": "Datos de Deandar. Comentarios mencionan cierres administrativos en 2021. La web oficial (priegoactivo.es) no se pudo leer directamente."
+  },
+  {
+   "id": "F-MM-0039",
+   "nombre": "Vía Ferrata Góntar",
+   "campos": {
+    "ta": 15,
+    "td": 35,
+    "tr": 45,
+    "desnivel_m": 150,
+    "longitud_m": 183
+   },
+   "fuentes": [
+    "https://climbing.place/ferrata/detail/location/via-ferrata-de-gontar-8994"
+   ],
+   "fuentes_por_campo": {
+    "ta": "https://climbing.place/ferrata/detail/location/via-ferrata-de-gontar-8994",
+    "td": "https://climbing.place/ferrata/detail/location/via-ferrata-de-gontar-8994",
+    "tr": "https://climbing.place/ferrata/detail/location/via-ferrata-de-gontar-8994",
+    "desnivel_m": "https://climbing.place/ferrata/detail/location/via-ferrata-de-gontar-8994",
+    "longitud_m": "https://climbing.place/ferrata/detail/location/via-ferrata-de-gontar-8994"
+   },
+   "nota": "Datos de climbing.place (agregador, autor no identificado, actualizado 2024-03-26; dificultad C en su escala). Sin fuente oficial encontrada."
+  },
+  {
+   "id": "F-MM-0040",
+   "nombre": "Vía Ferrata Los Picarzos Aýna",
+   "campos": {
+    "epoca": "Todo el año",
+    "restr": "Inscripción obligatoria",
+    "precio": "3 €/persona (via-ferrata.de; en oct. 2024 fue gratis con gestión previa con Akawi Adventure)",
+    "web_oficial": "https://ferrataayna.com/"
+   },
+   "fuentes": [
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-los-picarzos-k2k4"
+   ],
+   "fuentes_por_campo": {
+    "epoca": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-los-picarzos-k2k4",
+    "restr": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-los-picarzos-k2k4",
+    "precio": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-los-picarzos-k2k4",
+    "web_oficial": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-los-picarzos-k2k4"
+   },
+   "nota": "Fuente: via-ferrata.de (escala Hüsler C/D; recorrido total ~2,5 h). Esa fuente dice que ferrataayna.com no funcionaba en oct. 2024; no se pudo leer directamente."
+  },
+  {
+   "id": "F-MM-0041",
+   "nombre": "Via Ferrata Fuertescusa - Asalta el Castillo",
+   "campos": {
+    "K": "K4",
+    "ta": 10,
+    "td": 35,
+    "tr": 15,
+    "desnivel_m": 60,
+    "longitud_m": 115,
+    "orientacion": "Sur",
+    "epoca": "Todo el año",
+    "restr": "Ordenanza municipal: edad mínima 16 años, federado o seguro privado que cubra la actividad",
+    "precio": "Gratuita"
+   },
+   "fuentes": [
+    "https://deandar.com/ferratas/via-ferrata-fuertescusa-asalto-castillo"
+   ],
+   "fuentes_por_campo": {
+    "K": "https://deandar.com/ferratas/via-ferrata-fuertescusa-asalto-castillo",
+    "ta": "https://deandar.com/ferratas/via-ferrata-fuertescusa-asalto-castillo",
+    "td": "https://deandar.com/ferratas/via-ferrata-fuertescusa-asalto-castillo",
+    "tr": "https://deandar.com/ferratas/via-ferrata-fuertescusa-asalto-castillo",
+    "desnivel_m": "https://deandar.com/ferratas/via-ferrata-fuertescusa-asalto-castillo",
+    "longitud_m": "https://deandar.com/ferratas/via-ferrata-fuertescusa-asalto-castillo",
+    "orientacion": "https://deandar.com/ferratas/via-ferrata-fuertescusa-asalto-castillo",
+    "epoca": "https://deandar.com/ferratas/via-ferrata-fuertescusa-asalto-castillo",
+    "restr": "https://deandar.com/ferratas/via-ferrata-fuertescusa-asalto-castillo",
+    "precio": "https://deandar.com/ferratas/via-ferrata-fuertescusa-asalto-castillo"
+   },
+   "nota": "Datos de Deandar (aproximación corta por carretera). Sin web oficial propia."
+  },
+  {
+   "id": "F-MM-0042",
+   "nombre": "Vía Ferrata Las Buitreras",
+   "campos": {
+    "K": "K4",
+    "ta": 15,
+    "td": 90,
+    "tr": 15,
+    "desnivel_m": 145,
+    "longitud_m": 890,
+    "orientacion": "Sur",
+    "epoca": "Consultar (posibles cierres por nidificación)",
+    "restr": "Reserva online y pago obligatorios; posibles cierres por nidificación (en 2016, de mediados de febrero al 15 de julio)",
+    "precio": "6 € (2023)",
+    "web_oficial": "https://www.priegoactivo.es"
+   },
+   "fuentes": [
+    "https://deandar.com/ferratas/via-ferrata-hoces-priego-buitreras"
+   ],
+   "fuentes_por_campo": {
+    "K": "https://deandar.com/ferratas/via-ferrata-hoces-priego-buitreras",
+    "ta": "https://deandar.com/ferratas/via-ferrata-hoces-priego-buitreras",
+    "td": "https://deandar.com/ferratas/via-ferrata-hoces-priego-buitreras",
+    "tr": "https://deandar.com/ferratas/via-ferrata-hoces-priego-buitreras",
+    "desnivel_m": "https://deandar.com/ferratas/via-ferrata-hoces-priego-buitreras",
+    "longitud_m": "https://deandar.com/ferratas/via-ferrata-hoces-priego-buitreras",
+    "orientacion": "https://deandar.com/ferratas/via-ferrata-hoces-priego-buitreras",
+    "epoca": "https://deandar.com/ferratas/via-ferrata-hoces-priego-buitreras",
+    "restr": "https://deandar.com/ferratas/via-ferrata-hoces-priego-buitreras",
+    "precio": "https://deandar.com/ferratas/via-ferrata-hoces-priego-buitreras",
+    "web_oficial": "https://deandar.com/ferratas/via-ferrata-hoces-priego-buitreras"
+   },
+   "nota": "Datos de Deandar. La web oficial (priegoactivo.es) no se pudo leer directamente."
+  },
+  {
+   "id": "F-MM-0074",
+   "nombre": "Vía Ferrata de Alange",
+   "campos": {},
+   "fuentes": [],
+   "fuentes_por_campo": {},
+   "nota": "No se encontró ninguna fuente legible con datos de esta vía (solo Wikiloc, que no se puede leer, y ofertas comerciales de rápel/escalada en Alange). Sin campos."
+  },
+  {
+   "id": "F-MM-0075",
+   "nombre": "Vía Ferrata do Santo",
+   "campos": {
+    "K": "K2",
+    "ta": 15,
+    "td": 75,
+    "tr": 15,
+    "desnivel_m": 60,
+    "longitud_m": 124,
+    "orientacion": "Suroeste",
+    "epoca": "Todo el año",
+    "precio": "Gratuita",
+    "restr": "Reglamento municipal (Cedeira, 2022): libre para particulares; grupos guiados, comunicación previa al Concello 15 días antes; menores 12-18 con tutor o entidad; peso 40-119,9 kg y altura >1,34 m; prohibida con tormenta, poca visibilidad o de noche",
+    "web_oficial": "https://turismo.cedeira.gal/senda-do-santo/"
+   },
+   "fuentes": [
+    "https://deandar.com/ferratas/via-ferrata-senda-do-santo-cedeira",
+    "https://turismo.cedeira.gal/wp-content/uploads/2022/10/221026_Reglamento-Via-Ferrata.pdf"
+   ],
+   "fuentes_por_campo": {
+    "K": "https://deandar.com/ferratas/via-ferrata-senda-do-santo-cedeira",
+    "ta": "https://deandar.com/ferratas/via-ferrata-senda-do-santo-cedeira",
+    "td": "https://deandar.com/ferratas/via-ferrata-senda-do-santo-cedeira",
+    "tr": "https://deandar.com/ferratas/via-ferrata-senda-do-santo-cedeira",
+    "desnivel_m": "https://deandar.com/ferratas/via-ferrata-senda-do-santo-cedeira",
+    "longitud_m": "https://deandar.com/ferratas/via-ferrata-senda-do-santo-cedeira",
+    "orientacion": "https://deandar.com/ferratas/via-ferrata-senda-do-santo-cedeira",
+    "epoca": "https://deandar.com/ferratas/via-ferrata-senda-do-santo-cedeira",
+    "precio": "https://deandar.com/ferratas/via-ferrata-senda-do-santo-cedeira",
+    "web_oficial": "https://deandar.com/ferratas/via-ferrata-senda-do-santo-cedeira",
+    "restr": "https://turismo.cedeira.gal/wp-content/uploads/2022/10/221026_Reglamento-Via-Ferrata.pdf"
+   },
+   "nota": "Datos técnicos de Deandar: K2 en su valoración general, aunque la mayoría de votos la sitúan en K3 (el mapa tenía K3). La restricción procede del reglamento municipal (ya en el mapa; el PDF no se volvió a leer en esta pasada). Web de turismo citada en un comentario de Deandar. Alerta de estado de 2023 en Deandar."
+  },
+  {
+   "id": "F-DEA-0019",
+   "nombre": "Vía ferrata Escaleras al Cielo",
+   "campos": {
+    "restr": "CLAUSURADA (Deandar la marca como clausurada; según comentarios, desde mayo de 2012)",
+    "K": "K2",
+    "ta": 2,
+    "td": 40,
+    "tr": 20,
+    "desnivel_m": 80,
+    "orientacion": "Este"
+   },
+   "fuentes": [
+    "https://deandar.com/ferratas/via-ferrata-hoces-salado"
+   ],
+   "fuentes_por_campo": {
+    "restr": "https://deandar.com/ferratas/via-ferrata-hoces-salado",
+    "K": "https://deandar.com/ferratas/via-ferrata-hoces-salado",
+    "ta": "https://deandar.com/ferratas/via-ferrata-hoces-salado",
+    "td": "https://deandar.com/ferratas/via-ferrata-hoces-salado",
+    "tr": "https://deandar.com/ferratas/via-ferrata-hoces-salado",
+    "desnivel_m": "https://deandar.com/ferratas/via-ferrata-hoces-salado",
+    "orientacion": "https://deandar.com/ferratas/via-ferrata-hoces-salado"
+   },
+   "nota": "Deandar la lista como «Clausurado» en Guadalajara. El motivo oficial no consta (comentarios apuntan a saturación, nidificación o desmontaje). Conviene marcarla como cerrada en el mapa."
+  },
+  {
+   "id": "F-DEA-0020",
+   "nombre": "Vía ferrata La Olla · Casillas de Ranera",
+   "campos": {
+    "K": "K1",
+    "ta": 3,
+    "td": 15,
+    "tr": 1,
+    "desnivel_m": 25,
+    "longitud_m": 40,
+    "orientacion": "Noroeste",
+    "epoca": "Todo el año",
+    "precio": "Gratuita"
+   },
+   "fuentes": [
+    "https://deandar.com/ferratas/via-ferrata-olla-casillas-ranera"
+   ],
+   "fuentes_por_campo": {
+    "K": "https://deandar.com/ferratas/via-ferrata-olla-casillas-ranera",
+    "ta": "https://deandar.com/ferratas/via-ferrata-olla-casillas-ranera",
+    "td": "https://deandar.com/ferratas/via-ferrata-olla-casillas-ranera",
+    "tr": "https://deandar.com/ferratas/via-ferrata-olla-casillas-ranera",
+    "desnivel_m": "https://deandar.com/ferratas/via-ferrata-olla-casillas-ranera",
+    "longitud_m": "https://deandar.com/ferratas/via-ferrata-olla-casillas-ranera",
+    "orientacion": "https://deandar.com/ferratas/via-ferrata-olla-casillas-ranera",
+    "epoca": "https://deandar.com/ferratas/via-ferrata-olla-casillas-ranera",
+    "precio": "https://deandar.com/ferratas/via-ferrata-olla-casillas-ranera"
+   },
+   "nota": "Datos de Deandar (desnivel total 25 m; la ficha da 30 m equipados, incoherente). Equipada por Alta Lai Extrem (2009). Comentario de 03-01-2025: primeras grapas dobladas y maleza al inicio."
+  },
+  {
+   "id": "F-DEA-0021",
+   "nombre": "Vía ferrata Silo Chillarón de Cuenca",
+   "campos": {
+    "K": "K5",
+    "ta": 0,
+    "td": 90,
+    "tr": 0,
+    "desnivel_m": 35,
+    "longitud_m": 520,
+    "epoca": "Todo el año",
+    "restr": "De pago; horario de acceso todos los días 11:00-13:30 y 17:00-21:30",
+    "precio": "5 € con material propio (2022); otras tarifas con guía o alquiler",
+    "web_oficial": "https://silodechillaron.com/via-ferrata"
+   },
+   "fuentes": [
+    "https://deandar.com/ferratas/via-ferrata-silo-chillaron-cuenca"
+   ],
+   "fuentes_por_campo": {
+    "K": "https://deandar.com/ferratas/via-ferrata-silo-chillaron-cuenca",
+    "ta": "https://deandar.com/ferratas/via-ferrata-silo-chillaron-cuenca",
+    "td": "https://deandar.com/ferratas/via-ferrata-silo-chillaron-cuenca",
+    "tr": "https://deandar.com/ferratas/via-ferrata-silo-chillaron-cuenca",
+    "desnivel_m": "https://deandar.com/ferratas/via-ferrata-silo-chillaron-cuenca",
+    "longitud_m": "https://deandar.com/ferratas/via-ferrata-silo-chillaron-cuenca",
+    "epoca": "https://deandar.com/ferratas/via-ferrata-silo-chillaron-cuenca",
+    "restr": "https://deandar.com/ferratas/via-ferrata-silo-chillaron-cuenca",
+    "precio": "https://deandar.com/ferratas/via-ferrata-silo-chillaron-cuenca",
+    "web_oficial": "https://deandar.com/ferratas/via-ferrata-silo-chillaron-cuenca"
+   },
+   "nota": "Datos de Deandar (recorrido mínimo 1 h 30 min; ferrata sobre un silo, con caras NE, N y SO). La web oficial no se pudo leer directamente; confirmar horario y precio actuales."
+  },
+  {
+   "id": "F-OSM-0008",
+   "nombre": "Haken mit Seil",
+   "campos": {},
+   "fuentes": [],
+   "fuentes_por_campo": {},
+   "nota": "Identificada por coordenadas (API de OSM): nodo único en Tecina, San Sebastián de La Gomera (no Tenerife), con descripción «permite acceso a la playa». Parece un cable/cuerda de acceso a playa, no una vía ferrata; sin fuentes con datos. Valorar retirarla del mapa."
+  },
+  {
+   "id": "F-OSM-0015",
+   "nombre": "Via Ferrata La primera Luna",
+   "campos": {
+    "restr": "Parcialmente desmontada, no transitable (reseñas 2018-2022: anclajes y cable retirados; pista de acceso cortada)"
+   },
+   "fuentes": [
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-la-primera-luna"
+   ],
+   "fuentes_por_campo": {
+    "restr": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-la-primera-luna"
+   },
+   "nota": "San Agustín/Maspalomas. via-ferrata.de da grado C (escala alemana) y aproximación de 40-50 min (rango, no se pone). La ficha de deandar no se pudo leer (bloqueo)."
+  },
+  {
+   "id": "F-OSM-0035",
+   "nombre": "Vía ferrata Cara Norte Sierra de Lúgar",
+   "campos": {
+    "K": "K3",
+    "ta": 20,
+    "td": 60,
+    "tr": 25,
+    "desnivel_m": 136,
+    "longitud_m": 260,
+    "orientacion": "Norte",
+    "epoca": "Todo el año"
+   },
+   "fuentes": [
+    "https://ferratashierroyroca.blogspot.com/2016/10/via-ferrata-sierra-del-lugar.html"
+   ],
+   "fuentes_por_campo": {
+    "K": "https://ferratashierroyroca.blogspot.com/2016/10/via-ferrata-sierra-del-lugar.html",
+    "ta": "https://ferratashierroyroca.blogspot.com/2016/10/via-ferrata-sierra-del-lugar.html",
+    "td": "https://ferratashierroyroca.blogspot.com/2016/10/via-ferrata-sierra-del-lugar.html",
+    "tr": "https://ferratashierroyroca.blogspot.com/2016/10/via-ferrata-sierra-del-lugar.html",
+    "desnivel_m": "https://ferratashierroyroca.blogspot.com/2016/10/via-ferrata-sierra-del-lugar.html",
+    "longitud_m": "https://ferratashierroyroca.blogspot.com/2016/10/via-ferrata-sierra-del-lugar.html",
+    "orientacion": "https://ferratashierroyroca.blogspot.com/2016/10/via-ferrata-sierra-del-lugar.html",
+    "epoca": "https://ferratashierroyroca.blogspot.com/2016/10/via-ferrata-sierra-del-lugar.html"
+   },
+   "nota": "Fortuna. El blog la cataloga K3 (trazado original) con inicio alternativo K4 y ampliación K5 («Fiesta de los Bíceps»); el listado de deandar la marca K5 (estado «Bien»). Regreso ~25 min con rápel; sin cuerda ~35 min. via-ferrata.de: C y D/E."
+  },
+  {
+   "id": "F-OSM-0044",
+   "nombre": "Vía ferrata del Ciervo",
+   "campos": {
+    "K": "K4",
+    "ta": 10,
+    "td": 90,
+    "tr": 10,
+    "desnivel_m": 70,
+    "longitud_m": 240,
+    "orientacion": "Norte",
+    "epoca": "Todo el año",
+    "restr": "Cerrada temporalmente según deandar (actualizado 08-12-2022); de pago con reserva/inscripción previa; requiere cuerda de 60 m",
+    "precio": "3 € (desde 2022)"
+   },
+   "fuentes": [
+    "https://deandar.com/ferratas/via-ferrata-ciervo"
+   ],
+   "fuentes_por_campo": {
+    "K": "https://deandar.com/ferratas/via-ferrata-ciervo",
+    "ta": "https://deandar.com/ferratas/via-ferrata-ciervo",
+    "td": "https://deandar.com/ferratas/via-ferrata-ciervo",
+    "tr": "https://deandar.com/ferratas/via-ferrata-ciervo",
+    "desnivel_m": "https://deandar.com/ferratas/via-ferrata-ciervo",
+    "longitud_m": "https://deandar.com/ferratas/via-ferrata-ciervo",
+    "orientacion": "https://deandar.com/ferratas/via-ferrata-ciervo",
+    "epoca": "https://deandar.com/ferratas/via-ferrata-ciervo",
+    "restr": "https://deandar.com/ferratas/via-ferrata-ciervo",
+    "precio": "https://deandar.com/ferratas/via-ferrata-ciervo"
+   },
+   "nota": "Casas Nuevas (Mula), Sierra Espuña. Dos tirolinas (40 y 30 m según folleto de Turismo Región de Murcia). via-ferrata.de: grado C/D e inscripción previa (enlaza a aktiveco.es). Comprobar si sigue cerrada."
+  },
+  {
+   "id": "F-OSM-0045",
+   "nombre": "Vía ferrata Fiesta de los Biceps",
+   "campos": {
+    "K": "K5",
+    "orientacion": "Norte"
+   },
+   "fuentes": [
+    "https://ferratashierroyroca.blogspot.com/2016/10/via-ferrata-sierra-del-lugar.html"
+   ],
+   "fuentes_por_campo": {
+    "K": "https://ferratashierroyroca.blogspot.com/2016/10/via-ferrata-sierra-del-lugar.html",
+    "orientacion": "https://ferratashierroyroca.blogspot.com/2016/10/via-ferrata-sierra-del-lugar.html"
+   },
+   "nota": "Es la ampliación K5 de la ferrata Cara Norte de la Sierra del Lúgar (Fortuna), mismo acceso y regreso que esa ficha (aprox. 20 min / regreso 25-35 min). Sin datos propios de tiempo, desnivel o longitud."
+  },
+  {
+   "id": "F-OSM-0054",
+   "nombre": "via ferrata porpuz",
+   "campos": {
+    "K": "K2"
+   },
+   "fuentes": [
+    "https://deandar.com/ferratas/todas/Regi%C3%B3n+de+Murcia"
+   ],
+   "fuentes_por_campo": {
+    "K": "https://deandar.com/ferratas/todas/Regi%C3%B3n+de+Murcia"
+   },
+   "nota": "Cabezo de la Porpuz, Alumbres (Cartagena). Deandar (listado) la da K2 y estado «Bien»; ofertas comerciales y el título de Wikiloc dicen K1; via-ferrata.de: grado B, ~2 h de actividad total. La ficha individual de deandar no se pudo leer."
+  },
+  {
+   "id": "F-OSM-0128",
+   "nombre": "Via Ferrata Cable Baviera",
+   "campos": {
+    "ta": 5,
+    "td": 30,
+    "restr": "Reseña de 2024 indica que falta el cable de acero (probablemente desde hace tiempo)"
+   },
+   "fuentes": [
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-cable-baviera"
+   ],
+   "fuentes_por_campo": {
+    "ta": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-cable-baviera",
+    "td": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-cable-baviera",
+    "restr": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-cable-baviera"
+   },
+   "nota": "Ayacata (Gran Canaria). via-ferrata.de: grado C (escala alemana), 150 m de desnivel de toda la actividad (no de la vía); regreso por el este casi sin senda, sin tiempo. Desequipada de hecho: comprobar."
+  },
+  {
+   "id": "F-OSM-0129",
+   "nombre": "Alquimia",
+   "campos": {},
+   "fuentes": [],
+   "fuentes_por_campo": {},
+   "nota": "Cerca de Ayacata/Roque Nublo; via-ferrata.de solo la menciona como combinable con Cable Baviera, sin datos. Ficha de deandar no legible (bloqueo). Según bergsteigen.com (2021), la mayoría de ferratas privadas de Gran Canaria se han desmontado; estado desconocido."
+  },
+  {
+   "id": "F-C2C-1881840",
+   "nombre": "Canillo : Via Ferrata dels Racons",
+   "campos": {
+    "K": "K4",
+    "ta": 15,
+    "td": 145,
+    "tr": 40,
+    "desnivel_m": 210,
+    "longitud_m": 400,
+    "orientacion": "Suroeste",
+    "restr": "Solo para expertos; sin escapatorias",
+    "web_oficial": "https://visitandorra.com/en/nature--sports/racons-iron-way/"
+   },
+   "fuentes": [
+    "https://www.camptocamp.org/routes/1881840",
+    "https://visitandorra.com/en/nature--sports/racons-iron-way/"
+   ],
+   "fuentes_por_campo": {
+    "K": "https://www.camptocamp.org/routes/1881840",
+    "ta": "https://visitandorra.com/en/nature--sports/racons-iron-way/",
+    "td": "https://visitandorra.com/en/nature--sports/racons-iron-way/",
+    "tr": "https://visitandorra.com/en/nature--sports/racons-iron-way/",
+    "desnivel_m": "https://visitandorra.com/en/nature--sports/racons-iron-way/",
+    "longitud_m": "https://visitandorra.com/en/nature--sports/racons-iron-way/",
+    "orientacion": "https://www.camptocamp.org/routes/1881840",
+    "restr": "https://visitandorra.com/en/nature--sports/racons-iron-way/",
+    "web_oficial": "https://visitandorra.com/en/nature--sports/racons-iron-way/"
+   },
+   "nota": "Visit Andorra la califica «Difícil». Discrepancias con Camptocamp: desnivel 300 m, aproximación 10 min, recorrido 45-60 min y regreso ~20 min; se usan los datos de Visit Andorra (oficial)."
+  },
+  {
+   "id": "F-C2C-871508",
+   "nombre": "Bony d'Envalira — Via Ferrata",
+   "campos": {
+    "K": "K3",
+    "ta": 60,
+    "td": 240,
+    "tr": 30,
+    "desnivel_m": 200,
+    "longitud_m": 350,
+    "orientacion": "Noreste",
+    "epoca": "Verano (vía a la sombra)",
+    "restr": "Acceso gratuito",
+    "web_oficial": "https://visitandorra.com/en/nature--sports/the-bony-d-envalira-iron-way"
+   },
+   "fuentes": [
+    "https://www.camptocamp.org/routes/871508",
+    "https://visitandorra.com/en/nature--sports/the-bony-d-envalira-iron-way"
+   ],
+   "fuentes_por_campo": {
+    "K": "https://www.camptocamp.org/routes/871508",
+    "ta": "https://visitandorra.com/en/nature--sports/the-bony-d-envalira-iron-way",
+    "td": "https://visitandorra.com/en/nature--sports/the-bony-d-envalira-iron-way",
+    "tr": "https://visitandorra.com/en/nature--sports/the-bony-d-envalira-iron-way",
+    "desnivel_m": "https://visitandorra.com/en/nature--sports/the-bony-d-envalira-iron-way",
+    "longitud_m": "https://visitandorra.com/en/nature--sports/the-bony-d-envalira-iron-way",
+    "orientacion": "https://visitandorra.com/en/nature--sports/the-bony-d-envalira-iron-way",
+    "epoca": "https://www.camptocamp.org/routes/871508",
+    "restr": "https://visitandorra.com/en/nature--sports/the-bony-d-envalira-iron-way",
+    "web_oficial": "https://visitandorra.com/en/nature--sports/the-bony-d-envalira-iron-way"
+   },
+   "nota": "Visit Andorra: dificultad «Moderada», duración total 3-6 h. Camptocamp: K3, 185 m de desnivel de dificultades (Visit Andorra: 200 m), granito, equipada en 1998."
+  },
+  {
+   "id": "F-OSMR-008",
+   "nombre": "Via Ferrata Roc d’Esquers",
+   "campos": {
+    "ta": 5,
+    "td": 230,
+    "tr": 100,
+    "desnivel_m": 250,
+    "longitud_m": 350,
+    "orientacion": "Suroeste",
+    "restr": "Acceso gratuito",
+    "web_oficial": "https://visitandorra.com/en/nature--sports/the-roc-d-esquers-iron-way/"
+   },
+   "fuentes": [
+    "https://visitandorra.com/en/nature--sports/the-roc-d-esquers-iron-way/"
+   ],
+   "fuentes_por_campo": {
+    "ta": "https://visitandorra.com/en/nature--sports/the-roc-d-esquers-iron-way/",
+    "td": "https://visitandorra.com/en/nature--sports/the-roc-d-esquers-iron-way/",
+    "tr": "https://visitandorra.com/en/nature--sports/the-roc-d-esquers-iron-way/",
+    "desnivel_m": "https://visitandorra.com/en/nature--sports/the-roc-d-esquers-iron-way/",
+    "longitud_m": "https://visitandorra.com/en/nature--sports/the-roc-d-esquers-iron-way/",
+    "orientacion": "https://visitandorra.com/en/nature--sports/the-roc-d-esquers-iron-way/",
+    "restr": "https://visitandorra.com/en/nature--sports/the-roc-d-esquers-iron-way/",
+    "web_oficial": "https://visitandorra.com/en/nature--sports/the-roc-d-esquers-iron-way/"
+   },
+   "nota": "Escaldes-Engordany. Visit Andorra: dificultad «Moderada/media», sin grado K. Tiempos tal cual los da Visit Andorra (3 h 50 recorrido, 1 h 40 regreso)."
+  },
+  {
+   "id": "F-DEA-0015",
+   "nombre": "Vía ferrata Amor Cocodrilo",
+   "campos": {
+    "ta": 30,
+    "td": 120,
+    "tr": 60,
+    "orientacion": "Oeste"
+   },
+   "fuentes": [
+    "https://www.bergsteigen.com/touren/klettersteig/ferrata-amor-cocodrilo/"
+   ],
+   "fuentes_por_campo": {
+    "ta": "https://www.bergsteigen.com/touren/klettersteig/ferrata-amor-cocodrilo/",
+    "td": "https://www.bergsteigen.com/touren/klettersteig/ferrata-amor-cocodrilo/",
+    "tr": "https://www.bergsteigen.com/touren/klettersteig/ferrata-amor-cocodrilo/",
+    "orientacion": "https://www.bergsteigen.com/touren/klettersteig/ferrata-amor-cocodrilo/"
+   },
+   "nota": "Desde el Mirador de Tasartico (Inagua). bergsteigen.com: C con pasos D; desnivel ambiguo (370/650 m, no se pone); un pie de foto dice «ferrata cerrada» sin fecha. Ficha de deandar no legible (bloqueo). Comprobar estado."
+  },
+  {
+   "id": "F-DEA-0016",
+   "nombre": "Vía ferrata La Guagua",
+   "campos": {
+    "restr": "Cerrada: cables rotos (sin fecha)"
+   },
+   "fuentes": [
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-la-guagua"
+   ],
+   "fuentes_por_campo": {
+    "restr": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-la-guagua"
+   },
+   "nota": "Valle de Agaete / P.N. Tamadaba. via-ferrata.de: grado D (escala alemana); ficha sin actualizar desde hace años. Ficha de deandar no legible."
+  },
+  {
+   "id": "F-DEA-0017",
+   "nombre": "Vía ferrata Looking at the sea, I dreamt",
+   "campos": {},
+   "fuentes": [],
+   "fuentes_por_campo": {},
+   "nota": "No se encontró ninguna fuente legible con datos (la ficha de deandar está bloqueada al acceso automático). Sin confirmar si sigue equipada."
+  },
+  {
+   "id": "F-DEA-0018",
+   "nombre": "Vía ferrata Robenreford",
+   "campos": {
+    "ta": 10,
+    "td": 30,
+    "tr": 5,
+    "desnivel_m": 50,
+    "orientacion": "Noroeste",
+    "restr": "Desmontada (diciembre de 2023)"
+   },
+   "fuentes": [
+    "https://www.bergsteigen.com/touren/klettersteig/ferrata-robenreford/"
+   ],
+   "fuentes_por_campo": {
+    "ta": "https://www.bergsteigen.com/touren/klettersteig/ferrata-robenreford/",
+    "td": "https://www.bergsteigen.com/touren/klettersteig/ferrata-robenreford/",
+    "tr": "https://www.bergsteigen.com/touren/klettersteig/ferrata-robenreford/",
+    "desnivel_m": "https://www.bergsteigen.com/touren/klettersteig/ferrata-robenreford/",
+    "orientacion": "https://www.bergsteigen.com/touren/klettersteig/ferrata-robenreford/",
+    "restr": "https://www.bergsteigen.com/touren/klettersteig/ferrata-robenreford/"
+   },
+   "nota": "Lomo Blanco (Las Palmas de G.C.). bergsteigen.com: C/D (variantes con paso D), ferrata privada sin mantenimiento; desnivel total 70 m. Probablemente debe retirarse del mapa."
+  },
+  {
+   "id": "F-DEA-0039",
+   "nombre": "Vía ferrata Barranco del Diablo",
+   "campos": {
+    "longitud_m": 60,
+    "restr": "Clausurada: desequipada por estar en zona protegida (alerta de 01-12-2014)"
+   },
+   "fuentes": [
+    "https://deandar.com/ferratas/via-ferrata-barranco-diablo"
+   ],
+   "fuentes_por_campo": {
+    "longitud_m": "https://deandar.com/ferratas/via-ferrata-barranco-diablo",
+    "restr": "https://deandar.com/ferratas/via-ferrata-barranco-diablo"
+   },
+   "nota": "Abarán. Deandar: «unos 60 m» de equipamiento; sin grado oficial (votos K2/K3). Probablemente debe retirarse del mapa."
+  },
+  {
+   "id": "F-DEA-0040",
+   "nombre": "Vía ferrata Castillitos · Cabo Tiñoso",
+   "campos": {
+    "restr": "Clausurada: desequipada por estar en zona protegida (alerta de 23-05-2015)"
+   },
+   "fuentes": [
+    "https://deandar.com/ferratas/via-ferrata-castillitos-cabo-tinoso"
+   ],
+   "fuentes_por_campo": {
+    "restr": "https://deandar.com/ferratas/via-ferrata-castillitos-cabo-tinoso"
+   },
+   "nota": "La Azohía (Cartagena). Deandar: sin grado oficial (votos K2/K3), ~3 h en total sin desglose. Probablemente debe retirarse del mapa."
+  },
+  {
+   "id": "F-DEA-0041",
+   "nombre": "Vía ferrata La Carrahila de Abarán",
+   "campos": {
+    "ta": 10,
+    "tr": 20,
+    "restr": "Clausurada: desequipada a las dos semanas de su inauguración (2012); según comentarios, por nidificación de búho real"
+   },
+   "fuentes": [
+    "https://deandar.com/ferratas/via-ferrata-carrahila-abaran"
+   ],
+   "fuentes_por_campo": {
+    "ta": "https://deandar.com/ferratas/via-ferrata-carrahila-abaran",
+    "tr": "https://deandar.com/ferratas/via-ferrata-carrahila-abaran",
+    "restr": "https://deandar.com/ferratas/via-ferrata-carrahila-abaran"
+   },
+   "nota": "Abarán. Deandar: sin grado oficial (votos K2/K4); pared de 70 m, puente tibetano ~28 m. Probablemente debe retirarse del mapa."
+  },
+  {
+   "id": "F-MMD-0021",
+   "nombre": "Via Ferrata Cabezo Miñaque - La Garapacha",
+   "campos": {
+    "K": "K2",
+    "ta": 10,
+    "td": 50,
+    "tr": 20,
+    "desnivel_m": 56,
+    "longitud_m": 140,
+    "orientacion": "Oeste",
+    "epoca": "Todo el año",
+    "restr": "Clausurada (deandar, alerta 05-12-2022); según comentarios, retirada la autorización de los propietarios de la finca"
+   },
+   "fuentes": [
+    "https://deandar.com/ferratas/via-ferrata-cabezo-minaque",
+    "https://ferratashierroyroca.blogspot.com/2016/10/via-ferrata-cabezo-minaque-o-la.html"
+   ],
+   "fuentes_por_campo": {
+    "K": "https://deandar.com/ferratas/via-ferrata-cabezo-minaque",
+    "ta": "https://deandar.com/ferratas/via-ferrata-cabezo-minaque",
+    "td": "https://deandar.com/ferratas/via-ferrata-cabezo-minaque",
+    "tr": "https://deandar.com/ferratas/via-ferrata-cabezo-minaque",
+    "desnivel_m": "https://ferratashierroyroca.blogspot.com/2016/10/via-ferrata-cabezo-minaque-o-la.html",
+    "longitud_m": "https://deandar.com/ferratas/via-ferrata-cabezo-minaque",
+    "orientacion": "https://deandar.com/ferratas/via-ferrata-cabezo-minaque",
+    "epoca": "https://deandar.com/ferratas/via-ferrata-cabezo-minaque",
+    "restr": "https://deandar.com/ferratas/via-ferrata-cabezo-minaque"
+   },
+   "nota": "La Garapacha (Fortuna). Desnivel de la vía 56 m según el blog (deandar da 90 m totales); regreso 15 min según el blog. Probablemente debe retirarse del mapa."
+  },
+  {
+   "id": "F-MMD-0022",
+   "nombre": "Vía Ferrata Cortao de las Peñas",
+   "campos": {
+    "ta": 5,
+    "longitud_m": 250,
+    "restr": "Cerrada del 1 de diciembre al 31 de mayo por protección de aves (nidificación)",
+    "epoca": "Junio a noviembre (fuera del cierre por nidificación)"
+   },
+   "fuentes": [
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-cortao-de-las-penas?tab=reviews"
+   ],
+   "fuentes_por_campo": {
+    "ta": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-cortao-de-las-penas?tab=reviews",
+    "longitud_m": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-cortao-de-las-penas?tab=reviews",
+    "restr": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-cortao-de-las-penas?tab=reviews",
+    "epoca": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-cortao-de-las-penas?tab=reviews"
+   },
+   "nota": "La Garapacha (Fortuna). via-ferrata.de: grado C (escala alemana), 1 h 30 de actividad total; regreso mal señalizado, se recomienda rápel. 250 m = longitud total del recorrido según la fuente."
+  },
+  {
+   "id": "F-OSMC-0001",
+   "nombre": "Via ferrada de la Canal del Grau",
+   "campos": {
+    "ta": 30,
+    "td": 90,
+    "tr": 15,
+    "desnivel_m": 90,
+    "longitud_m": 350,
+    "orientacion": "Sureste",
+    "restr": "Acceso gratuito; sin escapatorias",
+    "web_oficial": "https://visitandorra.com/en/nature--sports/the-canal-de-grau-iron-way/"
+   },
+   "fuentes": [
+    "https://visitandorra.com/en/nature--sports/the-canal-de-grau-iron-way/"
+   ],
+   "fuentes_por_campo": {
+    "ta": "https://visitandorra.com/en/nature--sports/the-canal-de-grau-iron-way/",
+    "td": "https://visitandorra.com/en/nature--sports/the-canal-de-grau-iron-way/",
+    "tr": "https://visitandorra.com/en/nature--sports/the-canal-de-grau-iron-way/",
+    "desnivel_m": "https://visitandorra.com/en/nature--sports/the-canal-de-grau-iron-way/",
+    "longitud_m": "https://visitandorra.com/en/nature--sports/the-canal-de-grau-iron-way/",
+    "orientacion": "https://visitandorra.com/en/nature--sports/the-canal-de-grau-iron-way/",
+    "restr": "https://visitandorra.com/en/nature--sports/the-canal-de-grau-iron-way/",
+    "web_oficial": "https://visitandorra.com/en/nature--sports/the-canal-de-grau-iron-way/"
+   },
+   "nota": "Canillo. Visit Andorra la califica «Difícil» (sin grado K). Enlazable con la de Racons (Camptocamp)."
+  }
+ ]
+}
