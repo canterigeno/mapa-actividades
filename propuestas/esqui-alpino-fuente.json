@@ -1,0 +1,10146 @@
+{
+"descargado": "2026-12-11",
+"fuente": "https://tiles.openskimap.org/geojson/ski_areas.geojson (OpenSkiMap, datos de OpenStreetMap, ODbL)",
+"municipio": "Nominatim reverse zoom=10 (OpenStreetMap, ODbL), 2026-12-11",
+"estaciones": [
+{
+"p": {
+"id": "03fcc0299c9030bf81bf077f9a94ee0b327040d9",
+"name": "Masella",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "ES-B",
+"localized": {
+"en": {
+"region": "Barcelona",
+"country": "Spain",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "ES"
+},
+{
+"iso3166_2": "ES-GI",
+"localized": {
+"en": {
+"region": "Girona",
+"country": "Spain",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "ES"
+}
+],
+"sources": [
+{
+"id": "relation/19938775",
+"type": "openstreetmap"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 42,
+"lengthInKm": 24.00748452950031,
+"maxElevation": 2510.4,
+"minElevation": 1615.5,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 3841.6000000000004
+},
+"expert": {
+"count": 4,
+"lengthInKm": 1.209606187389789,
+"maxElevation": 2444.1,
+"minElevation": 2036.3,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 574.4000000000001
+},
+"novice": {
+"count": 6,
+"lengthInKm": 1.4184781377611313,
+"maxElevation": 1998.1,
+"minElevation": 1615.4,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 182.5
+},
+"advanced": {
+"count": 7,
+"lengthInKm": 2.8560448582078997,
+"maxElevation": 2503.9,
+"minElevation": 1769.5,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1041.1999999999996
+},
+"intermediate": {
+"count": 41,
+"lengthInKm": 22.29042951884189,
+"maxElevation": 2510.4,
+"minElevation": 1656.1,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 5111.4
+}
+}
+}
+},
+"maxElevation": 2510.4,
+"minElevation": 1615.4
+},
+"lifts": {
+"byType": {
+"platter": {
+"count": 2,
+"lengthInKm": 0.6856059354705044,
+"maxElevation": 2023.9,
+"minElevation": 1926.1,
+"combinedElevationChange": 195.50000000000023
+},
+"rope_tow": {
+"count": 2,
+"lengthInKm": 0.18073579361582665,
+"maxElevation": 1938.8,
+"minElevation": 1621.3,
+"combinedElevationChange": 17.5
+},
+"drag_lift": {
+"count": 5,
+"lengthInKm": 3.3558544674715263,
+"maxElevation": 2508.9,
+"minElevation": 1616.1,
+"combinedElevationChange": 822.5000000000002
+},
+"chair_lift": {
+"count": 5,
+"lengthInKm": 7.341996972386481,
+"maxElevation": 2499.2,
+"minElevation": 1621.6,
+"combinedElevationChange": 2071.7
+},
+"magic_carpet": {
+"count": 4,
+"lengthInKm": 0.4451472813857736,
+"maxElevation": 1669.6,
+"minElevation": 1615.2,
+"combinedElevationChange": 64.99999999999955
+}
+},
+"maxElevation": 2508.9,
+"minElevation": 1615.2
+},
+"maxElevation": 2508.9,
+"minElevation": 1615.4
+},
+"status": "operating",
+"websites": [],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+1.9022921090594744,
+42.33606817455048
+]
+},
+"nominatim": {
+"name": "Alp",
+"addresstype": "village",
+"address": {
+"village": "Alp",
+"county": "Cerdaña",
+"province": "Gerona",
+"ISO3166-2-lvl6": "ES-GI",
+"state": "Cataluña",
+"ISO3166-2-lvl4": "ES-CT",
+"postcode": "17538",
+"country": "España",
+"country_code": "es"
+}
+}
+},
+{
+"p": {
+"id": "066c4b2d821452980329ab1a2fd4aee2d6251231",
+"name": "Ordino-Arcalis",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "AD-05",
+"localized": {
+"en": {
+"region": "Ordino",
+"country": "Andorra",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "AD"
+}
+],
+"sources": [
+{
+"id": "relation/4638282",
+"type": "openstreetmap"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 5,
+"lengthInKm": 5.204234790268325,
+"maxElevation": 2550.7,
+"minElevation": 2033.2,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 968.7999999999995
+},
+"expert": {
+"count": 1,
+"lengthInKm": 0.6319387855035232,
+"maxElevation": 2474.2,
+"minElevation": 2235.2,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 239
+},
+"novice": {
+"count": 5,
+"lengthInKm": 5.583614413830933,
+"maxElevation": 2535.6,
+"minElevation": 2107.2,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 555.5
+},
+"advanced": {
+"count": 1,
+"lengthInKm": 0.5161429552483963,
+"maxElevation": 2303.3,
+"minElevation": 2099,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 204.30000000000018
+},
+"freeride": {
+"count": 3,
+"lengthInKm": 1.7192174253868282,
+"maxElevation": 2327.9,
+"minElevation": 1940.2,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 562.2000000000003
+},
+"intermediate": {
+"count": 14,
+"lengthInKm": 12.909646733677294,
+"maxElevation": 2628,
+"minElevation": 1941.3,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 3091.499999999999
+}
+}
+}
+},
+"maxElevation": 2628,
+"minElevation": 1940.2
+},
+"lifts": {
+"byType": {
+"gondola": {
+"count": 1,
+"lengthInKm": 1.541206215906824,
+"maxElevation": 2269.7,
+"minElevation": 1942.7,
+"combinedElevationChange": 287.29999999999995
+},
+"platter": {
+"count": 3,
+"lengthInKm": 0.9960201874065251,
+"maxElevation": 2287.5,
+"minElevation": 2037.1,
+"combinedElevationChange": 173.29999999999995
+},
+"drag_lift": {
+"count": 2,
+"lengthInKm": 1.1895656633162246,
+"maxElevation": 2329.1,
+"minElevation": 2036.9,
+"combinedElevationChange": 306
+},
+"chair_lift": {
+"count": 4,
+"lengthInKm": 5.556557148566955,
+"maxElevation": 2625.6,
+"minElevation": 1949.2,
+"combinedElevationChange": 1714.7999999999995
+},
+"magic_carpet": {
+"count": 1,
+"lengthInKm": 0.054495147036094344,
+"maxElevation": 2028.6,
+"minElevation": 2023.4,
+"combinedElevationChange": 5.199999999999818
+}
+},
+"maxElevation": 2625.6,
+"minElevation": 1942.7
+},
+"maxElevation": 2625.6,
+"minElevation": 1942.7
+},
+"status": "operating",
+"websites": [],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+1.4889684611002443,
+42.62831506493195
+]
+},
+"nominatim": {
+"name": "Ordino",
+"addresstype": "municipality",
+"address": {
+"municipality": "Ordino",
+"ISO3166-2-lvl7": "AD-05",
+"postcode": "AD300",
+"country": "Principado de Andorra",
+"country_code": "ad"
+}
+}
+},
+{
+"p": {
+"id": "0bc0af67288ed7c592e1f3364a400234763eb023",
+"name": "La Pinilla",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "ES-GU",
+"localized": {
+"en": {
+"region": "Guadalajara",
+"country": "Spain",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "ES"
+},
+{
+"iso3166_2": "ES-SG",
+"localized": {
+"en": {
+"region": "Segovia",
+"country": "Spain",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "ES"
+}
+],
+"sources": [
+{
+"id": "relation/3545058",
+"type": "openstreetmap"
+},
+{
+"id": 1991,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 7,
+"lengthInKm": 3.9503934566147216,
+"maxElevation": 1941.5,
+"minElevation": 1509.7,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 712.2
+},
+"novice": {
+"count": 4,
+"lengthInKm": 0.500995537593176,
+"maxElevation": 1854.4,
+"minElevation": 1483.4,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 85
+},
+"intermediate": {
+"count": 18,
+"lengthInKm": 7.263869841631907,
+"maxElevation": 2039.3,
+"minElevation": 1509.7,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 2157.2999999999997
+}
+}
+}
+},
+"maxElevation": 2039.3,
+"minElevation": 1483.4
+},
+"lifts": {
+"byType": {
+"gondola": {
+"count": 1,
+"lengthInKm": 1.3145112521398208,
+"maxElevation": 1793.6,
+"minElevation": 1509.1,
+"combinedElevationChange": 284.5
+},
+"platter": {
+"count": 1,
+"lengthInKm": 0.1563157327425059,
+"maxElevation": 1495.8,
+"minElevation": 1484,
+"combinedElevationChange": 11.799999999999955
+},
+"drag_lift": {
+"count": 6,
+"lengthInKm": 2.4157686652832626,
+"maxElevation": 2033.2,
+"minElevation": 1511.7,
+"combinedElevationChange": 921.8000000000002
+},
+"chair_lift": {
+"count": 3,
+"lengthInKm": 2.9670105062389327,
+"maxElevation": 2035.6,
+"minElevation": 1509,
+"combinedElevationChange": 751.9999999999998
+},
+"magic_carpet": {
+"count": 2,
+"lengthInKm": 0.16266792595098853,
+"maxElevation": 1798.5,
+"minElevation": 1789.6,
+"combinedElevationChange": 10.600000000000136
+}
+},
+"maxElevation": 2035.6,
+"minElevation": 1484
+},
+"maxElevation": 2035.6,
+"minElevation": 1484
+},
+"status": "operating",
+"websites": [
+"https://www.lapinilla.es/"
+],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+-3.4746920945988786,
+41.193032992261784
+]
+},
+"nominatim": {
+"name": "Cerezo de Arriba",
+"addresstype": "village",
+"address": {
+"village": "Cerezo de Arriba",
+"province": "Segovia",
+"ISO3166-2-lvl6": "ES-SG",
+"state": "Castilla y León",
+"ISO3166-2-lvl4": "ES-CL",
+"postcode": "40592",
+"country": "España",
+"country_code": "es"
+}
+}
+},
+{
+"p": {
+"id": "0f46917975b8dab5e541edf6469105c3c091ec22",
+"name": "Formigal",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "ES-HU",
+"localized": {
+"en": {
+"region": "Huesca",
+"country": "Spain",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "ES"
+}
+],
+"sources": [
+{
+"id": "relation/2946764",
+"type": "openstreetmap"
+},
+{
+"id": 1980,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 31,
+"lengthInKm": 27.27887485332395,
+"maxElevation": 2236.2,
+"minElevation": 1501.4,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 4171.4
+},
+"other": {
+"count": 4,
+"lengthInKm": 1.767999508679703,
+"maxElevation": 2397,
+"minElevation": 1935.1,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 461.9000000000001
+},
+"expert": {
+"count": 2,
+"lengthInKm": 2.556393984105786,
+"maxElevation": 2221.7,
+"minElevation": 1891.5,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 648.7999999999995
+},
+"novice": {
+"count": 3,
+"lengthInKm": 1.2761961408323692,
+"maxElevation": 1793.1,
+"minElevation": 1501.4,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 154.69999999999982
+},
+"advanced": {
+"count": 31,
+"lengthInKm": 30.86726204009149,
+"maxElevation": 2263.8,
+"minElevation": 1595.6,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 7951.3
+},
+"freeride": {
+"count": 4,
+"lengthInKm": 4.802594938118555,
+"maxElevation": 2164.3,
+"minElevation": 1550.5,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1399.7000000000007
+},
+"intermediate": {
+"count": 38,
+"lengthInKm": 35.73329556024336,
+"maxElevation": 2263.8,
+"minElevation": 1501.5,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 7651.3
+}
+}
+}
+},
+"maxElevation": 2397,
+"minElevation": 1501.4
+},
+"lifts": {
+"byType": {
+"drag_lift": {
+"count": 7,
+"lengthInKm": 3.710925763931341,
+"maxElevation": 2247.4,
+"minElevation": 1781.2,
+"combinedElevationChange": 928.3
+},
+"chair_lift": {
+"count": 13,
+"lengthInKm": 17.31713793556023,
+"maxElevation": 2263.8,
+"minElevation": 1501.5,
+"combinedElevationChange": 3953.7000000000007
+},
+"magic_carpet": {
+"count": 5,
+"lengthInKm": 0.4919260870364779,
+"maxElevation": 1778.6,
+"minElevation": 1501.9,
+"combinedElevationChange": 76.09999999999968
+}
+},
+"maxElevation": 2263.8,
+"minElevation": 1501.5
+},
+"maxElevation": 2263.8,
+"minElevation": 1501.5
+},
+"status": "operating",
+"websites": [
+"https://www.aramon.com/formigal-panticosa"
+],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+-0.4067874798207354,
+42.7744532874999
+]
+},
+"nominatim": {
+"name": "Sallent de Gállego",
+"addresstype": "city",
+"address": {
+"city": "Sallent de Gállego",
+"county": "Alto Gállego",
+"province": "Huesca",
+"ISO3166-2-lvl6": "ES-HU",
+"state": "Aragón",
+"ISO3166-2-lvl4": "ES-AR",
+"country": "España",
+"country_code": "es"
+}
+}
+},
+{
+"p": {
+"id": "125d02338620dc079d5d635595a099370161bf83",
+"name": "Estació d'Esquí Baqueira-Beret",
+"activities": [
+"downhill",
+"nordic"
+],
+"places": [
+{
+"iso3166_2": "ES-L",
+"localized": {
+"en": {
+"region": "Lleida",
+"country": "Spain",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "ES"
+}
+],
+"sources": [
+{
+"id": "relation/2924735",
+"type": "openstreetmap"
+},
+{
+"id": 1976,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"nordic": {
+"byDifficulty": {
+"easy": {
+"count": 1,
+"lengthInKm": 4.923885010050764,
+"maxElevation": 1877.5,
+"minElevation": 1840.9,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1.099999999999909
+}
+}
+},
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 61,
+"lengthInKm": 63.26298904872526,
+"maxElevation": 2510.6,
+"minElevation": 1504.3,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 10750.499999999996
+},
+"expert": {
+"count": 3,
+"lengthInKm": 2.6040857836681086,
+"maxElevation": 2377.6,
+"minElevation": 1872.5,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1036.3999999999999
+},
+"novice": {
+"count": 12,
+"lengthInKm": 4.671380108272222,
+"maxElevation": 2101.8,
+"minElevation": 1838,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 505.29999999999995
+},
+"advanced": {
+"count": 14,
+"lengthInKm": 13.817534872480577,
+"maxElevation": 2510.7,
+"minElevation": 1858.1,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 3793.1999999999994
+},
+"freeride": {
+"count": 4,
+"lengthInKm": 8.57157486140904,
+"maxElevation": 2457,
+"minElevation": 1854.7,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1697.4
+},
+"intermediate": {
+"count": 58,
+"lengthInKm": 60.099031784141964,
+"maxElevation": 2600.4,
+"minElevation": 1504.3,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 14065.999999999996
+}
+}
+}
+},
+"maxElevation": 2600.4,
+"minElevation": 1504.3
+},
+"lifts": {
+"byType": {
+"t-bar": {
+"count": 1,
+"lengthInKm": 1.2518476593833858,
+"maxElevation": 2325.2,
+"minElevation": 2118.6,
+"combinedElevationChange": 206.5999999999999
+},
+"gondola": {
+"count": 2,
+"lengthInKm": 1.1738186704711535,
+"maxElevation": 1863.2,
+"minElevation": 1473.3,
+"combinedElevationChange": 386.4000000000001
+},
+"platter": {
+"count": 3,
+"lengthInKm": 2.9206342943236083,
+"maxElevation": 2599.8,
+"minElevation": 1837.8,
+"combinedElevationChange": 805.8000000000002
+},
+"rope_tow": {
+"count": 1,
+"lengthInKm": 0.1468252987631439,
+"maxElevation": 2500.8,
+"minElevation": 2490.1,
+"combinedElevationChange": 10.700000000000273
+},
+"drag_lift": {
+"count": 4,
+"lengthInKm": 3.608719068384829,
+"maxElevation": 2510.3,
+"minElevation": 1844.2,
+"combinedElevationChange": 837.1000000000001
+},
+"chair_lift": {
+"count": 18,
+"lengthInKm": 26.849574182888176,
+"maxElevation": 2506.5,
+"minElevation": 1504.1,
+"combinedElevationChange": 6594.7
+},
+"magic_carpet": {
+"count": 7,
+"lengthInKm": 0.44103285563458705,
+"maxElevation": 1887.2,
+"minElevation": 1838.9,
+"combinedElevationChange": 64.30000000000018
+}
+},
+"maxElevation": 2599.8,
+"minElevation": 1473.3
+},
+"maxElevation": 2599.8,
+"minElevation": 1504.3
+},
+"status": "operating",
+"websites": [
+"http://www.baqueira.cat"
+],
+"wikidataID": "Q1502252"
+},
+"g": {
+"type": "Point",
+"coordinates": [
+0.9664220637761678,
+42.70487411497796
+]
+},
+"nominatim": {
+"name": "Naut Aran",
+"addresstype": "municipality",
+"address": {
+"municipality": "Naut Aran",
+"county": "Valle de Arán",
+"province": "Lérida",
+"ISO3166-2-lvl6": "ES-L",
+"state": "Cataluña",
+"ISO3166-2-lvl4": "ES-CT",
+"country": "España",
+"country_code": "es"
+}
+}
+},
+{
+"p": {
+"id": "1a132aee8f40c3ea1e676d4c270d212e1f991dc4",
+"name": "Saint-Lary",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "FR-65",
+"localized": {
+"en": {
+"region": "Hautes-Pyrénées",
+"country": "France",
+"locality": "Aragnouet"
+}
+},
+"iso3166_1Alpha2": "FR"
+},
+{
+"iso3166_2": "FR-65",
+"localized": {
+"en": {
+"region": "Hautes-Pyrénées",
+"country": "France",
+"locality": "Aulon"
+}
+},
+"iso3166_1Alpha2": "FR"
+},
+{
+"iso3166_2": "FR-65",
+"localized": {
+"en": {
+"region": "Hautes-Pyrénées",
+"country": "France",
+"locality": "Cadeilhan-Trachère"
+}
+},
+"iso3166_1Alpha2": "FR"
+},
+{
+"iso3166_2": "FR-65",
+"localized": {
+"en": {
+"region": "Hautes-Pyrénées",
+"country": "France",
+"locality": "Saint-Lary-Soulan"
+}
+},
+"iso3166_1Alpha2": "FR"
+},
+{
+"iso3166_2": "FR-65",
+"localized": {
+"en": {
+"region": "Hautes-Pyrénées",
+"country": "France",
+"locality": "Vielle-Aure"
+}
+},
+"iso3166_1Alpha2": "FR"
+},
+{
+"iso3166_2": "FR-65",
+"localized": {
+"en": {
+"region": "Hautes-Pyrénées",
+"country": "France",
+"locality": "Vignec"
+}
+},
+"iso3166_1Alpha2": "FR"
+}
+],
+"sources": [
+{
+"id": "relation/2926613",
+"type": "openstreetmap"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 59,
+"lengthInKm": 40.24550172187033,
+"maxElevation": 2461.8,
+"minElevation": 1596.8,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 6191.100000000001
+},
+"other": {
+"count": 7,
+"lengthInKm": 1.3302576486679158,
+"maxElevation": 2341.9,
+"minElevation": 1640,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 45.30000000000041
+},
+"novice": {
+"count": 11,
+"lengthInKm": 3.4273508003034725,
+"maxElevation": 2217.7,
+"minElevation": 1606.6,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 339.0000000000009
+},
+"advanced": {
+"count": 15,
+"lengthInKm": 9.212531280621338,
+"maxElevation": 2341.9,
+"minElevation": 1596.8,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 3449.8000000000006
+},
+"intermediate": {
+"count": 28,
+"lengthInKm": 17.866924358539016,
+"maxElevation": 2461.8,
+"minElevation": 1594.9,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 4204.9
+}
+}
+}
+},
+"maxElevation": 2461.8,
+"minElevation": 1594.9
+},
+"lifts": {
+"byType": {
+"gondola": {
+"count": 2,
+"lengthInKm": 4.289217995988934,
+"maxElevation": 2317.5,
+"minElevation": 811.5,
+"combinedElevationChange": 1555.8
+},
+"platter": {
+"count": 10,
+"lengthInKm": 7.580081817375672,
+"maxElevation": 2470.8,
+"minElevation": 1658.3,
+"combinedElevationChange": 1710.2000000000003
+},
+"cable_car": {
+"count": 1,
+"lengthInKm": 1.8909678970579227,
+"maxElevation": 1657,
+"minElevation": 818.6,
+"combinedElevationChange": 838.4
+},
+"chair_lift": {
+"count": 10,
+"lengthInKm": 11.816694299017207,
+"maxElevation": 2335.8,
+"minElevation": 1595.9,
+"combinedElevationChange": 3559
+},
+"magic_carpet": {
+"count": 4,
+"lengthInKm": 0.34471295255818274,
+"maxElevation": 1690.1,
+"minElevation": 1670.6,
+"combinedElevationChange": 28.700000000000045
+}
+},
+"maxElevation": 2470.8,
+"minElevation": 811.5
+},
+"maxElevation": 2461.8,
+"minElevation": 1594.9
+},
+"status": "operating",
+"websites": [],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+0.2521921085972848,
+42.825092569638
+]
+},
+"nominatim": {
+"name": "Saint-Lary-Soulan",
+"addresstype": "village",
+"address": {
+"village": "Saint-Lary-Soulan",
+"municipality": "Bagnères-de-Bigorre",
+"county": "Altos Pirineos",
+"ISO3166-2-lvl6": "FR-65",
+"state": "Occitania",
+"ISO3166-2-lvl4": "FR-OCC",
+"region": "Francia metropolitana",
+"postcode": "65170",
+"country": "Francia",
+"country_code": "fr"
+}
+}
+},
+{
+"p": {
+"id": "1b306639a276ae1103bb8f7f682db30d717d65be",
+"name": "Aramón Cerler",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "ES-HU",
+"localized": {
+"en": {
+"region": "Huesca",
+"country": "Spain",
+"locality": "Venasque"
+}
+},
+"iso3166_1Alpha2": "ES"
+},
+{
+"iso3166_2": "ES-HU",
+"localized": {
+"en": {
+"region": "Huesca",
+"country": "Spain",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "ES"
+}
+],
+"sources": [
+{
+"id": "relation/2927134",
+"type": "openstreetmap"
+},
+{
+"id": 1979,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 32,
+"lengthInKm": 25.35306181690366,
+"maxElevation": 2617.6,
+"minElevation": 1503.1,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 4584.000000000002
+},
+"other": {
+"count": 12,
+"lengthInKm": 2.759854032606586,
+"maxElevation": 2388.8,
+"minElevation": 1871.4,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 368.2999999999993
+},
+"novice": {
+"count": 12,
+"lengthInKm": 3.245981454668581,
+"maxElevation": 2022.1,
+"minElevation": 1506.8,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 375.7999999999997
+},
+"advanced": {
+"count": 14,
+"lengthInKm": 9.497458894691956,
+"maxElevation": 2617.6,
+"minElevation": 1906.2,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 3139.9999999999995
+},
+"intermediate": {
+"count": 37,
+"lengthInKm": 24.147294339466033,
+"maxElevation": 2580.2,
+"minElevation": 1540.5,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 5853.6
+}
+}
+}
+},
+"maxElevation": 2617.6,
+"minElevation": 1503.1
+},
+"lifts": {
+"byType": {
+"gondola": {
+"count": 1,
+"lengthInKm": 1.9480099091748748,
+"maxElevation": 1504,
+"minElevation": 1128.3,
+"combinedElevationChange": 368.79999999999995
+},
+"platter": {
+"count": 2,
+"lengthInKm": 0.34123714428055324,
+"maxElevation": 1946.2,
+"minElevation": 1905.4,
+"combinedElevationChange": 59.99999999999977
+},
+"drag_lift": {
+"count": 2,
+"lengthInKm": 0.3569770517877211,
+"maxElevation": 2068.2,
+"minElevation": 1854.4,
+"combinedElevationChange": 66.49999999999977
+},
+"chair_lift": {
+"count": 10,
+"lengthInKm": 13.599965003079538,
+"maxElevation": 2618.2,
+"minElevation": 1503.1,
+"combinedElevationChange": 3911.5999999999995
+},
+"magic_carpet": {
+"count": 6,
+"lengthInKm": 0.4078604491760069,
+"maxElevation": 2021.6,
+"minElevation": 1506.9,
+"combinedElevationChange": 50.099999999999454
+}
+},
+"maxElevation": 2618.2,
+"minElevation": 1128.3
+},
+"maxElevation": 2617.6,
+"minElevation": 1503.1
+},
+"status": "operating",
+"websites": [
+"https://www.cerler.com/"
+],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+0.5553620255619153,
+42.56065141935753
+]
+},
+"nominatim": {
+"name": "Benasque",
+"addresstype": "village",
+"address": {
+"village": "Benasque",
+"province": "Huesca",
+"ISO3166-2-lvl6": "ES-HU",
+"state": "Aragón",
+"ISO3166-2-lvl4": "ES-AR",
+"country": "España",
+"country_code": "es"
+}
+}
+},
+{
+"p": {
+"id": "1d32483b96030504eb0bf4c6b538fbb2c907685a",
+"name": "Gavarnie-Gèdre",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "FR-65",
+"localized": {
+"en": {
+"region": "Hautes-Pyrénées",
+"country": "France",
+"locality": "Gavarnie"
+}
+},
+"iso3166_1Alpha2": "FR"
+}
+],
+"sources": [
+{
+"id": "relation/2878966",
+"type": "openstreetmap"
+},
+{
+"id": 861,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 11,
+"lengthInKm": 7.3931277783549945,
+"maxElevation": 2284.6,
+"minElevation": 1818.1,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1162.5000000000002
+},
+"novice": {
+"count": 4,
+"lengthInKm": 6.435129748284787,
+"maxElevation": 2282.4,
+"minElevation": 1838.9,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 545.7
+},
+"advanced": {
+"count": 5,
+"lengthInKm": 2.336013689149303,
+"maxElevation": 2278.2,
+"minElevation": 1874.6,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 865
+},
+"intermediate": {
+"count": 10,
+"lengthInKm": 4.685069994504859,
+"maxElevation": 2263.6,
+"minElevation": 1837,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1379.7999999999997
+}
+}
+}
+},
+"maxElevation": 2284.6,
+"minElevation": 1818.1
+},
+"lifts": {
+"byType": {
+"platter": {
+"count": 5,
+"lengthInKm": 2.242358154035264,
+"maxElevation": 2234.4,
+"minElevation": 1817.6,
+"combinedElevationChange": 510.4000000000003
+},
+"chair_lift": {
+"count": 2,
+"lengthInKm": 1.9631645834563476,
+"maxElevation": 2282.6,
+"minElevation": 1822.1,
+"combinedElevationChange": 585.0999999999999
+},
+"magic_carpet": {
+"count": 1,
+"lengthInKm": 0.10182958025576722,
+"maxElevation": 1846.1,
+"minElevation": 1837,
+"combinedElevationChange": 9.099999999999909
+}
+},
+"maxElevation": 2282.6,
+"minElevation": 1817.6
+},
+"maxElevation": 2282.6,
+"minElevation": 1818.1
+},
+"status": "operating",
+"websites": [
+"https://www.ski-gavarnie.com/"
+],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+-0.03849329049128369,
+42.72378403280502
+]
+},
+"nominatim": {
+"name": "Gavarnie-Gèdre",
+"addresstype": "city",
+"address": {
+"city": "Gavarnie-Gèdre",
+"municipality": "Argelès-Gazost",
+"county": "Altos Pirineos",
+"ISO3166-2-lvl6": "FR-65",
+"state": "Occitania",
+"ISO3166-2-lvl4": "FR-OCC",
+"region": "Francia metropolitana",
+"postcode": "65120",
+"country": "Francia",
+"country_code": "fr"
+}
+}
+},
+{
+"p": {
+"id": "28ade7297d64ecd6d406c7ea58d7df8eaec8c582",
+"name": "Tavascan",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "ES-L",
+"localized": {
+"en": {
+"region": "Lleida",
+"country": "Spain",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "ES"
+}
+],
+"sources": [
+{
+"id": "relation/5596421",
+"type": "openstreetmap"
+},
+{
+"id": 4669,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 1,
+"lengthInKm": 1.1120239825843863,
+"maxElevation": 1898.9,
+"minElevation": 1710.4,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 188.5
+},
+"novice": {
+"count": 3,
+"lengthInKm": 0.5660574842925449,
+"maxElevation": 1942.9,
+"minElevation": 1714.1,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 89.80000000000018
+},
+"advanced": {
+"count": 4,
+"lengthInKm": 1.177090807636505,
+"maxElevation": 2200.6,
+"minElevation": 1955.7,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 437.5
+},
+"intermediate": {
+"count": 3,
+"lengthInKm": 1.3831447670765145,
+"maxElevation": 2195.7,
+"minElevation": 1722.4,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 362.7999999999997
+}
+}
+}
+},
+"maxElevation": 2200.6,
+"minElevation": 1710.4
+},
+"lifts": {
+"byType": {
+"drag_lift": {
+"count": 1,
+"lengthInKm": 0.1379130893153966,
+"maxElevation": 1942.9,
+"minElevation": 1914.1,
+"combinedElevationChange": 28.800000000000182
+},
+"chair_lift": {
+"count": 1,
+"lengthInKm": 1.596663903744922,
+"maxElevation": 2195.8,
+"minElevation": 1710.9,
+"combinedElevationChange": 484.9000000000001
+},
+"magic_carpet": {
+"count": 1,
+"lengthInKm": 0.05812311427989177,
+"maxElevation": 1720.7,
+"minElevation": 1716.2,
+"combinedElevationChange": 4.5
+}
+},
+"maxElevation": 2195.8,
+"minElevation": 1710.9
+},
+"maxElevation": 2195.8,
+"minElevation": 1710.9
+},
+"status": "operating",
+"websites": [
+"https://www.tavascan.net/"
+],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+1.2132556031914903,
+42.67162834468086
+]
+},
+"nominatim": {
+"name": "Lladorre",
+"addresstype": "village",
+"address": {
+"village": "Lladorre",
+"county": "Pallars Sobirá",
+"province": "Lérida",
+"ISO3166-2-lvl6": "ES-L",
+"state": "Cataluña",
+"ISO3166-2-lvl4": "ES-CT",
+"country": "España",
+"country_code": "es"
+}
+}
+},
+{
+"p": {
+"id": "2b651be3e862d1c5a0fdedd33343869f4a9ab4c3",
+"name": "Bourg d'Oueil",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "FR-31",
+"localized": {
+"en": {
+"region": "Haute-Garonne",
+"country": "France",
+"locality": "Bourg-d'Oueil"
+}
+},
+"iso3166_1Alpha2": "FR"
+}
+],
+"sources": [
+{
+"id": "relation/2900833",
+"type": "openstreetmap"
+},
+{
+"id": 853,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 6,
+"lengthInKm": 1.193026392007916,
+"maxElevation": 1424.1,
+"minElevation": 1321.3,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 204.80000000000018
+},
+"novice": {
+"count": 1,
+"lengthInKm": 0.4080053969904411,
+"maxElevation": 1389.7,
+"minElevation": 1321.3,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 68.40000000000009
+},
+"advanced": {
+"count": 1,
+"lengthInKm": 0.22539401416541247,
+"maxElevation": 1420.2,
+"minElevation": 1343.3,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 76.90000000000009
+},
+"intermediate": {
+"count": 3,
+"lengthInKm": 0.5471087149965921,
+"maxElevation": 1424.1,
+"minElevation": 1320.7,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 168.0999999999999
+}
+}
+}
+},
+"maxElevation": 1424.1,
+"minElevation": 1320.7
+},
+"lifts": {
+"byType": {
+"platter": {
+"count": 3,
+"lengthInKm": 0.9185250889927918,
+"maxElevation": 1424.1,
+"minElevation": 1320.7,
+"combinedElevationChange": 260.29999999999995
+}
+},
+"maxElevation": 1424.1,
+"minElevation": 1320.7
+},
+"maxElevation": 1424.1,
+"minElevation": 1320.7
+},
+"status": "operating",
+"websites": [
+"https://www.haute-garonne-montagne.com/stations/bourg-doueil-hiver/"
+],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+0.49407532673267335,
+42.857664714851474
+]
+},
+"nominatim": {
+"name": "Bourg-d'Oueil",
+"addresstype": "village",
+"address": {
+"village": "Bourg-d'Oueil",
+"municipality": "Saint-Gaudens",
+"county": "Alto Garona",
+"ISO3166-2-lvl6": "FR-31",
+"state": "Occitania",
+"ISO3166-2-lvl4": "FR-OCC",
+"region": "Francia metropolitana",
+"postcode": "31110",
+"country": "Francia",
+"country_code": "fr"
+}
+}
+},
+{
+"p": {
+"id": "2ec3da6e0715f92259a01bd98b3035b421efe02a",
+"name": "La Quillane",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "FR-66",
+"localized": {
+"en": {
+"region": "Pyrénées-Orientales",
+"country": "France",
+"locality": "La Llagonne"
+}
+},
+"iso3166_1Alpha2": "FR"
+}
+],
+"sources": [
+{
+"id": "relation/4638713",
+"type": "openstreetmap"
+},
+{
+"id": 13629,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 2,
+"lengthInKm": 1.2956995498209547,
+"maxElevation": 1807.8,
+"minElevation": 1709,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 193.9000000000001
+},
+"novice": {
+"count": 6,
+"lengthInKm": 1.657967211682134,
+"maxElevation": 1806.2,
+"minElevation": 1709.3,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 226.80000000000018
+}
+}
+}
+},
+"maxElevation": 1807.8,
+"minElevation": 1709
+},
+"lifts": {
+"byType": {
+"platter": {
+"count": 2,
+"lengthInKm": 0.7610303354282257,
+"maxElevation": 1806.2,
+"minElevation": 1709.3,
+"combinedElevationChange": 131.9000000000001
+},
+"rope_tow": {
+"count": 1,
+"lengthInKm": 0.13877505456068398,
+"maxElevation": 1716.5,
+"minElevation": 1709.9,
+"combinedElevationChange": 6.599999999999909
+}
+},
+"maxElevation": 1806.2,
+"minElevation": 1709.3
+},
+"maxElevation": 1806.2,
+"minElevation": 1709.3
+},
+"status": "operating",
+"websites": [
+"https://www.laquillane.fr/"
+],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+2.107963034584979,
+42.54021656205535
+]
+},
+"nominatim": {
+"name": "La Llagonne",
+"addresstype": "village",
+"address": {
+"village": "La Llagonne",
+"municipality": "Prades",
+"county": "Pirineos Orientales",
+"ISO3166-2-lvl6": "FR-66",
+"state": "Occitania",
+"ISO3166-2-lvl4": "FR-OCC",
+"region": "Francia metropolitana",
+"postcode": "66210",
+"country": "Francia",
+"country_code": "fr"
+}
+}
+},
+{
+"p": {
+"id": "304d72fa57c50cd759b4ebeff3e48dbee4789b17",
+"name": "Candanchu",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "ES-HU",
+"localized": {
+"en": {
+"region": "Huesca",
+"country": "Spain",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "ES"
+},
+{
+"iso3166_2": "FR-64",
+"localized": {
+"en": {
+"region": "Pyrénées-Atlantiques",
+"country": "France",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "FR"
+}
+],
+"sources": [
+{
+"id": "relation/4631868",
+"type": "openstreetmap"
+},
+{
+"id": 1978,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 16,
+"lengthInKm": 7.809115146962302,
+"maxElevation": 2238.1,
+"minElevation": 1514.4,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1334.1999999999996
+},
+"novice": {
+"count": 12,
+"lengthInKm": 3.381263882283972,
+"maxElevation": 1671.6,
+"minElevation": 1584.1,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 503.00000000000045
+},
+"advanced": {
+"count": 12,
+"lengthInKm": 6.646715365387418,
+"maxElevation": 2238.5,
+"minElevation": 1594.2,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 2099
+},
+"freeride": {
+"count": 2,
+"lengthInKm": 4.011454335399638,
+"maxElevation": 2238.1,
+"minElevation": 1617.2,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1094.7
+},
+"intermediate": {
+"count": 19,
+"lengthInKm": 11.04991860895107,
+"maxElevation": 2144.7,
+"minElevation": 1514.4,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 3216.5999999999995
+}
+}
+}
+},
+"maxElevation": 2238.5,
+"minElevation": 1514.4
+},
+"lifts": {
+"byType": {
+"platter": {
+"count": 1,
+"lengthInKm": 0.7892039436111956,
+"maxElevation": 1970.9,
+"minElevation": 1721.9,
+"combinedElevationChange": 249
+},
+"drag_lift": {
+"count": 13,
+"lengthInKm": 3.942999246296082,
+"maxElevation": 2011,
+"minElevation": 1576.8,
+"combinedElevationChange": 843.4999999999998
+},
+"chair_lift": {
+"count": 6,
+"lengthInKm": 6.828824669134824,
+"maxElevation": 2238.4,
+"minElevation": 1514.3,
+"combinedElevationChange": 2070.8
+},
+"magic_carpet": {
+"count": 4,
+"lengthInKm": 0.2278086954068757,
+"maxElevation": 1603.5,
+"minElevation": 1590.7,
+"combinedElevationChange": 28.300000000000182
+}
+},
+"maxElevation": 2238.4,
+"minElevation": 1514.3
+},
+"maxElevation": 2238.4,
+"minElevation": 1514.4
+},
+"status": "operating",
+"websites": [
+"https://www.candanchu.com/"
+],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+-0.5425214101662402,
+42.77864242333756
+]
+},
+"nominatim": {
+"name": "Aísa",
+"addresstype": "village",
+"address": {
+"village": "Aísa",
+"county": "La Jacetania",
+"province": "Huesca",
+"ISO3166-2-lvl6": "ES-HU",
+"state": "Aragón",
+"ISO3166-2-lvl4": "ES-AR",
+"country": "España",
+"country_code": "es"
+}
+}
+},
+{
+"p": {
+"id": "34c3dc543a71495ffe5c7267a898311a3b49014e",
+"name": "Canaro",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": null,
+"localized": {
+"en": {
+"region": null,
+"country": "Andorra",
+"locality": "El Pas de la Casa"
+}
+},
+"iso3166_1Alpha2": "AD"
+},
+{
+"iso3166_2": "FR-66",
+"localized": {
+"en": {
+"region": "Pyrénées-Orientales",
+"country": "France",
+"locality": "Porta"
+}
+},
+"iso3166_1Alpha2": "FR"
+},
+{
+"iso3166_2": "AD-02",
+"localized": {
+"en": {
+"region": "Canillo",
+"country": "Andorra",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "AD"
+},
+{
+"iso3166_2": "AD-03",
+"localized": {
+"en": {
+"region": "Encamp",
+"country": "Andorra",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "AD"
+},
+{
+"iso3166_2": null,
+"localized": {
+"en": {
+"region": null,
+"country": "Andorra",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "AD"
+}
+],
+"sources": [
+{
+"id": "relation/5381952",
+"type": "openstreetmap"
+},
+{
+"id": 1808,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 51,
+"lengthInKm": 13.957153119571942,
+"maxElevation": 2510.9,
+"minElevation": 1934.9,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1971.2999999999981
+},
+"other": {
+"count": 6,
+"lengthInKm": 2.0767329260515717,
+"maxElevation": 2417.7,
+"minElevation": 2083.1,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 500.2000000000003
+},
+"novice": {
+"count": 19,
+"lengthInKm": 5.262449550569354,
+"maxElevation": 2506.8,
+"minElevation": 1715.6,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 627.5999999999999
+},
+"advanced": {
+"count": 4,
+"lengthInKm": 0.642929833895735,
+"maxElevation": 2504.1,
+"minElevation": 1872.3,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 152.7999999999995
+},
+"intermediate": {
+"count": 16,
+"lengthInKm": 5.294644878176753,
+"maxElevation": 2559.9,
+"minElevation": 1959.1,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1004.1999999999998
+}
+}
+}
+},
+"maxElevation": 2559.9,
+"minElevation": 1715.6
+},
+"lifts": {
+"byType": {
+"j-bar": {
+"count": 2,
+"lengthInKm": 0.598025454580371,
+"maxElevation": 2460,
+"minElevation": 2246.5,
+"combinedElevationChange": 97.20000000000027
+},
+"platter": {
+"count": 4,
+"lengthInKm": 0.6881072350761527,
+"maxElevation": 2490.3,
+"minElevation": 2027.9,
+"combinedElevationChange": 97.29999999999995
+},
+"rope_tow": {
+"count": 5,
+"lengthInKm": 0.8301061709578316,
+"maxElevation": 2267.9,
+"minElevation": 1715.5,
+"combinedElevationChange": 66.90000000000009
+},
+"drag_lift": {
+"count": 5,
+"lengthInKm": 0.7779079291217235,
+"maxElevation": 2500.2,
+"minElevation": 1934.7,
+"combinedElevationChange": 94.50000000000023
+},
+"chair_lift": {
+"count": 1,
+"lengthInKm": 0.28724816908010176,
+"maxElevation": 2080.1,
+"minElevation": 2037.7,
+"combinedElevationChange": 42.399999999999864
+},
+"magic_carpet": {
+"count": 7,
+"lengthInKm": 0.5747263665938119,
+"maxElevation": 2266.3,
+"minElevation": 2038.1,
+"combinedElevationChange": 59.300000000000864
+}
+},
+"maxElevation": 2500.2,
+"minElevation": 1715.5
+},
+"maxElevation": 2500.2,
+"minElevation": 1715.6
+},
+"status": "operating",
+"websites": [
+"https://www.grandvalira.com/"
+],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+1.66054687,
+42.579145365
+]
+},
+"nominatim": {
+"name": "Canillo",
+"addresstype": "municipality",
+"address": {
+"municipality": "Canillo",
+"ISO3166-2-lvl7": "AD-02",
+"postcode": "AD100",
+"country": "Principado de Andorra",
+"country_code": "ad"
+}
+}
+},
+{
+"p": {
+"id": "37f2df47c64be8ab0767bc65b3118e204e76e88b",
+"name": "Punto de Nieves Santa Ines",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "ES-SO",
+"localized": {
+"en": {
+"region": "Soria",
+"country": "Spain",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "ES"
+}
+],
+"sources": [
+{
+"id": "relation/3545062",
+"type": "openstreetmap"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 2,
+"lengthInKm": 0.9495001519973145,
+"maxElevation": 1834.7,
+"minElevation": 1755.5,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 156.30000000000018
+},
+"novice": {
+"count": 1,
+"lengthInKm": 0.09487243407299299,
+"maxElevation": 1761.5,
+"minElevation": 1752.7,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 8.799999999999955
+}
+}
+}
+},
+"maxElevation": 1834.7,
+"minElevation": 1752.7
+},
+"lifts": {
+"byType": {
+"platter": {
+"count": 1,
+"lengthInKm": 0.4625563625343428,
+"maxElevation": 1834.4,
+"minElevation": 1754.8,
+"combinedElevationChange": 79.60000000000014
+},
+"rope_tow": {
+"count": 1,
+"lengthInKm": 0.08010249851768514,
+"maxElevation": 1761.2,
+"minElevation": 1753,
+"combinedElevationChange": 8.200000000000045
+}
+},
+"maxElevation": 1834.4,
+"minElevation": 1753
+},
+"maxElevation": 1834.4,
+"minElevation": 1753
+},
+"status": "operating",
+"websites": [],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+-2.7824413918918918,
+42.03814951891893
+]
+},
+"nominatim": {
+"name": "Vinuesa",
+"addresstype": "village",
+"address": {
+"village": "Vinuesa",
+"province": "Soria",
+"ISO3166-2-lvl6": "ES-SO",
+"state": "Castilla y León",
+"ISO3166-2-lvl4": "ES-CL",
+"postcode": "42150",
+"country": "España",
+"country_code": "es"
+}
+}
+},
+{
+"p": {
+"id": "3a7825318074a6cf80651dc5d976e66241982c9a",
+"name": "Espot",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "ES-L",
+"localized": {
+"en": {
+"region": "Lleida",
+"country": "Spain",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "ES"
+}
+],
+"sources": [
+{
+"id": "relation/4638630",
+"type": "openstreetmap"
+},
+{
+"id": 4670,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 11,
+"lengthInKm": 10.392415621701872,
+"maxElevation": 2290.4,
+"minElevation": 1510.7,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1498.6999999999998
+},
+"novice": {
+"count": 2,
+"lengthInKm": 1.0696977964306829,
+"maxElevation": 1935.1,
+"minElevation": 1875.6,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 111
+},
+"advanced": {
+"count": 4,
+"lengthInKm": 2.7024316886011377,
+"maxElevation": 2282.7,
+"minElevation": 1911.2,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1036.1000000000001
+},
+"intermediate": {
+"count": 7,
+"lengthInKm": 5.8656651309815615,
+"maxElevation": 2288.5,
+"minElevation": 1559.3,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1510.2999999999995
+}
+}
+}
+},
+"maxElevation": 2290.4,
+"minElevation": 1510.7
+},
+"lifts": {
+"byType": {
+"platter": {
+"count": 1,
+"lengthInKm": 0.4014191115645885,
+"maxElevation": 1963.3,
+"minElevation": 1888.4,
+"combinedElevationChange": 74.89999999999986
+},
+"chair_lift": {
+"count": 3,
+"lengthInKm": 4.321877140797264,
+"maxElevation": 2290.4,
+"minElevation": 1510.6,
+"combinedElevationChange": 1037.4000000000003
+},
+"magic_carpet": {
+"count": 2,
+"lengthInKm": 0.3134334097373301,
+"maxElevation": 1930,
+"minElevation": 1883.9,
+"combinedElevationChange": 46.899999999999864
+}
+},
+"maxElevation": 2290.4,
+"minElevation": 1510.6
+},
+"maxElevation": 2290.4,
+"minElevation": 1510.7
+},
+"status": "operating",
+"websites": [
+"https://pirineu365.cat/espotesqui/inici/"
+],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+1.08190364812758,
+42.549027134582744
+]
+},
+"nominatim": {
+"name": "Espot",
+"addresstype": "village",
+"address": {
+"village": "Espot",
+"county": "Pallars Sobirá",
+"province": "Lérida",
+"ISO3166-2-lvl6": "ES-L",
+"state": "Cataluña",
+"ISO3166-2-lvl4": "ES-CT",
+"postcode": "25597",
+"country": "España",
+"country_code": "es"
+}
+}
+},
+{
+"p": {
+"id": "4061fa811727fdb41a320ed9b89bc1516574fbcd",
+"name": "Estación de Esquí y Montaña Alto Campoo",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "ES-CB",
+"localized": {
+"en": {
+"region": "Cantabria",
+"country": "Spain",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "ES"
+}
+],
+"sources": [
+{
+"id": "relation/2641663",
+"type": "openstreetmap"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 11,
+"lengthInKm": 9.091714077978121,
+"maxElevation": 2118,
+"minElevation": 1648.6,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1213.4000000000003
+},
+"other": {
+"count": 1,
+"lengthInKm": 0.1710515374785408,
+"maxElevation": 1836,
+"minElevation": 1809.9,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 26.09999999999991
+},
+"novice": {
+"count": 6,
+"lengthInKm": 2.202433208109342,
+"maxElevation": 1926.9,
+"minElevation": 1650.2,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 227.20000000000005
+},
+"intermediate": {
+"count": 13,
+"lengthInKm": 8.036468414305181,
+"maxElevation": 2116.3,
+"minElevation": 1643.5,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 2035.0000000000005
+}
+}
+}
+},
+"maxElevation": 2118,
+"minElevation": 1643.5
+},
+"lifts": {
+"byType": {
+"platter": {
+"count": 4,
+"lengthInKm": 2.659669399650291,
+"maxElevation": 2058.7,
+"minElevation": 1655.7,
+"combinedElevationChange": 651.8999999999999
+},
+"drag_lift": {
+"count": 2,
+"lengthInKm": 0.399957089367461,
+"maxElevation": 1925.7,
+"minElevation": 1892.3,
+"combinedElevationChange": 61.50000000000023
+},
+"chair_lift": {
+"count": 4,
+"lengthInKm": 4.868665395608139,
+"maxElevation": 2118.8,
+"minElevation": 1648.1,
+"combinedElevationChange": 960.2000000000003
+},
+"magic_carpet": {
+"count": 1,
+"lengthInKm": 0.1805678288040289,
+"maxElevation": 1670.2,
+"minElevation": 1652.4,
+"combinedElevationChange": 17.799999999999955
+}
+},
+"maxElevation": 2118.8,
+"minElevation": 1648.1
+},
+"maxElevation": 2118,
+"minElevation": 1648.1
+},
+"status": "operating",
+"websites": [],
+"wikidataID": "Q4736779"
+},
+"g": {
+"type": "Point",
+"coordinates": [
+-4.394840449514563,
+43.03770838349515
+],
+"de": "media de los vértices del contorno Polygon"
+},
+"nominatim": {
+"name": "Hermandad de Campoo de Suso",
+"addresstype": "city",
+"address": {
+"city": "Hermandad de Campoo de Suso",
+"province": "Cantabria",
+"ISO3166-2-lvl6": "ES-S",
+"state": "Cantabria",
+"ISO3166-2-lvl4": "ES-CB",
+"country": "España",
+"country_code": "es"
+}
+}
+},
+{
+"p": {
+"id": "45d0f9aea9eb43a1fa74bbeb6b57c613b09a8f82",
+"name": "Estación Invernal y de Montaña Valgrande-Pajares, Estación Invernal y de Montaña Valgrande-Payares",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "ES-AS",
+"localized": {
+"en": {
+"region": "Asturias",
+"country": "Spain",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "ES"
+},
+{
+"iso3166_2": "ES-LE",
+"localized": {
+"en": {
+"region": "Leon",
+"country": "Spain",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "ES"
+}
+],
+"sources": [
+{
+"id": "relation/1462651",
+"type": "openstreetmap"
+},
+{
+"id": 1988,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 14,
+"lengthInKm": 5.434140110155553,
+"maxElevation": 1787,
+"minElevation": 1481.4,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 938.2999999999993
+},
+"other": {
+"count": 1,
+"lengthInKm": 0.02927943775388703,
+"maxElevation": 1725.4,
+"minElevation": 1722.3,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 3.1000000000001364
+},
+"novice": {
+"count": 10,
+"lengthInKm": 2.360362421563179,
+"maxElevation": 1845.6,
+"minElevation": 1452.7,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 410.8999999999994
+},
+"advanced": {
+"count": 4,
+"lengthInKm": 2.668614597470987,
+"maxElevation": 1836.9,
+"minElevation": 1482.4,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 735.3000000000002
+},
+"intermediate": {
+"count": 14,
+"lengthInKm": 6.333562366897099,
+"maxElevation": 1840.9,
+"minElevation": 1452.7,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1641.2000000000005
+}
+}
+}
+},
+"maxElevation": 1845.6,
+"minElevation": 1452.7
+},
+"lifts": {
+"byType": {
+"gondola": {
+"count": 1,
+"lengthInKm": 1.6256948426749829,
+"maxElevation": 1845.2,
+"minElevation": 1454.1,
+"combinedElevationChange": 391.10000000000014
+},
+"platter": {
+"count": 2,
+"lengthInKm": 1.02249934025716,
+"maxElevation": 1840.2,
+"minElevation": 1597.8,
+"combinedElevationChange": 338.70000000000005
+},
+"chair_lift": {
+"count": 2,
+"lengthInKm": 1.2094060146945094,
+"maxElevation": 1844.7,
+"minElevation": 1609.6,
+"combinedElevationChange": 288.60000000000014
+},
+"magic_carpet": {
+"count": 2,
+"lengthInKm": 0.08724897715603405,
+"maxElevation": 1840.8,
+"minElevation": 1487.2,
+"combinedElevationChange": 8.599999999999909
+}
+},
+"maxElevation": 1845.2,
+"minElevation": 1454.1
+},
+"maxElevation": 1845.2,
+"minElevation": 1454.1
+},
+"status": "operating",
+"websites": [
+"https://www.valgrande-pajares.com/"
+],
+"wikidataID": "Q6159000"
+},
+"g": {
+"type": "Point",
+"coordinates": [
+-5.778959896153846,
+42.974942325
+],
+"de": "media de los vértices del contorno Polygon"
+},
+"nominatim": {
+"name": "Lena",
+"addresstype": "city",
+"address": {
+"city": "Lena",
+"province": "Asturias",
+"ISO3166-2-lvl6": "ES-O",
+"state": "Asturias",
+"ISO3166-2-lvl4": "ES-AS",
+"country": "España",
+"country_code": "es"
+}
+}
+},
+{
+"p": {
+"id": "4a30e21219abb7c297eea39860578ad22572d0eb",
+"name": "Font-Romeu Pyrénées 2000, Font-Romeu",
+"activities": [
+"downhill",
+"nordic"
+],
+"places": [
+{
+"iso3166_2": "FR-66",
+"localized": {
+"en": {
+"region": "Pyrénées-Orientales",
+"country": "France",
+"locality": "Bolquère"
+}
+},
+"iso3166_1Alpha2": "FR"
+},
+{
+"iso3166_2": "FR-66",
+"localized": {
+"en": {
+"region": "Pyrénées-Orientales",
+"country": "France",
+"locality": "Font-Romeu-Odeillo-Via"
+}
+},
+"iso3166_1Alpha2": "FR"
+}
+],
+"sources": [
+{
+"id": "relation/2946754",
+"type": "openstreetmap"
+},
+{
+"id": 859,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"nordic": {
+"byDifficulty": {
+"easy": {
+"count": 3,
+"lengthInKm": 5.724305224769626,
+"maxElevation": 2073.5,
+"minElevation": 1996.6,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 5.699999999999818
+},
+"novice": {
+"count": 1,
+"lengthInKm": 0.1159738067413961,
+"maxElevation": 2128.2,
+"minElevation": 2123.3,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 4.899999999999636
+},
+"intermediate": {
+"count": 10,
+"lengthInKm": 11.03663545673395,
+"maxElevation": 2174.9,
+"minElevation": 1992.7,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 326.9999999999998
+}
+}
+},
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 24,
+"lengthInKm": 9.175730430456651,
+"maxElevation": 2198.7,
+"minElevation": 1778,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1178.8999999999996
+},
+"novice": {
+"count": 40,
+"lengthInKm": 13.103127984751145,
+"maxElevation": 2215.3,
+"minElevation": 1776.9,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1514.1999999999996
+},
+"advanced": {
+"count": 14,
+"lengthInKm": 6.836575317590345,
+"maxElevation": 2213.3,
+"minElevation": 1715.1,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1573.0999999999995
+},
+"intermediate": {
+"count": 14,
+"lengthInKm": 6.807306108547344,
+"maxElevation": 2213.3,
+"minElevation": 1762.8,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1433.5000000000007
+}
+}
+}
+},
+"maxElevation": 2215.3,
+"minElevation": 1715.1
+},
+"lifts": {
+"byType": {
+"gondola": {
+"count": 1,
+"lengthInKm": 1.7557218408918205,
+"maxElevation": 1946.7,
+"minElevation": 1756.2,
+"combinedElevationChange": 186.79999999999995
+},
+"platter": {
+"count": 7,
+"lengthInKm": 4.378879761072944,
+"maxElevation": 2198.6,
+"minElevation": 1934.5,
+"combinedElevationChange": 758.8999999999996
+},
+"drag_lift": {
+"count": 3,
+"lengthInKm": 1.1470761603349178,
+"maxElevation": 1950.2,
+"minElevation": 1778.3,
+"combinedElevationChange": 160.20000000000027
+},
+"chair_lift": {
+"count": 9,
+"lengthInKm": 9.367872917859316,
+"maxElevation": 2215.3,
+"minElevation": 1716.4,
+"combinedElevationChange": 2030.3000000000002
+},
+"magic_carpet": {
+"count": 5,
+"lengthInKm": 0.2211321501715579,
+"maxElevation": 1946.9,
+"minElevation": 1778.6,
+"combinedElevationChange": 20.600000000000136
+}
+},
+"maxElevation": 2215.3,
+"minElevation": 1716.4
+},
+"maxElevation": 2215.3,
+"minElevation": 1716.4
+},
+"status": "operating",
+"websites": [
+"https://font-romeu.fr/"
+],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+2.036142032404697,
+42.53067803643689
+]
+},
+"nominatim": {
+"name": "Font-Romeu-Odeillo-Via",
+"addresstype": "village",
+"address": {
+"village": "Font-Romeu-Odeillo-Via",
+"municipality": "Prades",
+"county": "Pirineos Orientales",
+"ISO3166-2-lvl6": "FR-66",
+"state": "Occitania",
+"ISO3166-2-lvl4": "FR-OCC",
+"region": "Francia metropolitana",
+"postcode": "66120",
+"country": "Francia",
+"country_code": "fr"
+}
+}
+},
+{
+"p": {
+"id": "4bfd6216f4414dd3505228bef1ea6d9e8049c74e",
+"name": "Estación Invernal Fuentes de Invierno",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "ES-AS",
+"localized": {
+"en": {
+"region": "Asturias",
+"country": "Spain",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "ES"
+},
+{
+"iso3166_2": "ES-LE",
+"localized": {
+"en": {
+"region": "Leon",
+"country": "Spain",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "ES"
+}
+],
+"sources": [
+{
+"id": "way/13424356",
+"type": "openstreetmap"
+},
+{
+"id": 4656,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 2,
+"lengthInKm": 1.4888156243021187,
+"maxElevation": 1904.6,
+"minElevation": 1662.6,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 287.20000000000005
+},
+"novice": {
+"count": 3,
+"lengthInKm": 2.7820405186452755,
+"maxElevation": 1718.2,
+"minElevation": 1492.8,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 240.5
+},
+"advanced": {
+"count": 3,
+"lengthInKm": 1.349725755254466,
+"maxElevation": 1948.7,
+"minElevation": 1672.9,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 471.5999999999999
+},
+"intermediate": {
+"count": 8,
+"lengthInKm": 3.632600181362188,
+"maxElevation": 1948.1,
+"minElevation": 1492.8,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 910.3999999999999
+}
+}
+}
+},
+"maxElevation": 1948.7,
+"minElevation": 1492.8
+},
+"lifts": {
+"byType": {
+"platter": {
+"count": 1,
+"lengthInKm": 0.30622962034826245,
+"maxElevation": 1718.8,
+"minElevation": 1663.6,
+"combinedElevationChange": 55.200000000000045
+},
+"chair_lift": {
+"count": 3,
+"lengthInKm": 2.2731309151998693,
+"maxElevation": 1949.4,
+"minElevation": 1492.2,
+"combinedElevationChange": 692.2
+},
+"magic_carpet": {
+"count": 1,
+"lengthInKm": 0.07306303588623514,
+"maxElevation": 1681.7,
+"minElevation": 1677,
+"combinedElevationChange": 4.7000000000000455
+}
+},
+"maxElevation": 1949.4,
+"minElevation": 1492.2
+},
+"maxElevation": 1948.7,
+"minElevation": 1492.8
+},
+"status": "operating",
+"websites": [
+"https://fuentesdeinvierno.com/"
+],
+"wikidataID": "Q613056"
+},
+"g": {
+"type": "Point",
+"coordinates": [
+-5.396929984507042,
+43.05649599577465
+],
+"de": "media de los vértices del contorno Polygon"
+},
+"nominatim": {
+"name": "Aller",
+"addresstype": "city",
+"address": {
+"city": "Aller",
+"province": "Asturias",
+"ISO3166-2-lvl6": "ES-O",
+"state": "Asturias",
+"ISO3166-2-lvl4": "ES-AS",
+"country": "España",
+"country_code": "es"
+}
+}
+},
+{
+"p": {
+"id": "4d81480cbbccb41b552f19f6fd0156ba0985d7e8",
+"name": "Formiguères",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "FR-66",
+"localized": {
+"en": {
+"region": "Pyrénées-Orientales",
+"country": "France",
+"locality": "Formiguères"
+}
+},
+"iso3166_1Alpha2": "FR"
+}
+],
+"sources": [
+{
+"id": "relation/4638698",
+"type": "openstreetmap"
+},
+{
+"id": 860,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 10,
+"lengthInKm": 6.5759022598479255,
+"maxElevation": 2304.7,
+"minElevation": 1761.7,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 870.3999999999996
+},
+"novice": {
+"count": 10,
+"lengthInKm": 3.565828567558463,
+"maxElevation": 2096.1,
+"minElevation": 1746.4,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 559.1000000000001
+},
+"advanced": {
+"count": 1,
+"lengthInKm": 0.44043393980478374,
+"maxElevation": 2089.5,
+"minElevation": 1941.1,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 148.4000000000001
+},
+"intermediate": {
+"count": 11,
+"lengthInKm": 6.90352753630466,
+"maxElevation": 2303.4,
+"minElevation": 1736.5,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1688.0999999999997
+}
+}
+}
+},
+"maxElevation": 2304.7,
+"minElevation": 1736.5
+},
+"lifts": {
+"byType": {
+"drag_lift": {
+"count": 3,
+"lengthInKm": 2.50997116546111,
+"maxElevation": 2054.1,
+"minElevation": 1737.5,
+"combinedElevationChange": 702.3999999999999
+},
+"chair_lift": {
+"count": 1,
+"lengthInKm": 1.5871730377500004,
+"maxElevation": 2304.7,
+"minElevation": 1940.8,
+"combinedElevationChange": 363.6999999999998
+},
+"mixed_lift": {
+"count": 1,
+"lengthInKm": 1.3976321457426284,
+"maxElevation": 2096.1,
+"minElevation": 1751.9,
+"combinedElevationChange": 344.1999999999998
+},
+"magic_carpet": {
+"count": 2,
+"lengthInKm": 0.10771103635049682,
+"maxElevation": 1761.6,
+"minElevation": 1751.8,
+"combinedElevationChange": 13.5
+}
+},
+"maxElevation": 2304.7,
+"minElevation": 1737.5
+},
+"maxElevation": 2304.7,
+"minElevation": 1737.5
+},
+"status": "operating",
+"websites": [
+"https://www.formigueres.fr/"
+],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+2.053292780405404,
+42.62533686841213
+]
+},
+"nominatim": {
+"name": "Formiguères",
+"addresstype": "village",
+"address": {
+"village": "Formiguères",
+"municipality": "Prades",
+"county": "Pirineos Orientales",
+"ISO3166-2-lvl6": "FR-66",
+"state": "Occitania",
+"ISO3166-2-lvl4": "FR-OCC",
+"region": "Francia metropolitana",
+"postcode": "66210",
+"country": "Francia",
+"country_code": "fr"
+}
+}
+},
+{
+"p": {
+"id": "4d9c0191491227da58bc418ee8633c62485f29c8",
+"name": "Grand Tourmalet",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "FR-65",
+"localized": {
+"en": {
+"region": "Hautes-Pyrénées",
+"country": "France",
+"locality": "Bagnères-de-Bigorre"
+}
+},
+"iso3166_1Alpha2": "FR"
+},
+{
+"iso3166_2": "FR-65",
+"localized": {
+"en": {
+"region": "Hautes-Pyrénées",
+"country": "France",
+"locality": "Barèges"
+}
+},
+"iso3166_1Alpha2": "FR"
+},
+{
+"iso3166_2": "FR-65",
+"localized": {
+"en": {
+"region": "Hautes-Pyrénées",
+"country": "France",
+"locality": "Sers"
+}
+},
+"iso3166_1Alpha2": "FR"
+}
+],
+"sources": [
+{
+"id": "relation/2927196",
+"type": "openstreetmap"
+},
+{
+"id": 851,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 44,
+"lengthInKm": 30.289990920744504,
+"maxElevation": 2463.8,
+"minElevation": 1458.7,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 4896
+},
+"novice": {
+"count": 15,
+"lengthInKm": 6.462345243133843,
+"maxElevation": 1805,
+"minElevation": 1462.4,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 599.9000000000001
+},
+"advanced": {
+"count": 4,
+"lengthInKm": 5.090100832121097,
+"maxElevation": 2358.5,
+"minElevation": 1501.9,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1493.2
+},
+"freeride": {
+"count": 1,
+"lengthInKm": 1.7667660645156809,
+"maxElevation": 2301.5,
+"minElevation": 1773.9,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 509.5999999999999
+},
+"intermediate": {
+"count": 16,
+"lengthInKm": 10.56723688224494,
+"maxElevation": 2358.5,
+"minElevation": 1502,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 3130.600000000001
+}
+}
+}
+},
+"maxElevation": 2463.8,
+"minElevation": 1458.7
+},
+"lifts": {
+"byType": {
+"platter": {
+"count": 5,
+"lengthInKm": 2.4539347904338866,
+"maxElevation": 1953.2,
+"minElevation": 1667.2,
+"combinedElevationChange": 654.0999999999999
+},
+"cable_car": {
+"count": 3,
+"lengthInKm": 4.698435589690191,
+"maxElevation": 2855.9,
+"minElevation": 1743.7,
+"combinedElevationChange": 1341.8000000000002
+},
+"drag_lift": {
+"count": 4,
+"lengthInKm": 2.198699311058318,
+"maxElevation": 1857.6,
+"minElevation": 1502.8,
+"combinedElevationChange": 773.5999999999999
+},
+"chair_lift": {
+"count": 14,
+"lengthInKm": 14.695358383499046,
+"maxElevation": 2454.9,
+"minElevation": 1456.3,
+"combinedElevationChange": 4107.299999999999
+},
+"magic_carpet": {
+"count": 3,
+"lengthInKm": 0.39295198202249537,
+"maxElevation": 1788.6,
+"minElevation": 1716.2,
+"combinedElevationChange": 38.29999999999973
+}
+},
+"maxElevation": 2855.9,
+"minElevation": 1456.3
+},
+"maxElevation": 2463.8,
+"minElevation": 1458.7
+},
+"status": "operating",
+"websites": [
+"https://www.n-py.com/fr/grand-tourmalet"
+],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+0.135449159038055,
+42.903935628118425
+]
+},
+"nominatim": {
+"name": "Barèges",
+"addresstype": "village",
+"address": {
+"village": "Barèges",
+"municipality": "Argelès-Gazost",
+"county": "Altos Pirineos",
+"ISO3166-2-lvl6": "FR-65",
+"state": "Occitania",
+"ISO3166-2-lvl4": "FR-OCC",
+"region": "Francia metropolitana",
+"postcode": "65120",
+"country": "Francia",
+"country_code": "fr"
+}
+}
+},
+{
+"p": {
+"id": "504eff3fdb5510cb38a4f75324fa846fba9728f3",
+"name": "Gourette",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "FR-64",
+"localized": {
+"en": {
+"region": "Pyrénées-Atlantiques",
+"country": "France",
+"locality": "Eaux-Bonnes"
+}
+},
+"iso3166_1Alpha2": "FR"
+}
+],
+"sources": [
+{
+"id": "relation/4631854",
+"type": "openstreetmap"
+},
+{
+"id": 863,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 21,
+"lengthInKm": 9.921269012812147,
+"maxElevation": 2062.6,
+"minElevation": 1352.8,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 2005.6999999999998
+},
+"other": {
+"count": 1,
+"lengthInKm": 0.012963847127234862,
+"maxElevation": 2062.6,
+"minElevation": 2060.6,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 2
+},
+"novice": {
+"count": 16,
+"lengthInKm": 4.498755739233001,
+"maxElevation": 1656.8,
+"minElevation": 1357.7,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 406.89999999999964
+},
+"advanced": {
+"count": 3,
+"lengthInKm": 2.291853176420381,
+"maxElevation": 2233.2,
+"minElevation": 1670.8,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 789.3999999999996
+},
+"intermediate": {
+"count": 24,
+"lengthInKm": 12.817139331861963,
+"maxElevation": 2454.5,
+"minElevation": 1353.1,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 3521.3999999999996
+}
+}
+}
+},
+"maxElevation": 2454.5,
+"minElevation": 1352.8
+},
+"lifts": {
+"byType": {
+"gondola": {
+"count": 3,
+"lengthInKm": 2.0833898244548856,
+"maxElevation": 1604.7,
+"minElevation": 1176.7,
+"combinedElevationChange": 664.9000000000001
+},
+"drag_lift": {
+"count": 1,
+"lengthInKm": 0.39505691521646713,
+"maxElevation": 2060.6,
+"minElevation": 1900.2,
+"combinedElevationChange": 160.39999999999986
+},
+"chair_lift": {
+"count": 5,
+"lengthInKm": 5.5595640787029215,
+"maxElevation": 2453.4,
+"minElevation": 1516.6,
+"combinedElevationChange": 1663.6
+},
+"magic_carpet": {
+"count": 3,
+"lengthInKm": 0.23761117155373682,
+"maxElevation": 1607.7,
+"minElevation": 1356.1,
+"combinedElevationChange": 30.200000000000273
+}
+},
+"maxElevation": 2453.4,
+"minElevation": 1176.7
+},
+"maxElevation": 2453.4,
+"minElevation": 1352.8
+},
+"status": "operating",
+"websites": [
+"https://www.gourette.com/"
+],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+-0.33642138551000916,
+42.94608783984749
+]
+},
+"nominatim": {
+"name": "Eaux-Bonnes",
+"addresstype": "village",
+"address": {
+"village": "Eaux-Bonnes",
+"municipality": "Oloron-Sainte-Marie",
+"county": "Pyrénées-Atlantiques",
+"ISO3166-2-lvl6": "FR-64",
+"state": "Nueva Aquitania",
+"ISO3166-2-lvl4": "FR-NAQ",
+"region": "Francia metropolitana",
+"postcode": "64440",
+"country": "Francia",
+"country_code": "fr"
+}
+}
+},
+{
+"p": {
+"id": "52c9c35a9f63939f43b957b39196aa77ec0013c7",
+"name": "Boí Taüll",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "ES-L",
+"localized": {
+"en": {
+"region": "Lleida",
+"country": "Spain",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "ES"
+}
+],
+"sources": [
+{
+"id": "relation/2928027",
+"type": "openstreetmap"
+},
+{
+"id": 1977,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 8,
+"lengthInKm": 7.085713295475752,
+"maxElevation": 2536.6,
+"minElevation": 2050.2,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1312.1999999999998
+},
+"expert": {
+"count": 5,
+"lengthInKm": 3.7506392194482263,
+"maxElevation": 2744,
+"minElevation": 2071.1,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1535.0000000000005
+},
+"novice": {
+"count": 5,
+"lengthInKm": 3.6460444715536546,
+"maxElevation": 2310.1,
+"minElevation": 2046,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 488.39999999999964
+},
+"advanced": {
+"count": 9,
+"lengthInKm": 5.495720851999313,
+"maxElevation": 2747.1,
+"minElevation": 2050.2,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 2103.7000000000003
+},
+"intermediate": {
+"count": 22,
+"lengthInKm": 14.903100879718568,
+"maxElevation": 2747.3,
+"minElevation": 2039.3,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 3462.9
+}
+}
+}
+},
+"maxElevation": 2747.3,
+"minElevation": 2039.3
+},
+"lifts": {
+"byType": {
+"platter": {
+"count": 2,
+"lengthInKm": 0.40838825564249465,
+"maxElevation": 2280.7,
+"minElevation": 2169.2,
+"combinedElevationChange": 123.5
+},
+"chair_lift": {
+"count": 6,
+"lengthInKm": 6.903809795878974,
+"maxElevation": 2747.9,
+"minElevation": 2038.5,
+"combinedElevationChange": 1795.6999999999998
+},
+"magic_carpet": {
+"count": 1,
+"lengthInKm": 0.10768119404457005,
+"maxElevation": 2063.5,
+"minElevation": 2045.1,
+"combinedElevationChange": 18.40000000000009
+}
+},
+"maxElevation": 2747.9,
+"minElevation": 2038.5
+},
+"maxElevation": 2747.3,
+"minElevation": 2039.3
+},
+"status": "operating",
+"websites": [
+"https://pirineu365.cat/boitaull/inici/"
+],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+0.8743305064459358,
+42.47255242036268
+]
+},
+"nominatim": {
+"name": "la Vall de Boí",
+"addresstype": "city",
+"address": {
+"city": "la Vall de Boí",
+"county": "Alta Ribagorza",
+"province": "Lérida",
+"ISO3166-2-lvl6": "ES-L",
+"state": "Cataluña",
+"ISO3166-2-lvl4": "ES-CT",
+"country": "España",
+"country_code": "es"
+}
+}
+},
+{
+"p": {
+"id": "535d5286b8d9d759e97c4727467dd9ad3f1ec13b",
+"name": "Goulier-Neige",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "FR-09",
+"localized": {
+"en": {
+"region": "Ariège",
+"country": "France",
+"locality": "Goulier"
+}
+},
+"iso3166_1Alpha2": "FR"
+}
+],
+"sources": [
+{
+"id": "relation/4638681",
+"type": "openstreetmap"
+},
+{
+"id": 862,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 4,
+"lengthInKm": 2.4403125098213865,
+"maxElevation": 1799.7,
+"minElevation": 1506.5,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 603.1000000000004
+},
+"other": {
+"count": 2,
+"lengthInKm": 0.03755355042498201,
+"maxElevation": 1824.6,
+"minElevation": 1505.3,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 7.600000000000136
+},
+"novice": {
+"count": 3,
+"lengthInKm": 0.3120920178423488,
+"maxElevation": 1518.2,
+"minElevation": 1483.2,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 61.5
+},
+"advanced": {
+"count": 1,
+"lengthInKm": 0.26125645545328025,
+"maxElevation": 1674.3,
+"minElevation": 1573,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 101.29999999999995
+},
+"intermediate": {
+"count": 5,
+"lengthInKm": 1.7829426992424673,
+"maxElevation": 1824.6,
+"minElevation": 1511.4,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 501.89999999999964
+}
+}
+}
+},
+"maxElevation": 1824.6,
+"minElevation": 1483.2
+},
+"lifts": {
+"byType": {
+"platter": {
+"count": 3,
+"lengthInKm": 1.7344655642320261,
+"maxElevation": 1824.6,
+"minElevation": 1483.3,
+"combinedElevationChange": 587
+},
+"rope_tow": {
+"count": 1,
+"lengthInKm": 0.05319934231944717,
+"maxElevation": 1507.8,
+"minElevation": 1494.7,
+"combinedElevationChange": 13.099999999999909
+},
+"magic_carpet": {
+"count": 1,
+"lengthInKm": 0.06910393902983612,
+"maxElevation": 1497,
+"minElevation": 1487.5,
+"combinedElevationChange": 9.5
+}
+},
+"maxElevation": 1824.6,
+"minElevation": 1483.3
+},
+"maxElevation": 1824.6,
+"minElevation": 1483.3
+},
+"status": "operating",
+"websites": [
+"https://www.goulier-neige.fr/"
+],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+1.5184969480176205,
+42.73631928634362
+]
+},
+"nominatim": {
+"name": "Val-de-Sos",
+"addresstype": "city",
+"address": {
+"city": "Val-de-Sos",
+"municipality": "Foix",
+"county": "Ariège",
+"ISO3166-2-lvl6": "FR-09",
+"state": "Occitania",
+"ISO3166-2-lvl4": "FR-OCC",
+"region": "Francia metropolitana",
+"postcode": "09220",
+"country": "Francia",
+"country_code": "fr"
+}
+}
+},
+{
+"p": {
+"id": "59daf3cc15cc3c231203bce41e59f1258093568a",
+"name": "Superbagnères",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "FR-31",
+"localized": {
+"en": {
+"region": "Haute-Garonne",
+"country": "France",
+"locality": "Bagnères-de-Luchon"
+}
+},
+"iso3166_1Alpha2": "FR"
+},
+{
+"iso3166_2": "FR-31",
+"localized": {
+"en": {
+"region": "Haute-Garonne",
+"country": "France",
+"locality": "Castillon-De-Larboust"
+}
+},
+"iso3166_1Alpha2": "FR"
+},
+{
+"iso3166_2": "FR-31",
+"localized": {
+"en": {
+"region": "Haute-Garonne",
+"country": "France",
+"locality": "Saint-Aventin"
+}
+},
+"iso3166_1Alpha2": "FR"
+}
+],
+"sources": [
+{
+"id": "relation/2924626",
+"type": "openstreetmap"
+},
+{
+"id": 4410,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 33,
+"lengthInKm": 14.8794635719733,
+"maxElevation": 2111.8,
+"minElevation": 1463.1,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 2858.3
+},
+"other": {
+"count": 2,
+"lengthInKm": 0.10887993093381279,
+"maxElevation": 1797,
+"minElevation": 1782,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 10.600000000000136
+},
+"novice": {
+"count": 15,
+"lengthInKm": 4.157860044164854,
+"maxElevation": 1817.4,
+"minElevation": 1598.8,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 491.1000000000006
+},
+"advanced": {
+"count": 13,
+"lengthInKm": 5.62505125915588,
+"maxElevation": 2113.6,
+"minElevation": 1547.8,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1908.6999999999998
+},
+"intermediate": {
+"count": 9,
+"lengthInKm": 5.2719145521535635,
+"maxElevation": 2122.2,
+"minElevation": 1464.2,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1530.3000000000004
+}
+}
+}
+},
+"maxElevation": 2122.2,
+"minElevation": 1463.1
+},
+"lifts": {
+"byType": {
+"gondola": {
+"count": 1,
+"lengthInKm": 2.3639915052559837,
+"maxElevation": 1784.7,
+"minElevation": 635.1,
+"combinedElevationChange": 1149.6
+},
+"platter": {
+"count": 1,
+"lengthInKm": 0.44659574070550967,
+"maxElevation": 1693.8,
+"minElevation": 1569.1,
+"combinedElevationChange": 124.70000000000005
+},
+"rope_tow": {
+"count": 1,
+"lengthInKm": 0.07076036543711,
+"maxElevation": 1788.7,
+"minElevation": 1782,
+"combinedElevationChange": 6.7000000000000455
+},
+"drag_lift": {
+"count": 5,
+"lengthInKm": 2.0901160617997876,
+"maxElevation": 1846.5,
+"minElevation": 1464.2,
+"combinedElevationChange": 796.7000000000003
+},
+"chair_lift": {
+"count": 5,
+"lengthInKm": 6.125349676059755,
+"maxElevation": 2123.7,
+"minElevation": 1452.9,
+"combinedElevationChange": 2121.0999999999995
+},
+"magic_carpet": {
+"count": 1,
+"lengthInKm": 0.027817031999799277,
+"maxElevation": 1796.5,
+"minElevation": 1792.6,
+"combinedElevationChange": 3.900000000000091
+}
+},
+"maxElevation": 2123.7,
+"minElevation": 635.1
+},
+"maxElevation": 2122.2,
+"minElevation": 1463.1
+},
+"status": "operating",
+"websites": [
+"https://www.haute-garonne-montagne.com/en/luchon-superbagneres-winter/"
+],
+"wikidataID": "Q844809"
+},
+"g": {
+"type": "Point",
+"coordinates": [
+0.5626065642156866,
+42.765813233823465
+]
+},
+"nominatim": {
+"name": "Castillon-de-Larboust",
+"addresstype": "village",
+"address": {
+"village": "Castillon-de-Larboust",
+"municipality": "Saint-Gaudens",
+"county": "Alto Garona",
+"ISO3166-2-lvl6": "FR-31",
+"state": "Occitania",
+"ISO3166-2-lvl4": "FR-OCC",
+"region": "Francia metropolitana",
+"postcode": "31110",
+"country": "Francia",
+"country_code": "fr"
+}
+}
+},
+{
+"p": {
+"id": "5de76e63f17d805e0408c795d97d0eb510223c49",
+"name": "Estació d'esquí Port del Comte",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "ES-L",
+"localized": {
+"en": {
+"region": "Lleida",
+"country": "Spain",
+"locality": "Coma i la Pedra, La"
+}
+},
+"iso3166_1Alpha2": "ES"
+},
+{
+"iso3166_2": "ES-L",
+"localized": {
+"en": {
+"region": "Lleida",
+"country": "Spain",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "ES"
+}
+],
+"sources": [
+{
+"id": "way/738136889",
+"type": "openstreetmap"
+},
+{
+"id": 1982,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 18,
+"lengthInKm": 15.512623550840711,
+"maxElevation": 2121.7,
+"minElevation": 1744,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1955.2000000000003
+},
+"other": {
+"count": 1,
+"lengthInKm": 0.3112908416621587,
+"maxElevation": 1812.2,
+"minElevation": 1757.8,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 54.40000000000009
+},
+"novice": {
+"count": 5,
+"lengthInKm": 1.7482304675452918,
+"maxElevation": 1837.1,
+"minElevation": 1743.8,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 281.79999999999995
+},
+"advanced": {
+"count": 3,
+"lengthInKm": 1.6795447859413255,
+"maxElevation": 2114.2,
+"minElevation": 1832.3,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 597.3999999999999
+},
+"intermediate": {
+"count": 11,
+"lengthInKm": 7.440986118882938,
+"maxElevation": 2121.7,
+"minElevation": 1759.5,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1833.8999999999999
+}
+}
+}
+},
+"maxElevation": 2121.7,
+"minElevation": 1743.8
+},
+"lifts": {
+"byType": {
+"platter": {
+"count": 6,
+"lengthInKm": 3.5900776995588366,
+"maxElevation": 2019.1,
+"minElevation": 1743.9,
+"combinedElevationChange": 797.6000000000001
+},
+"chair_lift": {
+"count": 3,
+"lengthInKm": 3.5798017042226427,
+"maxElevation": 2125.5,
+"minElevation": 1745.5,
+"combinedElevationChange": 943.0000000000002
+},
+"magic_carpet": {
+"count": 4,
+"lengthInKm": 0.42796460611400666,
+"maxElevation": 1785.8,
+"minElevation": 1745.4,
+"combinedElevationChange": 64.89999999999986
+}
+},
+"maxElevation": 2125.5,
+"minElevation": 1743.9
+},
+"maxElevation": 2121.7,
+"minElevation": 1743.9
+},
+"status": "operating",
+"websites": [
+"https://www.portdelcomte.net/"
+],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+1.5473536,
+42.17388958666667
+],
+"de": "media de los vértices del contorno Polygon"
+},
+"nominatim": {
+"name": "la Coma i la Pedra",
+"addresstype": "city",
+"address": {
+"city": "la Coma i la Pedra",
+"county": "Solsonés",
+"province": "Lérida",
+"ISO3166-2-lvl6": "ES-L",
+"state": "Cataluña",
+"ISO3166-2-lvl4": "ES-CT",
+"postcode": "25284",
+"country": "España",
+"country_code": "es"
+}
+}
+},
+{
+"p": {
+"id": "5ecb06388006e4740e7ce8234e26d036ce85edb7",
+"name": "Pal-Arinsal",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "AD-04",
+"localized": {
+"en": {
+"region": "Massana",
+"country": "Andorra",
+"locality": "La Massana"
+}
+},
+"iso3166_1Alpha2": "AD"
+},
+{
+"iso3166_2": "AD-04",
+"localized": {
+"en": {
+"region": "Massana",
+"country": "Andorra",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "AD"
+},
+{
+"iso3166_2": "AD-04",
+"localized": {
+"en": {
+"region": "Massana",
+"country": "Spain",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "ES"
+}
+],
+"sources": [
+{
+"id": "relation/4638280",
+"type": "openstreetmap"
+},
+{
+"id": 1807,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 28,
+"lengthInKm": 20.826905040086043,
+"maxElevation": 2488.7,
+"minElevation": 1554,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 3719.2999999999984
+},
+"other": {
+"count": 2,
+"lengthInKm": 0.10704381182874886,
+"maxElevation": 2233,
+"minElevation": 2088.3,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 10.199999999999818
+},
+"novice": {
+"count": 9,
+"lengthInKm": 3.179790799106452,
+"maxElevation": 2256.6,
+"minElevation": 1788.7,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 471.9000000000001
+},
+"advanced": {
+"count": 4,
+"lengthInKm": 2.9188823244150366,
+"maxElevation": 2493.6,
+"minElevation": 1922.8,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 952.6000000000001
+},
+"intermediate": {
+"count": 20,
+"lengthInKm": 12.148929257581402,
+"maxElevation": 2488.1,
+"minElevation": 1835.8,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 3671.1000000000013
+}
+}
+}
+},
+"maxElevation": 2493.6,
+"minElevation": 1554
+},
+"lifts": {
+"byType": {
+"gondola": {
+"count": 2,
+"lengthInKm": 3.176295731309674,
+"maxElevation": 1911.9,
+"minElevation": 1231.9,
+"combinedElevationChange": 1105.7999999999997
+},
+"platter": {
+"count": 1,
+"lengthInKm": 0.2587861164280077,
+"maxElevation": 2493.6,
+"minElevation": 2454.5,
+"combinedElevationChange": 39.09999999999991
+},
+"cable_car": {
+"count": 1,
+"lengthInKm": 2.3879046138414077,
+"maxElevation": 2486.4,
+"minElevation": 2065.6,
+"combinedElevationChange": 420.8000000000002
+},
+"drag_lift": {
+"count": 6,
+"lengthInKm": 3.2439118653707686,
+"maxElevation": 2341.3,
+"minElevation": 1888.9,
+"combinedElevationChange": 788.8999999999996
+},
+"chair_lift": {
+"count": 12,
+"lengthInKm": 11.964826900949427,
+"maxElevation": 2488,
+"minElevation": 1552.3,
+"combinedElevationChange": 3240.5000000000005
+},
+"magic_carpet": {
+"count": 9,
+"lengthInKm": 0.7064731319090557,
+"maxElevation": 2080.4,
+"minElevation": 1888.8,
+"combinedElevationChange": 77.49999999999977
+}
+},
+"maxElevation": 2493.6,
+"minElevation": 1231.9
+},
+"maxElevation": 2493.6,
+"minElevation": 1554
+},
+"status": "operating",
+"websites": [
+"https://www.vallnord.com/"
+],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+1.4533285901917246,
+42.54575151043154
+]
+},
+"nominatim": {
+"name": "Principado de Andorra",
+"addresstype": "country",
+"address": {
+"country": "Principado de Andorra",
+"country_code": "ad"
+}
+}
+},
+{
+"p": {
+"id": "5ee4bbf3ab3be8e91b05b56e05180dd4ee735335",
+"name": "Estación de Esquí y Montaña de Sierra Nevada",
+"activities": [
+"downhill",
+"nordic"
+],
+"places": [
+{
+"iso3166_2": "ES-GR",
+"localized": {
+"en": {
+"region": "Granada",
+"country": "Spain",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "ES"
+}
+],
+"sources": [
+{
+"id": "way/654498540",
+"type": "openstreetmap"
+},
+{
+"id": 1997,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"nordic": {
+"byDifficulty": {
+"other": {
+"count": 1,
+"lengthInKm": 2.4423640311027177,
+"maxElevation": 2458,
+"minElevation": 2376.3,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0
+}
+}
+},
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 59,
+"lengthInKm": 42.42035530289205,
+"maxElevation": 3050.3,
+"minElevation": 2138.4,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 7863.5999999999985
+},
+"novice": {
+"count": 24,
+"lengthInKm": 11.009108409737232,
+"maxElevation": 2922.7,
+"minElevation": 2172.7,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1627.5000000000018
+},
+"advanced": {
+"count": 7,
+"lengthInKm": 4.106730520054327,
+"maxElevation": 2856.1,
+"minElevation": 2200.5,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1330.1999999999998
+},
+"intermediate": {
+"count": 57,
+"lengthInKm": 51.062269564702795,
+"maxElevation": 3300.1,
+"minElevation": 2150.7,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 12306.000000000004
+}
+}
+}
+},
+"maxElevation": 3300.1,
+"minElevation": 2138.4
+},
+"lifts": {
+"byType": {
+"t-bar": {
+"count": 3,
+"lengthInKm": 2.6205774697761846,
+"maxElevation": 3285.1,
+"minElevation": 2310.2,
+"combinedElevationChange": 778.8999999999996
+},
+"gondola": {
+"count": 2,
+"lengthInKm": 5.125535876365824,
+"maxElevation": 2687.5,
+"minElevation": 2137.8,
+"combinedElevationChange": 1088.7999999999997
+},
+"chair_lift": {
+"count": 14,
+"lengthInKm": 14.772084926943087,
+"maxElevation": 3300.4,
+"minElevation": 2127.7,
+"combinedElevationChange": 3511.6
+},
+"magic_carpet": {
+"count": 6,
+"lengthInKm": 0.6739501620829098,
+"maxElevation": 2708.5,
+"minElevation": 2145.8,
+"combinedElevationChange": 65.5
+}
+},
+"maxElevation": 3300.4,
+"minElevation": 2127.7
+},
+"maxElevation": 3300.1,
+"minElevation": 2138.4
+},
+"status": "operating",
+"websites": [
+"https://sierranevada.es"
+],
+"wikidataID": "Q534256"
+},
+"g": {
+"type": "Point",
+"coordinates": [
+-3.388204710666667,
+37.078250581333336
+],
+"de": "media de los vértices del contorno Polygon"
+},
+"nominatim": {
+"name": "Monachil",
+"addresstype": "city",
+"address": {
+"city": "Monachil",
+"county": "Comarca de la Vega de Granada",
+"province": "Granada",
+"ISO3166-2-lvl6": "ES-GR",
+"state": "Andalucía",
+"ISO3166-2-lvl4": "ES-AN",
+"country": "España",
+"country_code": "es"
+}
+}
+},
+{
+"p": {
+"id": "698235de3f3ccef651f8bd22e09d50fdadd21922",
+"name": "La Pierre Saint-Martin, San Martingo Harria",
+"activities": [
+"downhill",
+"nordic"
+],
+"places": [
+{
+"iso3166_2": "FR-64",
+"localized": {
+"en": {
+"region": "Pyrénées-Atlantiques",
+"country": "France",
+"locality": "Arette"
+}
+},
+"iso3166_1Alpha2": "FR"
+},
+{
+"iso3166_2": "FR-64",
+"localized": {
+"en": {
+"region": "Pyrénées-Atlantiques",
+"country": "France",
+"locality": "Lees-Athas"
+}
+},
+"iso3166_1Alpha2": "FR"
+}
+],
+"sources": [
+{
+"id": "relation/4626858",
+"type": "openstreetmap"
+},
+{
+"id": 847,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"nordic": {
+"byDifficulty": {
+"other": {
+"count": 14,
+"lengthInKm": 4.50519653014397,
+"maxElevation": 1537.5,
+"minElevation": 1474.8,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 88.50000000000045
+},
+"novice": {
+"count": 3,
+"lengthInKm": 0.6873388723654501,
+"maxElevation": 1537.9,
+"minElevation": 1521,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 8.5
+},
+"intermediate": {
+"count": 2,
+"lengthInKm": 1.7835192312948371,
+"maxElevation": 1557.9,
+"minElevation": 1493.8,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 42.20000000000027
+}
+}
+},
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 23,
+"lengthInKm": 13.833628498889997,
+"maxElevation": 2122.3,
+"minElevation": 1521.8,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1892.6000000000001
+},
+"other": {
+"count": 6,
+"lengthInKm": 0.198086993778618,
+"maxElevation": 1932.6,
+"minElevation": 1687.9,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 23.399999999999864
+},
+"novice": {
+"count": 16,
+"lengthInKm": 3.074871711945442,
+"maxElevation": 1754.3,
+"minElevation": 1634.4,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 342.79999999999995
+},
+"advanced": {
+"count": 3,
+"lengthInKm": 2.3140177737256664,
+"maxElevation": 1928.2,
+"minElevation": 1537.6,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 574.0000000000002
+},
+"intermediate": {
+"count": 13,
+"lengthInKm": 6.006394112473069,
+"maxElevation": 2146.3,
+"minElevation": 1521.5,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1445.6000000000004
+}
+}
+}
+},
+"maxElevation": 2146.3,
+"minElevation": 1474.8
+},
+"lifts": {
+"byType": {
+"platter": {
+"count": 4,
+"lengthInKm": 1.8812690958938636,
+"maxElevation": 1906.1,
+"minElevation": 1640.3,
+"combinedElevationChange": 515.5999999999999
+},
+"rope_tow": {
+"count": 1,
+"lengthInKm": 0.18398203421849768,
+"maxElevation": 1783.4,
+"minElevation": 1770.2,
+"combinedElevationChange": 13.200000000000045
+},
+"chair_lift": {
+"count": 5,
+"lengthInKm": 5.485208911526295,
+"maxElevation": 2146.3,
+"minElevation": 1519.3,
+"combinedElevationChange": 1283.2000000000003
+},
+"magic_carpet": {
+"count": 3,
+"lengthInKm": 0.3150310722418007,
+"maxElevation": 1679.9,
+"minElevation": 1649,
+"combinedElevationChange": 47.600000000000136
+}
+},
+"maxElevation": 2146.3,
+"minElevation": 1519.3
+},
+"maxElevation": 2146.3,
+"minElevation": 1519.3
+},
+"status": "operating",
+"websites": [
+"https://www.lapierrestmartin.com/"
+],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+-0.7418201952877544,
+42.97635606757188
+]
+},
+"nominatim": {
+"name": "Arette",
+"addresstype": "village",
+"address": {
+"village": "Arette",
+"municipality": "Oloron-Sainte-Marie",
+"county": "Pyrénées-Atlantiques",
+"ISO3166-2-lvl6": "FR-64",
+"state": "Nueva Aquitania",
+"ISO3166-2-lvl4": "FR-NAQ",
+"region": "Francia metropolitana",
+"postcode": "64570",
+"country": "Francia",
+"country_code": "fr"
+}
+}
+},
+{
+"p": {
+"id": "6e135ea2a7e28e5194c76ef6acba0c49302a02e1",
+"name": "Estació d'esquí i muntanya Vallter 2000",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "ES-GI",
+"localized": {
+"en": {
+"region": "Girona",
+"country": "Spain",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "ES"
+}
+],
+"sources": [
+{
+"id": "relation/7811657",
+"type": "openstreetmap"
+},
+{
+"id": 1984,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 15,
+"lengthInKm": 6.969020143183732,
+"maxElevation": 2494.7,
+"minElevation": 2009.6,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1387.4999999999993
+},
+"novice": {
+"count": 6,
+"lengthInKm": 2.029281595208121,
+"maxElevation": 2239.7,
+"minElevation": 2160.4,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 301.39999999999964
+},
+"advanced": {
+"count": 2,
+"lengthInKm": 1.9639633466839865,
+"maxElevation": 2494.7,
+"minElevation": 2241.5,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 450.09999999999945
+},
+"intermediate": {
+"count": 7,
+"lengthInKm": 3.3262810287060427,
+"maxElevation": 2494.7,
+"minElevation": 2161.6,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 824.1000000000004
+}
+}
+}
+},
+"maxElevation": 2494.7,
+"minElevation": 2009.6
+},
+"lifts": {
+"byType": {
+"drag_lift": {
+"count": 5,
+"lengthInKm": 4.107546780435524,
+"maxElevation": 2493,
+"minElevation": 2160.7,
+"combinedElevationChange": 903.4999999999995
+},
+"chair_lift": {
+"count": 1,
+"lengthInKm": 1.5520536604037867,
+"maxElevation": 2496.1,
+"minElevation": 2161.8,
+"combinedElevationChange": 334.1999999999998
+},
+"magic_carpet": {
+"count": 3,
+"lengthInKm": 0.2863713362964556,
+"maxElevation": 2179.4,
+"minElevation": 2161.8,
+"combinedElevationChange": 35.59999999999991
+}
+},
+"maxElevation": 2496.1,
+"minElevation": 2160.7
+},
+"maxElevation": 2494.7,
+"minElevation": 2160.7
+},
+"status": "operating",
+"websites": [
+"http://www.vallter2000.com"
+],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+2.254727832374101,
+42.42510459136691
+]
+},
+"nominatim": {
+"name": "Setcases",
+"addresstype": "village",
+"address": {
+"village": "Setcases",
+"county": "Ripollés",
+"province": "Gerona",
+"ISO3166-2-lvl6": "ES-GI",
+"state": "Cataluña",
+"ISO3166-2-lvl4": "ES-CT",
+"postcode": "17869",
+"country": "España",
+"country_code": "es"
+}
+}
+},
+{
+"p": {
+"id": "6eebeff16c8b480fc1335c8bed596286706cb776",
+"name": "La Molina",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "ES-B",
+"localized": {
+"en": {
+"region": "Barcelona",
+"country": "Spain",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "ES"
+},
+{
+"iso3166_2": "ES-GI",
+"localized": {
+"en": {
+"region": "Girona",
+"country": "Spain",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "ES"
+}
+],
+"sources": [
+{
+"id": "relation/19938694",
+"type": "openstreetmap"
+},
+{
+"id": 1974,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 25,
+"lengthInKm": 19.5039713978446,
+"maxElevation": 2518.4,
+"minElevation": 1706.3,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 2695.8999999999987
+},
+"novice": {
+"count": 15,
+"lengthInKm": 6.93172504036167,
+"maxElevation": 2068.5,
+"minElevation": 1652.4,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 917
+},
+"advanced": {
+"count": 5,
+"lengthInKm": 4.693103835001694,
+"maxElevation": 2517.8,
+"minElevation": 1746.7,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1389.4000000000008
+},
+"intermediate": {
+"count": 19,
+"lengthInKm": 17.889549299159498,
+"maxElevation": 2493.8,
+"minElevation": 1731.5,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 4395.200000000001
+}
+}
+}
+},
+"maxElevation": 2518.4,
+"minElevation": 1652.4
+},
+"lifts": {
+"byType": {
+"gondola": {
+"count": 2,
+"lengthInKm": 3.818611074108868,
+"maxElevation": 2521.6,
+"minElevation": 1653.3,
+"combinedElevationChange": 864.0999999999999
+},
+"drag_lift": {
+"count": 3,
+"lengthInKm": 1.840433358022243,
+"maxElevation": 2445.8,
+"minElevation": 1828.1,
+"combinedElevationChange": 376.5000000000002
+},
+"chair_lift": {
+"count": 8,
+"lengthInKm": 8.078347947019674,
+"maxElevation": 2271.9,
+"minElevation": 1662,
+"combinedElevationChange": 2042.9999999999998
+},
+"magic_carpet": {
+"count": 4,
+"lengthInKm": 0.3976675568333804,
+"maxElevation": 2032.7,
+"minElevation": 1652.8,
+"combinedElevationChange": 49.299999999999955
+}
+},
+"maxElevation": 2521.6,
+"minElevation": 1652.8
+},
+"maxElevation": 2518.4,
+"minElevation": 1652.8
+},
+"status": "operating",
+"websites": [
+"https://www.masella.com/en/paginas/alp-2500-trail"
+],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+1.9370033280945906,
+42.32280265375247
+]
+},
+"nominatim": {
+"name": "Alp",
+"addresstype": "village",
+"address": {
+"village": "Alp",
+"county": "Cerdaña",
+"province": "Gerona",
+"ISO3166-2-lvl6": "ES-GI",
+"state": "Cataluña",
+"ISO3166-2-lvl4": "ES-CT",
+"postcode": "17538",
+"country": "España",
+"country_code": "es"
+}
+}
+},
+{
+"p": {
+"id": "73278e0d711effeb45409da2202be6389040f9c6",
+"name": "Luz-Ardiden",
+"activities": [
+"downhill",
+"nordic"
+],
+"places": [
+{
+"iso3166_2": "FR-65",
+"localized": {
+"en": {
+"region": "Hautes-Pyrénées",
+"country": "France",
+"locality": "Cauterets"
+}
+},
+"iso3166_1Alpha2": "FR"
+},
+{
+"iso3166_2": "FR-65",
+"localized": {
+"en": {
+"region": "Hautes-Pyrénées",
+"country": "France",
+"locality": "Grust"
+}
+},
+"iso3166_1Alpha2": "FR"
+},
+{
+"iso3166_2": "FR-65",
+"localized": {
+"en": {
+"region": "Hautes-Pyrénées",
+"country": "France",
+"locality": "Sazos"
+}
+},
+"iso3166_1Alpha2": "FR"
+}
+],
+"sources": [
+{
+"id": "relation/2877789",
+"type": "openstreetmap"
+},
+{
+"id": 870,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"nordic": {
+"byDifficulty": {
+"easy": {
+"count": 1,
+"lengthInKm": 0.27282779174541516,
+"maxElevation": 1775.2,
+"minElevation": 1749.1,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 25.90000000000009
+},
+"other": {
+"count": 1,
+"lengthInKm": 0.7227768338772368,
+"maxElevation": 1741.1,
+"minElevation": 1679.9,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 60.399999999999864
+},
+"novice": {
+"count": 2,
+"lengthInKm": 2.1053358167274574,
+"maxElevation": 1775.2,
+"minElevation": 1731.6,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 43.200000000000045
+}
+}
+},
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 7,
+"lengthInKm": 7.661141870611363,
+"maxElevation": 2154.6,
+"minElevation": 1687.4,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1134.7999999999997
+},
+"other": {
+"count": 2,
+"lengthInKm": 1.2087010789671138,
+"maxElevation": 1820.8,
+"minElevation": 1712.3,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 23.40000000000009
+},
+"novice": {
+"count": 3,
+"lengthInKm": 1.1444689740487635,
+"maxElevation": 1820.2,
+"minElevation": 1693.4,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 139.39999999999986
+},
+"advanced": {
+"count": 5,
+"lengthInKm": 1.8820487231142546,
+"maxElevation": 2445.6,
+"minElevation": 1836.5,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 697.1999999999994
+},
+"intermediate": {
+"count": 22,
+"lengthInKm": 12.784015394069346,
+"maxElevation": 2485,
+"minElevation": 1707.8,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 3236.500000000001
+}
+}
+}
+},
+"maxElevation": 2485,
+"minElevation": 1679.9
+},
+"lifts": {
+"byType": {
+"platter": {
+"count": 1,
+"lengthInKm": 0.481524016819539,
+"maxElevation": 1820.2,
+"minElevation": 1710.6,
+"combinedElevationChange": 109.60000000000014
+},
+"chair_lift": {
+"count": 6,
+"lengthInKm": 5.1946226448505435,
+"maxElevation": 2485,
+"minElevation": 1689.6,
+"combinedElevationChange": 1853.2
+},
+"magic_carpet": {
+"count": 1,
+"lengthInKm": 0.1482874404117172,
+"maxElevation": 1735.7,
+"minElevation": 1712.3,
+"combinedElevationChange": 23.40000000000009
+}
+},
+"maxElevation": 2485,
+"minElevation": 1689.6
+},
+"maxElevation": 2485,
+"minElevation": 1689.6
+},
+"status": "operating",
+"websites": [
+"https://luz-ardiden.com/"
+],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+-0.06987214972737187,
+42.88415171832058
+]
+},
+"nominatim": {
+"name": "Grust",
+"addresstype": "village",
+"address": {
+"village": "Grust",
+"municipality": "Argelès-Gazost",
+"county": "Altos Pirineos",
+"ISO3166-2-lvl6": "FR-65",
+"state": "Occitania",
+"ISO3166-2-lvl4": "FR-OCC",
+"region": "Francia metropolitana",
+"postcode": "65120",
+"country": "Francia",
+"country_code": "fr"
+}
+}
+},
+{
+"p": {
+"id": "77c586f2f94b9428e4f35c9357e43173612b043f",
+"name": "Le Mourtis",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "FR-31",
+"localized": {
+"en": {
+"region": "Haute-Garonne",
+"country": "France",
+"locality": "Boutx"
+}
+},
+"iso3166_1Alpha2": "FR"
+}
+],
+"sources": [
+{
+"id": "relation/2924625",
+"type": "openstreetmap"
+},
+{
+"id": 866,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 10,
+"lengthInKm": 3.3255275564502664,
+"maxElevation": 1796.1,
+"minElevation": 1403,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 677.8000000000004
+},
+"novice": {
+"count": 16,
+"lengthInKm": 4.689040353883276,
+"maxElevation": 1796,
+"minElevation": 1385.2,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 624.1000000000004
+},
+"advanced": {
+"count": 2,
+"lengthInKm": 1.8727833243675462,
+"maxElevation": 1794.7,
+"minElevation": 1523.9,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 458.9999999999998
+},
+"intermediate": {
+"count": 8,
+"lengthInKm": 3.272930798068402,
+"maxElevation": 1773.8,
+"minElevation": 1385.9,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 779.7000000000005
+}
+}
+}
+},
+"maxElevation": 1796.1,
+"minElevation": 1385.2
+},
+"lifts": {
+"byType": {
+"platter": {
+"count": 2,
+"lengthInKm": 1.0229231104479557,
+"maxElevation": 1793.8,
+"minElevation": 1385.5,
+"combinedElevationChange": 297.5999999999999
+},
+"drag_lift": {
+"count": 6,
+"lengthInKm": 1.431610318911205,
+"maxElevation": 1640.3,
+"minElevation": 1405.7,
+"combinedElevationChange": 298.4000000000001
+},
+"chair_lift": {
+"count": 1,
+"lengthInKm": 1.080854833277889,
+"maxElevation": 1794.5,
+"minElevation": 1450.6,
+"combinedElevationChange": 343.9000000000001
+},
+"magic_carpet": {
+"count": 1,
+"lengthInKm": 0.03008309335207504,
+"maxElevation": 1437.4,
+"minElevation": 1434.6,
+"combinedElevationChange": 2.800000000000182
+}
+},
+"maxElevation": 1794.5,
+"minElevation": 1385.5
+},
+"maxElevation": 1794.5,
+"minElevation": 1385.5
+},
+"status": "operating",
+"websites": [
+"https://www.haute-garonne-montagne.com/stations/le-mourtis-hiver/"
+],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+0.7707554998248687,
+42.90729310192646
+]
+},
+"nominatim": {
+"name": "Boutx",
+"addresstype": "village",
+"address": {
+"village": "Boutx",
+"municipality": "Saint-Gaudens",
+"county": "Alto Garona",
+"ISO3166-2-lvl6": "FR-31",
+"state": "Occitania",
+"ISO3166-2-lvl4": "FR-OCC",
+"region": "Francia metropolitana",
+"postcode": "31440",
+"country": "Francia",
+"country_code": "fr"
+}
+}
+},
+{
+"p": {
+"id": "7de1bcf43b60126cd7ec928effe87c5257cfca30",
+"name": "Espace Cambre d'Aze",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "FR-66",
+"localized": {
+"en": {
+"region": "Pyrénées-Orientales",
+"country": "France",
+"locality": "Eyne"
+}
+},
+"iso3166_1Alpha2": "FR"
+},
+{
+"iso3166_2": "FR-66",
+"localized": {
+"en": {
+"region": "Pyrénées-Orientales",
+"country": "France",
+"locality": "Saint-Pierre-dels-Forcats"
+}
+},
+"iso3166_1Alpha2": "FR"
+}
+],
+"sources": [
+{
+"id": "relation/4638704",
+"type": "openstreetmap"
+},
+{
+"id": 857,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 9,
+"lengthInKm": 4.904782345139865,
+"maxElevation": 2082.3,
+"minElevation": 1655.1,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 778.1000000000004
+},
+"novice": {
+"count": 29,
+"lengthInKm": 10.532239015325063,
+"maxElevation": 2082.3,
+"minElevation": 1631.3,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1170
+},
+"advanced": {
+"count": 4,
+"lengthInKm": 3.6673599261447882,
+"maxElevation": 2377.3,
+"minElevation": 1873.3,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1207.5
+},
+"intermediate": {
+"count": 11,
+"lengthInKm": 6.333640622912,
+"maxElevation": 2377.3,
+"minElevation": 1632.3,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1424.3000000000004
+}
+}
+}
+},
+"maxElevation": 2377.3,
+"minElevation": 1631.3
+},
+"lifts": {
+"byType": {
+"rope_tow": {
+"count": 3,
+"lengthInKm": 0.15616397591918899,
+"maxElevation": 1784.2,
+"minElevation": 1651.9,
+"combinedElevationChange": 9.599999999999909
+},
+"drag_lift": {
+"count": 11,
+"lengthInKm": 5.596172340652661,
+"maxElevation": 2388.7,
+"minElevation": 1642.5,
+"combinedElevationChange": 1514
+},
+"chair_lift": {
+"count": 1,
+"lengthInKm": 1.3214677433094333,
+"maxElevation": 1943.1,
+"minElevation": 1631.3,
+"combinedElevationChange": 311.79999999999995
+}
+},
+"maxElevation": 2388.7,
+"minElevation": 1631.3
+},
+"maxElevation": 2377.3,
+"minElevation": 1631.3
+},
+"status": "operating",
+"websites": [
+"https://www.trio-pyrenees.com/cambre-aze/domaine-skiable/"
+],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+2.1136162884431684,
+42.47332233008592
+]
+},
+"nominatim": {
+"name": "Saint-Pierre-dels-Forcats",
+"addresstype": "village",
+"address": {
+"village": "Saint-Pierre-dels-Forcats",
+"municipality": "Prades",
+"county": "Pirineos Orientales",
+"ISO3166-2-lvl6": "FR-66",
+"state": "Occitania",
+"ISO3166-2-lvl4": "FR-OCC",
+"region": "Francia metropolitana",
+"postcode": "66210",
+"country": "Francia",
+"country_code": "fr"
+}
+}
+},
+{
+"p": {
+"id": "7e2b2e2ae39a8764945229ed9d6314ee6d0aae47",
+"name": "Astun",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "ES-HU",
+"localized": {
+"en": {
+"region": "Huesca",
+"country": "Spain",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "ES"
+}
+],
+"sources": [
+{
+"id": "relation/4631874",
+"type": "openstreetmap"
+},
+{
+"id": 1975,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 21,
+"lengthInKm": 10.677194160970545,
+"maxElevation": 2272.1,
+"minElevation": 1659,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1554.7
+},
+"other": {
+"count": 3,
+"lengthInKm": 1.1123742280603424,
+"maxElevation": 2123.3,
+"minElevation": 1723.7,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 114.39999999999986
+},
+"novice": {
+"count": 7,
+"lengthInKm": 1.7201003237503754,
+"maxElevation": 2019,
+"minElevation": 1660.5,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 125.20000000000005
+},
+"advanced": {
+"count": 13,
+"lengthInKm": 7.567903849430404,
+"maxElevation": 2222.2,
+"minElevation": 1771,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 2358.4
+},
+"intermediate": {
+"count": 24,
+"lengthInKm": 13.663216235463024,
+"maxElevation": 2272.1,
+"minElevation": 1692.3,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 3609.9000000000005
+}
+}
+}
+},
+"maxElevation": 2272.1,
+"minElevation": 1659
+},
+"lifts": {
+"byType": {
+"drag_lift": {
+"count": 7,
+"lengthInKm": 3.5332820720470597,
+"maxElevation": 2085.3,
+"minElevation": 1659.3,
+"combinedElevationChange": 871.6000000000001
+},
+"chair_lift": {
+"count": 6,
+"lengthInKm": 6.463144451484476,
+"maxElevation": 2272.1,
+"minElevation": 1692.5,
+"combinedElevationChange": 2012.8000000000006
+},
+"magic_carpet": {
+"count": 4,
+"lengthInKm": 0.370297704773817,
+"maxElevation": 1730.1,
+"minElevation": 1664.4,
+"combinedElevationChange": 48.799999999999955
+}
+},
+"maxElevation": 2272.1,
+"minElevation": 1659.3
+},
+"maxElevation": 2272.1,
+"minElevation": 1659.3
+},
+"status": "operating",
+"websites": [
+"https://www.astun.com/"
+],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+-0.4977989375262054,
+42.80432787599584
+]
+},
+"nominatim": {
+"name": "Jaca",
+"addresstype": "town",
+"address": {
+"town": "Jaca",
+"county": "La Jacetania",
+"province": "Huesca",
+"ISO3166-2-lvl6": "ES-HU",
+"state": "Aragón",
+"ISO3166-2-lvl4": "ES-AR",
+"country": "España",
+"country_code": "es"
+}
+}
+},
+{
+"p": {
+"id": "80d2fcf669a623c95125a81ccaa82ebe067846a5",
+"name": "Mijanès-Donezan",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "FR-09",
+"localized": {
+"en": {
+"region": "Ariège",
+"country": "France",
+"locality": "Mijanès"
+}
+},
+"iso3166_1Alpha2": "FR"
+}
+],
+"sources": [
+{
+"id": "relation/3958409",
+"type": "openstreetmap"
+},
+{
+"id": 871,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 7,
+"lengthInKm": 4.57069541458508,
+"maxElevation": 2015.1,
+"minElevation": 1534.8,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 806.6999999999998
+},
+"novice": {
+"count": 4,
+"lengthInKm": 1.7141530772772398,
+"maxElevation": 1665.3,
+"minElevation": 1535.6,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 291.9000000000001
+},
+"advanced": {
+"count": 3,
+"lengthInKm": 1.9601196927247075,
+"maxElevation": 2015.5,
+"minElevation": 1656,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 531.3999999999999
+},
+"intermediate": {
+"count": 4,
+"lengthInKm": 1.7272691815445544,
+"maxElevation": 1952.2,
+"minElevation": 1535.4,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 405.79999999999995
+}
+}
+}
+},
+"maxElevation": 2015.5,
+"minElevation": 1534.8
+},
+"lifts": {
+"byType": {
+"drag_lift": {
+"count": 5,
+"lengthInKm": 2.760411244135086,
+"maxElevation": 2015.1,
+"minElevation": 1535.1,
+"combinedElevationChange": 719.0999999999999
+}
+},
+"maxElevation": 2015.1,
+"minElevation": 1535.1
+},
+"maxElevation": 2015.1,
+"minElevation": 1535.1
+},
+"status": "operating",
+"websites": [
+"https://www.ski-mijanes.fr/"
+],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+2.011802169924812,
+42.7239005845865
+]
+},
+"nominatim": {
+"name": "Mijanès",
+"addresstype": "village",
+"address": {
+"village": "Mijanès",
+"municipality": "Foix",
+"county": "Ariège",
+"ISO3166-2-lvl6": "FR-09",
+"state": "Occitania",
+"ISO3166-2-lvl4": "FR-OCC",
+"region": "Francia metropolitana",
+"postcode": "09460",
+"country": "Francia",
+"country_code": "fr"
+}
+}
+},
+{
+"p": {
+"id": "82115168a1f3e2e458c9b6d977a077cc91fe868d",
+"name": "Val-Louron",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "FR-65",
+"localized": {
+"en": {
+"region": "Hautes-Pyrénées",
+"country": "France",
+"locality": "Adervielle-Pouchergues"
+}
+},
+"iso3166_1Alpha2": "FR"
+},
+{
+"iso3166_2": "FR-65",
+"localized": {
+"en": {
+"region": "Hautes-Pyrénées",
+"country": "France",
+"locality": "Azet"
+}
+},
+"iso3166_1Alpha2": "FR"
+}
+],
+"sources": [
+{
+"id": "relation/2926602",
+"type": "openstreetmap"
+},
+{
+"id": 881,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 5,
+"lengthInKm": 6.538586865924924,
+"maxElevation": 2070.8,
+"minElevation": 1450.3,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1432.8000000000002
+},
+"other": {
+"count": 9,
+"lengthInKm": 0.23707167859614686,
+"maxElevation": 2070.6,
+"minElevation": 1441.5,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 25.39999999999941
+},
+"novice": {
+"count": 7,
+"lengthInKm": 2.0631740037915467,
+"maxElevation": 1512.4,
+"minElevation": 1441.5,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 200.70000000000005
+},
+"advanced": {
+"count": 2,
+"lengthInKm": 1.874782283888039,
+"maxElevation": 2004.7,
+"minElevation": 1455,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 752.4000000000001
+},
+"intermediate": {
+"count": 11,
+"lengthInKm": 5.1473836426445825,
+"maxElevation": 2067.8,
+"minElevation": 1454.4,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1737.6999999999998
+}
+}
+}
+},
+"maxElevation": 2070.8,
+"minElevation": 1441.5
+},
+"lifts": {
+"byType": {
+"platter": {
+"count": 5,
+"lengthInKm": 3.328090903677781,
+"maxElevation": 2077.8,
+"minElevation": 1455.7,
+"combinedElevationChange": 1072.7000000000003
+},
+"drag_lift": {
+"count": 1,
+"lengthInKm": 0.491162767612713,
+"maxElevation": 2027.5,
+"minElevation": 1894,
+"combinedElevationChange": 133.5
+},
+"chair_lift": {
+"count": 3,
+"lengthInKm": 2.1902186746125083,
+"maxElevation": 1922,
+"minElevation": 1441.6,
+"combinedElevationChange": 659.5
+},
+"magic_carpet": {
+"count": 1,
+"lengthInKm": 0.13816330975850208,
+"maxElevation": 1468.6,
+"minElevation": 1454.2,
+"combinedElevationChange": 14.399999999999864
+}
+},
+"maxElevation": 2077.8,
+"minElevation": 1441.6
+},
+"maxElevation": 2070.8,
+"minElevation": 1441.6
+},
+"status": "operating",
+"websites": [
+"https://www.station-vallouron.fr/"
+],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+0.3838326799999999,
+42.7847536516049
+]
+},
+"nominatim": {
+"name": "Adervielle-Pouchergues",
+"addresstype": "village",
+"address": {
+"village": "Adervielle-Pouchergues",
+"municipality": "Bagnères-de-Bigorre",
+"county": "Altos Pirineos",
+"ISO3166-2-lvl6": "FR-65",
+"state": "Occitania",
+"ISO3166-2-lvl4": "FR-OCC",
+"region": "Francia metropolitana",
+"postcode": "65240",
+"country": "Francia",
+"country_code": "fr"
+}
+}
+},
+{
+"p": {
+"id": "851128bb56a54648e73d41ecdaca409350648f33",
+"name": "Peyragudes",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "FR-31",
+"localized": {
+"en": {
+"region": "Haute-Garonne",
+"country": "France",
+"locality": "Gouaux-de-Larboust"
+}
+},
+"iso3166_1Alpha2": "FR"
+},
+{
+"iso3166_2": "FR-65",
+"localized": {
+"en": {
+"region": "Hautes-Pyrénées",
+"country": "France",
+"locality": "Loudenvielle"
+}
+},
+"iso3166_1Alpha2": "FR"
+},
+{
+"iso3166_2": "FR-65",
+"localized": {
+"en": {
+"region": "Hautes-Pyrénées",
+"country": "France",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "FR"
+}
+],
+"sources": [
+{
+"id": "relation/2881648",
+"type": "openstreetmap"
+},
+{
+"id": 874,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 40,
+"lengthInKm": 17.087538798263996,
+"maxElevation": 2259.3,
+"minElevation": 1579.9,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 3259.6
+},
+"other": {
+"count": 2,
+"lengthInKm": 0.810439370579479,
+"maxElevation": 2058.5,
+"minElevation": 1986.1,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0
+},
+"novice": {
+"count": 11,
+"lengthInKm": 3.3616989692205466,
+"maxElevation": 1938.9,
+"minElevation": 1588.4,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 466.2999999999997
+},
+"advanced": {
+"count": 10,
+"lengthInKm": 6.461510901777486,
+"maxElevation": 2370.7,
+"minElevation": 1717,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1989.799999999999
+},
+"intermediate": {
+"count": 21,
+"lengthInKm": 15.863654784423122,
+"maxElevation": 2251.9,
+"minElevation": 1388.8,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 4000.1
+}
+}
+}
+},
+"maxElevation": 2370.7,
+"minElevation": 1388.8
+},
+"lifts": {
+"byType": {
+"gondola": {
+"count": 1,
+"lengthInKm": 3.002614713644289,
+"maxElevation": 1599,
+"minElevation": 959,
+"combinedElevationChange": 640
+},
+"platter": {
+"count": 5,
+"lengthInKm": 3.157939280730194,
+"maxElevation": 2359.7,
+"minElevation": 1477.7,
+"combinedElevationChange": 891.1999999999998
+},
+"drag_lift": {
+"count": 1,
+"lengthInKm": 0.1731926150014709,
+"maxElevation": 2063.1,
+"minElevation": 2034.2,
+"combinedElevationChange": 28.899999999999864
+},
+"chair_lift": {
+"count": 9,
+"lengthInKm": 11.126545899865246,
+"maxElevation": 2256.4,
+"minElevation": 1580.6,
+"combinedElevationChange": 3346.2
+},
+"magic_carpet": {
+"count": 7,
+"lengthInKm": 0.386952912327727,
+"maxElevation": 1643.1,
+"minElevation": 1583.7,
+"combinedElevationChange": 68
+}
+},
+"maxElevation": 2359.7,
+"minElevation": 959
+},
+"maxElevation": 2359.7,
+"minElevation": 1388.8
+},
+"status": "operating",
+"websites": [
+"https://www.n-py.com/fr/peyragudes"
+],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+0.4558691778110065,
+42.78013264923702
+]
+},
+"nominatim": {
+"name": "Germ",
+"addresstype": "village",
+"address": {
+"village": "Germ",
+"municipality": "Bagnères-de-Bigorre",
+"county": "Altos Pirineos",
+"ISO3166-2-lvl6": "FR-65",
+"state": "Occitania",
+"ISO3166-2-lvl4": "FR-OCC",
+"region": "Francia metropolitana",
+"postcode": "65240",
+"country": "Francia",
+"country_code": "fr"
+}
+}
+},
+{
+"p": {
+"id": "8a9e6fcb235049131ba0691e922882db19db12c0",
+"name": "Cauterets Cirque du Lys",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "FR-65",
+"localized": {
+"en": {
+"region": "Hautes-Pyrénées",
+"country": "France",
+"locality": "Cauterets"
+}
+},
+"iso3166_1Alpha2": "FR"
+},
+{
+"iso3166_2": "FR-65",
+"localized": {
+"en": {
+"region": "Hautes-Pyrénées",
+"country": "France",
+"locality": "Estaing"
+}
+},
+"iso3166_1Alpha2": "FR"
+}
+],
+"sources": [
+{
+"id": "relation/2883644",
+"type": "openstreetmap"
+},
+{
+"id": 855,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 18,
+"lengthInKm": 11.632202052063013,
+"maxElevation": 2422.1,
+"minElevation": 1725.1,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 2595.300000000001
+},
+"other": {
+"count": 21,
+"lengthInKm": 3.488077037235496,
+"maxElevation": 2312.1,
+"minElevation": 1795.7,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 317.1999999999996
+},
+"novice": {
+"count": 10,
+"lengthInKm": 1.7995504143757102,
+"maxElevation": 1883.9,
+"minElevation": 1795.7,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 209.79999999999995
+},
+"advanced": {
+"count": 4,
+"lengthInKm": 1.4981619604073757,
+"maxElevation": 2243.1,
+"minElevation": 1897.5,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 629.1000000000001
+},
+"intermediate": {
+"count": 17,
+"lengthInKm": 6.664552692616653,
+"maxElevation": 2410.3,
+"minElevation": 1735.7,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1970.4999999999993
+}
+}
+}
+},
+"maxElevation": 2422.1,
+"minElevation": 1725.1
+},
+"lifts": {
+"byType": {
+"gondola": {
+"count": 1,
+"lengthInKm": 3.594407198858874,
+"maxElevation": 1838.9,
+"minElevation": 925.1,
+"combinedElevationChange": 913.8000000000001
+},
+"platter": {
+"count": 2,
+"lengthInKm": 0.895711722673866,
+"maxElevation": 2072.1,
+"minElevation": 1797.1,
+"combinedElevationChange": 279.4000000000001
+},
+"rope_tow": {
+"count": 1,
+"lengthInKm": 0.1394013237784935,
+"maxElevation": 1860.3,
+"minElevation": 1851,
+"combinedElevationChange": 9.299999999999955
+},
+"chair_lift": {
+"count": 4,
+"lengthInKm": 4.995794846680289,
+"maxElevation": 2419.6,
+"minElevation": 1729,
+"combinedElevationChange": 1811.1000000000001
+},
+"magic_carpet": {
+"count": 1,
+"lengthInKm": 0.12891989996549638,
+"maxElevation": 1861.2,
+"minElevation": 1847.1,
+"combinedElevationChange": 14.100000000000136
+}
+},
+"maxElevation": 2419.6,
+"minElevation": 925.1
+},
+"maxElevation": 2419.6,
+"minElevation": 1725.1
+},
+"status": "operating",
+"websites": [
+"https://www.cauterets.com/"
+],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+-0.1635406511254021,
+42.882597268917415
+]
+},
+"nominatim": {
+"name": "Cauterets",
+"addresstype": "village",
+"address": {
+"village": "Cauterets",
+"municipality": "Argelès-Gazost",
+"county": "Altos Pirineos",
+"ISO3166-2-lvl6": "FR-65",
+"state": "Occitania",
+"ISO3166-2-lvl4": "FR-OCC",
+"region": "Francia metropolitana",
+"postcode": "65110",
+"country": "Francia",
+"country_code": "fr"
+}
+}
+},
+{
+"p": {
+"id": "8bc747789f707f0342b2f046100b2a3b15b99d9a",
+"name": "Estació d'esquí de Port-Ainé",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "ES-L",
+"localized": {
+"en": {
+"region": "Lleida",
+"country": "Spain",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "ES"
+}
+],
+"sources": [
+{
+"id": "relation/4638625",
+"type": "openstreetmap"
+},
+{
+"id": 4671,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 6,
+"lengthInKm": 4.088486377640971,
+"maxElevation": 2418.2,
+"minElevation": 2092.8,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 742.9000000000001
+},
+"novice": {
+"count": 15,
+"lengthInKm": 8.212440963185466,
+"maxElevation": 2424,
+"minElevation": 1960.8,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 903.7
+},
+"advanced": {
+"count": 5,
+"lengthInKm": 4.062253989398684,
+"maxElevation": 2363.2,
+"minElevation": 1680.2,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1010.0999999999999
+},
+"intermediate": {
+"count": 13,
+"lengthInKm": 5.539705000274576,
+"maxElevation": 2424.3,
+"minElevation": 2049.7,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1484.8000000000006
+}
+}
+}
+},
+"maxElevation": 2424.3,
+"minElevation": 1680.2
+},
+"lifts": {
+"byType": {
+"platter": {
+"count": 1,
+"lengthInKm": 0.6130258384766283,
+"maxElevation": 2190,
+"minElevation": 2092.1,
+"combinedElevationChange": 97.90000000000009
+},
+"drag_lift": {
+"count": 2,
+"lengthInKm": 0.9838136658165292,
+"maxElevation": 2388.5,
+"minElevation": 2174.3,
+"combinedElevationChange": 271.5999999999999
+},
+"chair_lift": {
+"count": 3,
+"lengthInKm": 5.314742815169941,
+"maxElevation": 2424.9,
+"minElevation": 1678.3,
+"combinedElevationChange": 1258.3
+},
+"magic_carpet": {
+"count": 2,
+"lengthInKm": 0.228472083487875,
+"maxElevation": 2102.4,
+"minElevation": 1976.5,
+"combinedElevationChange": 28.000000000000227
+}
+},
+"maxElevation": 2424.9,
+"minElevation": 1678.3
+},
+"maxElevation": 2424.3,
+"minElevation": 1680.2
+},
+"status": "operating",
+"websites": [
+"https://pirineu365.cat/portaine/inici/"
+],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+1.212205492533433,
+42.41921646144134
+]
+},
+"nominatim": {
+"name": "Rialp",
+"addresstype": "village",
+"address": {
+"village": "Rialp",
+"county": "Pallars Sobirá",
+"province": "Lérida",
+"ISO3166-2-lvl6": "ES-L",
+"state": "Cataluña",
+"ISO3166-2-lvl4": "ES-CT",
+"postcode": "25594",
+"country": "España",
+"country_code": "es"
+}
+}
+},
+{
+"p": {
+"id": "8deba77648cb800ea74611098d3558e9b8fc45d6",
+"name": "Payolle",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "FR-65",
+"localized": {
+"en": {
+"region": "Hautes-Pyrénées",
+"country": "France",
+"locality": "Ste.-Marie-de-Campan"
+}
+},
+"iso3166_1Alpha2": "FR"
+}
+],
+"sources": [
+{
+"id": "relation/21311451",
+"type": "openstreetmap"
+},
+{
+"id": 873,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {}
+},
+"lifts": {
+"byType": {}
+}
+},
+"status": "operating",
+"websites": [],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+0.28704613646296107,
+42.941523674628165
+]
+},
+"nominatim": {
+"name": "Campan",
+"addresstype": "village",
+"address": {
+"village": "Campan",
+"municipality": "Bagnères-de-Bigorre",
+"county": "Altos Pirineos",
+"ISO3166-2-lvl6": "FR-65",
+"state": "Occitania",
+"ISO3166-2-lvl4": "FR-OCC",
+"region": "Francia metropolitana",
+"postcode": "65710",
+"country": "Francia",
+"country_code": "fr"
+}
+}
+},
+{
+"p": {
+"id": "92e0b47ebc42bbff72cec9778f288d8bf5124db0",
+"name": "La Covatilla",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "ES-AV",
+"localized": {
+"en": {
+"region": "Avila",
+"country": "Spain",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "ES"
+},
+{
+"iso3166_2": "ES-SA",
+"localized": {
+"en": {
+"region": "Salamanca",
+"country": "Spain",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "ES"
+}
+],
+"sources": [
+{
+"id": "relation/6416280",
+"type": "openstreetmap"
+},
+{
+"id": 1990,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 5,
+"lengthInKm": 3.9108711928894166,
+"maxElevation": 2353,
+"minElevation": 1978.2,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 664.2999999999995
+},
+"other": {
+"count": 3,
+"lengthInKm": 0.18132315082466138,
+"maxElevation": 1998.6,
+"minElevation": 1969.1,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 9.500000000000227
+},
+"novice": {
+"count": 5,
+"lengthInKm": 3.0239198489131907,
+"maxElevation": 2263.4,
+"minElevation": 1969.1,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 376.2999999999997
+},
+"intermediate": {
+"count": 9,
+"lengthInKm": 7.549870392225209,
+"maxElevation": 2351.1,
+"minElevation": 1978.2,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1380.9
+}
+}
+}
+},
+"maxElevation": 2353,
+"minElevation": 1969.1
+},
+"lifts": {
+"byType": {
+"drag_lift": {
+"count": 2,
+"lengthInKm": 0.7319216757976088,
+"maxElevation": 2353.4,
+"minElevation": 1976.2,
+"combinedElevationChange": 117.19999999999982
+},
+"chair_lift": {
+"count": 1,
+"lengthInKm": 1.196589881732761,
+"maxElevation": 2264.3,
+"minElevation": 1978.4,
+"combinedElevationChange": 285.9000000000001
+},
+"magic_carpet": {
+"count": 1,
+"lengthInKm": 0.17488557571996424,
+"maxElevation": 1997.1,
+"minElevation": 1971,
+"combinedElevationChange": 26.09999999999991
+}
+},
+"maxElevation": 2353.4,
+"minElevation": 1971
+},
+"maxElevation": 2353,
+"minElevation": 1971
+},
+"status": "operating",
+"websites": [
+"https://www.sierradebejar-lacovatilla.com/"
+],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+-5.690465588178917,
+40.346550766134165
+]
+},
+"nominatim": {
+"name": "Navacarros",
+"addresstype": "village",
+"address": {
+"village": "Navacarros",
+"province": "Salamanca",
+"ISO3166-2-lvl6": "ES-SA",
+"state": "Castilla y León",
+"ISO3166-2-lvl4": "ES-CL",
+"postcode": "37716",
+"country": "España",
+"country_code": "es"
+}
+}
+},
+{
+"p": {
+"id": "9e00e72809ffc15563763518cdab85c73f9eccfa",
+"name": "Estación Invernal y de Montaña San Isidro (Sector Saliencias)",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "ES-AS",
+"localized": {
+"en": {
+"region": "Asturias",
+"country": "Spain",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "ES"
+},
+{
+"iso3166_2": "ES-LE",
+"localized": {
+"en": {
+"region": "Leon",
+"country": "Spain",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "ES"
+}
+],
+"sources": [
+{
+"id": "way/194973300",
+"type": "openstreetmap"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 6,
+"lengthInKm": 3.3641940893038473,
+"maxElevation": 1672.9,
+"minElevation": 1497.7,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 557.6000000000004
+},
+"novice": {
+"count": 1,
+"lengthInKm": 0.1903419075097525,
+"maxElevation": 1512.7,
+"minElevation": 1500.5,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 12.200000000000045
+},
+"intermediate": {
+"count": 7,
+"lengthInKm": 2.031940611829639,
+"maxElevation": 1672.9,
+"minElevation": 1502.3,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 478.9000000000001
+}
+}
+}
+},
+"maxElevation": 1672.9,
+"minElevation": 1497.7
+},
+"lifts": {
+"byType": {
+"platter": {
+"count": 4,
+"lengthInKm": 1.5018253860683337,
+"maxElevation": 1673,
+"minElevation": 1500.9,
+"combinedElevationChange": 395.10000000000014
+}
+},
+"maxElevation": 1673,
+"minElevation": 1500.9
+},
+"maxElevation": 1672.9,
+"minElevation": 1500.9
+},
+"status": "operating",
+"websites": [],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+-5.38103614375,
+43.0615504375
+],
+"de": "media de los vértices del contorno Polygon"
+},
+"nominatim": {
+"name": "Puebla de Lillo",
+"addresstype": "city",
+"address": {
+"city": "Puebla de Lillo",
+"province": "León",
+"ISO3166-2-lvl6": "ES-LE",
+"state": "Castilla y León",
+"ISO3166-2-lvl4": "ES-CL",
+"country": "España",
+"country_code": "es"
+}
+}
+},
+{
+"p": {
+"id": "a005d05d07127924ceabfd883cef8041c3432356",
+"name": "El Morredero",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "ES-LE",
+"localized": {
+"en": {
+"region": "Leon",
+"country": "Spain",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "ES"
+}
+],
+"sources": [
+{
+"id": "relation/3545052",
+"type": "openstreetmap"
+},
+{
+"id": 18465,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 3,
+"lengthInKm": 0.5257261567860797,
+"maxElevation": 1789.4,
+"minElevation": 1759.3,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 71.90000000000009
+},
+"intermediate": {
+"count": 7,
+"lengthInKm": 3.4684989574667875,
+"maxElevation": 2000.9,
+"minElevation": 1764.5,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 716.8
+}
+}
+}
+},
+"maxElevation": 2000.9,
+"minElevation": 1759.3
+},
+"lifts": {
+"byType": {}
+},
+"maxElevation": 2000.9,
+"minElevation": 1759.3
+},
+"status": "operating",
+"websites": [
+"https://www.nevasport.com/estaciones/Espana/Len/El-Morredero/"
+],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+-6.521758255882354,
+42.40582092500001
+]
+},
+"nominatim": {
+"name": "Ponferrada",
+"addresstype": "city",
+"address": {
+"city": "Ponferrada",
+"county": "El Bierzo",
+"province": "León",
+"ISO3166-2-lvl6": "ES-LE",
+"state": "Castilla y León",
+"ISO3166-2-lvl4": "ES-CL",
+"country": "España",
+"country_code": "es"
+}
+}
+},
+{
+"p": {
+"id": "a2fed1f3149f7c9e4f9ccaac4b8e29f0bfccd632",
+"name": "Les Angles, Els Angles",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "FR-66",
+"localized": {
+"en": {
+"region": "Pyrénées-Orientales",
+"country": "France",
+"locality": "Les Angles"
+}
+},
+"iso3166_1Alpha2": "FR"
+}
+],
+"sources": [
+{
+"id": "relation/2946722",
+"type": "openstreetmap"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 15,
+"lengthInKm": 6.687773057618434,
+"maxElevation": 2316.7,
+"minElevation": 1657,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1287.6999999999996
+},
+"novice": {
+"count": 23,
+"lengthInKm": 9.938922547280827,
+"maxElevation": 2240.4,
+"minElevation": 1635.2,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1301.4000000000003
+},
+"advanced": {
+"count": 6,
+"lengthInKm": 3.093616303660558,
+"maxElevation": 2317.8,
+"minElevation": 1749.7,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 929.2000000000005
+},
+"intermediate": {
+"count": 23,
+"lengthInKm": 15.25719207980759,
+"maxElevation": 2358.7,
+"minElevation": 1800.4,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 3332.0999999999995
+}
+}
+}
+},
+"maxElevation": 2358.7,
+"minElevation": 1635.2
+},
+"lifts": {
+"byType": {
+"gondola": {
+"count": 1,
+"lengthInKm": 1.3123674233202314,
+"maxElevation": 2106.7,
+"minElevation": 1656.1,
+"combinedElevationChange": 449.39999999999986
+},
+"platter": {
+"count": 4,
+"lengthInKm": 1.0180909921362842,
+"maxElevation": 2121.3,
+"minElevation": 1634.9,
+"combinedElevationChange": 128.19999999999982
+},
+"drag_lift": {
+"count": 9,
+"lengthInKm": 8.695425549269768,
+"maxElevation": 2357.9,
+"minElevation": 1990.3,
+"combinedElevationChange": 2243.7
+},
+"chair_lift": {
+"count": 3,
+"lengthInKm": 3.4624160700230826,
+"maxElevation": 2118.9,
+"minElevation": 1653.6,
+"combinedElevationChange": 870.1999999999998
+},
+"magic_carpet": {
+"count": 4,
+"lengthInKm": 0.25310382162968464,
+"maxElevation": 1654.6,
+"minElevation": 1634,
+"combinedElevationChange": 31.09999999999968
+}
+},
+"maxElevation": 2357.9,
+"minElevation": 1634
+},
+"maxElevation": 2357.9,
+"minElevation": 1635.2
+},
+"status": "operating",
+"websites": [],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+2.052540651859297,
+42.573263959396904
+]
+},
+"nominatim": {
+"name": "Les Angles",
+"addresstype": "village",
+"address": {
+"village": "Les Angles",
+"municipality": "Prades",
+"county": "Pirineos Orientales",
+"ISO3166-2-lvl6": "FR-66",
+"state": "Occitania",
+"ISO3166-2-lvl4": "FR-OCC",
+"region": "Francia metropolitana",
+"postcode": "66210",
+"country": "Francia",
+"country_code": "fr"
+}
+}
+},
+{
+"p": {
+"id": "a6792c241300dee70b989ffcf6a12b8225bbd7d9",
+"name": "Estación de esquí de Valdesquí",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "ES-MD",
+"localized": {
+"en": {
+"region": "Madrid",
+"country": "Spain",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "ES"
+},
+{
+"iso3166_2": "ES-SG",
+"localized": {
+"en": {
+"region": "Segovia",
+"country": "Spain",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "ES"
+}
+],
+"sources": [
+{
+"id": "relation/6134892",
+"type": "openstreetmap"
+},
+{
+"id": 1993,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 18,
+"lengthInKm": 11.941129782975805,
+"maxElevation": 2260.6,
+"minElevation": 1893.1,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 3001.4
+},
+"other": {
+"count": 1,
+"lengthInKm": 0.26952963458010953,
+"maxElevation": 2118.3,
+"minElevation": 2091.8,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 25.699999999999818
+},
+"novice": {
+"count": 12,
+"lengthInKm": 5.726632383602693,
+"maxElevation": 2117.5,
+"minElevation": 1870.1,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 561.9000000000001
+},
+"advanced": {
+"count": 2,
+"lengthInKm": 0.864527603116688,
+"maxElevation": 2260.6,
+"minElevation": 1972,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 259.5999999999999
+},
+"intermediate": {
+"count": 6,
+"lengthInKm": 1.7217223185874266,
+"maxElevation": 2260.6,
+"minElevation": 1869.9,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 519.4000000000001
+}
+}
+}
+},
+"maxElevation": 2260.6,
+"minElevation": 1869.9
+},
+"lifts": {
+"byType": {
+"rope_tow": {
+"count": 1,
+"lengthInKm": 0.055037591478424915,
+"maxElevation": 1907,
+"minElevation": 1898.1,
+"combinedElevationChange": 8.900000000000091
+},
+"drag_lift": {
+"count": 6,
+"lengthInKm": 2.905729833942857,
+"maxElevation": 2264,
+"minElevation": 1871.3,
+"combinedElevationChange": 875.8
+},
+"chair_lift": {
+"count": 6,
+"lengthInKm": 5.08729307770781,
+"maxElevation": 2212.3,
+"minElevation": 1875.4,
+"combinedElevationChange": 1168.1000000000001
+},
+"magic_carpet": {
+"count": 2,
+"lengthInKm": 0.21598987571219136,
+"maxElevation": 1896.1,
+"minElevation": 1870.6,
+"combinedElevationChange": 32.90000000000009
+}
+},
+"maxElevation": 2264,
+"minElevation": 1870.6
+},
+"maxElevation": 2260.6,
+"minElevation": 1870.6
+},
+"status": "operating",
+"websites": [
+"https://www.valdesqui.es/"
+],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+-3.9717841193877548,
+40.79795382183678
+]
+},
+"nominatim": {
+"name": "Rascafría",
+"addresstype": "village",
+"address": {
+"village": "Rascafría",
+"province": "Comunidad de Madrid",
+"ISO3166-2-lvl6": "ES-M",
+"state": "Comunidad de Madrid",
+"ISO3166-2-lvl4": "ES-MD",
+"country": "España",
+"country_code": "es"
+}
+}
+},
+{
+"p": {
+"id": "acec7f838b66cfa338b12c9583387745cca11d86",
+"name": "Estació de muntanya Vall de Núria",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "ES-GI",
+"localized": {
+"en": {
+"region": "Girona",
+"country": "Spain",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "ES"
+}
+],
+"sources": [
+{
+"id": "relation/3949536",
+"type": "openstreetmap"
+},
+{
+"id": 1985,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 5,
+"lengthInKm": 2.639317116401655,
+"maxElevation": 2258.6,
+"minElevation": 1974,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 532.3
+},
+"novice": {
+"count": 3,
+"lengthInKm": 0.807353602882401,
+"maxElevation": 2014,
+"minElevation": 1963.8,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 86.49999999999977
+},
+"advanced": {
+"count": 2,
+"lengthInKm": 0.8459043539644758,
+"maxElevation": 2242.9,
+"minElevation": 1984.3,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 381.89999999999986
+},
+"intermediate": {
+"count": 3,
+"lengthInKm": 2.173090240374102,
+"maxElevation": 2252.9,
+"minElevation": 1971.2,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 647.1000000000001
+}
+}
+}
+},
+"maxElevation": 2258.6,
+"minElevation": 1963.8
+},
+"lifts": {
+"byType": {
+"gondola": {
+"count": 1,
+"lengthInKm": 0.6442753148290454,
+"maxElevation": 2118.4,
+"minElevation": 1969.4,
+"combinedElevationChange": 149
+},
+"platter": {
+"count": 1,
+"lengthInKm": 0.07409722897450852,
+"maxElevation": 1978.7,
+"minElevation": 1967,
+"combinedElevationChange": 11.700000000000045
+},
+"drag_lift": {
+"count": 2,
+"lengthInKm": 0.713275290879192,
+"maxElevation": 2014,
+"minElevation": 1963.8,
+"combinedElevationChange": 83.09999999999991
+},
+"chair_lift": {
+"count": 1,
+"lengthInKm": 0.6642037125923591,
+"maxElevation": 2258.6,
+"minElevation": 1971.2,
+"combinedElevationChange": 287.39999999999986
+},
+"magic_carpet": {
+"count": 2,
+"lengthInKm": 0.08807233673796754,
+"maxElevation": 1970,
+"minElevation": 1965.8,
+"combinedElevationChange": 6.600000000000136
+}
+},
+"maxElevation": 2258.6,
+"minElevation": 1963.8
+},
+"maxElevation": 2258.6,
+"minElevation": 1963.8
+},
+"status": "operating",
+"websites": [
+"http://www.valldenuria.com"
+],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+2.1576863918727924,
+42.39643174699644
+]
+},
+"nominatim": {
+"name": "Queralbs",
+"addresstype": "village",
+"address": {
+"village": "Queralbs",
+"county": "Ripollés",
+"province": "Gerona",
+"ISO3166-2-lvl6": "ES-GI",
+"state": "Cataluña",
+"ISO3166-2-lvl4": "ES-CT",
+"country": "España",
+"country_code": "es"
+}
+}
+},
+{
+"p": {
+"id": "b0280114b1356e634938b8466c1f479bade260d5",
+"name": "Estación Invernal y de Montaña San Isidro (Sector Riopinos)",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "ES-LE",
+"localized": {
+"en": {
+"region": "Leon",
+"country": "Spain",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "ES"
+}
+],
+"sources": [
+{
+"id": "way/808834228",
+"type": "openstreetmap"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 3,
+"lengthInKm": 1.855811210563445,
+"maxElevation": 1943.5,
+"minElevation": 1661.2,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 370.5
+},
+"novice": {
+"count": 1,
+"lengthInKm": 0.10336405210867289,
+"maxElevation": 1672.1,
+"minElevation": 1660.5,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 11.5
+},
+"advanced": {
+"count": 1,
+"lengthInKm": 1.105329345331622,
+"maxElevation": 1944.4,
+"minElevation": 1658.1,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 283.20000000000005
+},
+"intermediate": {
+"count": 3,
+"lengthInKm": 1.8147354875566692,
+"maxElevation": 1944.3,
+"minElevation": 1666.6,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 486.9000000000001
+}
+}
+}
+},
+"maxElevation": 1944.4,
+"minElevation": 1658.1
+},
+"lifts": {
+"byType": {
+"platter": {
+"count": 1,
+"lengthInKm": 1.0537757686700324,
+"maxElevation": 1945.5,
+"minElevation": 1659.5,
+"combinedElevationChange": 286
+},
+"chair_lift": {
+"count": 1,
+"lengthInKm": 1.0391142035756293,
+"maxElevation": 1946.1,
+"minElevation": 1661.2,
+"combinedElevationChange": 284.89999999999986
+},
+"magic_carpet": {
+"count": 1,
+"lengthInKm": 0.07999377427367227,
+"maxElevation": 1671.8,
+"minElevation": 1661.1,
+"combinedElevationChange": 10.700000000000045
+}
+},
+"maxElevation": 1946.1,
+"minElevation": 1659.5
+},
+"maxElevation": 1944.4,
+"minElevation": 1659.5
+},
+"status": "operating",
+"websites": [],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+-5.401718684210526,
+43.04497329473684
+],
+"de": "media de los vértices del contorno Polygon"
+},
+"nominatim": {
+"name": "Valdelugueros",
+"addresstype": "city",
+"address": {
+"city": "Valdelugueros",
+"province": "León",
+"ISO3166-2-lvl6": "ES-LE",
+"state": "Castilla y León",
+"ISO3166-2-lvl4": "ES-CL",
+"country": "España",
+"country_code": "es"
+}
+}
+},
+{
+"p": {
+"id": "b11f8a9b8390463caf77e7adc3db6c226cfe088b",
+"name": "Panticosa",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "ES-HU",
+"localized": {
+"en": {
+"region": "Huesca",
+"country": "Spain",
+"locality": "Panticosa"
+}
+},
+"iso3166_1Alpha2": "ES"
+},
+{
+"iso3166_2": "ES-HU",
+"localized": {
+"en": {
+"region": "Huesca",
+"country": "Spain",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "ES"
+}
+],
+"sources": [
+{
+"id": "relation/3545063",
+"type": "openstreetmap"
+},
+{
+"id": 1981,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 14,
+"lengthInKm": 7.067415896543226,
+"maxElevation": 2201.4,
+"minElevation": 1694.2,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1133.500000000001
+},
+"novice": {
+"count": 4,
+"lengthInKm": 0.6026235624396188,
+"maxElevation": 1957.6,
+"minElevation": 1836.7,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 57.59999999999968
+},
+"advanced": {
+"count": 3,
+"lengthInKm": 2.2566486835748676,
+"maxElevation": 2202.3,
+"minElevation": 1624,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 737.9000000000001
+},
+"intermediate": {
+"count": 15,
+"lengthInKm": 8.706250931565748,
+"maxElevation": 2201.8,
+"minElevation": 1153.5,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 2202.1000000000004
+}
+}
+}
+},
+"maxElevation": 2202.3,
+"minElevation": 1153.5
+},
+"lifts": {
+"byType": {
+"gondola": {
+"count": 1,
+"lengthInKm": 2.156122261429443,
+"maxElevation": 1852.7,
+"minElevation": 1145.6,
+"combinedElevationChange": 705.7
+},
+"drag_lift": {
+"count": 4,
+"lengthInKm": 1.3869531848078243,
+"maxElevation": 1955.4,
+"minElevation": 1766,
+"combinedElevationChange": 312.9000000000001
+},
+"chair_lift": {
+"count": 5,
+"lengthInKm": 4.045324614677654,
+"maxElevation": 2202.2,
+"minElevation": 1524.2,
+"combinedElevationChange": 1020.9999999999995
+},
+"magic_carpet": {
+"count": 5,
+"lengthInKm": 0.40400350364495785,
+"maxElevation": 1852.8,
+"minElevation": 1817.6,
+"combinedElevationChange": 44.90000000000009
+}
+},
+"maxElevation": 2202.2,
+"minElevation": 1145.6
+},
+"maxElevation": 2202.2,
+"minElevation": 1153.5
+},
+"status": "operating",
+"websites": [
+"https://www.aramon.com/formigal-panticosa"
+],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+-0.2709612957716701,
+42.70151026913315
+]
+},
+"nominatim": {
+"name": "Panticosa",
+"addresstype": "village",
+"address": {
+"village": "Panticosa",
+"county": "Alto Gállego",
+"province": "Huesca",
+"ISO3166-2-lvl6": "ES-HU",
+"state": "Aragón",
+"ISO3166-2-lvl4": "ES-AR",
+"country": "España",
+"country_code": "es"
+}
+}
+},
+{
+"p": {
+"id": "b1929238d8b7cb7633b24fa6629b5bbf8ef48911",
+"name": "Estación de esquí de Valdezcaray",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "ES-RI",
+"localized": {
+"en": {
+"region": "La Rioja",
+"country": "Spain",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "ES"
+}
+],
+"sources": [
+{
+"id": "way/843625525",
+"type": "openstreetmap"
+},
+{
+"id": 1996,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 14,
+"lengthInKm": 5.562456579632723,
+"maxElevation": 2135,
+"minElevation": 1634.7,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 916.1999999999998
+},
+"expert": {
+"count": 1,
+"lengthInKm": 0.49882573814826103,
+"maxElevation": 1837.6,
+"minElevation": 1646,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 191.5999999999999
+},
+"novice": {
+"count": 8,
+"lengthInKm": 2.7331775467935966,
+"maxElevation": 1700.9,
+"minElevation": 1546.1,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 253.70000000000005
+},
+"advanced": {
+"count": 2,
+"lengthInKm": 1.287803263246972,
+"maxElevation": 2064.6,
+"minElevation": 1838,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 418.4999999999998
+},
+"intermediate": {
+"count": 13,
+"lengthInKm": 6.366114362898038,
+"maxElevation": 1963.9,
+"minElevation": 1634,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 2040.1999999999998
+}
+}
+}
+},
+"maxElevation": 2135,
+"minElevation": 1546.1
+},
+"lifts": {
+"byType": {
+"drag_lift": {
+"count": 3,
+"lengthInKm": 0.3160299751296152,
+"maxElevation": 1646.9,
+"minElevation": 1631.2,
+"combinedElevationChange": 17.699999999999818
+},
+"chair_lift": {
+"count": 7,
+"lengthInKm": 3.384871517346623,
+"maxElevation": 2135,
+"minElevation": 1546.1,
+"combinedElevationChange": 1101.4
+}
+},
+"maxElevation": 2135,
+"minElevation": 1546.1
+},
+"maxElevation": 2135,
+"minElevation": 1546.1
+},
+"status": "operating",
+"websites": [
+"https://www.valdezcaray.es/"
+],
+"wikidataID": "Q3553510"
+},
+"g": {
+"type": "Point",
+"coordinates": [
+-2.9711601,
+42.25350433131313
+],
+"de": "media de los vértices del contorno Polygon"
+},
+"nominatim": {
+"name": "Ezcaray",
+"addresstype": "city",
+"address": {
+"city": "Ezcaray",
+"province": "La Rioja",
+"ISO3166-2-lvl6": "ES-LO",
+"state": "La Rioja",
+"ISO3166-2-lvl4": "ES-RI",
+"postcode": "26280",
+"country": "España",
+"country_code": "es"
+}
+}
+},
+{
+"p": {
+"id": "c8f66e784133d6becb1aba654e27b446daa7af7b",
+"name": "Guzet-Neige",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "FR-09",
+"localized": {
+"en": {
+"region": "Ariège",
+"country": "France",
+"locality": "Aulus-les-Bains"
+}
+},
+"iso3166_1Alpha2": "FR"
+},
+{
+"iso3166_2": "FR-09",
+"localized": {
+"en": {
+"region": "Ariège",
+"country": "France",
+"locality": "Ustou"
+}
+},
+"iso3166_1Alpha2": "FR"
+}
+],
+"sources": [
+{
+"id": "relation/2924760",
+"type": "openstreetmap"
+},
+{
+"id": 864,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 12,
+"lengthInKm": 12.075785874682406,
+"maxElevation": 2048.7,
+"minElevation": 1319,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1813.8999999999996
+},
+"other": {
+"count": 3,
+"lengthInKm": 1.013987308900067,
+"maxElevation": 1625.9,
+"minElevation": 1129.7,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 200.10000000000014
+},
+"novice": {
+"count": 8,
+"lengthInKm": 4.963359433378125,
+"maxElevation": 1680.4,
+"minElevation": 1414.3,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 614.0000000000002
+},
+"advanced": {
+"count": 4,
+"lengthInKm": 2.7260566288785735,
+"maxElevation": 2048.7,
+"minElevation": 1493,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1071.8999999999994
+},
+"intermediate": {
+"count": 12,
+"lengthInKm": 6.906549307753343,
+"maxElevation": 1758.4,
+"minElevation": 1101.6,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 2031.3000000000002
+}
+}
+}
+},
+"maxElevation": 2048.7,
+"minElevation": 1101.6
+},
+"lifts": {
+"byType": {
+"drag_lift": {
+"count": 9,
+"lengthInKm": 4.341372157217361,
+"maxElevation": 1770.6,
+"minElevation": 1102.6,
+"combinedElevationChange": 1344.4000000000003
+},
+"chair_lift": {
+"count": 4,
+"lengthInKm": 2.930073288507124,
+"maxElevation": 2048.7,
+"minElevation": 1391.6,
+"combinedElevationChange": 1069.2
+},
+"magic_carpet": {
+"count": 1,
+"lengthInKm": 0.04807041464834568,
+"maxElevation": 1422.1,
+"minElevation": 1415,
+"combinedElevationChange": 7.099999999999909
+}
+},
+"maxElevation": 2048.7,
+"minElevation": 1102.6
+},
+"maxElevation": 2048.7,
+"minElevation": 1102.6
+},
+"status": "operating",
+"websites": [
+"https://www.guzet.ski/"
+],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+1.307443151604939,
+42.77000113111106
+]
+},
+"nominatim": {
+"name": "Ustou",
+"addresstype": "city",
+"address": {
+"city": "Ustou",
+"municipality": "Saint-Girons",
+"county": "Ariège",
+"ISO3166-2-lvl6": "FR-09",
+"state": "Occitania",
+"ISO3166-2-lvl4": "FR-OCC",
+"region": "Francia metropolitana",
+"postcode": "09140",
+"country": "Francia",
+"country_code": "fr"
+}
+}
+},
+{
+"p": {
+"id": "c9a311a41c98d29c1b4f6fc4411d5feb4ed51171",
+"name": "Leitariegos",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "ES-AS",
+"localized": {
+"en": {
+"region": "Asturias",
+"country": "Spain",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "ES"
+},
+{
+"iso3166_2": "ES-LE",
+"localized": {
+"en": {
+"region": "Leon",
+"country": "Spain",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "ES"
+}
+],
+"sources": [
+{
+"id": "relation/5583740",
+"type": "openstreetmap"
+},
+{
+"id": 4653,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 9,
+"lengthInKm": 3.423504531776051,
+"maxElevation": 1791.2,
+"minElevation": 1512.8,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 468.8999999999994
+},
+"novice": {
+"count": 1,
+"lengthInKm": 0.4663430221241659,
+"maxElevation": 1686.8,
+"minElevation": 1651.3,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 35.5
+},
+"intermediate": {
+"count": 7,
+"lengthInKm": 2.72926112372914,
+"maxElevation": 1790.3,
+"minElevation": 1521.4,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 745.5
+}
+}
+}
+},
+"maxElevation": 1791.2,
+"minElevation": 1512.8
+},
+"lifts": {
+"byType": {
+"drag_lift": {
+"count": 3,
+"lengthInKm": 0.9203130300272384,
+"maxElevation": 1789.8,
+"minElevation": 1653.5,
+"combinedElevationChange": 175.70000000000005
+},
+"chair_lift": {
+"count": 3,
+"lengthInKm": 1.4168201140841648,
+"maxElevation": 1791.6,
+"minElevation": 1513.7,
+"combinedElevationChange": 450.9999999999998
+}
+},
+"maxElevation": 1791.6,
+"minElevation": 1513.7
+},
+"maxElevation": 1791.2,
+"minElevation": 1513.7
+},
+"status": "operating",
+"websites": [
+"https://www.nieveleonleitariegos.com/"
+],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+-6.416370700000002,
+42.989091853199994
+]
+},
+"nominatim": {
+"name": "Villablino",
+"addresstype": "town",
+"address": {
+"town": "Villablino",
+"province": "León",
+"ISO3166-2-lvl6": "ES-LE",
+"state": "Castilla y León",
+"ISO3166-2-lvl4": "ES-CL",
+"country": "España",
+"country_code": "es"
+}
+}
+},
+{
+"p": {
+"id": "cb17ba3f010488194237ab23a00c94f211bf46da",
+"name": "Ax 3 Domaines",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "FR-09",
+"localized": {
+"en": {
+"region": "Ariège",
+"country": "France",
+"locality": "Ax-les-Thermes"
+}
+},
+"iso3166_1Alpha2": "FR"
+},
+{
+"iso3166_2": "FR-09",
+"localized": {
+"en": {
+"region": "Ariège",
+"country": "France",
+"locality": "Mérens-les-Vals"
+}
+},
+"iso3166_1Alpha2": "FR"
+},
+{
+"iso3166_2": "FR-09",
+"localized": {
+"en": {
+"region": "Ariège",
+"country": "France",
+"locality": "Savignac-Les-Ormeaux"
+}
+},
+"iso3166_1Alpha2": "FR"
+}
+],
+"sources": [
+{
+"id": "relation/2927215",
+"type": "openstreetmap"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 31,
+"lengthInKm": 20.520947592745546,
+"maxElevation": 2345.2,
+"minElevation": 1376.3,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 3639.4000000000005
+},
+"other": {
+"count": 4,
+"lengthInKm": 0.08445786174902221,
+"maxElevation": 2295.3,
+"minElevation": 2008.6,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 6.7999999999999545
+},
+"novice": {
+"count": 21,
+"lengthInKm": 14.606380786748925,
+"maxElevation": 2095.9,
+"minElevation": 1380.3,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1335.2999999999995
+},
+"advanced": {
+"count": 6,
+"lengthInKm": 5.140810249206515,
+"maxElevation": 2345.2,
+"minElevation": 1643,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1517.3999999999999
+},
+"intermediate": {
+"count": 14,
+"lengthInKm": 10.460885209998839,
+"maxElevation": 2345.2,
+"minElevation": 1558.9,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 2816.1
+}
+}
+}
+},
+"maxElevation": 2345.2,
+"minElevation": 1376.3
+},
+"lifts": {
+"byType": {
+"gondola": {
+"count": 2,
+"lengthInKm": 5.363805829747587,
+"maxElevation": 2009.8,
+"minElevation": 715.4,
+"combinedElevationChange": 1280.2999999999997
+},
+"platter": {
+"count": 5,
+"lengthInKm": 2.339358566350083,
+"maxElevation": 2103,
+"minElevation": 1390.6,
+"combinedElevationChange": 514.3
+},
+"rope_tow": {
+"count": 3,
+"lengthInKm": 0.22648583809180903,
+"maxElevation": 2022.6,
+"minElevation": 1387.9,
+"combinedElevationChange": 15.899999999999864
+},
+"drag_lift": {
+"count": 3,
+"lengthInKm": 1.0847306490607662,
+"maxElevation": 2137.3,
+"minElevation": 1380.3,
+"combinedElevationChange": 227.10000000000014
+},
+"chair_lift": {
+"count": 8,
+"lengthInKm": 10.317942036295124,
+"maxElevation": 2344.7,
+"minElevation": 1386.1,
+"combinedElevationChange": 3210.5999999999995
+},
+"magic_carpet": {
+"count": 3,
+"lengthInKm": 0.08360739373985872,
+"maxElevation": 1385.8,
+"minElevation": 1378.2,
+"combinedElevationChange": 5.899999999999864
+}
+},
+"maxElevation": 2344.7,
+"minElevation": 715.4
+},
+"maxElevation": 2344.7,
+"minElevation": 1376.3
+},
+"status": "operating",
+"websites": [],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+1.8024286902570406,
+42.676617485972294
+]
+},
+"nominatim": {
+"name": "Ax-les-Thermes",
+"addresstype": "village",
+"address": {
+"village": "Ax-les-Thermes",
+"municipality": "Foix",
+"county": "Ariège",
+"ISO3166-2-lvl6": "FR-09",
+"state": "Occitania",
+"ISO3166-2-lvl4": "FR-OCC",
+"region": "Francia metropolitana",
+"postcode": "09110",
+"country": "Francia",
+"country_code": "fr"
+}
+}
+},
+{
+"p": {
+"id": "cede63bd5d98d56e4c424bf3d57e851e57caf33d",
+"name": "Porté-Puymorens",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "FR-66",
+"localized": {
+"en": {
+"region": "Pyrénées-Orientales",
+"country": "France",
+"locality": "Porté-Puymorens"
+}
+},
+"iso3166_1Alpha2": "FR"
+}
+],
+"sources": [
+{
+"id": "relation/2935724",
+"type": "openstreetmap"
+},
+{
+"id": 876,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 7,
+"lengthInKm": 7.702771992453749,
+"maxElevation": 2476.3,
+"minElevation": 1620.6,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1382.0000000000007
+},
+"novice": {
+"count": 11,
+"lengthInKm": 9.583735969565602,
+"maxElevation": 2476.1,
+"minElevation": 1862,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1133.1
+},
+"advanced": {
+"count": 6,
+"lengthInKm": 5.1662479795577445,
+"maxElevation": 2507.9,
+"minElevation": 1627.4,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1474.4
+},
+"intermediate": {
+"count": 7,
+"lengthInKm": 3.9610963574281763,
+"maxElevation": 2476.3,
+"minElevation": 1748.3,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 961.0000000000007
+}
+}
+}
+},
+"maxElevation": 2507.9,
+"minElevation": 1620.6
+},
+"lifts": {
+"byType": {
+"platter": {
+"count": 4,
+"lengthInKm": 4.272179740822665,
+"maxElevation": 2376.3,
+"minElevation": 1863.8,
+"combinedElevationChange": 818.0000000000002
+},
+"rope_tow": {
+"count": 1,
+"lengthInKm": 0.12848241912978337,
+"maxElevation": 1875.8,
+"minElevation": 1862.1,
+"combinedElevationChange": 13.700000000000045
+},
+"chair_lift": {
+"count": 4,
+"lengthInKm": 5.3783096747926145,
+"maxElevation": 2474.1,
+"minElevation": 1618.7,
+"combinedElevationChange": 1323.4999999999993
+}
+},
+"maxElevation": 2474.1,
+"minElevation": 1618.7
+},
+"maxElevation": 2474.1,
+"minElevation": 1620.6
+},
+"status": "operating",
+"websites": [
+"https://www.trio-pyrenees.com/porte-puymorens/"
+],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+1.8005660803278687,
+42.55086038790979
+]
+},
+"nominatim": {
+"name": "Francia",
+"addresstype": "country",
+"address": {
+"country": "Francia",
+"country_code": "fr"
+}
+}
+},
+{
+"p": {
+"id": "d10f2f21ec726d6ca8de5886b078f40426870c4b",
+"name": "Estación Invernal y de Montaña San Isidro (Sector Cebolledo y Requejines)",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "ES-LE",
+"localized": {
+"en": {
+"region": "Leon",
+"country": "Spain",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "ES"
+}
+],
+"sources": [
+{
+"id": "way/178706604",
+"type": "openstreetmap"
+},
+{
+"id": 1989,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 10,
+"lengthInKm": 4.245853822535339,
+"maxElevation": 2019.4,
+"minElevation": 1682.8,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 737.2999999999997
+},
+"novice": {
+"count": 3,
+"lengthInKm": 0.42534284846310544,
+"maxElevation": 1953.8,
+"minElevation": 1685,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 49.700000000000045
+},
+"advanced": {
+"count": 3,
+"lengthInKm": 2.613210523241136,
+"maxElevation": 2017.8,
+"minElevation": 1679.6,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 649.3
+},
+"intermediate": {
+"count": 12,
+"lengthInKm": 5.823748023605328,
+"maxElevation": 2019,
+"minElevation": 1679.9,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1323.5
+}
+}
+}
+},
+"maxElevation": 2019.4,
+"minElevation": 1679.6
+},
+"lifts": {
+"byType": {
+"platter": {
+"count": 2,
+"lengthInKm": 0.8553128562660175,
+"maxElevation": 2014.1,
+"minElevation": 1837.3,
+"combinedElevationChange": 191.5
+},
+"chair_lift": {
+"count": 3,
+"lengthInKm": 3.087954005062352,
+"maxElevation": 2019.5,
+"minElevation": 1679.9,
+"combinedElevationChange": 758.0999999999999
+},
+"magic_carpet": {
+"count": 3,
+"lengthInKm": 0.33456734886989836,
+"maxElevation": 1954.5,
+"minElevation": 1685.6,
+"combinedElevationChange": 53.90000000000009
+}
+},
+"maxElevation": 2019.5,
+"minElevation": 1679.9
+},
+"maxElevation": 2019.4,
+"minElevation": 1679.9
+},
+"status": "operating",
+"websites": [
+"https://www.san-isidro.net/"
+],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+-5.391485608333333,
+43.03934976874999
+],
+"de": "media de los vértices del contorno Polygon"
+},
+"nominatim": {
+"name": "Puebla de Lillo",
+"addresstype": "city",
+"address": {
+"city": "Puebla de Lillo",
+"province": "León",
+"ISO3166-2-lvl6": "ES-LE",
+"state": "Castilla y León",
+"ISO3166-2-lvl4": "ES-CL",
+"country": "España",
+"country_code": "es"
+}
+}
+},
+{
+"p": {
+"id": "d439a81c89522f99d9f58daedda995c9b189d301",
+"name": "Les Monts d'Olmes",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "FR-09",
+"localized": {
+"en": {
+"region": "Ariège",
+"country": "France",
+"locality": "Caychax"
+}
+},
+"iso3166_1Alpha2": "FR"
+},
+{
+"iso3166_2": "FR-09",
+"localized": {
+"en": {
+"region": "Ariège",
+"country": "France",
+"locality": "Montferrier"
+}
+},
+"iso3166_1Alpha2": "FR"
+}
+],
+"sources": [
+{
+"id": "relation/4638678",
+"type": "openstreetmap"
+},
+{
+"id": 869,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 4,
+"lengthInKm": 3.0641929911342958,
+"maxElevation": 1885.4,
+"minElevation": 1402.5,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 696.5999999999999
+},
+"other": {
+"count": 4,
+"lengthInKm": 0.38208365502678254,
+"maxElevation": 1581,
+"minElevation": 1470.3,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 19.299999999999955
+},
+"novice": {
+"count": 6,
+"lengthInKm": 2.3954537508780103,
+"maxElevation": 1616,
+"minElevation": 1470.2,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 364.7000000000003
+},
+"advanced": {
+"count": 2,
+"lengthInKm": 0.838948883419828,
+"maxElevation": 1947.1,
+"minElevation": 1716.5,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 334.79999999999995
+},
+"intermediate": {
+"count": 13,
+"lengthInKm": 9.225120032481705,
+"maxElevation": 1947.8,
+"minElevation": 1403.8,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 2284.5
+}
+}
+}
+},
+"maxElevation": 1947.8,
+"minElevation": 1402.5
+},
+"lifts": {
+"byType": {
+"j-bar": {
+"count": 1,
+"lengthInKm": 0.7697847809845215,
+"maxElevation": 1946.7,
+"minElevation": 1667.8,
+"combinedElevationChange": 278.9000000000001
+},
+"platter": {
+"count": 8,
+"lengthInKm": 5.461962977622271,
+"maxElevation": 1901.8,
+"minElevation": 1405.3,
+"combinedElevationChange": 1526.5
+},
+"rope_tow": {
+"count": 2,
+"lengthInKm": 0.178550631566871,
+"maxElevation": 1493.1,
+"minElevation": 1484.3,
+"combinedElevationChange": 13.400000000000091
+},
+"chair_lift": {
+"count": 1,
+"lengthInKm": 1.2632254357886596,
+"maxElevation": 1803.8,
+"minElevation": 1476.7,
+"combinedElevationChange": 327.0999999999999
+}
+},
+"maxElevation": 1946.7,
+"minElevation": 1405.3
+},
+"maxElevation": 1946.7,
+"minElevation": 1405.3
+},
+"status": "operating",
+"websites": [
+"https://www.montsdolmes.ski/"
+],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+1.74404622809612,
+42.83603767356742
+]
+},
+"nominatim": {
+"name": "Montferrier",
+"addresstype": "village",
+"address": {
+"village": "Montferrier",
+"municipality": "Pamiers",
+"county": "Ariège",
+"ISO3166-2-lvl6": "FR-09",
+"state": "Occitania",
+"ISO3166-2-lvl4": "FR-OCC",
+"region": "Francia metropolitana",
+"postcode": "09300",
+"country": "Francia",
+"country_code": "fr"
+}
+}
+},
+{
+"p": {
+"id": "dc8e2187c1e7377900c01a0d66634f8d8226477f",
+"name": "Camurac",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "FR-11",
+"localized": {
+"en": {
+"region": "Aude",
+"country": "France",
+"locality": "Camurac"
+}
+},
+"iso3166_1Alpha2": "FR"
+},
+{
+"iso3166_2": "FR-11",
+"localized": {
+"en": {
+"region": "Aude",
+"country": "France",
+"locality": "Mérial"
+}
+},
+"iso3166_1Alpha2": "FR"
+},
+{
+"iso3166_2": "FR-09",
+"localized": {
+"en": {
+"region": "Ariège",
+"country": "France",
+"locality": "Montaillou"
+}
+},
+"iso3166_1Alpha2": "FR"
+}
+],
+"sources": [
+{
+"id": "relation/4638693",
+"type": "openstreetmap"
+},
+{
+"id": 854,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 6,
+"lengthInKm": 2.517512716137049,
+"maxElevation": 1776,
+"minElevation": 1513.3,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 451.29999999999995
+},
+"novice": {
+"count": 2,
+"lengthInKm": 0.5724693029451993,
+"maxElevation": 1655.8,
+"minElevation": 1618,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 50.5
+},
+"advanced": {
+"count": 3,
+"lengthInKm": 2.0840705522059655,
+"maxElevation": 1776,
+"minElevation": 1514,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 463.70000000000005
+},
+"intermediate": {
+"count": 2,
+"lengthInKm": 1.1741427937197773,
+"maxElevation": 1760.9,
+"minElevation": 1568.3,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 354.2000000000003
+}
+}
+}
+},
+"maxElevation": 1776,
+"minElevation": 1513.3
+},
+"lifts": {
+"byType": {
+"t-bar": {
+"count": 2,
+"lengthInKm": 1.7514404609984542,
+"maxElevation": 1776,
+"minElevation": 1513.1,
+"combinedElevationChange": 524.7
+},
+"rope_tow": {
+"count": 1,
+"lengthInKm": 0.07845320320566891,
+"maxElevation": 1627.7,
+"minElevation": 1619.3,
+"combinedElevationChange": 8.400000000000091
+},
+"drag_lift": {
+"count": 2,
+"lengthInKm": 0.6649405051939443,
+"maxElevation": 1658.5,
+"minElevation": 1513.5,
+"combinedElevationChange": 153.10000000000014
+}
+},
+"maxElevation": 1776,
+"minElevation": 1513.1
+},
+"maxElevation": 1776,
+"minElevation": 1513.3
+},
+"status": "operating",
+"websites": [
+"https://www.station-camurac.com/"
+],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+1.9225418265432115,
+42.774137382098765
+]
+},
+"nominatim": {
+"name": "Montaillou",
+"addresstype": "village",
+"address": {
+"village": "Montaillou",
+"municipality": "Foix",
+"county": "Ariège",
+"ISO3166-2-lvl6": "FR-09",
+"state": "Occitania",
+"ISO3166-2-lvl4": "FR-OCC",
+"region": "Francia metropolitana",
+"postcode": "09110",
+"country": "Francia",
+"country_code": "fr"
+}
+}
+},
+{
+"p": {
+"id": "de4f884c40976fe9d18c23d0bab174c1d6b79218",
+"name": "GrandValira",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": null,
+"localized": {
+"en": {
+"region": null,
+"country": "Andorra",
+"locality": "El Pas de la Casa"
+}
+},
+"iso3166_1Alpha2": "AD"
+},
+{
+"iso3166_2": "AD-03",
+"localized": {
+"en": {
+"region": "Encamp",
+"country": "Andorra",
+"locality": "Pas de la Casa"
+}
+},
+"iso3166_1Alpha2": "AD"
+},
+{
+"iso3166_2": "FR-66",
+"localized": {
+"en": {
+"region": "Pyrénées-Orientales",
+"country": "France",
+"locality": "Porta"
+}
+},
+"iso3166_1Alpha2": "FR"
+},
+{
+"iso3166_2": "AD-02",
+"localized": {
+"en": {
+"region": "Canillo",
+"country": "Andorra",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "AD"
+},
+{
+"iso3166_2": "AD-03",
+"localized": {
+"en": {
+"region": "Encamp",
+"country": "Andorra",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "AD"
+},
+{
+"iso3166_2": null,
+"localized": {
+"en": {
+"region": null,
+"country": "Andorra",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "AD"
+}
+],
+"sources": [
+{
+"id": "relation/3445954",
+"type": "openstreetmap"
+},
+{
+"id": 1808,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 76,
+"lengthInKm": 65.94181222549207,
+"maxElevation": 2554.8,
+"minElevation": 1674.3,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 9782.400000000001
+},
+"novice": {
+"count": 7,
+"lengthInKm": 5.09324848290856,
+"maxElevation": 2303.7,
+"minElevation": 1965,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 471.10000000000014
+},
+"advanced": {
+"count": 20,
+"lengthInKm": 18.017181719322572,
+"maxElevation": 2599.6,
+"minElevation": 1694.3,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 5460.799999999999
+},
+"intermediate": {
+"count": 45,
+"lengthInKm": 46.94164211435108,
+"maxElevation": 2618.7,
+"minElevation": 1942.5,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 10889.900000000001
+}
+}
+}
+},
+"maxElevation": 2618.7,
+"minElevation": 1674.3
+},
+"lifts": {
+"byType": {
+"t-bar": {
+"count": 2,
+"lengthInKm": 1.228458032148029,
+"maxElevation": 2469.3,
+"minElevation": 2263.6,
+"combinedElevationChange": 289.10000000000036
+},
+"gondola": {
+"count": 6,
+"lengthInKm": 10.573101561743938,
+"maxElevation": 2506.1,
+"minElevation": 1321.9,
+"combinedElevationChange": 2576.5
+},
+"platter": {
+"count": 8,
+"lengthInKm": 3.629551240202077,
+"maxElevation": 2552,
+"minElevation": 1940.4,
+"combinedElevationChange": 832.8999999999996
+},
+"rope_tow": {
+"count": 3,
+"lengthInKm": 0.31162491612034365,
+"maxElevation": 2536.3,
+"minElevation": 2154.4,
+"combinedElevationChange": 27.800000000000182
+},
+"drag_lift": {
+"count": 4,
+"lengthInKm": 2.4379775023690096,
+"maxElevation": 2389,
+"minElevation": 2037.5,
+"combinedElevationChange": 595.6000000000004
+},
+"chair_lift": {
+"count": 28,
+"lengthInKm": 33.273379535032994,
+"maxElevation": 2622.9,
+"minElevation": 1695,
+"combinedElevationChange": 8466.5
+},
+"magic_carpet": {
+"count": 2,
+"lengthInKm": 0.22943809754893651,
+"maxElevation": 2165.5,
+"minElevation": 2143.8,
+"combinedElevationChange": 22.399999999999636
+}
+},
+"maxElevation": 2622.9,
+"minElevation": 1321.9
+},
+"maxElevation": 2618.7,
+"minElevation": 1674.3
+},
+"status": "operating",
+"websites": [
+"https://www.grandvalira.com/"
+],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+1.669267877612349,
+42.549559592528276
+]
+},
+"nominatim": {
+"name": "Principado de Andorra",
+"addresstype": "country",
+"address": {
+"country": "Principado de Andorra",
+"country_code": "ad"
+}
+}
+},
+{
+"p": {
+"id": "deedc021e3c6f4862d261652d36b41e693d11561",
+"name": "Ascou",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "FR-09",
+"localized": {
+"en": {
+"region": "Ariège",
+"country": "France",
+"locality": "Ascou"
+}
+},
+"iso3166_1Alpha2": "FR"
+},
+{
+"iso3166_2": "FR-09",
+"localized": {
+"en": {
+"region": "Ariège",
+"country": "France",
+"locality": "Mijanès"
+}
+},
+"iso3166_1Alpha2": "FR"
+}
+],
+"sources": [
+{
+"id": "relation/3958550",
+"type": "openstreetmap"
+},
+{
+"id": 849,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 4,
+"lengthInKm": 5.7188862006557315,
+"maxElevation": 2063.5,
+"minElevation": 1546.8,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 829.0999999999997
+},
+"other": {
+"count": 3,
+"lengthInKm": 0.05202194246477089,
+"maxElevation": 1817,
+"minElevation": 1550.3,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1.3999999999996362
+},
+"novice": {
+"count": 4,
+"lengthInKm": 1.3027035880989957,
+"maxElevation": 1562.2,
+"minElevation": 1495.7,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 144.70000000000005
+},
+"advanced": {
+"count": 2,
+"lengthInKm": 1.2037502100296638,
+"maxElevation": 1989.2,
+"minElevation": 1528.6,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 461.60000000000014
+},
+"intermediate": {
+"count": 6,
+"lengthInKm": 3.7880328641160825,
+"maxElevation": 2063.5,
+"minElevation": 1528.6,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1135.7
+}
+}
+}
+},
+"maxElevation": 2063.5,
+"minElevation": 1495.7
+},
+"lifts": {
+"byType": {
+"drag_lift": {
+"count": 5,
+"lengthInKm": 2.725369830946007,
+"maxElevation": 2063.5,
+"minElevation": 1496.2,
+"combinedElevationChange": 812.6999999999998
+},
+"chair_lift": {
+"count": 1,
+"lengthInKm": 0.7170652377123115,
+"maxElevation": 1798.6,
+"minElevation": 1498.5,
+"combinedElevationChange": 300.0999999999999
+},
+"magic_carpet": {
+"count": 1,
+"lengthInKm": 0.04891952412720756,
+"maxElevation": 1500.8,
+"minElevation": 1495.7,
+"combinedElevationChange": 5.099999999999909
+}
+},
+"maxElevation": 2063.5,
+"minElevation": 1495.7
+},
+"maxElevation": 2063.5,
+"minElevation": 1495.7
+},
+"status": "operating",
+"websites": [
+"https://www.ascou.ski/"
+],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+1.9652391233333333,
+42.727374796111086
+]
+},
+"nominatim": {
+"name": "Ascou",
+"addresstype": "village",
+"address": {
+"village": "Ascou",
+"municipality": "Foix",
+"county": "Ariège",
+"ISO3166-2-lvl6": "FR-09",
+"state": "Occitania",
+"ISO3166-2-lvl4": "FR-OCC",
+"region": "Francia metropolitana",
+"postcode": "09110",
+"country": "Francia",
+"country_code": "fr"
+}
+}
+},
+{
+"p": {
+"id": "e70324e7722d70438a015278587839023291ff32",
+"name": "Rasos de Peguera",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "ES-B",
+"localized": {
+"en": {
+"region": "Barcelona",
+"country": "Spain",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "ES"
+}
+],
+"sources": [
+{
+"id": "relation/3947705",
+"type": "openstreetmap"
+},
+{
+"id": 1983,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 4,
+"lengthInKm": 1.5723951185424836,
+"maxElevation": 1921.7,
+"minElevation": 1825.9,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 212.79999999999995
+},
+"novice": {
+"count": 3,
+"lengthInKm": 0.512178206077029,
+"maxElevation": 1892.6,
+"minElevation": 1872.7,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 48.899999999999864
+},
+"intermediate": {
+"count": 6,
+"lengthInKm": 3.667202082677728,
+"maxElevation": 2036.1,
+"minElevation": 1825.4,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 674.4999999999998
+}
+}
+}
+},
+"maxElevation": 2036.1,
+"minElevation": 1825.4
+},
+"lifts": {
+"byType": {
+"rope_tow": {
+"count": 1,
+"lengthInKm": 0.07083427576266822,
+"maxElevation": 1886.2,
+"minElevation": 1878.3,
+"combinedElevationChange": 7.900000000000091
+},
+"drag_lift": {
+"count": 4,
+"lengthInKm": 1.720401030443538,
+"maxElevation": 2036.2,
+"minElevation": 1825.9,
+"combinedElevationChange": 315.0999999999999
+}
+},
+"maxElevation": 2036.2,
+"minElevation": 1825.9
+},
+"maxElevation": 2036.1,
+"minElevation": 1825.9
+},
+"status": "operating",
+"websites": [
+"https://www.rasos.net/"
+],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+1.7653021127659578,
+42.14253868368794
+]
+},
+"nominatim": {
+"name": "Castellar del Riu",
+"addresstype": "city",
+"address": {
+"city": "Castellar del Riu",
+"county": "Berguedà",
+"province": "Barcelona",
+"ISO3166-2-lvl6": "ES-B",
+"state": "Cataluña",
+"ISO3166-2-lvl4": "ES-CT",
+"postcode": "08619",
+"country": "España",
+"country_code": "es"
+}
+}
+},
+{
+"p": {
+"id": "e734b108335866c1952453769e2d4e13f0f757ae",
+"name": "Artouste",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "FR-64",
+"localized": {
+"en": {
+"region": "Pyrénées-Atlantiques",
+"country": "France",
+"locality": "Laruns"
+}
+},
+"iso3166_1Alpha2": "FR"
+}
+],
+"sources": [
+{
+"id": "relation/4631885",
+"type": "openstreetmap"
+},
+{
+"id": 848,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 14,
+"lengthInKm": 3.9136054217039984,
+"maxElevation": 2035.6,
+"minElevation": 1774.8,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 881.1000000000004
+},
+"other": {
+"count": 1,
+"lengthInKm": 0.012821202546703162,
+"maxElevation": 2037.5,
+"minElevation": 2035.4,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 2.099999999999909
+},
+"novice": {
+"count": 4,
+"lengthInKm": 0.8139961133759914,
+"maxElevation": 2032.1,
+"minElevation": 1927.5,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 104.59999999999991
+},
+"advanced": {
+"count": 1,
+"lengthInKm": 0.9667339528363983,
+"maxElevation": 2030.4,
+"minElevation": 1802,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 228.30000000000018
+},
+"intermediate": {
+"count": 3,
+"lengthInKm": 2.2114409396980768,
+"maxElevation": 2032.9,
+"minElevation": 1799.9,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 572.5
+}
+}
+}
+},
+"maxElevation": 2037.5,
+"minElevation": 1774.8
+},
+"lifts": {
+"byType": {
+"gondola": {
+"count": 1,
+"lengthInKm": 1.9516025723481207,
+"maxElevation": 1921.8,
+"minElevation": 1259.3,
+"combinedElevationChange": 662.5
+},
+"platter": {
+"count": 1,
+"lengthInKm": 0.63601287969302,
+"maxElevation": 2005.6,
+"minElevation": 1772.6,
+"combinedElevationChange": 233
+},
+"drag_lift": {
+"count": 5,
+"lengthInKm": 1.804034265208013,
+"maxElevation": 2037.5,
+"minElevation": 1801,
+"combinedElevationChange": 529
+},
+"chair_lift": {
+"count": 1,
+"lengthInKm": 0.380524674038012,
+"maxElevation": 2033.7,
+"minElevation": 1860.2,
+"combinedElevationChange": 173.5
+}
+},
+"maxElevation": 2037.5,
+"minElevation": 1259.3
+},
+"maxElevation": 2037.5,
+"minElevation": 1774.8
+},
+"status": "operating",
+"websites": [
+"https://artouste.fr/hiver/"
+],
+"wikidataID": "Q2865855"
+},
+"g": {
+"type": "Point",
+"coordinates": [
+-0.38735108506944455,
+42.897677242708355
+]
+},
+"nominatim": {
+"name": "Laruns",
+"addresstype": "village",
+"address": {
+"village": "Laruns",
+"municipality": "Oloron-Sainte-Marie",
+"county": "Pyrénées-Atlantiques",
+"ISO3166-2-lvl6": "FR-64",
+"state": "Nueva Aquitania",
+"ISO3166-2-lvl4": "FR-NAQ",
+"region": "Francia metropolitana",
+"postcode": "64440",
+"country": "Francia",
+"country_code": "fr"
+}
+}
+},
+{
+"p": {
+"id": "e803e6b7f511dd24e94cbe8882324020e9cc013f",
+"name": "Piau-Engaly",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "FR-65",
+"localized": {
+"en": {
+"region": "Hautes-Pyrénées",
+"country": "France",
+"locality": "Aragnouet"
+}
+},
+"iso3166_1Alpha2": "FR"
+}
+],
+"sources": [
+{
+"id": "relation/2926634",
+"type": "openstreetmap"
+},
+{
+"id": 875,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 35,
+"lengthInKm": 20.7491035689485,
+"maxElevation": 2530.3,
+"minElevation": 1756.8,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 3980.500000000001
+},
+"other": {
+"count": 6,
+"lengthInKm": 0.20308000964153394,
+"maxElevation": 2528.4,
+"minElevation": 1757.5,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 56.10000000000059
+},
+"novice": {
+"count": 6,
+"lengthInKm": 2.043224751703239,
+"maxElevation": 1954.7,
+"minElevation": 1821.3,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 222.3000000000004
+},
+"advanced": {
+"count": 7,
+"lengthInKm": 2.86812484153557,
+"maxElevation": 2453.2,
+"minElevation": 1801.4,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1326.6999999999998
+},
+"intermediate": {
+"count": 11,
+"lengthInKm": 6.274253727469432,
+"maxElevation": 2528.4,
+"minElevation": 1497.9,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 2032.7999999999993
+}
+}
+}
+},
+"maxElevation": 2530.3,
+"minElevation": 1497.9
+},
+"lifts": {
+"byType": {
+"platter": {
+"count": 3,
+"lengthInKm": 1.0086594548880938,
+"maxElevation": 2010.7,
+"minElevation": 1862.1,
+"combinedElevationChange": 198.00000000000023
+},
+"rope_tow": {
+"count": 1,
+"lengthInKm": 0.1491329632682715,
+"maxElevation": 1834.8,
+"minElevation": 1822.5,
+"combinedElevationChange": 12.299999999999955
+},
+"chair_lift": {
+"count": 4,
+"lengthInKm": 4.608649422891107,
+"maxElevation": 2526.5,
+"minElevation": 1762,
+"combinedElevationChange": 1476.7
+}
+},
+"maxElevation": 2526.5,
+"minElevation": 1762
+},
+"maxElevation": 2526.5,
+"minElevation": 1762
+},
+"status": "operating",
+"websites": [
+"https://www.n-py.com/fr/piau"
+],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+0.15708182545185229,
+42.777100903146454
+]
+},
+"nominatim": {
+"name": "Aragnouet",
+"addresstype": "village",
+"address": {
+"village": "Aragnouet",
+"municipality": "Bagnères-de-Bigorre",
+"county": "Altos Pirineos",
+"ISO3166-2-lvl6": "FR-65",
+"state": "Occitania",
+"ISO3166-2-lvl4": "FR-OCC",
+"region": "Francia metropolitana",
+"postcode": "65170",
+"country": "Francia",
+"country_code": "fr"
+}
+}
+},
+{
+"p": {
+"id": "eff3c7c671d2a85838ae69b9e282f04bdf663d44",
+"name": "Hautacam",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "FR-65",
+"localized": {
+"en": {
+"region": "Hautes-Pyrénées",
+"country": "France",
+"locality": "Beaucens"
+}
+},
+"iso3166_1Alpha2": "FR"
+},
+{
+"iso3166_2": "FR-65",
+"localized": {
+"en": {
+"region": "Hautes-Pyrénées",
+"country": "France",
+"locality": "Gazost"
+}
+},
+"iso3166_1Alpha2": "FR"
+}
+],
+"sources": [
+{
+"id": "relation/2877788",
+"type": "openstreetmap"
+},
+{
+"id": 13597,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 9,
+"lengthInKm": 3.2470979388855152,
+"maxElevation": 1725.3,
+"minElevation": 1497.2,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 571.9999999999998
+},
+"other": {
+"count": 2,
+"lengthInKm": 0.054210910971365225,
+"maxElevation": 1726.3,
+"minElevation": 1497.3,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 10.099999999999909
+},
+"novice": {
+"count": 9,
+"lengthInKm": 2.860340311882678,
+"maxElevation": 1679.6,
+"minElevation": 1488.3,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 288.29999999999995
+},
+"intermediate": {
+"count": 8,
+"lengthInKm": 3.4445201931767713,
+"maxElevation": 1722.7,
+"minElevation": 1488.3,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 928.1999999999998
+}
+}
+}
+},
+"maxElevation": 1726.3,
+"minElevation": 1488.3
+},
+"lifts": {
+"byType": {
+"platter": {
+"count": 5,
+"lengthInKm": 3.274509108767225,
+"maxElevation": 1726.3,
+"minElevation": 1498.9,
+"combinedElevationChange": 699.3999999999999
+},
+"drag_lift": {
+"count": 1,
+"lengthInKm": 0.34003202825497736,
+"maxElevation": 1592,
+"minElevation": 1517.9,
+"combinedElevationChange": 74.09999999999991
+},
+"magic_carpet": {
+"count": 1,
+"lengthInKm": 0.10581282764025547,
+"maxElevation": 1529.9,
+"minElevation": 1518.7,
+"combinedElevationChange": 11.200000000000045
+}
+},
+"maxElevation": 1726.3,
+"minElevation": 1498.9
+},
+"maxElevation": 1726.3,
+"minElevation": 1498.9
+},
+"status": "operating",
+"websites": [
+"https://www.hautacam.com/"
+],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+0.0008117958064516126,
+42.97090333032256
+]
+},
+"nominatim": {
+"name": "Beaucens",
+"addresstype": "village",
+"address": {
+"village": "Beaucens",
+"municipality": "Argelès-Gazost",
+"county": "Altos Pirineos",
+"ISO3166-2-lvl6": "FR-65",
+"state": "Occitania",
+"ISO3166-2-lvl4": "FR-OCC",
+"region": "Francia metropolitana",
+"postcode": "65400",
+"country": "Francia",
+"country_code": "fr"
+}
+}
+},
+{
+"p": {
+"id": "f208da1c140e4bdaba348f998b835c51fd028e1c",
+"name": "Javalambre",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "ES-AR",
+"localized": {
+"en": {
+"region": "Teruel",
+"country": "Spain",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "ES"
+}
+],
+"sources": [
+{
+"id": "relation/8534686",
+"type": "openstreetmap"
+},
+{
+"id": 1994,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 10,
+"lengthInKm": 6.0448320204866315,
+"maxElevation": 2003.6,
+"minElevation": 1673.2,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1007.3
+},
+"novice": {
+"count": 6,
+"lengthInKm": 1.3844959492639681,
+"maxElevation": 1903.6,
+"minElevation": 1673.9,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 123.79999999999995
+},
+"intermediate": {
+"count": 2,
+"lengthInKm": 0.978158026684367,
+"maxElevation": 1965.9,
+"minElevation": 1673.7,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 292
+}
+}
+}
+},
+"maxElevation": 2003.6,
+"minElevation": 1673.2
+},
+"lifts": {
+"byType": {
+"platter": {
+"count": 3,
+"lengthInKm": 1.173515919331544,
+"maxElevation": 1946.5,
+"minElevation": 1784.2,
+"combinedElevationChange": 157.20000000000005
+},
+"drag_lift": {
+"count": 1,
+"lengthInKm": 0.14600786213204345,
+"maxElevation": 1864.5,
+"minElevation": 1852.1,
+"combinedElevationChange": 12.400000000000091
+},
+"chair_lift": {
+"count": 3,
+"lengthInKm": 2.480311910567348,
+"maxElevation": 2003.6,
+"minElevation": 1673,
+"combinedElevationChange": 617.9999999999998
+},
+"magic_carpet": {
+"count": 2,
+"lengthInKm": 0.2447309183397697,
+"maxElevation": 1866.8,
+"minElevation": 1674.6,
+"combinedElevationChange": 29.600000000000136
+}
+},
+"maxElevation": 2003.6,
+"minElevation": 1673
+},
+"maxElevation": 2003.6,
+"minElevation": 1673.2
+},
+"status": "operating",
+"websites": [
+"https://www.aramon.com/javalambre"
+],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+-1.0253823897297296,
+40.10922067729729
+]
+},
+"nominatim": {
+"name": "Camarena de la Sierra",
+"addresstype": "village",
+"address": {
+"village": "Camarena de la Sierra",
+"county": "Gúdar-Javalambre",
+"province": "Teruel",
+"ISO3166-2-lvl6": "ES-TE",
+"state": "Aragón",
+"ISO3166-2-lvl4": "ES-AR",
+"country": "España",
+"country_code": "es"
+}
+}
+},
+{
+"p": {
+"id": "f6faf99488990e64ba15017512e03b1b8634abf8",
+"name": "Valdelinares",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "ES-AR",
+"localized": {
+"en": {
+"region": "Teruel",
+"country": "Spain",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "ES"
+}
+],
+"sources": [
+{
+"id": "relation/8534693",
+"type": "openstreetmap"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 10,
+"lengthInKm": 2.8415828715363123,
+"maxElevation": 1979.3,
+"minElevation": 1732.6,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 494.7000000000003
+},
+"novice": {
+"count": 11,
+"lengthInKm": 4.12008879206775,
+"maxElevation": 1980,
+"minElevation": 1735.3,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 357.89999999999964
+},
+"intermediate": {
+"count": 6,
+"lengthInKm": 2.465753282727331,
+"maxElevation": 1978.7,
+"minElevation": 1733.2,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 608.2
+}
+}
+}
+},
+"maxElevation": 1980,
+"minElevation": 1732.6
+},
+"lifts": {
+"byType": {
+"platter": {
+"count": 4,
+"lengthInKm": 0.9332029723055655,
+"maxElevation": 1979.7,
+"minElevation": 1900.2,
+"combinedElevationChange": 121.49999999999977
+},
+"drag_lift": {
+"count": 1,
+"lengthInKm": 0.3598939947406841,
+"maxElevation": 1968.6,
+"minElevation": 1905.5,
+"combinedElevationChange": 63.09999999999991
+},
+"chair_lift": {
+"count": 4,
+"lengthInKm": 2.712766892073427,
+"maxElevation": 1980.1,
+"minElevation": 1732.4,
+"combinedElevationChange": 614.8
+},
+"magic_carpet": {
+"count": 3,
+"lengthInKm": 0.29525537420289794,
+"maxElevation": 1979.6,
+"minElevation": 1963.9,
+"combinedElevationChange": 29.59999999999968
+}
+},
+"maxElevation": 1980.1,
+"minElevation": 1732.4
+},
+"maxElevation": 1980,
+"minElevation": 1732.6
+},
+"status": "operating",
+"websites": [],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+-0.6317490815104164,
+40.38317929010416
+]
+},
+"nominatim": {
+"name": "Valdelinares",
+"addresstype": "village",
+"address": {
+"village": "Valdelinares",
+"county": "Gúdar-Javalambre",
+"province": "Teruel",
+"ISO3166-2-lvl6": "ES-TE",
+"state": "Aragón",
+"ISO3166-2-lvl4": "ES-AR",
+"country": "España",
+"country_code": "es"
+}
+}
+},
+{
+"p": {
+"id": "f9a7b501ed966ed140fc2b5290e472c0a825d9be",
+"name": "Cauterets Pont d'Espagne",
+"activities": [
+"downhill",
+"nordic"
+],
+"places": [
+{
+"iso3166_2": "FR-65",
+"localized": {
+"en": {
+"region": "Hautes-Pyrénées",
+"country": "France",
+"locality": "Cauterets"
+}
+},
+"iso3166_1Alpha2": "FR"
+}
+],
+"sources": [
+{
+"id": "relation/2873910",
+"type": "openstreetmap"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"nordic": {
+"byDifficulty": {
+"easy": {
+"count": 15,
+"lengthInKm": 7.6546945244369375,
+"maxElevation": 1642.2,
+"minElevation": 1520.4,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 257.79999999999995
+},
+"novice": {
+"count": 3,
+"lengthInKm": 1.470024751508984,
+"maxElevation": 1528.7,
+"minElevation": 1506.7,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 5.599999999999909
+},
+"intermediate": {
+"count": 1,
+"lengthInKm": 1.5949300386222849,
+"maxElevation": 1729.8,
+"minElevation": 1642.2,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 68.09999999999991
+}
+}
+},
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 3,
+"lengthInKm": 1.6182152154837164,
+"maxElevation": 1751.8,
+"minElevation": 1511,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 239.5999999999999
+},
+"novice": {
+"count": 2,
+"lengthInKm": 0.36506435610961696,
+"maxElevation": 1562.3,
+"minElevation": 1522.3,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 68.09999999999991
+},
+"intermediate": {
+"count": 1,
+"lengthInKm": 0.8625969385806076,
+"maxElevation": 1751.8,
+"minElevation": 1538.2,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 213.5999999999999
+}
+}
+}
+},
+"maxElevation": 1751.8,
+"minElevation": 1506.7
+},
+"lifts": {
+"byType": {
+"gondola": {
+"count": 1,
+"lengthInKm": 0.4203286202552899,
+"maxElevation": 1530.1,
+"minElevation": 1465.1,
+"combinedElevationChange": 58.700000000000045
+},
+"platter": {
+"count": 2,
+"lengthInKm": 0.34295395211006124,
+"maxElevation": 1568.1,
+"minElevation": 1522.9,
+"combinedElevationChange": 73.49999999999977
+},
+"chair_lift": {
+"count": 1,
+"lengthInKm": 0.6211856958794172,
+"maxElevation": 1745.5,
+"minElevation": 1513.6,
+"combinedElevationChange": 231.9000000000001
+}
+},
+"maxElevation": 1745.5,
+"minElevation": 1465.1
+},
+"maxElevation": 1745.5,
+"minElevation": 1506.7
+},
+"status": "operating",
+"websites": [],
+"wikidataID": null
+},
+"g": {
+"type": "Point",
+"coordinates": [
+-0.15947976433031122,
+42.84724151201422
+]
+},
+"nominatim": {
+"name": "Cauterets",
+"addresstype": "village",
+"address": {
+"village": "Cauterets",
+"municipality": "Argelès-Gazost",
+"county": "Altos Pirineos",
+"ISO3166-2-lvl6": "FR-65",
+"state": "Occitania",
+"ISO3166-2-lvl4": "FR-OCC",
+"region": "Francia metropolitana",
+"postcode": "65110",
+"country": "Francia",
+"country_code": "fr"
+}
+}
+},
+{
+"p": {
+"id": "faa3b5961985ac8abe14b00d07ca7235b4eef86b",
+"name": "Estación de Esquí de Manzaneda",
+"activities": [
+"downhill"
+],
+"places": [
+{
+"iso3166_2": "ES-GA",
+"localized": {
+"en": {
+"region": "Ourense",
+"country": "Spain",
+"locality": null
+}
+},
+"iso3166_1Alpha2": "ES"
+}
+],
+"sources": [
+{
+"id": "way/200619909",
+"type": "openstreetmap"
+},
+{
+"id": 1987,
+"type": "skimap.org"
+}
+],
+"statistics": {
+"runs": {
+"byActivity": {
+"downhill": {
+"byDifficulty": {
+"easy": {
+"count": 18,
+"lengthInKm": 9.841413914584253,
+"maxElevation": 1761.8,
+"minElevation": 1500.9,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 1249.6000000000004
+},
+"novice": {
+"count": 1,
+"lengthInKm": 0.2266074073308408,
+"maxElevation": 1761.6,
+"minElevation": 1738.4,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 23.199999999999818
+},
+"intermediate": {
+"count": 9,
+"lengthInKm": 3.135409367866388,
+"maxElevation": 1759.1,
+"minElevation": 1524.9,
+"snowmakingLengthInKm": 0,
+"snowfarmingLengthInKm": 0,
+"combinedElevationChange": 671.3
+}
+}
+}
+},
+"maxElevation": 1761.8,
+"minElevation": 1500.9
+},
+"lifts": {
+"byType": {
+"drag_lift": {
+"count": 4,
+"lengthInKm": 1.5170745990340833,
+"maxElevation": 1762.1,
+"minElevation": 1586.6,
+"combinedElevationChange": 290.4000000000001
+},
+"chair_lift": {
+"count": 2,
+"lengthInKm": 2.677842609840506,
+"maxElevation": 1762.4,
+"minElevation": 1502.9,
+"combinedElevationChange": 425.8000000000002
+}
+},
+"maxElevation": 1762.4,
+"minElevation": 1502.9
+},
+"maxElevation": 1761.8,
+"minElevation": 1502.9
+},
+"status": "operating",
+"websites": [
+"https://www.manzaneda.com/"
+],
+"wikidataID": "Q7400581"
+},
+"g": {
+"type": "Point",
+"coordinates": [
+-7.297624883098591,
+42.26559568169014
+],
+"de": "media de los vértices del contorno Polygon"
+},
+"nominatim": {
+"name": "A Pobra de Trives",
+"addresstype": "municipality",
+"address": {
+"municipality": "A Pobra de Trives",
+"county": "Terra de Trives",
+"province": "Ourense",
+"ISO3166-2-lvl6": "ES-OR",
+"state": "Galicia",
+"ISO3166-2-lvl4": "ES-GA",
+"country": "España",
+"country_code": "es"
+}
+}
+}
+]
+}

@@ -62,3 +62,10 @@ Si un parking no es un punto que la fuente marque para ESE barranco (por ejemplo
 - España: filas `h` en `capas.json` con `ex` de 17 elementos (`ex[14]` = `P` probable o `S` consta que tiene ducha; `ex[15]` temporada; `ex[16]` fecha; `ex[6]` = c camping · p polideportivo/piscina cubierta · v piscina de verano · s spa/balneario · f gimnasio · g gasolinera/camioneros · o otro). Las genera `herramientas/duchas_probables.py DIR_OSM` (idempotente: quita las P/S y las vuelve a poner, y alarga `geo/X.json`). DIR_OSM = JSON de Overpass por teselas (`b_*.json`); la consulta está en el docstring del script/registro del chat.
 - Fuera de España: no hay filas; `app.js` (`duEU`) crea la ducha probable de cada camping de `eu/c/` al cargarlo (y burbujas `hK` en `eu/sub.json`).
 - Casilla «Duchas probables» (`#duProb`, marcada de serie) en 🚿 Duchas.
+
+## Esquí alpino (desde v3.70, 2026-12-11 18:50, tarea en la nube esquí alpino)
+
+- Tipo `t = 'u'` en `datos.json`, ids `U-OSM-0001…`. Columnas: `V` = km de pistas de descenso, `A` = cota máxima de las pistas, `C` = pistas por color (verdes/azules/rojas/negras/freeride, con km), remontes y cotas; `url` = elemento de OSM y web de la estación si OSM/OpenSkiMap la da.
+- Fuente: `propuestas/esqui-alpino-fuente.json` (OpenSkiMap, datos de OpenStreetMap, ODbL; municipio de Nominatim). Script idempotente: `python3 herramientas/esqui_alpino.py` (quita las `U-OSM-*` y las vuelve a poner con su lugar en `geo/T.json`).
+- Criterio: España, Andorra y departamentos del Pirineo francés (64, 65, 31, 09, 11, 66); con pistas `piste:type=downhill`; estado «operating» o sin estado; un punto por estación (San Isidro junta sus 3 sectores; «Canaro» fuera por ser sector de GrandValira). Las cotas las calcula OpenSkiMap con un modelo de elevación. Webs quitadas por no ser de la estación: La Molina (enlazaba a Masella) y El Morredero (Nevasport).
+- No duplica el esquí nórdico: las estaciones solo de fondo no entran (sin pistas de descenso); si hay una de nórdico a ≤ 3 km, la ficha la cita.

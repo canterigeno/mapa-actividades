@@ -406,7 +406,7 @@ ol.almfu{padding-left:20px}ol.almfu li.almrecf{background:#fffde7;border-radius:
   // ── v3.58: BOTÓN FIJO ❄️ en el mapa (solo con deportes de nieve en los filtros). Color: peligro máximo de hoy (recomendada por zona)
   // de las microzonas que caen en la pantalla (por su recuadro: aproximado); gris si no hay dato. Al tocarlo, panel de la zona del centro.
   const EXC = {dgt: 'c', sct: 'c', atudem: 'p', snevP: 'p', valdez: 'p', valdesqui: 'p', leitariegos: 'p', baqueira: 'pw', pinilla: 'pw', aramon: 'w', grandvalira: 'w', snevW: 'w', campoo: 'w', navacerrada: 'w'};
-  const NIEVE = () => [...document.querySelectorAll('input.act:checked')].some(e => /^[erach]$/.test(e.value)) || !!document.querySelector('input.t[value="n"]:checked');
+  const NIEVE = () => [...document.querySelectorAll('input.act:checked')].some(e => /^[erach]$/.test(e.value)) || !!document.querySelector('input.t[value="n"]:checked, input.t[value="u"]:checked');   // v3.70: también esquí alpino
   let nbC = null, nbB = null, nbP = null, nbT = 0;
   const mapa = () => { try { return typeof map !== 'undefined' && map && map.getBounds ? map : null; } catch (e) { return null; } };
   function maxVis(bb) {
