@@ -1,0 +1,1385 @@
+{
+ "meta": {
+  "zona": "Francia",
+  "generado": "2026-12-11 (Madrid), tarea en la nube «FICHAS DE FERRATAS — Francia»",
+  "ferratas": 55,
+  "claves": "K (escala K1-K6, solo si la fuente la da así); cotacion (grado en otra escala, sin convertir); ta/td/tr = minutos aproximación/recorrido/regreso; desnivel_m y longitud_m de la parte equipada; orientacion; epoca; restr; precio; web",
+  "licencias": "Camptocamp CC BY-SA 3.0; Data ES Licence Ouverte 2.0; resto: solo datos y enlace",
+  "completadas_por_campo": {
+   "td": 28,
+   "tr": 21,
+   "epoca": 29,
+   "restr": 37,
+   "precio": 31,
+   "web": 40,
+   "orientacion": 26,
+   "desnivel_m": 26,
+   "longitud_m": 43,
+   "ta": 20,
+   "cotacion": 9,
+   "K": 11
+  }
+ },
+ "ferratas": [
+  {
+   "id": "F-C2C-1938627",
+   "nombre": "Amélie-les-Bains — Via ferrata du roc de la Campana",
+   "campos": {
+    "td": 120,
+    "tr": 45,
+    "epoca": "Todo el año salvo alertas meteorológicas",
+    "restr": "Autónoma con material propio; animales no admitidos",
+    "precio": "Gratuita",
+    "web": "https://www.tourisme-pyreneesorientales.com/en/activities/via-ferrata-du-roc-de-la-campana-amelie-les-bains-palalda-en-6887615/",
+    "orientacion": "O NO SO"
+   },
+   "fuentes_por_campo": {
+    "td": "https://www.tourisme-pyreneesorientales.com/en/activities/via-ferrata-du-roc-de-la-campana-amelie-les-bains-palalda-en-6887615/",
+    "tr": "https://www.tourisme-pyreneesorientales.com/en/activities/via-ferrata-du-roc-de-la-campana-amelie-les-bains-palalda-en-6887615/",
+    "epoca": "https://www.tourisme-pyreneesorientales.com/en/activities/via-ferrata-du-roc-de-la-campana-amelie-les-bains-palalda-en-6887615/",
+    "restr": "https://www.tourisme-pyreneesorientales.com/en/activities/via-ferrata-du-roc-de-la-campana-amelie-les-bains-palalda-en-6887615/",
+    "precio": "https://www.tourisme-pyreneesorientales.com/en/activities/via-ferrata-du-roc-de-la-campana-amelie-les-bains-palalda-en-6887615/",
+    "web": "https://www.tourisme-pyreneesorientales.com/en/activities/via-ferrata-du-roc-de-la-campana-amelie-les-bains-palalda-en-6887615/",
+    "orientacion": "https://www.camptocamp.org/routes/1938627"
+   },
+   "fuentes": [
+    "https://www.camptocamp.org/routes/1938627",
+    "https://www.tourisme-pyreneesorientales.com/en/activities/via-ferrata-du-roc-de-la-campana-amelie-les-bains-palalda-en-6887615/"
+   ],
+   "nota": "Ficha OT Pyrénées-Orientales (Amélie-les-Bains-Palalda): K2, ~2 h vía + 45 min de bajada por el sendero 'Randonnée du Drapeau'; inicio ~50 m bajo la Piscine du Mondony; 3 puentes de cuerda. | Camptocamp: la otra ferrata de las gorges du Mondony está cerrada por desprendimiento; la Campana necesita lanzadera (coche en llegada) — 3 h en total"
+  },
+  {
+   "id": "F-C2C-1451556",
+   "nombre": "Falaise du Then — Falaise d'escalade et via ferrata du Then",
+   "campos": {
+    "td": 90,
+    "desnivel_m": 50,
+    "orientacion": "NO",
+    "epoca": "No practicar con nieve, tormenta ni de noche",
+    "restr": "Seguir el sentido de la vía; 1 persona entre 3 anclajes",
+    "precio": "Gratuita",
+    "web": "https://www.valleesdegavarnie.com/en/loisirs/falaise-descalade-et-via-ferrata-du-then/"
+   },
+   "fuentes_por_campo": {
+    "td": "https://www.viaferrata-fr.net/pdf/65 - Hautes-Pyrenees/Arrens-Marsous/pann-du-THEN---VIA-FERRATA-2022-v10-BaT-2.pdf",
+    "desnivel_m": "https://www.viaferrata-fr.net/pdf/65 - Hautes-Pyrenees/Arrens-Marsous/pann-du-THEN---VIA-FERRATA-2022-v10-BaT-2.pdf",
+    "orientacion": "https://www.viaferrata-fr.net/pdf/65 - Hautes-Pyrenees/Arrens-Marsous/pann-du-THEN---VIA-FERRATA-2022-v10-BaT-2.pdf",
+    "epoca": "https://www.viaferrata-fr.net/pdf/65 - Hautes-Pyrenees/Arrens-Marsous/pann-du-THEN---VIA-FERRATA-2022-v10-BaT-2.pdf",
+    "restr": "https://www.viaferrata-fr.net/pdf/65 - Hautes-Pyrenees/Arrens-Marsous/pann-du-THEN---VIA-FERRATA-2022-v10-BaT-2.pdf",
+    "precio": "https://www.valleesdegavarnie.com/en/loisirs/falaise-descalade-et-via-ferrata-du-then/",
+    "web": "https://www.viaferrata-fr.net/pdf/65 - Hautes-Pyrenees/Arrens-Marsous/pann-du-THEN---VIA-FERRATA-2022-v10-BaT-2.pdf"
+   },
+   "fuentes": [
+    "https://www.valleesdegavarnie.com/en/loisirs/falaise-descalade-et-via-ferrata-du-then/",
+    "https://www.viaferrata-fr.net/pdf/65 - Hautes-Pyrenees/Arrens-Marsous/pann-du-THEN---VIA-FERRATA-2022-v10-BaT-2.pdf"
+   ],
+   "nota": "Municipio: Arrens-Marsous (parking Pont Gros). Panel oficial 2022: vía PD 30 min-1h15, vía AD 1h-1h30 (td=máximo AD), 50 m cada una; leyenda 'Nord-Ouest' sin asignar a vía concreta. Camptocamp da K3. | K actual K3; otra fuente da «PD y AD (dos vías)» (https://www.viaferrata-fr.net/pdf/65 - Hautes-Pyrenees/Arrens-Marsous/pann-du-THEN---VIA-FERRATA-2022-v10-BaT-2.pdf)"
+  },
+  {
+   "id": "F-C2C-1431911",
+   "nombre": "Saint Paul de Fenouillet — Via ferrata La Panoramique",
+   "campos": {
+    "td": 130,
+    "tr": 45,
+    "desnivel_m": 300,
+    "longitud_m": 900,
+    "orientacion": "O",
+    "epoca": "Todo el año",
+    "restr": "Sentido único; prohibida de noche y con viento >70 km/h; animales no admitidos",
+    "precio": "Gratuita",
+    "web": "https://www.tourisme-pyreneesorientales.com/activites/via-ferrata-saint-paul-de-fenouillet-fr-5744213/"
+   },
+   "fuentes_por_campo": {
+    "td": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-du-fenouilledes-la-panoramique",
+    "tr": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-du-fenouilledes-la-panoramique",
+    "desnivel_m": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-du-fenouilledes-la-panoramique",
+    "longitud_m": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-du-fenouilledes-la-panoramique",
+    "orientacion": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-du-fenouilledes-la-panoramique",
+    "epoca": "https://www.tourisme-pyreneesorientales.com/activites/via-ferrata-saint-paul-de-fenouillet-fr-5744213/",
+    "restr": "https://www.tourisme-pyreneesorientales.com/activites/via-ferrata-saint-paul-de-fenouillet-fr-5744213/",
+    "precio": "https://www.tourisme-pyreneesorientales.com/activites/via-ferrata-saint-paul-de-fenouillet-fr-5744213/",
+    "web": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-du-fenouilledes-la-panoramique"
+   },
+   "fuentes": [
+    "https://www.tourisme-pyreneesorientales.com/activites/via-ferrata-saint-paul-de-fenouillet-fr-5744213/",
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-du-fenouilledes-la-panoramique"
+   ],
+   "nota": "via-ferrata.de: KS 3+ (C), ~1h45 hasta la cruz + ~25 min más de cable (td≈130), >900 m de cable, ~300 m de desnivel, regreso ~45 min, cresta orientada al O. OT PO: dos vías (Panoramique y Pichona) en Saint-Paul-de-Fenouillet, gratuita (la única gratuita del departamento), todo el año. Camptocamp da K3. | K actual K3; otra fuente da «K3+ (C)» (https://www.via-ferrata.de/klettersteige/topo/via-ferrata-du-fenouilledes-la-panoramique) | Camptocamp da tr=50 min"
+  },
+  {
+   "id": "F-C2C-1370001",
+   "nombre": "Mont Valier — via ferrata des Estagnous",
+   "campos": {
+    "ta": 240,
+    "td": 30,
+    "restr": "Cerrada y parcialmente desequipada (Camptocamp; reseña 2022 con cartel «via ferrata fermée, chemin interdit»)",
+    "orientacion": "O",
+    "longitud_m": 3400
+   },
+   "fuentes_por_campo": {
+    "ta": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-des-estagnous-ex",
+    "td": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-des-estagnous-ex",
+    "restr": "https://www.camptocamp.org/routes/1370001 ; https://www.via-ferrata.de/klettersteige/topo/via-ferrata-des-estagnous-ex",
+    "orientacion": "https://www.camptocamp.org/routes/1370001",
+    "longitud_m": "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E001I090620001"
+   },
+   "fuentes": [
+    "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E001I090620001",
+    "https://www.camptocamp.org/routes/1370001",
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-des-estagnous-ex"
+   ],
+   "nota": "via-ferrata.de la lista como '(ex.)': en 2022 cartel de cierre en la entrada. Aproximación desde Riberot ~2h30 a Caussis + ~1h30 al refugio + 15 min; vía ~30 min descendiendo ~120 m. No hay confirmación oficial del cierre (OT Ariège no la menciona). | K actual K1; otra fuente da «K2 (AD)» (https://www.via-ferrata.de/klettersteige/topo/via-ferrata-des-estagnous-ex)"
+  },
+  {
+   "id": "F-C2C-1147115",
+   "nombre": "Gourette — via ferrata de Siala",
+   "campos": {
+    "ta": 10,
+    "td": 180,
+    "tr": 15,
+    "desnivel_m": 150,
+    "orientacion": "ONO",
+    "web": "https://www.gourette.com/wp-content/uploads/2020/10/Via_ferrata.pdf",
+    "longitud_m": 250
+   },
+   "fuentes_por_campo": {
+    "ta": "https://www.gourette.com/wp-content/uploads/2020/10/Via_ferrata.pdf",
+    "td": "https://www.gourette.com/wp-content/uploads/2020/10/Via_ferrata.pdf",
+    "tr": "https://www.gourette.com/wp-content/uploads/2020/10/Via_ferrata.pdf",
+    "desnivel_m": "https://www.gourette.com/wp-content/uploads/2020/10/Via_ferrata.pdf",
+    "orientacion": "https://www.gourette.com/wp-content/uploads/2020/10/Via_ferrata.pdf",
+    "web": "https://www.gourette.com/wp-content/uploads/2020/10/Via_ferrata.pdf",
+    "longitud_m": "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E001I642040010"
+   },
+   "fuentes": [
+    "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E001I642040010",
+    "https://www.gourette.com/wp-content/uploads/2020/10/Via_ferrata.pdf"
+   ],
+   "nota": "Topo oficial de la estación de Gourette: de fácil a difícil con un tramo muy difícil; recorrido 1-3 h según nivel (td=máximo); aproximación 5-10 min por la pasarela o 20 min por la variante de la garganta; regreso ~15 min; desnivel 150 m (250 m desarrollados); pared ONO."
+  },
+  {
+   "id": "F-C2C-1025976",
+   "nombre": "via ferrata del puente",
+   "campos": {
+    "ta": 10,
+    "td": 90,
+    "tr": 1,
+    "desnivel_m": 75,
+    "orientacion": "E",
+    "epoca": "Mayo-octubre",
+    "restr": "La tirolina está cerrada con candado: solo con guía titulado (de pago)",
+    "precio": "Ferrata gratuita; tirolina de pago",
+    "longitud_m": 150
+   },
+   "fuentes_por_campo": {
+    "ta": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-du-pont-napoleon",
+    "td": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-du-pont-napoleon",
+    "tr": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-du-pont-napoleon",
+    "desnivel_m": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-du-pont-napoleon",
+    "orientacion": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-du-pont-napoleon",
+    "epoca": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-du-pont-napoleon",
+    "restr": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-du-pont-napoleon",
+    "precio": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-du-pont-napoleon",
+    "longitud_m": "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E001I652950013"
+   },
+   "fuentes": [
+    "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E001I652950013",
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-du-pont-napoleon"
+   ],
+   "nota": "Solo fuente especializada (via-ferrata.de): dificultad C, no apta para principiantes; Camptocamp da K4 (discrepancia). Pared E (sol de mañana, reseña 2013). Sin ficha oficial encontrada. | K actual K4; otra fuente da «C (K3)» (https://www.via-ferrata.de/klettersteige/topo/via-ferrata-du-pont-napoleon) | Camptocamp da ta=5 min"
+  },
+  {
+   "id": "F-C2C-916583",
+   "nombre": "Llo : via ferrata des Escadilles",
+   "campos": {
+    "cotacion": "AD (variante fácil, OT); itinerario 3 'Llisses de Llo'",
+    "ta": 10,
+    "td": 120,
+    "tr": 20,
+    "desnivel_m": 259,
+    "longitud_m": 800,
+    "orientacion": "S",
+    "epoca": "1 jul-31 ago a diario 9-16 h (última salida); fuera de temporada fines de semana y vacaciones escolares con reserva 10-14 h",
+    "restr": "De pago; prohibido el material propio (obligatorio el del sitio); edad mínima 12 años (itin. 3)",
+    "precio": "19-39 € según nivel (OT); viaferrata.org indica 26 €",
+    "web": "http://www.via-ferrata-de-llo.com"
+   },
+   "fuentes_por_campo": {
+    "cotacion": "https://www.tourisme-pyreneesorientales.com/activites/via-ferrata-de-llo-les-escaldilles-llo-fr-5742828/",
+    "ta": "https://viaferrata.org/us/274-33e-via-ferrata-les-escaldilles-llo-pyrenees-orientales-france.html",
+    "td": "https://viaferrata.org/us/274-33e-via-ferrata-les-escaldilles-llo-pyrenees-orientales-france.html",
+    "tr": "https://viaferrata.org/us/274-33e-via-ferrata-les-escaldilles-llo-pyrenees-orientales-france.html",
+    "desnivel_m": "https://www.tourisme-pyreneesorientales.com/activites/via-ferrata-de-llo-les-escaldilles-llo-fr-5742828/",
+    "longitud_m": "https://www.tourisme-pyreneesorientales.com/activites/via-ferrata-de-llo-les-escaldilles-llo-fr-5742828/",
+    "orientacion": "https://viaferrata.org/us/274-33e-via-ferrata-les-escaldilles-llo-pyrenees-orientales-france.html",
+    "epoca": "https://viaferrata.org/us/274-33e-via-ferrata-les-escaldilles-llo-pyrenees-orientales-france.html",
+    "restr": "https://viaferrata.org/us/274-33e-via-ferrata-les-escaldilles-llo-pyrenees-orientales-france.html",
+    "precio": "https://www.tourisme-pyreneesorientales.com/activites/via-ferrata-de-llo-les-escaldilles-llo-fr-5742828/",
+    "web": "https://www.tourisme-pyreneesorientales.com/activites/via-ferrata-de-llo-les-escaldilles-llo-fr-5742828/"
+   },
+   "fuentes": [
+    "https://viaferrata.org/us/274-33e-via-ferrata-les-escaldilles-llo-pyrenees-orientales-france.html",
+    "https://www.tourisme-pyreneesorientales.com/activites/via-ferrata-de-llo-les-escaldilles-llo-fr-5742828/"
+   ],
+   "nota": "Instalación privada de pago 'Les Escaldilles'. OT PO: ~800 m, 259 m, dos itinerarios, abierto todo el año (horarios no garantizados). Horario/tiempos/edades/prohibición de material propio de viaferrata.org (puede estar desactualizado). Precio discrepa: OT 19-39 €, viaferrata.org 26 €."
+  },
+  {
+   "id": "F-C2C-916028",
+   "nombre": "Val-de-Sos : via ferrata du Vicdessos",
+   "campos": {
+    "epoca": "6 abr-5 jul: sáb, dom, festivos y vacaciones 9-11:45; 6 jul-30 ago: diario 9-15; 31 ago-3 nov: sáb, dom, festivos y vacaciones 9-12; resto con reserva",
+    "restr": "Acceso de pago regulado; alquiler de material obligatorio (prohibido el propio); edad mínima 7 años (fáciles) y 14 (vía exigente, 2-3 h); animales no admitidos",
+    "web": "http://www.montcalmaventure.com/",
+    "orientacion": "N S",
+    "longitud_m": 1300
+   },
+   "fuentes_por_campo": {
+    "epoca": "https://www.ariegepyrenees.com/loisir-sportif/via-ferrata-du-vicdessos/",
+    "restr": "https://www.ariegepyrenees.com/loisir-sportif/via-ferrata-du-vicdessos/",
+    "web": "https://www.ariegepyrenees.com/loisir-sportif/via-ferrata-du-vicdessos/",
+    "orientacion": "https://www.camptocamp.org/routes/916028",
+    "longitud_m": "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E001I091350004"
+   },
+   "fuentes": [
+    "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E001I091350004",
+    "https://www.ariegepyrenees.com/loisir-sportif/via-ferrata-du-vicdessos/",
+    "https://www.camptocamp.org/routes/916028"
+   ],
+   "nota": "Gestionada por Montcalm Aventure (Val-de-Sos/Auzat). Ficha Ariège Pyrénées sin precio concreto, dificultad ni desnivel."
+  },
+  {
+   "id": "F-C2C-916016",
+   "nombre": "Gèdre - Gavarnie : via ferrata du chaos de Coumély",
+   "campos": {
+    "td": 240,
+    "desnivel_m": 180,
+    "longitud_m": 400,
+    "restr": "Máx. 2 personas por tramo de cable y 3 en el puente; seguir el sentido de circulación; requiere experiencia",
+    "precio": "Acceso libre y gratuito (salidas guiadas de pago)"
+   },
+   "fuentes_por_campo": {
+    "td": "https://geotrek65admin.openig.org/api/fr/touristiccontents/4/via-ferrata-de-coumely.pdf",
+    "desnivel_m": "https://geotrek65admin.openig.org/api/fr/touristiccontents/4/via-ferrata-de-coumely.pdf",
+    "longitud_m": "https://geotrek65admin.openig.org/api/fr/touristiccontents/4/via-ferrata-de-coumely.pdf",
+    "restr": "https://geotrek65admin.openig.org/api/fr/touristiccontents/4/via-ferrata-de-coumely.pdf",
+    "precio": "https://geotrek65admin.openig.org/api/fr/touristiccontents/4/via-ferrata-de-coumely.pdf"
+   },
+   "fuentes": [
+    "https://geotrek65admin.openig.org/api/fr/touristiccontents/4/via-ferrata-de-coumely.pdf"
+   ],
+   "nota": "Ficha Geotrek Hautes-Pyrénées (oficial): TD a TD+, 400 m, +180 m, 2-4 h según afluencia (td=máximo), a ~3 km antes de Gavarnie. No menciona cierres por nidificación. | K actual K4; otra fuente da «TD/TD+» (https://geotrek65admin.openig.org/api/fr/touristiccontents/4/via-ferrata-de-coumely.pdf)"
+  },
+  {
+   "id": "F-DES-0001",
+   "nombre": "Via Ferrata de Peri",
+   "campos": {
+    "cotacion": "AD/D",
+    "ta": 30,
+    "tr": 90,
+    "restr": "Recomendada para gente con experiencia o con guía; puede cerrarse tras lluvias fuertes",
+    "longitud_m": 7232
+   },
+   "fuentes_por_campo": {
+    "cotacion": "https://generationvoyage.fr/?p=102681",
+    "ta": "https://www.voyageavecnous.fr/via-ferrata-corse",
+    "tr": "https://www.voyageavecnous.fr/via-ferrata-corse",
+    "restr": "https://generationvoyage.fr/?p=102681",
+    "longitud_m": "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E001I2A2090001"
+   },
+   "fuentes": [
+    "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E001I2A2090001",
+    "https://generationvoyage.fr/?p=102681",
+    "https://www.voyageavecnous.fr/via-ferrata-corse"
+   ],
+   "nota": "Ferrata de Peri en el Monte Falcunaccia (dos blogs, sin web oficial). Duración total 'algo más de 3 h' según voyageavecnous, con 4 sectores; no deduzco td. Ninguna fuente da un precio concreto para Peri."
+  },
+  {
+   "id": "F-DES-0002",
+   "nombre": "Asco Vallée Aventure",
+   "campos": {
+    "cotacion": "K1-K4+ (5 variantes; C/D global)",
+    "ta": 10,
+    "td": 170,
+    "desnivel_m": 200,
+    "orientacion": "NE",
+    "epoca": "Todo el año",
+    "restr": "De pago; material propio no admitido (alquiler obligatorio); reservar con antelación; salidas cada hora",
+    "precio": "25 € (4 h) o 30 € (jornada con otras ferratas y tirolinas)",
+    "web": "https://www.interracorsa.com",
+    "longitud_m": 3600
+   },
+   "fuentes_por_campo": {
+    "cotacion": "https://www.bergsteigen.com/touren/klettersteig/via-ferrata-di-a-manicella-parcours-varianten-1-bis-5/",
+    "ta": "https://viaferrata.org/us/269-27e-via-ferrata-dia-manicella-moltifao-corsica-france.html",
+    "td": "https://www.bergsteigen.com/touren/klettersteig/via-ferrata-di-a-manicella-parcours-varianten-1-bis-5/",
+    "desnivel_m": "https://viaferrata.org/us/269-27e-via-ferrata-dia-manicella-moltifao-corsica-france.html",
+    "orientacion": "https://www.bergsteigen.com/touren/klettersteig/via-ferrata-di-a-manicella-parcours-varianten-1-bis-5/",
+    "epoca": "https://viaferrata.org/us/269-27e-via-ferrata-dia-manicella-moltifao-corsica-france.html",
+    "restr": "https://viaferrata.org/us/269-27e-via-ferrata-dia-manicella-moltifao-corsica-france.html",
+    "precio": "https://viaferrata.org/us/269-27e-via-ferrata-dia-manicella-moltifao-corsica-france.html",
+    "web": "https://www.visit-corsica.com/fr/Mon-sejour/Activites-Loisirs/Toutes-les-activites/ASCO-VALLEE-AVENTURE",
+    "longitud_m": "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E002I2B1620001"
+   },
+   "fuentes": [
+    "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E002I2B1620001",
+    "https://viaferrata.org/us/269-27e-via-ferrata-dia-manicella-moltifao-corsica-france.html",
+    "https://www.bergsteigen.com/touren/klettersteig/via-ferrata-di-a-manicella-parcours-varianten-1-bis-5/",
+    "https://www.visit-corsica.com/fr/Mon-sejour/Activites-Loisirs/Toutes-les-activites/ASCO-VALLEE-AVENTURE"
+   ],
+   "nota": "Es la Via ferrata Di A Manicella (Moltifao), operada por In Terra Corsa (mismo teléfono que la ficha Asco Vallée Aventure de visit-corsica). Discrepancias: aproximación 10 min (viaferrata.org) frente a 2 min (bergsteigen); desnivel 200 m frente a 180 m; recorrido 2-3 h frente a 2 h 50; longitud 350 m (viaferrata.org) frente a '650' ambiguo (bergsteigen), por eso no la incluyo. viaferrata.org la califica de 'difícil'. Se vuelve por 7 tirolinas (2-5 min hasta el coche). Precio de viaferrata.org, sin fecha: puede estar desactualizado."
+  },
+  {
+   "id": "F-DES-0003",
+   "nombre": "Via Ferrata Second Parcours",
+   "campos": {
+    "K": "K2",
+    "ta": 10,
+    "td": 60,
+    "tr": 5,
+    "desnivel_m": 80,
+    "longitud_m": 350,
+    "orientacion": "E",
+    "epoca": "Todo el año"
+   },
+   "fuentes_por_campo": {
+    "K": "https://www.camptocamp.org/routes/1361836",
+    "ta": "https://chantier.viaferrata.org/index.php/en-us/via-ferrata/europa/france/33-french/265-22e-via-ferrata-les-vires-des-gorges-agnielles-la-faurie-hautes-alpes-france.html",
+    "td": "https://chantier.viaferrata.org/index.php/en-us/via-ferrata/europa/france/33-french/265-22e-via-ferrata-les-vires-des-gorges-agnielles-la-faurie-hautes-alpes-france.html",
+    "tr": "https://chantier.viaferrata.org/index.php/en-us/via-ferrata/europa/france/33-french/265-22e-via-ferrata-les-vires-des-gorges-agnielles-la-faurie-hautes-alpes-france.html",
+    "desnivel_m": "https://www.altituderando.com/Via-Ferrata-des-Gorges-d-Agnielles-Pays-du-Buech",
+    "longitud_m": "https://www.altituderando.com/Via-Ferrata-des-Gorges-d-Agnielles-Pays-du-Buech",
+    "orientacion": "https://www.altituderando.com/Via-Ferrata-des-Gorges-d-Agnielles-Pays-du-Buech",
+    "epoca": "https://chantier.viaferrata.org/index.php/en-us/via-ferrata/europa/france/33-french/265-22e-via-ferrata-les-vires-des-gorges-agnielles-la-faurie-hautes-alpes-france.html"
+   },
+   "fuentes": [
+    "https://chantier.viaferrata.org/index.php/en-us/via-ferrata/europa/france/33-french/265-22e-via-ferrata-les-vires-des-gorges-agnielles-la-faurie-hautes-alpes-france.html",
+    "https://www.altituderando.com/Via-Ferrata-des-Gorges-d-Agnielles-Pays-du-Buech",
+    "https://www.camptocamp.org/routes/1361836"
+   ],
+   "nota": "Parcours sportif de las gorges d'Agnielles. Altituderando: D+, 80 m, 350 m, 40 min-1h30; viaferrata.org: 'muy difícil', 1 h, retorno 5 min, todo el año. Resbaladizo tras lluvias. | Data ES da td=120 | Data ES da desnivel_m=50 | Camptocamp: la vía deportiva estaba cerrada por desprendimiento en primavera de 2022 (sin confirmar si sigue así)"
+  },
+  {
+   "id": "F-DES-0004",
+   "nombre": "Via Ferrata Premier Pacours",
+   "campos": {
+    "K": "K2",
+    "ta": 10,
+    "td": 60,
+    "tr": 20,
+    "desnivel_m": 50,
+    "longitud_m": 500,
+    "orientacion": "E",
+    "epoca": "Todo el año"
+   },
+   "fuentes_por_campo": {
+    "K": "https://www.camptocamp.org/routes/1361836",
+    "ta": "https://chantier.viaferrata.org/index.php/en-us/via-ferrata/europa/france/33-french/265-22e-via-ferrata-les-vires-des-gorges-agnielles-la-faurie-hautes-alpes-france.html",
+    "td": "https://www.altituderando.com/Via-Ferrata-des-Gorges-d-Agnielles-Pays-du-Buech",
+    "tr": "https://chantier.viaferrata.org/index.php/en-us/via-ferrata/europa/france/33-french/265-22e-via-ferrata-les-vires-des-gorges-agnielles-la-faurie-hautes-alpes-france.html",
+    "desnivel_m": "https://www.altituderando.com/Via-Ferrata-des-Gorges-d-Agnielles-Pays-du-Buech",
+    "longitud_m": "https://www.altituderando.com/Via-Ferrata-des-Gorges-d-Agnielles-Pays-du-Buech",
+    "orientacion": "https://www.altituderando.com/Via-Ferrata-des-Gorges-d-Agnielles-Pays-du-Buech",
+    "epoca": "https://chantier.viaferrata.org/index.php/en-us/via-ferrata/europa/france/33-french/265-22e-via-ferrata-les-vires-des-gorges-agnielles-la-faurie-hautes-alpes-france.html"
+   },
+   "fuentes": [
+    "https://chantier.viaferrata.org/index.php/en-us/via-ferrata/europa/france/33-french/265-22e-via-ferrata-les-vires-des-gorges-agnielles-la-faurie-hautes-alpes-france.html",
+    "https://www.altituderando.com/Via-Ferrata-des-Gorges-d-Agnielles-Pays-du-Buech",
+    "https://www.camptocamp.org/routes/1361836"
+   ],
+   "nota": "Parcours facile/initiation de Agnielles. Altituderando: AD, 50 m, 500 m, 1-2 h, aprox. ~5 min; viaferrata.org: 'iniciación', retorno 20 min. Discrepancias en tiempos. | Data ES da td=120"
+  },
+  {
+   "id": "F-DES-0005",
+   "nombre": "Via Ferrata des Etroits",
+   "campos": {
+    "cotacion": "AD (parcours 1) / D (Vertigo)",
+    "ta": 0,
+    "tr": 15,
+    "desnivel_m": 100,
+    "longitud_m": 550,
+    "epoca": "10/05 a 08/11 (OT); mayo a octubre (estación)",
+    "restr": "Talla mínima 1,40 m; escalera invertida difícil al inicio",
+    "precio": "Gratuita",
+    "web": "https://www.ledevoluy.com/summer/i-am-on-site/move/the-via-ferrata-at-les-etroits/",
+    "td": 180
+   },
+   "fuentes_por_campo": {
+    "cotacion": "https://www.ledevoluy.com/summer/i-am-on-site/move/the-via-ferrata-at-les-etroits/",
+    "ta": "https://provence-alpes-cotedazur.com/que-faire/itineraires-randonnee/via-ferrata-des-etroits-devoluy-fr-4347876/",
+    "tr": "https://www.ledevoluy.com/summer/i-am-on-site/move/the-via-ferrata-at-les-etroits/",
+    "desnivel_m": "https://www.ledevoluy.com/summer/i-am-on-site/move/the-via-ferrata-at-les-etroits/",
+    "longitud_m": "https://www.ledevoluy.com/summer/i-am-on-site/move/the-via-ferrata-at-les-etroits/",
+    "epoca": "https://provence-alpes-cotedazur.com/que-faire/itineraires-randonnee/via-ferrata-des-etroits-devoluy-fr-4347876/",
+    "restr": "https://provence-alpes-cotedazur.com/que-faire/itineraires-randonnee/via-ferrata-des-etroits-devoluy-fr-4347876/",
+    "precio": "https://www.ledevoluy.com/summer/i-am-on-site/move/the-via-ferrata-at-les-etroits/",
+    "web": "https://www.ledevoluy.com/summer/i-am-on-site/move/the-via-ferrata-at-les-etroits/",
+    "td": "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E001I051390004"
+   },
+   "fuentes": [
+    "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E001I051390004",
+    "https://provence-alpes-cotedazur.com/que-faire/itineraires-randonnee/via-ferrata-des-etroits-devoluy-fr-4347876/",
+    "https://www.ledevoluy.com/summer/i-am-on-site/move/the-via-ferrata-at-les-etroits/"
+   ],
+   "nota": "Dos itinerarios: fácil AD 50 m/550 m 1h30-2h; Vertigo D 100 m, 3h-3h30, 1280 m con Traversée des Beaumes. Desnivel 100 y longitud 550 corresponden a itinerarios distintos; sin marcha de aproximación. | Data ES da ta=1 | Data ES da desnivel_m=43"
+  },
+  {
+   "id": "F-DES-0006",
+   "nombre": "Roc' Aventure",
+   "campos": {
+    "epoca": "Todo el año con buen tiempo",
+    "restr": "Parcours aventura privado y supervisado (puentes, tirolinas, ferrata); grupos de 10 a 30 personas; edad mín. 9 años y altura mín. 1,40 m",
+    "web": "https://horizon-vertical09.fr"
+   },
+   "fuentes_por_campo": {
+    "epoca": "https://www.ariegepyrenees.com/loisir-sportif/rocaventure/",
+    "restr": "https://www.ariegepyrenees.com/loisir-sportif/rocaventure/",
+    "web": "https://www.ariegepyrenees.com/loisir-sportif/rocaventure/"
+   },
+   "fuentes": [
+    "https://www.ariegepyrenees.com/loisir-sportif/rocaventure/"
+   ],
+   "nota": "Roc'Aventure (operador Horizon Vertical, Saint-Girons) sobre el cañón del Aubert; la ficha no nombra Balaguères. Sesiones de medio día (~2 h) o día. Precio no publicado."
+  },
+  {
+   "id": "F-DES-0007",
+   "nombre": "Via ferrata de Saint-Martin-Lys",
+   "campos": {
+    "ta": 10,
+    "td": 120,
+    "tr": 10,
+    "epoca": "Todo el año salvo julio y agosto",
+    "restr": "Via corda solo con monitor titulado; edad mín. 6 años (menores con adulto); peso máx. 120 kg",
+    "precio": "304 € (tarifa mostrada; ver fórmulas)",
+    "longitud_m": 1600
+   },
+   "fuentes_por_campo": {
+    "ta": "https://www.adrenactive.com/via-ferrata-saint-martin-lys-8158.htm",
+    "td": "https://www.adrenactive.com/via-ferrata-saint-martin-lys-8158.htm",
+    "tr": "https://www.adrenactive.com/via-ferrata-saint-martin-lys-8158.htm",
+    "epoca": "https://www.adrenactive.com/via-ferrata-saint-martin-lys-8158.htm",
+    "restr": "https://www.adrenactive.com/via-ferrata-saint-martin-lys-8158.htm",
+    "precio": "https://www.adrenactive.com/via-ferrata-saint-martin-lys-8158.htm",
+    "longitud_m": "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E001I113580002"
+   },
+   "fuentes": [
+    "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E001I113580002",
+    "https://www.adrenactive.com/via-ferrata-saint-martin-lys-8158.htm"
+   ],
+   "nota": "Es una via corda guiada (no ferrata libre) por las gargantas de Pierre-Lys y Saint-Georges. Fuente: revendedor de actividades (adrenactive), no oficial; el precio 304 € parece de grupo, sin precisar."
+  },
+  {
+   "id": "F-DES-0008",
+   "nombre": "Via Corda de la Poujade",
+   "campos": {
+    "restr": "Roc et Canyon: actividades encuadradas por monitores; tiene vías privadas reservadas a clientes",
+    "precio": "37-48 €/persona (ferrata con monitor, 2026)",
+    "web": "https://roc-et-canyon.com/via-ferrata-millau/"
+   },
+   "fuentes_por_campo": {
+    "restr": "https://www.tourisme-aveyron.com/en/diffusio/activities/roc-et-canyon-via-ferrata-accompagnement-et-location-de-materiel-millau_TFO022007617796",
+    "precio": "https://www.tourisme-aveyron.com/en/diffusio/activities/roc-et-canyon-via-ferrata-accompagnement-et-location-de-materiel-millau_TFO022007617796",
+    "web": "https://www.tourisme-aveyron.com/en/diffusio/activities/roc-et-canyon-via-ferrata-accompagnement-et-location-de-materiel-millau_TFO022007617796"
+   },
+   "fuentes": [
+    "https://www.tourisme-aveyron.com/en/diffusio/activities/roc-et-canyon-via-ferrata-accompagnement-et-location-de-materiel-millau_TFO022007617796"
+   ],
+   "nota": "La 'via corda de la Poujade' no aparece nombrada en ninguna fuente; datos del operador Roc et Canyon (La Poujade, Millau) en general, que tiene recorridos privados (Vallon des Tyroliennes, Vertical Adventure) solo para clientes."
+  },
+  {
+   "id": "F-DES-0009",
+   "nombre": "Via Ferrata Valpiane",
+   "campos": {
+    "restr": "Prioridad para escuelas y centro de ocio; los grupos deben pedir acceso al servicio de deportes de Tarascon (04 90 91 51 54)",
+    "precio": "Gratuito (acceso libre al sitio)",
+    "longitud_m": 200
+   },
+   "fuentes_por_campo": {
+    "restr": "https://provence-alpes-cotedazur.com/que-faire/detente-et-loisirs/toutes-les-activites-detente-et-loisirs/tarlivay-valpiane-montagnette-tarascon-fr-3978679/",
+    "precio": "https://provence-alpes-cotedazur.com/que-faire/detente-et-loisirs/toutes-les-activites-detente-et-loisirs/tarlivay-valpiane-montagnette-tarascon-fr-3978679/",
+    "longitud_m": "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E002I131080014"
+   },
+   "fuentes": [
+    "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E002I131080014",
+    "https://provence-alpes-cotedazur.com/que-faire/detente-et-loisirs/toutes-les-activites-detente-et-loisirs/tarlivay-valpiane-montagnette-tarascon-fr-3978679/"
+   ],
+   "nota": "La única ficha (turismo regional PACA) describe el sitio de escalada Tarlivay-Valpiane-Montagnette (vías 4a-7a, sectores orientados a O/SO), no la ferrata en sí. Los datos se refieren al sitio; no se ha encontrado ninguna descripción de la vía ferrata."
+  },
+  {
+   "id": "F-DES-0010",
+   "nombre": "Viaferata Marqueysac",
+   "campos": {
+    "td": 45,
+    "longitud_m": 200,
+    "orientacion": "SE",
+    "epoca": "17 abr - 1 nov 2026",
+    "restr": "Edad mínima 8 años y 1,30 m; menores acompañados por 2 adultos; mínimo 2 adultos; material propio no admitido; móvil obligatorio; acceso regulado según afluencia; horario por franjas (aprox. 11-12:30 y 14-17)",
+    "precio": "Incluido en la entrada a los jardines: adulto 12,90 €, 10-17 años 6,50 €, menores de 10 gratis (2026)",
+    "web": "https://www.marqueyssac.com/via-ferrata-des-rapaces/"
+   },
+   "fuentes_por_campo": {
+    "td": "https://www.marqueyssac.com/via-ferrata-le-parcours/?lang=en",
+    "longitud_m": "https://www.marqueyssac.com/wp-content/uploads/2026/04/Flyer-VIA-FERRATA-2026.pdf",
+    "orientacion": "https://www.marqueyssac.com/via-ferrata-le-parcours/?lang=en",
+    "epoca": "https://www.marqueyssac.com/wp-content/uploads/2026/04/Flyer-VIA-FERRATA-2026.pdf",
+    "restr": "https://www.marqueyssac.com/wp-content/uploads/2026/04/Flyer-VIA-FERRATA-2026.pdf",
+    "precio": "https://www.marqueyssac.com/wp-content/uploads/2026/04/Flyer-VIA-FERRATA-2026.pdf",
+    "web": "https://www.dordogne-perigord-tourisme.fr/offres/via-ferrata-des-rapaces-vezac-fr-2940379"
+   },
+   "fuentes": [
+    "https://www.dordogne-perigord-tourisme.fr/offres/via-ferrata-des-rapaces-vezac-fr-2940379",
+    "https://www.marqueyssac.com/via-ferrata-le-parcours/?lang=en",
+    "https://www.marqueyssac.com/wp-content/uploads/2026/04/Flyer-VIA-FERRATA-2026.pdf"
+   ],
+   "nota": "Via Ferrata des Rapaces, en los Jardines de Marqueyssac (Vézac). Recorrido de unos 200 m en un acantilado a unos 100 m sobre el Dordoña; los 45 min incluyen equiparse. Discrepancia: el folleto oficial 2026 cierra el 1 de noviembre y la oficina de turismo de Dordoña el 11 de noviembre de 2026. No hay cotación K publicada."
+  },
+  {
+   "id": "F-DES-0011",
+   "nombre": "Via Ferrata du Val de Consolation 2",
+   "campos": {
+    "longitud_m": 100,
+    "web": "http://www.altais-consolation.com"
+   },
+   "fuentes_por_campo": {
+    "longitud_m": "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E004I251610001",
+    "web": "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E004I251610001"
+   },
+   "fuentes": [
+    "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E004I251610001"
+   ],
+   "nota": "Sin datos web: las fuentes sobre ferratas del Doubs (macommune.info, manawa) no citan ninguna ferrata en Val de Consolation; solo aparecen rutas de senderismo (Cirque de Consolation)."
+  },
+  {
+   "id": "F-DES-0012",
+   "nombre": "Via Ferrata du Val de Consolation",
+   "campos": {
+    "longitud_m": 100,
+    "web": "http://www.altais-consolation.com"
+   },
+   "fuentes_por_campo": {
+    "longitud_m": "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E002I251610001",
+    "web": "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E002I251610001"
+   },
+   "fuentes": [
+    "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E002I251610001"
+   ],
+   "nota": "Sin datos web: las fuentes sobre ferratas del Doubs (macommune.info, manawa) no citan ninguna ferrata en Val de Consolation; solo aparecen rutas de senderismo (Cirque de Consolation)."
+  },
+  {
+   "id": "F-DES-0013",
+   "nombre": "Via Ferrata du Val de Consolation 3",
+   "campos": {
+    "longitud_m": 100,
+    "web": "http://www.altais-consolation.com"
+   },
+   "fuentes_por_campo": {
+    "longitud_m": "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E005I251610001",
+    "web": "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E005I251610001"
+   },
+   "fuentes": [
+    "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E005I251610001"
+   ],
+   "nota": "Sin datos web: las fuentes sobre ferratas del Doubs (macommune.info, manawa) no citan ninguna ferrata en Val de Consolation; solo aparecen rutas de senderismo (Cirque de Consolation)."
+  },
+  {
+   "id": "F-DES-0014",
+   "nombre": "Via Corda de la grotte des Faux-Monnayeurs",
+   "campos": {
+    "longitud_m": 300
+   },
+   "fuentes_por_campo": {
+    "longitud_m": "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E002I254150003"
+   },
+   "fuentes": [
+    "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E002I254150003"
+   ],
+   "nota": "La ficha de Montagnes du Jura sobre la Grotte des Faux Monnayeurs (Mouthier-Haute-Pierre) describe actividades de espeleología guiadas por Noa Guides (noaguides.com), desde 8 años, sin mascotas, pero no menciona la via corda. No se incluyen campos porque no consta que sea la misma actividad."
+  },
+  {
+   "id": "F-DES-0015",
+   "nombre": "via ferrata de la Berche",
+   "campos": {
+    "K": "K3",
+    "tr": 20,
+    "desnivel_m": 300,
+    "longitud_m": 650,
+    "epoca": "Todo el año",
+    "precio": "Gratuita",
+    "orientacion": "SO",
+    "web": "http://www.lus-la-croix-haute.com"
+   },
+   "fuentes_por_campo": {
+    "K": "https://www.camptocamp.org/routes/1296920",
+    "tr": "https://climbing.place/ferrata/detail/devoluy/via-ferrata-de-la-berche-9295",
+    "desnivel_m": "https://climbing.place/ferrata/detail/devoluy/via-ferrata-de-la-berche-9295",
+    "longitud_m": "https://climbing.place/ferrata/detail/devoluy/via-ferrata-de-la-berche-9295",
+    "epoca": "https://climbing.place/ferrata/detail/devoluy/via-ferrata-de-la-berche-9295",
+    "precio": "https://climbing.place/ferrata/detail/devoluy/via-ferrata-de-la-berche-9295",
+    "orientacion": "https://www.camptocamp.org/routes/1296920",
+    "web": "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E001I261680012"
+   },
+   "fuentes": [
+    "https://climbing.place/ferrata/detail/devoluy/via-ferrata-de-la-berche-9295",
+    "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E001I261680012",
+    "https://www.camptocamp.org/routes/1296920"
+   ],
+   "nota": "climbing.place: C, aprox 2 min, 3 h, 300 m, 650 m. Folleto Drôme (PDF, tabla desordenada): AD a D, aprox. 10 min, 1h15-1h45, retorno 20-30 min, SO; coincide 300 m/650 m. Ficha oficial drome-tourism no accesible."
+  },
+  {
+   "id": "F-DES-0016",
+   "nombre": "Site d'escalade et via corda",
+   "campos": {
+    "K": "K3",
+    "ta": 30,
+    "td": 150,
+    "tr": 30,
+    "desnivel_m": 200,
+    "longitud_m": 600,
+    "epoca": "Diario 1/4-30/9; 1/10-31/3 solo miércoles",
+    "restr": "Vía corda: cuerda 40 m, aseguramiento; no en solitario; solo expertos o con guía; nidificación halcón peregrino fin feb-principios jul",
+    "web": "https://www.drome-cestmanature.com/fiches/via-corda-la-vierge-du-vercors/",
+    "orientacion": "O"
+   },
+   "fuentes_por_campo": {
+    "K": "https://www.camptocamp.org/routes/57540",
+    "ta": "https://www.drome-cestmanature.com/fiches/via-corda-la-vierge-du-vercors/",
+    "td": "https://www.drome-cestmanature.com/fiches/via-corda-la-vierge-du-vercors/",
+    "tr": "https://www.drome-cestmanature.com/fiches/via-corda-la-vierge-du-vercors/",
+    "desnivel_m": "https://www.drome-cestmanature.com/fiches/via-corda-la-vierge-du-vercors/",
+    "longitud_m": "https://www.drome-cestmanature.com/fiches/via-corda-la-vierge-du-vercors/",
+    "epoca": "https://www.drome-cestmanature.com/fiches/via-corda-la-vierge-du-vercors/",
+    "restr": "https://www.drome-cestmanature.com/fiches/via-corda-la-vierge-du-vercors/",
+    "web": "https://www.via-ferrata.de/klettersteige/topo/via-corda-de-saint-martin-et-saint-julien-en-vercors",
+    "orientacion": "https://www.camptocamp.org/routes/57540"
+   },
+   "fuentes": [
+    "https://www.camptocamp.org/routes/57540",
+    "https://www.drome-cestmanature.com/fiches/via-corda-la-vierge-du-vercors/",
+    "https://www.via-ferrata.de/klettersteige/topo/via-corda-de-saint-martin-et-saint-julien-en-vercors"
+   ],
+   "nota": "Via corda de la Vierge du Vercors. Recorrido 2-3 h. Retorno 30 min o 1 h por Pas de Saint-Martin (via-ferrata.de da 1h15; aprox 30-40 min)."
+  },
+  {
+   "id": "F-DES-0017",
+   "nombre": "Via ferrata du Rouzet",
+   "campos": {
+    "epoca": "Parque abierto 3 abr-1 nov 2026",
+    "restr": "Dentro del parque de aventura privado Pyrénées Hô; edad mínima 12 años",
+    "web": "https://www.pyrenees-ho.com",
+    "longitud_m": 1500
+   },
+   "fuentes_por_campo": {
+    "epoca": "https://www.pyrenees31.com/en/equipments/pyrenees-ho",
+    "restr": "https://www.pyrenees31.com/en/equipments/pyrenees-ho",
+    "web": "https://www.pyrenees31.com/en/equipments/pyrenees-ho",
+    "longitud_m": "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E002I311440006"
+   },
+   "fuentes": [
+    "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E002I311440006",
+    "https://www.pyrenees31.com/en/equipments/pyrenees-ho"
+   ],
+   "nota": "Ferrata del parque Pyrénées Hô (av. de Rouziet, Cierp-Gaud). Sin precio específico de la ferrata (tarifas del parque 7-28 €)."
+  },
+  {
+   "id": "F-DES-0018",
+   "nombre": "Via Ferrata falaise de Tarassac",
+   "campos": {
+    "web": "http://www.acroroc.com"
+   },
+   "fuentes_por_campo": {
+    "web": "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E001I341600014"
+   },
+   "fuentes": [
+    "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E001I341600014"
+   ],
+   "nota": "Sin datos: no se encontró ninguna página sobre una ferrata en Tarassac (Mons). Solo aparece el prestatario Aventure 34 en Mons-la-Trivalle ofreciendo ferrata, sin detalles."
+  },
+  {
+   "id": "F-DES-0019",
+   "nombre": "Site d'Escalade",
+   "campos": {
+    "longitud_m": 80
+   },
+   "fuentes_por_campo": {
+    "longitud_m": "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E002I360030001"
+   },
+   "fuentes": [
+    "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E002I360030001"
+   ],
+   "nota": "Sin datos web sobre una via corda en Ambrault; las búsquedas solo devuelven senderismo y guías generales de escalada del Indre."
+  },
+  {
+   "id": "F-DES-0020",
+   "nombre": "Via ferrata de Huez",
+   "campos": {
+    "cotacion": "PD / D+",
+    "ta": 45,
+    "desnivel_m": 200,
+    "orientacion": "S",
+    "epoca": "01/06-31/10",
+    "restr": "Desde 12 años (salidas guiadas: talla mín. 1,30 m)",
+    "precio": "Libre gratuita; salida guiada 75 €/pers.",
+    "web": "https://www.alpedhuez.com/en/winter/types-apidae/equipement-types-apidae/via-ferrata-by-pierre-ronde",
+    "longitud_m": 500
+   },
+   "fuentes_por_campo": {
+    "cotacion": "https://www.alpedhuez.com/en/winter/types-apidae/equipement-types-apidae/via-ferrata-by-pierre-ronde",
+    "ta": "https://www.alpedhuez.com/en/winter/types-apidae/equipement-types-apidae/via-ferrata-by-pierre-ronde",
+    "desnivel_m": "https://www.alpedhuez.com/en/winter/types-apidae/equipement-types-apidae/via-ferrata-by-pierre-ronde",
+    "orientacion": "https://www.alpedhuez.com/en/winter/types-apidae/equipement-types-apidae/via-ferrata-by-pierre-ronde",
+    "epoca": "https://www.alpedhuez.com/en/winter/types-apidae/equipement-types-apidae/via-ferrata-by-pierre-ronde",
+    "restr": "https://www.alpedhuez.com/en/winter/types-apidae/equipement-types-apidae/via-ferrata-by-pierre-ronde",
+    "precio": "https://accommodation.alpedhuez.com/blog/via-ferrata-alpe-dhuez/",
+    "web": "https://www.alpedhuez.com/en/winter/types-apidae/equipement-types-apidae/via-ferrata-by-pierre-ronde",
+    "longitud_m": "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E001I381910006"
+   },
+   "fuentes": [
+    "https://accommodation.alpedhuez.com/blog/via-ferrata-alpe-dhuez/",
+    "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E001I381910006",
+    "https://www.alpedhuez.com/en/winter/types-apidae/equipement-types-apidae/via-ferrata-by-pierre-ronde"
+   ],
+   "nota": "Via ferrata de la Pierre Ronde (gorges de Sarenne). Aproximación 45 min a pie desde Huez (30 min desde parking según otra web); itinerario descubrimiento 2 h, deportivo 2h30; parking a 5 min de la salida."
+  },
+  {
+   "id": "F-DES-0021",
+   "nombre": "Via ferrata de La Morte",
+   "campos": {
+    "K": "K2",
+    "td": 75,
+    "tr": 38,
+    "orientacion": "SO",
+    "epoca": "Abril-octubre; 2026: 01/05-15/11",
+    "precio": "Gratuita",
+    "web": "https://alpes-isere.com/en/sit/waterfall-via-ferrata-93507",
+    "ta": 2,
+    "desnivel_m": 200,
+    "longitud_m": 500
+   },
+   "fuentes_por_campo": {
+    "K": "https://www.camptocamp.org/routes/1375258",
+    "td": "https://alpes-isere.com/en/sit/waterfall-via-ferrata-93507",
+    "tr": "https://alpes-isere.com/en/sit/waterfall-via-ferrata-93507",
+    "orientacion": "https://alpes-isere.com/en/sit/waterfall-via-ferrata-93507",
+    "epoca": "https://alpes-isere.com/en/sit/waterfall-via-ferrata-93507",
+    "precio": "https://alpes-isere.com/en/sit/waterfall-via-ferrata-93507",
+    "web": "https://alpes-isere.com/en/sit/waterfall-via-ferrata-93507",
+    "ta": "https://www.camptocamp.org/routes/1375258",
+    "desnivel_m": "https://www.camptocamp.org/routes/1375258",
+    "longitud_m": "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E001I382640003"
+   },
+   "fuentes": [
+    "https://alpes-isere.com/en/sit/waterfall-via-ferrata-93507",
+    "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E001I382640003",
+    "https://www.camptocamp.org/routes/1375258"
+   ],
+   "nota": "Via ferrata de la Cascade (Alpe du Grand Serre, La Morte). Recorrido 1h-1h30, retorno 30-45 min (valores medios). 2 escapatorias, para niños y principiantes. | Camptocamp da td=120 min | Camptocamp da tr=45 min"
+  },
+  {
+   "id": "F-DES-0022",
+   "nombre": "via ferrata - gorges du Vénéon",
+   "campos": {
+    "K": "K3",
+    "td": 150,
+    "desnivel_m": 180,
+    "orientacion": "SO",
+    "epoca": "30/04-30/10",
+    "restr": "Edad mínima 8 años; sin escapatorias",
+    "precio": "Gratuita",
+    "web": "https://uk.bourgdoisans.com/equipement/via-ferrata-of-saint-christophe-en-oisans-section-1/"
+   },
+   "fuentes_por_campo": {
+    "K": "https://www.camptocamp.org/routes/1132404",
+    "td": "https://uk.bourgdoisans.com/equipement/via-ferrata-of-saint-christophe-en-oisans-section-1/",
+    "desnivel_m": "https://uk.bourgdoisans.com/equipement/via-ferrata-of-saint-christophe-en-oisans-section-1/",
+    "orientacion": "https://uk.bourgdoisans.com/equipement/via-ferrata-of-saint-christophe-en-oisans-section-1/",
+    "epoca": "https://uk.bourgdoisans.com/equipement/via-ferrata-of-saint-christophe-en-oisans-section-1/",
+    "restr": "https://uk.bourgdoisans.com/equipement/via-ferrata-of-saint-christophe-en-oisans-section-1/",
+    "precio": "https://uk.bourgdoisans.com/equipement/via-ferrata-of-saint-christophe-en-oisans-section-1/",
+    "web": "https://uk.bourgdoisans.com/equipement/via-ferrata-of-saint-christophe-en-oisans-section-1/"
+   },
+   "fuentes": [
+    "https://uk.bourgdoisans.com/equipement/via-ferrata-of-saint-christophe-en-oisans-section-1/",
+    "https://www.camptocamp.org/routes/1132404"
+   ],
+   "nota": "Datos de la sección 1 (deportiva). La sección 2 (PD, 160 m, 1h30, niños desde 6 años) figura 'cerrada temporalmente' en la ficha AURA. | Data ES da td=210"
+  },
+  {
+   "id": "F-DES-0023",
+   "nombre": "Via ferrata de Mende",
+   "campos": {
+    "td": 240,
+    "desnivel_m": 50,
+    "longitud_m": 185,
+    "orientacion": "O y S",
+    "epoca": "Todo el año",
+    "restr": "Menores de 6 años no admitidos; <12 años encordados y acompañados; <40 kg encordado entre dos adultos",
+    "web": "https://www.mende-coeur-lozere.fr/en/offers/via-ferrata-de-mende-mende-en-266515/"
+   },
+   "fuentes_por_campo": {
+    "td": "https://www.mende-coeur-lozere.fr/en/offers/via-ferrata-de-mende-mende-en-266515/",
+    "desnivel_m": "https://www.mende-coeur-lozere.fr/en/offers/via-ferrata-de-mende-mende-en-266515/",
+    "longitud_m": "https://www.mende-coeur-lozere.fr/en/offers/via-ferrata-de-mende-mende-en-266515/",
+    "orientacion": "https://lozere.fr/sites/default/files/upload/00-actualites/documents/plaquette_via_ferrata_light.pdf",
+    "epoca": "https://www.mende-coeur-lozere.fr/en/offers/via-ferrata-de-mende-mende-en-266515/",
+    "restr": "https://lozere.fr/sites/default/files/upload/00-actualites/documents/plaquette_via_ferrata_light.pdf",
+    "web": "https://www.mende-coeur-lozere.fr/en/offers/via-ferrata-de-mende-mende-en-266515/"
+   },
+   "fuentes": [
+    "https://lozere.fr/sites/default/files/upload/00-actualites/documents/plaquette_via_ferrata_light.pdf",
+    "https://www.mende-coeur-lozere.fr/en/offers/via-ferrata-de-mende-mende-en-266515/"
+   ],
+   "nota": "Dos itinerarios (fácil horizontal y difícil vertical), sin cotación formal. Duración: OT 2h30-4h (td=máximo); folleto del Departamento 2-3 h (discrepancia). Puentes de mono, nepalí, pasarela y tirolina de 35 m."
+  },
+  {
+   "id": "F-DES-0024",
+   "nombre": "Via ferrata de Rousses",
+   "campos": {
+    "cotacion": "Fácil; 1.º y último tramo AD",
+    "td": 150,
+    "desnivel_m": 30,
+    "longitud_m": 190,
+    "orientacion": "E y O",
+    "epoca": "Todo el año",
+    "restr": "Polea tipo Tandem Speed obligatoria para la tirolina; <6 años no admitidos; <12 encordados y acompañados",
+    "precio": "17 € adulto (según ficha OT)",
+    "web": "https://www.mende-coeur-lozere.fr/en/offers/via-ferrata-de-rousses-rousses-en-266674"
+   },
+   "fuentes_por_campo": {
+    "cotacion": "https://www.mende-coeur-lozere.fr/en/offers/via-ferrata-de-rousses-rousses-en-266674",
+    "td": "https://www.mende-coeur-lozere.fr/en/offers/via-ferrata-de-rousses-rousses-en-266674",
+    "desnivel_m": "https://www.mende-coeur-lozere.fr/en/offers/via-ferrata-de-rousses-rousses-en-266674",
+    "longitud_m": "https://www.mende-coeur-lozere.fr/en/offers/via-ferrata-de-rousses-rousses-en-266674",
+    "orientacion": "https://lozere.fr/sites/default/files/upload/00-actualites/documents/plaquette_via_ferrata_light.pdf",
+    "epoca": "https://www.mende-coeur-lozere.fr/en/offers/via-ferrata-de-rousses-rousses-en-266674",
+    "restr": "https://lozere.fr/sites/default/files/upload/00-actualites/documents/plaquette_via_ferrata_light.pdf",
+    "precio": "https://www.mende-coeur-lozere.fr/en/offers/via-ferrata-de-rousses-rousses-en-266674",
+    "web": "https://www.mende-coeur-lozere.fr/en/offers/via-ferrata-de-rousses-rousses-en-266674"
+   },
+   "fuentes": [
+    "https://lozere.fr/sites/default/files/upload/00-actualites/documents/plaquette_via_ferrata_light.pdf",
+    "https://www.mende-coeur-lozere.fr/en/offers/via-ferrata-de-rousses-rousses-en-266674"
+   ],
+   "nota": "5 tramos en ambas orillas unidos por tirolinas; orientada a familias. Duración OT 2-2h30 (td=máx.), folleto departamental 2-3 h. El precio de 17 € no aclara si es acceso o alquiler. | Data ES da td=180"
+  },
+  {
+   "id": "F-DES-0025",
+   "nombre": "Parcours Antipodes",
+   "campos": {
+    "restr": "Operador privado: ferrata siempre con monitor; edad mín. 8 años según vía; alquiler solo para experimentados",
+    "precio": "Desde 48 €/persona con monitor; alquiler de material desde 20 €",
+    "web": "https://www.antipodes-millau.com"
+   },
+   "fuentes_por_campo": {
+    "restr": "https://www.tourisme-occitanie.com/fr/fiche/activite/antipodes-via-ferrata-millau_TFO12145-SPL-20080909162222959/",
+    "precio": "https://www.tourisme-occitanie.com/fr/fiche/activite/antipodes-via-ferrata-millau_TFO12145-SPL-20080909162222959/",
+    "web": "https://www.tourisme-occitanie.com/fr/fiche/activite/antipodes-via-ferrata-millau_TFO12145-SPL-20080909162222959/"
+   },
+   "fuentes": [
+    "https://www.tourisme-occitanie.com/fr/fiche/activite/antipodes-via-ferrata-millau_TFO12145-SPL-20080909162222959/"
+   ],
+   "nota": "La ficha de Antipodes es de Millau (vías del Boffi y Liaucous); no menciona un 'Parcours Antipodes' en Le Rozier, así que la correspondencia no está confirmada."
+  },
+  {
+   "id": "F-DES-0026",
+   "nombre": "Via ferrata sur le site de l'école d'escalade",
+   "campos": {
+    "restr": "Instalación del Centre d'activités de pleine nature (FFSPT, Sainte-Enimie): actividades encuadradas por monitores diplomados, por día/medio día",
+    "precio": "Desde 29,3 €/día",
+    "web": "http://www.monsejournature.com"
+   },
+   "fuentes_por_campo": {
+    "restr": "https://www.tourisme-occitanie.com/fr/fiche/activite/centre-d-activites-de-pleine-nature-escalade-via-ferrata-sainte-enimie_TFOASCLAR048FS000QN/",
+    "precio": "https://www.tourisme-occitanie.com/fr/fiche/activite/centre-d-activites-de-pleine-nature-escalade-via-ferrata-sainte-enimie_TFOASCLAR048FS000QN/",
+    "web": "https://www.tourisme-occitanie.com/fr/fiche/activite/centre-d-activites-de-pleine-nature-escalade-via-ferrata-sainte-enimie_TFOASCLAR048FS000QN/"
+   },
+   "fuentes": [
+    "https://www.tourisme-occitanie.com/fr/fiche/activite/centre-d-activites-de-pleine-nature-escalade-via-ferrata-sainte-enimie_TFOASCLAR048FS000QN/"
+   ],
+   "nota": "Ferrata del centro Sports pour tous de Sainte-Enimie; la ficha no detalla las vías por nombre."
+  },
+  {
+   "id": "F-DES-0027",
+   "nombre": "Via ferrata (Ouest de l'Egoutal)",
+   "campos": {
+    "restr": "Instalación del Centre d'activités de pleine nature (FFSPT, Sainte-Enimie): actividades encuadradas por monitores diplomados, por día/medio día",
+    "precio": "Desde 29,3 €/día",
+    "web": "http://www.monsejournature.com"
+   },
+   "fuentes_por_campo": {
+    "restr": "https://www.tourisme-occitanie.com/fr/fiche/activite/centre-d-activites-de-pleine-nature-escalade-via-ferrata-sainte-enimie_TFOASCLAR048FS000QN/",
+    "precio": "https://www.tourisme-occitanie.com/fr/fiche/activite/centre-d-activites-de-pleine-nature-escalade-via-ferrata-sainte-enimie_TFOASCLAR048FS000QN/",
+    "web": "https://www.tourisme-occitanie.com/fr/fiche/activite/centre-d-activites-de-pleine-nature-escalade-via-ferrata-sainte-enimie_TFOASCLAR048FS000QN/"
+   },
+   "fuentes": [
+    "https://www.tourisme-occitanie.com/fr/fiche/activite/centre-d-activites-de-pleine-nature-escalade-via-ferrata-sainte-enimie_TFOASCLAR048FS000QN/"
+   ],
+   "nota": "Ferrata del centro Sports pour tous de Sainte-Enimie; la ficha no detalla las vías por nombre."
+  },
+  {
+   "id": "F-DES-0028",
+   "nombre": "Grande Via Ferrata (Ouest de L'Egoutal)",
+   "campos": {
+    "restr": "Instalación del Centre d'activités de pleine nature (FFSPT, Sainte-Enimie): actividades encuadradas por monitores diplomados, por día/medio día",
+    "precio": "Desde 29,3 €/día",
+    "web": "http://www.monsejournature.com",
+    "longitud_m": 500
+   },
+   "fuentes_por_campo": {
+    "restr": "https://www.tourisme-occitanie.com/fr/fiche/activite/centre-d-activites-de-pleine-nature-escalade-via-ferrata-sainte-enimie_TFOASCLAR048FS000QN/",
+    "precio": "https://www.tourisme-occitanie.com/fr/fiche/activite/centre-d-activites-de-pleine-nature-escalade-via-ferrata-sainte-enimie_TFOASCLAR048FS000QN/",
+    "web": "https://www.tourisme-occitanie.com/fr/fiche/activite/centre-d-activites-de-pleine-nature-escalade-via-ferrata-sainte-enimie_TFOASCLAR048FS000QN/",
+    "longitud_m": "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E017I481460015"
+   },
+   "fuentes": [
+    "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E017I481460015",
+    "https://www.tourisme-occitanie.com/fr/fiche/activite/centre-d-activites-de-pleine-nature-escalade-via-ferrata-sainte-enimie_TFOASCLAR048FS000QN/"
+   ],
+   "nota": "Ferrata del centro Sports pour tous de Sainte-Enimie; la ficha no detalla las vías por nombre."
+  },
+  {
+   "id": "F-DES-0029",
+   "nombre": "Site de via-ferrata",
+   "campos": {
+    "td": 120,
+    "restr": "Con monitor; de pago (sin acceso libre); se puede abandonar la vía en cualquier momento",
+    "precio": "20 € (tarifa única)",
+    "web": "http://www.crapa-hutte.com"
+   },
+   "fuentes_por_campo": {
+    "td": "https://geotrek.auvergnerhonealpes-tourisme.com/api/fr/touristiccontents/13328/parcours-tyrolienne-geantes-et-via-ferrata-crapahutte.pdf?portal=4",
+    "restr": "https://geotrek.auvergnerhonealpes-tourisme.com/api/fr/touristiccontents/13328/parcours-tyrolienne-geantes-et-via-ferrata-crapahutte.pdf?portal=4",
+    "precio": "https://geotrek.auvergnerhonealpes-tourisme.com/api/fr/touristiccontents/13328/parcours-tyrolienne-geantes-et-via-ferrata-crapahutte.pdf?portal=4",
+    "web": "https://geotrek.auvergnerhonealpes-tourisme.com/api/fr/touristiccontents/13328/parcours-tyrolienne-geantes-et-via-ferrata-crapahutte.pdf?portal=4"
+   },
+   "fuentes": [
+    "https://geotrek.auvergnerhonealpes-tourisme.com/api/fr/touristiccontents/13328/parcours-tyrolienne-geantes-et-via-ferrata-crapahutte.pdf?portal=4"
+   ],
+   "nota": "Crapahutte (dominio de Moidas, Orbeil): ferrata y via corda de iniciación (una docena de paredes de 5-25 m en 3 bloques) combinada con tirolinas gigantes. Los 2 h, el monitor y los 20 € corresponden a la actividad completa; la ficha no tiene fecha y el precio puede estar desactualizado. cartes-2-france indica 'todo el año' solo para la ficha de las tirolinas, por eso no lo incluyo como época."
+  },
+  {
+   "id": "F-DES-0030",
+   "nombre": "via feratta vertiges de l'adour",
+   "campos": {
+    "epoca": "Todo el año (en invierno 'Ice Tyro')",
+    "restr": "Recorrido privado guiado íntegramente por profesional de montaña; Tyro party desde 9 años, recorrido infantil desde 3",
+    "precio": "Ferrata desde 19 € (2026)",
+    "web": "https://vertigedeladour.com",
+    "longitud_m": 500
+   },
+   "fuentes_por_campo": {
+    "epoca": "https://www.tourisme-occitanie.com/fr/fiche/equipement/vertige-de-l-adour-via-ferrata-campan_TFOLOIMID065FS0001Q/",
+    "restr": "https://www.tourisme-occitanie.com/fr/fiche/equipement/vertige-de-l-adour-via-ferrata-campan_TFOLOIMID065FS0001Q/",
+    "precio": "https://www.tourisme-occitanie.com/fr/fiche/equipement/vertige-de-l-adour-via-ferrata-campan_TFOLOIMID065FS0001Q/",
+    "web": "https://www.tourisme-occitanie.com/fr/fiche/equipement/vertige-de-l-adour-via-ferrata-campan_TFOLOIMID065FS0001Q/",
+    "longitud_m": "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E001I651230003"
+   },
+   "fuentes": [
+    "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E001I651230003",
+    "https://www.tourisme-occitanie.com/fr/fiche/equipement/vertige-de-l-adour-via-ferrata-campan_TFOLOIMID065FS0001Q/"
+   ],
+   "nota": "Parque de aventura privado Vertige de l'Adour (Campan): ferrata/tirolinas guiadas."
+  },
+  {
+   "id": "F-DES-0031",
+   "nombre": "Via Ferata Itineraire 4 / Llisses Dretes",
+   "campos": {
+    "desnivel_m": 259,
+    "longitud_m": 800,
+    "restr": "De pago; material propio prohibido; edad mínima 14 años",
+    "precio": "26 € (viaferrata.org); OT: 19-39 € según nivel",
+    "web": "http://www.via-ferrata-de-llo.com"
+   },
+   "fuentes_por_campo": {
+    "desnivel_m": "https://viaferrata.org/us/274-33e-via-ferrata-les-escaldilles-llo-pyrenees-orientales-france.html",
+    "longitud_m": "https://viaferrata.org/us/274-33e-via-ferrata-les-escaldilles-llo-pyrenees-orientales-france.html",
+    "restr": "https://viaferrata.org/us/274-33e-via-ferrata-les-escaldilles-llo-pyrenees-orientales-france.html",
+    "precio": "https://viaferrata.org/us/274-33e-via-ferrata-les-escaldilles-llo-pyrenees-orientales-france.html",
+    "web": "https://www.tourisme-pyreneesorientales.com/activites/via-ferrata-de-llo-les-escaldilles-llo-fr-5742828/"
+   },
+   "fuentes": [
+    "https://viaferrata.org/us/274-33e-via-ferrata-les-escaldilles-llo-pyrenees-orientales-france.html",
+    "https://www.tourisme-pyreneesorientales.com/activites/via-ferrata-de-llo-les-escaldilles-llo-fr-5742828/"
+   ],
+   "nota": "Itinerario 4 'Llisses Dretes' de Llo: viaferrata.org lo califica de muy difícil (fuerza 3, vértigo 3). Tiempos del sitio (10/120/20 min) dados de forma conjunta, ver F-C2C-916583."
+  },
+  {
+   "id": "F-DES-0032",
+   "nombre": "Tyroliennes",
+   "campos": {
+    "precio": "Grande Tyrolienne 33 €; pack medio día tirolina+ferrata 44-61 € (OT). viaferrata.org: recorrido de tirolinas 'Quéralbs' 17 €",
+    "web": "http://www.via-ferrata-de-llo.com",
+    "longitud_m": 50
+   },
+   "fuentes_por_campo": {
+    "precio": "https://www.tourisme-pyreneesorientales.com/activites/via-ferrata-de-llo-les-escaldilles-llo-fr-5742828/",
+    "web": "https://www.tourisme-pyreneesorientales.com/activites/via-ferrata-de-llo-les-escaldilles-llo-fr-5742828/",
+    "longitud_m": "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E004I661000002"
+   },
+   "fuentes": [
+    "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E004I661000002",
+    "https://www.tourisme-pyreneesorientales.com/activites/via-ferrata-de-llo-les-escaldilles-llo-fr-5742828/"
+   ],
+   "nota": "Tirolinas de pago en Les Escaldilles (Llo). viaferrata.org: dos tirolinas de 170 m a 85 m sobre las gargantas del Sègre. No es una ferrata."
+  },
+  {
+   "id": "F-DES-0033",
+   "nombre": "Via Ferrata Itineraire 1 / Llisses Del Mouli",
+   "campos": {
+    "desnivel_m": 59,
+    "longitud_m": 300,
+    "restr": "De pago; material propio prohibido; edad mínima 5 años",
+    "precio": "15 € (viaferrata.org); OT: 19-39 € según nivel",
+    "web": "http://www.via-ferrata-de-llo.com"
+   },
+   "fuentes_por_campo": {
+    "desnivel_m": "https://viaferrata.org/us/274-33e-via-ferrata-les-escaldilles-llo-pyrenees-orientales-france.html",
+    "longitud_m": "https://viaferrata.org/us/274-33e-via-ferrata-les-escaldilles-llo-pyrenees-orientales-france.html",
+    "restr": "https://viaferrata.org/us/274-33e-via-ferrata-les-escaldilles-llo-pyrenees-orientales-france.html",
+    "precio": "https://viaferrata.org/us/274-33e-via-ferrata-les-escaldilles-llo-pyrenees-orientales-france.html",
+    "web": "https://www.tourisme-pyreneesorientales.com/activites/via-ferrata-de-llo-les-escaldilles-llo-fr-5742828/"
+   },
+   "fuentes": [
+    "https://viaferrata.org/us/274-33e-via-ferrata-les-escaldilles-llo-pyrenees-orientales-france.html",
+    "https://www.tourisme-pyreneesorientales.com/activites/via-ferrata-de-llo-les-escaldilles-llo-fr-5742828/"
+   ],
+   "nota": "Itinerario 1 'Llisses del Moli' (fácil) de Llo según viaferrata.org. Precios de viaferrata.org probablemente antiguos; discrepan con la OT."
+  },
+  {
+   "id": "F-DES-0034",
+   "nombre": "Parc Nature Montozarbres",
+   "campos": {
+    "longitud_m": 280
+   },
+   "fuentes_por_campo": {
+    "longitud_m": "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E002I661500004"
+   },
+   "fuentes": [
+    "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E002I661500004"
+   ],
+   "nota": "Sin datos fiables: solo aparece el camping 'Mont Ôz'Arbres' en Prats-de-Mollo; ninguna página describe su ferrata. Probablemente instalación privada de camping/parque (no verificado)."
+  },
+  {
+   "id": "F-DES-0035",
+   "nombre": "Via ferrata \"Andagne\"",
+   "campos": {
+    "K": "K3",
+    "ta": 10,
+    "td": 120,
+    "tr": 60,
+    "desnivel_m": 500,
+    "longitud_m": 1000,
+    "orientacion": "O",
+    "web": "http://bessans.haute-maurienne-vanoise.com/"
+   },
+   "fuentes_por_campo": {
+    "K": "https://www.camptocamp.org/routes/893295",
+    "ta": "https://www.bergsteigen.com/touren/klettersteig/via-ferrata-dandagne/",
+    "td": "https://www.bergsteigen.com/touren/klettersteig/via-ferrata-dandagne/",
+    "tr": "https://www.bergsteigen.com/touren/klettersteig/via-ferrata-dandagne/",
+    "desnivel_m": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-dandagne",
+    "longitud_m": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-dandagne",
+    "orientacion": "https://www.bergsteigen.com/touren/klettersteig/via-ferrata-dandagne/",
+    "web": "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E001I730400005"
+   },
+   "fuentes": [
+    "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E001I730400005",
+    "https://www.bergsteigen.com/touren/klettersteig/via-ferrata-dandagne/",
+    "https://www.camptocamp.org/routes/893295",
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-dandagne"
+   ],
+   "nota": "via-ferrata.de: C/D, 500 m, 1000 m, 3 h total; bergsteigen.com: D, 10 min + 2 h + 1 h, oeste, tramo escuela B abajo. Ojo nieve residual en el descenso. Sin fuente oficial encontrada. | Data ES da td=60"
+  },
+  {
+   "id": "F-DES-0036",
+   "nombre": "Via Ferrata \"La passerelle\"",
+   "campos": {
+    "cotacion": "B/C (un paso C/D)",
+    "ta": 15,
+    "td": 45,
+    "tr": 10,
+    "desnivel_m": 90,
+    "longitud_m": 450,
+    "orientacion": "S",
+    "epoca": "Todo el año",
+    "web": "http://www.saintjeandemaurienne.com/"
+   },
+   "fuentes_por_campo": {
+    "cotacion": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-de-ladret-ferrata-la-passerelle-ferrata-le-bastion",
+    "ta": "https://www.viaferrata.org/us/254-10e-via-ferrata-de-la-cascade-et-le-bastion-pontamafrey-savoie-france.html",
+    "td": "https://www.bergsteigen.com/touren/klettersteig/via-ferrata-de-ladret-la-passerelle/",
+    "tr": "https://www.bergsteigen.com/touren/klettersteig/via-ferrata-de-ladret-la-passerelle/",
+    "desnivel_m": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-de-ladret-ferrata-la-passerelle-ferrata-le-bastion",
+    "longitud_m": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-de-ladret-ferrata-la-passerelle-ferrata-le-bastion",
+    "orientacion": "https://www.bergsteigen.com/touren/klettersteig/via-ferrata-de-ladret-la-passerelle/",
+    "epoca": "https://www.viaferrata.org/us/254-10e-via-ferrata-de-la-cascade-et-le-bastion-pontamafrey-savoie-france.html",
+    "web": "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E001I731770003"
+   },
+   "fuentes": [
+    "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E001I731770003",
+    "https://www.bergsteigen.com/touren/klettersteig/via-ferrata-de-ladret-la-passerelle/",
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-de-ladret-ferrata-la-passerelle-ferrata-le-bastion",
+    "https://www.viaferrata.org/us/254-10e-via-ferrata-de-la-cascade-et-le-bastion-pontamafrey-savoie-france.html"
+   ],
+   "nota": "Via ferrata de l'Adret (Pontamafrey, rocher de la Balme), tramo Passerelle/Cascade. Desnivel: 90 m (via-ferrata.de) vs 50 m (bergsteigen); viaferrata.org da 1 h y 'difícil'. Tablas de pasarela dañadas (bergsteigen). | Data ES da td=90 | Data ES da desnivel_m=135"
+  },
+  {
+   "id": "F-DES-0037",
+   "nombre": "Via Ferrata \"Le Bastion\"",
+   "campos": {
+    "cotacion": "D/E",
+    "ta": 15,
+    "td": 120,
+    "tr": 45,
+    "desnivel_m": 200,
+    "longitud_m": 225,
+    "orientacion": "S",
+    "restr": "Posiblemente cerrada por la autoridad (bergsteigen.com); no confirmado por fuente oficial",
+    "web": "http://www.savoie-maurienne.com/via-ferrata/francais/pontamafrey-montvernier.htm"
+   },
+   "fuentes_por_campo": {
+    "cotacion": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-de-ladret-ferrata-la-passerelle-ferrata-le-bastion",
+    "ta": "https://www.bergsteigen.com/touren/klettersteig/via-ferrata-de-ladret-la-bastion/",
+    "td": "https://www.bergsteigen.com/touren/klettersteig/via-ferrata-de-ladret-la-bastion/",
+    "tr": "https://www.bergsteigen.com/touren/klettersteig/via-ferrata-de-ladret-la-bastion/",
+    "desnivel_m": "https://www.bergsteigen.com/touren/klettersteig/via-ferrata-de-ladret-la-bastion/",
+    "longitud_m": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-de-ladret-ferrata-la-passerelle-ferrata-le-bastion",
+    "orientacion": "https://www.bergsteigen.com/touren/klettersteig/via-ferrata-de-ladret-la-bastion/",
+    "restr": "https://www.bergsteigen.com/touren/klettersteig/via-ferrata-de-ladret-la-bastion/",
+    "web": "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E001I731770004"
+   },
+   "fuentes": [
+    "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E001I731770004",
+    "https://www.bergsteigen.com/touren/klettersteig/via-ferrata-de-ladret-la-bastion/",
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-de-ladret-ferrata-la-passerelle-ferrata-le-bastion"
+   ],
+   "nota": "Tramo Bastion de la VF de l'Adret (Pontamafrey). Desnivel 200 m (bergsteigen, viaferrata.org) vs 215 m (via-ferrata.de); viaferrata.org: 1 h, 'muy difícil', abierta todo el año. Cierre a verificar."
+  },
+  {
+   "id": "F-DES-0038",
+   "nombre": "Via Ferrata Croix de Verdon",
+   "campos": {
+    "K": "K3",
+    "ta": 20,
+    "td": 180,
+    "tr": 53,
+    "desnivel_m": 225,
+    "longitud_m": 800,
+    "epoca": "01/07-31/08 (OT); viaferrata.org: mediados jun-mediados oct sin nieve",
+    "restr": "Acceso por telecabina Verdons + teleférico Saulire; último descenso 16h30; sin escapatorias; perros no",
+    "precio": "Gratuita (remontes aparte)",
+    "web": "https://courchevel.com/en/a/via-ferrata-de-la-croix-des-verdons-7648654/",
+    "orientacion": "E"
+   },
+   "fuentes_por_campo": {
+    "K": "https://www.camptocamp.org/routes/136495",
+    "ta": "https://chantier.viaferrata.org/index.php/en-us/component/tags/tag/croix-des-verdons.html",
+    "td": "https://courchevel.com/en/a/via-ferrata-de-la-croix-des-verdons-7648654/",
+    "tr": "https://chantier.viaferrata.org/index.php/en-us/component/tags/tag/croix-des-verdons.html",
+    "desnivel_m": "https://courchevel.com/en/a/via-ferrata-de-la-croix-des-verdons-7648654/",
+    "longitud_m": "https://chantier.viaferrata.org/index.php/en-us/component/tags/tag/croix-des-verdons.html",
+    "epoca": "https://courchevel.com/en/a/via-ferrata-de-la-croix-des-verdons-7648654/",
+    "restr": "https://chantier.viaferrata.org/index.php/en-us/component/tags/tag/croix-des-verdons.html",
+    "precio": "https://courchevel.com/en/a/via-ferrata-de-la-croix-des-verdons-7648654/",
+    "web": "https://chantier.viaferrata.org/index.php/en-us/component/tags/tag/croix-des-verdons.html",
+    "orientacion": "https://www.camptocamp.org/routes/136495"
+   },
+   "fuentes": [
+    "https://chantier.viaferrata.org/index.php/en-us/component/tags/tag/croix-des-verdons.html",
+    "https://courchevel.com/en/a/via-ferrata-de-la-croix-des-verdons-7648654/",
+    "https://www.camptocamp.org/routes/136495"
+   ],
+   "nota": "Croix des Verdons. OT: 3 h, 225 m, 1 km de cable. viaferrata.org: 2h30-3h, retorno 45 min-1 h, 'desnivel' 889 m (1850-2739, probablemente total), longitud 800 m. | Camptocamp da ta=10 min | Data ES da desnivel_m=889"
+  },
+  {
+   "id": "F-DES-0039",
+   "nombre": "Via Ferrata \"Sous La Roche\"",
+   "campos": {
+    "td": 120,
+    "orientacion": "SO",
+    "longitud_m": 350
+   },
+   "fuentes_por_campo": {
+    "td": "https://www.camptocamp.org/routes/322127",
+    "orientacion": "https://www.camptocamp.org/routes/322127",
+    "longitud_m": "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E001I732580005"
+   },
+   "fuentes": [
+    "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E001I732580005",
+    "https://www.camptocamp.org/routes/322127"
+   ],
+   "nota": "No se encontró información web sobre una via ferrata 'Sous la Roche' en Saint-Martin-la-Porte; 'Sous la Roche' aparece solo como paseo a pie (cirkwi). Posible error en Data ES."
+  },
+  {
+   "id": "F-DES-0040",
+   "nombre": "Via Yves Pollet-Villard",
+   "campos": {
+    "K": "K3",
+    "ta": 20,
+    "td": 150,
+    "tr": 45,
+    "desnivel_m": 300,
+    "longitud_m": 700,
+    "orientacion": "S",
+    "epoca": "Cerrada 15/11-05/05 (arrêté municipal 07/079); 2026: 06/05-14/11",
+    "restr": "Desde 12 años; no recomendada <1,40 m; animales no; prohibida si no se ha hecho la inspección o hay nieve",
+    "precio": "Gratuita",
+    "web": "https://www.laclusaz.com/en/details/yves-pollet-villard-via-ferrata/"
+   },
+   "fuentes_por_campo": {
+    "K": "https://www.camptocamp.org/routes/1315236",
+    "ta": "https://www.laclusaz.com/en/details/yves-pollet-villard-via-ferrata/",
+    "td": "https://www.viaferrata.org/us/219-02e-via-ferrata-yves-pollet-villard-la-clusaz-haute-savoie-france.html",
+    "tr": "https://www.laclusaz.com/en/details/yves-pollet-villard-via-ferrata/",
+    "desnivel_m": "https://www.viaferrata.org/us/219-02e-via-ferrata-yves-pollet-villard-la-clusaz-haute-savoie-france.html",
+    "longitud_m": "https://www.laclusaz.com/en/details/yves-pollet-villard-via-ferrata/",
+    "orientacion": "https://www.viaferrata.org/us/219-02e-via-ferrata-yves-pollet-villard-la-clusaz-haute-savoie-france.html",
+    "epoca": "https://www.laclusaz.com/en/details/yves-pollet-villard-via-ferrata/",
+    "restr": "https://www.laclusaz.com/en/details/yves-pollet-villard-via-ferrata/",
+    "precio": "https://www.laclusaz.com/en/details/yves-pollet-villard-via-ferrata/",
+    "web": "https://www.viaferrata.org/us/219-02e-via-ferrata-yves-pollet-villard-la-clusaz-haute-savoie-france.html"
+   },
+   "fuentes": [
+    "https://www.camptocamp.org/routes/1315236",
+    "https://www.laclusaz.com/en/details/yves-pollet-villard-via-ferrata/",
+    "https://www.viaferrata.org/us/219-02e-via-ferrata-yves-pollet-villard-la-clusaz-haute-savoie-france.html"
+   ],
+   "nota": "OT La Clusaz: total 3-4 h, retorno 45 min; viaferrata.org: retorno 40-45 min. Sin cotación F/PD/AD en fuente oficial. | Camptocamp da ta=30 min | Camptocamp da td=120 min | Camptocamp da tr=60 min"
+  },
+  {
+   "id": "F-DES-0041",
+   "nombre": "Via Ferrata de la Grotte du Maquis",
+   "campos": {
+    "desnivel_m": 250,
+    "longitud_m": 400
+   },
+   "fuentes_por_campo": {
+    "desnivel_m": "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E001I741380005",
+    "longitud_m": "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E001I741380005"
+   },
+   "fuentes": [
+    "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E001I741380005"
+   ],
+   "nota": "Sin datos web fiables. Solo un relato (altituderando rando17608) que menciona la 'grotte des Maquisards' en Gruffy con un acceso antiguo no mantenido y comprometido."
+  },
+  {
+   "id": "F-DES-0042",
+   "nombre": "Via ferrata Le Saix du Tour",
+   "campos": {
+    "K": "K3",
+    "tr": 30,
+    "epoca": "04/06-13/09/2026 (diaria)",
+    "restr": "Edad mín. 12 años, talla mín. 1,40 m, peso mín. 40 kg",
+    "precio": "Gratuita",
+    "web": "https://www.avoriaz.com/en/fiche/via-ferrata-d-avoriaz--le-saix-du-tour-/",
+    "longitud_m": 800
+   },
+   "fuentes_por_campo": {
+    "K": "https://www.camptocamp.org/routes/289975",
+    "tr": "https://www.avoriaz.com/en/fiche/via-ferrata-d-avoriaz--le-saix-du-tour-/",
+    "epoca": "https://www.avoriaz.com/en/fiche/via-ferrata-d-avoriaz--le-saix-du-tour-/",
+    "restr": "https://www.avoriaz.com/en/fiche/via-ferrata-d-avoriaz--le-saix-du-tour-/",
+    "precio": "https://www.avoriaz.com/en/fiche/via-ferrata-d-avoriaz--le-saix-du-tour-/",
+    "web": "https://www.avoriaz.com/en/fiche/via-ferrata-d-avoriaz--le-saix-du-tour-/",
+    "longitud_m": "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E001I741910012"
+   },
+   "fuentes": [
+    "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E001I741910012",
+    "https://www.avoriaz.com/en/fiche/via-ferrata-d-avoriaz--le-saix-du-tour-/",
+    "https://www.camptocamp.org/routes/289975"
+   ],
+   "nota": "Avoriaz 'Le Saix du Tour'. Aproximación 'pocos minutos'. Fechas de otros años: 03/06-15/09/2025 (morzine-avoriaz). Las webs oficiales no dan cotación, duración ni desnivel."
+  },
+  {
+   "id": "F-DES-0043",
+   "nombre": "VIA FERRATA DE CURRALA (1250 m)",
+   "campos": {
+    "K": "K3",
+    "ta": 20,
+    "td": 90,
+    "tr": 45,
+    "desnivel_m": 180,
+    "longitud_m": 400,
+    "orientacion": "S",
+    "epoca": "13/04-03/11 (por arrêté municipal; desequipada fuera de ese periodo)",
+    "restr": "Edad mín. 12 años; talla mín. 1,50 m; animales no",
+    "precio": "Gratuita",
+    "web": "https://savoie-mont-blanc.com/en/climbing-viaferrata-and-adventure-courses/via-ferrata-of-curalla-191925"
+   },
+   "fuentes_por_campo": {
+    "K": "https://www.camptocamp.org/routes/291518",
+    "ta": "https://savoie-mont-blanc.com/en/climbing-viaferrata-and-adventure-courses/via-ferrata-of-curalla-191925",
+    "td": "https://savoie-mont-blanc.com/en/climbing-viaferrata-and-adventure-courses/via-ferrata-of-curalla-191925",
+    "tr": "https://savoie-mont-blanc.com/en/climbing-viaferrata-and-adventure-courses/via-ferrata-of-curalla-191925",
+    "desnivel_m": "https://savoie-mont-blanc.com/en/climbing-viaferrata-and-adventure-courses/via-ferrata-of-curalla-191925",
+    "longitud_m": "https://savoie-mont-blanc.com/en/climbing-viaferrata-and-adventure-courses/via-ferrata-of-curalla-191925",
+    "orientacion": "https://savoie-mont-blanc.com/en/climbing-viaferrata-and-adventure-courses/via-ferrata-of-curalla-191925",
+    "epoca": "https://savoie-mont-blanc.com/en/climbing-viaferrata-and-adventure-courses/via-ferrata-of-curalla-191925",
+    "restr": "https://savoie-mont-blanc.com/en/climbing-viaferrata-and-adventure-courses/via-ferrata-of-curalla-191925",
+    "precio": "https://savoie-mont-blanc.com/en/climbing-viaferrata-and-adventure-courses/via-ferrata-of-curalla-191925",
+    "web": "https://savoie-mont-blanc.com/en/climbing-viaferrata-and-adventure-courses/via-ferrata-of-curalla-191925"
+   },
+   "fuentes": [
+    "https://savoie-mont-blanc.com/en/climbing-viaferrata-and-adventure-courses/via-ferrata-of-curalla-191925",
+    "https://www.camptocamp.org/routes/291518"
+   ],
+   "nota": "Curalla (Plateau d'Assy). bergsteigen.com: C, aprox. 30 min, 1 h, 170 m, ~500 m. Fechas de 2024. | Camptocamp da tr=40 min | Data ES da td=120"
+  },
+  {
+   "id": "F-DES-0044",
+   "nombre": "Randonnee du Vertige",
+   "campos": {
+    "longitud_m": 700
+   },
+   "fuentes_por_campo": {
+    "longitud_m": "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E001I742750007"
+   },
+   "fuentes": [
+    "https://equipements.sports.gouv.fr/explore/dataset/data-es/table/?q=E001I742750007"
+   ],
+   "nota": "No se encontró ninguna página sobre 'Randonnée du vertige'. En Talloires-Montmin opera Via Tyro / Monté Médio (vía ferrata guiada de pago, desde 12 años, 01/05-30/10), pero no se pudo confirmar que sea la misma instalación."
+  },
+  {
+   "id": "F-IGNF-0001",
+   "nombre": "Col du Chat",
+   "campos": {
+    "ta": 30,
+    "td": 60,
+    "tr": 35,
+    "epoca": "Todo el año",
+    "restr": "Una persona por tramo entre anclajes; cuerda muy recomendada",
+    "web": "https://savoie-mont-blanc.com/en/climbing-viaferrata-and-adventure-courses/roc-de-cornillon-via-ferrata-132651"
+   },
+   "fuentes_por_campo": {
+    "ta": "https://savoie-mont-blanc.com/en/climbing-viaferrata-and-adventure-courses/roc-de-cornillon-via-ferrata-132651",
+    "td": "https://savoie-mont-blanc.com/en/climbing-viaferrata-and-adventure-courses/roc-de-cornillon-via-ferrata-132651",
+    "tr": "https://savoie-mont-blanc.com/en/climbing-viaferrata-and-adventure-courses/roc-de-cornillon-via-ferrata-132651",
+    "epoca": "https://savoie-mont-blanc.com/en/climbing-viaferrata-and-adventure-courses/roc-de-cornillon-via-ferrata-132651",
+    "restr": "https://savoie-mont-blanc.com/en/climbing-viaferrata-and-adventure-courses/roc-de-cornillon-via-ferrata-132651",
+    "web": "https://savoie-mont-blanc.com/en/climbing-viaferrata-and-adventure-courses/roc-de-cornillon-via-ferrata-132651"
+   },
+   "fuentes": [
+    "https://savoie-mont-blanc.com/en/climbing-viaferrata-and-adventure-courses/roc-de-cornillon-via-ferrata-132651"
+   ],
+   "nota": "Probablemente Via ferrata du Roc de Cornillon (Dent du Chat), acceso desde el parking del Col du Chat. Ficha OT en La Chapelle-du-Mont-du-Chat; funbooker la sitúa en Bourdeau. Dos vías: 'Primevère à Oreille d'Ours' (media a difícil, 250 m, 1 h) y 'Rocher du Cornillon' (muy fácil a fácil, 120 m, 45 min). Datos de la primera."
+  },
+  {
+   "id": "F-IGNF-0002",
+   "nombre": "Kalapca Loisirs",
+   "campos": {
+    "cotacion": "AD-",
+    "epoca": "1 mar-15 nov 2026",
+    "restr": "Solo guiada por monitores diplomados",
+    "precio": "Desde 40 €/persona"
+   },
+   "fuentes_por_campo": {
+    "cotacion": "https://en.bastides-gorges-aveyron.fr/activities/kalapca-via-ferrata/",
+    "epoca": "https://en.bastides-gorges-aveyron.fr/activities/kalapca-via-ferrata/",
+    "restr": "https://en.bastides-gorges-aveyron.fr/activities/kalapca-via-ferrata/",
+    "precio": "https://en.bastides-gorges-aveyron.fr/activities/kalapca-via-ferrata/"
+   },
+   "fuentes": [
+    "https://en.bastides-gorges-aveyron.fr/activities/kalapca-via-ferrata/"
+   ],
+   "nota": "Kalapca Loisirs: la ferrata guiada está en Bouziès (sitio de Conduché), no en Tour-de-Faure (posible sede/base del operador); correspondencia con las coordenadas no confirmada."
+  }
+ ]
+}
