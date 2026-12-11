@@ -1,0 +1,714 @@
+{
+ "meta": {
+  "zona": "Aragón",
+  "generado": "2026-12-11 (Madrid), tarea en la nube «FICHAS DE FERRATAS — Aragón» (trig_011XAdu6LGezEzJGfnw9UZJV)",
+  "ferratas": 52,
+  "claves": "K (K1-K6); ta/td/tr = minutos aproximación/recorrido/regreso; desnivel_m y longitud_m de la parte equipada; altitud_inicio_m; orientacion; epoca; restr; precio; web (oficial); estado",
+  "nota": "Propuesta: solo campos nuevos o corregidos por ferrata; ta/td/tr en minutos; K escala K1–K6. La oculta «Río Mijares» (F-OSM-0074) no se incluye. Discrepancias con el Observatorio en «nota» sin cambiar el valor salvo K corregido donde se indica.",
+  "completadas_por_campo": {
+   "orientacion": 9,
+   "restr": 8,
+   "longitud_m": 40,
+   "desnivel_m": 40,
+   "web": 11,
+   "precio": 1,
+   "estado": 4,
+   "K": 9,
+   "altitud_inicio_m": 11,
+   "ta": 2,
+   "td": 3
+  }
+ },
+ "ferratas": [
+  {
+   "id": "F-OSM-0014",
+   "nombre": "Via Ferrata Espolón de la Virgen",
+   "campos": {
+    "orientacion": "SO",
+    "restr": "Está dentro del Parque Natural de la Sierra y los Cañones de Guara, donde la escalada está regulada: consulta la normativa del Parque (según Turismo Somontano).",
+    "longitud_m": 250,
+    "desnivel_m": 146,
+    "web": "https://turismosomontano.es/que-ver-que-hacer/aventura/vias-ferratas/via-ferrata-espolon-de-la-virgen-del-castillo"
+   },
+   "fuentes": [
+    "https://turismosomontano.es/que-ver-que-hacer/aventura/vias-ferratas/via-ferrata-espolon-de-la-virgen-del-castillo",
+    "https://turismosomontano.es/images/RUTAS/escalada/4%20Ferrata-Espolon-Virgen-baja.pdf",
+    "https://climbing7.com/?p=40877",
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-del-espolon-de-la-virgen",
+    "https://www.aragon.es/documents/20127/674325/GUARA.pdf/ff4b6fed-9196-86f8-0f96-fe467cef81ef"
+   ],
+   "nota": "Orientación SO: climbing7 y via-ferrata.de (la vía sigue el pilar suroeste). Restricción: ficha PDF de Turismo Somontano. Turismo Somontano (oficial) da K2, 250 m y 35'/40'/35', frente a los 40'/40'/50' del Observatorio: diferencia pequeña en la aproximación y el regreso, no corregida. El desnivel es de +150 m según climbing7 y 130 m según via-ferrata.de (el Observatorio da 146 m), así que coincide. La ficha del Parque de Guara del Gobierno de Aragón no da fechas de nidificación para Rodellar, que figura como escalada deportiva todo el año. La altitud de inicio no se encontró: 750–760 m es la del pueblo, no la del pie de vía. | longitud_m, desnivel_m pasados a campo desde el dato del Observatorio de la Montaña de Aragón ya presente en «desc» (CC BY 4.0)."
+  },
+  {
+   "id": "F-OSM-0025",
+   "nombre": "Via Ferrata Peña del Morral",
+   "campos": {
+    "orientacion": "NO",
+    "longitud_m": 150,
+    "desnivel_m": 112,
+    "web": "https://2022.turismoribagorza.org/en/que-ver-y-que-hacer/ribagorza-es-aventura/ground/vias-ferratas"
+   },
+   "fuentes": [
+    "https://2022.turismoribagorza.org/en/que-ver-y-que-hacer/ribagorza-es-aventura/ground/vias-ferratas"
+   ],
+   "nota": "La orientación NO viene de Turismo Ribagorza (comarca). DISCREPANCIA: Turismo Ribagorza da dificultad 2/5, aproximación 15', recorrido 45', regreso 15', 250 m de longitud y 180 m de desnivel; el Observatorio da K1, 10'/20'/15', 150 m equipados y 112 m. No he cambiado los datos del Observatorio: hay que decidir cuál vale. No he encontrado restricciones, época, precio ni estado. Ferrataguide/alpinverse no se pudo leer (redirección no permitida). | longitud_m, desnivel_m pasados a campo desde el dato del Observatorio de la Montaña de Aragón ya presente en «desc» (CC BY 4.0)."
+  },
+  {
+   "id": "F-OSM-0029",
+   "nombre": "Vía Ferrata Lizara",
+   "campos": {
+    "longitud_m": 150,
+    "desnivel_m": 80
+   },
+   "fuentes": [
+    "https://aragon.es/documents/d/guest/enclaves-afeccion-escalada-jacetania",
+    "https://www.aragon.es/documents/d/guest/zonas_con_regulacion_para_la_proteccion_de_la_avifauna_en_huesca"
+   ],
+   "nota": "No he encontrado ninguna reseña ni fuente oficial con datos nuevos. La ficha de deandar no se pudo leer (error del servidor o permiso no concedido). En los enclaves de afección a la escalada de la Jacetania (aragon.es) no aparece Lizara (sí Aragüés del Puerto, sector La Lagañosa, de escalada deportiva) y no hay restricción en la lista de zonas reguladas por avifauna de Huesca. Siguen valiendo los datos del Observatorio. | longitud_m, desnivel_m pasados a campo desde el dato del Observatorio de la Montaña de Aragón ya presente en «desc» (CC BY 4.0)."
+  },
+  {
+   "id": "F-OSM-0057",
+   "nombre": "Via ferrada Sergi",
+   "campos": {
+    "longitud_m": 300,
+    "desnivel_m": 159
+   },
+   "fuentes": [
+    "https://www.via-ferrata.de/klettersteige/topo/via-sergi-k2-roies-de-pinyana-k4-und-varianten-k3-k6?tab=reviews"
+   ],
+   "nota": "via-ferrata.de (revisión de 12-03-2024) da aproximación de unos 20', Via Sergi de unos 40' y bajada de 30–40'. Cuadra con el Observatorio (20'/35'/20'; el regreso es algo mayor en via-ferrata.de) y no lo he corregido. Da la entrada de la vía en 41.8802, 0.5641, cerca del punto del mapa. La escuela Roies de Pinyana tiene además variantes K3–K6. No he encontrado orientación, época, restricciones ni web oficial. La ficha de deandar no se pudo leer. | longitud_m, desnivel_m pasados a campo desde el dato del Observatorio de la Montaña de Aragón ya presente en «desc» (CC BY 4.0)."
+  },
+  {
+   "id": "F-OSM-0109",
+   "nombre": "Camino equipado al mirador",
+   "campos": {},
+   "fuentes": [],
+   "nota": "No he podido identificarlo. No se pudo leer la vía OSM 1289433713 (permiso no concedido) y las búsquedas sobre un camino equipado con mirador cerca de 42.336, -0.707 (entorno de Riglos y Murillo de Gállego) no devolvieron ninguna ferrata. Probablemente es un paso equipado de sendero y no una vía ferrata: conviene revisarlo a mano en OSM antes de mantenerlo."
+  },
+  {
+   "id": "F-OSM-0125",
+   "nombre": "Via Ferrata Pared de Iserías",
+   "campos": {
+    "restr": "Uso regulado por ordenanza municipal de Canfranc: tasa en temporada (15 abr–30 oct; alta julio-agosto), horario de cobro 9:00–20:00, edad mínima 10 años (menores con autorización), grupos de máx. 6 personas + guías con 20' de separación, acceso solo por el punto oficial, prohibido el acceso nocturno, vía solo de ascenso; el Ayuntamiento puede cerrarla sin aviso por mantenimiento, meteorología o seguridad. Prohibido hacerla con tormenta. En verano la pista del Coll de Ladrones puede tener la barrera cerrada (unos 15' más a pie).",
+    "precio": "Tasa municipal por persona: 4 € en temporada alta (julio-agosto) y 2 € en temporada baja (15 abr–30 jun y 1 sep–30 oct). Exentos: empadronados en Canfranc, guías titulados en ejercicio y quienes la usen fuera del horario de cobro (ordenanza municipal sin fecha; vía inaugurada en agosto de 2024).",
+    "estado": "Abierta (inaugurada en agosto de 2024)",
+    "longitud_m": 410,
+    "desnivel_m": 205,
+    "web": "https://www.canfranc.es/2024/viaferrata-pareddeIserias.pdf"
+   },
+   "fuentes": [
+    "https://www.canfranc.es/2024/viaferrata-pareddeIserias.pdf",
+    "https://www.canfranc.es/docs/ordenanzas/generales/ordenanzaviaferrataiserias.pdf",
+    "https://aragon.es/documents/d/guest/enclaves-afeccion-escalada-jacetania"
+   ],
+   "nota": "Precio, horario y normas vienen de la ordenanza municipal (PDF sin fecha de aprobación; entra en vigor al publicarse en el BOPH). El topo oficial de Canfranc confirma K3+, 410 m y +205 m (más -12 m). DISCREPANCIA en tiempos: el topo da sendero de acceso de unos 3' (más unos 15' a pie si la barrera de la pista está cerrada), vía de 110' y retorno de unos 20'; el Observatorio da 20'/110'/35'. No lo he cambiado. El topo pide una altura mínima de 125 cm y la ordenanza recomienda 1,5 m. El estado es el de la apertura (agosto de 2024); no hay parte más reciente. En los enclaves de la Jacetania aparecen la Pared de Iserías y el Col de Ladrones como sectores de escalada, sin restricción de fechas en ese documento. | longitud_m, desnivel_m pasados a campo desde el dato del Observatorio de la Montaña de Aragón ya presente en «desc» (CC BY 4.0)."
+  },
+  {
+   "id": "F-C2C-907395",
+   "nombre": "Torla - Ordesa — Circo de Cotatuero et Faja Tobacor",
+   "campos": {
+    "K": "K2",
+    "altitud_inicio_m": 1520,
+    "restr": "Dentro del Parque Nacional de Ordesa y Monte Perdido. En verano el acceso en coche a la Pradera de Ordesa está regulado: hay que usar el autobús lanzadera desde Torla (según climbing7)."
+   },
+   "fuentes": [
+    "https://climbing7.com/2023/07/28/la-faja-de-las-flores-via-the-cotatuero-and-salarons-clavijas-la-pradera-dordesa-torla/",
+    "https://www.miteco.gob.es:443/content/dam/miteco/es/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales/senderos-ordesa_tcm30-66074.pdf",
+    "https://www.geographica.es/uploads/viajes/v4983-clavijas-y-ferratas-de-ordesa.pdf"
+   ],
+   "nota": "NO es una ferrata deportiva sino un itinerario de alta montaña: sube desde la Pradera de Ordesa por las clavijas de Cotatuero hasta el circo y la Faja Tobacor. Probable DUPLICADO de la entrada «Clavijas de Cotatuero» del mapa, si existe. K2 viene de climbing7 y se refiere solo a las clavijas de Cotatuero, que van con línea de vida. La altitud de 1520 m es la de la Pradera, salida de la ruta según climbing7. El folleto de senderos del Parque (MITECO) dice que el paso de clavijas es para montañeros expertos y da 1–1,5 h y 350 m de desnivel hasta el circo, pero el fragmento no está bien atribuido a una ruta, así que no lo he usado como tiempo. Desde la Pradera hasta el circo, climbing7 da 2 h–2 h 30. No se pudo leer la ficha de camptocamp (permiso no concedido)."
+  },
+  {
+   "id": "F-OSMR-005",
+   "nombre": "Via Ferrata del Puente",
+   "campos": {
+    "longitud_m": 150,
+    "desnivel_m": 30
+   },
+   "fuentes": [
+    "https://turismosomontano.es/en/34-que-ver-que-hacer/aventura/escalada-vias-ferratas/vias-ferratas",
+    "https://dev-vallederodellar.gnahs.com/en/adventure/via-ferrata"
+   ],
+   "nota": "No he encontrado ninguna fuente nueva. Turismo Somontano solo lista Peñas Juntas, el Espolón de Rodellar y el Congosto de Olvena, no esta vía. La web Valle de Rodellar solo menciona el «Camping El Puente» como punto de encuentro de guías del Espolón. Ojo: podría confundirse con ese camping. Es una vía distinta del Espolón (unos 2 km al sur). Siguen valiendo los datos del Observatorio. La ficha de deandar no se pudo leer. | longitud_m, desnivel_m pasados a campo desde el dato del Observatorio de la Montaña de Aragón ya presente en «desc» (CC BY 4.0)."
+  },
+  {
+   "id": "F-MM-0026",
+   "nombre": "Vía Ferrata Castellote",
+   "campos": {
+    "longitud_m": 275,
+    "desnivel_m": 107,
+    "web": "https://turismomaestrazgo.org/en/que-hacer/via-ferrata-castellote/"
+   },
+   "fuentes": [
+    "https://turismomaestrazgo.org/en/que-hacer/via-ferrata-castellote/"
+   ],
+   "nota": "Turismo Maestrazgo (comarca) confirma K2, 5'/30'/25' y 275 m equipados, y da un desnivel total de 105 m frente a los 107 m del Observatorio, diferencia mínima. No da orientación, época, restricciones, precio ni estado. | longitud_m, desnivel_m pasados a campo desde el dato del Observatorio de la Montaña de Aragón ya presente en «desc» (CC BY 4.0)."
+  },
+  {
+   "id": "F-MM-0030",
+   "nombre": "Vía Ferrata Almadeo",
+   "campos": {
+    "longitud_m": 160,
+    "desnivel_m": 95
+   },
+   "fuentes": [],
+   "nota": "No he encontrado ninguna fuente legible con datos de esta vía. Komoot y la ficha de Huesa del Común solo dicen que el cañón del río Aguasvivas permite escalada y ferrata. La ficha de Turismo de Aragón no se pudo leer (robots), la de deandar tampoco (error del servidor) y el PDF de Geographica «ferratas de Teruel» no la incluye. Ojo: deandar la llama «Amadeo» en su URL. Siguen valiendo los datos del Observatorio. | longitud_m, desnivel_m pasados a campo desde el dato del Observatorio de la Montaña de Aragón ya presente en «desc» (CC BY 4.0)."
+  },
+  {
+   "id": "F-DEA-0007",
+   "nombre": "Vía ferrata Aguas Vivas · Samper del Salz",
+   "campos": {},
+   "fuentes": [],
+   "nota": "No he encontrado datos. La ficha de deandar (https://deandar.com/en/ferratas/via-ferrata-aguas-vivas) salió en la búsqueda pero dio error del servidor al leerla. No he encontrado web oficial (comarca Campo de Belchite) ni reseñas. Faltan K confirmado, tiempos, desnivel y longitud. OJO: comprobar que no sea la misma que «Almadeo» (Huesa del Común), porque ambas están en el río Aguasvivas, aunque las coordenadas están a unos 25 km."
+  },
+  {
+   "id": "F-DEA-0011",
+   "nombre": "Vía ferrata Calcena á La Ojosa",
+   "campos": {},
+   "fuentes": [],
+   "nota": "No he encontrado datos. La ficha de deandar (https://deandar.com/en/ferratas/via-ferrata-calcena-ojosa) dio error del servidor. Deandar tiene además otra ferrata en Calcena, la «Hipocrática de Calcena» (https://deandar.com/ferratas/via-ferrata-calcena): no hay que confundirlas. No hay web oficial. La página de zaragoza.es «Vía Ferrata en Calcena. SUSPENDIDA» es una actividad juvenil de 2020, no un cierre de la vía."
+  },
+  {
+   "id": "F-MMD-0006",
+   "nombre": "Vía Ferrata Estrechos de la Hoz (río Mijares, Formiche Alto)",
+   "campos": {
+    "longitud_m": 2000,
+    "desnivel_m": 400
+   },
+   "fuentes": [
+    "https://casamarco.gudarjavalambre.es/2017/CASA_MARCO/V1_antigua_no_usar/MESAS/formiche_v4.pdf",
+    "https://climbing.place/ferrata/detail/location/via-ferrata-estrechos-de-la-hoz-9134"
+   ],
+   "nota": "El panel de Gúdar-Javalambre (comarca) solo dice que la ferrata, «recientemente instalada», arranca en el río Mijares, con acceso por una pista señalizada a la izquierda de la carretera de El Castellar, a unos 3 km; no da datos técnicos. climbing.place, agregador poco fiable, da 700 m de cable, +400 m, 30'/3 h/1 h y 1199 m de altitud. Difiere del Observatorio (2000 m equipados, 2'/150'/110'), coincide solo en el desnivel y no lo he usado. Faltan orientación, época y restricciones. | longitud_m, desnivel_m pasados a campo desde el dato del Observatorio de la Montaña de Aragón ya presente en «desc» (CC BY 4.0)."
+  },
+  {
+   "id": "F-OSM-0016",
+   "nombre": "Vía ferrata Cubilillo os Fils",
+   "campos": {
+    "orientacion": "NO",
+    "longitud_m": 500,
+    "desnivel_m": 440
+   },
+   "fuentes": [
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-riglos-ferrata-del-cubilillo-dos-fils",
+    "https://climbing7.com/?p=41601",
+    "https://www.aragon.es/documents/d/guest/zonas_con_regulacion_para_la_proteccion_de_la_avifauna_en_huesca",
+    "https://www.aragon.es/-/monumento-natural-de-los-mallos-de-riglos-aguero-y-pena-rueba"
+   ],
+   "nota": "Orientación NO según via-ferrata.de (climbing7 dice O). Discrepancia de dificultad: climbing7 la da K2; via-ferrata.de C (KS3), coincide con el K3 del Observatorio -> se mantiene K3. via-ferrata.de: inicio de la ferrata ~900 m, aparcamiento Riglos 678 m, recorrido ~30 min, total 4 h; climbing7: desnivel 390 m, aproximación ~60 min (el Observatorio da 440 m y 1 h 30'). Restricciones: la lista oficial de zonas reguladas por avifauna en Huesca (aragon.es, actualizada 15/04/2026) solo incluye en Riglos el sector de escalada «Fire (Las Galletas)», abierto; no menciona ferratas. Está dentro del Monumento Natural de los Mallos de Riglos, Agüero y Peña Rueba (ZEPA), cuya página oficial no fija normas para ferratas. Sin época, estado oficial ni web de gestor. | longitud_m, desnivel_m pasados a campo desde el dato del Observatorio de la Montaña de Aragón ya presente en «desc» (CC BY 4.0)."
+  },
+  {
+   "id": "F-OSM-0026",
+   "nombre": "Via Ferrata Santo Cristo",
+   "campos": {
+    "K": "K2",
+    "longitud_m": 300,
+    "desnivel_m": 187,
+    "web": "https://turismosomontano.es/en/things-to-see-and-do/adventure/via-ferratas/santo-cristo-via-ferrata"
+   },
+   "fuentes": [
+    "https://turismosomontano.es/images/RUTAS/ferratas/Ferrata_Olvena.pdf",
+    "https://turismosomontano.es/en/things-to-see-and-do/adventure/via-ferratas/santo-cristo-via-ferrata",
+    "https://www.aragon.es/documents/d/guest/zonas_con_regulacion_para_la_proteccion_de_la_avifauna_en_huesca"
+   ],
+   "nota": "K corregido a K2: lo dan la Comarca de Somontano (web y topo PDF oficial) y el Observatorio; el K1 del mapa venía de la conversión de OSM. DISCREPANCIA en longitud y tiempos: Turismo Somontano da 480 m, aproximación 5', recorrido 90', regreso 20' (por el GR 18); el Observatorio da 300 m, 70' y 25'. No se han cambiado: decide cuál usar (la fuente comarcal es oficial). La lista de regulación por avifauna (aragon.es, 15/04/2026) incluye «Peña Santo Cristo» (Olvena, alimoche) como zona de escalada en la que se puede escalar; no habla de la ferrata. Sin desnivel en la fuente oficial (el Observatorio da 187 m). | longitud_m, desnivel_m pasados a campo desde el dato del Observatorio de la Montaña de Aragón ya presente en «desc» (CC BY 4.0)."
+  },
+  {
+   "id": "F-OSM-0030",
+   "nombre": "Vía ferrata Peña Rueba",
+   "campos": {
+    "orientacion": "O",
+    "longitud_m": 600,
+    "desnivel_m": 550
+   },
+   "fuentes": [
+    "https://climbing7.com/2010/10/29/la-pena-rueba-murillo-de-gallego/",
+    "https://www.topopyrenees.com/via-ferrata-pena-rueba-1175m",
+    "https://www.aragon.es/documents/d/guest/zonas_con_regulacion_para_la_proteccion_de_la_avifauna_en_huesca",
+    "https://www.aragon.es/-/monumento-natural-de-los-mallos-de-riglos-aguero-y-pena-rueba"
+   ],
+   "nota": "Orientación: el tramo de subida (Varella Portillo) mira al O y la bajada equipada (la Mora) al S, según climbing7. La reseña de topopyrenees (15/02/2024) dice que la subida mira al N. Climbing7 da K3, desnivel 500 m, aproximación ~1 h 30', ferrata 2 h–2 h 30', bajada ~1 h, cumbre 1193 m. Topopyrenees da +650 m para el circuito completo y aparcamiento a 627 m. El Observatorio da 550 m, valor que se mantiene. Climbing7 sitúa la apertura de la Varella Portillo en 2004 y la de la Mora en 2009. No consta en la lista de zonas reguladas por avifauna en Huesca (15/04/2026). Está en el Monumento Natural de los Mallos de Riglos, Agüero y Peña Rueba, sin norma específica para ferratas en su página. Sin época ni estado oficial. | longitud_m, desnivel_m pasados a campo desde el dato del Observatorio de la Montaña de Aragón ya presente en «desc» (CC BY 4.0)."
+  },
+  {
+   "id": "F-OSM-0058",
+   "nombre": "Via ferrada Roies de Pinyana",
+   "campos": {
+    "longitud_m": 180,
+    "desnivel_m": 159
+   },
+   "fuentes": [
+    "https://www.via-ferrata.de/klettersteige/topo/via-sergi-k2-roies-de-pinyana-k4-und-varianten-k3-k6?tab=reviews",
+    "https://www.loc.wiki/via-ferrata-trails/sergi-k2-royes-de-pinyada-k3-ferratas-115437885",
+    "https://www.picuco.com/es-es/activities/via-ferrata-roies-de-pinana"
+   ],
+   "nota": "Es un conjunto en la misma pared sobre el embalse de Santa Ana (Castillonroy). Según via-ferrata.de lo forman la Vía Sergi (K2+), la Vía Ferrata Roies de Pinyana (K4), la variante «Vai del Pèndul» (K4, con péndulo), una variante K3 (bajada por la grieta-cueva de las Roques Roies) y una variante K6 a la derecha (pasos E/F). También hay un puente tibetano de 18 m. Tiempos en via-ferrata.de: aproximación ~20', Sergi ~40', las demás 15–30', bajada 30–40'; el aparcamiento está en el área de picnic. Coinciden con el Observatorio (K4, 20'/35'/20'). Picuco (empresa de guías) da 178 m de desnivel y dice que se puede hacer todo el año evitando el calor; no se añade por ser fuente comercial. No está en la lista de regulación por avifauna de Huesca (15/04/2026). No se encontró web oficial municipal. Bloqueado: no pude leer la ficha de deandar enlazada (permiso no concedido). | longitud_m, desnivel_m pasados a campo desde el dato del Observatorio de la Montaña de Aragón ya presente en «desc» (CC BY 4.0)."
+  },
+  {
+   "id": "F-OSM-0118",
+   "nombre": "Via ferrata - K6",
+   "campos": {
+    "K": "K6"
+   },
+   "fuentes": [
+    "https://www.via-ferrata.de/klettersteige/topo/via-sergi-k2-roies-de-pinyana-k4-und-varianten-k3-k6?tab=reviews",
+    "https://www.loc.wiki/via-ferrata-trails/sergi-k2-royes-de-pinyada-k3-ferratas-115437885"
+   ],
+   "nota": "Identificación: es la variante K6 del conjunto Roies de Pinyana (Castillonroy). via-ferrata.de la describe como la vía más a la derecha, grado E, con dos pasos E/F sin reposo y peldaños abiertos hacia abajo en los que no se puede asegurar el anclaje de descanso. Las coordenadas de OSM (unos 60 m al E de Roies de Pinyana) encajan con «la más a la derecha». No es un duplicado, sino una variante del mismo complejo: comparte aproximación (~20') y bajada (30–40', por la variante K3 o la cresta izquierda) con F-OSM-0058. Valorar unificarla o enlazarla con esa ficha. Sin longitud, desnivel ni tiempo propio en las fuentes leídas. El K6 se confirma en via-ferrata.de y en loc.wiki, que solo menciona que existe."
+  },
+  {
+   "id": "F-OSM-0137",
+   "nombre": "Via ferrada del Pèndol - K4",
+   "campos": {
+    "K": "K4"
+   },
+   "fuentes": [
+    "https://www.via-ferrata.de/klettersteige/topo/via-sergi-k2-roies-de-pinyana-k4-und-varianten-k3-k6?tab=reviews",
+    "https://www.loc.wiki/via-ferrata-trails/sergi-k2-royes-de-pinyada-k3-ferratas-115437885"
+   ],
+   "nota": "Identificación: es la variante del péndulo («Vai del Pèndul», K4 en via-ferrata.de; loc.wiki habla de «la K4 con un gran péndulo») del conjunto Roies de Pinyana. Las coordenadas de OSM están a unos 10 m del inicio de F-OSM-0058. Es POSIBLE DUPLICADO o variante de F-OSM-0058: tiene la misma pared, la misma aproximación y el mismo K4. Recomiendo fusionarla como variante. Nota aparte: «Pèndol» es también el nombre de una empresa de guías de la zona (Pèndol Guies de Muntanya), pero no se ha comprobado que tenga relación con el nombre de la vía. Sin datos propios de longitud, desnivel ni tiempos."
+  },
+  {
+   "id": "F-OSMR-002",
+   "nombre": "Via Ferrata Canal del Palomo",
+   "campos": {
+    "altitud_inicio_m": 700,
+    "longitud_m": 275,
+    "desnivel_m": 100
+   },
+   "fuentes": [
+    "https://www.via-ferrata.de/klettersteige/topo/ferrata-canal-de-palomo",
+    "https://climbing7.com/?p=41537",
+    "https://www.opencanyon.org/en/canyon/ec68d4f2-e45a-41fe-a573-aa5c8dfef009",
+    "https://www.aragon.es/documents/d/guest/zonas_con_regulacion_para_la_proteccion_de_la_avifauna_en_huesca"
+   ],
+   "nota": "altitud_inicio_m es aproximada: via-ferrata.de dice que el aparcamiento está a ~700 m y que la ferrata empieza a ~4' de él (embalse de Vadiello, Loporzano). via-ferrata.de da K4 (C/D), aproximación 2+2', ~50' hasta el circo d'Ociego más ~25' hasta el final del cable y bajada de 25'. Coincide en lo esencial con el Observatorio. Climbing7: K4, 275 m, 100 m de desnivel. Pide no pisar las pozas y evitar la vía con lluvia; según un comentario de via-ferrata.de, en primavera o tras lluvias lleva mucho agua. Opencanyon describe el barranco que sigue a la ferrata (Canal O'Ciego), orientado al S y muy caluroso en pleno verano (no es dato de la ferrata). Está en el Parque Natural de la Sierra y Cañones de Guara, pero no se encontró restricción de ferratas ni aparece en la lista de avifauna (15/04/2026). | longitud_m, desnivel_m pasados a campo desde el dato del Observatorio de la Montaña de Aragón ya presente en «desc» (CC BY 4.0)."
+  },
+  {
+   "id": "F-MM-0023",
+   "nombre": "Vía Ferrata Barranco de Valdoria",
+   "campos": {
+    "longitud_m": 150,
+    "desnivel_m": 180
+   },
+   "fuentes": [
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-barranco-de-valdoria-k1"
+   ],
+   "nota": "via-ferrata.de: grado A, «mini ferrata» con equipamiento ANTIGUO, desnivel de solo 25 m, 1,5 h en total, acceso por pista larga de grava (no hace falta 4x4). Inicio en 41.051045, -0.498213 (Albalate del Arzobispo). DISCREPANCIA: el Observatorio da 180 m de desnivel (quizá cuenta toda la excursión) frente a los 25 m de via-ferrata.de; no se cambia. Sin web oficial, época ni restricciones. | longitud_m, desnivel_m pasados a campo desde el dato del Observatorio de la Montaña de Aragón ya presente en «desc» (CC BY 4.0)."
+  },
+  {
+   "id": "F-MM-0027",
+   "nombre": "Vía Ferrata Castillo de Peñaflor",
+   "campos": {
+    "longitud_m": 145,
+    "desnivel_m": 80
+   },
+   "fuentes": [
+    "https://www.thecrag.com/pt/escalando/spain/aragon/area/4225344612"
+   ],
+   "nota": "Ubicación confirmada: está en Huesa del Común (Teruel), junto a la escuela de escalada, al E del sector Daniel Maz (área a 850–948 m), según theCrag. theCrag la da como K2 de ~150 m con ~60 m de desnivel, frente a los 145 m y 80 m del Observatorio (diferencia pequeña, sin cambios). theCrag cita otra ferrata en la zona («Almadeo»). Sin web oficial, época ni restricciones. Bloqueado: la ficha de ferrataguide/alpinverse (permiso no concedido). | longitud_m, desnivel_m pasados a campo desde el dato del Observatorio de la Montaña de Aragón ya presente en «desc» (CC BY 4.0)."
+  },
+  {
+   "id": "F-MM-0031",
+   "nombre": "Vía Ferrata Peña Grajera",
+   "campos": {
+    "longitud_m": 100,
+    "desnivel_m": 120,
+    "web": "https://turismocomarcateruel.com/en/ferratas-2/via-ferrata-pena-grajera-de-libros-2/"
+   },
+   "fuentes": [
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-pena-grajera-libros-teruel?tab=reviews",
+    "https://geographica.es/uploads/viajes/v4598-ferratas-de-teruel.pdf"
+   ],
+   "nota": "Municipio: Libros (Teruel). via-ferrata.de: B/C, construida en 2018, aproximación 5', recorrido 25–40', regreso 20', 1,5 h en total; el tramo inferior es más fácil. La agencia Geographica (2025) la da como K3 con 100 m de subida. Coincide con el Observatorio (regreso 15' frente a 20'). La URL de web_oficial es la ficha de la Comarca Comunidad de Teruel que salió en la búsqueda; al abrirla se cargó la portada sin datos de la ferrata, así que no confirma ningún dato. Cerca está la Ferrata Peña del Cid (Libros, K4), que es otra vía distinta. Sin restricciones encontradas. | longitud_m, desnivel_m pasados a campo desde el dato del Observatorio de la Montaña de Aragón ya presente en «desc» (CC BY 4.0)."
+  },
+  {
+   "id": "F-DEA-0008",
+   "nombre": "Vía ferrata Articalena · Selva de Oza",
+   "campos": {
+    "restr": "Enclave con afección a la escalada por nidificación de aves (código 24JAC01, zona Guarrinza) en el documento oficial del Gobierno de Aragón; el documento no da fechas de cierre"
+   },
+   "fuentes": [
+    "https://aragon.es/documents/d/guest/enclaves-afeccion-escalada-jacetania",
+    "https://www.guiarepsol.com/es/fichas/centros-deportivos/via-ferrata-articalena-62457"
+   ],
+   "nota": "El documento oficial «Enclaves de afección a la escalada – Jacetania» (aragon.es) incluye la «Ferrata Articalena» (24JAC01, zona Guarrinza, tipo Ferrata), la única ferrata del listado. Se basa en datos de nidificación de quebrantahuesos (2010–2020 y 2022), alimoche y buitre leonado (2018–2019). No da fechas de cierre: consulta la regulación temporal vigente antes de ir. Guía Repsol: dificultad 2 sobre 6, «apta para niños», cima Peña Artica Plena (1490 m). Sus datos de longitud (3,75 km) y punto de inicio (ibón de Acherito) parecen de la excursión y no de la ferrata, así que no se usan. No se encontraron tiempos, longitud equipada, desnivel, web oficial ni estado. Bloqueado: la ficha de deandar (permiso no concedido)."
+  },
+  {
+   "id": "F-DEA-0012",
+   "nombre": "Vía ferrata Hipocrática de Calcena",
+   "campos": {
+    "longitud_m": 200,
+    "desnivel_m": 124
+   },
+   "fuentes": [
+    "https://www.thecrag.com/it/arrampicata/spain/calcena",
+    "https://www.zaragoza.es/sede/servicio/cultura/evento/212838",
+    "https://www.explore-share.com/trip/1-day-hipocratica-via-ferrata-calcena"
+   ],
+   "nota": "theCrag: ferrata instalada con fines didácticos a la entrada del barranco de la Ojosa, a la derecha, a ~500 m de Calcena por la carretera de Oseja. La escuela de escalada de Calcena tiene una regulación por aves que PROHÍBE escalar del 1 de abril al 31 de agosto en la Aguja de la Iglesia y la Aguja del Diablo (vías 54–66). La fuente no dice que afecte a la ferrata, así que no se añade a restr. El aviso «SUSPENDIDA» de zaragoza.es (2020) se refiere a una actividad juvenil, no al cierre de la ferrata. Un guía (Explore-Share) la ofrece de junio a octubre (oferta comercial, no se usa como época). Sin web oficial ni estado. El Observatorio ya cubre K, tiempos, longitud y desnivel. | longitud_m, desnivel_m pasados a campo desde el dato del Observatorio de la Montaña de Aragón ya presente en «desc» (CC BY 4.0)."
+  },
+  {
+   "id": "F-OMA-01",
+   "nombre": "Vía ferrata de Escarrilla",
+   "campos": {
+    "longitud_m": 70,
+    "desnivel_m": 65
+   },
+   "fuentes": [
+    "https://climbing7.com/2023/07/30/via-ferrata-el-escuacho-escarrilla-2/",
+    "https://www.barcelo.com/guia-turismo/es/espana/huesca/actividades/49121/",
+    "https://www.aragon.es/documents/d/guest/zonas_con_regulacion_para_la_proteccion_de_la_avifauna_en_huesca"
+   ],
+   "nota": "DISCREPANCIA importante: la ferrata de Escarrilla (Sallent de Gállego) es «El Escuacho», construida en 2022. Climbing7 la describe con tres tramos: K1/K2 (50 m equipados, +25 m), K3 (125 m, +25 m) y K4 (140 m, +95 m). Altitud entre 1120 y 1220 m, aproximación ~5', recorrido 1 h–1 h 30', vuelta por el camino de acceso. Barceló (oferta guiada) da tramos K3 y K4, 300 m equipados y ~150 m de desnivel. El K1 con 70 m y 65 m del Observatorio parece corresponder solo al tramo de iniciación: revisa si la ficha debe describir la vía completa (K1–K4, ~315 m). No se cambia nada. La lista de avifauna (15/04/2026) cierra hasta el 31/07/2026 el Pico Estremere y un «acceso a la pared» en Sallent de Gállego (quebrantahuesos), pero no se pudo relacionar con El Escuacho, así que no se añade. Sin web oficial ni época. | longitud_m, desnivel_m pasados a campo desde el dato del Observatorio de la Montaña de Aragón ya presente en «desc» (CC BY 4.0)."
+  },
+  {
+   "id": "F-OSM-0018",
+   "nombre": "Vía ferrata de Sorrosal",
+   "campos": {
+    "altitud_inicio_m": 900,
+    "orientacion": "SE",
+    "restr": "De pago en verano según climbing7: se cobra desde 2022 (la reseña da 3,50 € y también 2,5 € en temporada alta). No se ha confirmado en ninguna fuente oficial.",
+    "longitud_m": 610,
+    "desnivel_m": 126
+   },
+   "fuentes": [
+    "https://climbing7.com/?p=40409"
+   ],
+   "nota": "Datos de climbing7 (reseña sin fecha): K3, aproximación unos 10', recorrido 1h30, +125 m, 600 m, altitudes de 900 a 1070 m (sale de Broto) y vía orientada al SE. Concuerda con el Observatorio de la Montaña de Aragón (610 m, 126 m). El cobro no está confirmado en fuente oficial: las webs del Ayuntamiento de Broto no salieron en la búsqueda y spain.info y deandar no se pudieron leer. No se encontraron época, estado ni restricciones de nidificación: no aparece en la página de avifauna de Huesca de aragon.es (actualizada el 15/04/2026). ordesamonteperdido.com solo ofrece la actividad guiada (unos 50 € con material), no es el precio de acceso. | longitud_m, desnivel_m pasados a campo desde el dato del Observatorio de la Montaña de Aragón ya presente en «desc» (CC BY 4.0)."
+  },
+  {
+   "id": "F-OSM-0027",
+   "nombre": "Via Ferrata Santa Elena",
+   "campos": {
+    "altitud_inicio_m": 980,
+    "longitud_m": 200,
+    "desnivel_m": 95
+   },
+   "fuentes": [
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-fuerte-santa-elena-de-biescas/reviews"
+   ],
+   "nota": "via-ferrata.de: entrada a 980 m, búnker superior (final) a 1055 m y fuerte a 1070 m; aparcamiento a 992 m; dificultad A/B (KS1+); vía «verified», en buen estado según una reseña de mayo de 2022. Da otros tiempos (aproximación unos 5', recorrido unos 30', regreso unos 15', 115 m de desnivel de toda la salida) que no coinciden del todo con el Observatorio (2'/15'/25', 95 m). Se mantienen los del Observatorio. La pista vieja sobre el aparcamiento está cerrada al tráfico con barrera. No se encontraron época, precio ni restricciones. deandar no se pudo leer (bloqueado). | longitud_m, desnivel_m pasados a campo desde el dato del Observatorio de la Montaña de Aragón ya presente en «desc» (CC BY 4.0)."
+  },
+  {
+   "id": "F-OSM-0031",
+   "nombre": "Vía Ferrata Foradada del Toscar",
+   "campos": {
+    "orientacion": "S",
+    "restr": "Junto a la vía hay una pared de escalada regulada por la nidificación de alimoche y halcón peregrino. La Resolución de la DG de Medio Natural del 30/07/2025 limitó la escalada en dos áreas de la parcela 117, polígono 6, hasta el 31/08/2025, y la amplía del 1 de abril al 31 de agosto de cada año hasta 2029 si vuelve a haber cría. La resolución no regula la ferrata en sí. En la actualización del Gobierno de Aragón del 15/04/2026, la «pared junto a la vía ferrata» figura como «Se puede escalar». La pista de acceso está en mal estado y solo es apta para 4x4 (Turismo Ribagorza). No se ha verificado en fuente oficial el «cierre temporal» de la ferrata.",
+    "longitud_m": 450,
+    "desnivel_m": 240,
+    "web": "https://2022.turismoribagorza.org/en/que-ver-y-que-hacer/ribagorza-es-aventura/ground/vias-ferratas"
+   },
+   "fuentes": [
+    "https://fam.es/documentos/regulacion-escalada/2581-foradada-del-toscar-hasta-31-agosto-2025-pdf/file",
+    "https://www.aragon.es/documents/d/guest/zonas_con_regulacion_para_la_proteccion_de_la_avifauna_en_huesca",
+    "https://2022.turismoribagorza.org/en/que-ver-y-que-hacer/ribagorza-es-aventura/ground/vias-ferratas",
+    "https://climbing7.com/2020/10/30/foradada-del-toscar-ainsa-2/",
+    "https://travesiapirenaica.com/en/via-ferrata-foradada-toscar/"
+   ],
+   "nota": "Estado: ninguna fuente leída confirma ni desmiente el «cerrado temporalmente» del My Maps. Se recomienda mantener el aviso de comprobarlo. Turismo Ribagorza (oficial) da aproximación 15', recorrido 1h55, regreso 35', 240 m de desnivel y orientación S, igual que el Observatorio; pero da 600 m de longitud. climbing7 también da 600 m (K4, +240 m, orientación S, altitudes de 990 a 1340 m, abierta en 2000). DISCREPANCIA de longitud: 600 m frente a los 450 m del Observatorio. La altitud de inicio no se da de forma explícita (el punto más bajo es unos 990 m), así que se omite. Travesía Pirenaica (2017/2019): 240 m de desnivel; unas 2 h de subida y 45' de bajada. deandar y rocjumper no se pudieron leer. | longitud_m, desnivel_m pasados a campo desde el dato del Observatorio de la Montaña de Aragón ya presente en «desc» (CC BY 4.0)."
+  },
+  {
+   "id": "F-OSM-0064",
+   "nombre": "Via Ferrata Articalena",
+   "campos": {
+    "longitud_m": 400,
+    "desnivel_m": 212
+   },
+   "fuentes": [
+    "https://aragon.es/documents/d/guest/enclaves-afeccion-escalada-jacetania",
+    "https://www.guiarepsol.com/es/fichas/centros-deportivos/via-ferrata-articalena-62457"
+   ],
+   "nota": "Identidad: el documento de enclaves de la Jacetania (Gobierno de Aragón, 15/12/2023) recoge una sola ferrata con este nombre, el sector 24JAC01 «Ferrata Articalena» en la zona Guarrinza (valle de Hecho, Selva de Oza). Esta entrada ya enlaza la reseña «pico articalena k2 selva de oza» y deandar «via-ferrata-selva-oza». Por tanto, «Vía ferrata Articalena · Selva de Oza» del otro lote es casi seguro la MISMA ferrata (duplicado probable; comprobar las coordenadas de ambas, esta está en 42.85084, -0.70678). El documento no indica fechas ni nivel de afección para ese sector. Guía Repsol: valle de Hecho, dificultad 2 sobre 6 (coincide con K2), apta para niños, termina en la cima de Peña Artica Plena (1490 m, dato de Repsol sin contrastar), «3,75 km» (probablemente la ruta completa). No se encontraron tiempos nuevos, época, estado ni restricciones. | longitud_m, desnivel_m pasados a campo desde el dato del Observatorio de la Montaña de Aragón ya presente en «desc» (CC BY 4.0)."
+  },
+  {
+   "id": "F-OSM-0119",
+   "nombre": "Via ferrata - K3",
+   "campos": {
+    "ta": 20
+   },
+   "fuentes": [
+    "https://www.via-ferrata.de/klettersteige/topo/via-sergi-k2-roies-de-pinyana-k4-und-varianten-k3-k6/reviews",
+    "https://www.komoot.com/guide/1589951/attractions-around-castillonroy"
+   ],
+   "nota": "Identificación: es el conjunto de ferratas de Les Roies de Pinyana (Castillonroy, embalse de Santa Ana), que incluye la Via Sergi K2+, Roies de Pinyana K4, Vai del Pèndul K4 y una variante K6. Según via-ferrata.de, la entrada está en 41.8802, 0.5641, a unos 230 m de este punto (41.87988, 0.56678), y el descenso se hace por la grieta/cueva «Roques Roies» K3 (con cadenas) o por una variante K3 contigua. Lo más probable es que este tramo OSM «K3» sea ese descenso o variante K3; no se ha confirmado. Tiempos de via-ferrata.de para el conjunto: aproximación 20' (puesta en ta), Sergi unos 40', el resto de vías 15-30', descenso por la K3 30-40', unas 3 h en total. komoot lista Via Sergi y Roies de Pinyana cerca de Castillonroy. No se encontró web oficial ni restricciones. Ojo: puede solaparse con otras entradas del mapa del mismo complejo."
+  },
+  {
+   "id": "F-C2C-1952496",
+   "nombre": "La Zapatilla — Via ferrata",
+   "campos": {
+    "ta": 60,
+    "td": 75,
+    "altitud_inicio_m": 1890,
+    "desnivel_m": 330,
+    "estado": "Equipada; reequipada en 2015 (Travesía Pirenaica, reseña del 22/05/2025)"
+   },
+   "fuentes": [
+    "https://www.topopyrenees.com/?p=155803",
+    "https://travesiapirenaica.com/en/ferrata-slipper/",
+    "https://aragon.es/documents/d/guest/enclaves-afeccion-escalada-jacetania"
+   ],
+   "nota": "Ferrata a la Suela de la Zapatilla (2198 m), saliendo de la estación de Candanchú. Topopyrenees: aproximación de 1 h desde el parking (1570 m), la ferrata empieza a unos 1890 m, recorrido de 1h15, tramo de ferrata +330/-70 m, bucle total +680 m y 7 km; grado PD. Travesía Pirenaica (22/05/2025): parking a 1585 m, inicio de la vía a 1900 m, aproximación 1h05, grado PD (sin escala K), reequipada en 2015; avisa de que a finales de primavera la nieve puede tapar el cable. Los 650 m de Camptocamp parecen el desnivel de la salida completa, no de la vía. No se encontró tiempo de regreso aislado: ambas dan solo la salida total (unas 4 h según topopyrenees; 5h50 en marcha según Travesía Pirenaica, que la combina con la Sima de Tortiellas). Jacetania: «La Zapatilla» (07JAC02, Candanchú) aparece como sector de escalada clásica, sin fechas de restricción. No se pudo leer la ficha de Camptocamp para comprobar el punto."
+  },
+  {
+   "id": "F-OSMR-003",
+   "nombre": "Vía ferrata Peñas Juntas",
+   "campos": {
+    "restr": "Está dentro del Parque Natural de la Sierra y Cañones de Guara, donde la escalada está regulada (Turismo Somontano).",
+    "longitud_m": 200,
+    "desnivel_m": 80,
+    "web": "https://turismosomontano.es/que-ver-que-hacer/aventura/vias-ferratas/via-ferrata-de-penas-juntas"
+   },
+   "fuentes": [
+    "https://www.turismosomontano.es/images/RUTAS/ferratas/Ferrata_Bierge.pdf",
+    "https://turismosomontano.es/que-ver-que-hacer/aventura/vias-ferratas/via-ferrata-de-penas-juntas",
+    "https://turismosomontano.es/images/RUTAS/escalada/5%20Ferrata-Pe%C3%B1as-Juntas-baja.pdf"
+   ],
+   "nota": "El PDF oficial «Ferrata Bierge» de Turismo Somontano da K1 (A, escala Hüsler), 80 m de desnivel y 25'/45'/20', igual que el Observatorio. DISCREPANCIA: la web y el topo PDF de Turismo Somontano dan K2, «200 m» (más de 200 m), acceso 20' y recorrido 45', con 3 puentes tibetanos (el mayor de 25 m). Se mantiene K1. No se encontraron altitud, orientación, época, estado ni fechas de nidificación concretas. | longitud_m, desnivel_m pasados a campo desde el dato del Observatorio de la Montaña de Aragón ya presente en «desc» (CC BY 4.0)."
+  },
+  {
+   "id": "F-MM-0024",
+   "nombre": "Vía Ferrata Cuevas de Cañart",
+   "campos": {
+    "K": "K1",
+    "altitud_inicio_m": 1018,
+    "orientacion": "S/SE",
+    "longitud_m": 180,
+    "desnivel_m": 100,
+    "web": "https://turismomaestrazgo.org/en/que-hacer/via-ferrata-cuevas-de-canart/"
+   },
+   "fuentes": [
+    "https://www.fam.es/documentos/escalada/2165-zonas-de-escalada-comunidad-de-teruel/file",
+    "https://turismomaestrazgo.org/en/que-hacer/via-ferrata-cuevas-de-canart/",
+    "https://deandar.com/pdf/ferratas/cuevas-canart-o.pdf"
+   ],
+   "nota": "Se CORRIGE K: el campo K estaba en K2 (My Maps), pero el Observatorio, Turismo Maestrazgo (oficial) y el documento de la FAM / Fondo de Inversiones de Teruel «Zonas de escalada en la provincia de Teruel» (marzo de 2021) dan K1. FAM: altitud 1018 m, orientación S y SE, 180 m equipados, aproximación 10' desde el aparcamiento 2 (40' desde el 1), recorrido 25', retorno 30' (50' al aparcamiento 1). Turismo Maestrazgo: 10'/20'/30', 180 m, 100 m de desnivel; rápel de unos 20 m en el primer tramo (cuerda de 40 m) y descenso marcado con flechas. El PDF de deandar (topo del promotor) da PD, 10'/30'/20', 100 m de desnivel y 180 m; exige casco, arnés, guantes y disipador homologado, una persona por tramo de cable. Diferencias menores de tiempos; se mantienen los del Observatorio. | longitud_m, desnivel_m pasados a campo desde el dato del Observatorio de la Montaña de Aragón ya presente en «desc» (CC BY 4.0)."
+  },
+  {
+   "id": "F-MM-0028",
+   "nombre": "Vía Ferrata Peña Palomera",
+   "campos": {
+    "altitud_inicio_m": 1348,
+    "orientacion": "SO",
+    "longitud_m": 250,
+    "desnivel_m": 340,
+    "web": "https://turismocomarcateruel.com/en/ferratas-2/via-ferrata-sierra-palomera-2/"
+   },
+   "fuentes": [
+    "https://www.fam.es/documentos/escalada/2165-zonas-de-escalada-comunidad-de-teruel/file",
+    "https://turismocomarcateruel.com/en/que-ver-2/al-aire-libre-2/sierra-palomera-torremocha-2/"
+   ],
+   "nota": "FAM «Zonas de escalada en la provincia de Teruel» (marzo de 2021): Peña Palomera, en Torremocha del Jiloca; altitud 1348 m, orientación SO, K2, 250 m equipados, cuerda opcional de 60 m, 25'/60'/60' (igual que el Observatorio). Se llega por una pista de tierra en buen estado de 7,6 km desde Torremocha. Para otras regulaciones ambientales remite al Gobierno de Aragón (HIC de encinar, APPEA del cangrejo de río). La Comarca Comunidad de Teruel la cita como «Vía Ferrata Sierra Palomera», pero sus páginas no dan datos técnicos. No se encontraron época, estado ni restricciones de nidificación. | longitud_m, desnivel_m pasados a campo desde el dato del Observatorio de la Montaña de Aragón ya presente en «desc» (CC BY 4.0)."
+  },
+  {
+   "id": "F-MM-0032",
+   "nombre": "Vía Ferrata Agujas de las Alhambras",
+   "campos": {
+    "altitud_inicio_m": 1134,
+    "orientacion": "N/S",
+    "longitud_m": 100,
+    "desnivel_m": 65
+   },
+   "fuentes": [
+    "https://www.fam.es/documentos/escalada/2165-zonas-de-escalada-comunidad-de-teruel/file",
+    "https://climbing.place/ferrata/detail/location/via-ferrata-agujas-de-las-alhambras-9231"
+   ],
+   "nota": "FAM (marzo de 2021): municipio Manzanera (Gúdar-Javalambre); altitud 1134 m, orientación N y S, K4, 100 m equipados, cuerda opcional de 40 m, 10'/30'/15' (igual que el Observatorio). Está en el LIC Sierra de Javalambre II. climbing.place (agregador, actualizado el 26/03/2024) da 1161 m, 100 m de cable, 65 m de desnivel, los mismos tiempos y «sin restricciones de escalada conocidas». No se encontró web oficial municipal, época ni estado. | longitud_m, desnivel_m pasados a campo desde el dato del Observatorio de la Montaña de Aragón ya presente en «desc» (CC BY 4.0)."
+  },
+  {
+   "id": "F-DEA-0009",
+   "nombre": "Vía ferrata Bellós · Puyarruego",
+   "campos": {
+    "longitud_m": 175,
+    "desnivel_m": 95
+   },
+   "fuentes": [],
+   "nota": "No se encontró ningún dato nuevo verificable. Las fichas de deandar y rocjumper (rocjumper.com/via-ferrata/bellos-puyarruego/, titulada «Vía Ferrata del Bellós: Ideal para principiantes») salieron en la búsqueda pero no se pudieron leer: error o bloqueo. No aparece en la página de avifauna de Huesca de aragon.es (15/04/2026) ni en Turismo Ribagorza (es Sobrarbe). Sin web oficial encontrada. | longitud_m, desnivel_m pasados a campo desde el dato del Observatorio de la Montaña de Aragón ya presente en «desc» (CC BY 4.0)."
+  },
+  {
+   "id": "F-DEA-0013",
+   "nombre": "Vía ferrata Jurásica",
+   "campos": {
+    "altitud_inicio_m": 1276,
+    "longitud_m": 2000,
+    "desnivel_m": 150
+   },
+   "fuentes": [
+    "https://www.fam.es/documentos/escalada/2165-zonas-de-escalada-comunidad-de-teruel/file"
+   ],
+   "nota": "FAM (marzo de 2021) la llama «Jurásica-Río Mijares», en el municipio de El Castellar (Gúdar-Javalambre). Datos: altitud 1276 m, orientación variable, no requiere cuerda, 35'/2h20/30' (igual que el Observatorio). Acceso por una pista de tierra en buen estado desde la TE-V-8010, unos 4,5 km después de El Castellar hacia Cedrillas. DISCREPANCIA: la FAM da K2 y 600 m equipados; el Observatorio da K1 y 2000 m, y deandar también K1. Se mantienen los del Observatorio, pero conviene revisarlo. Es distinta de la «Estrechos de la Hoz-Río Mijares» (K3, Formiche Alto), que la FAM lista aparte. No se encontraron web oficial, época ni estado. | longitud_m, desnivel_m pasados a campo desde el dato del Observatorio de la Montaña de Aragón ya presente en «desc» (CC BY 4.0)."
+  },
+  {
+   "id": "F-OMA-02",
+   "nombre": "Vía ferrata de Refogons (Campo)",
+   "campos": {
+    "longitud_m": 110,
+    "desnivel_m": 80
+   },
+   "fuentes": [],
+   "nota": "No se encontró ningún dato nuevo verificable. Una búsqueda devolvió el título de la ficha de rocjumper «Vía Ferrata Refogons K4+ (Campo, Huesca)», que coincide con el K4+ del Observatorio, pero la página no se pudo leer (error). No aparece en la página de ferratas de Turismo Ribagorza ni en la de avifauna de Huesca de aragon.es. | longitud_m, desnivel_m pasados a campo desde el dato del Observatorio de la Montaña de Aragón ya presente en «desc» (CC BY 4.0)."
+  },
+  {
+   "id": "F-OSM-0024",
+   "nombre": "Via ferrata Sacs",
+   "campos": {
+    "longitud_m": 550,
+    "desnivel_m": 350
+   },
+   "fuentes": [],
+   "nota": "Ya tenía datos del Observatorio (K3, 7'/80'/35', 550 m, 350 m); no se rehacen. Un blog de club (celaontinyent.es, «Las 20 mejores vías ferratas de Huesca») da K3, ~1 h 15', 400 m de recorrido, pero mezcla datos poco fiables (habla de 15 rápeles): no se adopta. Sacs no figura en la lista de zonas con regulación por avifauna en Huesca de aragon.es (zonas_con_regulacion_para_la_proteccion_de_la_avifauna_en_huesca-pdf). deandar.com no se pudo leer (bloqueo Cloudflare / error). | longitud_m, desnivel_m pasados a campo desde el dato del Observatorio de la Montaña de Aragón ya presente en «desc» (CC BY 4.0)."
+  },
+  {
+   "id": "F-OSM-0028",
+   "nombre": "Via Ferrata Canfranero",
+   "campos": {
+    "K": "K1",
+    "td": 30,
+    "longitud_m": 100,
+    "desnivel_m": 80,
+    "altitud_inicio_m": 1204,
+    "estado": "abierta (inaugurada en verano de 2013; sin fecha de estado más reciente en fuente oficial)"
+   },
+   "fuentes": [
+    "http://vidasferratas.blogspot.com/2013/08/ferrata-del-canfranero.html",
+    "https://costraypus.blogspot.com/2014/06/via-ferrata-del-canfranero.html",
+    "http://pmbrea-jodiendolasbotas.blogspot.com/2013/06/via-ferrata-canfranero.html",
+    "https://web.huescalamagia.es/multi-aventura/i/36619425/7-vias-ferratas-para-contemplar-la-magia-desde-las-alturas"
+   ],
+   "nota": "Identidad: ferrata a la salida de Canfranc-Estación hacia Candanchú, en la primera curva junto a la boca del túnel ferroviario de Somport (coincide con 42.7565,-0.5136). NO es la Vía Ferrata Pared de Iserías (2024, K3+, de pago 2-4 €, Coll de Ladrones; acceso oficial UTM 703969/4737394 ≈ 42.762,-0.507), que es otra vía distinta. K1, 100 m de recorrido y 80 m de desnivel según el cartel de inicio citado por vidasferratas (2013); recorrido ~30' según costraypus (2014); altitud mínima 1204 m según GPS del blog jodiendolasbotas (2013; ese GPS da solo +51 m de ascenso, inferior a los 80 m del cartel). Instalada por el Ayto. de Canfranc con Aragón Aventura (vidasferratas). Discrepancia: celaontinyent.es dice 70 m y ~20'. No se encontró ficha oficial del Ayto. de Canfranc para esta vía (sus PDFs y ordenanza son solo de Iserías). Sin dato de aproximación/regreso en minutos, orientación ni época. deandar.com no se pudo leer."
+  },
+  {
+   "id": "F-OSM-0032",
+   "nombre": "Via Ferrata Peña de San Miguel",
+   "campos": {
+    "K": "K1",
+    "desnivel_m": 150,
+    "restr": "Evitar en días de lluvia o tiempo adverso y los dos días posteriores; riesgo de caída de piedras; no entrar en las ruinas de la cima (ficha S-9 del Gobierno de Aragón, Parque Natural de Guara).",
+    "web": "https://www.aragon.es/documents/20127/674325/S9_Salto_de_Roldan_Pena_San_Miguel.pdf/35ac3e8e-5acd-85ab-18de-0235c5f3109e"
+   },
+   "fuentes": [
+    "https://www.aragon.es/documents/20127/674325/S9_Salto_de_Roldan_Pena_San_Miguel.pdf/35ac3e8e-5acd-85ab-18de-0235c5f3109e",
+    "https://saritaymane.blogspot.com/2007/09/pena-san-miguel-1123-m.html",
+    "https://sierradeguara.org/pena-san-miguel"
+   ],
+   "nota": "Identidad: subida equipada (clavijas/grapas y cable) a la Peña de San Miguel o Peña Sen (1123 m) en el Salto de Roldán (Parque Natural de la Sierra y Cañones de Guara), desde el collado/aparcamiento de San Miguel; coincide con 42.253,-0.381. La ficha oficial S-9 de aragon.es la trata como sendero de dificultad alta con clavijas de hierro en el tramo más vertical (no la llama vía ferrata). K1 (F/F+) y ~150 m de desnivel según el blog saritaymane (2007); allí: ~20' del coche a la cima, 1 h 45' en total, 3 km ida y vuelta, por la vertiente norte; no se ponen ta/td/tr al no estar desglosados. sierradeguara.org (definde rural): «sencilla», pista de acceso estrecha y con el último km en mal estado. No figura en las zonas con regulación por avifauna de Huesca (aragon.es) que se leyeron. Sin longitud equipada, orientación fiable ni época."
+  },
+  {
+   "id": "F-OSM-0078",
+   "nombre": "Vía ferrata (sin nombre en OSM)",
+   "campos": {},
+   "fuentes": [
+    "https://www.openstreetmap.org/way/1081016463",
+    "https://www.aragon.es/documents/d/guest/resolucion_regulacion_escalada_foratata_sallent_2025-pdf",
+    "https://www.summitpost.org/view_object.php?object_id=351682"
+   ],
+   "nota": "Identificación por la API de OSM: dos vías cortas highway=via_ferrata (way 1081016463, 2 nodos, via_ferrata_scale=2, stairs=outdoor; y way 1081016467, 4 nodos, scale=1), ambas añadidas el 24-07-2022, junto a la «Senda a la Peña Foratata», en la vertiente norte de la Peña Foratata Occidental (2291 m), entre el Cuello del Forato y la cima (Sallent de Gállego, sobre Formigal). Parecen pasos equipados en la ruta de subida a la Peña Foratata, no una vía ferrata con nombre; no se encontró ninguna reseña ni ficha que los describa (summitpost describe la vía normal desde el collado del Forato sin equipamiento, pero es antigua). No es la ferrata de las Cascadas del Anayet (más al oeste, desde Portalet). Restricción cercana: resolución de 11-02-2025 del Gobierno de Aragón que prohíbe la escalada y el acceso a la pared en la parte central y derecha de la vertiente SUR de la Peña Foratata del 1 de diciembre al 31 de julio hasta 2029 (quebrantahuesos); no menciona vía ferrata y afecta a la cara sur, no a la norte, así que no se aplica a este punto, pero conviene avisar. El K2 actual sigue siendo conversión de OSM sin confirmar. Recomendación: renombrar como «Pasos equipados de la Peña Foratata (OSM)» o valorar quitarla."
+  },
+  {
+   "id": "F-OSM-0123",
+   "nombre": "Vía Ferrata El Escuacho",
+   "campos": {
+    "altitud_inicio_m": 1120,
+    "longitud_m": 315,
+    "desnivel_m": 145
+   },
+   "fuentes": [
+    "https://climbing7.com/?p=40405"
+   ],
+   "nota": "Datos del Observatorio confirmados por climbing7: tres tramos (K1/K2 50 m +25 m; K3 125 m +25 m; K4 140 m +95 m) que suman 315 m y 145 m de desnivel, igual que el Observatorio. Altitud mínima 1120 m y máxima 1220 m; construida en 2022; inicio en el pequeño aparcamiento al sur de Escarrilla. Discrepancia menor: climbing7 da 1 h a 1 h 30 en total, frente a 2 h 20' de recorrido en el Observatorio; celaontinyent.es da 45', 70 m equipados y 60 m de desnivel (no fiable). No se cambia nada salvo la altitud. | longitud_m, desnivel_m pasados a campo desde el dato del Observatorio de la Montaña de Aragón ya presente en «desc» (CC BY 4.0)."
+  },
+  {
+   "id": "F-C2C-1227217",
+   "nombre": "Punta Castellaso — Via ferrata d'el Castellaso Sesué",
+   "campos": {
+    "longitud_m": 280,
+    "desnivel_m": 237
+   },
+   "fuentes": [
+    "https://web.huescalamagia.es/multi-aventura/i/36619425/7-vias-ferratas-para-contemplar-la-magia-desde-las-alturas"
+   ],
+   "nota": "Ya tenía datos del Observatorio. Huesca la Magia (turismo de la Diputación de Huesca) da 280 m de longitud (igual que el Observatorio) y 180 m de desnivel acumulado (el Observatorio da 237 m y Camptocamp 250 m: discrepancia, se mantiene el del Observatorio). Acceso: desvío de la A-139 hacia el camping La Borda de Arnaldet, con postes y panel informativo y aparcamiento. No figura en las zonas con regulación por avifauna de Huesca. | longitud_m, desnivel_m pasados a campo desde el dato del Observatorio de la Montaña de Aragón ya presente en «desc» (CC BY 4.0)."
+  },
+  {
+   "id": "F-OSMR-004",
+   "nombre": "Via Ferrata de Obarra",
+   "campos": {
+    "longitud_m": 1000,
+    "desnivel_m": 355
+   },
+   "fuentes": [],
+   "nota": "Ya tenía datos del Observatorio; no se rehacen. celaontinyent.es da K4, ~2 h 15', 900 m (coherente, no se adopta). No figura en las zonas con regulación por avifauna de Huesca de aragon.es. Sin otras fuentes nuevas. | longitud_m, desnivel_m pasados a campo desde el dato del Observatorio de la Montaña de Aragón ya presente en «desc» (CC BY 4.0)."
+  },
+  {
+   "id": "F-MM-0025",
+   "nombre": "Vía Ferrata Castellót de Baells",
+   "campos": {
+    "longitud_m": 70,
+    "desnivel_m": 25
+   },
+   "fuentes": [],
+   "nota": "Ya tenía datos del Observatorio; no se buscó más. No figura en las zonas con regulación por avifauna de Huesca. | longitud_m, desnivel_m pasados a campo desde el dato del Observatorio de la Montaña de Aragón ya presente en «desc» (CC BY 4.0)."
+  },
+  {
+   "id": "F-MM-0029",
+   "nombre": "Via ferrata Puente Capurnos",
+   "campos": {
+    "longitud_m": 70,
+    "desnivel_m": 80
+   },
+   "fuentes": [],
+   "nota": "Ya tenía datos del Observatorio; no se buscó más. | longitud_m, desnivel_m pasados a campo desde el dato del Observatorio de la Montaña de Aragón ya presente en «desc» (CC BY 4.0)."
+  },
+  {
+   "id": "F-MM-0033",
+   "nombre": "Vía Ferrata Pau I y Torreta de los Moros",
+   "campos": {
+    "longitud_m": 200,
+    "desnivel_m": 169
+   },
+   "fuentes": [],
+   "nota": "Discrepancia ya presente en la ficha: K4 en el campo K (My Maps; el título del track de Rocjumper dice Mas de Pau I K4 y Torreta dels Moros K2) frente a K2 del Observatorio. Probablemente el Observatorio recoja solo la vía fácil (Torreta), dados sus 200 m y 169 m de desnivel. Habría que revisarla y quizá separarla en dos. No se leyeron fuentes nuevas. | longitud_m, desnivel_m pasados a campo desde el dato del Observatorio de la Montaña de Aragón ya presente en «desc» (CC BY 4.0)."
+  },
+  {
+   "id": "F-DEA-0010",
+   "nombre": "Vía ferrata Boltaña · Campodarbe",
+   "campos": {
+    "longitud_m": 60
+   },
+   "fuentes": [
+    "https://christianpau.blogspot.com/2013/06/ferrata-de-campodarbe.html"
+   ],
+   "nota": "Identidad: circuito multiaventura entre Boltaña y Campodarbe (carretera del Puerto de Serrablo, junto al barranco de las Bañeras), con tirolina larga, dos rápeles (~20 m volado y 30-35 m), pasarela opcional y una ferrata corta. Según christianpau (10-06-2013), la ferrata tiene ~60 m de equipamiento (dos pasos de grapas y una travesía con cadena) y el circuito completo dura ~1 h 30'; se vuelve bajando por la misma ferrata. Discrepancia de grado: deandar (dato actual del mapa) K1; celaontinyent.es K2, ~1 h, «más de 800 m» de recorrido total. Se mantiene K1. La ficha de deandar no se pudo leer (Cloudflare / permiso no concedido). No se encontró web oficial (Ayto. de Boltaña / Comarca de Sobrarbe) ni el estado actual: dato de 2013, comprobar si sigue equipada."
+  },
+  {
+   "id": "F-DEA-0014",
+   "nombre": "Vía ferrata La Bárbara",
+   "campos": {
+    "K": "K3",
+    "longitud_m": 870,
+    "td": 180
+   },
+   "fuentes": [
+    "https://www.diariodeteruel.es/comarcas/la-via-ferrata-la-barbara-de-montalban-tiene-el-puente-tibetano-mas-largo-de-teruel",
+    "https://everent.es/actividades/via-ferrata-iniciacion-la-barbara-montalban-teruel/"
+   ],
+   "nota": "Montalbán (Cuencas Mineras, Teruel). Según Diario de Teruel (agosto de 2023; los metadatos dicen 2021), promovida por el Ayto. de Montalbán con fondos Leader (77.000 €): K3 con algún paso muy duro, 870 m equipados en un recorrido total de 4,6 km, unas 3 h (según el alcalde), puente tibetano de 70 m (el más largo de Teruel) y puente de mono de 25 m, con una opción para acortar por un camino sin señalizar. Desnivel: la noticia solo da 250 m en el tramo más exigente, así que no se rellena desnivel_m. «web_oficial» es en realidad una noticia de prensa: quítala si solo se quieren webs institucionales. No hay web municipal. La empresa Everent ofrece salidas guiadas (45 €/persona, mínimo 12 años, 3-4 h), que no es precio de acceso. La ficha de deandar y la de Rocjumper no se pudieron leer. | Noticia de prensa movida a «fuentes» (no es web oficial)."
+  },
+  {
+   "id": "F-ARC-0001",
+   "nombre": "Vías Ferratas Pantano Arquillo",
+   "campos": {
+    "K": "K3",
+    "estado": "abiertas al público desde el 6-02-2023 (Ayuntamiento de Teruel)"
+   },
+   "fuentes": [
+    "https://www.aragondigital.es/articulo/teruel/teruel-abre-al-publico-las-vias-ferratas-del-sendero-fluvial-de-san-blas/20230206133439806211.html",
+    "https://www.diariodeteruel.es/teruel/el-ayuntamiento-de-teruel-abre-al-publico-las-vias-ferratas-del-sendero-fluvial-de-san-blas",
+    "https://turismo.teruel.es/en/?p=17520",
+    "http://usarytirar.org/blog/via-ferrata-de-el-puente-k1-k2-y-tres-puntas-k2-k3-san-blas/",
+    "https://geographica.es/uploads/viajes/v4598-ferratas-de-teruel.pdf"
+   ],
+   "nota": "Son DOS vías en el sendero fluvial del barrio de San Blas (Teruel), entre San Blas y el embalse del Arquillo de San Blas, junto al Camino Natural del Guadalaviar: «El Puente» (K2, iniciación, poco desnivel) y «Tres Puntas» (K3). Las grabó el Ayuntamiento de Teruel (46.900 €) y las abrió el 6-02-2023 (Aragón Digital, Diario de Teruel; la web de turismo de Teruel, turismo.teruel.es, también da los grados). Se pone K3, el grado máximo; anota El Puente K2 en la descripción. Según la agencia Geographica, cada una tiene unos 60 m de subida y bajada, y en total ~2 km. usarytirar (abril de 2025): las dos vías están juntas y bien señalizadas a pie de sendero, con equipamiento nuevo; El Puente tiene un puente de planchas de 5 m y Tres Puntas un puente de un cable de 5 m; la ruta que combina las dos desde el aparcamiento del embalse son 2,63 km y 82 m de desnivel. No se pone desnivel_m por no haber dato oficial por vía. No consta tasa (la prensa no menciona precio). «web_oficial» es una noticia de prensa; no se encontró página municipal propia. La ficha del Censo (instalacion/4450) no se pudo leer: permiso no concedido. Posible duplicado: si el mapa tiene por separado «El Puente» o «Tres Puntas» de San Blas, esta entrada las repite. | Noticia de prensa movida a «fuentes» (no es web oficial)."
+  }
+ ]
+}
