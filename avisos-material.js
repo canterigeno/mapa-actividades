@@ -4,6 +4,9 @@
 // Se abre con el botón del panel, con la línea de la bienvenida o con #avisos-material en la dirección.
 // v3.57 (2026-12-11 01:30, chat CanterMaps fotos avisos): miniatura en cada aviso (foto libre del modelo si la hay;
 // si no, dibujo genérico del tipo con «Imagen orientativa…»), carga diferida y ampliación al tocarla.
+// v3.61 (2026-12-11 11:05, chat CanterMaps fotos reales avisos): FOTO REAL del modelo afectado en cada aviso (grande, se amplía al tocarla)
+// y, si la fuente la da, la de dónde mirar el lote o nº de serie. Guardadas (CPSC, Safety Gate) o incrustadas del comunicado del fabricante;
+// si una incrustada no carga, botón «📷 Ver foto oficial del modelo afectado». El dibujo genérico solo queda pequeño si no hay ninguna foto.
 (() => {
   'use strict';
   const URL_JSON = 'avisos-material.json';
@@ -34,10 +37,17 @@
 #amD .ama p{margin:4px 0}#amD .amacc{font-weight:bold}#amD .amlk a{display:inline-block;margin:2px 10px 2px 0}
 #amD .ampie{margin-top:14px;padding:8px 10px;background:#ffebee;border:1px solid #c62828;border-radius:8px;font-weight:bold}
 #amD .amsub{color:#555;font-size:.85em}
-#amD .amfig{float:right;margin:0 0 6px 10px;width:96px;text-align:center}
-#amD .amfig button{display:block;padding:0;border:1px solid #ccc;border-radius:8px;background:#f3f5f7;cursor:zoom-in;width:96px;height:96px;overflow:hidden}
-#amD .amfig img{display:block;width:100%;height:100%;object-fit:contain}
-#amD .amfig figcaption{font-size:.68em;line-height:1.25;color:#555;margin-top:3px}
+#amD .amfotos{margin:6px 0}#amD .amfotos figure{margin:0}
+#amD .amfg{display:block;width:100%;padding:0;border:1px solid #ccc;border-radius:8px;background:#fff;cursor:zoom-in;overflow:hidden}
+#amD .amfg img{display:block;width:100%;height:auto;max-height:280px;object-fit:contain;background:#fff}
+#amD .amf1 figcaption{font-size:.85em;margin-top:3px}
+#amD .amfr{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}#amD .amf2{width:calc(33.3% - 4px);min-width:92px;max-width:150px}
+#amD .amfm{display:block;width:100%;height:92px;padding:0;border:1px solid #ccc;border-radius:6px;background:#fff;cursor:zoom-in;overflow:hidden}
+#amD .amfm img{display:block;width:100%;height:100%;object-fit:contain}
+#amD .amf2 figcaption{font-size:.72em;line-height:1.25;margin-top:2px}
+#amD .amcrp{font-size:.75em;color:#555;margin:4px 0 0}
+#amD .amfob{display:block;text-align:center;background:#e65100;color:#fff;font-weight:bold;font-size:1.05em;padding:12px;border-radius:8px;text-decoration:none;margin:4px 0}
+#amD .amgen{display:flex;align-items:center;gap:8px;font-size:.75em;color:#555}#amD .amgen img{width:56px;height:56px}
 #amD .ama::after{content:'';display:block;clear:both}
 #amZ{position:fixed;inset:0;z-index:4100;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;padding:12px;box-sizing:border-box}
 #amZ[hidden]{display:none}#amZ figure{margin:0;background:#fff;color:#222;border-radius:10px;padding:10px;max-width:min(520px,100%);max-height:100%;overflow:auto;box-sizing:border-box}
@@ -47,7 +57,7 @@
 #amBtn .amn,#amBien .amn{background:#c62828;color:#fff;border-radius:10px;padding:0 7px;font-size:.8em;margin-left:6px}
 #amBien{margin:6px 0}#amBien button{background:none;border:0;color:#8a2c00;text-decoration:underline;cursor:pointer;font:inherit;padding:0}
 @media(prefers-color-scheme:dark){#amD .amc{background:#1e1e1e;color:#eee}#amD .ama{background:#2a2a2a;border-color:#555}#amD .ambus{background:#3a3000;border-color:#a08000}
-#amD .amchips button{background:#333;color:#eee}#amD .amfig figcaption{color:#bbb}#amZ figure{background:#1e1e1e;color:#eee}#amD .ampie{background:#4a1515}#amD .amsub{color:#bbb}#amD .amok{color:#81c784}#amD .amhay{color:#ef9a9a}}`;
+#amD .amchips button{background:#333;color:#eee}#amD .amcrp,#amD .amgen{color:#bbb}#amZ figure{background:#1e1e1e;color:#eee}#amD .ampie{background:#4a1515}#amD .amsub{color:#bbb}#amD .amok{color:#81c784}#amD .amhay{color:#ef9a9a}}`;
 
   function carga() {
     if (!cargando) cargando = fetch(URL_JSON, {cache: 'no-cache'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -56,32 +66,68 @@
     return cargando;
   }
 
-  // Imagen del aviso: foto libre del modelo (a.foto con exacta:true) o dibujo genérico del tipo (imagenes_tipo).
-  function imagen(a) {
-    const f = a.foto && a.foto.src ? a.foto : ((D.imagenes_tipo || {})[a.tipo] || (D.imagenes_tipo || {}).otro);
-    if (!f || !f.src || /^(javascript|data):/i.test(f.src)) return null;
-    return f;
+  // v3.61: fotos REALES del aviso (a.fotos: guardadas de CPSC/Safety Gate o incrustadas del comunicado del fabricante).
+  // Si no hay ninguna: botón «Ver foto oficial» (a.foto_boton) y, pequeño, el dibujo genérico del tipo (imagenes_tipo).
+  const ROL = {modelo: '', lote: '🔢 Dónde mirar el lote o nº de serie', revisar: '🔍 Qué revisar'};
+  const srcOk = u => !!u && !/^(javascript|data):/i.test(u) && (/^https:\/\//i.test(u) || /^img\//.test(u));
+  function fotos(a) { return (Array.isArray(a.fotos) ? a.fotos : []).filter(f => f && srcOk(f.src)); }
+  function generica(a) {
+    const f = (D.imagenes_tipo || {})[a.tipo] || (D.imagenes_tipo || {}).otro;
+    return f && srcOk(f.src) ? f : null;
   }
-  function pie(a, f, largo) {
-    const c = el('figcaption');
-    if (!f.exacta) c.append('Imagen orientativa, no es el modelo afectado; ver la foto real en el ', el('a', {href: a.url, target: '_blank', rel: 'noopener', text: 'comunicado oficial'}), '.');
-    else c.append('Foto del modelo afectado.');
-    if (largo || f.exacta) c.append(el('br'), (f.credito || '') + (f.licencia ? ' · ' + f.licencia : ''));
-    if (largo && httpsOk(f.url_origen)) c.append(' · ', el('a', {href: f.url_origen, target: '_blank', rel: 'noopener', text: 'origen'}));
+  function credito(f) {
+    const c = el('span', {class: 'amcr'});
+    if (httpsOk(f.url_origen)) c.append(el('a', {href: f.url_origen, target: '_blank', rel: 'noopener', text: f.credito || 'origen'}));
+    else c.append(f.credito || '');
     return c;
+  }
+  function botonOficial(a, url) {
+    return el('a', {class: 'amfob', href: httpsOk(url) ? url : a.url, target: '_blank', rel: 'noopener', text: '📷 Ver foto oficial del modelo afectado'});
   }
   function amplia(a, f) {
     let z = document.getElementById('amZ');
     if (!z) {
-      z = el('div', {id: 'amZ', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Imagen ampliada', hidden: ''});
+      z = el('div', {id: 'amZ', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Foto ampliada', hidden: ''});
       z.addEventListener('click', e => { if (e.target === z || e.target.classList.contains('amzx')) z.hidden = true; });
       addEventListener('keydown', e => { if (e.key === 'Escape' && !z.hidden) { e.stopImmediatePropagation(); z.hidden = true; } }, true);
       document.body.append(z);
     }
     z.textContent = '';
+    const cap = el('figcaption', null, el('b', {text: (ROL[f.rol] ? ROL[f.rol] + ' · ' : '') + (f.pie || '')}), el('br'), credito(f));
+    if (f.licencia) cap.append(el('br'), el('small', {text: f.licencia}));
     z.append(el('figure', null, el('button', {type: 'button', class: 'amzx', 'aria-label': 'Cerrar', text: '✕'}),
-      el('b', {text: a.marca + ' · ' + a.modelo}), el('img', {src: f.src, alt: f.alt || ''}), pie(a, f, true)));
+      el('b', {text: a.marca + ' · ' + a.modelo}), el('img', {src: f.src, alt: f.alt || f.pie || ''}), cap));
     z.hidden = false; z.querySelector('.amzx').focus();
+  }
+  // Bloque de fotos de la ficha: la primera grande; las demás (lote, qué revisar…) en miniatura debajo. Todas se amplían al tocarlas.
+  function bloqueFotos(a) {
+    const L = fotos(a);
+    if (!L.length) {
+      const g = generica(a), w = el('div', {class: 'amfotos'});
+      w.append(botonOficial(a, a.foto_boton && a.foto_boton.url));
+      if (g) w.append(el('figure', {class: 'amgen'}, el('img', {src: g.src, alt: '', loading: 'lazy', decoding: 'async', width: '56', height: '56'}),
+        el('figcaption', {text: 'Dibujo orientativo, no es el modelo afectado.'})));
+      return w;
+    }
+    const w = el('div', {class: 'amfotos'});
+    let fallos = 0;
+    const falla = () => { if (++fallos === L.length) { w.textContent = ''; w.append(botonOficial(a, L[0].url_origen)); } };
+    const pon = (f, grande) => {
+      const im = el('img', {src: f.src, alt: f.alt || f.pie || '', loading: 'lazy', decoding: 'async'});
+      if (f.ancho && f.alto) { im.setAttribute('width', f.ancho); im.setAttribute('height', f.alto); }
+      const b = el('button', {type: 'button', class: grande ? 'amfg' : 'amfm', 'aria-label': 'Ampliar foto: ' + (f.pie || ''), title: 'Ampliar'}, im);
+      b.onclick = () => amplia(a, f);
+      const fig = el('figure', {class: grande ? 'amf1' : 'amf2'}, b, el('figcaption', {text: (ROL[f.rol] ? ROL[f.rol] + (grande ? ' · ' : ': ') : '') + (f.pie || '')}));
+      im.addEventListener('error', () => { fig.remove(); falla(); }, {once: true});
+      return fig;
+    };
+    w.append(pon(L[0], true));
+    if (L.length > 1) { const r = el('div', {class: 'amfr'}); L.slice(1).forEach(f => r.append(pon(f, false))); w.append(r); }
+    const cr = el('p', {class: 'amcrp'}, credito(L[0]));
+    const otras = [...new Set(L.slice(1).map(f => f.credito))].filter(c => c && c !== L[0].credito);
+    if (otras.length) cr.append(' · ' + otras.join(' · '));
+    w.append(cr);
+    return w;
   }
 
   function tarjeta(a) {
@@ -91,13 +137,7 @@
     if (a.estado === 'cerrado') cab.append(el('span', {class: 'amcer', text: 'cerrado o antiguo'}));
     const lk = el('p', {class: 'amlk'}, el('a', {href: a.url, target: '_blank', rel: 'noopener', text: '📄 Comunicado oficial (' + (FUENTE[a.fuente] || a.fuente) + ')'}));
     if (httpsOk(a.url_comprobar)) lk.append(el('a', {href: a.url_comprobar, target: '_blank', rel: 'noopener', text: '🔢 Comprobar nº de serie'}));
-    const f = imagen(a); let fig = null;
-    if (f) {
-      const b = el('button', {type: 'button', 'aria-label': 'Ampliar imagen', title: 'Ampliar'}, el('img', {src: f.src, alt: f.alt || '', loading: 'lazy', decoding: 'async', width: '96', height: '96'}));
-      b.onclick = () => amplia(a, f);
-      fig = el('figure', {class: 'amfig'}, b, pie(a, f, false));
-    }
-    return el('div', {class: 'ama' + (a.estado === 'cerrado' ? ' cerr' : '')}, fig, cab,
+    return el('div', {class: 'ama' + (a.estado === 'cerrado' ? ' cerr' : '')}, cab, bloqueFotos(a),
       el('p', {class: 'amsub', text: T + ' · aviso del ' + fechaTxt(a.fecha)}),
       el('p', {class: 'amacc', text: ACC[a.accion] || a.accion}),
       a.afectados ? el('p', null, el('b', {text: 'Afectados: '}), a.afectados) : el('p', {class: 'amsub', text: 'Lotes o números de serie: mira el comunicado oficial.'}),

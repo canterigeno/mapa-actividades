@@ -1,6 +1,6 @@
 {
  "_nota": "Avisos de seguridad y retiradas de material de montaña. SOLO fuentes oficiales (fabricante, Safety Gate, CPSC, organismos oficiales, UIAA). Resumen con palabras propias + enlace. Lo nuevo entra por propuestas/avisos-material-nuevos.json (herramientas/avisos_material.py) y lo revisa Rafael o un chat antes de publicarse.",
- "actualizado": "2026-12-10",
+ "actualizado": "2026-12-11",
  "comprobado_por": "chat CanterMaps avisos de material (2026-12-10 23:40-23:53)",
  "alcance": "Avisos publicados desde diciembre de 2016",
  "tipos": {
@@ -19,7 +19,7 @@
   "barranco": "Barranquismo y espeleo",
   "otro": "Otro material"
  },
- "_nota_imagenes": "Imagen de cada aviso: si el aviso tiene «foto» (foto libre del MISMO modelo: Wikimedia Commons u otra con licencia CC/dominio público, o la de Safety Gate solo si su aviso legal lo permite) se usa esa, con credito, licencia, url_origen y exacta:true. Si no, la genérica de su tipo de «imagenes_tipo» con el texto «Imagen orientativa…». NUNCA fotos de webs de fabricantes ni tiendas. (2026-12-11, chat CanterMaps fotos avisos)",
+ "_nota_imagenes": "Fotos de cada aviso (2026-12-11 11:05, encargo de Rafael; chat CanterMaps fotos reales avisos): «fotos» = foto REAL del modelo afectado y, si la fuente la da, la de dónde mirar el lote o el número de serie (rol modelo/lote/revisar). Orden de fuentes: (1) bases oficiales que permiten reutilizar: CPSC (retiradas con fotos, copia y difusión libres citando a la CPSC) y Safety Gate (reutilización autorizada citando la fuente, © Unión Europea) → modo «guardada», WebP ≤80 KB en img/material/avisos/; (2) si no está en ellas, foto del comunicado oficial del fabricante → modo «incrustada», se muestra desde su URL original, sin copiarla al repo; (3) si no hay imagen utilizable → «foto_boton» (botón al comunicado) y la marca en propuestas/avisos-fotos-permiso.json. NUNCA fotos de foros, tiendas o blogs. El dibujo de «imagenes_tipo» solo se usa pequeño si no hay ninguna foto. herramientas/comprueba_fotos_avisos.py comprueba cada semana que las fotos respondan.",
  "imagenes_tipo": {
   "mosqueton": {
    "src": "img/material/mosqueton.svg",
@@ -280,7 +280,38 @@
    "fuente": "cpsc",
    "estado": "activo",
    "id": "camp-x-dream-3570-x-dream-total-dry-2026",
-   "foto": null
+   "fotos": [
+    {
+     "src": "img/material/avisos/camp-x-dream-1.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "X-Dream, X-Dream Total Dry y X-All Mountain (Hammer y Adze) afectados",
+     "pie": "X-Dream, X-Dream Total Dry y X-All Mountain (Hammer y Adze) afectados",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2027/CAMP-Recalls-Mountain-Ice-Axes-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/CAMP1.png",
+     "ancho": 529,
+     "alto": 347,
+     "bytes": 12014
+    },
+    {
+     "src": "img/material/avisos/camp-x-dream-2.webp",
+     "modo": "guardada",
+     "rol": "lote",
+     "alt": "El lote está en un lado del mango",
+     "pie": "El lote está en un lado del mango",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2027/CAMP-Recalls-Mountain-Ice-Axes-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/CAMP2.png",
+     "ancho": 535,
+     "alto": 536,
+     "bytes": 14342
+    }
+   ]
   },
   {
    "marca": "Grivel",
@@ -295,7 +326,19 @@
    "fuente": "fabricante",
    "estado": "activo",
    "id": "grivel-barra-bi-fold-bar-16-19-22-rbb-2026",
-   "foto": null
+   "fotos": [
+    {
+     "src": "https://grivel.com/cdn/shop/files/19_BiFold.png?v=1790775775&width=1000",
+     "modo": "incrustada",
+     "rol": "modelo",
+     "alt": "Barra BI-FOLD BAR afectada",
+     "pie": "Barra BI-FOLD BAR afectada",
+     "base": "fabricante",
+     "credito": "Foto: Grivel, comunicado oficial",
+     "licencia": "Imagen publicada por Grivel en su comunicado; se muestra desde su web, sin copiarla.",
+     "url_origen": "https://grivel.com/pages/safety-alerts"
+    }
+   ]
   },
   {
    "marca": "Simond (Decathlon)",
@@ -310,7 +353,38 @@
    "fuente": "fabricante",
    "estado": "activo",
    "id": "simond-decathl-cintas-expres-alpinism-11-cm-4-2026",
-   "foto": null
+   "fotos": [
+    {
+     "src": "img/material/avisos/simond-decathl-cintas-1.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "Cintas exprés Alpinism y Vertika afectadas",
+     "pie": "Cintas exprés Alpinism y Vertika afectadas",
+     "base": "safety-gate",
+     "credito": "Foto: Safety Gate (UE), alerta SR/02354/26",
+     "licencia": "Alerts from the Rapid Alert System for dangerous non-food products, published free of charge on the Safety Gate website (https://ec.europa.eu/safety-gate-alerts) © European Union, 2005 – 2026. Pie traducido al español.",
+     "url_origen": "https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/10118708",
+     "url_imagen": "https://ec.europa.eu/safety-gate-alerts/public/api/notification/image/11231592",
+     "ancho": 500,
+     "alto": 501,
+     "bytes": 16090
+    },
+    {
+     "src": "img/material/avisos/simond-decathl-cintas-2.webp",
+     "modo": "guardada",
+     "rol": "revisar",
+     "alt": "Cómo revisar: bien (OK) y mal (NOK)",
+     "pie": "Cómo revisar: bien (OK) y mal (NOK)",
+     "base": "safety-gate",
+     "credito": "Foto: Safety Gate (UE), alerta SR/02354/26",
+     "licencia": "Alerts from the Rapid Alert System for dangerous non-food products, published free of charge on the Safety Gate website (https://ec.europa.eu/safety-gate-alerts) © European Union, 2005 – 2026. Pie traducido al español.",
+     "url_origen": "https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/10118708",
+     "url_imagen": "https://ec.europa.eu/safety-gate-alerts/public/api/notification/image/11231593",
+     "ancho": 500,
+     "alto": 500,
+     "bytes": 16854
+    }
+   ]
   },
   {
    "marca": "Petzl",
@@ -325,7 +399,38 @@
    "fuente": "fabricante",
    "estado": "activo",
    "id": "petzl-simba-climbing-simba-park-y-sw-2026",
-   "foto": null
+   "fotos": [
+    {
+     "src": "img/material/avisos/petzl-simba-1.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "Arneses SIMBA CLIMBING, SIMBA PARK y SWAN EASYFIT afectados",
+     "pie": "Arneses SIMBA CLIMBING, SIMBA PARK y SWAN EASYFIT afectados",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2026/Petzl-America-Recalls-SIMBA-and-SWAN-EASYFIT-Harnesses-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/Picture1_166.png",
+     "ancho": 900,
+     "alto": 535,
+     "bytes": 27342
+    },
+    {
+     "src": "img/material/avisos/petzl-simba-2.webp",
+     "modo": "guardada",
+     "rol": "revisar",
+     "alt": "Dónde revisar: hebilla FAST LT PIN-LOCK y remaches",
+     "pie": "Dónde revisar: hebilla FAST LT PIN-LOCK y remaches",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2026/Petzl-America-Recalls-SIMBA-and-SWAN-EASYFIT-Harnesses-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/Picture2_132.png",
+     "ancho": 474,
+     "alto": 801,
+     "bytes": 17996
+    }
+   ]
   },
   {
    "marca": "Petzl",
@@ -340,7 +445,53 @@
    "fuente": "fabricante",
    "estado": "activo",
    "id": "petzl-nomic-u021aa00-y-ergonomic-u02-2026",
-   "foto": null
+   "fotos": [
+    {
+     "src": "img/material/avisos/petzl-nomic-1.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "NOMIC afectado",
+     "pie": "NOMIC afectado",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2026/Petzl-America-Recalls-Nomic-and-Ergonomic-Ice-Climbing-Axes-Due-to-Fall-Hazard-Risk-of-Serious-Injury-or-Death",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/Updated_U021AA00-NOMIC_HighRes.jpg",
+     "ancho": 445,
+     "alto": 900,
+     "bytes": 12148
+    },
+    {
+     "src": "img/material/avisos/petzl-nomic-2.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "ERGONOMIC afectado",
+     "pie": "ERGONOMIC afectado",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2026/Petzl-America-Recalls-Nomic-and-Ergonomic-Ice-Climbing-Axes-Due-to-Fall-Hazard-Risk-of-Serious-Injury-or-Death",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/Updated_U022AA00-ERGONOMIC_HighRes.jpg",
+     "ancho": 468,
+     "alto": 900,
+     "bytes": 13358
+    },
+    {
+     "src": "img/material/avisos/petzl-nomic-3.webp",
+     "modo": "guardada",
+     "rol": "lote",
+     "alt": "Dónde está el número de serie",
+     "pie": "Dónde está el número de serie",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2026/Petzl-America-Recalls-Nomic-and-Ergonomic-Ice-Climbing-Axes-Due-to-Fall-Hazard-Risk-of-Serious-Injury-or-Death",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/nomic-3.gif",
+     "ancho": 365,
+     "alto": 309,
+     "bytes": 10288
+    }
+   ]
   },
   {
    "marca": "Petzl",
@@ -355,7 +506,23 @@
    "fuente": "fabricante",
    "estado": "activo",
    "id": "petzl-astro-bod-fast-astro-sit-fast--2026",
-   "foto": null
+   "fotos": [
+    {
+     "src": "img/material/avisos/petzl-astro-1.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "ASTRO BOD FAST, ASTRO SIT FAST y CANYON GUIDE afectados",
+     "pie": "ASTRO BOD FAST, ASTRO SIT FAST y CANYON GUIDE afectados",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2026/Petzl-America-Recalls-ASTRO-BOD-FAST-ASTRO-SIT-FAST-and-CANYON-GUIDE-Harnesses-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/Picture9_10.jpg",
+     "ancho": 900,
+     "alto": 450,
+     "bytes": 21942
+    }
+   ]
   },
   {
    "marca": "Simond (Decathlon)",
@@ -370,7 +537,38 @@
    "fuente": "uiaa",
    "estado": "activo",
    "id": "simond-decathl-sonda-de-avalanchas-probe-ski--2026",
-   "foto": null
+   "fotos": [
+    {
+     "src": "img/material/avisos/simond-decathl-sonda-1.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "PROBE SKI TOURING 280 cm",
+     "pie": "PROBE SKI TOURING 280 cm",
+     "base": "safety-gate",
+     "credito": "Foto: Safety Gate (UE), alerta SR/00614/26",
+     "licencia": "Alerts from the Rapid Alert System for dangerous non-food products, published free of charge on the Safety Gate website (https://ec.europa.eu/safety-gate-alerts) © European Union, 2005 – 2026. Pie traducido al español.",
+     "url_origen": "https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/10097977",
+     "url_imagen": "https://ec.europa.eu/safety-gate-alerts/public/api/notification/image/10998016",
+     "ancho": 500,
+     "alto": 500,
+     "bytes": 13056
+    },
+    {
+     "src": "img/material/avisos/simond-decathl-sonda-2.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "PROBE SKI TOURING 240 cm",
+     "pie": "PROBE SKI TOURING 240 cm",
+     "base": "safety-gate",
+     "credito": "Foto: Safety Gate (UE), alerta SR/00614/26",
+     "licencia": "Alerts from the Rapid Alert System for dangerous non-food products, published free of charge on the Safety Gate website (https://ec.europa.eu/safety-gate-alerts) © European Union, 2005 – 2026. Pie traducido al español.",
+     "url_origen": "https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/10097977",
+     "url_imagen": "https://ec.europa.eu/safety-gate-alerts/public/api/notification/image/10998017",
+     "ancho": 500,
+     "alto": 500,
+     "bytes": 11226
+    }
+   ]
   },
   {
    "marca": "Grivel",
@@ -385,7 +583,30 @@
    "fuente": "fabricante",
    "estado": "activo",
    "id": "grivel-rambo-4-cramp-o-matic-evo-rara-2026",
-   "foto": null
+   "fotos": [
+    {
+     "src": "https://grivel.com/cdn/shop/files/01.png?v=1777402330&width=1000",
+     "modo": "incrustada",
+     "rol": "modelo",
+     "alt": "Rambo 4 Cramp-o-matic Evo: dónde mirar",
+     "pie": "Rambo 4 Cramp-o-matic Evo: dónde mirar",
+     "base": "fabricante",
+     "credito": "Foto: Grivel, comunicado oficial",
+     "licencia": "Imagen publicada por Grivel en su comunicado; se muestra desde su web, sin copiarla.",
+     "url_origen": "https://grivel.com/blogs/communication/preliminary-safety-recall-rambo-4-cramp-o-matic-evo"
+    },
+    {
+     "src": "https://grivel.com/cdn/shop/files/02.png?v=1777402329&width=1000",
+     "modo": "incrustada",
+     "rol": "revisar",
+     "alt": "Rambo 4 Cramp-o-matic Evo: detalle de la fijación",
+     "pie": "Rambo 4 Cramp-o-matic Evo: detalle de la fijación",
+     "base": "fabricante",
+     "credito": "Foto: Grivel, comunicado oficial",
+     "licencia": "Imagen publicada por Grivel en su comunicado; se muestra desde su web, sin copiarla.",
+     "url_origen": "https://grivel.com/blogs/communication/preliminary-safety-recall-rambo-4-cramp-o-matic-evo"
+    }
+   ]
   },
   {
    "marca": "Ocun",
@@ -400,7 +621,53 @@
    "fuente": "fabricante",
    "estado": "activo",
    "id": "ocun-condor-hms-triple-03550-y-sets-2026",
-   "foto": null
+   "fotos": [
+    {
+     "src": "img/material/avisos/ocun-condor-1.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "CONDOR HMS Triple afectado",
+     "pie": "CONDOR HMS Triple afectado",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2026/OCUN-NA-Recalls-Condor-HMS-Triple-Carabiners-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/Picture24_1.png",
+     "ancho": 450,
+     "alto": 289,
+     "bytes": 5086
+    },
+    {
+     "src": "img/material/avisos/ocun-condor-2.webp",
+     "modo": "guardada",
+     "rol": "lote",
+     "alt": "Dónde está el número de lote",
+     "pie": "Dónde está el número de lote",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2026/OCUN-NA-Recalls-Condor-HMS-Triple-Carabiners-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/Picture25_1.png",
+     "ancho": 484,
+     "alto": 271,
+     "bytes": 7054
+    },
+    {
+     "src": "img/material/avisos/ocun-condor-3.webp",
+     "modo": "guardada",
+     "rol": "lote",
+     "alt": "Número de lote, de cerca",
+     "pie": "Número de lote, de cerca",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2026/OCUN-NA-Recalls-Condor-HMS-Triple-Carabiners-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/Picture26_1.png",
+     "ancho": 641,
+     "alto": 281,
+     "bytes": 8680
+    }
+   ]
   },
   {
    "marca": "Mammut",
@@ -415,7 +682,68 @@
    "fuente": "fabricante",
    "estado": "activo",
    "id": "mammut-skywalker-pro-skywalker-pro-tu-2025",
-   "foto": null
+   "fotos": [
+    {
+     "src": "img/material/avisos/mammut-skywalker-pro-skywalker-pro-tu-1.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "Skywalker Pro",
+     "pie": "Skywalker Pro",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2025/Mammut-Sports-Group-Recalls-Skywalker-Pro-Via-Ferrata-Sets-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/Mammut-1.jpg",
+     "ancho": 900,
+     "alto": 900,
+     "bytes": 21876
+    },
+    {
+     "src": "img/material/avisos/mammut-skywalker-pro-skywalker-pro-tu-2.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "Skywalker Pro Turn",
+     "pie": "Skywalker Pro Turn",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2025/Mammut-Sports-Group-Recalls-Skywalker-Pro-Via-Ferrata-Sets-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/Mammut-2.jpg",
+     "ancho": 900,
+     "alto": 900,
+     "bytes": 24940
+    },
+    {
+     "src": "img/material/avisos/mammut-skywalker-pro-skywalker-pro-tu-3.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "Skywalker Pro Package",
+     "pie": "Skywalker Pro Package",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2025/Mammut-Sports-Group-Recalls-Skywalker-Pro-Via-Ferrata-Sets-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/Mammut-3.jpg",
+     "ancho": 900,
+     "alto": 900,
+     "bytes": 32942
+    },
+    {
+     "src": "img/material/avisos/mammut-skywalker-pro-skywalker-pro-tu-4.webp",
+     "modo": "guardada",
+     "rol": "lote",
+     "alt": "Dónde está el número de referencia (style)",
+     "pie": "Dónde está el número de referencia (style)",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2025/Mammut-Sports-Group-Recalls-Skywalker-Pro-Via-Ferrata-Sets-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/Mammut-4.jpg",
+     "ancho": 900,
+     "alto": 675,
+     "bytes": 47376
+    }
+   ]
   },
   {
    "marca": "Beal",
@@ -430,7 +758,10 @@
    "fuente": "fabricante",
    "estado": "activo",
    "id": "beal-sunrise-9-2-mm-50-m-cuerda-din-2025",
-   "foto": null
+   "foto_boton": {
+    "url": "https://ch.beal-planet.com/cdn/shop/files/2025_Recall_notice_EN.pdf",
+    "motivo": "El comunicado de Beal es un PDF sin imagen suelta que se pueda mostrar; tampoco está en CPSC ni Safety Gate."
+   }
   },
   {
    "marca": "Camp",
@@ -445,7 +776,68 @@
    "fuente": "cpsc",
    "estado": "activo",
    "id": "camp-nimbus-lock-suelto-o-en-packs--2025",
-   "foto": null
+   "fotos": [
+    {
+     "src": "img/material/avisos/camp-nimbus-1.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "Nimbus Lock afectado",
+     "pie": "Nimbus Lock afectado",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2025/CAMP-Recalls-Nimbus-Lock-Carabiners-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/Nimbus-1.png",
+     "ancho": 567,
+     "alto": 252,
+     "bytes": 12090
+    },
+    {
+     "src": "img/material/avisos/camp-nimbus-2.webp",
+     "modo": "guardada",
+     "rol": "lote",
+     "alt": "Dónde está el número de lote",
+     "pie": "Dónde está el número de lote",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2025/CAMP-Recalls-Nimbus-Lock-Carabiners-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/Nimbus-2.png",
+     "ancho": 497,
+     "alto": 456,
+     "bytes": 13128
+    },
+    {
+     "src": "img/material/avisos/camp-nimbus-3.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "En los packs Nimbus Lock 3 Pack y Locker Draw KS",
+     "pie": "En los packs Nimbus Lock 3 Pack y Locker Draw KS",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2025/CAMP-Recalls-Nimbus-Lock-Carabiners-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/Nimbus-3.png",
+     "ancho": 375,
+     "alto": 472,
+     "bytes": 16384
+    },
+    {
+     "src": "img/material/avisos/camp-nimbus-4.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "En los packs Energy CR3 y Energy Nova",
+     "pie": "En los packs Energy CR3 y Energy Nova",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2025/CAMP-Recalls-Nimbus-Lock-Carabiners-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/Nimbus-4.png",
+     "ancho": 874,
+     "alto": 367,
+     "bytes": 23924
+    }
+   ]
   },
   {
    "marca": "Mammut",
@@ -460,7 +852,68 @@
    "fuente": "fabricante",
    "estado": "activo",
    "id": "mammut-skywalker-pro-y-skywalker-pro--2025",
-   "foto": null
+   "fotos": [
+    {
+     "src": "img/material/avisos/mammut-skywalker-pro-y-skywalker-1.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "Skywalker Pro",
+     "pie": "Skywalker Pro",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2025/Mammut-Sports-Group-Recalls-Skywalker-Pro-Via-Ferrata-Sets-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/Mammut-1.jpg",
+     "ancho": 900,
+     "alto": 900,
+     "bytes": 21876
+    },
+    {
+     "src": "img/material/avisos/mammut-skywalker-pro-y-skywalker-2.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "Skywalker Pro Turn",
+     "pie": "Skywalker Pro Turn",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2025/Mammut-Sports-Group-Recalls-Skywalker-Pro-Via-Ferrata-Sets-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/Mammut-2.jpg",
+     "ancho": 900,
+     "alto": 900,
+     "bytes": 24940
+    },
+    {
+     "src": "img/material/avisos/mammut-skywalker-pro-y-skywalker-3.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "Skywalker Pro Package",
+     "pie": "Skywalker Pro Package",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2025/Mammut-Sports-Group-Recalls-Skywalker-Pro-Via-Ferrata-Sets-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/Mammut-3.jpg",
+     "ancho": 900,
+     "alto": 900,
+     "bytes": 32942
+    },
+    {
+     "src": "img/material/avisos/mammut-skywalker-pro-y-skywalker-4.webp",
+     "modo": "guardada",
+     "rol": "lote",
+     "alt": "Dónde está el número de referencia (style)",
+     "pie": "Dónde está el número de referencia (style)",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2025/Mammut-Sports-Group-Recalls-Skywalker-Pro-Via-Ferrata-Sets-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/Mammut-4.jpg",
+     "ancho": 900,
+     "alto": 675,
+     "bytes": 47376
+    }
+   ]
   },
   {
    "marca": "Black Diamond",
@@ -475,7 +928,38 @@
    "fuente": "fabricante",
    "estado": "activo",
    "id": "black-diamond-vision-arnes-todas-las-tallas--2025",
-   "foto": null
+   "fotos": [
+    {
+     "src": "img/material/avisos/black-diamond-vision-1.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "Arnés Vision afectado",
+     "pie": "Arnés Vision afectado",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2025/Black-Diamond-Equipment-Recalls-BD-Vision-Climbing-Harnesses-Due-to-Fall-Hazard-Risk-of-Serious-Injury-and-Death",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/harness-1.png",
+     "ancho": 378,
+     "alto": 378,
+     "bytes": 8874
+    },
+    {
+     "src": "img/material/avisos/black-diamond-vision-2.webp",
+     "modo": "guardada",
+     "rol": "lote",
+     "alt": "Etiqueta en el lateral de la pernera",
+     "pie": "Etiqueta en el lateral de la pernera",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2025/Black-Diamond-Equipment-Recalls-BD-Vision-Climbing-Harnesses-Due-to-Fall-Hazard-Risk-of-Serious-Injury-and-Death",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/harness-2.png",
+     "ancho": 352,
+     "alto": 352,
+     "bytes": 8042
+    }
+   ]
   },
   {
    "marca": "Black Diamond",
@@ -490,7 +974,38 @@
    "fuente": "fabricante",
    "estado": "activo",
    "id": "black-diamond-recon-lt-arva-y-packs-alpine-a-2025",
-   "foto": null
+   "fotos": [
+    {
+     "src": "img/material/avisos/black-diamond-recon-lt-arva-y-packs-1.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "Recon LT afectado (delante)",
+     "pie": "Recon LT afectado (delante)",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2025/Black-Diamond-Equipment-Recalls-BD-Recon-LT-Avalanche-Transceivers-Due-to-Risk-of-Loss-of-Emergency-Communications-Risk-of-Serious-Injury-or-Death",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/black-diamond-1.png",
+     "ancho": 364,
+     "alto": 395,
+     "bytes": 5558
+    },
+    {
+     "src": "img/material/avisos/black-diamond-recon-lt-arva-y-packs-2.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "Recon LT afectado (detrás)",
+     "pie": "Recon LT afectado (detrás)",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2025/Black-Diamond-Equipment-Recalls-BD-Recon-LT-Avalanche-Transceivers-Due-to-Risk-of-Loss-of-Emergency-Communications-Risk-of-Serious-Injury-or-Death",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/black-diamond-2.png",
+     "ancho": 257,
+     "alto": 334,
+     "bytes": 8524
+    }
+   ]
   },
   {
    "marca": "Arva",
@@ -505,7 +1020,53 @@
    "fuente": "fabricante",
    "estado": "activo",
    "id": "arva-arva-neo-bt-pro-dva-2025",
-   "foto": null
+   "fotos": [
+    {
+     "src": "img/material/avisos/arva-arva-neo-1.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "ARVA NEO BT PRO afectado",
+     "pie": "ARVA NEO BT PRO afectado",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2025/ARVA-Recalls-NEO-BT-PRO-Avalanche-Transceivers-Due-to-Risk-of-Loss-of-Emergency-Transmission-Risk-of-Serious-Injury-or-Death",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/arva-1.png",
+     "ancho": 423,
+     "alto": 600,
+     "bytes": 13476
+    },
+    {
+     "src": "img/material/avisos/arva-arva-neo-2.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "ARVA NEO BT PRO afectado",
+     "pie": "ARVA NEO BT PRO afectado",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2025/ARVA-Recalls-NEO-BT-PRO-Avalanche-Transceivers-Due-to-Risk-of-Loss-of-Emergency-Transmission-Risk-of-Serious-Injury-or-Death",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/arva-2.png",
+     "ancho": 591,
+     "alto": 411,
+     "bytes": 10690
+    },
+    {
+     "src": "img/material/avisos/arva-arva-neo-3.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "ARVA NEO BT PRO afectado",
+     "pie": "ARVA NEO BT PRO afectado",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2025/ARVA-Recalls-NEO-BT-PRO-Avalanche-Transceivers-Due-to-Risk-of-Loss-of-Emergency-Transmission-Risk-of-Serious-Injury-or-Death",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/arva-3.png",
+     "ancho": 513,
+     "alto": 727,
+     "bytes": 17920
+    }
+   ]
   },
   {
    "marca": "Pieps",
@@ -520,7 +1081,53 @@
    "fuente": "fabricante",
    "estado": "activo",
    "id": "pieps-pieps-pro-ips-y-set-pro-ips-2024",
-   "foto": null
+   "fotos": [
+    {
+     "src": "img/material/avisos/pieps-pieps-pro-ips-1.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "PIEPS PRO IPS afectado (delante)",
+     "pie": "PIEPS PRO IPS afectado (delante)",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2025/Black-Diamond-Equipment-Recalls-PIEPS-Pro-IPS-Avalanche-Transceivers-Due-to-Risk-of-Loss-of-Emergency-Communications",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/Avalanche-Transceiver-1.png",
+     "ancho": 350,
+     "alto": 350,
+     "bytes": 8620
+    },
+    {
+     "src": "img/material/avisos/pieps-pieps-pro-ips-2.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "PIEPS PRO IPS afectado (detrás)",
+     "pie": "PIEPS PRO IPS afectado (detrás)",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2025/Black-Diamond-Equipment-Recalls-PIEPS-Pro-IPS-Avalanche-Transceivers-Due-to-Risk-of-Loss-of-Emergency-Communications",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/Avalanche-Transceiver-2.png",
+     "ancho": 358,
+     "alto": 358,
+     "bytes": 12056
+    },
+    {
+     "src": "img/material/avisos/pieps-pieps-pro-ips-3.webp",
+     "modo": "guardada",
+     "rol": "lote",
+     "alt": "Dónde está el número de serie",
+     "pie": "Dónde está el número de serie",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2025/Black-Diamond-Equipment-Recalls-PIEPS-Pro-IPS-Avalanche-Transceivers-Due-to-Risk-of-Loss-of-Emergency-Communications",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/Avalanche-Transceiver-3.png",
+     "ancho": 316,
+     "alto": 442,
+     "bytes": 7158
+    }
+   ]
   },
   {
    "marca": "Edelrid",
@@ -535,7 +1142,30 @@
    "fuente": "fabricante",
    "estado": "activo",
    "id": "edelrid-cable-comfort-tri-baga-de-via--2024",
-   "foto": null
+   "fotos": [
+    {
+     "src": "https://edelrid.com/020-footer/Service/Recalls/cable-comfort-tri/4257/image-thumb__4257__product-category-card/ED_bild-text-container50_Cable-Comfort-Tri.7554a0df.jpg",
+     "modo": "incrustada",
+     "rol": "modelo",
+     "alt": "CABLE COMFORT TRI",
+     "pie": "CABLE COMFORT TRI",
+     "base": "fabricante",
+     "credito": "Foto: Edelrid, comunicado oficial",
+     "licencia": "Imagen publicada por Edelrid en su comunicado; se muestra desde su web, sin copiarla.",
+     "url_origen": "https://edelrid.com/ch-en/service/recalls/precautionary-call-safety-check-cable-comfort-tri"
+    },
+    {
+     "src": "https://edelrid.com/020-footer/Service/Recalls/cable-comfort-tri/4256/image-thumb__4256__two-part-media/ED_doppelbild-1_cable-comfort-tri.10db3b6a.jpg",
+     "modo": "incrustada",
+     "rol": "revisar",
+     "alt": "Zona que hay que revisar",
+     "pie": "Zona que hay que revisar",
+     "base": "fabricante",
+     "credito": "Foto: Edelrid, comunicado oficial",
+     "licencia": "Imagen publicada por Edelrid en su comunicado; se muestra desde su web, sin copiarla.",
+     "url_origen": "https://edelrid.com/ch-en/service/recalls/precautionary-call-safety-check-cable-comfort-tri"
+    }
+   ]
   },
   {
    "marca": "Mammut",
@@ -545,12 +1175,35 @@
    "fecha": "2024-11-08",
    "accion": "devolver",
    "resumen": "Por un error de montaje el interruptor principal puede quedar desalineado: con presión lateral pasa de emisión a búsqueda o se apaga. Enviar a Mammut para revisión/sustitución gratuita; no repararlo uno mismo.",
-   "url": "https://mammut.prezly.com/voluntary-recall-mammut-barryvox-2-and-barryvox-s2",
+   "url": "https://pr.mammut.com/voluntary-recall-mammut-barryvox-2-and-barryvox-s2",
    "url_comprobar": "",
    "fuente": "fabricante",
    "estado": "activo",
    "id": "mammut-barryvox-2-y-barryvox-s2-tempo-2024",
-   "foto": null
+   "fotos": [
+    {
+     "src": "https://cdn.uc.assets.prezly.com/5bffae30-b6ae-4941-88fa-39e250d4918d/-/preview/500x500/-/preview/-/format/auto/2620-00370_Barryvox%202.jpg",
+     "modo": "incrustada",
+     "rol": "modelo",
+     "alt": "Barryvox 2",
+     "pie": "Barryvox 2",
+     "base": "fabricante",
+     "credito": "Foto: Mammut, comunicado oficial",
+     "licencia": "Imagen publicada por Mammut en su comunicado; se muestra desde su web, sin copiarla.",
+     "url_origen": "https://pr.mammut.com/voluntary-recall-mammut-barryvox-2-and-barryvox-s2"
+    },
+    {
+     "src": "https://cdn.uc.assets.prezly.com/d6ec72f7-5725-48a1-9602-d8c0ec4093aa/-/preview/500x500/-/preview/-/format/auto/2620-00380_Barryvox%20S2.jpg",
+     "modo": "incrustada",
+     "rol": "modelo",
+     "alt": "Barryvox S2",
+     "pie": "Barryvox S2",
+     "base": "fabricante",
+     "credito": "Foto: Mammut, comunicado oficial",
+     "licencia": "Imagen publicada por Mammut en su comunicado; se muestra desde su web, sin copiarla.",
+     "url_origen": "https://pr.mammut.com/voluntary-recall-mammut-barryvox-2-and-barryvox-s2"
+    }
+   ]
   },
   {
    "marca": "Petzl",
@@ -565,7 +1218,68 @@
    "fuente": "cpsc",
    "estado": "activo",
    "id": "petzl-gym-pandion-y-panji-arneses-2024",
-   "foto": null
+   "fotos": [
+    {
+     "src": "img/material/avisos/petzl-gym-1.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "GYM (C032AA00)",
+     "pie": "GYM (C032AA00)",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2024/Petzl-America-Recalls-GYM-PANDION-and-PANJI-Climbing-Harnesses-Due-to-Fall-Hazard",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/gym-harness.png",
+     "ancho": 434,
+     "alto": 502,
+     "bytes": 10672
+    },
+    {
+     "src": "img/material/avisos/petzl-gym-2.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "PANDION (C029AA00 y C029AA01)",
+     "pie": "PANDION (C029AA00 y C029AA01)",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2024/Petzl-America-Recalls-GYM-PANDION-and-PANJI-Climbing-Harnesses-Due-to-Fall-Hazard",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/pandion-harness.png",
+     "ancho": 425,
+     "alto": 527,
+     "bytes": 11614
+    },
+    {
+     "src": "img/material/avisos/petzl-gym-3.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "PANJI (C028AA00)",
+     "pie": "PANJI (C028AA00)",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2024/Petzl-America-Recalls-GYM-PANDION-and-PANJI-Climbing-Harnesses-Due-to-Fall-Hazard",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/panji-harness.png",
+     "ancho": 381,
+     "alto": 470,
+     "bytes": 10818
+    },
+    {
+     "src": "img/material/avisos/petzl-gym-4.webp",
+     "modo": "guardada",
+     "rol": "lote",
+     "alt": "Formato del número de serie (etiqueta interior)",
+     "pie": "Formato del número de serie (etiqueta interior)",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2024/Petzl-America-Recalls-GYM-PANDION-and-PANJI-Climbing-Harnesses-Due-to-Fall-Hazard",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/harness-serial-numbers.png",
+     "ancho": 900,
+     "alto": 264,
+     "bytes": 12516
+    }
+   ]
   },
   {
    "marca": "Black Diamond",
@@ -580,7 +1294,38 @@
    "fuente": "fabricante",
    "estado": "activo",
    "id": "black-diamond-neve-strap-crampones-verdes-20-2024",
-   "foto": null
+   "fotos": [
+    {
+     "src": "img/material/avisos/black-diamond-neve-1.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "Neve Strap afectado",
+     "pie": "Neve Strap afectado",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2024/Black-Diamond-Equipment-Recalls-Neve-Strap-Crampons-and-Accessory-Kits-Due-to-Fall-Hazard",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/neve-strap.png",
+     "ancho": 597,
+     "alto": 597,
+     "bytes": 14574
+    },
+    {
+     "src": "img/material/avisos/black-diamond-neve-2.webp",
+     "modo": "guardada",
+     "rol": "lote",
+     "alt": "Código de fecha bajo la puntera",
+     "pie": "Código de fecha bajo la puntera",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2024/Black-Diamond-Equipment-Recalls-Neve-Strap-Crampons-and-Accessory-Kits-Due-to-Fall-Hazard",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/neve-strap-date-code.png",
+     "ancho": 586,
+     "alto": 586,
+     "bytes": 27664
+    }
+   ]
   },
   {
    "marca": "Simond (Decathlon)",
@@ -595,7 +1340,10 @@
    "fuente": "gov-uk",
    "estado": "activo",
    "id": "simond-decathl-cuerda-edge-rope-9-mm-x-80-m-4-2023",
-   "foto": null
+   "foto_boton": {
+    "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-simond-edge-rope-9mm-x-80m-and-edge-rope-9mm-x-100m-2310-0187",
+    "motivo": "El aviso oficial (gov.uk, OPSS) y el de Decathlon son PDF sin imagen suelta; no está en CPSC ni Safety Gate."
+   }
   },
   {
    "marca": "Simond (Decathlon)",
@@ -610,7 +1358,10 @@
    "fuente": "fabricante",
    "estado": "activo",
    "id": "simond-decathl-asegurador-tubik-abs-codigo-85-2023",
-   "foto": null
+   "foto_boton": {
+    "url": "https://www.decathlon.es/static/landings/servicios/seguridad-productos/pdf/Cartel%20A4-TUBIK-SIMOND-CAST.pdf",
+    "motivo": "El comunicado es un cartel en PDF de Decathlon (sin imagen suelta); no está en CPSC ni Safety Gate."
+   }
   },
   {
    "marca": "Climbing Technology",
@@ -625,7 +1376,19 @@
    "fuente": "fabricante",
    "estado": "activo",
    "id": "climbing-techn-arneses-integrales-gryphon-7h1-2023",
-   "foto": null
+   "fotos": [
+    {
+     "src": "https://www.climbingtechnology.com/wp-content/uploads/2023/05/Request_for_inspection-GRYPHON_cover.jpg",
+     "modo": "incrustada",
+     "rol": "modelo",
+     "alt": "Arneses Gryphon y Gryphon Ascender",
+     "pie": "Arneses Gryphon y Gryphon Ascender",
+     "base": "fabricante",
+     "credito": "Foto: Climbing Technology, comunicado oficial",
+     "licencia": "Imagen publicada por Climbing Technology en su comunicado; se muestra desde su web, sin copiarla.",
+     "url_origen": "https://climbingtechnology.com/en/alerts"
+    }
+   ]
   },
   {
    "marca": "Black Diamond",
@@ -640,7 +1403,23 @@
    "fuente": "cpsc",
    "estado": "activo",
    "id": "black-diamond-recon-lt-arva-fallo-de-firmwar-2023",
-   "foto": null
+   "fotos": [
+    {
+     "src": "img/material/avisos/black-diamond-recon-lt-arva-fallo-1.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "Recon LT afectado",
+     "pie": "Recon LT afectado",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2023/Black-Diamond-Equipment-Recalls-Recon-LT-Avalanche-Transceivers-Due-to-Risk-of-Loss-of-Emergency-Communication",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/black-diamond.png",
+     "ancho": 900,
+     "alto": 882,
+     "bytes": 14266
+    }
+   ]
   },
   {
    "marca": "Wild Country",
@@ -655,7 +1434,23 @@
    "fuente": "fabricante",
    "estado": "activo",
    "id": "wild-country-superlight-rocks-n-1-a-6-y-set-2023",
-   "foto": null
+   "fotos": [
+    {
+     "src": "img/material/avisos/wild-country-superlight-1.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "Superlight Rocks afectados (tallas por color)",
+     "pie": "Superlight Rocks afectados (tallas por color)",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2023/Salewa-USA-Recalls-Wild-Country-Superlight-Rocks-Cable-Wire-Chocks-Used-for-Climbing-Due-to-Fall-Hazard",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/wild-country.png",
+     "ancho": 900,
+     "alto": 326,
+     "bytes": 10920
+    }
+   ]
   },
   {
    "marca": "DMM",
@@ -670,7 +1465,38 @@
    "fuente": "fabricante",
    "estado": "activo",
    "id": "dmm-unidades-giratorias-compactas--2022",
-   "foto": null
+   "fotos": [
+    {
+     "src": "img/material/avisos/dmm-unidades-1.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "Swivel compacto en su envase",
+     "pie": "Swivel compacto en su envase",
+     "base": "safety-gate",
+     "credito": "Foto: Safety Gate (UE), alerta A12/1819/19",
+     "licencia": "Alerts from the Rapid Alert System for dangerous non-food products, published free of charge on the Safety Gate website (https://ec.europa.eu/safety-gate-alerts) © European Union, 2005 – 2026. Pie traducido al español.",
+     "url_origen": "https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/395081",
+     "url_imagen": "https://ec.europa.eu/safety-gate-alerts/public/api/notification/image/49156",
+     "ancho": 406,
+     "alto": 600,
+     "bytes": 18318
+    },
+    {
+     "src": "img/material/avisos/dmm-unidades-2.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "Swivel compacto en su envase",
+     "pie": "Swivel compacto en su envase",
+     "base": "safety-gate",
+     "credito": "Foto: Safety Gate (UE), alerta A12/1819/19",
+     "licencia": "Alerts from the Rapid Alert System for dangerous non-food products, published free of charge on the Safety Gate website (https://ec.europa.eu/safety-gate-alerts) © European Union, 2005 – 2026. Pie traducido al español.",
+     "url_origen": "https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/395081",
+     "url_imagen": "https://ec.europa.eu/safety-gate-alerts/public/api/notification/image/49158",
+     "ancho": 389,
+     "alto": 600,
+     "bytes": 18638
+    }
+   ]
   },
   {
    "marca": "Black Diamond",
@@ -685,7 +1511,38 @@
    "fuente": "cpsc",
    "estado": "activo",
    "id": "black-diamond-recon-bt-y-guide-bt-arva-2022",
-   "foto": null
+   "fotos": [
+    {
+     "src": "img/material/avisos/black-diamond-recon-bt-1.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "Recon BT y Guide BT afectados",
+     "pie": "Recon BT y Guide BT afectados",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2022/Black-Diamond-Equipment-Recalls-PIEPS-and-Black-Diamond-Avalanche-Transceivers-Due-to-Risk-of-Loss-of-Emergency-Communications",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/4_43.png",
+     "ancho": 670,
+     "alto": 334,
+     "bytes": 10514
+    },
+    {
+     "src": "img/material/avisos/black-diamond-recon-bt-2.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "PIEPS Pro BT y Powder BT (misma retirada)",
+     "pie": "PIEPS Pro BT y Powder BT (misma retirada)",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2022/Black-Diamond-Equipment-Recalls-PIEPS-and-Black-Diamond-Avalanche-Transceivers-Due-to-Risk-of-Loss-of-Emergency-Communications",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/1_85.png",
+     "ancho": 840,
+     "alto": 532,
+     "bytes": 19316
+    }
+   ]
   },
   {
    "marca": "Pieps",
@@ -700,7 +1557,53 @@
    "fuente": "cpsc",
    "estado": "activo",
    "id": "pieps-pieps-pro-bt-powder-bt-micro-b-2022",
-   "foto": null
+   "fotos": [
+    {
+     "src": "img/material/avisos/pieps-pieps-pro-bt-1.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "PIEPS Pro BT y Powder BT",
+     "pie": "PIEPS Pro BT y Powder BT",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2022/Black-Diamond-Equipment-Recalls-PIEPS-and-Black-Diamond-Avalanche-Transceivers-Due-to-Risk-of-Loss-of-Emergency-Communications",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/1_85.png",
+     "ancho": 840,
+     "alto": 532,
+     "bytes": 19316
+    },
+    {
+     "src": "img/material/avisos/pieps-pieps-pro-bt-2.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "PIEPS Micro BT (Button, Sensor, Race)",
+     "pie": "PIEPS Micro BT (Button, Sensor, Race)",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2022/Black-Diamond-Equipment-Recalls-PIEPS-and-Black-Diamond-Avalanche-Transceivers-Due-to-Risk-of-Loss-of-Emergency-Communications",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/3_52.png",
+     "ancho": 750,
+     "alto": 284,
+     "bytes": 21940
+    },
+    {
+     "src": "img/material/avisos/pieps-pieps-pro-bt-3.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "PIEPS DSP Sport, DSP Pro y DSP Pro Ice",
+     "pie": "PIEPS DSP Sport, DSP Pro y DSP Pro Ice",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2022/Black-Diamond-Equipment-Recalls-PIEPS-and-Black-Diamond-Avalanche-Transceivers-Due-to-Risk-of-Loss-of-Emergency-Communications",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/2_71.png",
+     "ancho": 756,
+     "alto": 362,
+     "bytes": 26390
+    }
+   ]
   },
   {
    "marca": "Petzl",
@@ -715,7 +1618,23 @@
    "fuente": "cpsc",
    "estado": "activo",
    "id": "petzl-scorpio-eashook-bagas-de-via-f-2022",
-   "foto": null
+   "fotos": [
+    {
+     "src": "img/material/avisos/petzl-scorpio-1.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "SCORPIO EASHOOK afectado",
+     "pie": "SCORPIO EASHOOK afectado",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2022/Petzl-Recalls-Lanyards-with-Carabiners-Due-to-Risk-of-Serious-Injury-or-Death",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/pic-1_13.png",
+     "ancho": 368,
+     "alto": 762,
+     "bytes": 12056
+    }
+   ]
   },
   {
    "marca": "Petzl",
@@ -730,7 +1649,23 @@
    "fuente": "fabricante",
    "estado": "activo",
    "id": "petzl-pirana-d005aa00-y-d005aa01-2022",
-   "foto": null
+   "fotos": [
+    {
+     "src": "img/material/avisos/petzl-pirana-1.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "PIRANA afectado",
+     "pie": "PIRANA afectado",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2022/Petzl-Recalls-PIRANA-Descender-Canyoneering-Devices-Due-to-Drowning-Risk",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/pic---1_0.png",
+     "ancho": 900,
+     "alto": 636,
+     "bytes": 20276
+    }
+   ]
   },
   {
    "marca": "Climbing Technology",
@@ -745,7 +1680,38 @@
    "fuente": "fabricante",
    "estado": "activo",
    "id": "climbing-techn-easy-speed-2f714-2021",
-   "foto": null
+   "fotos": [
+    {
+     "src": "img/material/avisos/climbing-techn-easy-speed-1.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "EASY SPEED afectado",
+     "pie": "EASY SPEED afectado",
+     "base": "safety-gate",
+     "credito": "Foto: Safety Gate (UE), alerta A12/00519/21",
+     "licencia": "Alerts from the Rapid Alert System for dangerous non-food products, published free of charge on the Safety Gate website (https://ec.europa.eu/safety-gate-alerts) © European Union, 2005 – 2026. Pie traducido al español.",
+     "url_origen": "https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/10003392",
+     "url_imagen": "https://ec.europa.eu/safety-gate-alerts/public/api/notification/image/10028082",
+     "ancho": 700,
+     "alto": 635,
+     "bytes": 60686
+    },
+    {
+     "src": "img/material/avisos/climbing-techn-easy-speed-2.webp",
+     "modo": "guardada",
+     "rol": "lote",
+     "alt": "Cara trasera con el número de lote y serie",
+     "pie": "Cara trasera con el número de lote y serie",
+     "base": "safety-gate",
+     "credito": "Foto: Safety Gate (UE), alerta A12/00519/21",
+     "licencia": "Alerts from the Rapid Alert System for dangerous non-food products, published free of charge on the Safety Gate website (https://ec.europa.eu/safety-gate-alerts) © European Union, 2005 – 2026. Pie traducido al español.",
+     "url_origen": "https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/10003392",
+     "url_imagen": "https://ec.europa.eu/safety-gate-alerts/public/api/notification/image/10028083",
+     "ancho": 700,
+     "alto": 618,
+     "bytes": 63824
+    }
+   ]
   },
   {
    "marca": "Pieps",
@@ -760,7 +1726,53 @@
    "fuente": "fabricante",
    "estado": "activo",
    "id": "pieps-pieps-dsp-sport-dsp-pro-y-dsp--2021",
-   "foto": null
+   "fotos": [
+    {
+     "src": "img/material/avisos/pieps-pieps-dsp-1.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "DSP Sport (verde/amarillo) y DSP Pro (negro/amarillo)",
+     "pie": "DSP Sport (verde/amarillo) y DSP Pro (negro/amarillo)",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2021/Black-Diamond-Recalls-PIEPS-DSP-Avalanche-Transceivers-Due-to-Risk-of-Loss-of-Emergency-Communications-One-Death-Reported",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/Picture1_97.png",
+     "ancho": 264,
+     "alto": 196,
+     "bytes": 10438
+    },
+    {
+     "src": "img/material/avisos/pieps-pieps-dsp-2.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "DSP Pro Ice (transparente/amarillo)",
+     "pie": "DSP Pro Ice (transparente/amarillo)",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2021/Black-Diamond-Recalls-PIEPS-DSP-Avalanche-Transceivers-Due-to-Risk-of-Loss-of-Emergency-Communications-One-Death-Reported",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/Picture2_80.png",
+     "ancho": 112,
+     "alto": 188,
+     "bytes": 5186
+    },
+    {
+     "src": "img/material/avisos/pieps-pieps-dsp-3.webp",
+     "modo": "guardada",
+     "rol": "revisar",
+     "alt": "Interruptor afectado (apagado/buscar/emitir)",
+     "pie": "Interruptor afectado (apagado/buscar/emitir)",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2021/Black-Diamond-Recalls-PIEPS-DSP-Avalanche-Transceivers-Due-to-Risk-of-Loss-of-Emergency-Communications-One-Death-Reported",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/Picture3_54.png",
+     "ancho": 250,
+     "alto": 228,
+     "bytes": 7532
+    }
+   ]
   },
   {
    "marca": "Edelrid",
@@ -775,7 +1787,41 @@
    "fuente": "fabricante",
    "estado": "activo",
    "id": "edelrid-maillon-rapide-8-mm-acero-zinc-2021",
-   "foto": null
+   "fotos": [
+    {
+     "src": "https://edelrid.com/020-footer/Service/Recalls/peguet-maillon/791/image-thumb__791__blog-image--full/ED_Bild_carabiner_Peguet.4cd9f1a7.jpg",
+     "modo": "incrustada",
+     "rol": "modelo",
+     "alt": "Maillon Rapide 8 mm zincado",
+     "pie": "Maillon Rapide 8 mm zincado",
+     "base": "fabricante",
+     "credito": "Foto: Edelrid, comunicado oficial",
+     "licencia": "Imagen publicada por Edelrid en su comunicado; se muestra desde su web, sin copiarla.",
+     "url_origen": "https://edelrid.com/ch-en/service/recalls/call-for-security-check-for-peguet-maillon-rapide-sas"
+    },
+    {
+     "src": "https://edelrid.com/020-footer/Service/Recalls/peguet-maillon/788/image-thumb__788__blog-image--full/ED_chargennummer_Peguet.2193fd08.jpg",
+     "modo": "incrustada",
+     "rol": "lote",
+     "alt": "Dónde está el número de lote",
+     "pie": "Dónde está el número de lote",
+     "base": "fabricante",
+     "credito": "Foto: Edelrid, comunicado oficial",
+     "licencia": "Imagen publicada por Edelrid en su comunicado; se muestra desde su web, sin copiarla.",
+     "url_origen": "https://edelrid.com/ch-en/service/recalls/call-for-security-check-for-peguet-maillon-rapide-sas"
+    },
+    {
+     "src": "https://edelrid.com/020-footer/Service/Recalls/peguet-maillon/3010/image-thumb__3010__blog-image--full/ED_Products_Peguet_EN.c1784a36.jpg",
+     "modo": "incrustada",
+     "rol": "modelo",
+     "alt": "Productos Edelrid que lo llevan",
+     "pie": "Productos Edelrid que lo llevan",
+     "base": "fabricante",
+     "credito": "Foto: Edelrid, comunicado oficial",
+     "licencia": "Imagen publicada por Edelrid en su comunicado; se muestra desde su web, sin copiarla.",
+     "url_origen": "https://edelrid.com/ch-en/service/recalls/call-for-security-check-for-peguet-maillon-rapide-sas"
+    }
+   ]
   },
   {
    "marca": "Salewa (Stubai)",
@@ -790,7 +1836,30 @@
    "fuente": "fabricante",
    "estado": "activo",
    "id": "salewa-stubai-pitones-de-anilla-art-418-ring-2021",
-   "foto": null
+   "fotos": [
+    {
+     "src": "https://cdn.media.amplience.net/i/oberalp/Recall-1FZDJRkikHv8Kk_800x800?w=628",
+     "modo": "incrustada",
+     "rol": "modelo",
+     "alt": "Pitones de anilla Art. 417, 418 y 419",
+     "pie": "Pitones de anilla Art. 417, 418 y 419",
+     "base": "fabricante",
+     "credito": "Foto: Salewa, comunicado oficial",
+     "licencia": "Imagen publicada por Salewa en su comunicado; se muestra desde su web, sin copiarla.",
+     "url_origen": "https://www.salewa.com/recall"
+    },
+    {
+     "src": "https://cdn.media.amplience.net/i/oberalp/Recall-2_800x800?w=628",
+     "modo": "incrustada",
+     "rol": "lote",
+     "alt": "Marcado que hay que mirar",
+     "pie": "Marcado que hay que mirar",
+     "base": "fabricante",
+     "credito": "Foto: Salewa, comunicado oficial",
+     "licencia": "Imagen publicada por Salewa en su comunicado; se muestra desde su web, sin copiarla.",
+     "url_origen": "https://www.salewa.com/recall"
+    }
+   ]
   },
   {
    "marca": "Simond (Decathlon)",
@@ -805,7 +1874,23 @@
    "fuente": "fabricante",
    "estado": "activo",
    "id": "simond-decathl-disipador-de-via-ferrata-vital-2020",
-   "foto": null
+   "fotos": [
+    {
+     "src": "img/material/avisos/simond-decathl-disipador-1.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "Vitalink afectado",
+     "pie": "Vitalink afectado",
+     "base": "safety-gate",
+     "credito": "Foto: Safety Gate (UE), alerta A11/00101/20",
+     "licencia": "Alerts from the Rapid Alert System for dangerous non-food products, published free of charge on the Safety Gate website (https://ec.europa.eu/safety-gate-alerts) © European Union, 2005 – 2026. Pie traducido al español.",
+     "url_origen": "https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/10002414",
+     "url_imagen": "https://ec.europa.eu/safety-gate-alerts/public/api/notification/image/10019997",
+     "ancho": 700,
+     "alto": 700,
+     "bytes": 29654
+    }
+   ]
   },
   {
    "marca": "Petzl",
@@ -820,7 +1905,38 @@
    "fuente": "cpsc",
    "estado": "activo",
    "id": "petzl-cuerdas-semiestaticas-axis-par-2020",
-   "foto": null
+   "fotos": [
+    {
+     "src": "img/material/avisos/petzl-cuerdas-1.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "Cuerda semiestática afectada",
+     "pie": "Cuerda semiestática afectada",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2020/Petzl-Recalls-Safety-Ropes-Due-to-Fall-and-Injury-Hazard",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/1-93203AM.png",
+     "ancho": 616,
+     "alto": 400,
+     "bytes": 30288
+    },
+    {
+     "src": "img/material/avisos/petzl-cuerdas-2.webp",
+     "modo": "guardada",
+     "rol": "lote",
+     "alt": "Marcado de la cuerda en la etiqueta del extremo",
+     "pie": "Marcado de la cuerda en la etiqueta del extremo",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2020/Petzl-Recalls-Safety-Ropes-Due-to-Fall-and-Injury-Hazard",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/4-93244AM.png",
+     "ancho": 639,
+     "alto": 900,
+     "bytes": 22936
+    }
+   ]
   },
   {
    "marca": "Edelrid",
@@ -835,7 +1951,41 @@
    "fuente": "fabricante",
    "estado": "activo",
    "id": "edelrid-fijaciones-blandas-soft-bindin-2020",
-   "foto": null
+   "fotos": [
+    {
+     "src": "https://edelrid.com/020-footer/Service/Recalls/crampon-binding/802/image-thumb__802__blog-image--full/Service_Recalls-Warnhinweis_Crampon_01_2020.png.ea9e0432.jpg",
+     "modo": "incrustada",
+     "rol": "modelo",
+     "alt": "Fijaciones blandas Soft Front y Soft Back",
+     "pie": "Fijaciones blandas Soft Front y Soft Back",
+     "base": "fabricante",
+     "credito": "Foto: Edelrid, comunicado oficial",
+     "licencia": "Imagen publicada por Edelrid en su comunicado; se muestra desde su web, sin copiarla.",
+     "url_origen": "https://edelrid.com/ch-en/service/recalls/call-for-inspection-of-crampon-soft-bindings"
+    },
+    {
+     "src": "https://edelrid.com/020-footer/Service/Recalls/crampon-binding/801/image-thumb__801__blog-image--full/Service_Recalls-Warnhinweis_Crampon_02_2020.876900b3.jpg",
+     "modo": "incrustada",
+     "rol": "modelo",
+     "alt": "Crampones que las llevan",
+     "pie": "Crampones que las llevan",
+     "base": "fabricante",
+     "credito": "Foto: Edelrid, comunicado oficial",
+     "licencia": "Imagen publicada por Edelrid en su comunicado; se muestra desde su web, sin copiarla.",
+     "url_origen": "https://edelrid.com/ch-en/service/recalls/call-for-inspection-of-crampon-soft-bindings"
+    },
+    {
+     "src": "https://edelrid.com/020-footer/Service/Recalls/crampon-binding/800/image-thumb__800__blog-image--full/Service_Recalls-Warnhinweis_Crampon_06_2020.14c0343f.jpg",
+     "modo": "incrustada",
+     "rol": "modelo",
+     "alt": "Crampones que las llevan",
+     "pie": "Crampones que las llevan",
+     "base": "fabricante",
+     "credito": "Foto: Edelrid, comunicado oficial",
+     "licencia": "Imagen publicada por Edelrid en su comunicado; se muestra desde su web, sin copiarla.",
+     "url_origen": "https://edelrid.com/ch-en/service/recalls/call-for-inspection-of-crampon-soft-bindings"
+    }
+   ]
   },
   {
    "marca": "Simond (Decathlon)",
@@ -850,7 +2000,23 @@
    "fuente": "health-canada",
    "estado": "activo",
    "id": "simond-decathl-asegurador-toucan-light-art-25-2019",
-   "foto": null
+   "fotos": [
+    {
+     "src": "img/material/avisos/simond-decathl-asegurador-toucan-1.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "Toucan Light afectado",
+     "pie": "Toucan Light afectado",
+     "base": "safety-gate",
+     "credito": "Foto: Safety Gate (UE), alerta A12/1272/19",
+     "licencia": "Alerts from the Rapid Alert System for dangerous non-food products, published free of charge on the Safety Gate website (https://ec.europa.eu/safety-gate-alerts) © European Union, 2005 – 2026. Pie traducido al español.",
+     "url_origen": "https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/379563",
+     "url_imagen": "https://ec.europa.eu/safety-gate-alerts/public/api/notification/image/47971",
+     "ancho": 600,
+     "alto": 518,
+     "bytes": 10652
+    }
+   ]
   },
   {
    "marca": "Simond (Decathlon)",
@@ -865,7 +2031,38 @@
    "fuente": "health-canada",
    "estado": "activo",
    "id": "simond-decathl-mosqueton-de-rosca-rocky-art-1-2019",
-   "foto": null
+   "fotos": [
+    {
+     "src": "img/material/avisos/simond-decathl-mosqueton-de-rosca-1.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "Rocky de rosca, amarillo",
+     "pie": "Rocky de rosca, amarillo",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2019/Decathlon-USA-Recalls-Carabiners-Due-to-Risk-of-Serious-Injury-or-Death",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/Screen Shot 2019-08-29 at 10.06.13 AM.png",
+     "ancho": 650,
+     "alto": 862,
+     "bytes": 14424
+    },
+    {
+     "src": "img/material/avisos/simond-decathl-mosqueton-de-rosca-2.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "Rocky de rosca, azul",
+     "pie": "Rocky de rosca, azul",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2019/Decathlon-USA-Recalls-Carabiners-Due-to-Risk-of-Serious-Injury-or-Death",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/Screen Shot 2019-08-29 at 10.06.21 AM.png",
+     "ancho": 660,
+     "alto": 878,
+     "bytes": 17390
+    }
+   ]
   },
   {
    "marca": "Edelrid",
@@ -880,7 +2077,38 @@
    "fuente": "fabricante",
    "estado": "activo",
    "id": "edelrid-turn-polea-2019",
-   "foto": null
+   "fotos": [
+    {
+     "src": "img/material/avisos/edelrid-turn-1.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "Polea TURN",
+     "pie": "Polea TURN",
+     "base": "safety-gate",
+     "credito": "Foto: Safety Gate (UE), alerta A12/0643/19",
+     "licencia": "Alerts from the Rapid Alert System for dangerous non-food products, published free of charge on the Safety Gate website (https://ec.europa.eu/safety-gate-alerts) © European Union, 2005 – 2026. Pie traducido al español.",
+     "url_origen": "https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/362045",
+     "url_imagen": "https://ec.europa.eu/safety-gate-alerts/public/api/notification/image/46557",
+     "ancho": 379,
+     "alto": 600,
+     "bytes": 33764
+    },
+    {
+     "src": "img/material/avisos/edelrid-turn-2.webp",
+     "modo": "guardada",
+     "rol": "lote",
+     "alt": "Dónde está el número de lote",
+     "pie": "Dónde está el número de lote",
+     "base": "safety-gate",
+     "credito": "Foto: Safety Gate (UE), alerta A12/0643/19",
+     "licencia": "Alerts from the Rapid Alert System for dangerous non-food products, published free of charge on the Safety Gate website (https://ec.europa.eu/safety-gate-alerts) © European Union, 2005 – 2026. Pie traducido al español.",
+     "url_origen": "https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/362045",
+     "url_imagen": "https://ec.europa.eu/safety-gate-alerts/public/api/notification/image/46556",
+     "ancho": 600,
+     "alto": 389,
+     "bytes": 40324
+    }
+   ]
   },
   {
    "marca": "Ocun",
@@ -895,7 +2123,53 @@
    "fuente": "fabricante",
    "estado": "activo",
    "id": "ocun-set-de-via-ferrata-torq-2-0398-2019",
-   "foto": null
+   "fotos": [
+    {
+     "src": "img/material/avisos/ocun-set-de-via-ferrata-torq-1.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "Set de vía ferrata TORQ 2",
+     "pie": "Set de vía ferrata TORQ 2",
+     "base": "safety-gate",
+     "credito": "Foto: Safety Gate (UE), alerta A12/0398/19",
+     "licencia": "Alerts from the Rapid Alert System for dangerous non-food products, published free of charge on the Safety Gate website (https://ec.europa.eu/safety-gate-alerts) © European Union, 2005 – 2026. Pie traducido al español.",
+     "url_origen": "https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/357451",
+     "url_imagen": "https://ec.europa.eu/safety-gate-alerts/public/api/notification/image/46186",
+     "ancho": 227,
+     "alto": 600,
+     "bytes": 9870
+    },
+    {
+     "src": "img/material/avisos/ocun-set-de-via-ferrata-torq-2.webp",
+     "modo": "guardada",
+     "rol": "lote",
+     "alt": "Etiqueta con lote y fecha",
+     "pie": "Etiqueta con lote y fecha",
+     "base": "safety-gate",
+     "credito": "Foto: Safety Gate (UE), alerta A12/0398/19",
+     "licencia": "Alerts from the Rapid Alert System for dangerous non-food products, published free of charge on the Safety Gate website (https://ec.europa.eu/safety-gate-alerts) © European Union, 2005 – 2026. Pie traducido al español.",
+     "url_origen": "https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/357451",
+     "url_imagen": "https://ec.europa.eu/safety-gate-alerts/public/api/notification/image/46188",
+     "ancho": 600,
+     "alto": 533,
+     "bytes": 17608
+    },
+    {
+     "src": "img/material/avisos/ocun-set-de-via-ferrata-torq-3.webp",
+     "modo": "guardada",
+     "rol": "lote",
+     "alt": "Etiqueta con artículo y lote",
+     "pie": "Etiqueta con artículo y lote",
+     "base": "safety-gate",
+     "credito": "Foto: Safety Gate (UE), alerta A12/0398/19",
+     "licencia": "Alerts from the Rapid Alert System for dangerous non-food products, published free of charge on the Safety Gate website (https://ec.europa.eu/safety-gate-alerts) © European Union, 2005 – 2026. Pie traducido al español.",
+     "url_origen": "https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/357451",
+     "url_imagen": "https://ec.europa.eu/safety-gate-alerts/public/api/notification/image/46189",
+     "ancho": 393,
+     "alto": 600,
+     "bytes": 24162
+    }
+   ]
   },
   {
    "marca": "Edelrid",
@@ -910,7 +2184,30 @@
    "fuente": "fabricante",
    "estado": "activo",
    "id": "edelrid-hms-bulletproof-triple-y-tripl-2018",
-   "foto": null
+   "fotos": [
+    {
+     "src": "https://edelrid.com/020-footer/Service/Recalls/hms-bulletproof/822/image-thumb__822__blog-image--full/Service_Sicherheitsueberpruefung_HMS-Bulletproof.ba618e2d.jpg",
+     "modo": "incrustada",
+     "rol": "modelo",
+     "alt": "HMS Bulletproof Triple, Triple FG y kits que los llevan",
+     "pie": "HMS Bulletproof Triple, Triple FG y kits que los llevan",
+     "base": "fabricante",
+     "credito": "Foto: Edelrid, comunicado oficial",
+     "licencia": "Imagen publicada por Edelrid en su comunicado; se muestra desde su web, sin copiarla.",
+     "url_origen": "https://edelrid.com/ch-en/service/recalls/call-for-safety-check-hms-bulletproof-triple-triple-fg"
+    },
+    {
+     "src": "https://edelrid.com/020-footer/Service/Recalls/hms-bulletproof/827/image-thumb__827__blog-image--full/Service_Sicherheitsueberpruefung_HMS-Bulletproof_Pruefanweisung01_EN.578b9b92.jpg",
+     "modo": "incrustada",
+     "rol": "lote",
+     "alt": "Comprobar la fecha de fabricación (CHECK / OK)",
+     "pie": "Comprobar la fecha de fabricación (CHECK / OK)",
+     "base": "fabricante",
+     "credito": "Foto: Edelrid, comunicado oficial",
+     "licencia": "Imagen publicada por Edelrid en su comunicado; se muestra desde su web, sin copiarla.",
+     "url_origen": "https://edelrid.com/ch-en/service/recalls/call-for-safety-check-hms-bulletproof-triple-triple-fg"
+    }
+   ]
   },
   {
    "marca": "Ortovox",
@@ -925,7 +2222,53 @@
    "fuente": "cpsc",
    "estado": "activo",
    "id": "ortovox-3-arva-modelos-1137000006-1137-2018",
-   "foto": null
+   "fotos": [
+    {
+     "src": "img/material/avisos/ortovox-3-1.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "3+ modelo 1137000006",
+     "pie": "3+ modelo 1137000006",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2018/ORTOVOX-Recalls-Avalanche-Transceivers-Due-to-Loss-of-Emergency-Communications-Capability",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/1072_1.png",
+     "ancho": 262,
+     "alto": 310,
+     "bytes": 4850
+    },
+    {
+     "src": "img/material/avisos/ortovox-3-2.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "3+ modelo 1137000002",
+     "pie": "3+ modelo 1137000002",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2018/ORTOVOX-Recalls-Avalanche-Transceivers-Due-to-Loss-of-Emergency-Communications-Capability",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/1072_2.png",
+     "ancho": 297,
+     "alto": 284,
+     "bytes": 3254
+    },
+    {
+     "src": "img/material/avisos/ortovox-3-3.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "3+ modelo 1137000001",
+     "pie": "3+ modelo 1137000001",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2018/ORTOVOX-Recalls-Avalanche-Transceivers-Due-to-Loss-of-Emergency-Communications-Capability",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/1072_3.png",
+     "ancho": 224,
+     "alto": 267,
+     "bytes": 2778
+    }
+   ]
   },
   {
    "marca": "Fixe",
@@ -940,7 +2283,10 @@
    "fuente": "fabricante",
    "estado": "activo",
    "id": "fixe-chapas-fixe-1-plx-y-reuniones--2017",
-   "foto": null
+   "foto_boton": {
+    "url": "https://www.fixeclimbing.com/public/RECALL-FIXE%2024-10-2017_EN.pdf",
+    "motivo": "El comunicado de Fixe es un PDF y su web no permite la lectura automática (robots.txt); no está en CPSC ni Safety Gate."
+   }
   },
   {
    "marca": "Edelrid",
@@ -955,7 +2301,23 @@
    "fuente": "fabricante",
    "estado": "activo",
    "id": "edelrid-mega-jul-sf",
-   "foto": null
+   "fotos": [
+    {
+     "src": "img/material/avisos/edelrid-mega-jul-1.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "MEGA JUL",
+     "pie": "MEGA JUL",
+     "base": "safety-gate",
+     "credito": "Foto: Safety Gate (UE), alerta A12/02970/23",
+     "licencia": "Alerts from the Rapid Alert System for dangerous non-food products, published free of charge on the Safety Gate website (https://ec.europa.eu/safety-gate-alerts) © European Union, 2005 – 2026. Pie traducido al español.",
+     "url_origen": "https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/10010980",
+     "url_imagen": "https://ec.europa.eu/safety-gate-alerts/public/api/notification/image/10102873",
+     "ancho": 426,
+     "alto": 512,
+     "bytes": 9812
+    }
+   ]
   },
   {
    "marca": "Edelrid",
@@ -970,7 +2332,41 @@
    "fuente": "fabricante",
    "estado": "activo",
    "id": "edelrid-crampones-con-fijacion-automat-sf",
-   "foto": null
+   "fotos": [
+    {
+     "src": "https://edelrid.com/020-footer/Service/Recalls/steigeisen-23/2709/image-thumb__2709__blog-image--inline/ED_bild-1_SteigeisenAufruf.313139d2.jpg",
+     "modo": "incrustada",
+     "rol": "revisar",
+     "alt": "Pieza de la fijación que hay que revisar",
+     "pie": "Pieza de la fijación que hay que revisar",
+     "base": "fabricante",
+     "credito": "Foto: Edelrid, comunicado oficial",
+     "licencia": "Imagen publicada por Edelrid en su comunicado; se muestra desde su web, sin copiarla.",
+     "url_origen": "https://edelrid.com/ch-en/service/recalls/precautionary-call-for-a-safety-check-on-crampons-with-automatic-binding"
+    },
+    {
+     "src": "https://edelrid.com/020-footer/Service/Recalls/steigeisen-23/2713/image-thumb__2713__blog-image--inline/ED_bild-2EN_SteigeisenAufruf.1782465a.jpg",
+     "modo": "incrustada",
+     "rol": "modelo",
+     "alt": "Modelos afectados",
+     "pie": "Modelos afectados",
+     "base": "fabricante",
+     "credito": "Foto: Edelrid, comunicado oficial",
+     "licencia": "Imagen publicada por Edelrid en su comunicado; se muestra desde su web, sin copiarla.",
+     "url_origen": "https://edelrid.com/ch-en/service/recalls/precautionary-call-for-a-safety-check-on-crampons-with-automatic-binding"
+    },
+    {
+     "src": "https://edelrid.com/020-footer/Service/Recalls/steigeisen-23/2711/image-thumb__2711__blog-image--full/ED_bild-3_SteigeisenAufruf.1144ea10.jpg",
+     "modo": "incrustada",
+     "rol": "revisar",
+     "alt": "Montaje mal (WRONG) y bien (RIGHT)",
+     "pie": "Montaje mal (WRONG) y bien (RIGHT)",
+     "base": "fabricante",
+     "credito": "Foto: Edelrid, comunicado oficial",
+     "licencia": "Imagen publicada por Edelrid en su comunicado; se muestra desde su web, sin copiarla.",
+     "url_origen": "https://edelrid.com/ch-en/service/recalls/precautionary-call-for-a-safety-check-on-crampons-with-automatic-binding"
+    }
+   ]
   },
   {
    "marca": "Edelrid",
@@ -985,7 +2381,53 @@
    "fuente": "fabricante",
    "estado": "activo",
    "id": "edelrid-screw-gate-d-bulon-anilla-d-ro-sf",
-   "foto": null
+   "fotos": [
+    {
+     "src": "img/material/avisos/edelrid-screw-gate-1.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "Anilla Screw-D-Ring afectada",
+     "pie": "Anilla Screw-D-Ring afectada",
+     "base": "safety-gate",
+     "credito": "Foto: Safety Gate (UE), alerta A12/00293/22",
+     "licencia": "Alerts from the Rapid Alert System for dangerous non-food products, published free of charge on the Safety Gate website (https://ec.europa.eu/safety-gate-alerts) © European Union, 2005 – 2026. Pie traducido al español.",
+     "url_origen": "https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/10005488",
+     "url_imagen": "https://ec.europa.eu/safety-gate-alerts/public/api/notification/image/10047494",
+     "ancho": 314,
+     "alto": 402,
+     "bytes": 4476
+    },
+    {
+     "src": "img/material/avisos/edelrid-screw-gate-2.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "Va en el arnés CORE PLUS TRIPLE LOCK",
+     "pie": "Va en el arnés CORE PLUS TRIPLE LOCK",
+     "base": "safety-gate",
+     "credito": "Foto: Safety Gate (UE), alerta A12/00293/22",
+     "licencia": "Alerts from the Rapid Alert System for dangerous non-food products, published free of charge on the Safety Gate website (https://ec.europa.eu/safety-gate-alerts) © European Union, 2005 – 2026. Pie traducido al español.",
+     "url_origen": "https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/10005488",
+     "url_imagen": "https://ec.europa.eu/safety-gate-alerts/public/api/notification/image/10047495",
+     "ancho": 451,
+     "alto": 521,
+     "bytes": 11074
+    },
+    {
+     "src": "img/material/avisos/edelrid-screw-gate-3.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "Va en el arnés TREECORE TRIPLE LOCK",
+     "pie": "Va en el arnés TREECORE TRIPLE LOCK",
+     "base": "safety-gate",
+     "credito": "Foto: Safety Gate (UE), alerta A12/00293/22",
+     "licencia": "Alerts from the Rapid Alert System for dangerous non-food products, published free of charge on the Safety Gate website (https://ec.europa.eu/safety-gate-alerts) © European Union, 2005 – 2026. Pie traducido al español.",
+     "url_origen": "https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/10005488",
+     "url_imagen": "https://ec.europa.eu/safety-gate-alerts/public/api/notification/image/10047496",
+     "ancho": 464,
+     "alto": 539,
+     "bytes": 13620
+    }
+   ]
   },
   {
    "marca": "Edelrid",
@@ -1000,7 +2442,30 @@
    "fuente": "fabricante",
    "estado": "activo",
    "id": "edelrid-ohm-ii-ohmega-y-fuse-sf",
-   "foto": null
+   "fotos": [
+    {
+     "src": "https://edelrid.com/020-footer/Service/Recalls/ohm-ohmega-fuse/5200/image-thumb__5200__blog-image--full/ED_bild_OhmOhmegaFuse.515b05cd.jpg",
+     "modo": "incrustada",
+     "rol": "modelo",
+     "alt": "OHMEGA, OHM II y FUSE",
+     "pie": "OHMEGA, OHM II y FUSE",
+     "base": "fabricante",
+     "credito": "Foto: Edelrid, comunicado oficial",
+     "licencia": "Imagen publicada por Edelrid en su comunicado; se muestra desde su web, sin copiarla.",
+     "url_origen": "https://edelrid.com/ch-en/service/recalls/general-safety-notice-ohm-ohmega-fuse"
+    },
+    {
+     "src": "https://edelrid.com/020-footer/Service/Recalls/ohm-ohmega-fuse/5209/image-thumb__5209__blog-image--inline/ED_bild_Screw_EN.cfea3426.jpg",
+     "modo": "incrustada",
+     "rol": "revisar",
+     "alt": "Tornillo que hay que revisar",
+     "pie": "Tornillo que hay que revisar",
+     "base": "fabricante",
+     "credito": "Foto: Edelrid, comunicado oficial",
+     "licencia": "Imagen publicada por Edelrid en su comunicado; se muestra desde su web, sin copiarla.",
+     "url_origen": "https://edelrid.com/ch-en/service/recalls/general-safety-notice-ohm-ohmega-fuse"
+    }
+   ]
   },
   {
    "marca": "Austrialpin",
@@ -1015,7 +2480,19 @@
    "fuente": "fabricante",
    "estado": "activo",
    "id": "austrialpin-mosqueton-de-cierre-simple-uni-sf",
-   "foto": null
+   "fotos": [
+    {
+     "src": "https://www.austrialpin.at/typo3temp/assets/_processed_/f/2/csm_Karabiner-Austrialpin1_04_1fdfd8566f.jpg",
+     "modo": "incrustada",
+     "rol": "modelo",
+     "alt": "UNIVERSAL KZ01A/KZ01B afectado, con el marcado",
+     "pie": "UNIVERSAL KZ01A/KZ01B afectado, con el marcado",
+     "base": "fabricante",
+     "credito": "Foto: Austrialpin, comunicado oficial",
+     "licencia": "Imagen publicada por Austrialpin en su comunicado; se muestra desde su web, sin copiarla.",
+     "url_origen": "https://austrialpin.at/en/recall-universal-snap-gate-carabiner-kz01a-and-kz01b"
+    }
+   ]
   }
  ]
 }

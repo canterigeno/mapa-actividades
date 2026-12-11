@@ -1,6 +1,7 @@
 # Avisos de material (CanterMaps v3.54, 2026-12-10 23:53, chat CanterMaps avisos de material; encargo de Rafael 23:14).
 # Cada semana revisa las fuentes OFICIALES (páginas de avisos de las marcas y API de la CPSC) con herramientas/avisos_material.py
 # y apunta los enlaces nuevos en propuestas/avisos-material-nuevos.json. NO publica nada en avisos-material.json: si hay nuevos,
+# v3.61 (2026-12-11 11:05, chat CanterMaps fotos reales avisos): además comprueba las fotos de los avisos (herramientas/comprueba_fotos_avisos.py) y abre un issue si alguna no responde.
 # abre un issue «Avisos de material: N nuevos para revisar» para que Rafael o un chat los lean y los pasen a mano.
 name: Avisos de material (revisión semanal)
 on:
@@ -17,14 +18,19 @@ jobs:
       - name: Revisa las fuentes
         id: rev
         run: python3 -u herramientas/avisos_material.py
+      # v3.61 (2026-12-11, chat CanterMaps fotos reales avisos): comprueba que las fotos de los avisos sigan respondiendo
+      # (las incrustadas desde la web del fabricante pueden cambiar de dirección). Informe en propuestas/avisos-fotos-estado.json.
+      - name: Comprueba las fotos de los avisos
+        id: fotos
+        run: python3 -u herramientas/comprueba_fotos_avisos.py
       - name: Guarda las propuestas
         run: |
           git config user.name "verificador-cantermaps"; git config user.email "verificador@cantermaps.com"
-          cp propuestas/avisos-material-nuevos.json "$RUNNER_TEMP/am.json"
+          cp propuestas/avisos-material-nuevos.json "$RUNNER_TEMP/am.json"; cp propuestas/avisos-fotos-estado.json "$RUNNER_TEMP/af.json"
           git reset -q --hard; git pull -q --rebase origin main
-          cp "$RUNNER_TEMP/am.json" propuestas/avisos-material-nuevos.json
-          git add propuestas/avisos-material-nuevos.json
-          git commit -qm "Avisos de material: revisión semanal $(date -u +%F), ${{ steps.rev.outputs.nuevos }} nuevos por revisar (propuestas, sin publicar)" || exit 0
+          cp "$RUNNER_TEMP/am.json" propuestas/avisos-material-nuevos.json; cp "$RUNNER_TEMP/af.json" propuestas/avisos-fotos-estado.json
+          git add propuestas/avisos-material-nuevos.json propuestas/avisos-fotos-estado.json
+          git commit -qm "Avisos de material: revisión semanal $(date -u +%F), ${{ steps.rev.outputs.nuevos }} nuevos por revisar, ${{ steps.fotos.outputs.rotas }} fotos rotas (propuestas, sin publicar)" || exit 0
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 20; done
       - name: Avisa si hay nuevos
         if: steps.rev.outputs.nuevos != '0'
@@ -32,3 +38,9 @@ jobs:
         run: |
           gh api repos/${{ github.repository }}/issues -f title="Avisos de material: ${{ steps.rev.outputs.nuevos }} nuevos para revisar ($(date -u +%F))" \
             -f body="La revisión semanal ha encontrado ${{ steps.rev.outputs.nuevos }} enlaces nuevos en las fuentes oficiales. Están en propuestas/avisos-material-nuevos.json («nuevos», estado «por revisar»). Hay que leer cada comunicado oficial y, si es un aviso de material de montaña, pasarlo a avisos-material.json con un resumen propio (sin inventar datos). Nada se ha publicado solo."
+      - name: Avisa si hay fotos rotas
+        if: steps.fotos.outputs.rotas != '0'
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          gh api repos/${{ github.repository }}/issues -f title="Avisos de material: ${{ steps.fotos.outputs.rotas }} fotos rotas ($(date -u +%F))" \
+            -f body="La comprobación semanal ha encontrado fotos de avisos que ya no responden (lista en propuestas/avisos-fotos-estado.json, filas con ok=false). En la web, si una foto incrustada no carga, sale el botón «Ver foto oficial del modelo afectado». Hay que buscar la nueva dirección de la imagen en el COMUNICADO OFICIAL (nunca en tiendas, foros o blogs) y corregir avisos-material.json."

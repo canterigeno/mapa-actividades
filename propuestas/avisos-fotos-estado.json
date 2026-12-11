@@ -1,0 +1,738 @@
+{
+ "_nota": "Informe de herramientas/comprueba_fotos_avisos.py. Si una foto incrustada del fabricante deja de responder, la web muestra el botón «Ver foto oficial»; hay que buscar la nueva URL en el comunicado oficial.",
+ "comprobado": "2026-12-11 10:30 UTC",
+ "rotas": 0,
+ "filas": [
+  {
+   "id": "camp-x-dream-3570-x-dream-total-dry-2026",
+   "modo": "guardada",
+   "src": "img/material/avisos/camp-x-dream-1.webp",
+   "ok": true,
+   "detalle": "11.7 KB"
+  },
+  {
+   "id": "camp-x-dream-3570-x-dream-total-dry-2026",
+   "modo": "guardada",
+   "src": "img/material/avisos/camp-x-dream-2.webp",
+   "ok": true,
+   "detalle": "14.0 KB"
+  },
+  {
+   "id": "grivel-barra-bi-fold-bar-16-19-22-rbb-2026",
+   "modo": "incrustada",
+   "src": "https://grivel.com/cdn/shop/files/19_BiFold.png?v=1790775775&width=1000",
+   "ok": true,
+   "detalle": "200 image/png"
+  },
+  {
+   "id": "simond-decathl-cintas-expres-alpinism-11-cm-4-2026",
+   "modo": "guardada",
+   "src": "img/material/avisos/simond-decathl-cintas-1.webp",
+   "ok": true,
+   "detalle": "15.7 KB"
+  },
+  {
+   "id": "simond-decathl-cintas-expres-alpinism-11-cm-4-2026",
+   "modo": "guardada",
+   "src": "img/material/avisos/simond-decathl-cintas-2.webp",
+   "ok": true,
+   "detalle": "16.5 KB"
+  },
+  {
+   "id": "petzl-simba-climbing-simba-park-y-sw-2026",
+   "modo": "guardada",
+   "src": "img/material/avisos/petzl-simba-1.webp",
+   "ok": true,
+   "detalle": "26.7 KB"
+  },
+  {
+   "id": "petzl-simba-climbing-simba-park-y-sw-2026",
+   "modo": "guardada",
+   "src": "img/material/avisos/petzl-simba-2.webp",
+   "ok": true,
+   "detalle": "17.6 KB"
+  },
+  {
+   "id": "petzl-nomic-u021aa00-y-ergonomic-u02-2026",
+   "modo": "guardada",
+   "src": "img/material/avisos/petzl-nomic-1.webp",
+   "ok": true,
+   "detalle": "11.9 KB"
+  },
+  {
+   "id": "petzl-nomic-u021aa00-y-ergonomic-u02-2026",
+   "modo": "guardada",
+   "src": "img/material/avisos/petzl-nomic-2.webp",
+   "ok": true,
+   "detalle": "13.0 KB"
+  },
+  {
+   "id": "petzl-nomic-u021aa00-y-ergonomic-u02-2026",
+   "modo": "guardada",
+   "src": "img/material/avisos/petzl-nomic-3.webp",
+   "ok": true,
+   "detalle": "10.0 KB"
+  },
+  {
+   "id": "petzl-astro-bod-fast-astro-sit-fast--2026",
+   "modo": "guardada",
+   "src": "img/material/avisos/petzl-astro-1.webp",
+   "ok": true,
+   "detalle": "21.4 KB"
+  },
+  {
+   "id": "simond-decathl-sonda-de-avalanchas-probe-ski--2026",
+   "modo": "guardada",
+   "src": "img/material/avisos/simond-decathl-sonda-1.webp",
+   "ok": true,
+   "detalle": "12.8 KB"
+  },
+  {
+   "id": "simond-decathl-sonda-de-avalanchas-probe-ski--2026",
+   "modo": "guardada",
+   "src": "img/material/avisos/simond-decathl-sonda-2.webp",
+   "ok": true,
+   "detalle": "11.0 KB"
+  },
+  {
+   "id": "grivel-rambo-4-cramp-o-matic-evo-rara-2026",
+   "modo": "incrustada",
+   "src": "https://grivel.com/cdn/shop/files/01.png?v=1777402330&width=1000",
+   "ok": true,
+   "detalle": "200 image/png"
+  },
+  {
+   "id": "grivel-rambo-4-cramp-o-matic-evo-rara-2026",
+   "modo": "incrustada",
+   "src": "https://grivel.com/cdn/shop/files/02.png?v=1777402329&width=1000",
+   "ok": true,
+   "detalle": "200 image/png"
+  },
+  {
+   "id": "ocun-condor-hms-triple-03550-y-sets-2026",
+   "modo": "guardada",
+   "src": "img/material/avisos/ocun-condor-1.webp",
+   "ok": true,
+   "detalle": "5.0 KB"
+  },
+  {
+   "id": "ocun-condor-hms-triple-03550-y-sets-2026",
+   "modo": "guardada",
+   "src": "img/material/avisos/ocun-condor-2.webp",
+   "ok": true,
+   "detalle": "6.9 KB"
+  },
+  {
+   "id": "ocun-condor-hms-triple-03550-y-sets-2026",
+   "modo": "guardada",
+   "src": "img/material/avisos/ocun-condor-3.webp",
+   "ok": true,
+   "detalle": "8.5 KB"
+  },
+  {
+   "id": "mammut-skywalker-pro-skywalker-pro-tu-2025",
+   "modo": "guardada",
+   "src": "img/material/avisos/mammut-skywalker-pro-skywalker-pro-tu-1.webp",
+   "ok": true,
+   "detalle": "21.4 KB"
+  },
+  {
+   "id": "mammut-skywalker-pro-skywalker-pro-tu-2025",
+   "modo": "guardada",
+   "src": "img/material/avisos/mammut-skywalker-pro-skywalker-pro-tu-2.webp",
+   "ok": true,
+   "detalle": "24.4 KB"
+  },
+  {
+   "id": "mammut-skywalker-pro-skywalker-pro-tu-2025",
+   "modo": "guardada",
+   "src": "img/material/avisos/mammut-skywalker-pro-skywalker-pro-tu-3.webp",
+   "ok": true,
+   "detalle": "32.2 KB"
+  },
+  {
+   "id": "mammut-skywalker-pro-skywalker-pro-tu-2025",
+   "modo": "guardada",
+   "src": "img/material/avisos/mammut-skywalker-pro-skywalker-pro-tu-4.webp",
+   "ok": true,
+   "detalle": "46.3 KB"
+  },
+  {
+   "id": "beal-sunrise-9-2-mm-50-m-cuerda-din-2025",
+   "modo": "boton",
+   "ok": true,
+   "detalle": ""
+  },
+  {
+   "id": "camp-nimbus-lock-suelto-o-en-packs--2025",
+   "modo": "guardada",
+   "src": "img/material/avisos/camp-nimbus-1.webp",
+   "ok": true,
+   "detalle": "11.8 KB"
+  },
+  {
+   "id": "camp-nimbus-lock-suelto-o-en-packs--2025",
+   "modo": "guardada",
+   "src": "img/material/avisos/camp-nimbus-2.webp",
+   "ok": true,
+   "detalle": "12.8 KB"
+  },
+  {
+   "id": "camp-nimbus-lock-suelto-o-en-packs--2025",
+   "modo": "guardada",
+   "src": "img/material/avisos/camp-nimbus-3.webp",
+   "ok": true,
+   "detalle": "16.0 KB"
+  },
+  {
+   "id": "camp-nimbus-lock-suelto-o-en-packs--2025",
+   "modo": "guardada",
+   "src": "img/material/avisos/camp-nimbus-4.webp",
+   "ok": true,
+   "detalle": "23.4 KB"
+  },
+  {
+   "id": "mammut-skywalker-pro-y-skywalker-pro--2025",
+   "modo": "guardada",
+   "src": "img/material/avisos/mammut-skywalker-pro-y-skywalker-1.webp",
+   "ok": true,
+   "detalle": "21.4 KB"
+  },
+  {
+   "id": "mammut-skywalker-pro-y-skywalker-pro--2025",
+   "modo": "guardada",
+   "src": "img/material/avisos/mammut-skywalker-pro-y-skywalker-2.webp",
+   "ok": true,
+   "detalle": "24.4 KB"
+  },
+  {
+   "id": "mammut-skywalker-pro-y-skywalker-pro--2025",
+   "modo": "guardada",
+   "src": "img/material/avisos/mammut-skywalker-pro-y-skywalker-3.webp",
+   "ok": true,
+   "detalle": "32.2 KB"
+  },
+  {
+   "id": "mammut-skywalker-pro-y-skywalker-pro--2025",
+   "modo": "guardada",
+   "src": "img/material/avisos/mammut-skywalker-pro-y-skywalker-4.webp",
+   "ok": true,
+   "detalle": "46.3 KB"
+  },
+  {
+   "id": "black-diamond-vision-arnes-todas-las-tallas--2025",
+   "modo": "guardada",
+   "src": "img/material/avisos/black-diamond-vision-1.webp",
+   "ok": true,
+   "detalle": "8.7 KB"
+  },
+  {
+   "id": "black-diamond-vision-arnes-todas-las-tallas--2025",
+   "modo": "guardada",
+   "src": "img/material/avisos/black-diamond-vision-2.webp",
+   "ok": true,
+   "detalle": "7.9 KB"
+  },
+  {
+   "id": "black-diamond-recon-lt-arva-y-packs-alpine-a-2025",
+   "modo": "guardada",
+   "src": "img/material/avisos/black-diamond-recon-lt-arva-y-packs-1.webp",
+   "ok": true,
+   "detalle": "5.4 KB"
+  },
+  {
+   "id": "black-diamond-recon-lt-arva-y-packs-alpine-a-2025",
+   "modo": "guardada",
+   "src": "img/material/avisos/black-diamond-recon-lt-arva-y-packs-2.webp",
+   "ok": true,
+   "detalle": "8.3 KB"
+  },
+  {
+   "id": "arva-arva-neo-bt-pro-dva-2025",
+   "modo": "guardada",
+   "src": "img/material/avisos/arva-arva-neo-1.webp",
+   "ok": true,
+   "detalle": "13.2 KB"
+  },
+  {
+   "id": "arva-arva-neo-bt-pro-dva-2025",
+   "modo": "guardada",
+   "src": "img/material/avisos/arva-arva-neo-2.webp",
+   "ok": true,
+   "detalle": "10.4 KB"
+  },
+  {
+   "id": "arva-arva-neo-bt-pro-dva-2025",
+   "modo": "guardada",
+   "src": "img/material/avisos/arva-arva-neo-3.webp",
+   "ok": true,
+   "detalle": "17.5 KB"
+  },
+  {
+   "id": "pieps-pieps-pro-ips-y-set-pro-ips-2024",
+   "modo": "guardada",
+   "src": "img/material/avisos/pieps-pieps-pro-ips-1.webp",
+   "ok": true,
+   "detalle": "8.4 KB"
+  },
+  {
+   "id": "pieps-pieps-pro-ips-y-set-pro-ips-2024",
+   "modo": "guardada",
+   "src": "img/material/avisos/pieps-pieps-pro-ips-2.webp",
+   "ok": true,
+   "detalle": "11.8 KB"
+  },
+  {
+   "id": "pieps-pieps-pro-ips-y-set-pro-ips-2024",
+   "modo": "guardada",
+   "src": "img/material/avisos/pieps-pieps-pro-ips-3.webp",
+   "ok": true,
+   "detalle": "7.0 KB"
+  },
+  {
+   "id": "edelrid-cable-comfort-tri-baga-de-via--2024",
+   "modo": "incrustada",
+   "src": "https://edelrid.com/020-footer/Service/Recalls/cable-comfort-tri/4257/image-thumb__4257__product-category-card/ED_bild-text-container50_Cable-Comfort-Tri.7554a0df.jpg",
+   "ok": true,
+   "detalle": "200 image/jpeg"
+  },
+  {
+   "id": "edelrid-cable-comfort-tri-baga-de-via--2024",
+   "modo": "incrustada",
+   "src": "https://edelrid.com/020-footer/Service/Recalls/cable-comfort-tri/4256/image-thumb__4256__two-part-media/ED_doppelbild-1_cable-comfort-tri.10db3b6a.jpg",
+   "ok": true,
+   "detalle": "200 image/jpeg"
+  },
+  {
+   "id": "mammut-barryvox-2-y-barryvox-s2-tempo-2024",
+   "modo": "incrustada",
+   "src": "https://cdn.uc.assets.prezly.com/5bffae30-b6ae-4941-88fa-39e250d4918d/-/preview/500x500/-/preview/-/format/auto/2620-00370_Barryvox%202.jpg",
+   "ok": true,
+   "detalle": "200 image/jpeg"
+  },
+  {
+   "id": "mammut-barryvox-2-y-barryvox-s2-tempo-2024",
+   "modo": "incrustada",
+   "src": "https://cdn.uc.assets.prezly.com/d6ec72f7-5725-48a1-9602-d8c0ec4093aa/-/preview/500x500/-/preview/-/format/auto/2620-00380_Barryvox%20S2.jpg",
+   "ok": true,
+   "detalle": "200 image/jpeg"
+  },
+  {
+   "id": "petzl-gym-pandion-y-panji-arneses-2024",
+   "modo": "guardada",
+   "src": "img/material/avisos/petzl-gym-1.webp",
+   "ok": true,
+   "detalle": "10.4 KB"
+  },
+  {
+   "id": "petzl-gym-pandion-y-panji-arneses-2024",
+   "modo": "guardada",
+   "src": "img/material/avisos/petzl-gym-2.webp",
+   "ok": true,
+   "detalle": "11.3 KB"
+  },
+  {
+   "id": "petzl-gym-pandion-y-panji-arneses-2024",
+   "modo": "guardada",
+   "src": "img/material/avisos/petzl-gym-3.webp",
+   "ok": true,
+   "detalle": "10.6 KB"
+  },
+  {
+   "id": "petzl-gym-pandion-y-panji-arneses-2024",
+   "modo": "guardada",
+   "src": "img/material/avisos/petzl-gym-4.webp",
+   "ok": true,
+   "detalle": "12.2 KB"
+  },
+  {
+   "id": "black-diamond-neve-strap-crampones-verdes-20-2024",
+   "modo": "guardada",
+   "src": "img/material/avisos/black-diamond-neve-1.webp",
+   "ok": true,
+   "detalle": "14.2 KB"
+  },
+  {
+   "id": "black-diamond-neve-strap-crampones-verdes-20-2024",
+   "modo": "guardada",
+   "src": "img/material/avisos/black-diamond-neve-2.webp",
+   "ok": true,
+   "detalle": "27.0 KB"
+  },
+  {
+   "id": "simond-decathl-cuerda-edge-rope-9-mm-x-80-m-4-2023",
+   "modo": "boton",
+   "ok": true,
+   "detalle": ""
+  },
+  {
+   "id": "simond-decathl-asegurador-tubik-abs-codigo-85-2023",
+   "modo": "boton",
+   "ok": true,
+   "detalle": ""
+  },
+  {
+   "id": "climbing-techn-arneses-integrales-gryphon-7h1-2023",
+   "modo": "incrustada",
+   "src": "https://www.climbingtechnology.com/wp-content/uploads/2023/05/Request_for_inspection-GRYPHON_cover.jpg",
+   "ok": true,
+   "detalle": "200 image/jpeg"
+  },
+  {
+   "id": "black-diamond-recon-lt-arva-fallo-de-firmwar-2023",
+   "modo": "guardada",
+   "src": "img/material/avisos/black-diamond-recon-lt-arva-fallo-1.webp",
+   "ok": true,
+   "detalle": "13.9 KB"
+  },
+  {
+   "id": "wild-country-superlight-rocks-n-1-a-6-y-set-2023",
+   "modo": "guardada",
+   "src": "img/material/avisos/wild-country-superlight-1.webp",
+   "ok": true,
+   "detalle": "10.7 KB"
+  },
+  {
+   "id": "dmm-unidades-giratorias-compactas--2022",
+   "modo": "guardada",
+   "src": "img/material/avisos/dmm-unidades-1.webp",
+   "ok": true,
+   "detalle": "17.9 KB"
+  },
+  {
+   "id": "dmm-unidades-giratorias-compactas--2022",
+   "modo": "guardada",
+   "src": "img/material/avisos/dmm-unidades-2.webp",
+   "ok": true,
+   "detalle": "18.2 KB"
+  },
+  {
+   "id": "black-diamond-recon-bt-y-guide-bt-arva-2022",
+   "modo": "guardada",
+   "src": "img/material/avisos/black-diamond-recon-bt-1.webp",
+   "ok": true,
+   "detalle": "10.3 KB"
+  },
+  {
+   "id": "black-diamond-recon-bt-y-guide-bt-arva-2022",
+   "modo": "guardada",
+   "src": "img/material/avisos/black-diamond-recon-bt-2.webp",
+   "ok": true,
+   "detalle": "18.9 KB"
+  },
+  {
+   "id": "pieps-pieps-pro-bt-powder-bt-micro-b-2022",
+   "modo": "guardada",
+   "src": "img/material/avisos/pieps-pieps-pro-bt-1.webp",
+   "ok": true,
+   "detalle": "18.9 KB"
+  },
+  {
+   "id": "pieps-pieps-pro-bt-powder-bt-micro-b-2022",
+   "modo": "guardada",
+   "src": "img/material/avisos/pieps-pieps-pro-bt-2.webp",
+   "ok": true,
+   "detalle": "21.4 KB"
+  },
+  {
+   "id": "pieps-pieps-pro-bt-powder-bt-micro-b-2022",
+   "modo": "guardada",
+   "src": "img/material/avisos/pieps-pieps-pro-bt-3.webp",
+   "ok": true,
+   "detalle": "25.8 KB"
+  },
+  {
+   "id": "petzl-scorpio-eashook-bagas-de-via-f-2022",
+   "modo": "guardada",
+   "src": "img/material/avisos/petzl-scorpio-1.webp",
+   "ok": true,
+   "detalle": "11.8 KB"
+  },
+  {
+   "id": "petzl-pirana-d005aa00-y-d005aa01-2022",
+   "modo": "guardada",
+   "src": "img/material/avisos/petzl-pirana-1.webp",
+   "ok": true,
+   "detalle": "19.8 KB"
+  },
+  {
+   "id": "climbing-techn-easy-speed-2f714-2021",
+   "modo": "guardada",
+   "src": "img/material/avisos/climbing-techn-easy-speed-1.webp",
+   "ok": true,
+   "detalle": "59.3 KB"
+  },
+  {
+   "id": "climbing-techn-easy-speed-2f714-2021",
+   "modo": "guardada",
+   "src": "img/material/avisos/climbing-techn-easy-speed-2.webp",
+   "ok": true,
+   "detalle": "62.3 KB"
+  },
+  {
+   "id": "pieps-pieps-dsp-sport-dsp-pro-y-dsp--2021",
+   "modo": "guardada",
+   "src": "img/material/avisos/pieps-pieps-dsp-1.webp",
+   "ok": true,
+   "detalle": "10.2 KB"
+  },
+  {
+   "id": "pieps-pieps-dsp-sport-dsp-pro-y-dsp--2021",
+   "modo": "guardada",
+   "src": "img/material/avisos/pieps-pieps-dsp-2.webp",
+   "ok": true,
+   "detalle": "5.1 KB"
+  },
+  {
+   "id": "pieps-pieps-dsp-sport-dsp-pro-y-dsp--2021",
+   "modo": "guardada",
+   "src": "img/material/avisos/pieps-pieps-dsp-3.webp",
+   "ok": true,
+   "detalle": "7.4 KB"
+  },
+  {
+   "id": "edelrid-maillon-rapide-8-mm-acero-zinc-2021",
+   "modo": "incrustada",
+   "src": "https://edelrid.com/020-footer/Service/Recalls/peguet-maillon/791/image-thumb__791__blog-image--full/ED_Bild_carabiner_Peguet.4cd9f1a7.jpg",
+   "ok": true,
+   "detalle": "200 image/jpeg"
+  },
+  {
+   "id": "edelrid-maillon-rapide-8-mm-acero-zinc-2021",
+   "modo": "incrustada",
+   "src": "https://edelrid.com/020-footer/Service/Recalls/peguet-maillon/788/image-thumb__788__blog-image--full/ED_chargennummer_Peguet.2193fd08.jpg",
+   "ok": true,
+   "detalle": "200 image/jpeg"
+  },
+  {
+   "id": "edelrid-maillon-rapide-8-mm-acero-zinc-2021",
+   "modo": "incrustada",
+   "src": "https://edelrid.com/020-footer/Service/Recalls/peguet-maillon/3010/image-thumb__3010__blog-image--full/ED_Products_Peguet_EN.c1784a36.jpg",
+   "ok": true,
+   "detalle": "200 image/jpeg"
+  },
+  {
+   "id": "salewa-stubai-pitones-de-anilla-art-418-ring-2021",
+   "modo": "incrustada",
+   "src": "https://cdn.media.amplience.net/i/oberalp/Recall-1FZDJRkikHv8Kk_800x800?w=628",
+   "ok": true,
+   "detalle": "200 image/jpeg"
+  },
+  {
+   "id": "salewa-stubai-pitones-de-anilla-art-418-ring-2021",
+   "modo": "incrustada",
+   "src": "https://cdn.media.amplience.net/i/oberalp/Recall-2_800x800?w=628",
+   "ok": true,
+   "detalle": "200 image/jpeg"
+  },
+  {
+   "id": "simond-decathl-disipador-de-via-ferrata-vital-2020",
+   "modo": "guardada",
+   "src": "img/material/avisos/simond-decathl-disipador-1.webp",
+   "ok": true,
+   "detalle": "29.0 KB"
+  },
+  {
+   "id": "petzl-cuerdas-semiestaticas-axis-par-2020",
+   "modo": "guardada",
+   "src": "img/material/avisos/petzl-cuerdas-1.webp",
+   "ok": true,
+   "detalle": "29.6 KB"
+  },
+  {
+   "id": "petzl-cuerdas-semiestaticas-axis-par-2020",
+   "modo": "guardada",
+   "src": "img/material/avisos/petzl-cuerdas-2.webp",
+   "ok": true,
+   "detalle": "22.4 KB"
+  },
+  {
+   "id": "edelrid-fijaciones-blandas-soft-bindin-2020",
+   "modo": "incrustada",
+   "src": "https://edelrid.com/020-footer/Service/Recalls/crampon-binding/802/image-thumb__802__blog-image--full/Service_Recalls-Warnhinweis_Crampon_01_2020.png.ea9e0432.jpg",
+   "ok": true,
+   "detalle": "200 image/jpeg"
+  },
+  {
+   "id": "edelrid-fijaciones-blandas-soft-bindin-2020",
+   "modo": "incrustada",
+   "src": "https://edelrid.com/020-footer/Service/Recalls/crampon-binding/801/image-thumb__801__blog-image--full/Service_Recalls-Warnhinweis_Crampon_02_2020.876900b3.jpg",
+   "ok": true,
+   "detalle": "200 image/jpeg"
+  },
+  {
+   "id": "edelrid-fijaciones-blandas-soft-bindin-2020",
+   "modo": "incrustada",
+   "src": "https://edelrid.com/020-footer/Service/Recalls/crampon-binding/800/image-thumb__800__blog-image--full/Service_Recalls-Warnhinweis_Crampon_06_2020.14c0343f.jpg",
+   "ok": true,
+   "detalle": "200 image/jpeg"
+  },
+  {
+   "id": "simond-decathl-asegurador-toucan-light-art-25-2019",
+   "modo": "guardada",
+   "src": "img/material/avisos/simond-decathl-asegurador-toucan-1.webp",
+   "ok": true,
+   "detalle": "10.4 KB"
+  },
+  {
+   "id": "simond-decathl-mosqueton-de-rosca-rocky-art-1-2019",
+   "modo": "guardada",
+   "src": "img/material/avisos/simond-decathl-mosqueton-de-rosca-1.webp",
+   "ok": true,
+   "detalle": "14.1 KB"
+  },
+  {
+   "id": "simond-decathl-mosqueton-de-rosca-rocky-art-1-2019",
+   "modo": "guardada",
+   "src": "img/material/avisos/simond-decathl-mosqueton-de-rosca-2.webp",
+   "ok": true,
+   "detalle": "17.0 KB"
+  },
+  {
+   "id": "edelrid-turn-polea-2019",
+   "modo": "guardada",
+   "src": "img/material/avisos/edelrid-turn-1.webp",
+   "ok": true,
+   "detalle": "33.0 KB"
+  },
+  {
+   "id": "edelrid-turn-polea-2019",
+   "modo": "guardada",
+   "src": "img/material/avisos/edelrid-turn-2.webp",
+   "ok": true,
+   "detalle": "39.4 KB"
+  },
+  {
+   "id": "ocun-set-de-via-ferrata-torq-2-0398-2019",
+   "modo": "guardada",
+   "src": "img/material/avisos/ocun-set-de-via-ferrata-torq-1.webp",
+   "ok": true,
+   "detalle": "9.6 KB"
+  },
+  {
+   "id": "ocun-set-de-via-ferrata-torq-2-0398-2019",
+   "modo": "guardada",
+   "src": "img/material/avisos/ocun-set-de-via-ferrata-torq-2.webp",
+   "ok": true,
+   "detalle": "17.2 KB"
+  },
+  {
+   "id": "ocun-set-de-via-ferrata-torq-2-0398-2019",
+   "modo": "guardada",
+   "src": "img/material/avisos/ocun-set-de-via-ferrata-torq-3.webp",
+   "ok": true,
+   "detalle": "23.6 KB"
+  },
+  {
+   "id": "edelrid-hms-bulletproof-triple-y-tripl-2018",
+   "modo": "incrustada",
+   "src": "https://edelrid.com/020-footer/Service/Recalls/hms-bulletproof/822/image-thumb__822__blog-image--full/Service_Sicherheitsueberpruefung_HMS-Bulletproof.ba618e2d.jpg",
+   "ok": true,
+   "detalle": "200 image/jpeg"
+  },
+  {
+   "id": "edelrid-hms-bulletproof-triple-y-tripl-2018",
+   "modo": "incrustada",
+   "src": "https://edelrid.com/020-footer/Service/Recalls/hms-bulletproof/827/image-thumb__827__blog-image--full/Service_Sicherheitsueberpruefung_HMS-Bulletproof_Pruefanweisung01_EN.578b9b92.jpg",
+   "ok": true,
+   "detalle": "200 image/jpeg"
+  },
+  {
+   "id": "ortovox-3-arva-modelos-1137000006-1137-2018",
+   "modo": "guardada",
+   "src": "img/material/avisos/ortovox-3-1.webp",
+   "ok": true,
+   "detalle": "4.7 KB"
+  },
+  {
+   "id": "ortovox-3-arva-modelos-1137000006-1137-2018",
+   "modo": "guardada",
+   "src": "img/material/avisos/ortovox-3-2.webp",
+   "ok": true,
+   "detalle": "3.2 KB"
+  },
+  {
+   "id": "ortovox-3-arva-modelos-1137000006-1137-2018",
+   "modo": "guardada",
+   "src": "img/material/avisos/ortovox-3-3.webp",
+   "ok": true,
+   "detalle": "2.7 KB"
+  },
+  {
+   "id": "fixe-chapas-fixe-1-plx-y-reuniones--2017",
+   "modo": "boton",
+   "ok": true,
+   "detalle": ""
+  },
+  {
+   "id": "edelrid-mega-jul-sf",
+   "modo": "guardada",
+   "src": "img/material/avisos/edelrid-mega-jul-1.webp",
+   "ok": true,
+   "detalle": "9.6 KB"
+  },
+  {
+   "id": "edelrid-crampones-con-fijacion-automat-sf",
+   "modo": "incrustada",
+   "src": "https://edelrid.com/020-footer/Service/Recalls/steigeisen-23/2709/image-thumb__2709__blog-image--inline/ED_bild-1_SteigeisenAufruf.313139d2.jpg",
+   "ok": true,
+   "detalle": "200 image/jpeg"
+  },
+  {
+   "id": "edelrid-crampones-con-fijacion-automat-sf",
+   "modo": "incrustada",
+   "src": "https://edelrid.com/020-footer/Service/Recalls/steigeisen-23/2713/image-thumb__2713__blog-image--inline/ED_bild-2EN_SteigeisenAufruf.1782465a.jpg",
+   "ok": true,
+   "detalle": "200 image/jpeg"
+  },
+  {
+   "id": "edelrid-crampones-con-fijacion-automat-sf",
+   "modo": "incrustada",
+   "src": "https://edelrid.com/020-footer/Service/Recalls/steigeisen-23/2711/image-thumb__2711__blog-image--full/ED_bild-3_SteigeisenAufruf.1144ea10.jpg",
+   "ok": true,
+   "detalle": "200 image/jpeg"
+  },
+  {
+   "id": "edelrid-screw-gate-d-bulon-anilla-d-ro-sf",
+   "modo": "guardada",
+   "src": "img/material/avisos/edelrid-screw-gate-1.webp",
+   "ok": true,
+   "detalle": "4.4 KB"
+  },
+  {
+   "id": "edelrid-screw-gate-d-bulon-anilla-d-ro-sf",
+   "modo": "guardada",
+   "src": "img/material/avisos/edelrid-screw-gate-2.webp",
+   "ok": true,
+   "detalle": "10.8 KB"
+  },
+  {
+   "id": "edelrid-screw-gate-d-bulon-anilla-d-ro-sf",
+   "modo": "guardada",
+   "src": "img/material/avisos/edelrid-screw-gate-3.webp",
+   "ok": true,
+   "detalle": "13.3 KB"
+  },
+  {
+   "id": "edelrid-ohm-ii-ohmega-y-fuse-sf",
+   "modo": "incrustada",
+   "src": "https://edelrid.com/020-footer/Service/Recalls/ohm-ohmega-fuse/5200/image-thumb__5200__blog-image--full/ED_bild_OhmOhmegaFuse.515b05cd.jpg",
+   "ok": true,
+   "detalle": "200 image/jpeg"
+  },
+  {
+   "id": "edelrid-ohm-ii-ohmega-y-fuse-sf",
+   "modo": "incrustada",
+   "src": "https://edelrid.com/020-footer/Service/Recalls/ohm-ohmega-fuse/5209/image-thumb__5209__blog-image--inline/ED_bild_Screw_EN.cfea3426.jpg",
+   "ok": true,
+   "detalle": "200 image/jpeg"
+  },
+  {
+   "id": "austrialpin-mosqueton-de-cierre-simple-uni-sf",
+   "modo": "incrustada",
+   "src": "https://www.austrialpin.at/typo3temp/assets/_processed_/f/2/csm_Karabiner-Austrialpin1_04_1fdfd8566f.jpg",
+   "ok": true,
+   "detalle": "200 image/jpeg"
+  }
+ ]
+}
