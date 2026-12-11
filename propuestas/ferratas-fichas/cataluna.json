@@ -1,0 +1,1075 @@
+{
+ "zona": "Cataluña",
+ "generado": "2026-12-11 (Madrid) tarea nube Fichas ferratas — Cataluña (trig_01CguK4KfTNC7uSuZrMgz7q2)",
+ "campos_doc": {
+  "K": "dificultad K1-K6; puede ser rango «K2-K3» si la fuente lo da así (ojo al colorear: KC usa un solo K)",
+  "ta": "aproximación (min)",
+  "td": "recorrido (min)",
+  "tr": "regreso (min)",
+  "desnivel": "m",
+  "longitud": "m equipados",
+  "orientacion": "",
+  "epoca": "",
+  "restr": "cierres/restricciones/avisos",
+  "precio": "",
+  "web": "web oficial"
+ },
+ "aviso": "deandar.com no se pudo leer en la mayoría de fichas desde la nube (permisos/errores): muchos huecos se podrían completar desde allí. Varias entradas son tramos/variantes de otra ferrata o están cerradas: ver «nota».",
+ "ferratas": [
+  {
+   "id": "F-OSM-0001",
+   "nombre": "Via ferrada Urquiza-Olmo",
+   "campos": {
+    "K": "K5",
+    "ta": 30,
+    "td": 120,
+    "tr": 120,
+    "desnivel": 190,
+    "orientacion": "SE"
+   },
+   "fuentes": [
+    "https://climbing7.com/?p=41350",
+    "https://www.bergsteigen.com/touren/klettersteig/via-ferrata-urquiza-olmo/",
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-urquiza-olmo"
+   ],
+   "nota": "K5 de climbing7 (el tramo final de 2011 sube la dificultad; bergsteigen/via-ferrata.de: C con variante E evitable). ta 30 y tr ~120 coinciden en climbing7 y bergsteigen. td: climbing7 1h30-2h, bergsteigen 2h30 (se pone 120). Desnivel 190 m en ambas. Orientación: climbing7 SE, bergsteigen S/SO. Sin datos de longitud de cable, época ni restricciones. Ferrata en Corçà (Àger), parking La Pertusa. deandar no indexado/accesible."
+  },
+  {
+   "id": "F-OSM-0002",
+   "nombre": "Via Ferrada Cala del Molí",
+   "campos": {
+    "K": "K2-K3",
+    "ta": 20,
+    "td": 90,
+    "desnivel": 20,
+    "longitud": 500,
+    "orientacion": "SE",
+    "epoca": "Tramo 1 todo el año; tramo 2 solo de junio a noviembre",
+    "restr": "Tramo 2 cerrado del 1 de diciembre al 31 de mayo por nidificación del cormorán moñudo. Edad mínima recomendada 10 años, altura mínima 1,45 m, seguro obligatorio, material propio.",
+    "precio": "Acceso gratuito",
+    "web": "https://visitguixols.com/en/welcome/10-essentials-in-sant-feliu-de-guixols/684-via-ferrata-en.html"
+   },
+   "fuentes": [
+    "https://visitguixols.com/en/welcome/10-essentials-in-sant-feliu-de-guixols/684-via-ferrata-en.html",
+    "https://climbing7.com/2018/10/25/via-ferrata-cala-del-moli-sant-feliu-de-guixols/",
+    "https://costabrava.org/en/experiencia/cala-moli-via-ferrata"
+   ],
+   "nota": "K, longitud (~500 m incl. subida y bajada), restricciones y precio de visitguixols (turismo municipal): tramo 1 K2, tramo 2 K3. climbing7: K3, ta 20, td 1h30-2h (se pone 90), desnivel +20 m, orientación SE, 580 m equipados (discrepa del ~500 oficial). Salida de emergencia a mitad. Es la misma que deandar 'via-ferrata-sant-feliu'."
+  },
+  {
+   "id": "F-OSM-0003",
+   "nombre": "Via ferrada Cinglera del Resistent",
+   "campos": {},
+   "fuentes": [
+    "https://www.komoot.com/highlight/2756372"
+   ],
+   "nota": "Komoot la sitúa en Castellbell i el Vilar (Bages), a 330 m; solo un consejo de usuario dice 'K5-K6' (no fiable, no se rellena K). No se pudieron leer deandar ni ferrataguide (redirige a alpinverse, bloqueado)."
+  },
+  {
+   "id": "F-OSM-0004",
+   "nombre": "Via ferrada Canal de los Olmos",
+   "campos": {
+    "K": "K5",
+    "ta": 45,
+    "td": 70,
+    "tr": 70,
+    "desnivel": 110,
+    "orientacion": "SO"
+   },
+   "fuentes": [
+    "https://climbing7.com/?p=41348",
+    "https://www.bergsteigen.com/touren/klettersteig/via-ferrata-canal-de-los-olmos/",
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-canal-de-los-olmos?tab=reviews"
+   ],
+   "nota": "K5 de climbing7 (bergsteigen/via-ferrata.de: D/E-E). ta: climbing7 45 min, bergsteigen 30 min. td: climbing7 1-1h30, bergsteigen 1h10 (se pone 70). tr 1h10 de bergsteigen. Desnivel 110 m (ambas; bergsteigen da 380 m de desnivel total de la excursión). Orientación SO en ambas. Total 2h50-3h30. Corçà (Àger)."
+  },
+  {
+   "id": "F-OSM-0005",
+   "nombre": "Via ferrada Feliz Navidad",
+   "campos": {
+    "ta": 75,
+    "td": 90,
+    "tr": 75,
+    "desnivel": 80,
+    "orientacion": "SE"
+   },
+   "fuentes": [
+    "https://www.bergsteigen.com/touren/klettersteig/via-ferrata-feliz-navidad/",
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-feliz-navidad"
+   ],
+   "nota": "Graduación E/F (bergsteigen y via-ferrata.de); el K6 solo aparece en títulos de wikiloc (no leídos), no se rellena K. Tiempos, desnivel de vía (80 m; 110 m total) y orientación de bergsteigen (que por error la ubica en 'Serra del Cadí', pero salida a 992 m y acceso desde Àger coinciden con via-ferrata.de). Total ~4 h. Se puede acceder por el primer tramo de Urquiza-Olmo; seguro escaso, tramos sin cable. Sin cobertura móvil."
+  },
+  {
+   "id": "F-OSM-0006",
+   "nombre": "Pas equipat de la Canal de la Maroma",
+   "campos": {},
+   "fuentes": [],
+   "nota": "Sin resultados en buscador. Por el nombre parece un paso equipado, no una vía ferrata propiamente dicha."
+  },
+  {
+   "id": "F-OSM-0007",
+   "nombre": "Pas equipat",
+   "campos": {},
+   "fuentes": [],
+   "nota": "Sin nombre identificable; por el nombre es un paso equipado, probablemente no una vía ferrata. No investigable."
+  },
+  {
+   "id": "F-OSM-0017",
+   "nombre": "Vía ferrata (sin nombre en OSM)",
+   "campos": {},
+   "fuentes": [],
+   "nota": "Sin nombre; coordenadas cerca de Montfalcó / congost de Mont-rebei. Podría ser un tramo equipado del sendero (no verificado). Sin datos."
+  },
+  {
+   "id": "F-OSM-0019",
+   "nombre": "la Trona",
+   "campos": {
+    "ta": 20,
+    "td": 20,
+    "tr": 15,
+    "desnivel": 30,
+    "longitud": 90
+   },
+   "fuentes": [
+    "https://climbing.place/ferrata/detail/serra-de-la-mussara/la-trona-9143",
+    "https://www.via-ferrata.de/klettersteige/topo/la-trona?tab=reviews"
+   ],
+   "nota": "Tiempos, desnivel y 90 m de cable de climbing.place (total ~55 min-1 h). Graduación B/C en ambas fuentes (sin K; el K2 del mapa coincide con títulos de wikiloc no leídos). via-ferrata.de: incluye un rápel corto, llevar cuerda de 30 m. Serra de la Mussara / Vilaplana."
+  },
+  {
+   "id": "F-OSM-0023",
+   "nombre": "Escales de la Via Ferrata de les Baumes Corcades",
+   "campos": {
+    "K": "K4-K5",
+    "td": 120,
+    "tr": 45,
+    "desnivel": 330,
+    "longitud": 800,
+    "orientacion": "E-SE-O",
+    "restr": "Reserva obligatoria de día y hora y pago de precio público (sanción si no). Mayores de 18 o menores acompañados; máx. 1 persona por tramo y 110 kg; grupos de máx. 8; prohibido de noche y en solitario; seguro/licencia que cubra vía ferrata y rescate.",
+    "precio": "De pago (precio público, importe no indicado en la normativa); se paga al reservar en www.balenya.cat",
+    "web": "https://www.centelles.cat"
+   },
+   "fuentes": [
+    "https://www.centelles.cat/coneixer/turisme/docs/triptic-via-ferrada-baumes-corcades-centelles.pdf",
+    "https://www.centelles.cat/coneixer/turisme/docs/normativa-via-ferrada-cas.pdf",
+    "https://www.feec.cat/wp-content/uploads/2021/04/VIA-FERRADA-DE-LES-BAUMES-CORCADES_Flayer.pdf"
+   ],
+   "nota": "La entrada del mapa son las ESCALAS (tramo de la escala suspendida, cerca de la cima) de la vía ferrata de les Baumes Corcades (Turó del Puigsagordi, Centelles), no una ferrata independiente. Datos del tríptico oficial: K4 (D) general, K5 (MD) en Pont Nepalès, Esperó de la Tosquera y tramo de l'Escala; vía 2-3 h (se pone 120), bajada 45 min, 800 m equipados, 3,9 km totales. Restricciones de la normativa municipal y del flyer FEEC."
+  },
+  {
+   "id": "F-OSM-0039",
+   "nombre": "Via ferrada Teletubbies",
+   "campos": {
+    "K": "K2",
+    "ta": 20,
+    "td": 45,
+    "desnivel": 125,
+    "orientacion": "Oeste"
+   },
+   "fuentes": [
+    "https://climbing7.com/?p=41573"
+   ],
+   "nota": "Datos de climbing7 (Los Teletubbies, Montrebei/Corçà): td 30-45 min (total 1h-1h15); 'distancia 150 m' no está claro si es cable. Regreso variable: enlaza con Olmo-Soler o Cast-Urquiza-Olmo, o vuelta por la aproximación."
+  },
+  {
+   "id": "F-OSM-0040",
+   "nombre": "Via ferrada Olmo Soler",
+   "campos": {
+    "K": "K2",
+    "ta": 10,
+    "td": 30,
+    "tr": 10,
+    "desnivel": 75,
+    "orientacion": "O-SO"
+   },
+   "fuentes": [
+    "https://climbing7.com/?p=41575",
+    "https://www.bergsteigen.com/touren/klettersteig/via-ferrata-olmo-soler/"
+   ],
+   "nota": "K2 de climbing7 (el mapa tenía K1; bergsteigen la da B, fácil). ta 10 en ambas; td: climbing7 30-45 min, bergsteigen 30 min; tr 10 min de bergsteigen. Desnivel: climbing7 75 m, bergsteigen 60 m de escalada/120 m total. Orientación S y O (climbing7), N/SO/O/NO (bergsteigen). Roca de la Pertusa, Corçà; probablemente es la que deandar llama 'via-ferrata-pertusa' (no verificado)."
+  },
+  {
+   "id": "F-OSM-0041",
+   "nombre": "Via ferrada Cast Urquiza Olmo",
+   "campos": {
+    "K": "K5",
+    "ta": 20,
+    "td": 60,
+    "tr": 20,
+    "desnivel": 110,
+    "longitud": 225,
+    "orientacion": "O-SO"
+   },
+   "fuentes": [
+    "https://climbing7.com/?p=41352",
+    "https://www.bergsteigen.com/touren/klettersteig/via-ferrata-cast-urquiza-olmo/"
+   ],
+   "nota": "K5 de climbing7 (el mapa tenía K2, erróneo; bergsteigen: D/E, difícil). ta: climbing7 20 min, bergsteigen 15. td: climbing7 1-1h30, bergsteigen 45 min (se pone 60). tr 20 min en ambas. Desnivel: climbing7 110 m, bergsteigen 100 m. Longitud ~225 m es longitud del recorrido (ambas), no necesariamente de cable. Orientación SO (climbing7) / O (bergsteigen). Termina enlazando con Olmo-Soler. Distinta de Urquiza-Olmo (F-OSM-0001)."
+  },
+  {
+   "id": "F-OSM-0050",
+   "nombre": "Via ferrada Cal Curt",
+   "campos": {
+    "K": "K5",
+    "ta": 25,
+    "td": 60,
+    "desnivel": 60,
+    "longitud": 200,
+    "restr": "Instalación municipal regulada (Espai Actiu Vallcebre, reglamento de uso BOP Barcelona 05/08/2025): uso sujeto a tarifa del gestor y Ayuntamiento",
+    "precio": "5 €/día (incluye también Roques de l'Empalomar); inscripción y pago en la web del Espai Actiu de Vallcebre",
+    "web": "https://elbergueda.cat/en/pl340/descobreix/the-outdoor-activities/via-ferrata/id1882/la-canalassa.htm"
+   },
+   "fuentes": [
+    "https://elbergueda.cat/en/pl340/descobreix/the-outdoor-activities/via-ferrata/id1882/la-canalassa.htm",
+    "https://bop.diba.cat/anuncio/ver-pdf/3805035",
+    "https://climbing7.com/?p=40473"
+   ],
+   "nota": "ta/td/desnivel/longitud de Turisme del Berguedà (dificultad MD+, coherente con K5 de OSM/wikiloc). K5 confirmado por climbing7 (que en su ficha de Empalomar cita Cal Curt K5). Precio 5 €/día y pago en web del Espai Actiu según climbing7; el reglamento municipal (BOP) confirma que es de pago pero no publica importes. deandar.com no se pudo abrir (bloqueado/error)."
+  },
+  {
+   "id": "F-OSM-0051",
+   "nombre": "Via ferrada Roques d'Empalomar",
+   "campos": {
+    "K": "K3-K4",
+    "ta": 20,
+    "td": 90,
+    "desnivel": 130,
+    "longitud": 300,
+    "orientacion": "Este (tramo 1) y Oeste (tramo 2)",
+    "restr": "Instalación municipal regulada (Espai Actiu Vallcebre, reglamento de uso BOP Barcelona 05/08/2025): uso sujeto a tarifa",
+    "precio": "5 €/día (incluye también Cal Curt); inscripción y pago en la web del Espai Actiu de Vallcebre",
+    "web": "https://elbergueda.cat/en/pl340/descobreix/the-outdoor-activities/via-ferrata/id1881/la-canalassa.htm"
+   },
+   "fuentes": [
+    "https://climbing7.com/?p=40473",
+    "https://elbergueda.cat/en/pl340/descobreix/the-outdoor-activities/via-ferrata/id1881/la-canalassa.htm",
+    "https://bop.diba.cat/anuncio/ver-pdf/3805035"
+   ],
+   "nota": "climbing7: K4 tramo 1, K3 tramo 2, aprox. 20 min, vía 1h30-2h (td=90 límite inferior), regreso por el sendero de aproximación, +130 m, 300 m cable. Turisme del Berguedà: dificultad D, aprox. 25 min, 1,2 h, 130 m, 300 m. Retorno combinable con Cal Curt."
+  },
+  {
+   "id": "F-OSM-0059",
+   "nombre": "Cágate lorito",
+   "campos": {
+    "K": "K6",
+    "ta": 30,
+    "td": 90,
+    "desnivel": 65,
+    "longitud": 150,
+    "orientacion": "SE"
+   },
+   "fuentes": [
+    "https://climbing7.com/?p=41188",
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-cagate-lorito"
+   ],
+   "nota": "Datos de climbing7 (Sant Llorenç de Montgai; vía ida y vuelta: subida 45-60 min + bajada 45-60 min, 1h30 total; regreso por el camino de aproximación). via-ferrata.de da E/F (algún comentario E+) y 3 h totales, 148 m de desnivel acumulado del recorrido completo. Requiere cuerda posiblemente para algún paso según climbing7."
+  },
+  {
+   "id": "F-OSM-0060",
+   "nombre": "Via herrada deth Poi d'Unha",
+   "campos": {
+    "K": "K3-K4",
+    "ta": 25,
+    "tr": 60,
+    "desnivel": 500,
+    "longitud": 775,
+    "orientacion": "Sur",
+    "epoca": "Practicable incluso en invierno con poca nieve",
+    "restr": "Seguro de responsabilidad civil y accidentes obligatorio según normas de uso",
+    "web": "https://www.visitvaldaran.com/en/2016/04/05/"
+   },
+   "fuentes": [
+    "https://www.visitvaldaran.com/en/2016/04/05/",
+    "https://visitvaldaran.com/en/?p=24383",
+    "https://climbing7.com/2020/02/17/poi-dunha-val-daran/"
+   ],
+   "nota": "Oficial (Visit Val d'Aran): 1er tramo iniciación, 2º y 3º difíciles; aprox. 25 min, total 3-4 h, descenso 1 h, 500 m, 775 m (texto dice ~800 m), orientación sur. climbing7: K4+ (tramos 2 y 3 K4), vía 2h30-3h, 775 m, +500 m; época de climbing7. K de la oficial no en escala K: rango K3-K4 por tramos (inicio fácil, K4 según climbing7). Tiene escapes tras cada tramo."
+  },
+  {
+   "id": "F-OSM-0061",
+   "nombre": "Via ferrada de Roca Narieda",
+   "campos": {
+    "K": "K3-K4",
+    "ta": 30,
+    "desnivel": 450,
+    "longitud": 1120,
+    "orientacion": "Oeste"
+   },
+   "fuentes": [
+    "https://climbing7.com/?p=40521"
+   ],
+   "nota": "climbing7 (Fígols i Alinyà, C-14): sección familiar K3, deportiva K4; aprox. 20-30 min; tiempos de vía contradictorios en la propia fuente (2-3 h vs 1h30-2h), no se incluye td."
+  },
+  {
+   "id": "F-OSM-0062",
+   "nombre": "Via ferrada Serra de les Canals",
+   "campos": {
+    "K": "K2-K4",
+    "ta": 15,
+    "td": 60,
+    "longitud": 270,
+    "orientacion": "Sur"
+   },
+   "fuentes": [
+    "https://climbing7.com/2022/12/23/serra-de-les-canals-oliana-alt-urgell/"
+   ],
+   "nota": "climbing7 (Oliana, cara sur del Roc de les Tres Creus): tramo inicial K2 + tramo deportivo opcional K4 (pasos K3+); recorrido 1h-1h30 (td=60 límite inferior); cable 120 m (K2) + 150 m (K4) = 270. Sin dato de desnivel. Regreso por crestas y cadenas."
+  },
+  {
+   "id": "F-OSM-0072",
+   "nombre": "Via ferrada Regina",
+   "campos": {
+    "K": "K4",
+    "ta": 20,
+    "td": 180,
+    "longitud": 800,
+    "orientacion": "Sur",
+    "restr": "CERRADA: tramo inferior destruido por desprendimiento (2015) y cerrada por seguridad desde 2016; proyecto de renovación aparentemente abandonado"
+   },
+   "fuentes": [
+    "https://climbing7.com/?p=41617",
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrada-regina-de-peramola",
+    "https://climbing7.com/2022/12/23/serra-de-les-canals-oliana-alt-urgell/"
+   ],
+   "nota": "Es la Regina de Peramola (Oliana/Peramola; via-ferrata.de da inicio 42.1223, 1.3020, coincide). climbing7: K4, aprox. 20 min, vía 3-3h30, 800 m, sur; desnivel discrepante (450 m en ficha vs 350 m en texto; via-ferrata.de 430 m) por lo que no se incluye. Cierre: via-ferrata.de (desprendimiento 2015) y climbing7 (cerrada desde 2016; renovación abandonada, según página de Serra de les Canals)."
+  },
+  {
+   "id": "F-OSM-0073",
+   "nombre": "Via ferrada del Salt del Botanal",
+   "campos": {
+    "K": "K3-K5",
+    "desnivel": 327,
+    "epoca": "Abril a noviembre (actividad guiada)"
+   },
+   "fuentes": [
+    "https://travesiapirenaica.com/en/?p=47511",
+    "https://freedome.eu/en/activity/via-ferrata-salt-botanal-alt-pirineu/"
+   ],
+   "nota": "travesiapirenaica: K3 o K5 según itinerario (desplomes opcionales), +327 m (recorrido de 2,5 km, posiblemente incluye retorno a pie desde el mirador). freedome (empresa de guías): vía principal K3 con pasos opcionales hasta K5+, actividad guiada abril-noviembre desde 50 € (precio de guía, no tasa de acceso; no incluido como precio). Época = temporada de la empresa, no restricción oficial. deandar no accesible."
+  },
+  {
+   "id": "F-OSM-0115",
+   "nombre": "Via ferrada Pas de la Savina",
+   "campos": {},
+   "fuentes": [],
+   "nota": "No se encontraron fuentes legibles. La URL de rocjumper (Estopiñán del Castillo, Huesca) no pudo abrirse. Las coordenadas (41.96, 0.60) están junto al límite Aragón-Cataluña: posiblemente está en Estopiñán (Huesca), fuera de Cataluña; revisar. Aparece en buscadores una 'Vía Ferrata La Savina Vella K5/K6+' (ferrataguide) sin poder confirmar si es la misma."
+  },
+  {
+   "id": "F-OSM-0117",
+   "nombre": "Via ferrada de les Arcades",
+   "campos": {
+    "K": "K3-K5",
+    "desnivel": 74
+   },
+   "fuentes": [
+    "https://travesiapirenaica.com/en/?p=47511",
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-paret-de-les-arcades",
+    "https://freedome.eu/en/vie-ferrate/paret-de-les-arcades"
+   ],
+   "nota": "Es la Paret de les Arcades (Congost de Terradets; via-ferrata.de sitúa el inicio en 42.0555, 0.8885, coincide). travesiapirenaica: K3 con desplome opcional K4+/K5, 74 m desnivel. via-ferrata.de: C/D tramo 1, D/E tramo 2, 1,5 h total. freedome: actividad guiada 2 h desde 45 € (precio de guía)."
+  },
+  {
+   "id": "F-OSM-0121",
+   "nombre": "Via Ferrada Roca Carrera",
+   "campos": {
+    "K": "K4",
+    "ta": 15,
+    "td": 75,
+    "tr": 20,
+    "desnivel": 85,
+    "longitud": 220,
+    "orientacion": "Sur",
+    "restr": "Una persona por tramo de cable y por puente; seguro o licencia federativa obligatorio; cuerda recomendada para <45 kg, >100 kg y principiantes",
+    "web": "https://vallboi.cat/en/node/50"
+   },
+   "fuentes": [
+    "https://www.vallboi.cat/sites/default/files/2023-06/ressenya-via-ferrata.pdf"
+   ],
+   "nota": "Ficha oficial de la Vall de Boí (Barruera-Taüll). La web citada aparece en el buscador como página de la Vall de Boí relacionada; la ficha PDF sí fue leída."
+  },
+  {
+   "id": "F-OSM-0122",
+   "nombre": "Via Ferrada de Cledes",
+   "campos": {
+    "K": "K2",
+    "ta": 2,
+    "tr": 10,
+    "desnivel": 80,
+    "longitud": 125,
+    "orientacion": "SO",
+    "restr": "Niños a partir de 110 cm",
+    "web": "https://visitvaldaran.com/en/?p=24383"
+   },
+   "fuentes": [
+    "https://visitvaldaran.com/en/?p=24383",
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-de-la-torre-de-cledes"
+   ],
+   "nota": "Oficial (Visit Val d'Aran, Torre de Cledes): iniciación, aprox. 2 min, descenso 10 min, 80 m, 125 m, SO, duración 30 min-1 h. via-ferrata.de: B / KS2 (fuente del K2), vía ~30 min, descenso ~25 min, ~250 m de cable (discrepa: se usa la oficial). Localidad Bossòst/Les."
+  },
+  {
+   "id": "F-OSM-0126",
+   "nombre": "Via Ferrada Roca de la Creu",
+   "campos": {
+    "K": "K2-K3",
+    "ta": 15,
+    "td": 90,
+    "tr": 30,
+    "restr": "Niños desde 10 años y 45 kg; menores de 45 kg asegurados con cuerda; seguro de accidentes y RC recomendado",
+    "web": "https://ripollesturisme.cat/en/que-fer-al-ripolles/esports-daventures/via-ferrada/"
+   },
+   "fuentes": [
+    "https://ripollesturisme.cat/en/que-fer-al-ripolles/esports-daventures/via-ferrada/",
+    "https://www.visitpirineus.com/fr/node/4416",
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-roca-de-la-creu-castell-de-segura-ribes-de-freser?tab=reviews"
+   ],
+   "nota": "Ripollès Turisme (oficial): K3 máximo; requisitos de edad/peso; remite a vallderibes.cat. Visit Pirineus: K2, aprox. 10-15 min, vía ~1h30, regreso ~30 min (35 € es precio de actividad guiada, no incluido). via-ferrata.de: B, ~50 min vía + 30 min regreso. Sin datos de desnivel/longitud."
+  },
+  {
+   "id": "F-OSM-0127",
+   "nombre": "Via Ferrada de la Morera de Montsant",
+   "campos": {
+    "K": "K3",
+    "ta": 45,
+    "td": 60,
+    "tr": 60,
+    "desnivel": 250,
+    "restr": "Prohibido descender por la ferrata; sin vías de escape; puentes de uno en uno. Empresas y asociaciones necesitan permiso del Parc Natural del Montsant (pnmontsant@gencat.cat).",
+    "web": "https://turismepriorat.org/en/node/1124"
+   },
+   "fuentes": [
+    "https://www.turismepriorat.org/sites/default/files/attraction/attachment/via-ferrada-fitxa-es.pdf",
+    "https://turismepriorat.org/en/node/1124",
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-la-morera-de-montsant-k3-c"
+   ],
+   "nota": "Datos de la ficha oficial de Turisme Priorat (PDF + web). via-ferrata.de coincide en tiempos y K3, pero da 370 m de desnivel total de la excursión (la oficial, 250 m). No se encontró longitud de cable, orientación, época ni cierres por nidificación. No se pudo abrir deandar.com (permiso)."
+  },
+  {
+   "id": "F-OSM-0131",
+   "nombre": "Variant al pont de la Via Ferrata de les Baumes Corcades",
+   "campos": {
+    "K": "K5",
+    "restr": "Reserva obligatoria de día y hora (www.centelles.cat / www.balenya.cat o QR), con precio público; sin reserva puede haber sanción. Prohibido de noche. Mín. 18 años sin supervisión, máx. 110 kg, grupos de máx. 8, licencia federativa o seguro de rescate obligatorio.",
+    "precio": "De pago (precio público) al reservar en www.centelles.cat / www.balenya.cat; importe no indicado en las fuentes leídas.",
+    "web": "https://www.centelles.cat"
+   },
+   "fuentes": [
+    "https://www.centelles.cat/coneixer/turisme/docs/triptic-via-ferrada-baumes-corcades-centelles.pdf",
+    "https://www.centelles.cat/coneixer/turisme/docs/normativa-via-ferrada-cas.pdf",
+    "https://www.feec.cat/wp-content/uploads/2021/04/VIA-FERRADA-DE-LES-BAUMES-CORCADES_Flayer.pdf",
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-de-les-baumes-corcades"
+   ],
+   "nota": "No es una ferrata independiente: es la variante del puente nepalí (tramo 2) de la Via Ferrada de les Baumes Corcades (Centelles). El tríptico del Ayuntamiento de Centelles marca el Pont nepalès como K5/MD (la ferrata en conjunto es K4, D); via-ferrata.de lo da C (C/D para gente baja). Puente de 69 m según via-ferrata.de. Datos generales de la ferrata completa: vía 2-3 h, descenso 45 min, desnivel 330 m, 800 m equipados, orientación E-SE-O (tríptico oficial). Convendría fusionarla con la ficha principal."
+  },
+  {
+   "id": "F-OSM-0132",
+   "nombre": "Variante de la Tosquera",
+   "campos": {
+    "restr": "Reserva obligatoria de día y hora (www.centelles.cat / www.balenya.cat o QR), con precio público; sin reserva puede haber sanción. Prohibido de noche. Mín. 18 años sin supervisión, máx. 110 kg, grupos de máx. 8, licencia federativa o seguro de rescate obligatorio.",
+    "precio": "De pago (precio público) al reservar en www.centelles.cat / www.balenya.cat; importe no indicado.",
+    "web": "https://www.centelles.cat"
+   },
+   "fuentes": [
+    "https://www.centelles.cat/coneixer/turisme/docs/triptic-via-ferrada-baumes-corcades-centelles.pdf",
+    "https://www.centelles.cat/coneixer/turisme/docs/normativa-via-ferrada-cas.pdf",
+    "https://www.feec.cat/wp-content/uploads/2021/04/VIA-FERRADA-DE-LES-BAUMES-CORCADES_Flayer.pdf",
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-de-les-baumes-corcades"
+   ],
+   "nota": "Tramo/variante de la Via Ferrada de les Baumes Corcades (Centelles), tramo 3. Ambigüedad: en la Tosquera hay dos opciones; según el tríptico oficial la de la izquierda es fácil y la de la derecha (Esperó de la Tosquera) es K5/MD; via-ferrata.de llama 'la Tosquera' a la izquierda (B) y 'l'Esperó' a la derecha (D). No pongo K porque no se puede saber cuál de las dos dibuja OSM con este nombre (probablemente la fácil, B≈K2). Fusionar con la ficha principal."
+  },
+  {
+   "id": "F-OSM-0133",
+   "nombre": "Vía ferrata Venes de Rojalons",
+   "campos": {
+    "K": "K4"
+   },
+   "fuentes": [
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-venes-de-rojalons"
+   ],
+   "nota": "Cerca de Montblanc (Rojalons). via-ferrata.de da K4 con tramos opcionales más duros (C y D) y unas 1,5 h de excursión total; el último tramo es subterráneo y hace falta frontal. Sin fuente oficial ni datos de desnivel/longitud. No se pudo abrir deandar.com."
+  },
+  {
+   "id": "F-OSM-0138",
+   "nombre": "variant fàcil",
+   "campos": {},
+   "fuentes": [
+    "https://www.centelles.cat/coneixer/turisme/docs/triptic-via-ferrada-baumes-corcades-centelles.pdf"
+   ],
+   "nota": "Según las coordenadas (41.799, 2.2026), es una variante fácil de la Via Ferrada de les Baumes Corcades (Centelles): el tríptico oficial cita un tramo fácil que evita el puente y otra variante fácil a la izquierda de la Tosquera. No se puede saber cuál es sin ver OSM. Tiene la misma reserva y normativa que la ferrata principal. Mejor fusionar con la ficha principal o borrarla."
+  },
+  {
+   "id": "F-C2C-1364897",
+   "nombre": "Serra de Montsant (Serra Major) — Graus de la Serra Major",
+   "campos": {},
+   "fuentes": [
+    "https://turismepriorat.org/sv/node/1147"
+   ],
+   "nota": "Seguramente no es una vía ferrata: los 'graus' del Montsant son sendas de acceso a la Serra Major con pasos de roca, algunos de dificultad alta o muy alta (Turisme Priorat), y la fuente no habla de equipamiento de ferrata. No se pudo leer la ficha de Camptocamp (necesita JavaScript). Revisar si conviene mantenerla en el mapa."
+  },
+  {
+   "id": "F-OSMR-010",
+   "nombre": "Via Ferrada d'Ulldecona",
+   "campos": {
+    "ta": 30,
+    "tr": 50,
+    "longitud": 700,
+    "restr": "No apta para niños, inexpertos ni empresas de aventura; grupos de más de 4 deben llevar dos cuerdas de 30 m (rápeles). Evitar días de viento o lluvia.",
+    "web": "https://www.centreexcursionistaulldecona.org"
+   },
+   "fuentes": [
+    "https://deandar.com/pdf/ferratas/ulldecona-o.pdf",
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-dulldecona",
+    "https://www.bergsteigen.com/touren/klettersteig/via-ferrata-dulldecona/"
+   ],
+   "nota": "Topo PDF (alojado en deandar, con referencia al Centre Excursionista d'Ulldecona): aproximación 30 min, vía 2-4 h (rango, por eso no pongo td), retorno 50 min, 700 m de recorrido, +300 m en la vía; dificultad 'Alta', o 'Mitjana' si se evitan los dos primeros tramos, los rápeles y el puente (sin escala K). via-ferrata.de: D, 700 m de cable, 500 m de desnivel total, vía de unas 2 h. bergsteigen.com: D, aproximación 50 min, vía 2 h, descenso 1 h, 200 m de vía y 500 m de desnivel total, orientación N/O/NO. Discrepan en el desnivel, así que lo dejo vacío. La web del CE Ulldecona sale en el PDF como contacto para avisar de desperfectos. El K4 que hay en el mapa (de OSM) cuadra con D, pero no lo he visto en escala K en ninguna fuente."
+  },
+  {
+   "id": "F-MM-0043",
+   "nombre": "Vía Ferrata Extasy of Flying",
+   "campos": {
+    "K": "K1",
+    "longitud": 100
+   },
+   "fuentes": [
+    "https://www.opencanyon.org/en/canyon/d15f0545-61f0-43a1-b4ce-eb84441426d5"
+   ],
+   "nota": "Es un tramo de ferrata (K1, 100 m) dentro del descenso del barranco Rasa de Tentellatge (Odèn/Montpol, Lleida): sale a la izquierda antes del Riu Fred y lleva a la cresta para volver. Fuente: OpenCanyon. El barranco, de marzo a noviembre. deandar.com dio error de servidor."
+  },
+  {
+   "id": "F-MM-0044",
+   "nombre": "Vía Ferrata Mas de Barberans",
+   "campos": {},
+   "fuentes": [
+    "https://www.opencanyon.org/en/canyon/43025ff1-2e46-4937-b031-456149d41140"
+   ],
+   "nota": "Seguramente no es una ferrata independiente: es el Avenc de l'Ombria del Toll Blau (Mas de Barberans), una actividad que mezcla cueva, barranco y ferrata, con un punto marcado como 'Cova i VF K2' en OpenCanyon (el mapa dice K1). Actividad completa: aproximación ~20 min, recorrido ~2 h, retorno ~20 min, con rápeles. No pongo K porque discrepa y la fuente no es una ficha de ferrata."
+  },
+  {
+   "id": "F-MM-0045",
+   "nombre": "Vía Ferrata Prullans",
+   "campos": {},
+   "fuentes": [
+    "https://www.rutaspirineos.org/images/prullans-cova-anes-la-cerdanya/RUTAS-PIRINEOS-prullans-cova-anes-la-cerdanya_es.pdf"
+   ],
+   "nota": "Sin datos comprobados. deandar.com no se pudo abrir (permiso / error de servidor). La ruta de Rutas Pirineos a la Cova d'Anes no habla de ningún tramo equipado. Hay que comprobar si existe la ferrata."
+  },
+  {
+   "id": "F-MM-0046",
+   "nombre": "Vía Ferrata Saltant de L'Aigua",
+   "campos": {
+    "K": "K1",
+    "ta": 32,
+    "tr": 40,
+    "desnivel": 231,
+    "longitud": 120,
+    "orientacion": "Sur",
+    "epoca": "Todo el año",
+    "precio": "Gratuita",
+    "web": "http://www.figuerola.altanet.org/"
+   },
+   "fuentes": [
+    "https://deandar.com/ferratas/via-ferrata-saltant-aigua",
+    "https://www.via-ferrata.de/klettersteige/topo/saltant-de-laigua-k1"
+   ],
+   "nota": "Figuerola del Camp. Datos de deandar: 231 m es el desnivel total de la excursión; 120 m es la longitud equipada. Lleva un desplome (C+ según via-ferrata.de; el resto A-B) que los principiantes pueden evitar volviendo al inicio. La web es la del Ayuntamiento de Figuerola (equipador). No hay tiempo de vía."
+  },
+  {
+   "id": "F-MM-0047",
+   "nombre": "Vía ferrata Barranc de la Foix",
+   "campos": {
+    "K": "K2",
+    "epoca": "Primavera, verano y otoño; evitar días de lluvia"
+   },
+   "fuentes": [
+    "https://www.picuco.com/es-es/activities/via-ferrata-tivissa-barranc-foig"
+   ],
+   "nota": "El nombre correcto es Barranc de la Foig (Tivissa). Única fuente leída: Picuco, un portal de actividades guiadas, no oficial (K2; tiempos que no cuadran, 2-3 h, así que no los pongo; tramo más largo de 40 m). deandar.com dio error."
+  },
+  {
+   "id": "F-MM-0048",
+   "nombre": "Vía Ferrata Castellot",
+   "campos": {
+    "K": "K2",
+    "desnivel": 178,
+    "restr": "Cerrada del 1 de enero al 30 de junio por nidificación de aves."
+   },
+   "fuentes": [
+    "https://www.via-ferrata.de/klettersteige/topo/castellot-k2"
+   ],
+   "nota": "Castellot (Castellví de la Marca). via-ferrata.de: K2 (B/C), 178 m de desnivel total y unas 1,5 h de excursión; sale de la iglesia de Sant Sadurní de Castellví. Equipamiento algo improvisado, con anclajes oxidados y un paso con cuerda textil. El cierre del 1/1 al 30/6 coincide con el My Maps. deandar.com dio error."
+  },
+  {
+   "id": "F-MM-0049",
+   "nombre": "Vía Ferrata La Selva",
+   "campos": {
+    "K": "K2",
+    "ta": 10,
+    "td": 55,
+    "tr": 40,
+    "desnivel": 60,
+    "orientacion": "Oeste",
+    "epoca": "Todo el año"
+   },
+   "fuentes": [
+    "https://deandar.com/ferratas/via-ferrata-laselva-camarasa"
+   ],
+   "nota": "Todo de deandar (ficha 'La Selva', Camarasa). Deandar la clasifica como CAMINO EQUIPADO, no vía ferrata: recorrido que encadena varios tramos equipados, entre ellos el 'paso equipado de la Llum o de Sant Jordi' (la ruta enlazada del mapa también junta La Selva K2 y Sant Jordi/Llum/FECSA K1). Desnivel 60 m equipados (381 m total del itinerario, 3,25 km). Gratuita; sin cierres indicados. Última alerta de estado 'Bien' de 21-12-2013 (antigua). Sin web oficial."
+  },
+  {
+   "id": "F-MM-0050",
+   "nombre": "Vía Ferrata Puig Arnau Canalda",
+   "campos": {
+    "K": "K2",
+    "ta": 35,
+    "td": 20,
+    "tr": 20,
+    "desnivel": 120,
+    "orientacion": "Oeste",
+    "epoca": "Todo el año"
+   },
+   "fuentes": [
+    "https://deandar.com/ferratas/via-ferrata-puigarnau-canalda"
+   ],
+   "nota": "Todo de deandar (Cal Pubilló, Canalda, Solsonès). K2 en la ficha, pero en la votación de usuarios gana K3 (15 de 22 votos). Desnivel 120 m es el total indicado (no hay dato de desnivel equipado ni longitud). Gratuita. Está en finca privada; el acceso por el GR es público. Equipada en 2007 por Activa Pro (enlazan canaldaagroturisme.com, empresa equipadora, no web oficial). Última alerta de estado muy antigua (2009)."
+  },
+  {
+   "id": "F-MM-0051",
+   "nombre": "Vía Ferrata Roca Dreta",
+   "campos": {
+    "K": "K1",
+    "td": 5,
+    "desnivel": 15,
+    "longitud": 15,
+    "orientacion": "NE",
+    "epoca": "Todo el año"
+   },
+   "fuentes": [
+    "https://deandar.com/ferratas/via-ferrata-roca-dreta-montpedros",
+    "https://deandar.com/galeria/ferratas/roca-dreta-montpedros/22"
+   ],
+   "nota": "Deandar (Santa Coloma de Cervelló, Montpedrós) la da K1 (86% de votos K1, 14% K2), discrepando del K2 del My Maps. Es un tramo equipado muy corto (15 m de cable, 15 m de desnivel equipado; 45 m total). Aproximación y regreso figuran como '15' / 2 h' (según punto de partida), por eso no se ponen ta/tr. Rápel opcional de 15 m desde la cima o destrepe; cuerda opcional 30 m. Alerta de Precaución 23-05-2019: cable de vida mal instalado/en mal estado. Gratuita; sin web oficial."
+  },
+  {
+   "id": "F-MM-0052",
+   "nombre": "Vía Ferratas Cova del Tuixó y Vía Ferrata Roca Llisa",
+   "campos": {
+    "K": "K3",
+    "ta": 5,
+    "td": 30,
+    "tr": 15,
+    "desnivel": 80,
+    "longitud": 450,
+    "orientacion": "SE",
+    "epoca": "Todo el año",
+    "restr": "No se puede hacer por libre: obligatorio ir con guía y alquilar el material del parque de aventura Les Deus Aventura. Niños a partir de 10 años.",
+    "precio": "24 € (con Les Deus Aventura); aparcamiento 10 € (tarifa 2024), reembolsable si se hace una actividad o se come en el restaurante",
+    "web": "https://lesdeusaventura.com/horaris-tarifes"
+   },
+   "fuentes": [
+    "https://deandar.com/ferratas/via-ferrata-roca-llisa",
+    "https://deandar.com/ferratas/todas/Alt+Pened%C3%A8s"
+   ],
+   "nota": "Datos de la ficha deandar de Roca Llisa (Sant Quintí de Mediona). La entrada del mapa junta dos cosas: Roca Llisa (vía ferrata, K3) y la Cova del Tuixó/Toixó, que según deandar es un circuito de aventura lúdico del mismo parque que comparte la pared de inicio (no tiene ficha propia en deandar). Precio y web según deandar (no pude leer la web de Les Deus Aventura para confirmar tarifas actuales). Desnivel/longitud = equipados (total 100 m / 2 km). Última alerta 'Bien' 29-04-2024."
+  },
+  {
+   "id": "F-MM-0053",
+   "nombre": "Vía Ferrata Penyaflor",
+   "campos": {
+    "K": "K3",
+    "ta": 22,
+    "td": 75,
+    "tr": 20,
+    "desnivel": 70,
+    "longitud": 700,
+    "orientacion": "NE",
+    "epoca": "Todo el año",
+    "restr": "Terreno privado: seguir las aproximaciones señalizadas. Prohibido pernoctar en el aparcamiento (hay un terreno habilitado de los equipadores, de pago). Se pide colaboración voluntaria de 2 € en la hucha del parking."
+   },
+   "fuentes": [
+    "https://deandar.com/ferratas/via-ferrata-penyaflor",
+    "https://deandar.com/ferratas/via-ferrata-penyaflor/estado",
+    "https://deandar.com/ferratas/todas/Baix+Ebre"
+   ],
+   "nota": "Todo de deandar (Els Reguers, Tortosa). K3 global en la ficha; por tramos no hay dato oficial (comentarios: K2/K3/K4; el equipador dice último tramo 'K3 alto'; la ruta del mapa dice K2-K3-K3). Desnivel/longitud = equipados (total 209 m / 1,43 km). Ampliada en 2015 (+150 m) y 2020 (+100 m). Pago: 'No' en ficha, solo donativo voluntario; campo para pernoctar 10 €/persona según ficha y 6 € según historial de estado (discrepancia). Equipadores: Club Alpí La Joca (lajoca.net/ferrades.html), no es web institucional. Estado 'Bien' 29-01-2024."
+  },
+  {
+   "id": "F-MM-0054",
+   "nombre": "Vía Ferrata Sant Pere de Queralt",
+   "campos": {},
+   "fuentes": [
+    "https://deandar.com/porhacer/4/sant-pere-de-queralt"
+   ],
+   "nota": "Sin datos comprobables. Deandar solo tiene una página 'por hacer' (camino equipado pendiente de ficha, enlaza rocjumper con 'k3' en la URL) sin K, tiempos ni desnivel. Deandar la considera camino equipado, no vía ferrata. No encontré web oficial ni otra guía legible."
+  },
+  {
+   "id": "F-MM-0055",
+   "nombre": "Vía Ferrata Serres del Mestral",
+   "campos": {
+    "K": "K3",
+    "ta": 30,
+    "td": 210,
+    "tr": 45,
+    "desnivel": 320,
+    "orientacion": "SE",
+    "epoca": "Mucho calor en verano",
+    "restr": "Rápel obligatorio de unos 20 m (cuerda de 40 m)."
+   },
+   "fuentes": [
+    "https://deandar.com/ferratas/via-ferrata-serres-mestral",
+    "https://deandar.com/ferratas/via-ferrata-serres-mestral/estado",
+    "https://climbing7.com/2010/10/10/serres-del-mestral-hospitalet-del-infant/"
+   ],
+   "nota": "Tiempos, desnivel total, orientación y época de deandar (Hospitalet de l'Infant). Climbing7 coincide en K3 y rápel de 20 m pero da orientación Sur, recorrido ~2 h y desnivel 300 m (320 m en su texto). Última alerta deandar: Precaución (22-08-2016), material deteriorado. Gratuita. Equipador: Centre Excursionista Serres del Mestral (serresdelmestral.cat). Sin dato de longitud."
+  },
+  {
+   "id": "F-MM-0056",
+   "nombre": "Vía ferrata Tormo de la Margarida",
+   "campos": {
+    "K": "K2",
+    "ta": 15,
+    "td": 20,
+    "tr": 15,
+    "desnivel": 80,
+    "longitud": 200,
+    "orientacion": "NE",
+    "epoca": "Todo el año"
+   },
+   "fuentes": [
+    "https://deandar.com/ferratas/via-ferrata-tormo-margarida",
+    "https://deandar.com/ferratas/todas/Ribera+d'Ebre"
+   ],
+   "nota": "Deandar (Tivissa) la da K2, discrepando del K3 del My Maps. Desnivel 80 m es el total (el equipado no aparece); 200 m equipados. Gratuita. Equipada en 2003 por el Ajuntament de Tivissa. Hubo cierre temporal por mantenimiento, reabierta el 12-07-2017 según un comentario. Estado 'Bien' (alerta 29-04-2021). No muy lejos, la vía Barranc de la Foig (Tivissa) figura cerrada temporalmente en deandar: no confundir."
+  },
+  {
+   "id": "F-MM-0057",
+   "nombre": "Via Ferrata Canal de les Dames",
+   "campos": {
+    "K": "K4"
+   },
+   "fuentes": [
+    "https://deandar.com/ferratas/zona/Catalunya/cle",
+    "https://turismebaixllobregat.com/en/get-organised/sports/ferrata-canal-de-las-damas-pyrenees-extrem"
+   ],
+   "nota": "Deandar la clasifica como 'canal equipada' (Collbató, Montserrat) con K4 y estado 'Bien' (listado; no pude leer la ficha completa). Turisme Baix Llobregat (oferta de la empresa Pyrenees Extrem) la describe como K3/K4, intermedia-experta, en el Parc Natural de Montserrat; los precios que da (40-150 €/persona) son de la actividad guiada, no de la vía. No pude verificar en fuente oficial el requisito de autorización del parque que indica el mapa."
+  },
+  {
+   "id": "F-MM-0058",
+   "nombre": "Vía Ferrata Tossal de Miravet",
+   "campos": {
+    "K": "K4"
+   },
+   "fuentes": [
+    "https://www.rocroi.com/en/via-ferrata-tossal-miravet-integral-pont-suert-k4-vall-boi.html"
+   ],
+   "nota": "RocRoi (empresa de guías, El Pont de Suert) confirma K4 para la integral: tres tramos progresivos y tirolina final; unas 4 h de actividad guiada en total. No pude leer la ficha de deandar (bloqueada) ni web municipal; los tiempos/desnivel/longitud que ya tiene la entrada (Observatorio de la Montaña de Aragón) no los he podido contrastar."
+  },
+  {
+   "id": "F-MM-0059",
+   "nombre": "Vía ferrata L'Agulla de l'Aigualcoll",
+   "campos": {
+    "K": "K4",
+    "ta": 70,
+    "td": 85,
+    "tr": 55,
+    "desnivel": 213,
+    "longitud": 150,
+    "orientacion": "SO",
+    "epoca": "Mucho calor en verano; mejor evitar el verano o salir muy temprano",
+    "restr": "Rápel obligatorio de unos 20 m al final del primer tramo (cuerda de 40 m)."
+   },
+   "fuentes": [
+    "https://deandar.com/ferratas/via-ferrata-aigua",
+    "https://climbing7.com/2010/12/06/agulla-de-laiguacoll-hospitalet-del-infant/"
+   ],
+   "nota": "Tiempos, longitud (150 m equipados), desnivel (213 m total) y orientación de deandar (Hospitalet de l'Infant); en votos de usuarios K4 53%, K5 31%. Deandar y Climbing7 dan K4, discrepando del K5 del My Maps. Climbing7: orientación Sur, desnivel 150 m, aproximación 1 h-1 h 15, vía 1 h 30-2 h. El rápel es obligatorio (no opcional como dice el mapa). Época: la ficha solo dice 'mucho calor en verano'; lo de evitarlo viene de comentarios. Gratuita. Equipador: CE Serres del Mestral (2004). Última alerta 'Bien' de 2006 (antigua)."
+  },
+  {
+   "id": "F-MM-0060",
+   "nombre": "Vía Ferrata Penitent - Vía Ferrata Lucky Txei",
+   "campos": {},
+   "fuentes": [
+    "https://deandar.com/ferratas/via-ferrata-lucky-txei",
+    "https://deandar.com/ferratas/todas/Vall%C3%A8s+Occidental"
+   ],
+   "nota": "Entrada que junta dos itinerarios en Sant Llorenç del Munt (Matadepera). No encontré ninguna fuente sobre la 'Penitent' (K5): no figura en deandar. Lucky Txei sí figura en deandar como CAMINO EQUIPADO K3 (no K2 como dice la ruta del mapa): acceso 45', tramo 15', regreso 55', 20 m equipados, unos 40 m de desnivel, cara SE, todo el año, gratuita, estado 'Bien' (2010). No relleno campos porque la entrada del mapa se refiere a la Penitent K5."
+  },
+  {
+   "id": "F-DEA-0023",
+   "nombre": "Vía ferrata Agulles Rodones",
+   "campos": {
+    "K": "K5",
+    "ta": 45,
+    "td": 310,
+    "tr": 45,
+    "desnivel": 298,
+    "longitud": 1900,
+    "orientacion": "Este y Oeste",
+    "epoca": "Todo el año",
+    "restr": "Unos 10-11 rápeles obligatorios (cuerda de 40 m). Históricamente cerrada por el Ayuntamiento de Santa Cristina d'Aro (carteles de cierre ~2011-2013) y con nidificación de rapaces cerca de un rápel; comprobar si sigue vigente."
+   },
+   "fuentes": [
+    "https://deandar.com/ferratas/via-ferrata-agulles-rodones",
+    "https://deandar.com/ferratas/via-ferrata-agulles-rodones/estado",
+    "https://climbing7.com/2010/10/02/les-agulles-rodones-solius/"
+   ],
+   "nota": "Tiempos, desnivel (total), longitud equipada, orientación y época de deandar (Santa Cristina d'Aro / Solius). Climbing7 coincide en K5, 45' de aproximación y 1900 m, pero da 300 m de desnivel, recorrido 4-5 h (5h30-6h30 en su resumen) y orientación sur y luego este. Restricción: deduzco solo de comentarios de deandar 2011-2013 (cierre municipal y nido de águila/halcón junto a un rápel); el equipador dijo que las restricciones afectaban a paredes cercanas. Sin fechas de nidificación oficiales. Última alerta: Precaución 18-07-2016 (cable deshilachado en 3 puntos); comentarios 2025-2026 la describen en buen estado general. Equipador: Albert Gironés (agirones.com). Gratuita."
+  },
+  {
+   "id": "F-DEA-0024",
+   "nombre": "Vía ferrata Borinot",
+   "campos": {},
+   "fuentes": [],
+   "nota": "Según título de deandar en buscador está en Monistrol de Montserrat (Bages). La ficha de deandar no se pudo leer (error de servidor / permiso no concedido) y no se encontró otra fuente con datos."
+  },
+  {
+   "id": "F-DEA-0025",
+   "nombre": "Vía ferrata Can Puig de Fuirosos",
+   "campos": {},
+   "fuentes": [],
+   "nota": "Según título de deandar en buscador está en Sant Celoni (la entrada del mapa dice Barcelona, correcto). Ficha de deandar no legible (error de servidor). No se encontraron otras fuentes con datos de la ferrata."
+  },
+  {
+   "id": "F-DEA-0026",
+   "nombre": "Vía ferrata Castellcir · La Penyora",
+   "campos": {
+    "restr": "Clausurada (estado 'Clausurado' en deandar desde 13-06-2009)"
+   },
+   "fuentes": [
+    "https://deandar.com/ferratas/via-ferrata-castellcir/estado"
+   ],
+   "nota": "Historial de estado de deandar: equipada en agosto de 2008, marcada como clausurada el 13-06-2009. No hay datos de tiempos/desnivel accesibles (ficha principal no legible). Probablemente desmontada/no practicable: revisar si mantener en el mapa."
+  },
+  {
+   "id": "F-DEA-0027",
+   "nombre": "Vía ferrata Del Pi",
+   "campos": {},
+   "fuentes": [
+    "https://deandar.com/ferratas/ninos"
+   ],
+   "nota": "deandar la sitúa en Sant Feliu de Guíxols y la incluye en su lista 'apta para niños'. Es distinta de la ferrata de Cala del Molí (deandar tiene ficha aparte 'via-ferrata-sant-feliu'). Ficha principal no legible; sin más datos."
+  },
+  {
+   "id": "F-DEA-0028",
+   "nombre": "Vía ferrata Gorges de Salenys",
+   "campos": {
+    "restr": "Cerrada por motivos administrativos desde el 11-02-2019 (deandar); en 2018 sufrió sabotajes con puentes desmontados"
+   },
+   "fuentes": [
+    "https://deandar.com/ferratas/via-ferrata-salenys/estado",
+    "https://deandar.com/ferratas/ninos"
+   ],
+   "nota": "En Romanyà de la Selva. Historial de deandar: equipada en 2002, ampliada en 2012-2013 (incluye una variante con rápel obligatorio de 15 m), sabotaje en julio de 2018 y cierre administrativo el 11-02-2019. deandar la lista como apta para niños. Revisar si mantener en el mapa."
+  },
+  {
+   "id": "F-DEA-0029",
+   "nombre": "Vía ferrata Sant Martí Sarroca",
+   "campos": {
+    "K": "K4",
+    "ta": 20,
+    "td": 120,
+    "desnivel": 175,
+    "longitud": 200,
+    "restr": "Cerrada temporalmente (deandar); climbing7 indica que está cerrada oficialmente, con el inicio y los primeros peldaños cortados y tramos sin línea de vida"
+   },
+   "fuentes": [
+    "https://climbing7.com/?p=41471",
+    "https://deandar.com/ferratas/todas/Alt+Pened%C3%A8s",
+    "https://deandar.com/galeria/ferratas/santmarti/0"
+   ],
+   "nota": "K4 coincide en deandar (listado Alt Penedès) y climbing7. Tiempos (aprox. 20 min, vía ~2 h, total 2h30-3h), desnivel 175 m y 200 m de longitud de climbing7 (la longitud figura como 'distancia', puede no ser metros de cable). Rápel volado obligatorio entre los dos tramos: climbing7 dice 10 m, la galería de deandar menciona cuerda de 20 m."
+  },
+  {
+   "id": "F-DEA-0030",
+   "nombre": "Vía ferrata Serra del Picancel",
+   "campos": {},
+   "fuentes": [],
+   "nota": "Según título de deandar en buscador está en Vilada (Berguedà). No aparece en el listado de ferratas de Turisme del Berguedà (elbergueda.cat). Ficha de deandar no legible; sin datos comprobados."
+  },
+  {
+   "id": "F-DEA-0031",
+   "nombre": "Vía ferrata Tavertet",
+   "campos": {
+    "restr": "Clausurada (estado 'Clausurado' en deandar)"
+   },
+   "fuentes": [
+    "https://deandar.com/ferratas/todas/Tavertet"
+   ],
+   "nota": "El listado de deandar de Tavertet la marca como clausurada y sin grado. No confundir con 'El Puig de la Força' (Tavertet), que deandar cataloga como paso equipado K2 en buen estado. Revisar si mantener en el mapa."
+  },
+  {
+   "id": "F-DEA-0032",
+   "nombre": "Vía ferrata Turó de l’ Escletxa",
+   "campos": {},
+   "fuentes": [
+    "https://deandar.com/ferratas/ninos"
+   ],
+   "nota": "deandar la sitúa en Castellbell i el Vilar y la incluye en su lista 'apta para niños'. Ficha principal no legible; sin más datos."
+  },
+  {
+   "id": "F-MMD-0008",
+   "nombre": "Vía Ferrata Canalassa",
+   "campos": {
+    "ta": 20,
+    "td": 30,
+    "desnivel": 40,
+    "longitud": 150,
+    "web": "https://elbergueda.cat/en/descobreix/the-outdoor-activities/via-ferrata.htm"
+   },
+   "fuentes": [
+    "https://elbergueda.cat/en/pl340/descobreix/the-outdoor-activities/via-ferrata/id1880/la-canalassa.htm",
+    "https://elbergueda.cat/en/descobreix/the-outdoor-activities/via-ferrata.htm",
+    "https://deandar.com/ferratas/ninos"
+   ],
+   "nota": "Turisme del Berguedà (oficial): dificultad F (sin K; la K1 del mapa viene de My Maps), aproximación 20 min, tiempo aproximado 0,5 h (no dice si incluye regreso), desnivel 40 m, longitud 150 m. deandar también la tiene (Vallcebre, apta para niños): posible duplicado con una entrada F-DEA de otro lote."
+  },
+  {
+   "id": "F-MMD-0009",
+   "nombre": "Vía Ferrata Grau de la Cova",
+   "campos": {},
+   "fuentes": [],
+   "nota": "No se pudo leer la página de rocjumper (permiso no concedido) y las búsquedas no dieron fuentes con datos."
+  },
+  {
+   "id": "F-MMD-0010",
+   "nombre": "Vía Ferrata Feixa Colom",
+   "campos": {},
+   "fuentes": [],
+   "nota": "deandar la sitúa en Montblanc ('Feixa del Colom'), pero su ficha no fue legible (error de servidor). Solo hay webs de actividades guiadas (freedome: 2,5 h y unos 370 m de desnivel para la actividad completa, precio desde 37 € con guía); no se usan como datos de la ferrata."
+  },
+  {
+   "id": "F-MMD-0011",
+   "nombre": "Vía Ferrata Topi Crestes de Conill",
+   "campos": {},
+   "fuentes": [],
+   "nota": "deandar la llama 'Topi del Conill' (Camarasa, Noguera). Ficha y listado no legibles (error de servidor); la galería no tiene datos. Sin datos comprobados."
+  },
+  {
+   "id": "F-MMD-0012",
+   "nombre": "Vía Ferrata Roca Blanca",
+   "campos": {},
+   "fuentes": [],
+   "nota": "Sin datos comprobables: varias búsquedas no dieron ninguna ficha legible de esta ferrata (Montsià, Sant Carles de la Ràpita/Ulldecona). La ficha de deandar del lote (via-ferrata-roca-blanca) no se pudo abrir (bloqueada por permisos). Ojo: está a ~1 km de F-MMD-0013 en la sierra del Montsià; conviene comprobar que no es un tramo o variante de la ferrata d'Ulldecona."
+  },
+  {
+   "id": "F-MMD-0013",
+   "nombre": "Vía ferrata Saturnino Sanchís Escuaín",
+   "campos": {},
+   "fuentes": [
+    "https://deandar.com/pdf/ferratas/ulldecona-o.pdf",
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-dulldecona"
+   ],
+   "nota": "Posible identificación con la Via Ferrada d'Ulldecona (sube a la Torreta del Montsià, 763 m; la coordenada del mapa está junto a esa cima), pero ninguna fuente leída menciona el nombre 'Saturnino Sanchís', así que NO se rellenan campos. Si se confirma que es la misma: deandar (PDF) da aprox. 30 min, vía 2-4 h, regreso 50 min, desnivel +300 m, recorrido 700 m, dificultad 'Alta' sin K, aviso de evitar viento/lluvia, desperfectos al Centre Excursionista Ulldecona; via-ferrata.de da grado D y desnivel total 500 m (discrepancia). La ficha de deandar del lote (via-ferrata-saturnino-sanchis) no se pudo abrir (bloqueada por permisos)."
+  },
+  {
+   "id": "F-MMD-0014",
+   "nombre": "Vía Ferrata de Les",
+   "campos": {
+    "K": "K2-K4",
+    "ta": 10,
+    "desnivel": 150,
+    "longitud": 450,
+    "restr": "Acceso libre y gratuito. Tramo inferior (K4) solo para expertos; tramo superior (K2) para todos los públicos. Se recomienda ir con guía.",
+    "web": "https://www.visitvaldaran.com/en/2016/04/05/"
+   },
+   "fuentes": [
+    "https://www.visitvaldaran.com/en/2016/04/05/",
+    "https://www.visitvaldaran.com/wp-content/uploads/2026/07/Folleto-Aventura-2026WEB.pdf",
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-de-les-via-herrada-de-les",
+    "https://www.rocroi.com/en/via-ferrata-les-val-aran.html"
+   ],
+   "nota": "K: RocRoi (K4 la parte exigente, K2 el tramo final) y via-ferrata.de (KS4 + KS2). Desnivel 150 m y longitud 450 m: turismo Val d'Aran (artículo y folleto 2026); via-ferrata.de da 450 m de cable y 310 m de desnivel total de la ruta (incluye aproximación). Aproximación 10 min: via-ferrata.de. Turismo Val d'Aran da unas 3 h de subida y 1 h de bajada; via-ferrata.de da unos 40 min de regreso (25 min a la carretera + 15 al parking): discrepancia, por eso no se ponen td/tr. Pared del primer tramo orientada al suroeste (via-ferrata.de), no se pone como orientación general. web: artículo de turismo oficial."
+  },
+  {
+   "id": "F-MMD-0015",
+   "nombre": "Vía Ferrata dels Patacons",
+   "campos": {
+    "K": "K4",
+    "ta": 10,
+    "desnivel": 90,
+    "longitud": 480,
+    "orientacion": "SO"
+   },
+   "fuentes": [
+    "https://climbing7.com/2019/05/12/ferrata-dels-patacons-vilaplana/",
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-dels-patacons"
+   ],
+   "nota": "Datos de climbing7: K4, aprox. 10 min, vía 1 h 30-2 h (total 2-2 h 30), +90 m, 480 m equipados, dirección suroeste. via-ferrata.de: grado D, unas 2 h en total, recorrido casi horizontal con cuatro puentes y rápeles opcionales, inicio cerca del Refugi de la Mussara (Vilaplana). No se encontró fuente oficial ni datos de época, restricciones o precio. La ficha de deandar del lote no se pudo abrir (bloqueada por permisos)."
+  },
+  {
+   "id": "F-MMD-0016",
+   "nombre": "Vía Ferrata Eth Taro d'Arties",
+   "campos": {
+    "K": "K4",
+    "ta": 30,
+    "td": 120,
+    "desnivel": 100,
+    "longitud": 330,
+    "restr": "Acceso libre; se recomienda ir con guía. Seguro que cubra la actividad; una sola persona por tramo de cable y en los puentes."
+   },
+   "fuentes": [
+    "https://deandar.com/pdf/ferratas/rocablanca-arties-o.pdf",
+    "https://www.visitvaldaran.com/wp-content/uploads/2026/07/Folleto-Aventura-2026WEB.pdf",
+    "https://www.rocroi.com/en/via-ferrata-arties-val-daran.html"
+   ],
+   "nota": "K: deandar (PDF) y folleto de turismo Val d'Aran 2026 dan K4+ (deandar: con algún paso aislado superior); RocRoi da K4. ta 30 y td 120: RocRoi (unas 2 h de subida, 1 h de regreso); deandar da vía de 1-2 h y descenso al parking de unos 25 min (discrepancia en el regreso, no se pone tr). Desnivel 100 m y 330 m: folleto oficial y deandar (deandar: 330 m de recorrido). Deandar la sitúa en Naut Aran (Salardú), cota 1.250-1.350 m, equipada por ECEM. Sin datos de orientación ni época."
+  },
+  {
+   "id": "F-MMD-0017",
+   "nombre": "Vía Ferrata Le Circ de la Lune",
+   "campos": {
+    "K": "K6",
+    "restr": "Acceso libre. Solo recomendada para profesionales con mucha experiencia."
+   },
+   "fuentes": [
+    "https://www.visitvaldaran.com/wp-content/uploads/2026/07/Folleto-Aventura-2026WEB.pdf"
+   ],
+   "nota": "El folleto oficial de turismo Val d'Aran 2026 describe Circ du Soleil y Circ de la Lune (Arties) como dos vías gemelas de gran dificultad, K7+ y K7 (por encima de la escala K6 del mapa), sin longitud ni desnivel. No queda claro qué grado corresponde a cada una; por eso K se queda en K6. No se pudieron abrir las fichas de deandar ni de rocjumper del lote (bloqueadas por permisos), y la búsqueda no dio otras fuentes. Ninguna fuente leída confirma el aviso de 'muy mal estado' del My Maps."
+  },
+  {
+   "id": "F-MMD-0018",
+   "nombre": "Vía Ferrata Le Circ du Soleil",
+   "campos": {
+    "K": "K6",
+    "restr": "Acceso libre. Solo recomendada para profesionales con mucha experiencia."
+   },
+   "fuentes": [
+    "https://www.visitvaldaran.com/wp-content/uploads/2026/07/Folleto-Aventura-2026WEB.pdf"
+   ],
+   "nota": "Vía gemela de Circ de la Lune (F-MMD-0017), mismo sector de Arties. El folleto oficial 2026 da K7+ y K7 para el par (por encima de K6). Sin longitud, desnivel ni tiempos. No se pudieron abrir las fichas de deandar ni de rocjumper del lote (bloqueadas por permisos). Ninguna fuente leída confirma el aviso de 'muy mal estado' del My Maps."
+  },
+  {
+   "id": "F-CEEC-0001",
+   "nombre": "Ferrada del Castellot",
+   "campos": {
+    "K": "K2",
+    "desnivel": 178,
+    "restr": "Acceso cerrado del 1 de enero al 30 de junio por cría de aves (solo abierta de julio a diciembre). Equipamiento con elementos oxidados y cable fino; en el paso más difícil no hay peldaños, se sube tirando de una cuerda textil.",
+    "epoca": "Julio a diciembre (cerrada enero-junio por cría de aves)"
+   },
+   "fuentes": [
+    "https://www.via-ferrata.de/klettersteige/topo/castellot-k2/reviews"
+   ],
+   "nota": "Única fuente: via-ferrata.de ('Via Ferrata Castellot K2', B/C, aprox. desde Sant Sadurní de Castellví, Les Cases Noves de la Riera; 1,5 h en total). Es el Castellot de Castellví de la Marca (Alt Penedès); la 'zona' del lote dice El Montmell (municipio vecino), revisar. Fuente no oficial: conviene confirmar el cierre por cría de aves con el ayuntamiento o la Generalitat. La URL CEEC del lote no se pudo abrir."
+  },
+  {
+   "id": "F-CEEC-0002",
+   "nombre": "Via Ferrada de Pont d'Unha",
+   "campos": {
+    "K": "K2-K4",
+    "ta": 25,
+    "desnivel": 500,
+    "longitud": 775,
+    "orientacion": "Sur",
+    "restr": "Acceso libre; se recomienda ir con guía. Tres tramos con escapes tras cada uno; el primero es de iniciación.",
+    "web": "https://www.visitvaldaran.com/en/2016/04/05/"
+   },
+   "fuentes": [
+    "https://www.visitvaldaran.com/en/2016/04/05/",
+    "https://www.visitvaldaran.com/wp-content/uploads/2026/07/Folleto-Aventura-2026WEB.pdf",
+    "https://climbing7.com/2020/02/17/poi-dunha-val-daran/",
+    "https://www.rocroi.com/en/via-ferrata-poi-unha-k4-val-daran.html"
+   ],
+   "nota": "Es la ferrata del Poi d'Unha (Unha, Naut Aran). K: RocRoi (K4, primer tramo K2); climbing7 da K4/K4+ en los tramos 2 y 3. ta 25 min, desnivel 500 m, 775 m y orientación sur: artículo de turismo Val d'Aran 2016. El folleto 2026 da 800 m (discrepancia menor) y climbing7 da 775 m. Vía 3-4 h + 1 h de bajada (turismo), 2 h 30-3 h (climbing7): discrepancia, no se ponen td/tr. climbing7: aprox. 20-30 min, cota 1290-1800 m, se puede hacer en invierno con poca nieve. La URL CEEC del lote no se pudo abrir (bloqueada por permisos)."
+  }
+ ]
+}
