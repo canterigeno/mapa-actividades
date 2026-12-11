@@ -9,6 +9,8 @@
 
 ## Pendiente (servidor v5.4). Se puede hacer por partes
 
+> **2026-12-11 13:55 · chat paso a estable: el punto 1 queda DESCARTADO.** Decisión de Rafael (13:12): CanterMaps no guarda croquis («no es para eso la web»). Desde la v3.64 la encuesta ya no pide el enlace al croquis y la web borra la cola local `cm-enc-pend-v1` sin enviarla. NO hay que crear el tipo `encuesta` en el servidor. A futuro (cuando funcione info@): contactar con webs externas para que los croquis se guarden en SU web y enlazarlos desde CanterMaps.
+
 1. **Tipo `encuesta` (privado), para el enlace al croquis.** Es texto libre, así que no puede ir en el «¿Fuiste?», que es público. Basta con añadirlo a `servidor-config.json` → `tipos`, sin tocar el .gs:
    ```json
    "encuesta": {"desc": "Croquis propuestos en la encuesta de escalada", "lectura": "privada", "estado_inicial": "pendiente",
