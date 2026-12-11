@@ -1,0 +1,725 @@
+[
+ {
+  "id": "F-OSM-0021",
+  "nombre": "Ferrata Norte del Cid",
+  "campos": {
+   "K": "K2",
+   "ta": 30,
+   "td": 100,
+   "tr": 60,
+   "desnivel": 300,
+   "longitud": 450,
+   "restr": "Historial de cierres temporales por roturas (oct. 2020 y feb. 2022); reequipada en oct. 2022 según deandar. La carretera de acceso está cerrada a coches. Comprobar estado antes de ir."
+  },
+  "fuentes": [
+   "https://ferrataguide.com/ferrata/Via_ferrata_de_la_norte_del_Cid",
+   "https://deandar.com/ferratas/via-ferrata-norte-cid/estado",
+   "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-la-norte-del-cid"
+  ],
+  "nota": "K, tiempos, desnivel y longitud de ferrataguide.com (título 'K2 - C'). DISCREPANCIA: la ficha actual y el título del track de Rocjumper (no consultado, wikiloc) dicen K4; via-ferrata.de da grado C, aproximación ~1 h y descenso ~45 min. Revisar K. Historial de estado de deandar: cerrada temporalmente 05-10-2020 (caída por rotura de presa y cable) y 23-02-2022 (debía homologarse o desmontarse); 'Bien' 06-10-2022 tras reequipamiento. La ficha deandar principal no se pudo leer (error del servidor)."
+ },
+ {
+  "id": "F-OSM-0022",
+  "nombre": "Vía Ferrata Xorret de Catí",
+  "campos": {
+   "K": "K3",
+   "ta": 30,
+   "td": 20,
+   "tr": 25,
+   "desnivel": 100,
+   "longitud": 141
+  },
+  "fuentes": [
+   "https://ferrataguide.com/ferrata/Via_ferrata_Xorret_de_Cat%C3%AD",
+   "https://www.picuco.com/es-es/activities/via-ferrata-xorret-de-cati-k2-alicante",
+   "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-xorret-de-cati?tab=reviews"
+  ],
+  "nota": "Datos de ferrataguide.com (K3 - C, aprox. 30 min, vía 20 min, salida 25 min, desnivel 100 m, 141 m). Rango K2-K3: picuco (empresa de guías) la da K2 con 140 m de desnivel; via-ferrata.de grado C, aproximación 30-40 min, descenso 30 min. Se pone K3 (máximo del rango)."
+ },
+ {
+  "id": "F-OSM-0033",
+  "nombre": "Vía ferrata Castillo de Salvatierra",
+  "campos": {
+   "ta": 45,
+   "td": 45,
+   "tr": 60,
+   "desnivel": 53,
+   "longitud": 115,
+   "orientacion": "Sur",
+   "epoca": "Otoño, invierno y primavera; en verano, mejor de noche",
+   "restr": "Prohibida en días de riesgo extremo de incendio; hay que rellenar un formulario de autorización; equipo obligatorio y guía recomendado a no expertos",
+   "web": "https://turismovillena.com/portfolio/vias-ferratas/?lang=en"
+  },
+  "fuentes": [
+   "https://turismovillena.com/portfolio/vias-ferratas/?lang=en",
+   "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-castillo-de-salvatierra-villena"
+  ],
+  "nota": "Datos de la web de turismo de Villena (oficial), que da dificultad 'AD' sin grado K. via-ferrata.de da grado C y una reseña habla de K2 con un tramo K3 (no confirmado oficialmente, K no rellenado); también da tiempos menores (20/30-45/20 min)."
+ },
+ {
+  "id": "F-OSM-0034",
+  "nombre": "Vía ferrata Sierra de la Villa",
+  "campos": {
+   "ta": 55,
+   "td": 60,
+   "tr": 60,
+   "desnivel": 70,
+   "longitud": 153,
+   "orientacion": "Sur",
+   "epoca": "Otoño, invierno y primavera; en verano, mejor de noche",
+   "restr": "Prohibida en días de riesgo extremo de incendio; hay que rellenar un formulario de autorización; equipo obligatorio y guía recomendado a no expertos",
+   "web": "https://turismovillena.com/portfolio/vias-ferratas/?lang=en"
+  },
+  "fuentes": [
+   "https://turismovillena.com/portfolio/vias-ferratas/?lang=en"
+  ],
+  "nota": "Datos de la web de turismo de Villena (oficial), que da dificultad 'D' sin grado K; K no confirmado."
+ },
+ {
+  "id": "F-OSM-0042",
+  "nombre": "Ferrata del Ponoig",
+  "campos": {
+   "K": "K4",
+   "ta": 20,
+   "td": 60,
+   "tr": 45,
+   "desnivel": 250,
+   "longitud": 300
+  },
+  "fuentes": [
+   "https://ferrataguide.com/ferrata/Via_Ferrata_Ponoig_-_Ponotx",
+   "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-del-ponoig-ponoch-el-leon-dormido?tab=reviews",
+   "https://www.manawa.com/es-ES/actividad/espana/alicante/via-ferrata/via-ferrata-ponoig-k4-en-polop-de-la-marina-alicante/26594",
+   "https://euroweeklynews.com/2016/05/07/no-visitors-for-sleeping-lion/"
+  ],
+  "nota": "K4 según manawa (actividad guiada); ferrataguide da C/D y via-ferrata.de D (track de Rocjumper en la ficha dice K3, no consultado). Tiempos, desnivel y longitud de ferrataguide; via-ferrata.de: aprox. ~25 min, vía ~1 h, descenso ~1 h con dos rápeles (25 y 35 m, cuerda de 70 m). Euro Weekly News (2016) informó de su cierre por el Ayuntamiento de Polop (cable oxidado, Paisaje Protegido); las reseñas posteriores indican que se sigue haciendo. Estado oficial actual no confirmado."
+ },
+ {
+  "id": "F-OSM-0082",
+  "nombre": "Via Ferrada Barranc de les Raboses",
+  "campos": {
+   "K": "K2",
+   "ta": 10,
+   "td": 90
+  },
+  "fuentes": [
+   "https://www.alicante.es/sites/default/files/documentos/202308/2023-10-08-ficha-c-14-multiactividad-ferrata-k2-y-barranco-raboses-ibi.pdf",
+   "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-barranco-de-les-rabosses-de-ibi?tab=reviews"
+  ],
+  "nota": "K2, 10 min de aproximación y ~1 h 30 min hasta el primer rápel según ficha de actividad del Ayuntamiento de Alicante (2023). La ficha actual decía K1 (OSM). via-ferrata.de: grado B, ~1 h, en Ibi."
+ },
+ {
+  "id": "F-OSM-0085",
+  "nombre": "Via ferrata Mirador de Elda",
+  "campos": {
+   "K": "K1",
+   "ta": 20,
+   "restr": "Requiere inscripción/autorización previa del Ayuntamiento de Elda, material homologado y seguro deportivo",
+   "web": "https://turismo.elda.es/wp-content/uploads/2022/12/VIAS-FERRATAS-BOLON.pdf"
+  },
+  "fuentes": [
+   "https://turismo.elda.es/wp-content/uploads/2022/12/VIAS-FERRATAS-BOLON.pdf"
+  ],
+  "nota": "Folleto oficial de turismo de Elda: Ferrata del Mirador K1; aproximación ~20 min (1,4 km) desde la Pinada del Trinitario hasta el panel común de las vías del Bolón. Incluye un puente nepalí de 23 m (ver F-OSM-0095)."
+ },
+ {
+  "id": "F-OSM-0086",
+  "nombre": "Via Ferrata El Bolon",
+  "campos": {
+   "K": "K3",
+   "ta": 20,
+   "restr": "Requiere inscripción/autorización previa del Ayuntamiento de Elda, material homologado y seguro deportivo",
+   "web": "https://turismo.elda.es/wp-content/uploads/2022/12/VIAS-FERRATAS-BOLON.pdf"
+  },
+  "fuentes": [
+   "https://turismo.elda.es/wp-content/uploads/2022/12/VIAS-FERRATAS-BOLON.pdf"
+  ],
+  "nota": "Folleto oficial de turismo de Elda: Ferrata de Bolón K3, la más larga del conjunto; puente nepalí de 25 m y tirolina de 130 m en el complejo. Aproximación ~20 min hasta el panel común."
+ },
+ {
+  "id": "F-OSM-0087",
+  "nombre": "Via Ferrata Cuentamontes",
+  "campos": {
+   "K": "K2",
+   "ta": 20,
+   "restr": "Requiere inscripción/autorización previa del Ayuntamiento de Elda, material homologado y seguro deportivo",
+   "web": "https://turismo.elda.es/wp-content/uploads/2022/12/VIAS-FERRATAS-BOLON.pdf"
+  },
+  "fuentes": [
+   "https://turismo.elda.es/wp-content/uploads/2022/12/VIAS-FERRATAS-BOLON.pdf"
+  ],
+  "nota": "Folleto oficial de turismo de Elda: Ferrata Cuentamontes K2. Aproximación ~20 min hasta el panel común."
+ },
+ {
+  "id": "F-OSM-0095",
+  "nombre": "Puente nepali",
+  "campos": {
+   "longitud": 23,
+   "restr": "Requiere inscripción/autorización previa del Ayuntamiento de Elda, material homologado y seguro deportivo",
+   "web": "https://turismo.elda.es/wp-content/uploads/2022/12/VIAS-FERRATAS-BOLON.pdf"
+  },
+  "fuentes": [
+   "https://turismo.elda.es/wp-content/uploads/2022/12/VIAS-FERRATAS-BOLON.pdf"
+  ],
+  "nota": "No es una ferrata independiente: es el puente nepalí (23 m) de la Ferrata del Mirador de Elda (F-OSM-0085), coordenadas casi idénticas. Probable duplicado/elemento; el folleto no le da grado K."
+ },
+ {
+  "id": "F-OSM-0096",
+  "nombre": "Penya llisa",
+  "campos": {
+   "K": "K3"
+  },
+  "fuentes": [
+   "https://valldepop.es/events/inauguration-of-the-via-ferrata-de-la-penya-llisa-in-parcent/",
+   "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-penya-llisa-parcent"
+  ],
+  "nota": "Ferrata de la Penya Llisa (Parcent), inaugurada el 19-11-2023; K3 según el anuncio de la Mancomunitat de la Vall de Pop. via-ferrata.de da B/C (dos tramos, acceso desde el Coll de Rates)."
+ },
+ {
+  "id": "F-OSM-0097",
+  "nombre": "Ferrada Via Petraria",
+  "campos": {
+   "ta": 5,
+   "td": 15
+  },
+  "fuentes": [
+   "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-petraria-alicante?tab=reviews"
+  ],
+  "nota": "via-ferrata.de: grado C (sin K), aproximación <5 min, recorrido ~15 min, carretera Agost-Petrer. K3 actual no confirmado (ferrataguide no accesible)."
+ },
+ {
+  "id": "F-OSM-0107",
+  "nombre": "Vía ferrata de Redován 2",
+  "campos": {
+   "K": "K4"
+  },
+  "fuentes": [
+   "https://comunitatvalenciana.com/en/alacant-alicante/redovan/experiences/via-ferrata-redovan",
+   "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-redovan",
+   "https://elespanol.com/alicante/vivir/20240730/aventurate-via-ferrata-larga-comunitat-ver-precioso-atardecer-metros-suelo-trt/874162731_0.html"
+  ],
+  "nota": "Tramo deportivo K4 según Turismo Comunitat Valenciana (oferta guiada; 5 h K2+K4) y El Español. via-ferrata.de: grado D en el 2.º tramo; el péndulo se soltó en oct. 2023 y se reparó en mar. 2024; avisos de robos en coches aparcados en el pueblo."
+ },
+ {
+  "id": "F-OSM-0108",
+  "nombre": "Vía ferrata de Redován 1",
+  "campos": {
+   "K": "K2",
+   "ta": 15,
+   "td": 45,
+   "tr": 20,
+   "desnivel": 80,
+   "longitud": 290
+  },
+  "fuentes": [
+   "https://comunitatvalenciana.com/en/alacant-alicante/redovan/experiences/via-ferrata-redovan",
+   "https://ferrataguide.com/ferrata/Via_Ferrata_de_Redov%C3%A1n_1",
+   "https://elespanol.com/alicante/vivir/20240730/aventurate-via-ferrata-larga-comunitat-ver-precioso-atardecer-metros-suelo-trt/874162731_0.html"
+  ],
+  "nota": "K2 según Turismo Comunitat Valenciana y El Español. Tiempos, desnivel y longitud de ferrataguide.com (grado B/C). Discrepancias de duración: El Español ~1 h; actividad guiada 2,5 h. La veda de nidificación (ene-jun) afecta a sectores de escalada, no a la ferrata (ferrataguide)."
+ },
+ {
+  "id": "F-OSM-0134",
+  "nombre": "Vía ferrata Callosa de Segura",
+  "campos": {
+   "K": "K5"
+  },
+  "fuentes": [
+   "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-callosa-de-segura-zwei-klettersteige-b-c-und-e",
+   "https://www.alicante.es/sites/default/files/documentos/202002/2020-04-18-ficha-c-14-ferrata-callosadelsegura-18-30.pdf"
+  ],
+  "nota": "Rango K3-K5: via-ferrata.de da tramo 1 K3 (1-1,5 h) y tramo 2 K5 (1,5-2 h; puente de ~100 m, desplomes finales; total 3,5 h); ficha del Ayto. de Alicante (2020) la cita como K3. Construida en 2022 según via-ferrata.de. La ficha deandar no se pudo leer."
+ },
+ {
+  "id": "F-MM-0061",
+  "nombre": "Vía Ferrata Canelobre",
+  "campos": {
+   "ta": 5
+  },
+  "fuentes": [
+   "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-canelobre"
+  ],
+  "nota": "via-ferrata.de: grado B (sin K), acceso por escaleras en ~5 min desde el parking, pared de unos 30 m, tour total 0,5 h, opción de rápel de 30 m. K1 actual no confirmado (ficha deandar no se pudo leer)."
+ },
+ {
+  "id": "F-MM-0063",
+  "nombre": "Vía Ferrata del Albir",
+  "campos": {
+   "K": "K1",
+   "ta": 3,
+   "td": 15,
+   "tr": 15,
+   "desnivel": 30,
+   "longitud": 50,
+   "orientacion": "Oeste",
+   "epoca": "Todo el año"
+  },
+  "fuentes": [
+   "https://deandar.com/en/ferratas/via-ferrata-albir-cantera-alfas-pi",
+   "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-de-lalbir"
+  ],
+  "nota": "Datos de deandar.com (K1, construida por el Ayto. de l'Alfàs del Pi en 2016; rápel opcional de 15 m). DISCREPANCIA: via-ferrata.de la califica K2/B con 35 m de desnivel; la ficha actual decía K2."
+ },
+ {
+  "id": "F-MM-0067",
+  "nombre": "Vía Ferrata Penya del Figueret",
+  "campos": {
+   "K": "K2",
+   "ta": 20,
+   "td": 180,
+   "tr": 20
+  },
+  "fuentes": [
+   "https://www.yumping.com/en/deals/via-ferrata/alicante/via-ferrata-of-penya-figueret-in-relleu-initiation--o59597",
+   "https://www.alicante.es/sites/default/files/documentos/201903/2019-06-08_ficha_c-14_ferrata_figueret.pdf"
+  ],
+  "nota": "K2 y tiempos de yumping (actividad guiada: ~3 h la vía, valor de grupo guiado). Ficha del Ayto. de Alicante (2019): empieza en la cara sur y termina en la norte, cresta de ~100 m y rápel de 25 m (la ficha actual dice cuerda de 60 m). La ficha deandar no se pudo leer."
+ },
+ {
+  "id": "F-OSM-0013",
+  "nombre": "Vía Ferrata La Lámpara",
+  "campos": {
+   "K": "K3",
+   "ta": 20,
+   "td": 75,
+   "tr": 15,
+   "desnivel": 50,
+   "longitud": 300,
+   "web": "https://turisme.dival.es/en/parque_natural/via-ferrata-of-la-lampara/"
+  },
+  "fuentes": [
+   "https://turisme.dival.es/en/?p=99132",
+   "https://www.valenciabonita.es/2026/11/25/vias-ferratas-valencia/",
+   "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-de-la-lampara"
+  ],
+  "nota": "Turismo Diputación de Valencia (oficial): K3, 300 m de desarrollo, 1,3 km de recorrido total, no apta para iniciación por pasos desplomados. Valenciabonita: dos tramos, K1 (15/30/20 min) y K3 (aprox. 20 min, vía 1h15, regreso 15 min), desnivel 35-50 m (se pone 50) y unos 300 m equipados por tramo. Via-ferrata.de cita un tramo nuevo K5 (desplome) añadido en nov. 2024 y el título de RocJumper indica K1-K5; se deja K3 por fuente oficial, pero el grado máximo actual podría ser K5."
+ },
+ {
+  "id": "F-OSM-0043",
+  "nombre": "Ferrata del Aventador",
+  "campos": {
+   "K": "K3",
+   "ta": 20,
+   "td": 30,
+   "tr": 20,
+   "desnivel": 70,
+   "longitud": 70
+  },
+  "fuentes": [
+   "https://www.valenciabonita.es/2026/11/25/vias-ferratas-valencia/"
+  ],
+  "nota": "Datos de valenciabonita (L'Aventador, Xàtiva): K3 (indica que algunas fuentes la dan K4), aproximación 20 min, vía 30 min, regreso 20 min, desnivel 70 m, 70 m equipados; reequipada en 2018, mejor por la tarde. Ficha de deandar no accesible (permiso de fetch denegado)."
+ },
+ {
+  "id": "F-OSM-0049",
+  "nombre": "Vía ferrata Aielo de Malferit",
+  "campos": {
+   "K": "K4",
+   "restr": "Desequipada / cerrada"
+  },
+  "fuentes": [
+   "https://www.valenciabonita.es/2026/11/25/vias-ferratas-valencia/",
+   "https://www.rocjumper.com/via-ferrata/aielo-malferit-valencia/"
+  ],
+  "nota": "Valenciabonita dice que está cerrada según webs especializadas; el título de la ficha de RocJumper (visto en el buscador; la página no se pudo cargar) es 'Vía Ferrata Aielo de Malferit K4 ... ¡Desequipada!'. Grado K4 tomado de ese título. Sin fecha de desequipamiento comprobada."
+ },
+ {
+  "id": "F-OSM-0052",
+  "nombre": "El Chorrico",
+  "campos": {
+   "K": "K2",
+   "ta": 25,
+   "td": 15,
+   "tr": 45,
+   "desnivel": 50,
+   "longitud": 100,
+   "epoca": "Todo el año; mejor en primavera y otoño"
+  },
+  "fuentes": [
+   "https://www.montaniaadventures.com/ferrata-chorrico",
+   "https://www.valenciabonita.es/2026/11/25/vias-ferratas-valencia/"
+  ],
+  "nota": "Montania Adventures y valenciabonita la dan K2 (la ficha actual tenía K1; Manawa la anuncia como K1). Montania: aproximación 15-25 min (se pone 25), vía unos 15 min, unos 50 m de pared y unos 100 m equipados, todo el año. Regreso 45 min por el barranco del Castellet según valenciabonita. Valenciabonita avisa de que el aparcamiento inferior depende del nivel del embalse. Montania menciona posibles limitaciones por nidificación de forma genérica, sin fechas."
+ },
+ {
+  "id": "F-OSM-0075",
+  "nombre": "Via ferrata Fuente Godalla",
+  "campos": {
+   "K": "K4",
+   "ta": 15,
+   "td": 150,
+   "tr": 35,
+   "desnivel": 50,
+   "longitud": 290,
+   "epoca": "Todo el año; en verano evitar las horas centrales"
+  },
+  "fuentes": [
+   "https://www.montaniaadventures.com/via-ferrata-fuente-godalla/",
+   "https://www.valenciabonita.es/2026/11/25/vias-ferratas-valencia/"
+  ],
+  "nota": "Montania: K3-K4, aproximación unos 15 min, recorrido unas 2h30, más de 300 m de recorrido, puente tibetano de 82 m y tirolina de 70 m (evitable con rápel de 25 m), todo el año evitando horas centrales en verano. Valenciabonita: K3-K4, aproximación 20 min, vía unas 2 h, regreso 15-35 min (se pone 35), desnivel 50 m, 290 m equipados; tirolina con polea doble homologada y alguien frenando al final. Discrepancias en ta (15/20), td (150/120) y longitud (>300/290). El título de wikiloc del listado menciona K6 (no consultado)."
+ },
+ {
+  "id": "F-MM-0065",
+  "nombre": "Vía Ferrata La Falconera",
+  "campos": {
+   "K": "K3",
+   "ta": 20,
+   "td": 80,
+   "tr": 25,
+   "desnivel": 100,
+   "longitud": 485,
+   "restr": "Vía privada en el Camping La Escalada: entrada de pago en recepción; la tirolina exige polea doble homologada",
+   "precio": "10 € por persona (entrada en el camping)",
+   "web": "https://campinglaescaladagandia.com"
+  },
+  "fuentes": [
+   "https://www.valenciabonita.es/2026/11/25/vias-ferratas-valencia/",
+   "https://www.valenciabonita.es/2026/08/27/via-ferrata-la-falconera-gandia/"
+  ],
+  "nota": "Valenciabonita (dos artículos): tramo familiar K2 y deportivo K3; aproximación 15-20 min, vía 1h20, regreso 25 min desde la cima del deportivo, desnivel 100 m, 485 m equipados, sol por la mañana. Entrada 10 €/persona; con monitor 55 €. Web del camping propietario enlazada desde el artículo (no consultada directamente)."
+ },
+ {
+  "id": "F-MM-0066",
+  "nombre": "Vía Ferrata Pas de Cabres",
+  "campos": {
+   "orientacion": "Sur"
+  },
+  "fuentes": [
+   "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-pas-de-cabres-camino-equipado"
+  ],
+  "nota": "Via-ferrata.de: camino equipado más que ferrata, recorre los cantiles sur de Les Creus por repisas naturales, grado B (escala A-F, sin grado K), apto para principiantes, ruta circular de unas 5 h desde la Ermita de Sant Llorenç. No se ha encontrado fuente con grado K (la ficha tenía K2 por My Maps; wikiloc lo titula K1, no consultado)."
+ },
+ {
+  "id": "F-MM-0070",
+  "nombre": "Vía Ferrata Les Marujes",
+  "campos": {
+   "K": "K3",
+   "ta": 45,
+   "td": 80,
+   "tr": 45,
+   "longitud": 110
+  },
+  "fuentes": [
+   "https://www.valenciabonita.es/2026/11/25/vias-ferratas-valencia/",
+   "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-les-marujes"
+  ],
+  "nota": "Valenciabonita: K3 (la ficha tenía K4 por My Maps), aproximación 45 min, vía 1h20, regreso 45 min, 110 m equipados, 160 m de desnivel incluyendo la subida de aproximación (no se usa como desnivel de la vía), rápel opcional de 4 m al inicio. Via-ferrata.de: grado C/D, recorrido total 2 h."
+ },
+ {
+  "id": "F-MM-0072",
+  "nombre": "Vía Ferrata La Mulatica",
+  "campos": {
+   "K": "K4",
+   "ta": 10,
+   "td": 60,
+   "tr": 25,
+   "desnivel": 100,
+   "longitud": 150,
+   "orientacion": "Norte",
+   "epoca": "Todo el año; muy recomendable en verano por su orientación norte (fría en invierno)"
+  },
+  "fuentes": [
+   "https://www.montaniaadventures.com/ferrata-mulatica",
+   "https://www.valenciabonita.es/2026/11/25/vias-ferratas-valencia/"
+  ],
+  "nota": "Montania: K4, aproximación unos 10 min desde Fuente del Señor, regreso unos 25 min, desnivel unos 100 m, unos 150 m equipados, orientación norte, todo el año y de las mejores para verano. Valenciabonita coincide (K4, 10/60/25 min, 100 m, 150 m) y avisa de que hace mucho frío en invierno y casi no hay cobertura. td (60 min) de valenciabonita. RocJumper y deandar no se pudieron cargar."
+ },
+ {
+  "id": "F-MM-0073",
+  "nombre": "Vía Ferrata Los Fresnos",
+  "campos": {
+   "K": "K6",
+   "ta": 45,
+   "td": 75,
+   "tr": 30,
+   "desnivel": 80,
+   "longitud": 140,
+   "orientacion": "Noroeste",
+   "epoca": "En verano, mejor por la mañana",
+   "web": "https://www.quesa.es/ferrata-fresnos"
+  },
+  "fuentes": [
+   "https://www.quesa.es/ferrata-fresnos",
+   "https://www.valenciabonita.es/2026/11/25/vias-ferratas-valencia/"
+  ],
+  "nota": "Web del Ayuntamiento de Quesa (oficial): aproximación 45 min por PR-CV 204, horario de la vía 1h15, descenso 30 min, desnivel 80 m, recorrido 140 m, orientación noroeste, dificultad 'difícil' (sin grado K). Valenciabonita: K4 con salida opcional K5-K6 (se pone K6; título de RocJumper también K4/K5/K6), pero da tiempos 5/60/45 min y 100 m de desnivel y de longitud: discrepa de la oficial, que se prioriza. Rápel opcional con cuerda de 50 m."
+ },
+ {
+  "id": "F-DEA-0033",
+  "nombre": "Vía ferrata Asalto a la Villa",
+  "campos": {
+   "K": "K2",
+   "ta": 5,
+   "td": 30,
+   "tr": 5,
+   "desnivel": 50,
+   "longitud": 105
+  },
+  "fuentes": [
+   "https://www.valenciabonita.es/2026/11/25/vias-ferratas-valencia/"
+  ],
+  "nota": "Valenciabonita: K2, aproximación 5 min, vía 30 min, regreso 5 min, desnivel 50 m, 105 m equipados; rápeles opcionales con cuerda de 40 m. Ficha de Turismo Diputación (turisme.dival.es) no accesible (permiso de fetch denegado)."
+ },
+ {
+  "id": "F-DEA-0036",
+  "nombre": "Vía ferrata Dos Aguas",
+  "campos": {
+   "K": "K3",
+   "ta": 10,
+   "tr": 90,
+   "desnivel": 200,
+   "restr": "Alerta de precaución (nov. 2021): equipamiento en mal estado (grapas dobladas o sueltas); el descenso exige rápeles con cuerda"
+  },
+  "fuentes": [
+   "https://deandar.com/ferratas/via-ferrata-dosaguas"
+  ],
+  "nota": "Deandar: K3 por votación de usuarios (52 %; también K2 y K4), aproximación unos 10 min, unos 200 m de desnivel (Sierra del Ave), puente tibetano largo, regreso por barranco con tres rápeles (14, 19 y unos 20 m) en unos 1h30. Alerta 'Precaución' del 05-11-2021 y comentarios sobre mal estado del equipamiento; no recomendada para iniciación. Equipada en 2010."
+ },
+ {
+  "id": "F-DEA-0037",
+  "nombre": "Vía ferrata Molón · Camporrobles",
+  "campos": {
+   "restr": "Cerrada según webs especializadas"
+  },
+  "fuentes": [
+   "https://www.valenciabonita.es/2026/11/25/vias-ferratas-valencia/"
+  ],
+  "nota": "Valenciabonita indica que la ferrata del Molón (Camporrobles) está cerrada según webs especializadas. No se ha podido consultar la ficha de deandar (permiso de fetch denegado) ni otra fuente que lo confirme o dé grado/tiempos."
+ },
+ {
+  "id": "F-OSM-0069",
+  "nombre": "La Cantera",
+  "campos": {
+   "K": "K3",
+   "ta": 2,
+   "td": 45,
+   "tr": 20,
+   "desnivel": 100,
+   "longitud": 130,
+   "orientacion": "Este",
+   "epoca": "Todo el año",
+   "restr": "Se accede por el recinto deportivo del pueblo; si la puerta está cerrada, pedir la llave en el bar de la Cantera o a la Policía Local. Un comentario reciente en Deandar avisa de cierre temporal por mantenimiento: confirmar antes de ir."
+  },
+  "fuentes": [
+   "https://deandar.com/ferratas/via-ferrata-cantera-vilavella",
+   "https://www.actividades.comunitatvalenciana.com/en/blog/discovering-best-vias-ferratas-interior-castellon",
+   "https://www.comunitatvalenciana.com/es/castello-castellon/la-vilavella/experiencias/ascendiendo-la-cantera-de-vilavella",
+   "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-la-cantera-la-vilavella-castellon?tab=reviews"
+  ],
+  "nota": "K3 en Deandar y via-ferrata.de; Turismo CV (blog) da K2-K3 (se pone el máximo). td 45 y tr 20, desnivel 100 m y longitud 130 m de Turismo CV (fuente oficial priorizada; tiempos de salida guiada). Discrepancias: Deandar da 2'/15'/20' y 60 m de desnivel equipado (145 m total), 130 m equipados; via-ferrata.de da 5'/15-20'/10-15'. ta 2, orientación Este y época de Deandar. Llave/acceso: Deandar y via-ferrata.de. Gratuita (Deandar: pago no); los 60 € de Turismo CV son de una actividad guiada (Viunatura), no de la vía."
+ },
+ {
+  "id": "F-OSM-0070",
+  "nombre": "Via ferrada de la Roca del Molí",
+  "campos": {
+   "K": "K1",
+   "ta": 10,
+   "td": 30,
+   "tr": 10,
+   "desnivel": 50,
+   "longitud": 50
+  },
+  "fuentes": [
+   "https://www.actividades.comunitatvalenciana.com/en/blog/discovering-best-vias-ferratas-interior-castellon",
+   "https://www.comunitatvalenciana.com/es/castello-castellon/lalcora/experiencias/via-ferrata-la-roca-del-moli-en-alcora",
+   "https://deandar.com/ferratas/todas/Castell%C3%B3"
+  ],
+  "nota": "Todos los datos del blog de Turismo Comunitat Valenciana (K1, ~10' aproximación, ~30' vía, ~10' regreso, 50 m desnivel, 50 m longitud; equipada en 2013; tirolina opcional de 50 m). La ficha de experiencia de Turismo CV confirma 50 m de desnivel. Deandar (listado provincial) también la da como K1. No se pudo leer la ficha individual de Deandar (bloqueada). Precio 50 € de Turismo CV es de actividad guiada (Viunatura), no de la vía."
+ },
+ {
+  "id": "F-OSM-0071",
+  "nombre": "Via ferrada de la Roca del Figueral",
+  "campos": {
+   "K": "K3"
+  },
+  "fuentes": [
+   "https://deandar.com/ferratas/todas/Castell%C3%B3",
+   "https://www.komoot.com/highlight/4000741"
+  ],
+  "nota": "K3 según el listado provincial de Deandar (Roca Figueral, Sierra Engarcerán). La ficha individual de Deandar y ferrata.guide no se pudieron leer (bloqueadas); Komoot no da datos técnicos de la vía."
+ },
+ {
+  "id": "F-OSM-0094",
+  "nombre": "Via ferrada Els Miradors",
+  "campos": {
+   "K": "K5",
+   "ta": 10,
+   "epoca": "Primavera, verano y otoño, evitando las horas de más sol"
+  },
+  "fuentes": [
+   "https://www.picuco.com/es-es/activities/via-ferrata-els-miradors-castellon"
+  ],
+  "nota": "Única fuente: página comercial de Picuco (actividad guiada), poco fiable (muestra 'Lleida' por error). Sitúa la vía en Vistabella del Maestrazgo, tramos K3 con un tramo opcional K5 con desplome (se pone K5 por la regla del máximo; la vía base es K3). Aproximación de unos 10' desde el Mirador de Pinet. Conviene confirmar con otra reseña."
+ },
+ {
+  "id": "F-OSM-0103",
+  "nombre": "Via Ferrata de Benitandús",
+  "campos": {
+   "K": "K1"
+  },
+  "fuentes": [
+   "https://deandar.com/ferratas/todas/Castell%C3%B3",
+   "https://www.comunitatvalenciana.com/es/inspirate/vias-ferratas-comunitat-valenciana"
+  ],
+  "nota": "K1 según el listado provincial de Deandar. Turismo CV la describe solo como 'muy corta', sin datos. La ficha individual de Deandar no se pudo leer (bloqueada)."
+ },
+ {
+  "id": "F-OSMR-007",
+  "nombre": "Vía ferrata K4 Pons",
+  "campos": {
+   "K": "K4",
+   "ta": 5
+  },
+  "fuentes": [
+   "https://deandar.com/ferratas/todas/Castell%C3%B3",
+   "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-cueva-de-pons"
+  ],
+  "nota": "K4 en el listado de Deandar (Pons | Argelita) y en via-ferrata.de (dificultad C/D). via-ferrata.de: algo más de 5' de aproximación, 1,5 h de actividad total y 87 m de desnivel total de la excursión (no es el de la vía, no se usa). Ficha individual de Deandar no legible (bloqueada)."
+ },
+ {
+  "id": "F-MM-0062",
+  "nombre": "Vía Ferrata El Castell d’Atzeneta",
+  "campos": {},
+  "fuentes": [
+   "https://www.comunitatvalenciana.com/es/inspirate/vias-ferratas-comunitat-valenciana"
+  ],
+  "nota": "sin datos comprobables. Turismo CV solo la cita como opción para iniciarse en Atzeneta del Maestrat, sin grado ni datos técnicos. No figura en el listado provincial de Deandar."
+ },
+ {
+  "id": "F-MM-0064",
+  "nombre": "Vía Ferrata El Peco",
+  "campos": {
+   "K": "K1"
+  },
+  "fuentes": [
+   "https://deandar.com/ferratas/todas/Castell%C3%B3"
+  ],
+  "nota": "El listado provincial de Deandar la da como 'Del Peco', en Soneja, K1 (la ficha actual dice K2: discrepancia con el My Maps). La ficha individual de Deandar no se pudo leer (bloqueada)."
+ },
+ {
+  "id": "F-MM-0068",
+  "nombre": "Vía Ferrata La Mina",
+  "campos": {
+   "K": "K3"
+  },
+  "fuentes": [
+   "https://www.comunitatvalenciana.com/es/castello-castellon/figueroles/experiencias/via-ferrata-la-mina-en-villahermosa-del-rio"
+  ],
+  "nota": "Turismo CV (experiencia guiada de Viunatura) la califica K3+ y la sitúa en el barranco de la Hoz (Villahermosa del Río); es una ferrata distinta de La Muela, aunque las coordenadas de ambas fichas casi coinciden. El enlace de Deandar de esta ficha es en realidad el de La Muela. Los 60 € son de la actividad guiada, no de la vía."
+ },
+ {
+  "id": "F-MM-0069",
+  "nombre": "Vía Ferrata La Muela",
+  "campos": {
+   "K": "K3",
+   "ta": 3,
+   "td": 60,
+   "tr": 30,
+   "desnivel": 95,
+   "longitud": 143,
+   "orientacion": "Este",
+   "epoca": "Todo el año"
+  },
+  "fuentes": [
+   "https://deandar.com/ferratas/via-ferrata-lamuela-villahermosa-rio",
+   "https://www.actividades.comunitatvalenciana.com/en/blog/discovering-best-vias-ferratas-interior-castellon",
+   "https://www.comunitatvalenciana.com/es/castello-castellon/villahermosa-del-rio/experiencias/desafiando-al-vertigo-en-villahermosa-del-rio"
+  ],
+  "nota": "Deandar: K3, 3'/20'/25', 95 m desnivel y 143 m equipados, orientación Este, todo el año, gratuita. Blog Turismo CV (oficial, priorizado en tiempos): K2-K3, ~1 h de vía y ~30' de regreso por carretera, 95 m y 143 m, equipada en 2014. Otra ficha de Turismo CV da 100 m de desnivel y 140 m. Deandar recoge un comentario de 2021 sobre una presa suelta en el tramo final."
+ },
+ {
+  "id": "F-MM-0071",
+  "nombre": "Vía Ferrata del Estrecho de Ayódar",
+  "campos": {},
+  "fuentes": [],
+  "nota": "sin datos comprobables. Solo aparecen tracks de Wikiloc/loc.wiki (fuente prohibida, no leída), cuyo título sugiere K3/K3+ frente al K4 actual: sin confirmar. No figura en el listado provincial de Deandar."
+ },
+ {
+  "id": "F-DEA-0034",
+  "nombre": "Vía ferrata Cinctorres K2 Rambla Celumbres",
+  "campos": {
+   "K": "K2",
+   "ta": 6,
+   "td": 60,
+   "tr": 20,
+   "desnivel": 65,
+   "longitud": 120,
+   "orientacion": "Oeste",
+   "epoca": "Todo el año",
+   "web": "http://www.cinctorres.es/content/ferrata"
+  },
+  "fuentes": [
+   "https://deandar.com/ferratas/via-ferrata-cinctorres-k2-rambla-celumbres",
+   "http://www.cinctorres.es/content/ferrata"
+  ],
+  "nota": "Todos los datos de la ficha de Deandar (estado 'Bien' según alerta del Ayuntamiento de Cinctorres de 08-11-2022; gratuita). Web oficial del Ayuntamiento citada por Deandar; no se pudo leer directamente (bloqueada)."
+ },
+ {
+  "id": "F-DEA-0035",
+  "nombre": "Vía ferrata Cinctorres K6 Rambla Celumbres",
+  "campos": {
+   "K": "K6",
+   "ta": 6,
+   "td": 75,
+   "tr": 25,
+   "desnivel": 83,
+   "longitud": 120,
+   "orientacion": "Oeste",
+   "epoca": "Todo el año",
+   "web": "http://www.cinctorres.es/content/ferrata"
+  },
+  "fuentes": [
+   "https://deandar.com/ferratas/via-ferrata-cinctorres-k6-rambla-celumbres",
+   "http://www.cinctorres.es/content/ferrata"
+  ],
+  "nota": "Todos los datos de la ficha de Deandar (1 h 15' de vía; no apta para niños ni iniciación; recomienda cuerda; estado 'Bien' según alerta del Ayuntamiento de 08-11-2022; gratuita). Web oficial del Ayuntamiento citada por Deandar; no se pudo leer directamente."
+ },
+ {
+  "id": "F-DEA-0038",
+  "nombre": "Vía ferrata Pirata",
+  "campos": {
+   "longitud": 250,
+   "restr": "Clausurada: se desequipó parcialmente en 2008, no tiene cable de vida y faltan escalones y chapas. No es recomendable recorrerla."
+  },
+  "fuentes": [
+   "https://deandar.com/ferratas/via-ferrata-pirata",
+   "https://deandar.com/ferratas/todas/Castell%C3%B3"
+  ],
+  "nota": "Deandar la marca como 'Clausurado' (Puebla de Arenoso; alerta de 2015): desequipada parcialmente en 2008, unos 250 m de recorrido. Sin grado oficial (solo 1 voto de usuario K4, no se usa). Conviene ocultarla o marcarla como cerrada en el mapa."
+ },
+ {
+  "id": "F-MMD-0019",
+  "nombre": "Vía Ferrata La Piqueta de Espadilla",
+  "campos": {
+   "K": "K2",
+   "ta": 15,
+   "td": 5,
+   "tr": 25,
+   "desnivel": 85,
+   "longitud": 95,
+   "orientacion": "Noroeste",
+   "epoca": "Todo el año"
+  },
+  "fuentes": [
+   "https://deandar.com/ferratas/via-ferrata-lapiqueta-espadilla",
+   "https://www.via-ferrata.de/klettersteige/topo/40-02531233098001-0-3575868035983455"
+  ],
+  "nota": "Datos de Deandar (K2; 15'/5'/25'; 85 m y 95 m equipados; Noroeste; gratuita). Discrepancias: via-ferrata.de da K3 (dificultad C), 5' de aproximación, 20' de vía y 15' de regreso; la ficha actual dice K3. El enlace a via-ferrata.de 'cueva-de-pons' de esta ficha es de otra ferrata (Pons)."
+ },
+ {
+  "id": "F-MMD-0020",
+  "nombre": "Vía Ferrata Vall d'Uixó Mondragó",
+  "campos": {
+   "ta": 25,
+   "tr": 40,
+   "desnivel": 30,
+   "restr": "En mal estado y sin mantenimiento: anclajes sueltos, cables de puentes destensados, un puente desmontado y tirolina retirada. Precaución; no recomendable."
+  },
+  "fuentes": [
+   "https://deandar.com/ferratas/via-ferrata-vall-uixo",
+   "https://deandar.com/ferratas/todas/Castell%C3%B3"
+  ],
+  "nota": "Deandar la marca 'Precaución' (alerta de 2020 y comentario reciente: sigue sin mantenimiento). Aproximación unos 20' + 5', regreso unos 40', unos 30 m de desnivel. Sin grado oficial (votos de usuarios: K2 63%, K3 23%), por eso no se pone K. El enlace a via-ferrata.de de esta ficha es de La Cantera (otra ferrata). Ojo: en La Vall d'Uixó existe otra ferrata distinta, 'Els Sants de la Pedra' (K3+, 2022, Paratge de Sant Josep; folleto de Turismo CV), que no está en esta lista."
+ }
+]
