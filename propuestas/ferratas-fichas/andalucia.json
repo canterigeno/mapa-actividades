@@ -1,0 +1,803 @@
+{
+ "zona": "Andalucía",
+ "generado": "2026-12-11 (Madrid) tarea nube Fichas ferratas — Andalucía",
+ "campos_doc": {
+  "K": "dificultad K1-K6 (máx. si hay tramos)",
+  "ta": "aproximación (min)",
+  "td": "recorrido (min)",
+  "tr": "regreso (min)",
+  "desnivel": "m",
+  "longitud": "m equipados",
+  "orientacion": "",
+  "epoca": "",
+  "restr": "cierres/restricciones/avisos",
+  "precio": "",
+  "web": "web oficial"
+ },
+ "ferratas": [
+  {
+   "id": "F-OSM-0009",
+   "nombre": "Via Ferrata Tajo de las Vinas",
+   "campos": {
+    "K": "K3",
+    "ta": 20,
+    "td": 90,
+    "tr": 5,
+    "desnivel": 48,
+    "longitud": 320,
+    "orientacion": "E",
+    "epoca": "Todo el año"
+   },
+   "fuentes": [
+    "https://viasferratasenandalucia.com/tajo-vinas-lentegi-granada/",
+    "https://viasferratasenandalucia.com/listado-mejores-granada/"
+   ],
+   "nota": "Está en Lentegí (Granada). Todos los datos son de viasferratasenandalucia.com, que no cita restricciones. Su ficha pone 'Inauguración: sin inaugurar', aunque la presenta como nueva (2025): conviene confirmar si está abierta. El K actual estaba vacío; K3 según esa web. No se encontró web oficial ni precio."
+  },
+  {
+   "id": "F-OSM-0010",
+   "nombre": "Vía Ferrata de Moclín",
+   "campos": {
+    "K": "K3",
+    "ta": 2,
+    "td": 50,
+    "tr": 5,
+    "desnivel": 80,
+    "longitud": 480,
+    "orientacion": "E",
+    "epoca": "Todo el año"
+   },
+   "fuentes": [
+    "https://viasferratasenandalucia.com/via-ferrata-pueblos-moclin-granada/"
+   ],
+   "nota": "Todo de viasferratasenandalucia.com (ficha 'Pueblos de Moclín', construida en 2016; restricciones: no). K3 (iniciación) difiere del K1 actual, que venía de una conversión aproximada de OSM. 480 m es el recorrido. La misma web cita aparte los pasos K5/K6 de la vía infantil Fuente Vieja, que es otra vía. No se encontró web oficial."
+  },
+  {
+   "id": "F-OSM-0011",
+   "nombre": "Vía ferrata La Colmena",
+   "campos": {
+    "K": "K4",
+    "ta": 5,
+    "td": 70,
+    "tr": 5,
+    "desnivel": 50,
+    "longitud": 230,
+    "orientacion": "SE",
+    "epoca": "Todo el año"
+   },
+   "fuentes": [
+    "https://viasferratasenandalucia.com/la-colmena-quentar-granada/",
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-la-colmena"
+   ],
+   "nota": "Todos los datos vienen de la ficha de viasferratasenandalucia.com (restricciones: 'no se conocen'). via-ferrata.de coincide: 70 min y 230 m. Una reseña de oct-2024 en via-ferrata.de dice que sin la tirolina opcional son 25-40 min y que el portón del acceso está cerrado con llave (hay que aparcar ante el campo deportivo). No hay precio ni web oficial. No pude leer deandar (error del servicio de lectura)."
+  },
+  {
+   "id": "F-OSM-0012",
+   "nombre": "Via Ferrata Barranco de Carcauz",
+   "campos": {
+    "K": "K4",
+    "epoca": "Todo el año (con reserva)",
+    "restr": "Fuente solo comercial: se ofrece como actividad guiada con reserva (mayores de 13 años)",
+    "precio": "Actividad guiada desde 20-35 € según oferta (Picuco)"
+   },
+   "fuentes": [
+    "https://www.picuco.com/es-es/activities/via-ferrata-carcauz"
+   ],
+   "nota": "Solo se encontraron ofertas comerciales (Picuco, Yumping). Picuco la sitúa en Vícar (Sierra de Gádor) y da K4 en sus preguntas frecuentes, pero también la llama 'moderada' y 'nivel medio-bajo' (incoherente). También da 238 m de ascenso, 3 km y unos 60 min de aproximación, pero parecen datos de toda la excursión y no de la vía, así que no se ponen. Sin fuente especializada ni oficial: no se encontraron orientación, tiempos de la vía, longitud equipada ni web oficial."
+  },
+  {
+   "id": "F-OSM-0046",
+   "nombre": "Via ferrata de Archidona",
+   "campos": {
+    "K": "K3",
+    "ta": 10,
+    "td": 90,
+    "tr": 5,
+    "desnivel": 110,
+    "longitud": 268,
+    "orientacion": "NO",
+    "epoca": "Todo el año",
+    "restr": "Según viasferratasenandalucia.com hay obras y el recorrido está algo modificado (sin fecha); la salida está cambiada y hay un pequeño rápel."
+   },
+   "fuentes": [
+    "https://viasferratasenandalucia.com/sierra-gracia-archidona/",
+    "https://viasferratasenandalucia.com/listado-malaga/",
+    "https://juventud.malaga.eu/opencms/export/sites/juventud/.content/galerias/ocio/Ficha-Via-Ferrata-Archidona.pdf"
+   ],
+   "nota": "Vía ferrata Sierra de Gracia, que sube al Santuario de la Virgen de Gracia. Los datos son de viasferratasenandalucia.com. La ficha del Área de Juventud de Málaga confirma K3 y la aproximación de unos 10 min. El título de wikiloc dice K2; no se usó. No se pudo abrir la ficha de deandar (bloqueada). No hay precio ni web oficial."
+  },
+  {
+   "id": "F-OSM-0047",
+   "nombre": "Via ferrata Cueva de la Ventana",
+   "campos": {
+    "K": "K3+",
+    "ta": 15,
+    "td": 60,
+    "longitud": 127,
+    "orientacion": "N",
+    "epoca": "Todo el año"
+   },
+   "fuentes": [
+    "https://viasferratasenandalucia.com/cueva-ventana/",
+    "https://viasferratasenandalucia.com/listado-malaga/"
+   ],
+   "nota": "De la ficha de viasferratasenandalucia.com: el croquis dice K2 y el texto 'más bien K3' por los extraplomos; el listado de Málaga de la misma web dice K3. El K4 actual (de OSM) no se confirma. Aproximación de 10-15 min (pongo 15), realización de ~1 h y regreso 'inmediato' (sin minutos). Restricciones: no. No da desnivel. La ficha de deandar no se pudo leer (bloqueada)."
+  },
+  {
+   "id": "F-OSM-0048",
+   "nombre": "Via ferrata Fuente Gorda",
+   "campos": {
+    "K": "K3",
+    "ta": 13,
+    "tr": 1,
+    "desnivel": 50,
+    "longitud": 70,
+    "orientacion": "N",
+    "epoca": "Todo el año"
+   },
+   "fuentes": [
+    "https://viasferratasenandalucia.com/fuente-gorda-comares-malaga/",
+    "https://viasferratasenandalucia.com/listado-malaga/",
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-fuente-gorda"
+   ],
+   "nota": "K, desnivel, longitud, orientación y época: ficha de viasferratasenandalucia.com. Ahí la aproximación es de 10-15 min (ta=13 según via-ferrata.de), la realización de 15-20 min (por eso no pongo td) y el regreso 'inmediato' (tr=1 según via-ferrata.de). Discrepancias: el listado de Málaga de la misma web da K2+, y via-ferrata.de da A (≈K1). Desnivel: la ficha dice 50 m, pero su introducción y via-ferrata.de dicen 35 m. Una reseña de via-ferrata.de dice que la tirolina (436 m) estaba cerrada en su visita. No hay precio ni web oficial. No pude leer deandar."
+  },
+  {
+   "id": "F-OSM-0055",
+   "nombre": "El Chorro Via Ferrata",
+   "campos": {
+    "K": "K3",
+    "ta": 5,
+    "td": 105,
+    "tr": 45,
+    "desnivel": 250,
+    "longitud": 650,
+    "orientacion": "S (canal inicial); luego cara N",
+    "restr": "Tirolina obligatoria (sin escape; hace falta polea). Prohibido salir por las vías y el túnel del tren. En 2025 hubo daños en cables y anclajes y un cierre por mantenimiento (reseñas de feb. y jul. 2025 en via-ferrata.de)"
+   },
+   "fuentes": [
+    "https://ferrataguide.com/ferrata/Via_Ferrata_El_Chorro",
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-en-el-chorro-via-ferrata-de-los-albercones?tab=reviews",
+    "https://juventud.malaga.eu/opencms/export/sites/juventud/.content/galerias/ocio/20260425_ALUA-GUIA-VF-EL-CHORRO_-ARDALES.pdf"
+   ],
+   "nota": "K3, 650 m y 250 m coinciden en ferrataguide, via-ferrata.de (ficha 'Los Albercones', inicio en 36.9136,-4.7653) y la guía de Juventud de Málaga (actividad del 25-04-2026). Tiempos de ferrataguide. Via-ferrata.de da ~16 min de aproximación y ~70 min de regreso. Orientación de via-ferrata.de. Ferrataguide dice que la construyó la federación en 2017; via-ferrata.de dice 2005. viasferratasenandalucia remite a viaferratacaminitodelrey.com como web, pero no se comprobó. No se encontró época. La actividad de abril de 2026 indica que estaba en uso."
+  },
+  {
+   "id": "F-OSM-0056",
+   "nombre": "Via ferrata de Benalauría",
+   "campos": {
+    "K": "K3",
+    "ta": 20,
+    "td": 60,
+    "tr": 30,
+    "desnivel": 80,
+    "longitud": 97,
+    "orientacion": "E",
+    "epoca": "Todo el año"
+   },
+   "fuentes": [
+    "https://viasferratasenandalucia.com/benalauria-benadalid/"
+   ],
+   "nota": "Datos de viasferratasenandalucia.com para la Vía Ferrata Benalauría o de la Canal (K3). La aproximación es de 20-25 min: se toma el mínimo. La duración de unos 60 min aparece escrita de forma confusa ('ARPOX 1hora'). Junto a ella está la Vía de Benadalid o del Techo (K3+, 85 m, 45 min), que comparte aproximación y regreso; no se sabe a cuál corresponde el trazado de OSM. La web avisa de escalones sueltos en la vertical de la canal. No cita restricciones, precio ni web oficial. No se pudo abrir la ficha de deandar."
+  },
+  {
+   "id": "F-OSM-0120",
+   "nombre": "Via ferrata de Fuente de la Peña",
+   "campos": {
+    "K": "K3",
+    "ta": 30,
+    "td": 45,
+    "tr": 20,
+    "desnivel": 48,
+    "longitud": 177,
+    "orientacion": "E",
+    "epoca": "Todo el año"
+   },
+   "fuentes": [
+    "https://viasferratasenandalucia.com/fuente-pena-jaen/",
+    "https://viasferratasenandalucia.com/listado-mejores-jaen/"
+   ],
+   "nota": "De viasferratasenandalucia.com (inaugurada el 31-12-2024; 2 puentes de mono y 1 tibetano). La introducción y el listado de Jaén redondean a 50 m de desnivel y 180 m de longitud. K3 difiere del K2 actual (conversión aproximada de OSM). Sin restricciones conocidas. No se encontró web oficial."
+  },
+  {
+   "id": "F-OSM-0135",
+   "nombre": "Vía Ferrata John Hogbin Tramo 4 K3+",
+   "campos": {
+    "K": "K3+",
+    "ta": 5,
+    "td": 35,
+    "tr": 7,
+    "desnivel": 30,
+    "longitud": 365,
+    "orientacion": "N",
+    "epoca": "Todo el año (en verano, mejor a última hora: más sombra)",
+    "web": "https://viaferratajohnhogbin.com"
+   },
+   "fuentes": [
+    "https://viasferratasenandalucia.com/nueva-zafarraya-granada/",
+    "https://viasferratasenandalucia.com/john-hogbin-zafarraya-granada/"
+   ],
+   "nota": "Datos de la ficha de viasferratasenandalucia.com: es el tramo 4 del parque John Hogbin, inaugurado en oct-2024, con tirolinas de 100 y 80 m incluidas en el recorrido; restricciones 'no se conocen'. La web viaferratajohnhogbin.com es la que enlaza esa ficha para el parque (no la abrí). El K actual K3 pasa a K3+, como dice la fuente. Los otros tramos del parque son K3/K4 en la pared del Tramo Norte."
+  },
+  {
+   "id": "F-WD-0001",
+   "nombre": "Parque Suspendido del Hundidero",
+   "campos": {
+    "K": "K3+",
+    "ta": 15,
+    "tr": 10,
+    "desnivel": 70,
+    "longitud": 670,
+    "orientacion": "S",
+    "epoca": "Todo el año",
+    "restr": "Ferrataguide (copia de oct. 2026) avisa de que la ferrata de la Presa de los Caballeros (190 m, en estas coordenadas) ya no es accesible porque un desprendimiento destruyó el acceso. En el PUP del P.N. Sierra de Grazalema (BOJA 137, 18-07-2025) figura en la lista de vías ferratas ('Ferratas de Hundidero o Presa de Montejaque'). viasferratasenandalucia: sin restricciones conocidas"
+   },
+   "fuentes": [
+    "https://viasferratasenandalucia.com/hundidero-montejaque-malaga/",
+    "https://ferrataguide.com/ferrata/Presa_%28Water_Dam%29_de_los_Caballeros",
+    "https://juventud.malaga.eu/opencms/export/sites/juventud/.content/galerias/ocio/GUIA-VIA-FERRATA-HUNDIDERO-MONTEJAQUE.pdf",
+    "https://cdn.juntadeandalucia.es/boja/2025/137/BOJA25-137-00098-10087-02_00323685.pdf"
+   ],
+   "nota": "Datos de viasferratasenandalucia: 3 tramos (I K1 260 m, II K3+ 220 m, III K3 190 m; unos 40 min cada uno), inaugurada el 22-06-2024; tirolina y puentes tibetanos opcionales. La guía de Juventud de Málaga (actividad del 7-11-2026) da K1-K3, los mismos tres tramos (670 m) y unos 210 m de desnivel acumulado, frente a 70 m. Ferrataguide da para la Presa 15/30/10 min y la marca como inaccesible: contradice la actividad de noviembre de 2026, así que conviene comprobar el estado. En el PDF del BOJA la lista de ferratas queda junto a la restricción del 1 dic.-31 ago. de Campobuche; por la maquetación no está claro que se les aplique. No se puso td: solo hay 40 min por tramo. No se encontraron precio ni web oficial."
+  },
+  {
+   "id": "F-OSMR-001",
+   "nombre": "Vía ferrata La Araña",
+   "campos": {
+    "K": "K4",
+    "ta": 7,
+    "td": 120,
+    "tr": 10,
+    "desnivel": 116,
+    "longitud": 895,
+    "orientacion": "S",
+    "epoca": "Todo el año (poca sombra en verano)"
+   },
+   "fuentes": [
+    "https://viasferratasenandalucia.com/arana-guejar-sierra-granada/",
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-la-arana"
+   ],
+   "nota": "En Güéjar Sierra. Según viasferratasenandalucia.com: tramo 1 K3+, tramo 2 K4, y K3 cuando se unen; tiene 2 tirolinas opcionales de 130 m. El desnivel es +116/-63 m. via-ferrata.de da C/D (itinerario I) y D/E (itinerario II) y unas 2,5 h. Se inauguró el 6 de julio de 2024. El K actual estaba vacío; se pone K4 (el máximo). Ninguna fuente cita restricciones. No se encontró web oficial ni precio."
+  },
+  {
+   "id": "F-OSMR-006",
+   "nombre": "Via ferrata de Hondonero",
+   "campos": {
+    "desnivel": 50,
+    "longitud": 120
+   },
+   "fuentes": [
+    "https://www.spain-holiday.com/Villanueva-del-Rosario/articles/the-via-ferrata-de-hondonero-villanueva-del-rosario-malaga",
+    "https://viasferratasenandalucia.com/listado-malaga/"
+   ],
+   "nota": "Desnivel y longitud de spain-holiday.com (artículo actualizado en 2019; da dificultad 'fácil a moderada', sin K). El listado de Málaga de viasferratasenandalucia.com la llama 'Hondonero o de la Bola', de dificultad baja y sin K. El K3 actual no se confirma (wikiloc la titula K2, pero no se consultó). La ficha de deandar no se pudo leer. Sin tiempos, orientación ni restricciones."
+  },
+  {
+   "id": "F-MM-0001",
+   "nombre": "Vía Ferrata Infantil Jimera de Líbar",
+   "campos": {
+    "ta": 10,
+    "td": 30,
+    "tr": 20,
+    "desnivel": 20,
+    "longitud": 300
+   },
+   "fuentes": [
+    "https://climbing.place/ferrata/detail/location/via-ferrata-fuente-del-chorro-jimera-de-libar-10032",
+    "https://deandar.com/ferratas/via-ferrata-jimera-libar/estado",
+    "https://viasferratasenandalucia.com/listado-malaga/"
+   ],
+   "nota": "Tiempos, desnivel y longitud (300 m de cable) vienen de climbing.place (ficha 'Fuente del Chorro', grado A/B, sin K; sin restricciones). Dejo el K1 actual, que nadie contradice, pero no lo he podido comprobar en escala K. Deandar: equipada por el Ayuntamiento de Jimera de Líbar en 2015, estado 'Bien' a 31-12-2016 (dato antiguo). viasferratasenandalucia.com la nombra 'Infantil del Chorro' sin ficha ni K. Sin orientación ni época. No pude leer la ficha principal de deandar."
+  },
+  {
+   "id": "F-MM-0002",
+   "nombre": "Vía Ferrata San Cristobal",
+   "campos": {
+    "restr": "Cerrada del 1 de diciembre al 15 de junio (via-ferrata.de)",
+    "epoca": "Del 16 de junio al 30 de noviembre (fuera del cierre)"
+   },
+   "fuentes": [
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-san-cristobal"
+   ],
+   "nota": "Via-ferrata.de (verificada, última reseña del 8-11-2024): está en Teba, es muy corta, apta para principiantes, dura en total 1 h y tiene tirolina opcional en la entrada. No da K, así que se mantiene el K1 actual (de My Maps), sin confirmar. No se encontraron tiempos por separado, desnivel, longitud, orientación, precio ni web oficial. Deandar devolvió 403."
+  },
+  {
+   "id": "F-MM-0003",
+   "nombre": "Vía Ferrata Tajo de Ronda",
+   "campos": {
+    "K": "K2+",
+    "ta": 10,
+    "td": 30,
+    "tr": 10,
+    "desnivel": 56,
+    "longitud": 75,
+    "orientacion": "O",
+    "epoca": "Todo el año"
+   },
+   "fuentes": [
+    "https://viasferratasenandalucia.com/tajo-ronda/"
+   ],
+   "nota": "Son dos vías. La Sevillana o Tajo de Ronda I es K2+ (10/30/10 min, 56 m de desnivel, 75 m). La Escalerilla de la Muerte es K2 (5/20/10 min, 50 m, 74 m). Se ponen los datos de La Sevillana. El K actual era K2: se cambia a K2+ porque La Sevillana tiene dos extraplomos cortos. La salida está modificada y ahora es con cuerda instalada. viasferratasenandalucia.com no cita restricciones. No se pudieron abrir las fichas de deandar."
+  },
+  {
+   "id": "F-MM-0004",
+   "nombre": "Vía Ferrata Alfarnatura",
+   "campos": {
+    "K": "K2",
+    "td": 45,
+    "desnivel": 40,
+    "longitud": 280,
+    "orientacion": "O",
+    "epoca": "Todo el año"
+   },
+   "fuentes": [
+    "https://viasferratasenandalucia.com/via-ferrata-alfarnatejo-alfarnatura/"
+   ],
+   "nota": "De viasferratasenandalucia.com (inaugurada en mayo de 2022, ficha actualizada en marzo de 2025). Aproximación y regreso 'inmediatos' (sin minutos). Sin restricciones conocidas. Coincide con el K2 actual. No se encontró web oficial."
+  },
+  {
+   "id": "F-MM-0005",
+   "nombre": "Vía Ferrata de Atajate",
+   "campos": {
+    "K": "K2",
+    "ta": 14,
+    "td": 35,
+    "tr": 18,
+    "desnivel": 40,
+    "longitud": 190
+   },
+   "fuentes": [
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-de-atajate"
+   ],
+   "nota": "Todos los datos vienen de via-ferrata.de: KS 2+ (B), equipada en 2011, 190 m de cable con un puente tibetano de 30 m. Una reseña de 2025 discrepa del grado: con 2 extraplomos sería K3, como figura en Google Maps, y señala una tirolina de 30 m casi terminada. Sin orientación, época, restricciones ni web. La página del Ayuntamiento (atajate.es/12407/via-ferrata) y deandar no se pudieron leer."
+  },
+  {
+   "id": "F-MM-0006",
+   "nombre": "Vía Ferrata Castillo de Locubín",
+   "campos": {
+    "K": "K3",
+    "ta": 2,
+    "td": 180,
+    "tr": 2,
+    "desnivel": 125,
+    "longitud": 500,
+    "orientacion": "S",
+    "epoca": "Todo el año",
+    "restr": "Sin restricciones según viasferratasenandalucia"
+   },
+   "fuentes": [
+    "https://viasferratasenandalucia.com/jaen-castillo-locubin/",
+    "https://mireservaonline.es/en/services/via-ferrata-of-castillo-locubin-jaen.aspx"
+   ],
+   "nota": "K3 según viasferratasenandalucia (la llama 'iniciación'), frente al K2 actual de My Maps. La oferta de Filoclimb en mireservaonline dice K2 y K3 en la misma página. Tiempos de viasferratasenandalucia: unas 3 h incluida la vuelta por cuerdas. Mireservaonline da 5/155/20 min, 157 m y 1 km, y un precio guiado de 70 €/persona (no es un precio de acceso). Hay puente tibetano y puentes de mono. No se encontró web oficial."
+  },
+  {
+   "id": "F-MM-0007",
+   "nombre": "Vía Ferrata Guainos",
+   "campos": {
+    "K": "K2",
+    "ta": 15,
+    "td": 40,
+    "tr": 15,
+    "desnivel": 13,
+    "longitud": 165,
+    "orientacion": "Variable",
+    "epoca": "Todo el año (precaución tras lluvias fuertes)"
+   },
+   "fuentes": [
+    "https://ferratashierroyroca.blogspot.com/2018/12/via-ferrata-estrechuras-de-guainos.html"
+   ],
+   "nota": "Estrechuras de Guainos, en Guainos Altos (Adra). Los datos son del blog Ferratas Hierro y Roca (2018). La aproximación y el regreso son de 15-30 min según dónde se aparque (se pone el mínimo). Recorrido total de 650 m. Recomienda una cuerda de 20 m y no hay cobertura. El blog menciona prohibiciones por periodo, pero el texto no las concreta. No se pudo abrir la ficha de rocjumper. No hay fuente oficial ni datos de estado recientes."
+  },
+  {
+   "id": "F-MM-0008",
+   "nombre": "Vía Ferrata Fondón",
+   "campos": {
+    "restr": "Privada: puerta cerrada en el acceso, según viasferratasenandalucia.com (listado de Almería). Compruébalo con el gestor antes de ir."
+   },
+   "fuentes": [
+    "https://viasferratasenandalucia.com/listado-mejores-almeria/",
+    "https://parquedeaventuraenix.com/via-ferrata/"
+   ],
+   "nota": "El listado de Almería de viasferratasenandalucia.com la marca como privada con puerta cerrada y no da K. La web parquedeaventuraenix.com (en las urls de entrada) no se pudo leer (bloqueada), así que no se confirma si es su gestor, ni el precio o la tirolina. Solo se encontraron ofertas comerciales guiadas (yumping, picuco), que no se usaron. Sin datos técnicos."
+  },
+  {
+   "id": "F-MM-0009",
+   "nombre": "Vía Ferrata La Piedra de la Rendija",
+   "campos": {},
+   "fuentes": [
+    "https://www.komoot.com/highlight/7094372",
+    "https://viasferratasenandalucia.com/listado-mejores-granada/"
+   ],
+   "nota": "No encontré datos comprobables. Komoot la sitúa en Puebla de Don Fadrique (Geoparque de Granada) y pide consultar la normativa local. viasferratasenandalucia.com solo la describe como 'dos paredes verticales de nivel medio', sin K, permisos ni estado. No confirmé el permiso que figura en la restricción actual ni el K2."
+  },
+  {
+   "id": "F-MM-0010",
+   "nombre": "Vía Ferrata Monte Hacho Lora de Estepa",
+   "campos": {
+    "K": "K2",
+    "ta": 15,
+    "td": 35,
+    "tr": 20,
+    "desnivel": 150,
+    "longitud": 300,
+    "orientacion": "S",
+    "epoca": "Invierno (en verano hace mucho calor)",
+    "restr": "Vía no homologada. El acceso y el regreso cruzan fincas privadas. No hay que bajar por el cable más pendiente, que lleva a un tramo sin terminar"
+   },
+   "fuentes": [
+    "https://viasferratasenandalucia.com/monte-hacho-lora-estepa-sevilla/"
+   ],
+   "nota": "Todos los datos son de viasferratasenandalucia. Esta fuente dice que los peldaños son fijos y no se retiran en época de nidificación, pero no da fechas. No se encontró fuente para el cierre del 1 de enero al 30 de junio que aparece en la restricción actual (My Maps), así que no se ha confirmado. No se encontraron precio ni web oficial."
+  },
+  {
+   "id": "F-MM-0011",
+   "nombre": "Vía Ferrata Castillo del Águila",
+   "campos": {
+    "K": "K3",
+    "ta": 5,
+    "td": 120,
+    "tr": 5,
+    "longitud": 182,
+    "orientacion": "E",
+    "epoca": "Todo el año"
+   },
+   "fuentes": [
+    "https://viasferratasenandalucia.com/castillo-aguila-gaucin-malaga/"
+   ],
+   "nota": "En Gaucín. Los datos son de viasferratasenandalucia.com: dos puentes de mono, un puente tibetano de unos 30 m y una tirolina de 30 m. El desnivel no aparece. No cita restricciones, precio ni web oficial. No se pudo abrir la ficha de deandar."
+  },
+  {
+   "id": "F-MM-0012",
+   "nombre": "Vía Ferrata Cueva Horá",
+   "campos": {
+    "K": "K3+",
+    "ta": 5,
+    "tr": 10,
+    "desnivel": 80,
+    "longitud": 395,
+    "orientacion": "O",
+    "epoca": "Todo el año; en verano, a primera hora"
+   },
+   "fuentes": [
+    "https://viasferratasenandalucia.com/cuevahora-loja-granada/"
+   ],
+   "nota": "De viasferratasenandalucia.com (inaugurada en 2015, tirolina nueva de ~80 m). Tramos: 1º K2 (35 m), 2º K3+ (140 m), 3º K3 (90 m) y 4º K3+ (40 m). Realización de 2-4 h según el grupo (no puesto como td). El desnivel acumulado es aproximado (~80 m). Restricciones: no se conocen. El K4 actual (My Maps) no se confirma: la fuente da como máximo K3+. La ficha de deandar no se pudo leer."
+  },
+  {
+   "id": "F-MM-0013",
+   "nombre": "Vía Ferrata Cuevas de San Marcos",
+   "campos": {},
+   "fuentes": [
+    "https://deandar.com/ferratas/via-ferrata-sanmarcos-fallacamorro",
+    "https://viasferratasenandalucia.com/listado-malaga/"
+   ],
+   "nota": "Deandar no da grado oficial: los votos de usuarios (10) son mayoritariamente K3 (50%). Describe dos resaltes de ~20 m, estado 'Bien' con última alerta de oct-2013 y ficha incompleta. Un comentario dice que la bajada no está clara. viasferratasenandalucia.com menciona 'Falla del Camorro' (80 m, dos extraplomos) sin ficha. No pude leer las páginas del Ayuntamiento (cuevasdesanmarcos.es/13996) ni de la Diputación de Málaga (malaga.es, ficha 'Falla del Camorro'), que dan error. Existe una 'Falla del Camorro II' en malaga.es. No confirmé el cierre del 1 ene al 30 jun."
+  },
+  {
+   "id": "F-MM-0014",
+   "nombre": "Vía Ferrata de Igualeja",
+   "campos": {
+    "K": "K4",
+    "ta": 15,
+    "td": 30,
+    "tr": 18,
+    "desnivel": 120,
+    "longitud": 94,
+    "orientacion": "SE",
+    "restr": "Evitar con la roca mojada (agarres de hierro, pocos apoyos para los pies)"
+   },
+   "fuentes": [
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-del-nacimiento-en-igualeja"
+   ],
+   "nota": "Datos de via-ferrata.de (Nacimiento del Genal): KS4 (C/D), no apta para principiantes. Difiere del K3 actual de My Maps. tr = 13 + 5 min. Los 120 m de desnivel son de toda la ruta y la vía mide unos 94 m. Deandar (en las urls) devolvió error y no se pudo usar. No se encontraron época, precio ni web oficial."
+  },
+  {
+   "id": "F-MM-0015",
+   "nombre": "Vía Ferrata El Caimán",
+   "campos": {
+    "K": "K4",
+    "ta": 30,
+    "td": 90,
+    "tr": 30,
+    "longitud": 238,
+    "orientacion": "S",
+    "epoca": "Todo el año"
+   },
+   "fuentes": [
+    "https://viasferratasenandalucia.com/via-ferrata-del-caiman-gaucin/"
+   ],
+   "nota": "En El Colmenar (Estación de Gaucín), Cortes de la Frontera. Según viasferratasenandalucia.com (actualizada en mayo de 2025) es K3+ con un paso de K4 (cadena extraplomada). La aproximación y el regreso son de 30-40 min (se pone el mínimo). Tiene 5 puentes, uno de unos 60 m. La ficha dice 'Restricciones: NO'. El K actual era K3: se sube a K4 por ese paso. No se encontró el desnivel, el precio ni la web oficial."
+  },
+  {
+   "id": "F-MM-0016",
+   "nombre": "Vía Ferrata La Escaleruela",
+   "campos": {
+    "K": "K5",
+    "orientacion": "SO"
+   },
+   "fuentes": [
+    "https://viasferratasenandalucia.com/listado-mejores-jaen/",
+    "https://www.rocjumper.com/wp-content/uploads/2025/02/guia-escalada-alto-guadalquivir-final-sin-mapa.pdf"
+   ],
+   "nota": "El listado de Jaén de viasferratasenandalucia.com da tramos K3, K4 y K5 y la describe como de instalación reciente y 'de pago', sin precio ni gestor (sin confirmar, por eso no lo pongo en restr). La guía de Rocjumper (Alto Guadalquivir) la gradúa K3 en conjunto y da orientación SO. El K6 actual viene del título de wikiloc (no consultado) y no se ha confirmado en fuentes leídas. El cierre del 15 de marzo al 1 de mayo por nidificación no se encontró en ninguna fuente leída. Sin tiempos, desnivel ni longitud."
+  },
+  {
+   "id": "F-MM-0017",
+   "nombre": "Vía Ferrata La Mocha",
+   "campos": {
+    "K": "K3",
+    "ta": 3,
+    "td": 140,
+    "tr": 75,
+    "desnivel": 120,
+    "longitud": 720,
+    "orientacion": "O",
+    "epoca": "Todo el año; en verano solo abre por la mañana",
+    "restr": "Vía privada de pago; inscripción en las oficinas de Tierraventura Cazorla; mayores de 14 años; en verano solo por la mañana (deandar)",
+    "precio": "10 € general; 7 € federados; 5 € clubes deportivos locales y regionales (deandar)"
+   },
+   "fuentes": [
+    "https://deandar.com/en/ferratas/via-ferrata-iruela-mocha",
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-la-mocha-la-iruela"
+   ],
+   "nota": "Todos los datos vienen de deandar (ficha de 2019, sin estado en los últimos 9 meses): 120 m de desnivel equipado, 250 m de desnivel total, 720 m equipados y puente tibetano de 40 m. via-ferrata.de da grado C, unos 10 € y 2,5 h, con un techo opcional K4, y enlaza la reserva a aventuracazorla.com (no comprobé que sea la web de la gestora, así que no pongo web)."
+  },
+  {
+   "id": "F-MM-0018",
+   "nombre": "Vía Ferrata Tajo de la Planá",
+   "campos": {
+    "ta": 15,
+    "td": 35,
+    "tr": 10,
+    "precio": "Solo actividad guiada: desde 35 € (Picuco), 50-60 €/persona (South Coast Aventuras)"
+   },
+   "fuentes": [
+    "https://www.picuco.com/es-es/activities/via-ferrata-tajo-de-la-plana-vistas-castillo-casares",
+    "https://www.manawa.com/es-ES/actividad/espana/marbella/via-ferrata/via-ferrata-la-plana-en-casares-cerca-de-malaga/13657"
+   ],
+   "nota": "Solo hay fuentes comerciales. Tiempos de Picuco: llega a las ruinas del castillo de Casares. Picuco y Manawa dan K2, frente al K3 actual (tramos I K3 y II K2, según My Maps); no hay fuente prioritaria, así que no se cambia el K. El desnivel y la longitud no cuadran entre fuentes (62/81 m, 50/98 m, 45/100 m), así que no se ponen. Tiene dos puentes tibetanos. No se encontraron orientación, época, restricciones ni web oficial."
+  },
+  {
+   "id": "F-MM-0019",
+   "nombre": "Vía Ferrata Tajo del Reloj",
+   "campos": {
+    "K": "K3",
+    "ta": 15,
+    "td": 60,
+    "tr": 35,
+    "desnivel": 91,
+    "longitud": 240,
+    "orientacion": "NE",
+    "epoca": "Del 1 de julio al 31 de diciembre",
+    "restr": "Prohibida del 1 de enero al 30 de junio por nidificación del águila perdicera; en ese periodo se retiran los primeros escalones."
+   },
+   "fuentes": [
+    "https://ferratashierroyroca.blogspot.com/2022/12/via-ferrata-tajo-del-reloj-o-cuevas-de.html",
+    "https://www.malaga.es/en/laprovincia/naturaleza/lis_cd-17697/falla-del-camorro-ii-via-ferrata-cuevas-de-san-marcos-nororma"
+   ],
+   "nota": "También llamada Cuevas de San Marcos II. Los datos son del blog Ferratas Hierro y Roca (2022). La orientación NE aparece en un campo mal etiquetado de su ficha. Recorrido total de 1,4 km. La Diputación de Málaga confirma un cierre por nidificación (águila perdicera y halcón peregrino, por orden de la Junta) en la vecina Falla del Camorro. La web del Ayuntamiento de Cuevas de San Marcos y la de rocjumper no se pudieron abrir. Coincide con la restricción actual. No hay precio ni web oficial."
+  },
+  {
+   "id": "F-MM-0020",
+   "nombre": "Vía Ferrata de Castala",
+   "campos": {
+    "K": "K5",
+    "ta": 5,
+    "tr": 10,
+    "desnivel": 70,
+    "longitud": 320,
+    "orientacion": "E",
+    "epoca": "Todo el año",
+    "restr": "Incompleta: de los 4 tramos previstos solo están terminados el 2º y el 3º (viasferratasenandalucia.com)."
+   },
+   "fuentes": [
+    "https://viasferratasenandalucia.com/via-ferrata-castala-berja-almeria/"
+   ],
+   "nota": "De viasferratasenandalucia.com (inaugurada en febrero de 2022): K2 con tramos de K5; tramo 2 K3, tramo 3 K3/K4 y variante K5. Recorrido de 2-4 h (no puesto como td). Sin restricciones de nidificación conocidas. Coincide con el K5 actual."
+  },
+  {
+   "id": "F-MM-0021",
+   "nombre": "Vía Ferrata Sierra del Hacho",
+   "campos": {
+    "K": "K4",
+    "ta": 20,
+    "td": 150,
+    "tr": 40,
+    "longitud": 300,
+    "orientacion": "N",
+    "epoca": "Todo el año",
+    "restr": "Reseña de jul-2018 en via-ferrata.de: falta la escala colgante del paso clave y hay que usar la variante, más fácil. Cerrar las portillas del ganado."
+   },
+   "fuentes": [
+    "https://viasferratasenandalucia.com/via-ferrata-el-hacho-de-gaucin-malaga/",
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-sierra-del-hacho"
+   ],
+   "nota": "K, tiempos, recorrido (300 m), orientación y época: ficha de viasferratasenandalucia.com (restricciones 'ninguna que se conozca'; tirolina de 55 m evitable). En el texto de esa ficha el regreso es de unos 30 min, frente a los 40 de la ficha técnica. via-ferrata.de da KS 3b (C+), 55 min de vía y 300 m de desnivel total de la excursión (no de la vía), por eso no pongo desnivel. No hay precio ni web oficial. No pude leer deandar."
+  },
+  {
+   "id": "F-MM-0022",
+   "nombre": "Vía Ferrata del Techo",
+   "campos": {},
+   "fuentes": [
+    "https://viasferratasenandalucia.com/listado-malaga/",
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-camorro-bajo-via-ferrata-camorro-1"
+   ],
+   "nota": "No se encontró ninguna ficha propia del 'Techo'. viasferratasenandalucia solo lo cita como combinable con el Camorro Alto y la Crestera, sin ficha ni K. Via-ferrata.de describe el Camorro Bajo (inicio en 36.9728,-4.5855, cerca de estas coordenadas): KS4, 35/40/50 min, 250 m, cara N. Según una reseña de 2018 tenía cables y peldaños cortados y deteriorados. No se puede asegurar que sea esta vía, así que no se ponen datos. Las guías de escalada del Torcal de la Junta no citan el Techo. Deandar (camorro2) devolvió error."
+  },
+  {
+   "id": "F-DEA-0001",
+   "nombre": "Vía ferrata Camorro 1",
+   "campos": {
+    "K": "K4",
+    "ta": 20,
+    "td": 40,
+    "tr": 25,
+    "desnivel": 70,
+    "longitud": 65,
+    "orientacion": "N",
+    "epoca": "Todo el año, evitando el verano por el calor",
+    "restr": "Material antiguo y sin mantenimiento (cable oxidado); se retiraron las primeras grapas. Según el documento 'Escalada Sostenible' del Paraje Natural Torcal (Junta, 2022), en el Puerto de la Escaleruela hace falta autorización de la propiedad para actividades de montaña."
+   },
+   "fuentes": [
+    "https://deandar.com/ferratas/via-ferrata-camorro1",
+    "https://www.acampamos.com/ferrata-del-camorro-bajo-o-escaleruela/",
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-camorro-bajo-via-ferrata-camorro-1",
+    "https://juntadeandalucia.es/medioambiente/portal/documents/20151/00f64271-61e8-8ae8-4f0d-266c283e0fdd"
+   ],
+   "nota": "Camorro Bajo o Escaleruela, en Antequera. Las fuentes discrepan en varios datos:\n- K4: lo dan acampamos.com y el 65 % de los votos de deandar; via-ferrata.de da C/D. El K actual estaba vacío.\n- Aproximación y regreso: acampamos da 20 y 25 min; via-ferrata.de da unos 35 y 50 min.\n- Duración: los 40 min salen de via-ferrata.de; acampamos da unas 2 h en total.\n- Desnivel: 70 m de vía según deandar; 250 m en ruta según acampamos y via-ferrata.de.\n- Longitud: 65 m según acampamos.\n- Orientación: norte, según deandar.\nEstado: deandar la marca con 'Precaución' por una alerta de 2018 (rotura de un anclaje de la tirolina); un comentario de 2021 dice que se cambió por un puente tibetano. No hay web oficial."
+  },
+  {
+   "id": "F-DEA-0002",
+   "nombre": "Vía ferrata El Morante",
+   "campos": {},
+   "fuentes": [
+    "https://deandar.com/ferratas/via-ferrata-elmorante"
+   ],
+   "nota": "No se encontraron datos comprobables. La ficha de deandar no se pudo leer (bloqueada). Solo aparecen ofertas guiadas de iniciación en Calañas (yumping, Andévalo Aventura, desde 25 €/persona como actividad guiada), que no son ficha técnica de la vía: no se usaron. El K1 actual no se confirma."
+  },
+  {
+   "id": "F-DEA-0003",
+   "nombre": "Vía ferrata Istán",
+   "campos": {},
+   "fuentes": [],
+   "nota": "No encontré ninguna fuente. La ficha de deandar (deandar.com/ferratas/via-ferrata-istan) no se pudo abrir: el permiso de lectura no se respondió a tiempo. Las búsquedas en deandar, via-ferrata.de, viasferratasenandalucia.com y en la web del Ayuntamiento no dan resultados sobre ella. No aparece en el listado de Málaga de viasferratasenandalucia.com. No puedo confirmar si existe ni su estado. Conviene revisarla a mano."
+  },
+  {
+   "id": "F-DEA-0004",
+   "nombre": "Vía ferrata Teba · Tajo del Molino",
+   "campos": {
+    "restr": "Desequipada: según la Resolución de 29-05-2019 (BOJA 105, 4-06-2019), los escaladores desequiparon la vía ferrata de la mitad norte, zona donde la escalada está prohibida todo el año. En la zona sur solo se permite escalar de septiembre a diciembre (protección de alimoche, águila perdicera y flora)"
+   },
+   "fuentes": [
+    "https://cdn.juntadeandalucia.es/boja/2019/105/BOJA19-105-00005-8196-01_00156575.pdf"
+   ],
+   "nota": "El BOJA confirma que la ferrata está desequipada. No se encontró ninguna fuente que diga que se haya reequipado. Es distinta de la San Cristóbal de Teba (F-MM-0002), que está unos 4 km al oeste. No se encontraron K ni otros datos. Deandar devolvió error."
+  },
+  {
+   "id": "F-DEA-0005",
+   "nombre": "Vía ferrata Torcal de Antequera",
+   "campos": {
+    "orientacion": "S",
+    "restr": "Sin cable de vida: hay que asegurarse a los escalones o usar cuerda. Grapas muy separadas y acceso difícil (deandar)."
+   },
+   "fuentes": [
+    "https://deandar.com/ferratas/via-ferrata-torcal-antequera",
+    "https://juntadeandalucia.es/medioambiente/portal/documents/20151/00f64271-61e8-8ae8-4f0d-266c283e0fdd"
+   ],
+   "nota": "Según deandar está en la cara sur del Torcal, hacia Villanueva de la Concepción. Su ficha está incompleta y no da grado oficial: los votos se reparten K2 14 %, K3 43 % y K5 43 %, así que se omite el K. Estado 'Bien' (alerta de más de 9 meses). El documento de la Junta cita una vía ferrata en el Circo Sur/Hollywood, que es zona de prohibición de escalada, pero no se ha comprobado que sea esta. No se encontraron tiempos, desnivel, longitud, época, precio ni web oficial."
+  },
+  {
+   "id": "F-DEA-0006",
+   "nombre": "Vía ferrata Zuheros",
+   "campos": {
+    "K": "K2",
+    "ta": 10,
+    "td": 45,
+    "tr": 20,
+    "desnivel": 131,
+    "longitud": 280,
+    "orientacion": "S",
+    "epoca": "Del 16 de junio al 7 de enero",
+    "restr": "Uso permitido solo del 16 de junio al 7 de enero (protección de fauna y reproducción de aves); fuera de ese periodo están prohibidos la ferrata y los senderos (cartel en el aparcamiento del Cañón del Río Bailón), según viasferratasenandalucia.com."
+   },
+   "fuentes": [
+    "https://viasferratasenandalucia.com/zuheros-canon-bailon/"
+   ],
+   "nota": "De viasferratasenandalucia.com (6 tramos; orientación 'mayoritariamente sur'). La ficha tiene errores: pone la provincia de Granada y el enlace 'cómo llegar' apunta a Güejar Sierra. Se añade K2, que antes no tenía. La ficha de deandar no se pudo leer. No se encontró web oficial."
+  },
+  {
+   "id": "F-MMD-0001",
+   "nombre": "Via Ferrata Benaoján Infantil",
+   "campos": {
+    "K": "K1",
+    "ta": 5,
+    "td": 30,
+    "tr": 2,
+    "longitud": 83,
+    "orientacion": "SE",
+    "epoca": "Todo el año"
+   },
+   "fuentes": [
+    "https://viasferratasenandalucia.com/infantil-benaojan/",
+    "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-infantil-en-benaojan"
+   ],
+   "nota": "Datos de la ficha de viasferratasenandalucia.com: restricciones 'no', edad mínima 4 años, puente de mono de 7 m, tramo más vertical de 8 m. via-ferrata.de da grado A (KS1), unos 15 min de vía y 35 m de desnivel total de la excursión (no pongo desnivel porque la fuente prioritaria no lo da). Mantengo la restricción actual del BOJA, que no he vuelto a comprobar. No pude leer deandar."
+  },
+  {
+   "id": "F-MMD-0002",
+   "nombre": "Vía Ferrata Benaoján",
+   "campos": {
+    "K": "K3",
+    "ta": 5,
+    "td": 60,
+    "tr": 15,
+    "desnivel": 70,
+    "longitud": 90,
+    "orientacion": "O",
+    "epoca": "Todo el año",
+    "restr": "No se conocen restricciones propias (viasferratasenandalucia). En el PUP del P.N. Sierra de Grazalema (BOJA 137, 18-07-2025) figura en la lista de vías ferratas"
+   },
+   "fuentes": [
+    "https://viasferratasenandalucia.com/via-ferrata-benaojan-malaga/",
+    "https://cdn.juntadeandalucia.es/boja/2025/137/BOJA25-137-00098-10087-02_00323685.pdf"
+   ],
+   "nota": "Todos los datos son de viasferratasenandalucia: dos extraplomos y un puente tibetano. En el PDF del BOJA la lista de ferratas queda junto a la restricción del 1 dic.-31 ago. de Campobuche; por la maquetación no está claro que se les aplique. Deandar devolvió error. No se encontraron precio ni web oficial."
+  },
+  {
+   "id": "F-MMD-0003",
+   "nombre": "Via Ferrata Fuente Vieja",
+   "campos": {
+    "K": "K5",
+    "ta": 2,
+    "td": 50,
+    "tr": 2,
+    "desnivel": 16,
+    "longitud": 180,
+    "orientacion": "NO/SE",
+    "epoca": "Todo el año"
+   },
+   "fuentes": [
+    "https://viasferratasenandalucia.com/via-ferrata-infantil-fuente-vieja/"
+   ],
+   "nota": "Vía ferrata infantil de Moclín, frente al albergue, apta desde 4 años con un adulto. Según viasferratasenandalucia.com es K2-K4 en general, con un tramo opcional a la izquierda de K4-K5: se mantiene K5 como máximo. Tiene puentes colgantes y 2 tirolinas, y avisa de que la tirolina llega fuerte. No cita restricciones, precio ni web oficial."
+  },
+  {
+   "id": "F-MMD-0004",
+   "nombre": "Vía Ferrata de Montejaque",
+   "campos": {
+    "K": "K4",
+    "ta": 30,
+    "tr": 30,
+    "desnivel": 178,
+    "longitud": 258,
+    "orientacion": "SO",
+    "epoca": "Todo el año salvo época de nidificación",
+    "restr": "Terreno privado; por regulación se retiran los primeros escalones y puede prohibirse de diciembre a junio según el año, con avisos en las redes de la Gran Senda de Málaga (viasferratasenandalucia.com). Incluida en el PUP del P.N. Sierra de Grazalema (BOJA n.º 137, 18-07-2025) como actividad libre, con horario de 1 h tras el amanecer a 1 h antes del anochecer y limitación dinámica por nidificación."
+   },
+   "fuentes": [
+    "https://viasferratasenandalucia.com/montejaque-malaga/",
+    "https://cdn.juntadeandalucia.es/boja/2025/137/BOJA25-137-00098-10087-02_00323685.pdf"
+   ],
+   "nota": "Datos técnicos de viasferratasenandalucia.com. Duración de 2-4 h (no puesto como td). Tirolina opcional de 70 m en el texto y 72 m en la ficha. El cierre de diciembre a junio de esta fuente difiere del 1 de enero al 30 de junio del My Maps actual. El dato del BOJA se mantiene de la restricción actual: el PDF no se volvió a leer. La ficha de deandar falló (error del sitio). Coincide con el K4 actual."
+  },
+  {
+   "id": "F-MMD-0005",
+   "nombre": "Vía Ferrata La Pita",
+   "campos": {
+    "K": "K4+",
+    "ta": 5,
+    "td": 90,
+    "tr": 10,
+    "desnivel": 110,
+    "longitud": 150,
+    "orientacion": "N",
+    "epoca": "Todo el año"
+   },
+   "fuentes": [
+    "https://viasferratasenandalucia.com/pita-100-canos-trabuco/"
+   ],
+   "nota": "Datos de viasferratasenandalucia.com (restricciones 'ninguna que se conozca'). Hay 5 tramos. Tramo 1 alt.1 'Techo Tajo Manuel' (2010): K4+, 5/90/10 min, 110 m de desnivel, 150 m, N; son los valores que pongo. Tramo 1 alt.2 (2023): K3, 110 m de desnivel y 110 m. Tramo 1 parte 2: K3 (K1 en el cartel). Tramo 2 'Las Vinagreras': K2+. Tramo 3 'Los Portillos': K3, NO. El K actual K4 pasa a K4+, el máximo según la fuente. No hay precio ni web oficial. No abrí deandar ni via-ferrata.de."
+  }
+ ]
+}
