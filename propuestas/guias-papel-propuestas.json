@@ -2215,6 +2215,140 @@
 "cubre": [
 "Sierra Nevada"
 ]
+},
+{
+"guia": "boqueron-cuenca",
+"termino": "Cueva del Boquerón",
+"motivo": "posible duplicado de la misma cueva (fila OSM); confirmar antes de aplicar",
+"filas": [
+[
+"C-OSM-4013",
+"Cueva del Boqueron",
+"Cuenca, Castilla-La Mancha"
+]
+]
+},
+{
+"guia": "rutas-cuevas-euskal-herria",
+"termino": "Sara, Faido, Aitzulo, Harpea",
+"motivo": "nombres genéricos o ambiguos (haitzulo/harpea = «cueva» en euskera); revisar a mano",
+"filas": [
+[
+"C-OSM-1325",
+"Lutoko haitzuloak",
+"Navarra"
+],
+[
+"C-OSM-1372",
+"Urtziloko haitzuloa",
+"Navarra"
+],
+[
+"C-OSM-1445",
+"Artetxe Harpea I",
+"Navarra"
+],
+[
+"C-OSM-1597",
+"Larramendikoarro haitzuloa",
+"Navarra"
+],
+[
+"C-NA-0223",
+"Aitzulo O Margaukokoba",
+"Lakuntza (Navarra), LACUNZA, PUERTO DE"
+],
+[
+"C-NA-0841",
+"Elurra'Ko Aitzulo",
+"Uharte Arakil (Navarra), INTZA, CAMINO DE"
+],
+[
+"C-NA-1007",
+"Txapela'Ko Aitzulo",
+"Uharte Arakil (Navarra), \"INTZA, CAMINO DE; Larraintto\""
+],
+[
+"C-NA-1071",
+"Intza'Ko Aitzulo",
+"Uharte Arakil (Navarra), OLABERTA"
+],
+[
+"C-NA-1073",
+"Aitzkoa Aitzulo",
+"Zugarramurdi (Navarra), \"MADARIA, CAMINO DE; \""
+],
+[
+"C-NA-1170",
+"Lasterko Aitzulo",
+"Aralar mendia / Sierra de Aralar (Navarra), \"APAREIN; Aparein\""
+],
+[
+"C-NA-2324",
+"Artzunbide Aitzulo",
+"Sierra de Andia / Andia mendia (Navarra), LIZARRAGA, TUNEL DE"
+],
+[
+"C-GI-1189",
+"Aitzuloko kobea 1",
+"Oñati (Gipuzkoa), Aizkorri"
+]
+]
+},
+{
+"guia": "cuevas-simas-minas-madrid",
+"termino": "Comunidad de Madrid",
+"motivo": "zona general (provincia/comarca/región): no se cruza solo; revisar a mano"
+},
+{
+"guia": "grandes-cuevas-mediterraneo",
+"termino": "Mediterráneo (Gibraltar–Cataluña)",
+"motivo": "zona general (provincia/comarca/región): no se cruza solo; revisar a mano"
+},
+{
+"guia": "grandes-cuevas-languedoc",
+"termino": "Languedoc y Rouergue",
+"motivo": "zona general (provincia/comarca/región): no se cruza solo; revisar a mano"
+},
+{
+"guia": "zulotoa",
+"termino": "Gipuzkoa",
+"motivo": "zona general (provincia/comarca/región): no se cruza solo; revisar a mano"
+},
+{
+"guia": "cuevas-heladas-picos",
+"termino": "Macizo Central de Picos de Europa",
+"motivo": "zona general (provincia/comarca/región): no se cruza solo; revisar a mano"
+},
+{
+"guia": "coves-mines-catalunya",
+"termino": "Cataluña (cuevas y minas visitables)",
+"motivo": "zona general (provincia/comarca/región): no se cruza solo; revisar a mano"
+},
+{
+"guia": "sotanos-tierruca-1",
+"termino": "Cantabria",
+"motivo": "zona general (provincia/comarca/región): no se cruza solo; revisar a mano"
+},
+{
+"guia": "sotanos-tierruca-2",
+"termino": "Cantabria",
+"motivo": "zona general (provincia/comarca/región): no se cruza solo; revisar a mano"
+},
+{
+"guia": "101-cuevas-minas",
+"termino": "España (101 cuevas y minas)",
+"motivo": "zona general (provincia/comarca/región): no se cruza solo; revisar a mano"
+},
+{
+"guia": "alt-urgell-barrancs-cavitats",
+"termino": "Alt Urgell",
+"motivo": "zona general (provincia/comarca/región): no se cruza solo; revisar a mano"
+},
+{
+"guia": "grandes-cuevas-simas-espana",
+"termino": "España (catálogo)",
+"motivo": "zona general (provincia/comarca/región): no se cruza solo; revisar a mano"
 }
 ]
 }
