@@ -1,3 +1,4 @@
+// CanterMaps v3.65 (2026-12-11 13:55, chat paso a estable v3.64→v3.65; batería de pruebas): vuelve el crédito «PNOA cedido por © Instituto Geográfico Nacional» en la vista satélite (desde la v3.59 la línea había quedado dentro de un comentario y no salía; el PNOA es CC BY 4.0 y exige citarlo).
 // CanterMaps v3.64 (2026-12-11 13:30, chat paso a estable v3.64; decisión de Rafael 13:12): la encuesta de escalada ya NO pide «Enlace a un croquis» y se borra la cola local de croquis cm-enc-pend-v1 sin enviarla (CanterMaps no guarda croquis; a futuro, que los guarden las webs externas). El resto de la encuesta sigue igual.
 // CanterMaps v3.63 (2026-12-11 12:22, chat arreglos revisión Codex (autorizado por Rafael 12:14)): trozos de datos — índice y trozos en una caché fija compartida con sw.js (cm-trozos-v1); el índice solo se guarda con todos sus trozos de base y detalle; trozosFin no borra trozos del índice guardado. Además: aludes-meteo.js no deja fallos cacheados y fallo.js permite «Enviar de todas formas».
 // CanterMaps v3.62 (2026-12-11 11:40, chat CanterMaps menú; encargo de Rafael 11:09): MENÚ ☰ — la barra de arriba queda en buscador + ☰; el menú (panel lateral, botones grandes con descripción) tiene Actualizar, Proponer, Compartir, Guardar sin cobertura, Información, Idioma, Boletín de nieve (sección «Aludes y meteo») y Material a retirar (sección «Avisos de material», con nº y punto rojo en ☰ si hay avisos de los últimos 6 meses). Se cierra con ✕, tocando fuera, Esc o atrás. Los botones de antes quedan ocultos y el menú los pulsa (mismos manejadores).
@@ -2333,7 +2334,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.64';
+const APP_V = 'v3.65';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
@@ -4034,7 +4035,8 @@ function satBtn(m, fondo) {   // fondo(): capa actual de ese mapa; se sustituye 
   const ac = map.attributionControl; if (!ac) return;
   const fija = () => { [SAT_EOX, SAT_FR, SAT_ES, SAT_CH, SAT_AT, SAT_PT].forEach(t => ac.removeAttribution(t)); if (!satOn() || !map.getContainer().querySelector('img[src*="eox.at"],img[src*="geopf.fr"],img[src*="ign.es"]') && !satOn()) return;
     const v = map.getBounds(), z = map.getZoom(); ac.addAttribution(SAT_EOX);
-    if (z >= 6 && v.intersects(B.fr)) ac.addAttribution(SAT_FR);   // v3.59: también en la frontera (antes se omitía si la vista caía en el rectángulo de España) if (z >= 6 && (v.intersects(B.es) || v.intersects(B.ca))) ac.addAttribution(SAT_ES);
+    if (z >= 6 && v.intersects(B.fr)) ac.addAttribution(SAT_FR);   // v3.59: también en la frontera (antes se omitía si la vista caía en el rectángulo de España)
+    if (z >= 6 && (v.intersects(B.es) || v.intersects(B.ca))) ac.addAttribution(SAT_ES);   // v3.65: esta línea había quedado dentro del comentario de arriba y no se citaba el PNOA (CC BY 4.0)
     if (z >= 8 && v.intersects(B.ch)) ac.addAttribution(SAT_CH); if (z >= 8 && v.intersects(B.at)) ac.addAttribution(SAT_AT); if (z >= 8 && v.intersects(B.pt)) ac.addAttribution(SAT_PT); };
   map.eachLayer(l => { if (l.getAttribution && /s2maps|IGN France|PNOA/.test(l.getAttribution() || '')) ac.removeAttribution(l.getAttribution()); });
   map.on('moveend zoomend layeradd', () => setTimeout(fija, 0)); fija(); })();
