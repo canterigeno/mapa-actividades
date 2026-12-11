@@ -1,3 +1,4 @@
+// CanterMaps v3.64 (2026-12-11 13:30, chat paso a estable v3.64; decisión de Rafael 13:12): la encuesta de escalada ya NO pide «Enlace a un croquis» y se borra la cola local de croquis cm-enc-pend-v1 sin enviarla (CanterMaps no guarda croquis; a futuro, que los guarden las webs externas). El resto de la encuesta sigue igual.
 // CanterMaps v3.63 (2026-12-11 12:22, chat arreglos revisión Codex (autorizado por Rafael 12:14)): trozos de datos — índice y trozos en una caché fija compartida con sw.js (cm-trozos-v1); el índice solo se guarda con todos sus trozos de base y detalle; trozosFin no borra trozos del índice guardado. Además: aludes-meteo.js no deja fallos cacheados y fallo.js permite «Enviar de todas formas».
 // CanterMaps v3.62 (2026-12-11 11:40, chat CanterMaps menú; encargo de Rafael 11:09): MENÚ ☰ — la barra de arriba queda en buscador + ☰; el menú (panel lateral, botones grandes con descripción) tiene Actualizar, Proponer, Compartir, Guardar sin cobertura, Información, Idioma, Boletín de nieve (sección «Aludes y meteo») y Material a retirar (sección «Avisos de material», con nº y punto rojo en ☰ si hay avisos de los últimos 6 meses). Se cierra con ✕, tocando fuera, Esc o atrás. Los botones de antes quedan ocultos y el menú los pulsa (mismos manejadores).
 // CanterMaps v3.61 (2026-12-11 11:05, chat CanterMaps fotos reales avisos): FOTOS REALES en «⚠️ Avisos de material» (avisos-material.js/.json, img/material/avisos/); en app.js solo cambia APP_V.
@@ -2332,7 +2333,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.63';
+const APP_V = 'v3.64';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
@@ -3385,7 +3386,7 @@ let SRV_V5 = null;
 async function srvV5(u) { if (SRV_V5 !== null) return SRV_V5;
   try { const j = await (await (window.CM_FETCH || fetch)(u + '?a=ping', {cache: 'no-cache'})).json(); SRV_V5 = !!(j && j.ok && j.v >= 5); } catch (e) { return false; }
   return SRV_V5; }
-addEventListener('online', valManda); addEventListener('online', () => setTimeout(encMandaPend, 3000));   // v3.50
+addEventListener('online', valManda);   // v3.64: sin envío de croquis
 function valAbre(L, manual) {   // v3.33: manual = «Estuve aquí» (no gasta el aviso del día)
   const d = $('validD'); if (!d || !L.length) return false; valVolverQuita();
   $('validL').innerHTML = L.map(([id, v]) => `<div class="vit" data-id="${esc(id)}"><b>${esc(v.n || v.tp || 'Servicio')}</b><small>${esc(v.tp || '')} · ${esc(valMotivo(v))} el ${esc(valFecha(valDia(v.t)))}${v.ra ? ' · te lo preguntamos otra vez (la última)' : ''}</small>
@@ -3410,8 +3411,8 @@ function valCierra() { if ($('validD')) $('validD').hidden = true; valVolverQuit
 // · Escalada: SOLO lo que falta en la ficha o está marcado como estimado. Son DATOS: van como propuesta (enc.d) y no cambian el mapa solos.
 // · Barrancos: ESTADO con fecha (acceso, salida, agua, mojarse, caudal, instalaciones; enc.e) + datos que falten (parkings, combinación,
 //   tiempos). El estado sale en la ficha como «Último estado reportado — según usuarios», aparte de los datos de la fuente.
-// Viajan dentro del «¿Fuiste?» (tipo validacion del servidor: items JSON, ya admitido). El enlace a un croquis es texto libre: NO va en el
-// «¿Fuiste?» público; se guarda en el móvil y se envía como tipo «encuesta» (privado) cuando el servidor lo admita (servidor/ENCUESTAS-servidor.md).
+// Viajan dentro del «¿Fuiste?» (tipo validacion del servidor: items JSON, ya admitido). v3.64: ya NO se pide ni se guarda enlace a croquis
+// (decisión de Rafael 2026-12-11 13:12); el tipo «encuesta» del servidor ya no hace falta.
 // Nada de lo que se escribe va a la analítica (solo «encuesta/z» o «encuesta/b»).
 const ENC_NS = 'No lo sé';
 const ENC_G = ['3', '4', '4+', '5', '5+', '6a', '6a+', '6b', '6b+', '6c', '6c+', '7a', '7a+', '7b', '7b+', '7c', '7c+', '8a', '8a+', '8b', '8b+', '8c', '8c+', '9a', '9a+'];
@@ -3474,21 +3475,20 @@ function encHtml(id, v) {
   const est = Q.filter(q => q[4]), dat = Q.filter(q => !q[4]);
   const pkN = {s: t === 'b' ? '🅿️↑ Parking de arriba' : '', i: '🅿️↓ Parking de abajo', z: '🅿️ Parking'};
   const pkB = pk.length ? `<div class="encpk"><small>¿Sabes dónde se aparca? (opcional)</small>${pk.map(x => `<button type="button" data-encpk="${x}">${pkN[x]}: 📍 Marcar</button>`).join('')}<small class="encpkok" hidden></small></div>` : '';
-  if (!Q.length && !pk.length && t !== 'z') return '';
+  if (!Q.length && !pk.length) return '';   // v3.64: sin el campo de croquis, la zona sin preguntas no saca caja vacía
   return `<div class="enc" data-t="${t}"><b class="enct">${t === 'b' ? '🌊 ¿Cómo estaba el barranco?' : '🧗 Ayúdanos con lo que falta de esta zona'}</b>
     <small class="encs">${t === 'b' ? 'Todo opcional. El estado sale en la ficha con su fecha («según usuarios»); los datos los revisamos antes de ponerlos.' : 'Todo opcional. Solo preguntamos lo que no tenemos o es estimado; lo revisamos antes de ponerlo en el mapa.'}</small>
     ${est.length ? `<div class="encg">${est.map(fila).join('')}</div><label class="encfd">Fecha en que fuiste <input type="date" data-encfd="1" max="${hoy}" value="${esc(valDia(v.t))}"></label>` : ''}
     ${dat.length ? `<div class="encg">${dat.map(fila).join('')}</div>` : ''}${pkB}
-    ${t === 'z' ? `<label class="encf encq">Enlace a un croquis que conozcas <button type="button" class="vqi" data-enci="1" aria-expanded="false" aria-label="Más información" title="Más información">ⓘ</button><input type="url" data-enccq="1" maxlength="300" inputmode="url" placeholder="https://… (opcional)"></label><small class="vqe" hidden>Una web con el croquis o la reseña de las vías (no subas fotos ni datos personales). Lo revisamos antes de enlazarlo.</small>` : ''}</div>`;
+    </div>`;
 }
-function encLee(el) {   // → {t, fd?, e?, d?, cq?} o null si no contestó nada
+function encLee(el) {   // → {t, fd?, e?, d?} o null si no contestó nada
   const box = el.querySelector('.enc'); if (!box) return null; const t = box.dataset.t, e = {}, d = {};
   box.querySelectorAll('select[data-enc]').forEach(s => { const v = s.value, c = s.dataset.enc; if (!v || v === 'ns') return; const ok = (ENC_Q[t].find(q => q[0] === c) || [, , []])[2].some(o => o[0] === v); if (!ok) return; (ENC_EST[c] && t === 'b' ? e : d)[c] = v; });
   if (box._pk) for (const k in box._pk) d['pk_' + k] = box._pk[k];
   const out = {t}; if (Object.keys(e).length) { out.e = e; const fd = (box.querySelector('[data-encfd]') || {}).value || ''; out.fd = /^\d{4}-\d\d-\d\d$/.test(fd) && fd <= valDia(Date.now()) ? fd : valDia(Date.now()); }
   if (Object.keys(d).length) out.d = d;
-  const cq = ((box.querySelector('[data-enccq]') || {}).value || '').trim(); if (/^https?:\/\/[^\s<>"']{4,300}$/i.test(cq)) out.cq = cq;
-  return out.e || out.d || out.cq ? out : null;
+  return out.e || out.d ? out : null;   // v3.64: ya no se recoge enlace a croquis
 }
 // Parking desde la encuesta: barrancos de la tabla → el «📍 Marcar parking» de siempre (se esconde el «¿Fuiste?» con «↩ Volver»);
 // escalada y OpenCanyon → la posición GPS del móvil en ese momento, solo si la pide (la ubicación va como propuesta de parking, nada más).
@@ -3509,15 +3509,10 @@ function encClick(e) {
   const i = e.target.closest && e.target.closest('[data-enci]'); if (i) { const f = i.closest('.encf'), x = f && (f.querySelector('.vqe') || (f.nextElementSibling && f.nextElementSibling.classList.contains('vqe') ? f.nextElementSibling : null)); if (x) { x.hidden = !x.hidden; i.setAttribute('aria-expanded', String(!x.hidden)); } e.preventDefault(); return; }
   const b = e.target.closest && e.target.closest('[data-encpk]'); if (b) encPk(b);
 }
-function encPendMete(x) { let L = []; try { L = JSON.parse(localStorage.getItem(ENC_PEND) || '[]') || []; } catch (e) {} L.push(x); try { localStorage.setItem(ENC_PEND, JSON.stringify(L.slice(-50))); } catch (e) {} }
-async function encMandaPend() {   // tipo «encuesta» (privado): hoy el servidor no lo admite → se queda guardado en el móvil y se reintenta
-  let L = []; try { L = JSON.parse(localStorage.getItem(ENC_PEND) || '[]') || []; } catch (e) {} if (!L.length || !navigator.onLine) return;
-  const srv = window.CM_EDICION && window.CM_EDICION.srv; if (!srv || !(await srvV5(srv))) return; const quedan = [];
-  for (const x of L) { try { const j = await (await (window.CM_FETCH || fetch)(srv, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'},
-      body: JSON.stringify({a: 'guardar', t: 'encuesta', uid: x.uid, disp: dispositivo(), abierto_ms: 60000, datos: {id: x.id, k: x.k, n: x.n, cq: x.cq, app: APP_V, fecha: x.fecha}})})).json();
-      if (!(j && j.ok)) quedan.push(x); } catch (e) { quedan.push(x); } }
-  try { localStorage.setItem(ENC_PEND, JSON.stringify(quedan)); } catch (e) {}
-}
+// v3.64 (Rafael 2026-12-11 13:12): CanterMaps NO guarda croquis («no es para eso la web»). Se quita el campo «Enlace a un croquis» de la
+// encuesta de escalada y la cola local cm-enc-pend-v1 (lo que hubiera guardado en el móvil se borra sin enviarlo). A futuro: que los
+// croquis los guarden las webs externas y CanterMaps enlace a ellas.
+function encPendBorra() { try { localStorage.removeItem(ENC_PEND); } catch (e) {} }
 // «Último estado reportado» en la ficha del barranco: lo de los usuarios (servidor + lo que mandó este móvil), separado de la fuente
 let ESTS = Object.create(null);
 const ENC_TX = {}; for (const t in ENC_Q) for (const [c, , o] of ENC_Q[t]) ENC_TX[c] = Object.fromEntries(o);
@@ -3602,7 +3597,6 @@ function valEnvia() {
     const vq = el.querySelector('.vq'), q = vq && vq._q && Object.keys(vq._q).length ? vq._q : null;   // v2.39
     if (fue === 'si') items.push(Object.assign({id, k: v.k, n: v.n, la: v.la, lo: v.lo, visto: valDia(v.t), est: est || (act ? 'fui' : ''), com: (el.querySelector('.vcom').value || '').trim().slice(0, 200)}, nota >= 1 && nota <= 5 ? {nota} : {}, q ? {q} : {}, en && (en.e || en.d) ? {enc: Object.assign({t: en.t}, en.e ? {e: en.e, fd: en.fd} : {}, en.d ? {d: en.d} : {})} : {}));
     if (en) { gcEv('encuesta/' + en.t, 'Encuesta ' + (en.t === 'b' ? 'barranco' : 'escalada'));   // sin nada de lo escrito
-      if (en.cq) encPendMete({uid: 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8), id, k: v.k, n: v.n, cq: en.cq, fecha: new Date().toISOString()});
       if (en.e) { try { const M = JSON.parse(localStorage.getItem(ENC_MIOS) || '{}') || {}; M[id] = [{fd: en.fd, e: en.e}].concat(Array.isArray(M[id]) ? M[id] : []).slice(0, 3); localStorage.setItem(ENC_MIOS, JSON.stringify(M)); } catch (e) {} } }
   });
   valGuarda(V);
@@ -3611,7 +3605,7 @@ function valEnvia() {
     try { localStorage.setItem(VAL_COLA, JSON.stringify(c.slice(-20))); } catch (e) {}
     cafeTrasAporte();
     // v3.24 (informe Dot): solo «Gracias» si el envío salió; si falla, se dice y queda guardado para reintentarlo solo
-    valManda().then(ok => { encMandaPend(); return ok; }).then(ok => aviso(ok ? '✅ ¡Gracias! Tu respuesta ayuda a mantener el mapa al día.' : navigator.onLine ? '⚠️ No se ha podido enviar ahora. Queda guardada en tu móvil y se enviará sola más tarde.' : '📴 Sin conexión: queda guardada y se enviará sola al volver la cobertura.', 4500));
+    valManda().then(ok => aviso(ok ? '✅ ¡Gracias! Tu respuesta ayuda a mantener el mapa al día.' : navigator.onLine ? '⚠️ No se ha podido enviar ahora. Queda guardada en tu móvil y se enviará sola más tarde.' : '📴 Sin conexión: queda guardada y se enviará sola al volver la cobertura.', 4500));
   }
   valCierra();
 }
@@ -3626,7 +3620,7 @@ if ($('validD')) {
     const m = e.target.closest && e.target.closest('[data-vmapa]'); if (m) valVerMapa(m.dataset.vmapa); });
   $('validD').addEventListener('click', e => { if (e.target === $('validD')) valCierra(); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !$('validD').hidden) valCierra(); });
-  setTimeout(valManda, 5000); setTimeout(encMandaPend, 7000);   // v3.50: croquis guardados en el móvil
+  setTimeout(valManda, 5000); encPendBorra();   // v3.64: sin croquis; se borra la cola vieja de croquis del móvil
   let intentos = 0;
   const valMira0 = () => {
     if (filHoy()) return;   // v2.16: el día del reinicio de filtros no se pregunta
