@@ -58,3 +58,13 @@ GitHub **desactiva los workflows programados** de un repositorio tras **60 días
 ## Cambiar la recomendada de una zona
 
 Edita `aludes-fuentes.json` → `zonas`: se usa la primera regla cuya `re` encaja con el id de la microrregión; el primer elemento de `fuentes` es la ⭐ recomendada (si hoy no tiene nivel, se usa el siguiente; el agregado EAWS va siempre al final). `motivo` sale en la ficha.
+
+## v3.71 (2026-12-11, tarea en la nube ALUDES CADUCADOS) — VIGENCIA
+- Cada entrada del paquete lleva `hasta` (fin de validez, `validTime.endTime` del CAAML) y, si se conoce, `desde` (`validTime.startTime`).
+  El agregado EAWS (`eaws`) toma la vigencia de los CAAML de cada proveedor del mismo día (`{día}-{P}.raw.json` o `{día}-{P}.json`);
+  sin ella (p. ej. IT-MeteoMont, formato distinto) queda SIN `hasta`. Los PDF de AEMET solo llevan `hasta` si el texto dice «válido para el día …».
+- La web (aludes-meteo.js) solo da por actual lo VIGENTE ahora (`desde` ≤ hora < `hasta`), con la hora de cada consulta, también sin red.
+  Sin `hasta` = vigencia no acreditada = no vale como actual ni de respaldo. Lo caducado sale como «Sin boletín vigente — último: …, caducado»
+  (gris discontinuo en la capa, «❄–» y etiqueta en el botón ❄️) y, si se quiere, como HISTÓRICO marcado.
+- Las cachés se invalidan en cada `desde`/`hasta` y a medianoche (época en `cmAludes.gen()`); lo abierto se repinta solo.
+- Prueba con reloj simulado: `node herramientas/prueba_aludes_vigencia.js [--paquete ruta] [--caso viejo|nuevo]` (móvil y escritorio, sin red).

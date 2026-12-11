@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Paquete de aludes del día (CanterMaps v3.68, 2026-12-11, chat aludes capa + fuentes + filtros nieve; decisión de Rafael 14:43–14:47).
+"""Paquete de aludes del día (v3.71, 2026-12-11, tarea ALUDES CADUCADOS: cada entrada lleva su vigencia «desde»/«hasta»
+sacada del validTime de su boletín —también el agregado EAWS— y la web solo da por actual lo VIGENTE. Antes: CanterMaps v3.68, 2026-12-11, chat aludes capa + fuentes + filtros nieve; decisión de Rafael 14:43–14:47).
 
 SIN IA. Lo corre el workflow «Aludes — paquete del día» (.github/workflows/aludes.yml). Descarga TODAS las fuentes de peligro
 de aludes, las convierte y publica UN solo archivo, aludes-hoy.json, que la web lee y el service worker guarda (sin conexión se ve
@@ -104,6 +105,8 @@ def entrada_caaml(b, dia, bol_url):
     e['pub'] = b.get('publicationTime')
     vt = b.get('validTime') or {}
     e['hasta'] = vt.get('endTime')
+    if vt.get('startTime'):  # v3.71: inicio de la vigencia (la web solo da por VIGENTE lo que está entre desde y hasta)
+        e['desde'] = vt['startTime']
     if bol_url:
         e['url'] = bol_url.replace('{d}', dia)
     return e
@@ -122,7 +125,76 @@ def mezcla(a, b):
     if b.get('asr'):
         r['asr'] = sorted(set(r.get('asr') or []) | set(b['asr']), key=ASP.index)
     r['pub'] = max(filter(None, [a.get('pub'), b.get('pub')]), default=None)
+    # v3.71: vigencia de la mezcla = la parte común (lo que vale a la vez en los dos boletines); sin fin conocido en alguno, sin fin
+    r['hasta'] = min(a['hasta'], b['hasta'], key=_ts) if a.get('hasta') and b.get('hasta') else None
+    ds = [x for x in (a.get('desde'), b.get('desde')) if x]
+    if ds:
+        r['desde'] = max(ds, key=_ts)
+    else:
+        r.pop('desde', None)
     return r
+
+
+def _ts(s):
+    try:
+        return dt.datetime.fromisoformat(str(s).replace('Z', '+00:00')).timestamp()
+    except ValueError:
+        return 0.0
+
+
+LISTA = 'https://static.avalanche.report/eaws_bulletins/{d}/'
+RAW = 'https://static.avalanche.report/eaws_bulletins/{d}/{d}-{p}.raw.json'
+
+
+def vigencias_eaws(d):
+    """v3.71: {región: (desde, hasta)} de TODOS los boletines CAAML que EAWS tiene para el día d (validTime de cada boletín).
+    El agregado ratings.json no trae horas: sin esto su nivel no tendría vigencia acreditada y la web no lo daría por actual."""
+    html = baja(LISTA.format(d=d))
+    if html is None:
+        return {}
+    provs = sorted(set(re.findall(re.escape(d) + r'-([A-Z][A-Za-z0-9-]*)(?:\.raw)?\.json["\']', html)))  # FR y AD no tienen .raw.json
+    out = {}
+    for p in provs:
+        j = None
+        for url in (RAW.format(d=d, p=p), EAWS.format(d=d, p=p)):  # .raw.json (más ligero); si viene vacío o roto (FR, AD), el CAAML completo
+            try:
+                t = baja(url)
+                j = json.loads(t) if t and t.strip() else None
+            except (Fallo, ValueError):
+                j = None
+            if j:
+                break
+        if not j:
+            continue
+        bs = (j.get('bulletins') or []) if isinstance(j, dict) else j if isinstance(j, list) else []
+        for b in bs:
+            if not isinstance(b, dict):
+                continue
+            vt = b.get('validTime') or {}
+            if not vt.get('endTime'):
+                continue
+            for r in b.get('regions') or []:
+                rid = r.get('regionID')
+                if not rid:
+                    continue
+                a = out.get(rid)
+                # varios boletines de la misma región ese día (p. ej. el de las 17 h y la actualización de las 8 h): el tramo más amplio
+                ini = min(filter(None, [vt.get('startTime'), a and a[0]]), key=_ts) if (vt.get('startTime') or (a and a[0])) else None
+                fin = max([x for x in (vt['endTime'], a and a[1]) if x], key=_ts)
+                out[rid] = (ini, fin)
+        time.sleep(0.3)
+    return out
+
+
+def vigencia_de(rid, vg):
+    """La vigencia de la región o, si el boletín la cita por una región madre (ES-AR → ES-AR-01), la de la madre."""
+    if rid in vg:
+        return vg[rid]
+    best = None
+    for k in vg:
+        if rid.startswith(k + '-') and (best is None or len(k) > len(best)):
+            best = k
+    return vg[best] if best else None
 
 
 def fuente_eaws(cfg, dias, hereda):
@@ -180,6 +252,12 @@ def lee_pdf(nombre):
     m = re.search(r'[Ee]laborad[oa] el d[ií]a\s+(\d{1,2})\s+de\s+([a-záéíóú]+)\s+de\s+(\d{4})', t)
     if m and m.group(2).lower() in MESES:
         r['fecha'] = dt.date(int(m.group(3)), MESES[m.group(2).lower()], int(m.group(1))).isoformat()
+    # v3.71: vigencia que DICE el PDF («válido para el día 12 de diciembre de 2026», «válido hasta el día …»). Si no se encuentra,
+    # el PDF no tiene vigencia acreditada y la web no lo da por actual (solo fecha + enlace).
+    m = re.search(r'v[aá]lid[oa]\s+(?:para\s+el|hasta\s+el|el)\s+(?:d[ií]a\s+)?(\d{1,2})\s+de\s+([a-záéíóú]+)\s+(?:de\s+)?(\d{4})', t, re.I)
+    if m and m.group(2).lower() in MESES:
+        fd = dt.date(int(m.group(3)), MESES[m.group(2).lower()], int(m.group(1)))
+        r['hasta'] = dt.datetime.combine(fd + dt.timedelta(days=1), dt.time(0, 0), MAD).isoformat()
     if re.search(r'finalizad[ao] la campa[ñn]a', t, re.I):
         r['campana'] = False
         return r
@@ -259,6 +337,8 @@ def principal():
         regs = [i for i in ids if re.search(c['pdf_re'], i)]
         if vigente:
             e = {'d': fecha, 'n': r.get('n'), 'pdf': 1, 'url': c['bol'], 'pub': fecha}
+            if r.get('hasta'):
+                e['hasta'] = r['hasta']
             if r.get('n_auto'):
                 e['auto'] = 1
             paq['b'][k] = {i: [e] for i in regs}
@@ -274,9 +354,18 @@ def principal():
             if t is None:
                 continue
             m = json.loads(t).get('maxDangerRatings') or {}
+            try:
+                vg = vigencias_eaws(d)  # v3.71
+            except Exception as ex:  # noqa: BLE001 — sin vigencias el agregado no se da por vigente, pero el paquete sigue
+                vg = {}; log.append(f'eaws {d}: sin vigencias ({ex}) — su nivel no se dará por vigente')
             for i in ids:
                 if i in m:
                     e = {'d': d, 'n': m[i]}
+                    v = vigencia_de(i, vg)
+                    if v:
+                        e['hasta'] = v[1]
+                        if v[0]:
+                            e['desde'] = v[0]
                     hi, lo = m.get(i + ':high'), m.get(i + ':low')
                     if hi is not None and lo is not None and hi != lo:
                         e['alto'], e['bajo'] = hi, lo

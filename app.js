@@ -1024,7 +1024,9 @@ const YGN = {e: 'Esquí de travesía', r: 'Raquetas', a: 'Alpinismo / crestas / 
 const YGI = {e: '⛷', r: '🥾', a: '🏔', s: '🧗', f: '🪜'};
 const YTL = {e: 'esquí de travesía', r: 'raquetas', a: 'alpinismo', s: 'escalada', f: 'ferrata'};
 // v3.55 (2026-12-11, chat CanterMaps aludes y meteo): la sección de la ficha la pinta aludes-meteo.js (fuentes por zona y nivel del día de EAWS); ALUD queda de reserva si ese archivo no ha cargado.
-function almFicha(y) { if (window.cmAludes) return window.cmAludes.ficha(y.la, y.lo, y.cc); const a = ALUD[y.av >= 0 ? y.av : 0] || ALUD[0];
+function almFicha(y) { if (window.cmAludes) { let ev = null;   // v3.71: orientación y altitud de la ruta → «ruta no evaluada» o su cruce con el boletín vigente
+    try { if (y && (y.y === 'm' || y.y === 'n')) { const o = nvDat(y); ev = {or: o.or ? [...o.or] : [], am: o.am}; } } catch (e) {}
+    return window.cmAludes.ficha(y.la, y.lo, y.cc, ev); } const a = ALUD[y.av >= 0 ? y.av : 0] || ALUD[0];
   return `<div class="alud"><b>⚠ Nieve: boletín de peligro de aludes</b><br>${a.map(a => `<a href="${a[1]}" target="_blank" rel="noopener">${esc(a[0])}</a>`).join('<br>')}<br><small>Consulta siempre el boletín oficial completo antes de salir; el nivel puede cambiar a lo largo del día.</small></div>`; }
 // Boletín de peligro de aludes (solo ENLACE a la fuente oficial; el riesgo del día hay que leerlo allí).
 const AEMET_BPA = 'https://www.aemet.es/es/eltiempo/prediccion/montana/boletin_peligro_aludes', AEMET_DOC = 'https://www.aemet.es/documentos/es/eltiempo/prediccion/montana/boletin_peligro_aludes/';
@@ -2375,7 +2377,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.70';
+const APP_V = 'v3.71';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
@@ -4190,6 +4192,8 @@ function uuPasa(p, f) {
 // 1) «⚠️ Evitar las orientaciones peligrosas del boletín de hoy» (esquí de travesía, raquetas, alpinismo, crestas, hielo): usa el paquete de
 //    aludes (aludes-hoy.json, aludes-meteo.js → cmAludes.peligro): fuente ⭐ recomendada de la microzona de la ruta, nivel ≥ 2, orientaciones de
 //    sus problemas y cota mínima si la da. Sin boletín hoy (fuera de temporada) la casilla se desactiva y lo explica.
+// v3.71 (tarea ALUDES CADUCADOS): solo boletines VIGENTES (hora de validez de la fuente); la caché se invalida al vencer (cmAludes.gen() lleva la época).
+//    Rutas sin orientación o fuera de zona con boletín vigente: se ven y su ficha dice «ruta no evaluada».
 // 2) Filtros con datos en menos del 20 % de las rutas de esa actividad (raquetas: km, horas, circular, un día; esquí: un día) se ocultan y no filtran.
 function nvEvOk() { try { return !!(window.cmAludes && cmAludes.hayBoletin && cmAludes.hayBoletin()); } catch (e) { return false; } }
 function nvEvPasa(y, o, f) {
@@ -4220,7 +4224,7 @@ function nvEvEstado() {   // casillas «Evitar…» activas o desactivadas segú
   const ok = nvEvOk(), car = window.cmAludes && cmAludes.hayBoletin && cmAludes.hayBoletin() === undefined;
   for (const k of ['e', 'r', 'a', 'c', 'h']) { const c = $('nv' + k + '_ev'), t = $('nv' + k + '_evT'); if (!c) continue; c.disabled = !ok;
     if (t) { if (!t.dataset.base) t.dataset.base = t.textContent;
-      t.textContent = ok ? t.dataset.base : car ? 'Cargando los boletines de hoy…' : 'Desactivado: hoy no hay boletines de aludes (fuera de temporada o sin conexión y sin copia guardada).'; } } }
+      t.textContent = ok ? t.dataset.base : car ? 'Cargando los boletines…' : 'Desactivado: ahora no hay ningún boletín de aludes vigente (fuera de temporada, caducados o sin conexión y sin copia guardada).'; } } }
 addEventListener('cm-aludes', () => { nvEvEstado(); if (['e', 'r', 'a', 'c', 'h'].some(k => $('nv' + k + '_ev') && $('nv' + k + '_ev').checked)) try { aplicar(); } catch (e) {} });
 setTimeout(nvEvEstado, 0);
 const ANSIA = {a: 'el alpinismo', c: 'las crestas', h: 'el hielo', s: 'la escalada', r: 'las raquetas', e: 'el esquí de travesía'};

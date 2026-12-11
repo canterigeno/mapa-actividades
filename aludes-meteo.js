@@ -1,3 +1,9 @@
+// v3.71 (2026-12-11 19:40, tarea en la nube ALUDES CADUCADOS; encargo de Rafael 19:22 tras la auditoría de las 19:18): un boletín SOLO se da
+//   por actual si está VIGENTE según la hora de validez de su fuente («desde»/«hasta» = validTime del CAAML, también el agregado EAWS),
+//   comparada con la hora de ese momento en cada consulta (con la vista abierta cuando vence, a medianoche y sin red). Sin vigencia
+//   acreditada no vale, tampoco de respaldo. Sin dato vigente: «Sin boletín vigente — último: …, caducado» en capa, ficha y ❄️, sin color
+//   de riesgo; el anterior solo como HISTÓRICO marcado. Rutas sin orientación o fuera de zona con boletín: «ruta no evaluada».
+//   Las cachés (selector, filtro) se invalidan al pasar cada «desde»/«hasta» y a medianoche, no solo al cambiar el paquete.
 // v3.68 (2026-12-11 15:00–, chat aludes capa + fuentes + filtros nieve; encargo y decisión de Rafael 14:38–14:47): el nivel del día lo trae UN
 //   paquete (aludes-hoy.json, workflow sin IA cada 1–2 h con TODAS las fuentes; aludes-fuentes.json = tabla editable y recomendada por zona).
 //   CAPA de peligro por microrregión (colores EAWS) que se pone y quita, selector de fuente recordado, explicación sencilla (frase por nivel,
@@ -118,7 +124,7 @@
       fetch('aludes-hoy.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).catch(() => null),
       FUE ? FUE : fetch('aludes-fuentes.json?v=3.68', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).catch(() => null)]).then(([a, f]) => {
         if (f && f.fuentes) FUE = f; const nuevo = a && a.b && (!PAQ || a.generado !== PAQ.generado); if (a && a.b) PAQ = a;
-        if (!PAQ || !FUE) { if (paqP === p) paqP = null; } else { paqT = Date.now(); if (nuevo) { RGX.clear(); try { dispatchEvent(new CustomEvent('cm-aludes')); } catch (e) {} } }
+        if (!PAQ || !FUE) { if (paqP === p) paqP = null; } else { paqT = Date.now(); if (nuevo) { RGX.clear(); EPOCA++; CORTE = corte(); HAYV = null; PCACHE.clear(); try { dispatchEvent(new CustomEvent('cm-aludes')); } catch (e) {} } }
         return PAQ; }); }
     return paqP;
   }
@@ -148,21 +154,60 @@
     RGX.set(id, r); return r; }
   const fuentesDe = id => { const f = [...regla(id).fuentes]; if (!f.includes('eaws')) f.push('eaws'); return f; };
   const nomF = s => (FUE && FUE.fuentes[s] && FUE.fuentes[s].n) || s;
-  const diasEntre = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
-  function entrada(src, id, dia) {   // la entrada del boletín de esa fuente para ese día; HOY: si no hay, la última reciente (marcada «viejo»)
-    const L0 = PAQ && PAQ.b && PAQ.b[src] && PAQ.b[src][id]; if (!L0 || !L0.length) return null;
-    const e = L0.find(x => x.d === dia); if (e) return e; if (dia !== diaMad(0)) return null;
-    const p = L0.filter(x => x.d < dia).sort((a, b) => a.d < b.d ? 1 : -1)[0]; if (!p) return null;
-    const f = FUE && FUE.fuentes[src] || {}, lim = f.pdf ? +f.pdf_dias || 2 : 2;
-    return diasEntre(p.d, dia) < lim ? Object.assign({viejo: 1}, p) : null; }
-  function valor(id, modo, dia) {   // {n, src, e} según el selector: «rec» recomendada (y si no tiene dato, la siguiente), «max» la más alta, o una fuente
-    if (!PAQ || !FUE || !id) return null;
-    if (modo === 'rec' || modo === 'max') { let best = null;
-      for (const s of fuentesDe(id)) { const e = entrada(s, id, dia); if (!e || e.n == null) continue;
-        if (modo === 'rec') return {n: e.n, src: s, e}; if (!best || e.n > best.n) best = {n: e.n, src: s, e}; }
-      return best; }
-    for (const s of Object.keys(PAQ.b)) if (s === modo || (FUE.fuentes[s] || {}).grupo === modo) { const e = entrada(s, id, dia); if (e && e.n != null) return {n: e.n, src: s, e}; }
-    return null; }
+  // ══ v3.71: VIGENCIA. Reloj = Date.now() en CADA consulta (las pruebas lo simulan). «hasta» = fin de validez del boletín (validTime.endTime
+  // del CAAML, o lo que dice el PDF); «desde» = inicio. Sin «hasta» la vigencia NO está acreditada: no vale como actual (ni de respaldo).
+  const ahora = () => Date.now();
+  const tms = s => { const t = Date.parse(s || ''); return isNaN(t) ? null : t; };
+  const vig = (e, t) => { const f = tms(e.hasta); if (f == null || t >= f) return false; const i = tms(e.desde); return i == null || t >= i; };
+  const lista0 = (src, id) => (PAQ && PAQ.b && PAQ.b[src] && PAQ.b[src][id]) || [];
+  function entrada(src, id, t) {   // la entrada VIGENTE en t; si hay varias (hoy y mañana sin «desde»), la que vence antes
+    let b = null; for (const e of lista0(src, id)) if (vig(e, t) && (!b || tms(e.hasta) < tms(b.hasta))) b = e; return b; }
+  function siguiente(src, id, t) {   // el boletín ya publicado para mañana (día de Madrid), aún no vencido y distinto del vigente
+    const cur = entrada(src, id, t), d1 = diaMad(1);
+    return lista0(src, id).find(e => e !== cur && e.d === d1 && tms(e.hasta) != null && tms(e.hasta) > t) || null; }
+  function ultimaDe(src, id, t) {   // el último boletín que YA NO vale (caducado o sin vigencia acreditada), para mostrarlo como histórico
+    let b = null, bk = -Infinity, d0 = diaMad(0);
+    for (const e of lista0(src, id)) { if (e.n == null || vig(e, t)) continue; const f = tms(e.hasta);
+      if (f != null ? f > t : e.d > d0) continue;   // aún no ha empezado (boletín de mañana): no es «último»
+      const k = f != null ? 1e15 + f : (tms(e.d + 'T23:59:59') || 0); if (k > bk) { bk = k; b = e; } }   // antes los de vigencia acreditada (con «hasta»)
+    return b; }
+  const srcsDe = (id, modo) => modo === 'rec' || modo === 'max' ? fuentesDe(id) : Object.keys((PAQ && PAQ.b) || {}).filter(s => s === modo || ((FUE && FUE.fuentes[s]) || {}).grupo === modo);
+  function valor(id, modo, cuando) {   // {n, src, e} VIGENTE ahora (cuando = 0) o para mañana (1) según el selector: «rec» recomendada (y si no tiene
+    // dato vigente, la siguiente que lo tenga), «max» la más alta, o una fuente. Nada caducado ni sin vigencia acreditada.
+    if (!PAQ || !FUE || !id) return null; const t = ahora(); if (t >= CORTE) revisaHora();
+    const pick = s => { const e = cuando ? siguiente(s, id, t) : entrada(s, id, t); return e && e.n != null ? e : null; };
+    let best = null;
+    for (const s of srcsDe(id, modo)) { const e = pick(s); if (!e) continue;
+      if (modo !== 'max') return {n: e.n, src: s, e}; if (!best || e.n > best.n) best = {n: e.n, src: s, e}; }
+    return best; }
+  function ultimo(id, modo) {   // {n, src, e} del último boletín ya no vigente (histórico), de las fuentes del selector
+    if (!PAQ || !FUE || !id) return null; const t = ahora(); let b = null;
+    for (const s of srcsDe(id, modo)) { const e = ultimaDe(s, id, t); if (!e) continue; const k = tms(e.hasta) != null ? 1e15 + tms(e.hasta) : tms(e.d + 'T23:59:59') || 0;
+      if (!b || k > b.k) b = {n: e.n, src: s, e, k}; }
+    return b; }
+  // Próximo instante en que cambia lo vigente: un «desde» o «hasta» del paquete, o la medianoche de Madrid (cambia «hoy»/«mañana»).
+  let EPOCA = 0, CORTE = -Infinity, HAYV = null, tmH = 0;
+  function medianoche(t) {
+    try { const p = new Intl.DateTimeFormat('en-GB', {timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'}).formatToParts(new Date(t));
+      const g = k => +(p.find(x => x.type === k) || {}).value || 0; return t + (86400 - (g('hour') * 3600 + g('minute') * 60 + g('second'))) * 1000 - (t % 1000); } catch (e) { return t + 3600e3; } }
+  function corte() {
+    const t = ahora(); let c = medianoche(t);
+    if (PAQ && PAQ.b) for (const s in PAQ.b) for (const id in PAQ.b[s]) for (const e of PAQ.b[s][id]) for (const x of [tms(e.hasta), tms(e.desde)]) if (x != null && x > t && x < c) c = x;
+    return c; }
+  function revisaHora() {   // si ha pasado un corte: nueva época, cachés fuera y se repinta todo lo abierto (en diferido: nunca dentro de un filtrado)
+    if (ahora() < CORTE) return false; EPOCA++; CORTE = corte(); HAYV = null; PCACHE.clear();
+    setTimeout(() => { try { dispatchEvent(new CustomEvent('cm-aludes')); } catch (e) {} }, 0); return true; }
+  function programa() { clearTimeout(tmH); tmH = setTimeout(() => { revisaHora(); programa(); }, Math.min(Math.max(CORTE - ahora() + 50, 1000), 60e3)); }   // como mucho cada minuto: aguanta móviles dormidos
+  function hayVigente() {   // ¿algún boletín vigente ahora en el paquete?
+    if (!PAQ) return undefined; if (ahora() >= CORTE) revisaHora(); if (HAYV != null) return HAYV; const t = ahora(); HAYV = false;
+    for (const s in PAQ.b) { for (const id in PAQ.b[s]) if (PAQ.b[s][id].some(e => e.n != null && vig(e, t))) { HAYV = true; return HAYV; } }
+    return HAYV; }
+  const finTxt = e => e.hasta ? `<b>caducado</b> (válido hasta ${fHora(e.hasta)})` : '<b>sin vigencia acreditada</b>';
+  const sinVigTxt = u => u ? `⛔ <b>Sin boletín vigente</b> — último: ${u.e.pdf ? 'PDF' : 'boletín'} para el ${fTxt(u.e.d)}, ${finTxt(u.e)}` : '⛔ <b>Sin boletín vigente</b>';
+  const cajaHist = n => n == null ? '' : `<span class="almn almnH" title="Histórico: ya no vale">${n === 0 ? 'sin nieve / sin nivel' : n + ' · ' + NIV[n][1]} — histórico</span>`;
+  function sinVigHTML(id, modo) {
+    const u = ultimo(id, modo);
+    return `<div class="almsinv">${sinVigTxt(u)}</div>` + (u ? `<details class="almx almhist"><summary>Ver el último como histórico (no vale para ahora)</summary><div class="almhis"><b>HISTÓRICO</b> ${cajaHist(u.n)} <small>(${esc(nomF(u.src))})</small>${fechaBol(u.e, u.src)}</div></details>` : ''); }
   const PROB = {new_snow: ['❄️', 'Nieve reciente', 'La nieve nueva aún no se ha asentado: aludes durante la nevada y los días siguientes.'],
     wind_slab: ['🌬️', 'Placas de viento', 'El viento acumula nieve en placas (detrás de crestas, collados y cambios de pendiente): rompen al pisarlas.'],
     persistent_weak_layers: ['🧱', 'Capas débiles persistentes', 'Una capa frágil enterrada puede romper con poco peso y días después de nevar; no se ve desde fuera.'],
@@ -202,7 +247,7 @@
     return h > 24 && (isNaN(fin) || fin < Date.now()) ? '<div class="almviejo">⚠️ Dato de hace más de 24 h: puede estar desfasado.</div>' : ''; }
   function fechaBol(e, src) {
     const f = FUE.fuentes[src] || {}, url = e.url || f.bol || f.web;
-    return `<div class="almfch">📅 ${e.pdf ? 'Boletín del ' + fHora(e.d) : e.pub ? `Boletín publicado el ${fHora(e.pub)}` : `Máximo de los boletines del ${fHora(e.d)} (EAWS)`}${e.hasta ? ` · válido hasta ${fHora(e.hasta)}` : ''}${e.viejo ? ' <b>(no hay uno más reciente)</b>' : ''}${url ? ` · <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">boletín original ›</a>` : ''}</div>`; }
+    return `<div class="almfch">📅 ${e.pdf ? 'Boletín del ' + fHora(e.d) : e.pub ? `Boletín publicado el ${fHora(e.pub)}` : `Máximo de los boletines del ${fHora(e.d)} (EAWS)`}${e.hasta ? ` · válido hasta ${fHora(e.hasta)}` : ' · <b>sin vigencia acreditada</b>'}${url ? ` · <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">boletín original ›</a>` : ''}</div>`; }
   function explica(v, compacto) {   // nivel + frase + problemas + rosa + fecha (la «explicación sencilla»)
     const e = v.e, n = v.n, {s, min} = aspectos(e);
     const pr = (e.pr || []).filter(p => PROB[p[0]]).map(p => { const P = PROB[p[0]], c = p[2] && /^\d/.test(p[2]) ? ` por encima de ${cotaTxt(p[2])}` : p[3] && /^\d/.test(p[3]) ? ` por debajo de ${cotaTxt(p[3])}` : '';
@@ -211,17 +256,18 @@
     return `<div class="almexp"><div class="almexn">${caja(n)}${e.auto ? ' <small>(leído del PDF; compruébalo)</small>' : ''}</div>${detalleNivel(e)}<p class="almfr">${FRASE[n] || ''}</p>`
       + (pr || ros ? `<div class="almpr">${ros ? `<div class="almrw">${ros}<small>${s.size === 8 ? 'Todas las orientaciones' : 'Orientaciones peligrosas'}${min ? `<br>por encima de ${cotaTxt(min)}` : ''}</small></div>` : ''}${pr ? `<ul class="almpl">${pr}</ul>` : ''}</div>` : '')
       + fechaBol(e, v.src) + viejoTxt(e) + '</div>'; }
-  function estadoFuente(s, id, dia) {   // texto corto de una fuente sin nivel hoy
+  function estadoFuente(s, id) {   // texto corto de una fuente sin boletín vigente ahora
     const f = PAQ.f && PAQ.f[s] || {}; if (f.pdf && f.pdf.campana === false) return `fuera de campaña${f.pdf.fecha ? ' (último PDF del ' + fHora(f.pdf.fecha) + ')' : ''}`;
-    if (f.ok === false) return 'no se pudo leer en la última pasada' + (f.ultimo_ok ? ' (último dato bueno: ' + fHora(f.ultimo_ok) + ')' : '');
-    if (FUE.fuentes[s] && FUE.fuentes[s].pdf && !(FUE.fuentes[s].eaws)) return 'sin boletín vigente: mira el PDF';
-    return dia === diaMad(1) ? 'aún sin boletín para mañana' : 'hoy no publica boletín para esta microzona'; }
-  function fuentesHTML(id, dia) {   // TODAS las fuentes que cubren el punto, con la ⭐ recomendada y si no coinciden
-    const r = regla(id), fs = fuentesDe(id), rec = fs[0], vs = [];
-    const li = fs.map(s => { const f = FUE.fuentes[s] || {}, e = entrada(s, id, dia), url = (e && e.url) || f.bol || f.web;
+    const u = ultimaDe(s, id, ahora()), ut = u ? ` — último: para el ${fTxt(u.d)}, ${finTxt(u)}` : '';
+    if (f.ok === false) return 'sin boletín vigente; no se pudo leer en la última pasada' + (f.ultimo_ok ? ' (último dato bueno: ' + fHora(f.ultimo_ok) + ')' : '') + ut;
+    if (FUE.fuentes[s] && FUE.fuentes[s].pdf && !(FUE.fuentes[s].eaws)) return 'sin boletín vigente: mira el PDF' + ut;
+    return 'sin boletín vigente para esta microzona' + ut; }
+  function fuentesHTML(id) {   // TODAS las fuentes que cubren el punto, con la ⭐ recomendada y si no coinciden (solo boletines VIGENTES)
+    const r = regla(id), fs = fuentesDe(id), rec = fs[0], vs = [], t = ahora();
+    const li = fs.map(s => { const f = FUE.fuentes[s] || {}, e0 = entrada(s, id, t), e = e0 && e0.n != null ? e0 : null, url = (e && e.url) || f.bol || f.web;
       if (e && e.n != null && s !== 'eaws') vs.push([s, e.n]);
-      return `<li${s === rec ? ' class="almrecf"' : ''}>${s === rec ? '<b class="almstar">⭐ recomendada para esta zona</b><br>' : ''}<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(f.n || s)}</a> ${e && e.n != null ? caja(e.n) : `<small>— ${estadoFuente(s, id, dia)}</small>`}`
-        + `${e ? `<br><small>${e.pdf ? 'PDF del ' + fHora(e.d) : e.pub ? 'publicado ' + fHora(e.pub) : 'máximo de los boletines del ' + fHora(e.d)}${e.viejo ? ' (no hay uno más reciente)' : ''} · ${esc(f.cada || '')}</small>` : `<br><small>${esc(f.cada || '')}</small>`}${s === rec && r.motivo ? `<br><small class="almpor">Por qué: ${esc(r.motivo)}</small>` : ''}</li>`; }).join('');
+      return `<li${s === rec ? ' class="almrecf"' : ''}>${s === rec ? '<b class="almstar">⭐ recomendada para esta zona</b><br>' : ''}<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(f.n || s)}</a> ${e && e.n != null ? caja(e.n) : `<small>— ${estadoFuente(s, id)}</small>`}`
+        + `${e ? `<br><small>${e.pdf ? 'PDF del ' + fHora(e.d) : e.pub ? 'publicado ' + fHora(e.pub) : 'máximo de los boletines del ' + fHora(e.d)} · válido hasta ${fHora(e.hasta)} · ${esc(f.cada || '')}</small>` : `<br><small>${esc(f.cada || '')}</small>`}${s === rec && r.motivo ? `<br><small class="almpor">Por qué: ${esc(r.motivo)}</small>` : ''}</li>`; }).join('');
     const dist = [...new Set(vs.map(x => x[1]))];
     const desac = dist.length > 1 ? `<p class="almdes">⚖️ No coinciden: ${vs.map(x => `${esc(nomF(x[0]).split(' — ')[0])}: <b>${x[1]}</b>`).join(' · ')}. Lee los dos boletines; ante la duda, el más alto.</p>` : '';
     return `<b>Todas las fuentes de este punto</b>${desac}<ol class="alml almfu">${li}</ol>`; }
@@ -232,12 +278,12 @@
       + (PAQ.temporada ? '' : '<p class="almnota">❄️ <b>Fuera de temporada</b>: ningún servicio publica hoy boletín de aludes. Con nieve, valora tú el peligro.</p>'); }
   // Bloque principal para un punto (ficha, panel ❄️ o al tocar la capa)
   function nivelHTML(la, lo, id, compacto) {
-    if (!id) return '<p><small>Este punto no cae en ninguna microzona con boletín de aludes en datos abiertos: mira los enlaces de abajo.</small></p>' + RECUERDA;
-    const d0 = diaMad(0), d1 = diaMad(1), r = regla(id), v0 = valor(id, 'rec', d0), v1 = valor(id, 'rec', d1);
+    if (!id) return '<p class="almsinv">⛔ <b>Sin boletín</b>: este punto no cae en ninguna microzona con boletín de aludes en datos abiertos. Mira los enlaces de abajo.</p>' + RECUERDA;
+    const r = regla(id), v0 = valor(id, 'rec', 0), v1 = valor(id, 'rec', 1);
     const cab = `<p class="almz">${r.nom ? `<b>${esc(r.nom)}</b> · ` : ''}<small>microzona EAWS ${esc(NOMID(id))}</small></p>`;
-    const hoy = v0 ? `<div class="almdh"><b>Hoy, ${fTxt(d0)}</b> <small>(${esc(nomF(v0.src))})</small>${explica(v0, compacto)}</div>` : `<p><small>Hoy (${fTxt(d0)}) ninguna fuente da nivel para esta microzona.</small></p>`;
-    const man = v1 ? `<div class="almdm"><b>Mañana, ${fTxt(d1)}:</b> ${caja(v1.n)} <small>(${esc(nomF(v1.src))})</small>${compacto ? '' : detalleNivel(v1.e)}</div>` : '';
-    return cab + paqAviso() + hoy + man + RECUERDA + (compacto ? '' : fuentesHTML(id, d0)); }
+    const hoy = v0 ? `<div class="almdh"><b>Vigente ahora</b> <small>(boletín para el ${fTxt(v0.e.d)} · ${esc(nomF(v0.src))})</small>${explica(v0, compacto)}</div>` : sinVigHTML(id, 'rec');
+    const man = v1 ? `<div class="almdm"><b>Mañana, ${fTxt(v1.e.d)}:</b> ${caja(v1.n)} <small>(${esc(nomF(v1.src))})</small>${compacto ? '' : detalleNivel(v1.e)}</div>` : '';
+    return cab + paqAviso() + hoy + man + RECUERDA + (compacto ? '' : fuentesHTML(id)); }
   const chip = t => `<span class="almt" style="background:${TIPO[t][1]}">${TIPO[t][0]}</span>`;
   const enl = (k, la, lo) => { const x = Array.isArray(k) ? (k[0] ? L.aemetM(k[0], k[1]) : ['AEMET — predicción de montaña', 'https://www.aemet.es/es/eltiempo/prediccion/montana', 'Predicción oficial por zonas de montaña de España', 'o']) : L[k]; return x ? `<li><a href="${esc(x[1])}" target="_blank" rel="noopener noreferrer">${esc(x[0])}</a> ${chip(x[3])}<br><small>${esc(x[2])}</small></li>` : ''; };
   const modelos = (la, lo) => la == null ? '' : [['Windy — mapas de modelos (ECMWF, GFS, ICON) en este punto', `https://www.windy.com/${la.toFixed(3)}/${lo.toFixed(3)}`, 'Viento, nieve, isoceros y nubes hora a hora; útil para comparar modelos'],
@@ -252,10 +298,10 @@
   }
   // ── Ficha ──
   let n = 0;
-  function ficha(la, lo, cc) {
+  function ficha(la, lo, cc, ev) {   // v3.71: ev = {or: [orientaciones de la ruta], am: altitud máx.} para «ruta no evaluada»
     if (la == null || lo == null) return '';
-    const uid = 'alm' + (++n);
-    setTimeout(() => rellena(uid, +la, +lo, cc), 0);
+    const uid = 'alm' + (++n); FICHAS.set(uid, [+la, +lo, cc, ev || null]);
+    setTimeout(() => rellena(uid, +la, +lo, cc, ev), 0);
     return `<div class="alm" id="${uid}"><b>❄️ Aludes y meteo en esta zona</b><div class="almc"><small>Cargando…</small></div></div>`;
   }
   // Cerca de la frontera del Pirineo, las microrregiones de un país pueden pasar la raya: se añaden también las fuentes de la zona vecina.
@@ -264,10 +310,24 @@
     if (!PIR.includes(zk)) return ''; const c = CAJAS.find(c => la >= c[1] && la <= c[2] && lo >= c[3] && lo <= c[4]); const zb = c && c[0];
     return zb && zb !== zk && PIR.includes(zb) ? `<details class="almx"><summary>Zona vecina: ${esc(Z[zb].n)} (fuentes)</summary>${bloqueZona(zb, la, lo, null)}</details>` : '';
   }
-  async function rellena(uid, la, lo, cc) {
-    await todo(); const el = document.getElementById(uid); if (!el) return;
+  const FICHAS = new Map();   // v3.71: fichas pintadas (para repintarlas si el boletín vence con la ficha abierta)
+  function evalua(la, lo, or, am) {   // ¿se puede decir algo de las orientaciones de esta ruta con el boletín VIGENTE?
+    const pz = peligro(la, lo); if (pz === undefined) return {ok: false, motivo: 'cargando los boletines'};
+    if (!region(la, lo)) return {ok: false, motivo: 'no cae en ninguna zona con boletín de aludes'};
+    if (!pz) return {ok: false, motivo: 'su zona no tiene boletín vigente ahora'};
+    if (pz.n >= 2 && !pz.asp.size) return {ok: false, motivo: 'el boletín vigente no da orientaciones'};
+    if (!or || !or.length) return {ok: false, motivo: 'falta la orientación de la ruta'};
+    if (!pz.asp.size) return {ok: true, pel: false, n: pz.n};
+    if (pz.min != null && am != null && am < pz.min) return {ok: true, pel: false, n: pz.n, cota: pz.min};
+    return {ok: true, pel: or.some(x => pz.asp.has(x)), n: pz.n}; }
+  function rutaHTML(la, lo, ev) {
+    if (!ev) return ''; const r = evalua(la, lo, ev.or, ev.am);
+    return `<p class="almruta">🧭 Orientaciones peligrosas del boletín vigente: ${!r.ok ? `<b>ruta no evaluada</b> (${esc(r.motivo)})`
+      : r.pel ? `<b>la orientación de esta ruta (${esc(ev.or.join(', '))}) está entre las peligrosas</b>` : r.cota ? `la ruta no llega a la cota del problema (${cotaTxt(r.cota)})` : 'la orientación de esta ruta no está entre las peligrosas'}</p>`; }
+  async function rellena(uid, la, lo, cc, ev) {
+    await todo(); const el = document.getElementById(uid); if (!el) { FICHAS.delete(uid); return; }
     const {z: zk, id} = zonaDe(la, lo, cc), z = Z[zk] || Z.eu;
-    el.querySelector('.almc').innerHTML = `<p class="almz">Zona: <b>${esc(z.n)}</b></p>${nivelHTML(la, lo, id)}${capaBoton()}${AVISO}${bloqueZona(zk, la, lo, id)}${vecina(zk, la, lo)}<p><button type="button" class="almtodo">Todas las zonas: aludes y meteo ›</button></p>`;
+    el.querySelector('.almc').innerHTML = `<p class="almz">Zona: <b>${esc(z.n)}</b></p>${nivelHTML(la, lo, id)}${rutaHTML(la, lo, ev)}${capaBoton()}${AVISO}${bloqueZona(zk, la, lo, id)}${vecina(zk, la, lo)}<p><button type="button" class="almtodo">Todas las zonas: aludes y meteo ›</button></p>`;
     el.querySelector('.almtodo').onclick = abre; enlazaCapa(el);
   }
   // ── Sección general ──
@@ -300,10 +360,15 @@ ol.almfu{padding-left:20px}ol.almfu li.almrecf{background:#fffde7;border-radius:
 .leaflet-popup-content .almpop{max-width:280px;font-size:13px}.almpop .almfr{font-size:12.5px}
 .frow.almrow label{font-weight:normal}.almrowS{margin:0 0 6px 24px}.almrowS select{max-width:100%}
 .nvork,.nvevT{display:block;margin:3px 0;font-size:.85em;opacity:.9}.nvev label:has(input:disabled){opacity:.55}
-@media(prefers-color-scheme:dark){.alm{background:#16233a;border-color:#3b5f99}#almD .almcj{background:#1e1e1e;color:#eee}.almav{background:#3a2200}.almnota{color:#ffb74d}#almBtn{background:#16233a;color:#cfe0ff}
+@media(prefers-color-scheme:dark){.almsinv,.nbS{background:#263238;color:#eceff1}.almn.almnH{background:#263238;color:#b0bec5}.almsinvS{color:#b0bec5}
+.alm{background:#16233a;border-color:#3b5f99}#almD .almcj{background:#1e1e1e;color:#eee}.almav{background:#3a2200}.almnota{color:#ffb74d}#almBtn{background:#16233a;color:#cfe0ff}
 .almLey{background:#1e1e1e;color:#eee}.almrec{background:#16233a}ol.almfu li.almrecf{background:#2e2a12}.almviejo{background:#3a2e00;color:#ffe082}.almdes{background:#3a1622}.almfch{color:#b0bec5}.almn0{background:#37474f;color:#eceff1}}
 .nbW{margin-top:6px!important}.nbB{width:40px;height:40px;margin:0;padding:0;font-size:19px;line-height:1;font-weight:bold;border-radius:8px;border:2px solid #0003;background:#fff;color:#123d7a;box-shadow:0 1px 5px #0004;cursor:pointer}
 .nbB.nbx{font-size:15px;border-color:#0006}
+.nbS{margin-top:3px;max-width:76px;padding:1px 4px;border-radius:6px;background:#eceff1;border:1px dashed #546e7a;color:#263238;font-size:10px;line-height:1.2;text-align:center;font-weight:bold;box-shadow:0 1px 4px #0003}.nbS[hidden]{display:none}
+.almsinv{margin:4px 0;padding:4px 8px;border-radius:6px;background:#eceff1;border:1px dashed #546e7a;color:#263238;font-size:.92em}.almsinvS{color:#455a64;font-weight:bold}
+.almn.almnH{background:#fafafa;color:#616161;border-style:dashed;font-weight:normal}.almhis{opacity:.8;padding:3px 6px;border-left:3px solid #9e9e9e;margin:3px 0}
+.almruta{margin:6px 0;font-size:.92em}.almLey .almlc span.almlsv{background:#eceff1;color:#37474f;border-style:dashed;font-weight:normal;font-size:10px}
 #nbP{position:fixed;inset:0;z-index:4000;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
 #nbP[hidden]{display:none}#nbP .almcj{background:#fff;color:#222;width:min(560px,100%);max-height:85vh;overflow:auto;padding:12px 16px calc(20px + env(safe-area-inset-bottom));box-sizing:border-box;border-radius:12px 12px 0 0;overflow-wrap:anywhere}
 @media(min-width:800px){#nbP{align-items:center}#nbP .almcj{border-radius:10px}}
@@ -326,12 +391,14 @@ ol.almfu{padding-left:20px}ol.almfu li.almrecf{background:#fffde7;border-radius:
     lista();
   }
   async function lista() {
-    await todo(); const d0 = diaMad(0), d1 = diaMad(1);
-    const rango = (dia, zk) => { if (!ZON || !PAQ) return null; let a = 9, b = -1, k = 0; for (const z of ZON) { if (zonaDeId(z[0]) !== zk) continue; const v = valor(z[0], 'rec', dia); if (!v) continue; k++; a = Math.min(a, v.n); b = Math.max(b, v.n); } return k ? [a, b, k] : null; };
+    await todo(); const d1 = diaMad(1);
+    const rango = (cu, zk) => { if (!ZON || !PAQ) return null; let a = 9, b = -1, k = 0; for (const z of ZON) { if (zonaDeId(z[0]) !== zk) continue; const v = valor(z[0], 'rec', cu); if (!v) continue; k++; a = Math.min(a, v.n); b = Math.max(b, v.n); } return k ? [a, b, k] : null; };
+    const caduca = zk => ZON && PAQ && ZON.some(z => zonaDeId(z[0]) === zk && ultimo(z[0], 'rec'));
     const txt = (r, et) => r ? `${et}: ${r[0] === r[1] ? caja(r[1]) : caja(r[0]) + ' a ' + caja(r[1])} <small>(${r[2]} microzona${r[2] > 1 ? 's' : ''})</small>` : '';
-    const html = ORDEN.map(zk => { const z = Z[zk], r0 = rango(d0, zk), r1 = rango(d1, zk);
-      const niv = r0 || r1 ? `<div class="almdia">${r0 ? `<div>${txt(r0, 'Hoy, ' + fTxt(d0))}</div>` : ''}${r1 ? `<div>${txt(r1, 'Mañana')}</div>` : ''}</div>` : `<small>${z.al.length ? 'Sin nivel hoy en el paquete: mira el boletín.' : 'Sin boletín oficial de aludes.'}</small>`;
-      return `<details class="almzz"><summary>${esc(z.n)} ${r0 && r0[1] > 0 ? caja(r0[1]) : ''}</summary>${niv}${bloqueZona(zk, null, null, null)}</details>`; }).join('');
+    const html = ORDEN.map(zk => { const z = Z[zk], r0 = rango(0, zk), r1 = rango(1, zk), cad = !r0 && caduca(zk);
+      const niv = `<div class="almdia">${r0 ? `<div>${txt(r0, 'Vigente ahora')}</div>` : cad ? '<div class="almsinv">⛔ <b>Sin boletín vigente</b> — el último ya ha caducado: no se muestra como actual.</div>' : ''}${r1 ? `<div>${txt(r1, 'Mañana, ' + fTxt(d1))}</div>` : ''}</div>`
+        + (r0 || r1 || cad ? '' : `<small>${z.al.length ? 'Sin boletín vigente en el paquete: mira el boletín.' : 'Sin boletín oficial de aludes.'}</small>`);
+      return `<details class="almzz"><summary>${esc(z.n)} ${r0 && r0[1] > 0 ? caja(r0[1]) : cad ? '<small class="almsinvS">sin boletín vigente</small>' : ''}</summary>${niv}${bloqueZona(zk, null, null, null)}</details>`; }).join('');
     dlg.querySelector('.almcapa').innerHTML = paqAviso() + capaBoton(); enlazaCapa(dlg.querySelector('.almcapa'));
     dlg.querySelector('.almlista').innerHTML = html;
   }
@@ -361,23 +428,27 @@ ol.almfu{padding-left:20px}ol.almfu li.almrecf{background:#fffde7;border-radius:
       for (const z of ZON) { const pol = LF.polygon(z[2].map(r => r.map(p => [p[1], p[0]])), {renderer: rnd, pane: 'almPane', weight: .6, color: '#555', fillOpacity: 0, opacity: 0, interactive: false});
         pol._almId = z[0]; capaPol.push(pol); capa.addLayer(pol); }
       M.on('click', e => { if (!capa || !M.hasLayer(capa) || !e.latlng) return; const id = region(e.latlng.lat, e.latlng.lng); if (!id) return;
-        const pol = capaPol.find(p => p._almId === id); if (!pol || !pol._almV) return;
+        const pol = capaPol.find(p => p._almId === id); if (!pol || (!pol._almV && !pol._almU)) return;
         const fc = document.getElementById('fichaC0'), f0 = fc && fc.firstChild, ll = e.latlng;   // si el toque abrió la ficha de un punto (lienzo), no se tapa con la capa
         setTimeout(() => { if (fc && fc.firstChild !== f0) return; popZona(id, ll); }, 150); }); }
     capa.addTo(M); pinta(); leyenda();
   }
   function pinta() {
-    if (!capa || !PAQ) return; const dia = diaMad(capaDia), m = modoSel(); let k = 0;
-    for (const p of capaPol) { const v = valor(p._almId, m, dia);
-      if (!v) { p.setStyle({fillOpacity: 0, opacity: 0}); p._almV = null; continue; } k++; p._almV = v;
-      p.setStyle({fillColor: v.n > 0 ? NIV[v.n][2] : '#b0bec5', fillOpacity: v.n > 0 ? .42 : .16, color: v.n === 5 ? '#d50000' : '#455a64', opacity: .75, weight: v.n === 5 ? 1.6 : .6}); }
-    if (ley) leyTexto(k);
+    if (!capa || !PAQ) return; const m = modoSel(); let k = 0, ku = 0;
+    for (const p of capaPol) { const v = valor(p._almId, m, capaDia); p._almU = null;
+      if (!v) { const u = capaDia ? null : ultimo(p._almId, m); p._almV = null;
+        if (u) { ku++; p._almU = u; p.setStyle({fillColor: '#90a4ae', fillOpacity: .1, color: '#546e7a', opacity: .85, weight: .9, dashArray: '4 3'}); }   // v3.71: sin boletín vigente → gris discontinuo, sin color de riesgo
+        else p.setStyle({fillOpacity: 0, opacity: 0, dashArray: null}); continue; }
+      k++; p._almV = v;
+      p.setStyle({fillColor: v.n > 0 ? NIV[v.n][2] : '#b0bec5', fillOpacity: v.n > 0 ? .42 : .16, color: v.n === 5 ? '#d50000' : '#455a64', opacity: .75, weight: v.n === 5 ? 1.6 : .6, dashArray: null}); }
+    if (ley) leyTexto(k, ku);
   }
+  let POPA = null;   // v3.71: el globo abierto, para repintarlo si el boletín vence con él abierto
   function popZona(id, ll) {
-    const M = mapa(); if (!M) return; const dia = diaMad(capaDia), v = valor(id, modoSel(), dia), r = regla(id);
-    const cuerpo = v ? `${capaDia ? `<b>Mañana, ${fTxt(dia)}</b> ` : ''}<small>${esc(nomF(v.src))}${modoSel() === 'rec' ? ' ⭐' : ''}</small>${explica(v, true)}` : '<small>Sin nivel para esta microzona con la fuente elegida.</small>';
+    const M = mapa(); if (!M) return; const v = valor(id, modoSel(), capaDia), r = regla(id); POPA = {id, ll};
+    const cuerpo = v ? `${capaDia ? `<b>Mañana, ${fTxt(v.e.d)}</b> ` : '<b>Vigente ahora</b> '}<small>${esc(nomF(v.src))}${modoSel() === 'rec' ? ' ⭐' : ''}</small>${explica(v, true)}` : capaDia ? '<small>Sin boletín para mañana con la fuente elegida.</small>' : sinVigHTML(id, modoSel());
     const h = `<div class="almpop"><b>${esc(r.nom || 'Peligro de aludes')}</b> <small>(${esc(NOMID(id))})</small><br>${cuerpo}${RECUERDA}<button type="button" class="almpopB">Todas las fuentes y la explicación ›</button></div>`;
-    const pp = window.L.popup({maxWidth: 300, autoPanPadding: [20, 60]}).setLatLng(ll).setContent(h).openOn(M);
+    const pp = POPA.pp = window.L.popup({maxWidth: 300, autoPanPadding: [20, 60]}).setLatLng(ll).setContent(h).openOn(M);
     setTimeout(() => { const b = pp.getElement() && pp.getElement().querySelector('.almpopB'); if (b) b.onclick = () => { M.closePopup(pp); nbAbre(ll); }; }, 0);
   }
   function leyenda() {
@@ -386,18 +457,19 @@ ol.almfu{padding-left:20px}ol.almfu li.almrecf{background:#fffde7;border-radius:
     ley = new C(); ley.addTo(M); leyTexto();
   }
   const leyAb = () => { const v = ls.get('cm-aludes-ley'); return v ? v === '1' : innerWidth > 640; };   // en el móvil, la leyenda empieza plegada
-  function leyTexto(k) {
-    const d = ley && ley.getContainer && ley.getContainer(); if (!d) return; const d0 = diaMad(0), d1 = diaMad(1);
-    const hayMan = PAQ && Object.values(PAQ.b || {}).some(o => Object.values(o).some(l => l.some(e => e.d === d1)));
+  function leyTexto(k, ku) {
+    const d = ley && ley.getContainer && ley.getContainer(); if (!d) return; const d1 = diaMad(1), t = ahora();
+    const hayMan = PAQ && Object.values(PAQ.b || {}).some(o => Object.values(o).some(l => l.some(e => e.d === d1 && tms(e.hasta) != null && tms(e.hasta) > t)));
     if (capaDia && !hayMan) capaDia = 0;
     const h = PAQ ? (Date.now() - Date.parse(PAQ.generado)) / 36e5 : 99;
     d.innerHTML = `<button type="button" class="almlx" aria-label="Quitar la capa de aludes" title="Quitar la capa">✕</button><details${leyAb() ? ' open' : ''}><summary><b>⚠️ Peligro de aludes</b> <small style="display:inline">▾</small></summary>`
-      + `<select class="almDiaS" aria-label="Día"><option value="0">Hoy, ${fTxt(d0)}</option>${hayMan ? `<option value="1"${capaDia ? ' selected' : ''}>Mañana, ${fTxt(d1)}</option>` : ''}</select> ${selHTML('almFuenteS')}`
-      + `<div class="almlc">${[1, 2, 3, 4, 5].map(i => `<span style="background:${NIV[i][2]};color:${NIV[i][3]}" title="${NIV[i][1]}">${i}</span>`).join('')}<span style="background:#cfd8dc;color:#37474f;font-weight:normal" title="Sin nieve o sin nivel">–</span></div>`
+      + `<select class="almDiaS" aria-label="Día"><option value="0">Vigente ahora</option>${hayMan ? `<option value="1"${capaDia ? ' selected' : ''}>Mañana, ${fTxt(d1)}</option>` : ''}</select> ${selHTML('almFuenteS')}`
+      + `<div class="almlc">${[1, 2, 3, 4, 5].map(i => `<span style="background:${NIV[i][2]};color:${NIV[i][3]}" title="${NIV[i][1]}">${i}</span>`).join('')}<span style="background:#cfd8dc;color:#37474f;font-weight:normal" title="Sin nieve o sin nivel">–</span><span class="almlsv" title="Sin boletín vigente (caducado): sin color de riesgo">sin boletín vigente</span></div>`
       + `<small>1 débil · 2 limitado · 3 notable · 4 fuerte · 5 muy fuerte. Si cambia con la altitud se pinta el peor. Toca una zona para la explicación.</small>`
       + (PAQ && !PAQ.temporada ? '<small><b>Fuera de temporada</b>: ningún servicio publica boletín hoy.</small>' : '')
       + (h > 24 ? `<small class="almviejo">Dato de hace más de 24 h${PAQ ? ' (' + fHora(PAQ.generado) + ')' : ''}: puede estar desfasado.</small>` : PAQ ? `<small>Datos de ${fHora(PAQ.generado)}</small>` : '')
-      + (k === 0 ? '<small>Esta fuente no tiene niveles para ese día.</small>' : '') + '</details>';
+      + (ku ? `<small class="almsinvS">⛔ ${ku} microzona${ku > 1 ? 's' : ''} sin boletín vigente (gris discontinuo): el último ha caducado; no se pinta como actual.</small>` : '')
+      + (k === 0 ? `<small>${capaDia ? 'Esta fuente no tiene boletín para mañana.' : 'Con esta fuente no hay ningún boletín vigente ahora.'}</small>` : '') + '</details>';
     d.querySelector('.almlx').onclick = () => ponCapa(false);
     const dt = d.querySelector('details'); dt.ontoggle = () => ls.set('cm-aludes-ley', dt.open ? '1' : '0');
     d.querySelector('.almDiaS').onchange = e => { capaDia = +e.target.value; pinta(); };
@@ -407,20 +479,24 @@ ol.almfu{padding-left:20px}ol.almfu li.almrecf{background:#fffde7;border-radius:
   // de las microzonas que caen en la pantalla (por su recuadro: aproximado); gris si no hay dato. Al tocarlo, panel de la zona del centro.
   const EXC = {dgt: 'c', sct: 'c', atudem: 'p', snevP: 'p', valdez: 'p', valdesqui: 'p', leitariegos: 'p', baqueira: 'pw', pinilla: 'pw', aramon: 'w', grandvalira: 'w', snevW: 'w', campoo: 'w', navacerrada: 'w'};
   const NIEVE = () => [...document.querySelectorAll('input.act:checked')].some(e => /^[erach]$/.test(e.value)) || !!document.querySelector('input.t[value="n"]:checked, input.t[value="u"]:checked');   // v3.70: también esquí alpino
-  let nbC = null, nbB = null, nbP = null, nbT = 0;
+  let nbC = null, nbB = null, nbP = null, nbT = 0, nbS = null, nbLL = null;
   const mapa = () => { try { return typeof map !== 'undefined' && map && map.getBounds ? map : null; } catch (e) { return null; } };
-  function maxVis(bb) {
-    if (!PAQ || !ZON) return 0; let x = 0; const d0 = diaMad(0);
+  let VIS = {x: 0, sv: 0, u: null};
+  function maxVis(bb) {   // v3.71: solo boletines VIGENTES; cuenta también las microzonas que solo tienen uno caducado
+    VIS = {x: 0, sv: 0, u: null}; if (!PAQ || !ZON) return 0; let x = 0;
     for (const z of ZON) { const b = z[1]; if (b[2] < bb.getWest() || b[0] > bb.getEast() || b[3] < bb.getSouth() || b[1] > bb.getNorth()) continue;
-      const v = valor(z[0], 'rec', d0); if (v && v.n > x) x = v.n; }
-    return x;
+      const v = valor(z[0], 'rec', 0); if (v) { if (v.n > x) x = v.n; continue; }
+      const u = ultimo(z[0], 'rec'); if (u) { VIS.sv++; if (!VIS.u || u.k > VIS.u.k) VIS.u = u; } }
+    VIS.x = x; return x;
   }
   async function nbColor() {
     const M = mapa(); if (!nbB || !M || nbC.style.display === 'none') return;
-    await todo(); const x = maxVis(M.getBounds());
-    nbB.style.background = x ? NIV[x][2] : '#fff'; nbB.style.color = x ? NIV[x][3] : '#123d7a'; nbB.classList.toggle('nbx', !!x);
-    nbB.textContent = x ? '❄' + x : '❄️';
-    nbB.title = x ? `Aludes y meteo — peligro máximo hoy en lo que ves: ${x} (${NIV[x][1]}). Toca para ver la zona` : 'Aludes y meteo de esta zona (sin nivel del día)';
+    await todo(); const x = maxVis(M.getBounds()), sv = !x && VIS.sv > 0;
+    nbB.style.background = x ? NIV[x][2] : sv ? '#eceff1' : '#fff'; nbB.style.color = x ? NIV[x][3] : sv ? '#455a64' : '#123d7a'; nbB.classList.toggle('nbx', !!x || sv);
+    nbB.textContent = x ? '❄' + x : sv ? '❄–' : '❄️';
+    if (nbS) { nbS.hidden = !sv; nbS.textContent = sv ? 'Sin boletín vigente' : ''; }
+    nbB.title = x ? `Aludes y meteo — peligro máximo vigente ahora en lo que ves: ${x} (${NIV[x][1]}). Toca para ver la zona`
+      : sv ? `Sin boletín vigente en lo que ves — último: para el ${fTxt(VIS.u.e.d)}, ${VIS.u.e.hasta ? 'caducado (válido hasta ' + fHora(VIS.u.e.hasta) + ')' : 'sin vigencia acreditada'}. Toca para ver la zona` : 'Aludes y meteo de esta zona (sin boletín vigente)';
     nbB.setAttribute('aria-label', nbB.title);
   }
   function nbVer() {
@@ -437,13 +513,13 @@ ol.almfu{padding-left:20px}ol.almfu li.almrecf{background:#fffde7;border-radius:
       const cierra = () => { nbP.hidden = true; }; nbP.querySelector('.almX').onclick = cierra; nbP.addEventListener('click', e => { if (e.target === nbP) cierra(); });
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && !nbP.hidden) cierra(); });
     }
-    nbP.hidden = false; const c = nbP.querySelector('.nbc'); c.innerHTML = '<small>Cargando…</small>';
+    nbP.hidden = false; nbLL = ll && ll.lat != null ? ll : null; const c = nbP.querySelector('.nbc'); c.innerHTML = '<small>Cargando…</small>';
     const t0 = ++nbT; await todo(); if (t0 !== nbT) return;
     const ce = ll && ll.lat != null ? ll : M.getCenter(), la = ce.lat, lo = ce.lng, {z: zk, id} = zonaDe(la, lo, null), z = Z[zk] || Z.eu;
     const x = maxVis(M.getBounds()), ex = z.ex, de = f => ex.filter(k => (EXC[k] || '').includes(f));
     c.innerHTML = `<p class="almz">${ll && ll.lat != null ? 'Punto tocado' : 'Centro del mapa'}: <b>${esc(z.n)}</b><br><small>Mueve el mapa y vuelve a tocar ❄️ para otra zona, o pon la capa y toca una zona.</small></p>`
       + capaBoton() + `<b>Peligro de aludes</b>` + nivelHTML(la, lo, id)
-      + (x ? `<p><small>Peligro máximo hoy (${fTxt(diaMad(0))}) en lo que ves en pantalla: ${caja(x)}</small></p>` : '') + AVISO
+      + (x ? `<p><small>Peligro máximo vigente ahora en lo que ves en pantalla: ${caja(x)}</small></p>` : VIS.sv ? `<p class="almsinv">${sinVigTxt(VIS.u)} <small>(en lo que ves en pantalla)</small></p>` : '') + AVISO
       + bloqueZona(zk, la, lo, id)
       + lis('🚗 Puertos y carreteras', de('c')) + lis('📋 Partes de nieve', de('p')) + lis('📷 Webcams', de('w'))
       + `<b>🆘 Rescate</b><p>${z.t}</p>${vecina(zk, la, lo)}`
@@ -454,6 +530,7 @@ ol.almfu{padding-left:20px}ol.almfu li.almrecf{background:#fffde7;border-radius:
     const M = mapa(), LF = window.L; if (!M || !LF) return;   // ojo: aquí «L» es la tabla de fuentes
     const C = LF.Control.extend({options: {position: 'topright'}, onAdd() {
       const d = LF.DomUtil.create('div', 'leaflet-control nbW'); nbB = LF.DomUtil.create('button', 'nbB', d); nbB.type = 'button'; nbB.textContent = '❄️';
+      nbS = LF.DomUtil.create('div', 'nbS', d); nbS.hidden = true; nbS.setAttribute('aria-hidden', 'true');   // v3.71: etiqueta «Sin boletín vigente»
       LF.DomEvent.disableClickPropagation(d); LF.DomEvent.disableScrollPropagation(d); nbB.onclick = () => nbAbre(); return d; }});
     new C().addTo(M); nbC = nbB.parentNode; nbC.style.display = 'none';
     let tm = 0; M.on('moveend', () => { clearTimeout(tm); tm = setTimeout(nbColor, 400); });
@@ -475,13 +552,17 @@ ol.almfu{padding-left:20px}ol.almfu li.almrecf{background:#fffde7;border-radius:
   // Con nivel 1 (débil) no se marca ninguna orientación (asp vacío).
   const PCACHE = new Map();
   function peligro(la, lo) {
-    if (!PAQ || !ZON) return undefined; const k = la.toFixed(3) + ',' + lo.toFixed(3) + '|' + PAQ.generado; if (PCACHE.has(k)) return PCACHE.get(k);
+    if (!PAQ || !ZON) return undefined; if (ahora() >= CORTE) revisaHora();   // v3.71: la caché vale solo hasta el próximo vencimiento
+    const k = la.toFixed(3) + ',' + lo.toFixed(3) + '|' + PAQ.generado + '|' + EPOCA; if (PCACHE.has(k)) return PCACHE.get(k);
     if (PCACHE.size > 20000) PCACHE.clear();
-    const id = region(la, lo), v = id && valor(id, 'rec', diaMad(0)); let r = null;
+    const id = region(la, lo), v = id && valor(id, 'rec', 0); let r = null;
     if (v) { const a = aspectos(v.e); r = {asp: new Set(v.n >= 2 ? [...a.s].map(x => A2E[x]) : []), min: a.min, n: v.n, src: v.src}; }
     PCACHE.set(k, r); return r; }
-  const hayBoletin = () => PAQ ? !!PAQ.temporada : undefined;
-  window.cmAludes = {ficha, abre, nieve: nbAbre, peligro, hayBoletin, capa: ponCapa, carga: () => todo(), gen: () => PAQ ? PAQ.generado : ''};
+  const hayBoletin = () => hayVigente();   // v3.71: ¿hay algún boletín VIGENTE ahora? (antes: «es temporada»)
+  // estado(la, lo): para las pruebas y la consola — qué sale ahora en ese punto (vigente, o último caducado)
+  const estado = (la, lo) => { const id = region(la, lo), v = id && valor(id, 'rec', 0), u = id && !v ? ultimo(id, 'rec') : null;
+    return {id, vigente: v ? {n: v.n, src: v.src, d: v.e.d, hasta: v.e.hasta || null} : null, ultimo: u ? {n: u.n, src: u.src, d: u.e.d, hasta: u.e.hasta || null} : null, epoca: EPOCA, corte: CORTE}; };
+  window.cmAludes = {ficha, abre, nieve: nbAbre, peligro, hayBoletin, evalua, estado, capa: ponCapa, carga: () => todo(), gen: () => PAQ ? PAQ.generado + '|' + EPOCA : ''};
   function inicia() {
     const st = document.createElement('style'); st.textContent = css; document.head.append(st);
     const b = document.createElement('button'); b.id = 'almBtn'; b.type = 'button'; b.textContent = '❄️ Aludes y meteo de montaña'; b.title = 'Boletines de peligro de aludes y meteo de montaña por zonas'; b.onclick = abre;
@@ -491,9 +572,14 @@ ol.almfu{padding-left:20px}ol.almfu li.almrecf{background:#fffde7;border-radius:
     try { filaPanel(); } catch (e) {}
     try { nbInicia(); } catch (e) {}
     addEventListener('hashchange', () => { if (location.hash === '#aludes-meteo') abre(); });
-    addEventListener('cm-aludes', () => { PCACHE.clear(); if (capa) pinta(); if (ley) leyTexto(); nbColor(); });
+    addEventListener('cm-aludes', () => { PCACHE.clear(); if (capa) pinta(); else if (ley) leyTexto(); nbColor();
+      // v3.71: lo que esté abierto se repinta con la vigencia de AHORA (fichas, panel ❄️, sección general, globo de la capa)
+      for (const [uid, a] of FICHAS) { if (document.getElementById(uid)) rellena(uid, a[0], a[1], a[2], a[3]); else FICHAS.delete(uid); }
+      if (nbP && !nbP.hidden) nbAbre(nbLL); if (dlg && !dlg.hidden) lista();
+      const M = mapa(); if (POPA && POPA.pp && M && M.hasLayer(POPA.pp)) popZona(POPA.id, POPA.ll); });
+    programa();
     addEventListener('online', () => paquete(true));
-    document.addEventListener('visibilitychange', () => { if (!document.hidden && PAQ && Date.now() - paqT > 30 * 60e3) paquete(true); });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) return; revisaHora(); programa(); if (PAQ && Date.now() - paqT > 30 * 60e3) paquete(true); });
     // El paquete se pide al arrancar (es pequeño, ~45 KB) para que el filtro de orientaciones y el botón ❄️ lo tengan; sin conexión, la copia del service worker.
     setTimeout(() => todo(), 1200);
   }
