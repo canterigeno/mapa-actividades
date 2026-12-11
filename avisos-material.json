@@ -19,6 +19,107 @@
   "barranco": "Barranquismo y espeleo",
   "otro": "Otro material"
  },
+ "_nota_imagenes": "Imagen de cada aviso: si el aviso tiene «foto» (foto libre del MISMO modelo: Wikimedia Commons u otra con licencia CC/dominio público, o la de Safety Gate solo si su aviso legal lo permite) se usa esa, con credito, licencia, url_origen y exacta:true. Si no, la genérica de su tipo de «imagenes_tipo» con el texto «Imagen orientativa…». NUNCA fotos de webs de fabricantes ni tiendas. (2026-12-11, chat CanterMaps fotos avisos)",
+ "imagenes_tipo": {
+  "mosqueton": {
+   "src": "img/material/mosqueton.svg",
+   "alt": "Dibujo genérico: mosquetones",
+   "credito": "Dibujo propio de CanterMaps",
+   "licencia": "Propia de CanterMaps (sin derechos de terceros)",
+   "exacta": false
+  },
+  "arnes": {
+   "src": "img/material/arnes.svg",
+   "alt": "Dibujo genérico: arneses",
+   "credito": "Dibujo propio de CanterMaps",
+   "licencia": "Propia de CanterMaps (sin derechos de terceros)",
+   "exacta": false
+  },
+  "cuerda": {
+   "src": "img/material/cuerda.svg",
+   "alt": "Dibujo genérico: cuerdas",
+   "credito": "Dibujo propio de CanterMaps",
+   "licencia": "Propia de CanterMaps (sin derechos de terceros)",
+   "exacta": false
+  },
+  "cinta": {
+   "src": "img/material/cinta.svg",
+   "alt": "Dibujo genérico: cintas y exprés",
+   "credito": "Dibujo propio de CanterMaps",
+   "licencia": "Propia de CanterMaps (sin derechos de terceros)",
+   "exacta": false
+  },
+  "descensor": {
+   "src": "img/material/descensor.svg",
+   "alt": "Dibujo genérico: descensores y aseguradores",
+   "credito": "Dibujo propio de CanterMaps",
+   "licencia": "Propia de CanterMaps (sin derechos de terceros)",
+   "exacta": false
+  },
+  "crampon": {
+   "src": "img/material/crampon.svg",
+   "alt": "Dibujo genérico: crampones",
+   "credito": "Dibujo propio de CanterMaps",
+   "licencia": "Propia de CanterMaps (sin derechos de terceros)",
+   "exacta": false
+  },
+  "piolet": {
+   "src": "img/material/piolet.svg",
+   "alt": "Dibujo genérico: piolets",
+   "credito": "Dibujo propio de CanterMaps",
+   "licencia": "Propia de CanterMaps (sin derechos de terceros)",
+   "exacta": false
+  },
+  "casco": {
+   "src": "img/material/casco.svg",
+   "alt": "Dibujo genérico: cascos",
+   "credito": "Dibujo propio de CanterMaps",
+   "licencia": "Propia de CanterMaps (sin derechos de terceros)",
+   "exacta": false
+  },
+  "anclaje": {
+   "src": "img/material/anclaje.svg",
+   "alt": "Dibujo genérico: anclajes y chapas",
+   "credito": "Dibujo propio de CanterMaps",
+   "licencia": "Propia de CanterMaps (sin derechos de terceros)",
+   "exacta": false
+  },
+  "proteccion": {
+   "src": "img/material/proteccion.svg",
+   "alt": "Dibujo genérico: friends y fisureros",
+   "credito": "Dibujo propio de CanterMaps",
+   "licencia": "Propia de CanterMaps (sin derechos de terceros)",
+   "exacta": false
+  },
+  "ferrata": {
+   "src": "img/material/ferrata.svg",
+   "alt": "Dibujo genérico: vía ferrata",
+   "credito": "Dibujo propio de CanterMaps",
+   "licencia": "Propia de CanterMaps (sin derechos de terceros)",
+   "exacta": false
+  },
+  "arva": {
+   "src": "img/material/arva.svg",
+   "alt": "Dibujo genérico: arva/dva y avalancha",
+   "credito": "Dibujo propio de CanterMaps",
+   "licencia": "Propia de CanterMaps (sin derechos de terceros)",
+   "exacta": false
+  },
+  "barranco": {
+   "src": "img/material/barranco.svg",
+   "alt": "Dibujo genérico: barranquismo y espeleo",
+   "credito": "Dibujo propio de CanterMaps",
+   "licencia": "Propia de CanterMaps (sin derechos de terceros)",
+   "exacta": false
+  },
+  "otro": {
+   "src": "img/material/otro.svg",
+   "alt": "Dibujo genérico: otro material",
+   "credito": "Dibujo propio de CanterMaps",
+   "licencia": "Propia de CanterMaps (sin derechos de terceros)",
+   "exacta": false
+  }
+ },
  "fuentes": [
   {
    "marca": "Petzl",
@@ -178,7 +279,8 @@
    "url_comprobar": "",
    "fuente": "cpsc",
    "estado": "activo",
-   "id": "camp-x-dream-3570-x-dream-total-dry-2026"
+   "id": "camp-x-dream-3570-x-dream-total-dry-2026",
+   "foto": null
   },
   {
    "marca": "Grivel",
@@ -192,7 +294,8 @@
    "url_comprobar": "",
    "fuente": "fabricante",
    "estado": "activo",
-   "id": "grivel-barra-bi-fold-bar-16-19-22-rbb-2026"
+   "id": "grivel-barra-bi-fold-bar-16-19-22-rbb-2026",
+   "foto": null
   },
   {
    "marca": "Simond (Decathlon)",
@@ -206,7 +309,8 @@
    "url_comprobar": "",
    "fuente": "fabricante",
    "estado": "activo",
-   "id": "simond-decathl-cintas-expres-alpinism-11-cm-4-2026"
+   "id": "simond-decathl-cintas-expres-alpinism-11-cm-4-2026",
+   "foto": null
   },
   {
    "marca": "Petzl",
@@ -220,7 +324,8 @@
    "url_comprobar": "",
    "fuente": "fabricante",
    "estado": "activo",
-   "id": "petzl-simba-climbing-simba-park-y-sw-2026"
+   "id": "petzl-simba-climbing-simba-park-y-sw-2026",
+   "foto": null
   },
   {
    "marca": "Petzl",
@@ -234,7 +339,8 @@
    "url_comprobar": "https://script.google.com/macros/s/AKfycbyrS3vRkaswGGUpvj8ItZNvrC6qv3QjLSkPtCso6_fsnQRhar7LVUby9FcsuTNcphORpg/exec",
    "fuente": "fabricante",
    "estado": "activo",
-   "id": "petzl-nomic-u021aa00-y-ergonomic-u02-2026"
+   "id": "petzl-nomic-u021aa00-y-ergonomic-u02-2026",
+   "foto": null
   },
   {
    "marca": "Petzl",
@@ -248,7 +354,8 @@
    "url_comprobar": "https://script.google.com/macros/s/AKfycbwz2tkJJDdlfOKrT6jc72R9c6AK76se5PcQ2Pk-6KWCu91IRDjjunlSJ1GtvWZjFnef/exec",
    "fuente": "fabricante",
    "estado": "activo",
-   "id": "petzl-astro-bod-fast-astro-sit-fast--2026"
+   "id": "petzl-astro-bod-fast-astro-sit-fast--2026",
+   "foto": null
   },
   {
    "marca": "Simond (Decathlon)",
@@ -262,7 +369,8 @@
    "url_comprobar": "",
    "fuente": "uiaa",
    "estado": "activo",
-   "id": "simond-decathl-sonda-de-avalanchas-probe-ski--2026"
+   "id": "simond-decathl-sonda-de-avalanchas-probe-ski--2026",
+   "foto": null
   },
   {
    "marca": "Grivel",
@@ -276,7 +384,8 @@
    "url_comprobar": "",
    "fuente": "fabricante",
    "estado": "activo",
-   "id": "grivel-rambo-4-cramp-o-matic-evo-rara-2026"
+   "id": "grivel-rambo-4-cramp-o-matic-evo-rara-2026",
+   "foto": null
   },
   {
    "marca": "Ocun",
@@ -290,7 +399,8 @@
    "url_comprobar": "",
    "fuente": "fabricante",
    "estado": "activo",
-   "id": "ocun-condor-hms-triple-03550-y-sets-2026"
+   "id": "ocun-condor-hms-triple-03550-y-sets-2026",
+   "foto": null
   },
   {
    "marca": "Mammut",
@@ -304,7 +414,8 @@
    "url_comprobar": "",
    "fuente": "fabricante",
    "estado": "activo",
-   "id": "mammut-skywalker-pro-skywalker-pro-tu-2025"
+   "id": "mammut-skywalker-pro-skywalker-pro-tu-2025",
+   "foto": null
   },
   {
    "marca": "Beal",
@@ -318,7 +429,8 @@
    "url_comprobar": "",
    "fuente": "fabricante",
    "estado": "activo",
-   "id": "beal-sunrise-9-2-mm-50-m-cuerda-din-2025"
+   "id": "beal-sunrise-9-2-mm-50-m-cuerda-din-2025",
+   "foto": null
   },
   {
    "marca": "Camp",
@@ -332,7 +444,8 @@
    "url_comprobar": "",
    "fuente": "cpsc",
    "estado": "activo",
-   "id": "camp-nimbus-lock-suelto-o-en-packs--2025"
+   "id": "camp-nimbus-lock-suelto-o-en-packs--2025",
+   "foto": null
   },
   {
    "marca": "Mammut",
@@ -346,7 +459,8 @@
    "url_comprobar": "",
    "fuente": "fabricante",
    "estado": "activo",
-   "id": "mammut-skywalker-pro-y-skywalker-pro--2025"
+   "id": "mammut-skywalker-pro-y-skywalker-pro--2025",
+   "foto": null
   },
   {
    "marca": "Black Diamond",
@@ -360,7 +474,8 @@
    "url_comprobar": "",
    "fuente": "fabricante",
    "estado": "activo",
-   "id": "black-diamond-vision-arnes-todas-las-tallas--2025"
+   "id": "black-diamond-vision-arnes-todas-las-tallas--2025",
+   "foto": null
   },
   {
    "marca": "Black Diamond",
@@ -374,7 +489,8 @@
    "url_comprobar": "",
    "fuente": "fabricante",
    "estado": "activo",
-   "id": "black-diamond-recon-lt-arva-y-packs-alpine-a-2025"
+   "id": "black-diamond-recon-lt-arva-y-packs-alpine-a-2025",
+   "foto": null
   },
   {
    "marca": "Arva",
@@ -388,7 +504,8 @@
    "url_comprobar": "",
    "fuente": "fabricante",
    "estado": "activo",
-   "id": "arva-arva-neo-bt-pro-dva-2025"
+   "id": "arva-arva-neo-bt-pro-dva-2025",
+   "foto": null
   },
   {
    "marca": "Pieps",
@@ -402,7 +519,8 @@
    "url_comprobar": "",
    "fuente": "fabricante",
    "estado": "activo",
-   "id": "pieps-pieps-pro-ips-y-set-pro-ips-2024"
+   "id": "pieps-pieps-pro-ips-y-set-pro-ips-2024",
+   "foto": null
   },
   {
    "marca": "Edelrid",
@@ -416,7 +534,8 @@
    "url_comprobar": "",
    "fuente": "fabricante",
    "estado": "activo",
-   "id": "edelrid-cable-comfort-tri-baga-de-via--2024"
+   "id": "edelrid-cable-comfort-tri-baga-de-via--2024",
+   "foto": null
   },
   {
    "marca": "Mammut",
@@ -430,7 +549,8 @@
    "url_comprobar": "",
    "fuente": "fabricante",
    "estado": "activo",
-   "id": "mammut-barryvox-2-y-barryvox-s2-tempo-2024"
+   "id": "mammut-barryvox-2-y-barryvox-s2-tempo-2024",
+   "foto": null
   },
   {
    "marca": "Petzl",
@@ -444,7 +564,8 @@
    "url_comprobar": "",
    "fuente": "cpsc",
    "estado": "activo",
-   "id": "petzl-gym-pandion-y-panji-arneses-2024"
+   "id": "petzl-gym-pandion-y-panji-arneses-2024",
+   "foto": null
   },
   {
    "marca": "Black Diamond",
@@ -458,7 +579,8 @@
    "url_comprobar": "",
    "fuente": "fabricante",
    "estado": "activo",
-   "id": "black-diamond-neve-strap-crampones-verdes-20-2024"
+   "id": "black-diamond-neve-strap-crampones-verdes-20-2024",
+   "foto": null
   },
   {
    "marca": "Simond (Decathlon)",
@@ -472,7 +594,8 @@
    "url_comprobar": "",
    "fuente": "gov-uk",
    "estado": "activo",
-   "id": "simond-decathl-cuerda-edge-rope-9-mm-x-80-m-4-2023"
+   "id": "simond-decathl-cuerda-edge-rope-9-mm-x-80-m-4-2023",
+   "foto": null
   },
   {
    "marca": "Simond (Decathlon)",
@@ -486,7 +609,8 @@
    "url_comprobar": "",
    "fuente": "fabricante",
    "estado": "activo",
-   "id": "simond-decathl-asegurador-tubik-abs-codigo-85-2023"
+   "id": "simond-decathl-asegurador-tubik-abs-codigo-85-2023",
+   "foto": null
   },
   {
    "marca": "Climbing Technology",
@@ -500,7 +624,8 @@
    "url_comprobar": "",
    "fuente": "fabricante",
    "estado": "activo",
-   "id": "climbing-techn-arneses-integrales-gryphon-7h1-2023"
+   "id": "climbing-techn-arneses-integrales-gryphon-7h1-2023",
+   "foto": null
   },
   {
    "marca": "Black Diamond",
@@ -514,7 +639,8 @@
    "url_comprobar": "",
    "fuente": "cpsc",
    "estado": "activo",
-   "id": "black-diamond-recon-lt-arva-fallo-de-firmwar-2023"
+   "id": "black-diamond-recon-lt-arva-fallo-de-firmwar-2023",
+   "foto": null
   },
   {
    "marca": "Wild Country",
@@ -528,7 +654,8 @@
    "url_comprobar": "",
    "fuente": "fabricante",
    "estado": "activo",
-   "id": "wild-country-superlight-rocks-n-1-a-6-y-set-2023"
+   "id": "wild-country-superlight-rocks-n-1-a-6-y-set-2023",
+   "foto": null
   },
   {
    "marca": "DMM",
@@ -542,7 +669,8 @@
    "url_comprobar": "",
    "fuente": "fabricante",
    "estado": "activo",
-   "id": "dmm-unidades-giratorias-compactas--2022"
+   "id": "dmm-unidades-giratorias-compactas--2022",
+   "foto": null
   },
   {
    "marca": "Black Diamond",
@@ -556,7 +684,8 @@
    "url_comprobar": "",
    "fuente": "cpsc",
    "estado": "activo",
-   "id": "black-diamond-recon-bt-y-guide-bt-arva-2022"
+   "id": "black-diamond-recon-bt-y-guide-bt-arva-2022",
+   "foto": null
   },
   {
    "marca": "Pieps",
@@ -570,7 +699,8 @@
    "url_comprobar": "",
    "fuente": "cpsc",
    "estado": "activo",
-   "id": "pieps-pieps-pro-bt-powder-bt-micro-b-2022"
+   "id": "pieps-pieps-pro-bt-powder-bt-micro-b-2022",
+   "foto": null
   },
   {
    "marca": "Petzl",
@@ -584,7 +714,8 @@
    "url_comprobar": "",
    "fuente": "cpsc",
    "estado": "activo",
-   "id": "petzl-scorpio-eashook-bagas-de-via-f-2022"
+   "id": "petzl-scorpio-eashook-bagas-de-via-f-2022",
+   "foto": null
   },
   {
    "marca": "Petzl",
@@ -598,7 +729,8 @@
    "url_comprobar": "",
    "fuente": "fabricante",
    "estado": "activo",
-   "id": "petzl-pirana-d005aa00-y-d005aa01-2022"
+   "id": "petzl-pirana-d005aa00-y-d005aa01-2022",
+   "foto": null
   },
   {
    "marca": "Climbing Technology",
@@ -612,7 +744,8 @@
    "url_comprobar": "",
    "fuente": "fabricante",
    "estado": "activo",
-   "id": "climbing-techn-easy-speed-2f714-2021"
+   "id": "climbing-techn-easy-speed-2f714-2021",
+   "foto": null
   },
   {
    "marca": "Pieps",
@@ -626,7 +759,8 @@
    "url_comprobar": "",
    "fuente": "fabricante",
    "estado": "activo",
-   "id": "pieps-pieps-dsp-sport-dsp-pro-y-dsp--2021"
+   "id": "pieps-pieps-dsp-sport-dsp-pro-y-dsp--2021",
+   "foto": null
   },
   {
    "marca": "Edelrid",
@@ -640,7 +774,8 @@
    "url_comprobar": "",
    "fuente": "fabricante",
    "estado": "activo",
-   "id": "edelrid-maillon-rapide-8-mm-acero-zinc-2021"
+   "id": "edelrid-maillon-rapide-8-mm-acero-zinc-2021",
+   "foto": null
   },
   {
    "marca": "Salewa (Stubai)",
@@ -654,7 +789,8 @@
    "url_comprobar": "",
    "fuente": "fabricante",
    "estado": "activo",
-   "id": "salewa-stubai-pitones-de-anilla-art-418-ring-2021"
+   "id": "salewa-stubai-pitones-de-anilla-art-418-ring-2021",
+   "foto": null
   },
   {
    "marca": "Simond (Decathlon)",
@@ -668,7 +804,8 @@
    "url_comprobar": "",
    "fuente": "fabricante",
    "estado": "activo",
-   "id": "simond-decathl-disipador-de-via-ferrata-vital-2020"
+   "id": "simond-decathl-disipador-de-via-ferrata-vital-2020",
+   "foto": null
   },
   {
    "marca": "Petzl",
@@ -682,7 +819,8 @@
    "url_comprobar": "",
    "fuente": "cpsc",
    "estado": "activo",
-   "id": "petzl-cuerdas-semiestaticas-axis-par-2020"
+   "id": "petzl-cuerdas-semiestaticas-axis-par-2020",
+   "foto": null
   },
   {
    "marca": "Edelrid",
@@ -696,7 +834,8 @@
    "url_comprobar": "",
    "fuente": "fabricante",
    "estado": "activo",
-   "id": "edelrid-fijaciones-blandas-soft-bindin-2020"
+   "id": "edelrid-fijaciones-blandas-soft-bindin-2020",
+   "foto": null
   },
   {
    "marca": "Simond (Decathlon)",
@@ -710,7 +849,8 @@
    "url_comprobar": "",
    "fuente": "health-canada",
    "estado": "activo",
-   "id": "simond-decathl-asegurador-toucan-light-art-25-2019"
+   "id": "simond-decathl-asegurador-toucan-light-art-25-2019",
+   "foto": null
   },
   {
    "marca": "Simond (Decathlon)",
@@ -724,7 +864,8 @@
    "url_comprobar": "",
    "fuente": "health-canada",
    "estado": "activo",
-   "id": "simond-decathl-mosqueton-de-rosca-rocky-art-1-2019"
+   "id": "simond-decathl-mosqueton-de-rosca-rocky-art-1-2019",
+   "foto": null
   },
   {
    "marca": "Edelrid",
@@ -738,7 +879,8 @@
    "url_comprobar": "",
    "fuente": "fabricante",
    "estado": "activo",
-   "id": "edelrid-turn-polea-2019"
+   "id": "edelrid-turn-polea-2019",
+   "foto": null
   },
   {
    "marca": "Ocun",
@@ -752,7 +894,8 @@
    "url_comprobar": "",
    "fuente": "fabricante",
    "estado": "activo",
-   "id": "ocun-set-de-via-ferrata-torq-2-0398-2019"
+   "id": "ocun-set-de-via-ferrata-torq-2-0398-2019",
+   "foto": null
   },
   {
    "marca": "Edelrid",
@@ -766,7 +909,8 @@
    "url_comprobar": "",
    "fuente": "fabricante",
    "estado": "activo",
-   "id": "edelrid-hms-bulletproof-triple-y-tripl-2018"
+   "id": "edelrid-hms-bulletproof-triple-y-tripl-2018",
+   "foto": null
   },
   {
    "marca": "Ortovox",
@@ -780,7 +924,8 @@
    "url_comprobar": "",
    "fuente": "cpsc",
    "estado": "activo",
-   "id": "ortovox-3-arva-modelos-1137000006-1137-2018"
+   "id": "ortovox-3-arva-modelos-1137000006-1137-2018",
+   "foto": null
   },
   {
    "marca": "Fixe",
@@ -794,7 +939,8 @@
    "url_comprobar": "",
    "fuente": "fabricante",
    "estado": "activo",
-   "id": "fixe-chapas-fixe-1-plx-y-reuniones--2017"
+   "id": "fixe-chapas-fixe-1-plx-y-reuniones--2017",
+   "foto": null
   },
   {
    "marca": "Edelrid",
@@ -808,7 +954,8 @@
    "url_comprobar": "",
    "fuente": "fabricante",
    "estado": "activo",
-   "id": "edelrid-mega-jul-sf"
+   "id": "edelrid-mega-jul-sf",
+   "foto": null
   },
   {
    "marca": "Edelrid",
@@ -822,7 +969,8 @@
    "url_comprobar": "",
    "fuente": "fabricante",
    "estado": "activo",
-   "id": "edelrid-crampones-con-fijacion-automat-sf"
+   "id": "edelrid-crampones-con-fijacion-automat-sf",
+   "foto": null
   },
   {
    "marca": "Edelrid",
@@ -836,7 +984,8 @@
    "url_comprobar": "",
    "fuente": "fabricante",
    "estado": "activo",
-   "id": "edelrid-screw-gate-d-bulon-anilla-d-ro-sf"
+   "id": "edelrid-screw-gate-d-bulon-anilla-d-ro-sf",
+   "foto": null
   },
   {
    "marca": "Edelrid",
@@ -850,7 +999,8 @@
    "url_comprobar": "",
    "fuente": "fabricante",
    "estado": "activo",
-   "id": "edelrid-ohm-ii-ohmega-y-fuse-sf"
+   "id": "edelrid-ohm-ii-ohmega-y-fuse-sf",
+   "foto": null
   },
   {
    "marca": "Austrialpin",
@@ -864,7 +1014,8 @@
    "url_comprobar": "",
    "fuente": "fabricante",
    "estado": "activo",
-   "id": "austrialpin-mosqueton-de-cierre-simple-uni-sf"
+   "id": "austrialpin-mosqueton-de-cierre-simple-uni-sf",
+   "foto": null
   }
  ]
 }

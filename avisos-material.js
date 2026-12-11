@@ -2,6 +2,8 @@
 // Lee avisos-material.json (solo fuentes oficiales: fabricante, Safety Gate, CPSC, organismos oficiales, UIAA).
 // Buscador «Comprueba tu material» + navegación por tipo y marca; los de los últimos 6 meses, destacados.
 // Se abre con el botón del panel, con la línea de la bienvenida o con #avisos-material en la dirección.
+// v3.57 (2026-12-11 01:30, chat CanterMaps fotos avisos): miniatura en cada aviso (foto libre del modelo si la hay;
+// si no, dibujo genérico del tipo con «Imagen orientativa…»), carga diferida y ampliación al tocarla.
 (() => {
   'use strict';
   const URL_JSON = 'avisos-material.json';
@@ -32,17 +34,54 @@
 #amD .ama p{margin:4px 0}#amD .amacc{font-weight:bold}#amD .amlk a{display:inline-block;margin:2px 10px 2px 0}
 #amD .ampie{margin-top:14px;padding:8px 10px;background:#ffebee;border:1px solid #c62828;border-radius:8px;font-weight:bold}
 #amD .amsub{color:#555;font-size:.85em}
+#amD .amfig{float:right;margin:0 0 6px 10px;width:96px;text-align:center}
+#amD .amfig button{display:block;padding:0;border:1px solid #ccc;border-radius:8px;background:#f3f5f7;cursor:zoom-in;width:96px;height:96px;overflow:hidden}
+#amD .amfig img{display:block;width:100%;height:100%;object-fit:contain}
+#amD .amfig figcaption{font-size:.68em;line-height:1.25;color:#555;margin-top:3px}
+#amD .ama::after{content:'';display:block;clear:both}
+#amZ{position:fixed;inset:0;z-index:4100;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;padding:12px;box-sizing:border-box}
+#amZ[hidden]{display:none}#amZ figure{margin:0;background:#fff;color:#222;border-radius:10px;padding:10px;max-width:min(520px,100%);max-height:100%;overflow:auto;box-sizing:border-box}
+#amZ img{display:block;width:100%;max-height:70vh;object-fit:contain;background:#f3f5f7;border-radius:6px}
+#amZ figcaption{font-size:.85em;margin-top:6px}#amZ .amzx{float:right;font-size:1.1em;padding:2px 10px;margin:-4px -4px 4px 4px}
 #amBtn{display:block;width:100%;margin:6px 0;padding:7px 10px;text-align:left;background:#fff3e0;border:1px solid #e65100;color:#8a2c00;border-radius:8px;font-weight:bold;cursor:pointer}
 #amBtn .amn,#amBien .amn{background:#c62828;color:#fff;border-radius:10px;padding:0 7px;font-size:.8em;margin-left:6px}
 #amBien{margin:6px 0}#amBien button{background:none;border:0;color:#8a2c00;text-decoration:underline;cursor:pointer;font:inherit;padding:0}
 @media(prefers-color-scheme:dark){#amD .amc{background:#1e1e1e;color:#eee}#amD .ama{background:#2a2a2a;border-color:#555}#amD .ambus{background:#3a3000;border-color:#a08000}
-#amD .amchips button{background:#333;color:#eee}#amD .ampie{background:#4a1515}#amD .amsub{color:#bbb}#amD .amok{color:#81c784}#amD .amhay{color:#ef9a9a}}`;
+#amD .amchips button{background:#333;color:#eee}#amD .amfig figcaption{color:#bbb}#amZ figure{background:#1e1e1e;color:#eee}#amD .ampie{background:#4a1515}#amD .amsub{color:#bbb}#amD .amok{color:#81c784}#amD .amhay{color:#ef9a9a}}`;
 
   function carga() {
     if (!cargando) cargando = fetch(URL_JSON, {cache: 'no-cache'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(j => { D = j; D.avisos = (D.avisos || []).filter(a => a && a.marca && a.modelo && httpsOk(a.url)); D.avisos.forEach(a => { a._t = norm([a.marca, a.modelo, (D.tipos || {})[a.tipo], a.afectados].join(' ')); }); return D; })
       .catch(e => { cargando = null; throw e; });
     return cargando;
+  }
+
+  // Imagen del aviso: foto libre del modelo (a.foto con exacta:true) o dibujo genérico del tipo (imagenes_tipo).
+  function imagen(a) {
+    const f = a.foto && a.foto.src ? a.foto : ((D.imagenes_tipo || {})[a.tipo] || (D.imagenes_tipo || {}).otro);
+    if (!f || !f.src || /^(javascript|data):/i.test(f.src)) return null;
+    return f;
+  }
+  function pie(a, f, largo) {
+    const c = el('figcaption');
+    if (!f.exacta) c.append('Imagen orientativa, no es el modelo afectado; ver la foto real en el ', el('a', {href: a.url, target: '_blank', rel: 'noopener', text: 'comunicado oficial'}), '.');
+    else c.append('Foto del modelo afectado.');
+    if (largo || f.exacta) c.append(el('br'), (f.credito || '') + (f.licencia ? ' · ' + f.licencia : ''));
+    if (largo && httpsOk(f.url_origen)) c.append(' · ', el('a', {href: f.url_origen, target: '_blank', rel: 'noopener', text: 'origen'}));
+    return c;
+  }
+  function amplia(a, f) {
+    let z = document.getElementById('amZ');
+    if (!z) {
+      z = el('div', {id: 'amZ', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Imagen ampliada', hidden: ''});
+      z.addEventListener('click', e => { if (e.target === z || e.target.classList.contains('amzx')) z.hidden = true; });
+      addEventListener('keydown', e => { if (e.key === 'Escape' && !z.hidden) { e.stopImmediatePropagation(); z.hidden = true; } }, true);
+      document.body.append(z);
+    }
+    z.textContent = '';
+    z.append(el('figure', null, el('button', {type: 'button', class: 'amzx', 'aria-label': 'Cerrar', text: '✕'}),
+      el('b', {text: a.marca + ' · ' + a.modelo}), el('img', {src: f.src, alt: f.alt || ''}), pie(a, f, true)));
+    z.hidden = false; z.querySelector('.amzx').focus();
   }
 
   function tarjeta(a) {
@@ -52,7 +91,13 @@
     if (a.estado === 'cerrado') cab.append(el('span', {class: 'amcer', text: 'cerrado o antiguo'}));
     const lk = el('p', {class: 'amlk'}, el('a', {href: a.url, target: '_blank', rel: 'noopener', text: '📄 Comunicado oficial (' + (FUENTE[a.fuente] || a.fuente) + ')'}));
     if (httpsOk(a.url_comprobar)) lk.append(el('a', {href: a.url_comprobar, target: '_blank', rel: 'noopener', text: '🔢 Comprobar nº de serie'}));
-    return el('div', {class: 'ama' + (a.estado === 'cerrado' ? ' cerr' : '')}, cab,
+    const f = imagen(a); let fig = null;
+    if (f) {
+      const b = el('button', {type: 'button', 'aria-label': 'Ampliar imagen', title: 'Ampliar'}, el('img', {src: f.src, alt: f.alt || '', loading: 'lazy', decoding: 'async', width: '96', height: '96'}));
+      b.onclick = () => amplia(a, f);
+      fig = el('figure', {class: 'amfig'}, b, pie(a, f, false));
+    }
+    return el('div', {class: 'ama' + (a.estado === 'cerrado' ? ' cerr' : '')}, fig, cab,
       el('p', {class: 'amsub', text: T + ' · aviso del ' + fechaTxt(a.fecha)}),
       el('p', {class: 'amacc', text: ACC[a.accion] || a.accion}),
       a.afectados ? el('p', null, el('b', {text: 'Afectados: '}), a.afectados) : el('p', {class: 'amsub', text: 'Lotes o números de serie: mira el comunicado oficial.'}),
