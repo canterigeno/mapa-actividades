@@ -1,3 +1,4 @@
+// CanterMaps v3.68 (2026-12-11 15:20, chat aludes capa + fuentes + filtros nieve; encargo y decisión de Rafael 14:38–14:47): ALUDES más fáciles — capa de peligro por microrregión (colores EAWS) que se pone y quita, explicación sencilla, TODAS las fuentes del punto con la ⭐ recomendada y selector de fuente (aludes-meteo.js), todo desde UN paquete aludes-hoy.json que genera un workflow sin IA cada 1–2 h (herramientas/aludes_paquete.py, aludes-fuentes.json, estado.json para Home Assistant, workflow «Mantener vivo»; LEEME-ALUDES.md). FILTROS DE NIEVE: explicación de la orientación, «⚠️ Evitar las orientaciones peligrosas del boletín de hoy», raquetas y esquí con los mismos filtros básicos (+ «Solo de un día» en raquetas) y filtros con datos en < 20 % de rutas ocultos (nvCob).
 // CanterMaps v3.67 (2026-12-11 14:25, piloto 1 Claude Code E-119; orden de Rafael 13:10): GUÍAS EN PAPEL DE CUEVAS Y SIMAS — +26 guías (25 verificadas en Librería Desnivel o web de la editorial, Puch 1998 sin ISBN; 166 en total) en guias-papel.json con actividad «cuevas»; cruzadas con las fichas por nombre propio o municipio que cita la ficha (Nerja, Sorbas, Valnera, Urbasa, Hundidero-Gato, Matienzo, Boquerón…); las de zona general van a propuestas/guias-papel-propuestas.json. Solo datos del libro y enlace; SHELL +1, DATOS sin cambio.
 // CanterMaps v3.66 (2026-12-11 14:30, chat mapa sin cobertura; encargo de Rafael 12:16): ☰ «🗺️ Guardar mapa de esta zona» (fondo-offline.js): descarga el mapa normal (IGN España / Plan IGN Francia, NO OpenStreetMap: su política prohíbe la descarga masiva) en 10/25/50 km alrededor de tu ubicación, caché 'fondo-offline-v1'; sin conexión se pinta encima y en satélite se ofrece cambiar.
 // CanterMaps v3.65 (2026-12-11 13:55, chat paso a estable v3.64→v3.65; batería de pruebas): vuelve el crédito «PNOA cedido por © Instituto Geográfico Nacional» en la vista satélite (desde la v3.59 la línea había quedado dentro de un comentario y no salía; el PNOA es CC BY 4.0 y exige citarlo).
@@ -1457,7 +1458,7 @@ function aplicarY(CC, PR, q, R, cerca, nRL) {
     if (y.y === 'b') NF_YB.push(j);   // v2.42
     (y.y === 'm' || y.y === 'n' ? onM : y.y === 'b' ? onB : y.y === 'z' ? onZ : onR).push(YMK[j]);
   });
-  const sig = [[...YS], [...YG], sinDup, VIS ? VIS.length : 0, nRL || 0, [...vals('t')].join(''), [...vals('re')].join(''), geoSig(), q, CEN ? [CEN.lat, CEN.lng, R] : '', Y.length, OCB, [...LVs], bf, inc, sinComb, zSin, zFsig(ZF), nvSig(NVF), $('rdesde').value, $('rhasta').value, $('rSin').checked].join('|');   // v2.26 / v2.32 rango
+  const sig = [[...YS], [...YG], sinDup, VIS ? VIS.length : 0, nRL || 0, [...vals('t')].join(''), [...vals('re')].join(''), geoSig(), q, CEN ? [CEN.lat, CEN.lng, R] : '', Y.length, OCB, [...LVs], bf, inc, sinComb, zSin, zFsig(ZF), nvSig(NVF), (NVF && window.cmAludes && cmAludes.gen ? cmAludes.gen() : ''), $('rdesde').value, $('rhasta').value, $('rSin').checked].join('|');   // v2.26 / v2.32 rango
   Y_N = onM.length + onR.length + onB.length + onZ.length;   // v2.47: para «Ver mapa (N puntos)»
   if (sig !== YSIG) { YSIG = sig; clM.clearLayers(); clM.addLayers(onM); clR.clearLayers(); clR.addLayers(onR); clB.clearLayers(); clB.addLayers(onB); clZ.clearLayers(); clZ.addLayers(onZ); }
   const t = (YS.has('m') ? (Y.some(y => y.y === 'm') ? ` · ⛰ ${onM.length.toLocaleString('es-ES')} de montaña` : ' · cargando montaña…') : '') +
@@ -2336,7 +2337,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.67';
+const APP_V = 'v3.68';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
@@ -2916,7 +2917,7 @@ function selMigra(c) {   // selección guardada por la v1.88 (casillas internas)
 var SEL_LISTO = false, SEL_FUERA = false;
 const SEL_K = 'e114-seleccion-v1';
 function selClave(e) { return e.id ? '#' + e.id : (e.className.split(' ')[0] || '?') + ':' + e.value; }
-function selCampos() { return [...document.querySelectorAll('#side input[type=checkbox], #side select, #side input.rnum')].filter(e => !['cc', 'pr', 'mu', 'rad', 'radSin', 'radR'].includes(e.id) && !e.closest('#yInt') && !e.closest('#ccPick')); }
+function selCampos() { return [...document.querySelectorAll('#side input[type=checkbox], #side select, #side input.rnum')].filter(e => !['cc', 'pr', 'mu', 'rad', 'radSin', 'radR'].includes(e.id) && !e.closest('#yInt') && !e.closest('#ccPick') && !e.classList.contains('almNoSel')); }   // v3.68: la capa de aludes guarda su estado aparte (aludes-meteo.js)
 function selLee() { try { return JSON.parse(localStorage.getItem(SEL_K) || 'null'); } catch (e) { return null; } }
 function selGeoNombres() {   // v2.63: {ps: [ISO], rs: [[ISO, región]], ms: [[ISO, región, municipio]]} o null
   const L0 = GEO.L; if (!L0) { const v = selLee(); return (v && v.g) || null; }
@@ -3859,7 +3860,7 @@ function faGrupo(e) {
 // números, «Ocultar…», «Solo…»). Casillas: marcada de fábrica y quitada = restringe, salvo las que AMPLÍAN al quitarlas; desmarcada de
 // fábrica y puesta = amplía (enseña más), salvo las que RESTRINGEN al marcarlas.
 const FA_AMPLIA_QUITAR = new Set(['soloDep', 'ydup', 'verP']);
-const FA_RESTRINGE_MARCAR = new Set(['rSin', 'sinComb', 'conComb', 'soloTopo', 'cprS', 'cdeS', 'cpzS', 'ccuS', 'cagS', 'cpeS', 'ctoS', 'ctvS']);
+const FA_RESTRINGE_MARCAR = new Set(['nve_ev', 'nvr_ev', 'nva_ev', 'nvc_ev', 'nvh_ev', 'rSin', 'sinComb', 'conComb', 'soloTopo', 'cprS', 'cdeS', 'cpzS', 'ccuS', 'cagS', 'cpeS', 'ctoS', 'ctvS']);
 function faRestringe(e, v0, v) {
   if (e.matches(FIL_CAPAS)) return false;   // actividades y capas (Barrancos, Cuevas, Ferratas, Escalada, Agua…): encender/apagar no es filtrar
   if (v0 && !v) return !FA_AMPLIA_QUITAR.has(e.id);
@@ -4081,11 +4082,12 @@ function nvNivE(o) { if (o.topo != null) return o.topo < 2.2 ? 0 : o.topo < 3.3 
 function nvNivR(o) { if (o.r != null) return o.r <= 2 ? 0 : o.r === 3 ? 1 : 2; return o.tx == null ? null : Math.min(o.tx, 2); }
 function nvFil() {
   if (!$('nve_inc')) return null; const v = id => $(id) ? $(id).value : '', n = id => { const a = num(v(id)); return a > 0 ? a : null; }, sv = id => v(id) === '' ? null : +v(id), F = {};
-  const base = k => ({dn1: n('nv' + k + '_d1'), dn2: n('nv' + k + '_d2'), am: n('nv' + k + '_am'), or: vals('nv' + k + 'or'), ex: sv('nv' + k + '_ex'), co: sv('nv' + k + '_co'), d1: !!($('nv' + k + '_1d') && $('nv' + k + '_1d').checked), rg: v('nv' + k + '_rg'), inc: $('nv' + k + '_inc').checked});
+  const COB = nvCob();   // v3.68: filtros con datos en menos del 20 % de las rutas → ocultos y sin efecto
+  const base = k => ({dn1: n('nv' + k + '_d1'), dn2: n('nv' + k + '_d2'), am: n('nv' + k + '_am'), or: vals('nv' + k + 'or'), ex: sv('nv' + k + '_ex'), co: sv('nv' + k + '_co'), d1: !!($('nv' + k + '_1d') && $('nv' + k + '_1d').checked) && !(COB[k] && COB[k].d1 === false), rg: v('nv' + k + '_rg'), ev: nvEvOk() && !!($('nv' + k + '_ev') && $('nv' + k + '_ev').checked), inc: $('nv' + k + '_inc').checked});
   const act = o => Object.entries(o).some(([k, x]) => k !== 'inc' && (x instanceof Set ? x.size : x != null && x !== false && x !== ''));
   for (const k of ['e', 'r', 'a', 'c', 'h']) { const o = base(k);
     if (k === 'e') Object.assign(o, {niv: vals('nvEniv'), t1: num(v('nve_t1')), t2: num(v('nve_t2'))});
-    if (k === 'r') Object.assign(o, {niv: vals('nvRniv'), fam: $('nvr_fam').checked, km: n('nvr_km'), du: n('nvr_du'), ci: $('nvr_ci').checked});
+    if (k === 'r') Object.assign(o, {niv: vals('nvRniv'), fam: $('nvr_fam').checked, km: COB.r && COB.r.km === false ? null : n('nvr_km'), du: COB.r && COB.r.du === false ? null : n('nvr_du'), ci: !(COB.r && COB.r.ci === false) && $('nvr_ci').checked});
     if (k === 'a' || k === 'c' || k === 'h') Object.assign(o, {g1: sv('nv' + k + '_g1'), g2: sv('nv' + k + '_g2')});
     if (k === 'h') Object.assign(o, {w1: sv('nvh_w1'), w2: sv('nvh_w2'), mm: sv('nvh_m'), tp: vals('nvHtp')});
     if (act(o)) F[k] = o; }
@@ -4101,6 +4103,7 @@ function nvPasaK(y, f, k) {
   if (f.co != null && !ok(o.co != null, o.co <= f.co)) return false;
   if (f.d1 && !ok(o.d1 != null, o.d1)) return false;
   if (f.rg && (f.rg === 'sin' ? o.reg : !o.reg)) return false;
+  if (f.ev && !nvEvPasa(y, o, f)) return false;   // v3.68: orientaciones peligrosas del boletín de hoy
   if (f.g1 != null || f.g2 != null) { if (!ok(o.glob != null, (f.g1 == null || o.glob >= f.g1) && (f.g2 == null || o.glob <= f.g2))) return false; }
   if (k === 'e') { const nv = nvNivE(o); if (f.niv.size && !ok(nv != null, f.niv.has(String(nv)))) return false;
     if ((f.t1 != null || f.t2 != null) && !ok(o.topo != null, (f.t1 == null || o.topo >= f.t1) && (f.t2 == null || o.topo <= f.t2))) return false; }
@@ -4134,6 +4137,43 @@ function nnPasa(p, f) {
   if (f.al != null && !ok(p.A != null && p.A !== '', +p.A >= f.al)) return false;
   for (const k of f.sv) { const v = nnSv(p, k); if (!ok(v != null, v)) return false; }
   return true; }
+// ---------- v3.68 (2026-12-11, chat aludes capa + fuentes + filtros nieve; revisión de Claude 14:38 pedida por Rafael) ----------
+// 1) «⚠️ Evitar las orientaciones peligrosas del boletín de hoy» (esquí de travesía, raquetas, alpinismo, crestas, hielo): usa el paquete de
+//    aludes (aludes-hoy.json, aludes-meteo.js → cmAludes.peligro): fuente ⭐ recomendada de la microzona de la ruta, nivel ≥ 2, orientaciones de
+//    sus problemas y cota mínima si la da. Sin boletín hoy (fuera de temporada) la casilla se desactiva y lo explica.
+// 2) Filtros con datos en menos del 20 % de las rutas de esa actividad (raquetas: km, horas, circular, un día; esquí: un día) se ocultan y no filtran.
+function nvEvOk() { try { return !!(window.cmAludes && cmAludes.hayBoletin && cmAludes.hayBoletin()); } catch (e) { return false; } }
+function nvEvPasa(y, o, f) {
+  const pz = window.cmAludes && cmAludes.peligro ? cmAludes.peligro(+y.la, +y.lo) : null;
+  if (!pz || !pz.asp || !pz.asp.size) return true;   // sin boletín en esa zona o nivel 1: no se oculta
+  if (pz.min != null && o.am != null && o.am < pz.min) return true;   // la ruta no llega a la cota del problema
+  if (!o.or || !o.or.size) return f.inc;
+  return ![...o.or].some(x => pz.asp.has(x)); }
+let NV_COB = null, NV_COBK = '';
+function nvCob() {   // {r: {km, du, ci, d1}, e: {d1}}: true = hay dato en ≥ 20 % de las rutas (o aún no hay rutas cargadas)
+  const k = (typeof Y !== 'undefined' && Y ? Y.length : 0) + ''; if (NV_COB && NV_COBK === k) return NV_COB;
+  const c = {r: {km: 0, du: 0, ci: 0, d1: 0, t: 0}, e: {d1: 0, t: 0}};
+  if (typeof Y !== 'undefined' && Y) for (const y of Y) { if (y.y !== 'm' && y.y !== 'n') continue; const g = y.gg || '';
+    if (!g.includes('r') && !g.includes('e')) continue; const o = nvDat(y);
+    if (g.includes('r')) { c.r.t++; if (o.km != null) c.r.km++; if (o.du != null) c.r.du++; if (o.ci != null) c.r.ci++; if (o.d1 != null) c.r.d1++; }
+    if (g.includes('e')) { c.e.t++; if (o.d1 != null) c.e.d1++; } }
+  const ok = (a, t) => t < 50 ? true : a / t >= 0.2;   // con pocas rutas cargadas todavía no se decide
+  NV_COB = {r: {km: ok(c.r.km, c.r.t), du: ok(c.r.du, c.r.t), ci: ok(c.r.ci, c.r.t), d1: ok(c.r.d1, c.r.t)}, e: {d1: ok(c.e.d1, c.e.t)}, n: c};
+  NV_COBK = k;
+  const ver = (sel, on) => { const e = document.querySelector(sel); if (e) e.hidden = !on; };
+  ver('#dActR .nvr1d', NV_COB.r.d1); ver('#dActR .nvrci', NV_COB.r.ci); ver('#dActE .nve1d', NV_COB.e.d1);
+  const kmE = document.querySelector('#dActR .nvrkm'); if (kmE) { kmE.hidden = !NV_COB.r.km && !NV_COB.r.du;
+    const lk = $('nvr_km') && $('nvr_km').closest('label'), ld = $('nvr_du') && $('nvr_du').closest('label'); if (lk) lk.hidden = !NV_COB.r.km; if (ld) ld.hidden = !NV_COB.r.du; }
+  const poc = document.querySelector('#dActR .nvrpoc'), fal = [!NV_COB.r.km && 'distancia', !NV_COB.r.du && 'duración', !NV_COB.r.ci && 'circular', !NV_COB.r.d1 && 'un día'].filter(Boolean);
+  if (poc) { poc.hidden = !fal.length; poc.textContent = fal.length ? 'Ocultos por ahora (dato en menos del 20 % de las rutas): ' + fal.join(', ') + '.' : ''; }
+  return NV_COB; }
+function nvEvEstado() {   // casillas «Evitar…» activas o desactivadas según haya boletines hoy
+  const ok = nvEvOk(), car = window.cmAludes && cmAludes.hayBoletin && cmAludes.hayBoletin() === undefined;
+  for (const k of ['e', 'r', 'a', 'c', 'h']) { const c = $('nv' + k + '_ev'), t = $('nv' + k + '_evT'); if (!c) continue; c.disabled = !ok;
+    if (t) { if (!t.dataset.base) t.dataset.base = t.textContent;
+      t.textContent = ok ? t.dataset.base : car ? 'Cargando los boletines de hoy…' : 'Desactivado: hoy no hay boletines de aludes (fuera de temporada o sin conexión y sin copia guardada).'; } } }
+addEventListener('cm-aludes', () => { nvEvEstado(); if (['e', 'r', 'a', 'c', 'h'].some(k => $('nv' + k + '_ev') && $('nv' + k + '_ev').checked)) try { aplicar(); } catch (e) {} });
+setTimeout(nvEvEstado, 0);
 const ANSIA = {a: 'el alpinismo', c: 'las crestas', h: 'el hielo', s: 'la escalada', r: 'las raquetas', e: 'el esquí de travesía'};
 // v3.26 (Rafael 2026-12-08 19:10): el aviso «en pañales» ya no es un mensaje que salta; va DENTRO de «Filtros ▾» de cada una de estas actividades (index.html, .panal).
 

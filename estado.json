@@ -1,0 +1,25 @@
+{
+ "v": 1,
+ "generado": "2026-12-11T14:20:19Z",
+ "aludes": {
+  "generado": "2026-12-11T14:07:44Z",
+  "temporada": true,
+  "vigilar": true,
+  "ultimo_boletin": "2026-12-11T07:02:03+00:00",
+  "activos": [
+   "andorra",
+   "aragon",
+   "icgc",
+   "lauegi",
+   "meteofrance"
+  ],
+  "errores": [],
+  "max_horas": 24
+ },
+ "datos_mapa": {
+  "fecha": "2026-12-11T05:59:55Z",
+  "ultimo_cambio": "2026-12-11T01:24:53+00:00",
+  "max_horas": 72
+ },
+ "reglas": "Avisar solo si se para: aludes.generado con más de 24 h cuando aludes.vigilar es true (diciembre–mayo o con boletines activos); datos_mapa.fecha con más de 3 días."
+}

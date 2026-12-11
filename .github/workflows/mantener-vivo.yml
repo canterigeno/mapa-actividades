@@ -1,0 +1,34 @@
+# CanterMaps v3.68 (2026-12-11, chat aludes capa + fuentes + filtros nieve; decisión de Rafael 14:43–14:47): MANTENER VIVO.
+# GitHub DESACTIVA los workflows programados de un repositorio tras 60 días sin actividad (en verano puede pasar). Este workflow,
+# el día 3 de cada mes: (1) reactiva por API, con el GITHUB_TOKEN, cualquier workflow que GitHub haya dejado «disabled_inactivity»
+# y (2) hace un commit mínimo en latido.txt (fecha), que cuenta como actividad y reinicia los 60 días. Ver LEEME-ALUDES.md.
+# Si este mismo se llegase a desactivar (no debería: corre cada 30 días), se reactiva a mano en Actions → «Mantener vivo» → Enable.
+name: Mantener vivo
+on:
+  schedule: [{cron: '29 4 3 * *'}]
+  workflow_dispatch: {}
+permissions: {contents: write, actions: write}
+jobs:
+  latido:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reactiva los workflows desactivados
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          gh api "repos/${{ github.repository }}/actions/workflows?per_page=100" --jq '.workflows[] | "\(.id) \(.state) \(.name)"' | while read -r id st nom; do
+            echo "$st · $nom"
+            if [ "$st" != active ]; then gh api -X PUT "repos/${{ github.repository }}/actions/workflows/$id/enable" && echo "  → reactivado"; fi
+          done
+      - name: Commit mínimo (latido.txt)
+        run: |
+          git config user.name "latido-cantermaps"; git config user.email "verificador@cantermaps.com"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            echo "Latido de «Mantener vivo» (GitHub desactiva los workflows programados tras 60 días sin actividad): $(date -u +%F' '%H:%M) UTC" > latido.txt
+            git add latido.txt; git commit -qm "Mantener vivo: latido mensual $(date -u +%F) (workflow)" || exit 0
+            if git push -q origin HEAD:main; then echo "subido"; exit 0; fi
+            sleep $((10 * i))
+          done
+          exit 1

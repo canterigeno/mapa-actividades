@@ -1,0 +1,52 @@
+# CanterMaps v3.68 (2026-12-11, chat aludes capa + fuentes + filtros nieve; decisión de Rafael 14:43–14:47): PAQUETE DE ALUDES SIN IA.
+# Descarga TODAS las fuentes de peligro de aludes (herramientas/aludes_paquete.py, tabla en aludes-fuentes.json), publica UN solo
+# aludes-hoy.json que lee la web (y guarda el service worker) y escribe estado.json (latido para Home Assistant, herramientas/estado_latido.py).
+# Cuándo: cada hora de diciembre a mayo; cada 6 h de junio a noviembre (por si hay boletines especiales o la campaña empieza antes).
+# Commits: solo si cambió algún boletín o si el último paquete subido tiene más de 6 h (temporada) / 24 h (fuera): así hay pocas subidas.
+# Fuera de temporada no hay errores ni avisos: un 404 es «hoy no hay boletín». Si una fuente falla se conserva su último dato con su fecha.
+# Ver LEEME-ALUDES.md.
+name: Aludes — paquete del día
+on:
+  schedule:
+    - {cron: '17 * * 12,1-5 *'}
+    - {cron: '47 */6 * 6-11 *'}
+  workflow_dispatch: {}
+permissions: {contents: write, actions: read}
+concurrency: {group: aludes-paquete, cancel-in-progress: false}
+jobs:
+  paquete:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 300}
+      - name: pdftotext (PDF de AEMET)
+        run: command -v pdftotext || (sudo apt-get -qq update && sudo apt-get -qq install -y poppler-utils)
+      - name: Descarga y convierte las fuentes
+        id: paq
+        run: |
+          python3 herramientas/aludes_paquete.py | tee /tmp/aludes.log
+          grep -q '^CAMBIO=1' /tmp/aludes.log && echo "cambio=1" >> "$GITHUB_OUTPUT" || echo "cambio=0" >> "$GITHUB_OUTPUT"
+          python3 -c "import json;p=json.load(open('aludes-hoy.json'));print('temporada=' + ('1' if p.get('temporada') else '0'))" >> "$GITHUB_OUTPUT"
+          { echo "### Aludes $(date -u +%F' '%H:%M) UTC"; echo '```'; cat /tmp/aludes.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Latido (estado.json) y subida
+        env: {GITHUB_TOKEN: '${{ github.token }}'}
+        run: |
+          ULT=$(git log -1 --format=%ct -- aludes-hoy.json 2>/dev/null || echo 0); ULT=${ULT:-0}
+          EDAD=$(( ($(date +%s) - ULT) / 3600 ))
+          LIM=$([ "${{ steps.paq.outputs.temporada }}" = 1 ] && echo 6 || echo 24)
+          echo "cambio=${{ steps.paq.outputs.cambio }} · último paquete subido hace ${EDAD} h (latido cada ${LIM} h)"
+          if [ "${{ steps.paq.outputs.cambio }}" != 1 ] && [ "$EDAD" -lt "$LIM" ] && [ "${{ github.event_name }}" != workflow_dispatch ]; then echo "sin cambios: no se sube"; exit 0; fi
+          mkdir -p /tmp/sube && cp aludes-hoy.json /tmp/sube/
+          git config user.name "aludes-cantermaps"; git config user.email "verificador@cantermaps.com"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main   # siempre sobre lo último (otros chats suben a la vez)
+            cp /tmp/sube/aludes-hoy.json .
+            python3 herramientas/estado_latido.py > /dev/null
+            git add aludes-hoy.json estado.json
+            if git diff --cached --quiet; then echo "nada que subir"; exit 0; fi
+            git commit -qm "Aludes: paquete del día $(date -u +%F' '%H:%M) UTC (workflow, sin IA)"
+            if git push -q origin HEAD:main; then echo "subido"; exit 0; fi
+            echo "push rechazado (otro agente subió a la vez): reintento $i"; sleep $((10 * i))
+          done
+          exit 1

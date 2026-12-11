@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+"""estado.json — LATIDO para vigilancia externa (Home Assistant). CanterMaps v3.68 (2026-12-11, chat aludes capa + fuentes + filtros nieve).
+
+Lo escribe el workflow «Aludes — paquete del día» en cada pasada que sube algo (como mínimo cada 6 h en temporada y cada 24 h fuera).
+URL pública: https://canterigeno.github.io/mapa-actividades/estado.json (pruebas; en estable, la misma ruta en cantermaps.com).
+
+Campos:
+  generado                 cuándo se escribió este archivo (UTC)
+  aludes.generado          cuándo se generó el último paquete aludes-hoy.json
+  aludes.temporada         true si algún servicio publica boletín hoy
+  aludes.vigilar           true si HOY hay que vigilar los aludes (temporada, o mes de diciembre a mayo)
+  aludes.ultimo_boletin    hora de publicación del boletín más reciente
+  aludes.errores           fuentes que fallaron en la última pasada (se conserva su último dato)
+  datos_mapa.fecha         última pasada correcta del workflow «Trozos de datos» (corre cada 6 h: comprueba y regenera los datos del mapa)
+  datos_mapa.ultimo_cambio último commit que cambió los datos del mapa (datos.json, trozos/, capas.json, invierno.json…) — informativo
+  reglas                   las reglas de aviso, para no tener que recordarlas
+Avisar a Rafael SOLO si se para: aludes.generado > 24 h cuando aludes.vigilar es true; datos_mapa.fecha > 3 días.
+"""
+import datetime as dt, json, os, subprocess, urllib.request
+
+ahora = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+iso = lambda d: d.isoformat().replace('+00:00', 'Z') if d else None
+try:
+    a = json.load(open('aludes-hoy.json', encoding='utf-8'))
+except Exception:
+    a = {}
+mes = ahora.month
+trozos = None
+tok, rep = os.environ.get('GITHUB_TOKEN'), os.environ.get('GITHUB_REPOSITORY', 'canterigeno/mapa-actividades')
+if tok:
+    try:
+        rq = urllib.request.Request(f'https://api.github.com/repos/{rep}/actions/workflows/trozos.yml/runs?status=success&per_page=1',
+                                    headers={'Authorization': 'Bearer ' + tok, 'Accept': 'application/vnd.github+json'})
+        r = json.load(urllib.request.urlopen(rq, timeout=30))
+        if r.get('workflow_runs'):
+            trozos = r['workflow_runs'][0].get('updated_at')
+    except Exception as e:
+        print('aviso: no se pudo leer la última pasada de «Trozos de datos»:', e)
+try:
+    cambio = subprocess.run(['git', 'log', '-1', '--format=%cI', '--', 'datos.json', 'trozos', 'capas.json', 'invierno.json', 'escalada.json', 'datos-extra'],
+                            capture_output=True, text=True).stdout.strip() or None
+except Exception:
+    cambio = None
+try:
+    ant = json.load(open('estado.json', encoding='utf-8'))
+except Exception:
+    ant = {}
+if not trozos:   # sin API: se conserva el último dato conocido (no se inventa una fecha nueva)
+    trozos = ((ant.get('datos_mapa') or {}).get('fecha'))
+e = {
+    'v': 1,
+    'generado': iso(ahora),
+    'aludes': {
+        'generado': a.get('generado'),
+        'temporada': bool(a.get('temporada')),
+        'vigilar': bool(a.get('temporada')) or mes in (12, 1, 2, 3, 4, 5),
+        'ultimo_boletin': a.get('ultimo_boletin'),
+        'activos': a.get('activos') or [],
+        'errores': a.get('errores') or [],
+        'max_horas': 24,
+    },
+    'datos_mapa': {'fecha': trozos, 'ultimo_cambio': cambio, 'max_horas': 72},
+    'reglas': 'Avisar solo si se para: aludes.generado con más de 24 h cuando aludes.vigilar es true (diciembre–mayo o con boletines activos); datos_mapa.fecha con más de 3 días.',
+}
+json.dump(e, open('estado.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+print(json.dumps(e, ensure_ascii=False))
