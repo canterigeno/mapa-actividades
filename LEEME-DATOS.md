@@ -55,3 +55,10 @@ Si un parking no es un punto que la fuente marque para ESE barranco (por ejemplo
 - `estado-barrancos.json`: observaciones de caudal de Descente-Canyon con fecha (`b.<id>.o = [fecha, nivel 1-6, 0 si no hizo el descenso]`, las 3 últimas). Solo el dato y el enlace, sin textos. Se sacó de sus páginas `canyon-debit/<n>/observations.html` (su robots.txt lo permite). En la ficha, lo que tiene más de 2 años sale como «antiguo».
 - `caudal/indice.json` + `caudal/e-<código>.json`: estación de aforo del MISMO río (≤ 15 km) y su histórico mensual y anual (CEDEX, Anuario de Aforos, ROEA). Solo como referencia: la ficha lo rotula «Caudal orientativo … puede no reflejar el barranco».
 - Lo pinta `estado-barrancos.js` (`#estbF`, junto al «Último estado reportado»); se descarga al abrir la ficha de un barranco.
+
+## Duchas probables (desde v3.69, 2026-12-11 15:33, chat duchas ampliadas)
+
+- Encargo de Rafael (2026-12-11 13:20): al filtrar por ducha salen todos los campings y polideportivos como «ducha probable (pagando la entrada o la estancia; confirmar)», en morado (sin constancia).
+- España: filas `h` en `capas.json` con `ex` de 17 elementos (`ex[14]` = `P` probable o `S` consta que tiene ducha; `ex[15]` temporada; `ex[16]` fecha; `ex[6]` = c camping · p polideportivo/piscina cubierta · v piscina de verano · s spa/balneario · f gimnasio · g gasolinera/camioneros · o otro). Las genera `herramientas/duchas_probables.py DIR_OSM` (idempotente: quita las P/S y las vuelve a poner, y alarga `geo/X.json`). DIR_OSM = JSON de Overpass por teselas (`b_*.json`); la consulta está en el docstring del script/registro del chat.
+- Fuera de España: no hay filas; `app.js` (`duEU`) crea la ducha probable de cada camping de `eu/c/` al cargarlo (y burbujas `hK` en `eu/sub.json`).
+- Casilla «Duchas probables» (`#duProb`, marcada de serie) en 🚿 Duchas.

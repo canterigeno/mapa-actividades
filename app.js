@@ -1,3 +1,4 @@
+// CanterMaps v3.69 (2026-12-11 15:33, chat duchas ampliadas; encargo de Rafael 2026-12-11 13:20–13:23): DUCHAS PROBABLES — al filtrar por ducha salen TODOS los campings (España: 1.567 de la tabla en capas.json, con Camping Canfranc; fuera de España: los ~107.000 campings de eu/c/ como ducha probable generada en el navegador, salvo shower=no y áreas de vivac) y polideportivos/pabellones, piscinas (cubiertas todo el año; de verano «solo verano»), spas/balnearios, gimnasios y sitios con shower=* de OpenStreetMap en España (Overpass 2026-12-11), en morado «ducha probable (pagando la entrada o la estancia; confirmar)», con tipo, precio (real o ≈ESTIMADO), temporada, fuente y fecha; casilla «Duchas probables» (marcada) en 🚿 Duchas. herramientas/duchas_probables.py (idempotente).
 // CanterMaps v3.68 (2026-12-11 15:20, chat aludes capa + fuentes + filtros nieve; encargo y decisión de Rafael 14:38–14:47): ALUDES más fáciles — capa de peligro por microrregión (colores EAWS) que se pone y quita, explicación sencilla, TODAS las fuentes del punto con la ⭐ recomendada y selector de fuente (aludes-meteo.js), todo desde UN paquete aludes-hoy.json que genera un workflow sin IA cada 1–2 h (herramientas/aludes_paquete.py, aludes-fuentes.json, estado.json para Home Assistant, workflow «Mantener vivo»; LEEME-ALUDES.md). FILTROS DE NIEVE: explicación de la orientación, «⚠️ Evitar las orientaciones peligrosas del boletín de hoy», raquetas y esquí con los mismos filtros básicos (+ «Solo de un día» en raquetas) y filtros con datos en < 20 % de rutas ocultos (nvCob).
 // CanterMaps v3.67 (2026-12-11 14:25, piloto 1 Claude Code E-119; orden de Rafael 13:10): GUÍAS EN PAPEL DE CUEVAS Y SIMAS — +26 guías (25 verificadas en Librería Desnivel o web de la editorial, Puch 1998 sin ISBN; 166 en total) en guias-papel.json con actividad «cuevas»; cruzadas con las fichas por nombre propio o municipio que cita la ficha (Nerja, Sorbas, Valnera, Urbasa, Hundidero-Gato, Matienzo, Boquerón…); las de zona general van a propuestas/guias-papel-propuestas.json. Solo datos del libro y enlace; SHELL +1, DATOS sin cambio.
 // CanterMaps v3.66 (2026-12-11 14:30, chat mapa sin cobertura; encargo de Rafael 12:16): ☰ «🗺️ Guardar mapa de esta zona» (fondo-offline.js): descarga el mapa normal (IGN España / Plan IGN Francia, NO OpenStreetMap: su política prohíbe la descarga masiva) en 10/25/50 km alrededor de tu ubicación, caché 'fondo-offline-v1'; sin conexión se pinta encima y en satélite se ofrece cambiar.
@@ -943,7 +944,7 @@ const xCap = k => k === 'v' ? 's' : k === 'h' ? 'h' : 'a';   // casilla de Tipo 
 function cargaCapas() {
   if (XCARGA) return XCARGA;
   XCARGA = (async () => {
-    estado('Cargando agua, servicios y duchas (≈1,2 MB)…'); let txt;
+    estado('Cargando agua, servicios y duchas (≈1,8 MB)…'); let txt;
     try { const r = await fetch(CAPAS_URL, {cache: 'no-cache'}); if (!r.ok) throw new Error(r.status); txt = await r.clone().text();
       if ('caches' in window) caches.open('datos-v1').then(c => c.put(CAPAS_URL, r)).catch(() => {}); }
     catch (e) { const c = await caches.match(CAPAS_URL).catch(() => null) || await caches.match(new URL(CAPAS_URL, location.href).href).catch(() => null);
@@ -955,14 +956,30 @@ function cargaCapas() {
     const n = {}; X.forEach(x => n[x.k] = (n[x.k] || 0) + 1);
     const nDY = X.filter(x => x.k === 'h' && x.ex && x.ex[6] === 'y').length; if (n.h) n.h -= nDY;   // v2.09: «Duchas» sin las de playa
     if ($('nDuY')) $('nDuY').textContent = '(' + nDY.toLocaleString('es-ES') + ')';
+    if ($('nDuP')) $('nDuP').textContent = '(' + X.filter(duP).length.toLocaleString('es-ES') + ' en España; fuera, todos los campings)';   // v3.68
     document.querySelectorAll('.xk').forEach(e => { const s = e.parentNode.querySelector('.n'); if (s) s.textContent = '(' + (n[e.value] || 0).toLocaleString('es-ES') + ')'; });
     $('licX').textContent = j.licencias || ''; geoAsigna(X, 'X'); estado(''); return true;
   })();
   return XCARGA;
 }
 // v2.10 (ORDEN 2026-12-05 01:41): ¿consta que la ducha se puede usar? -> [azul, motivo]. Vale para España (ex de 11) y fuera (ex de 6 o null).
+// v3.68 (Rafael 2026-12-11 13:20): DUCHAS PROBABLES — campings, polideportivos/pabellones, piscinas, spas/balnearios, gimnasios y áreas de
+// camioneros. ex[14] = 'P' (probable: pagando la entrada o la estancia; confirmar) o 'S' (OpenStreetMap dice que el sitio tiene ducha);
+// ex[15] = temporada, ex[16] = fecha del dato. Van en morado («sin constancia»). Fuera de España, los campings de eu/c/ salen como ducha
+// probable sin descargar nada más (duEU), salvo los que OSM marca sin ducha (shower=no) y las áreas de vivac.
+const duP = x => !!(x && x.ex && x.ex[14] === 'P');
+const duProbOn = () => !$('duProb') || $('duProb').checked;
+const DUP_OJO = {c: 'Camping: lo normal es que tenga duchas con agua caliente para los clientes; muchos dejan ducharse sin dormir pagando la entrada o una tarifa de servicio. Pregunta en recepción antes.',
+  p: 'Polideportivo, pabellón o piscina: con la entrada de un día (o de la piscina) se usan el vestuario y la ducha. Llama antes para confirmar horario y que te dejen entrar solo a ducharte.',
+  v: 'Piscina de verano al aire libre: SOLO abre en temporada (más o menos de junio a septiembre). Con la entrada se usan vestuario y duchas.',
+  s: 'Spa o balneario: con la entrada al circuito o de un día hay vestuario y duchas; suele ser caro. Confirma precio y horario.',
+  f: 'Gimnasio: algunos venden pase de un día (con vestuario y ducha) y otros solo abonos. Pregunta antes.',
+  g: 'Gasolinera o área de camioneros: OpenStreetMap dice que tiene ducha; pregunta en la tienda precio y horario.',
+  o: 'OpenStreetMap dice que este sitio tiene ducha; no consta si la dejan usar a cualquiera. Pregunta en el sitio.'};
 function duAzul(x) {
   const ex = x.ex || [], ac = ex[3] || '', duN = ex.length > 7;
+  if (ex[14] === 'P') return [false, 'Ducha probable (pagando la entrada o la estancia; confirmar)' + (ex[13] ? '. ' + ex[13] : '.')];   // v3.68
+  if (ex[14] === 'S') return [false, 'Sin constancia de que se pueda usar sin ser cliente' + (ex[13] ? '. ' + ex[13] : '.')];   // v3.68
   if (ex.length > 11) return ex[13] ? [true, ex[13]] : [false, 'Sin constancia de que vendan entrada de un día a cualquiera, pero lo normal en un polideportivo municipal es que sí. Llama antes (teléfono en la ficha).'];   // v2.12: polideportivos
   if (duN && /Repsol/.test(ex[8] || '')) return [true, 'Sí: Repsol la anuncia en su buscador como servicio de la estación (para viajeros y transportistas).'];
   const lim = ac && ac !== 'público' && ac !== 'permitido';   // solo clientes, socios, con permiso, con llave…: no consta para cualquiera
@@ -979,13 +996,14 @@ function fichaX(x) {
   const ex9 = (x.ex || [])[9] || '', duN = x.k === 'h' && (x.ex || []).length > 7;   // v2.09: duchas depuradas [.., tipo, precio, fuente, url, nota]
   const ex = x.ex || [], HAC = {s: 'Sí', n: 'No (fría)'};   // E-114 v1.84: duchas [precio, caliente, horario, acceso, dónde, operador]
   const R = [['Tipo', duN && ex[4] ? ex[4][0].toUpperCase() + ex[4].slice(1) : s.n + (x.k === 'h' && ex[4] ? ' (' + ex[4] + ')' : '')], duN && ex[7] ? ['Precio', ex[7]] : null, duN && ex[10] ? ['Cerca', ex[10]] : null, x.k === 'h' ? ['¿Se puede usar?', duAzul(x)[1]] : null, valFila(valIdX(x)),
-    x.k === 'h' && ex.length > 11 ? ['Teléfono', ex[11] || 'No consta (ni en la fuente ni en OpenStreetMap): búscalo en la web del ayuntamiento'] : null,   // v2.12
+    x.k === 'h' && ex[15] ? ['Temporada', ex[15]] : null, x.k === 'h' && ex[14] ? ['Dato', (ex[14] === 'P' ? 'Ducha probable' : 'Consta que tiene ducha') + ' · ' + (ex[8] || 'OpenStreetMap') + (ex[16] ? ' (' + ex[16] + ')' : '')] : null,   // v3.68
+    x.k === 'h' && ex.length > 11 && (ex[11] || !ex[14]) ? ['Teléfono', ex[11] || 'No consta (ni en la fuente ni en OpenStreetMap): búscalo en la web del ayuntamiento'] : null,   // v2.12
     x.k === 'h' && !(duN && ex[7]) ? ['Pago', ({g: 'Gratis (según OSM)', p: 'De pago', '?': 'Sin dato'}[x.pg] || 'Sin dato') + (ex[0] ? ' · ' + ex[0] : '')] : null,
     x.k === 'h' && ex[1] ? ['Agua caliente', HAC[ex[1]] || ex[1]] : null, x.k === 'h' && ex[2] ? ['Horario', ex[2]] : null,
     x.k === 'h' && ex[3] ? ['Acceso', ex[3]] : null, x.k === 'h' && ex[5] ? ['Gestiona', ex[5]] : null,
     x.k === 'v' || x.k === 'd' ? ['Pago', {g: 'Gratis (según OSM)', p: 'De pago', '?': 'Sin dato'}[x.pg] || 'Sin dato'] : null,
     fl.length ? ['Tiene', fl.join(', ')] : null, /^[A-Z]{2,3}$/.test(x.cc || '') ? ['País', x.pr] : ['Provincia', x.pr + (x.cc ? ' (' + x.cc + ')' : '')],   // v1.95: duchas de Europa
-    ['Ojo', x.k === 'x' ? 'OpenStreetMap no dice si es potable: no la bebas sin comprobarlo.' : x.k === 'v' ? 'Es un punto de servicio, NO un sitio de pernocta: mira las señales y la ordenanza municipal.' : x.k === 'h' ? (ex.length > 11 ? 'Polideportivo: con la entrada de un día se usan el vestuario y la ducha. Llama antes para confirmar el horario y que te dejen entrar solo a ducharte.' : duN && /Repsol/.test(ex[8]) ? 'Dato del buscador de Repsol (servicio «Duchas»): pregunta precio y horario en la tienda; puede haber cambiado.' : duN && ex[6] === 'y' ? 'Ducha de playa al aire libre (agua fría): sirve para quitarse la arena, no para asearse; suele cerrarse fuera de temporada.' : 'Dato de OpenStreetMap: puede estar cerrada fuera de temporada o haber cambiado.') + (duN && ex[7] && ex[7][0] === '≈' ? ' El precio con «≈» es una ESTIMACIÓN por tipo de sitio, no un dato del sitio.' : '') : 'Dato de OpenStreetMap: puede estar seco, cerrado o haber cambiado.']].filter(Boolean);
+    ['Ojo', x.k === 'x' ? 'OpenStreetMap no dice si es potable: no la bebas sin comprobarlo.' : x.k === 'v' ? 'Es un punto de servicio, NO un sitio de pernocta: mira las señales y la ordenanza municipal.' : x.k === 'h' ? (ex[14] ? (DUP_OJO[ex[6]] || DUP_OJO.o) : ex.length > 11 ? 'Polideportivo: con la entrada de un día se usan el vestuario y la ducha. Llama antes para confirmar el horario y que te dejen entrar solo a ducharte.' : duN && /Repsol/.test(ex[8]) ? 'Dato del buscador de Repsol (servicio «Duchas»): pregunta precio y horario en la tienda; puede haber cambiado.' : duN && ex[6] === 'y' ? 'Ducha de playa al aire libre (agua fría): sirve para quitarse la arena, no para asearse; suele cerrarse fuera de temporada.' : 'Dato de OpenStreetMap: puede estar cerrada fuera de temporada o haber cambiado.') + (duN && ex[7] && ex[7][0] === '≈' ? ' El precio con «≈» es una ESTIMACIÓN por tipo de sitio, no un dato del sitio.' : '') : 'Dato de OpenStreetMap: puede estar seco, cerrado o haber cambiado.']].filter(Boolean);
   return `<div class="pop"><b>${esc(x.n || s.n)}</b><div class="fts">${osm ? `<a class="ft" href="${osm}" target="_blank" rel="noopener">OpenStreetMap</a>` : ''}${ex9 ? `<a class="ft" href="${esc(ex9)}" target="_blank" rel="noopener">${esc(ex[12] || 'Repsol')}</a>` : ''}</div><table>${R.map(r => `<tr><td>${esc(r[0])}</td><td>${r[0] === 'Teléfono' && ex[11] ? `<a class="tel" href="tel:${esc(ex[11].replace(/[^\d+]/g, ''))}">📞 ${esc(ex[11])}</a>` : esc(r[1])}</td></tr>`).join('')}</table>
   <a href="https://www.google.com/maps/dir/?api=1&destination=${x.la},${x.lo}" target="_blank" rel="noopener" class="gps" title="Cómo llegar (GPS)" aria-label="Cómo llegar (GPS)">${GPSI} GPS</a> · <a href="#" data-on="alrededor" data-a="${encA(x.la, x.lo, String(x.n || s.n).replace(/'/g, ''))}">Buscar alrededor</a></div>`;
 }
@@ -1511,6 +1529,8 @@ function euSub() {
     EUSUB = JSON.parse(t).rows.map(r => { const n = r[3], c = r[2], t0 = c[0], a = t0 === 'w', s = t0 === 'v', h = t0 === 'h';
       const m = L.marker([r[0], r[1]], {n, icon: icoGrupo(n, a ? 'clag' : s ? 'clsv' : h ? 'clsh' : clsN(n)), title: n + ' · ' + EUT[t0]});
       m.on('click', () => map.setView(m.getLatLng(), Math.max(EU_Z, map.getZoom() + 2))); m._c = c; return m; });
+    for (const r of JSON.parse(t).rows) if (r[2][0] === 'k') { const m = L.marker([r[0], r[1]], {n: r[3], icon: icoGrupo(r[3], 'clsh'), title: r[3] + ' · campings (ducha probable)'});   // v3.68
+      m.on('click', () => map.setView(m.getLatLng(), Math.max(EU_Z, map.getZoom() + 2))); m._c = 'hK' + r[2].slice(1); EUSUB.push(m); }
     return true; })();
   return EUSUBC;
 }
@@ -1543,7 +1563,7 @@ async function euCarga(k, a, geo = !!GS) {
     if (!euTiene(k, a)) { EUC[id] = []; EUGEO.add(id); return true; }
     if (!EUCP[id]) EUCP[id] = (async () => {
       const t = await leeY('eu/' + path + '.json'); if (!t) return false;
-      EUC[id] = JSON.parse(t).rows.map(f => ({f, m: euMarca(f), g: null})); return true;
+      EUC[id] = JSON.parse(t).rows.map(f => { const e = {f, m: euMarca(f), g: null}, h = !a && duEU(f); if (h) e.d = {f: h, m: euMarca(h)}; return e; }); return true;   // v3.68: e.d = ducha probable del camping
     })().catch(() => false).finally(() => { delete EUCP[id]; });
     if (!(await EUCP[id])) return false;
   }
@@ -1552,11 +1572,22 @@ async function euCarga(k, a, geo = !!GS) {
   if (!Array.isArray(gi) || gi.length !== EUC[id].length) { if (gi) delete GEO.idx[path]; return false; }   // La geometría sigue disponible; reintentar el índice al recuperar red.
   EUC[id].forEach((e, i) => { e.g = gi[i]; }); EUGEO.add(id); return true;
 }
+// v3.68: camping de fuera de España -> ducha probable (fila 'h' sintética con el formato de las duchas de España, ex de 17).
+const DUK_NO = /bivouac|bivacco|biwak|bivac|vivac|trekkingplaats|paalkampeer|wild ?camp|campement sauvage|\bnatural\b.*\bcamp/i;
+function duEU(f) {
+  if (f[2] !== 'k') return null; const z = euPz(f), d = z && z.d ? String(z.d) : '';
+  if (/^(no|non?e?)\b/i.test(d) || DUK_NO.test(f[3] || '')) return null;   // OSM dice que no hay ducha, o es un área de vivac
+  const si = /^(sí|si|yes|warm|hot)/i.test(d);
+  const ex = ['', /caliente|warm|hot/i.test(d) ? 's' : '', z && z.h ? z.h : '', '', 'camping (ducha probable)' + (f[3] ? ' · ' + f[3] : ''), '', 'c',
+    (z && z.p ? z.p + ' (precio del camping según OSM)' : '≈3–8 € sin pernoctar (ESTIMADO; pregunta en recepción)'), 'OpenStreetMap', f[8] || '', '', '', f[8] ? 'Web del camping' : '',
+    si ? 'OpenStreetMap dice que el camping tiene ducha (' + d + ')' : 'OpenStreetMap no dice si tiene ducha; lo normal en un camping es que sí', 'P', '', ''];
+  const g = [f[0], f[1], 'h', f[3] || 'Camping', f[4], null, null, f[7], ex, 'Fuera de España|EXT']; g.duK = 1; return g;
+}
 const euLista = (id, geo) => EUC[id] && (!geo || EUGEO.has(id));
 const euAgua = () => (vals('cap').has('a') && vals('xk').has('f')) || (vals('cap').has('h') && vals('xk').has('h'));   // v1.95: también con «🚿 Duchas»
 // ¿Pasa los filtros de siempre? (mismas casillas que España). c = clase del resumen (tipo + K o pago) o fila completa.
 function euFiltro() {
-  const T = vals('t'), PT = vals('pt'), PG = vals('pg'), RE = vals('re'), CAP = vals('cap'), XKs = vals('xk'), XG = vals('xg'), CY = vals('cy'), YG = vals('ym'), Ks = vals('k'), LVs = vals('lv');
+  const T = vals('t'), PT = vals('pt'), PG = vals('pg'), RE = vals('re'), CAP = vals('cap'), XKs = vals('xk'), XG = vals('xg'), CY = vals('cy'), YG = vals('ym'), Ks = vals('k'), LVs = vals('lv'), DPR = duProbOn();
   const inc = $('incSin').checked, bSin = ['vmax', 'amax', 'ret', 'apx', 'dsc'].every(k => num($(k).value) == null) || inc;   // sin datos de tiempos: solo si se incluyen los «sin dato»
   const bOk = T.has('b') && LVs.has('?') && bSin && !(($('sinComb').checked || $('conComb').checked) && !inc) && !$('rSin').checked;   // v2.26: los de OSM no traen rápel
   const cls = c => { const t = c[0], x = c.slice(1);
@@ -1566,13 +1597,13 @@ function euFiltro() {
       case 'r': case 'l': return (T.has('r') && RE.has(euRE(t))) || (t === 'l' && CY.has('r'));
       case 'k': return T.has('p') && PT.has('cam') && PG.has(x); case 'a': return T.has('p') && PT.has('ac') && PG.has(x);
       case 'v': return CAP.has('s') && XKs.has('v') && XG.has(x); case 'w': return CAP.has('a') && XKs.has('f');
-      case 'h': return CAP.has('h') && XKs.has('h') && XG.has(x);   // v1.95: duchas (mismas casillas que las de España)
+      case 'h': return CAP.has('h') && XKs.has('h') && (x[0] === 'K' ? DPR && XG.has(x.slice(1)) : XG.has(x));   // v1.95: duchas (mismas casillas que las de España); v3.68: hK = camping como ducha probable
       case 'e': return CY.has('m') && YG.has('e'); } return false; };
   const cv = cvFiltro();   // v2.34: filtros de cuevas (fila a fila, al acercar)
-  const sig = [...T, '|', ...PT, ...PG, ...RE, ...CAP, ...XKs, ...XG, ...CY, ...YG, ...Ks, ...LVs, inc, bSin, $('soloTopo').checked, $('sinComb').checked, $('conComb').checked, $('soloDep').checked, $('rSin').checked, cv.sig].join(',');   // v2.26 / v2.34
+  const sig = [...T, '|', ...PT, ...PG, ...RE, ...CAP, ...XKs, ...XG, ...CY, ...YG, ...Ks, ...LVs, inc, bSin, $('soloTopo').checked, $('sinComb').checked, $('conComb').checked, $('soloDep').checked, $('rSin').checked, cv.sig, DPR].join(',');   // v2.26 / v2.34; v3.68
   return {cls, sig, cv};
 }
-const euClase = f => { const t = f[2]; if (t === 'c' && euND(f)) return 'cn';   // v2.22: cueva sin interés deportivo conocido
+const euClase = f => { const t = f[2]; if (t === 'c' && euND(f)) return 'cn'; if (f.duK) return 'hK' + euPago(f);   // v3.68   // v2.22: cueva sin interés deportivo conocido
   return t === 'f' ? 'f' + (euK(f[14]).slice(1) || '?') : 'kavh'.includes(t) ? t + euPago(f) : t; };
 const grupoDe = t => t === 'w' ? 'a' : t === 'v' ? 's' : t === 'h' ? 'h' : '';
 async function aplicaEU(seq) {
@@ -1595,7 +1626,7 @@ async function aplicaEU(seq) {
     await Promise.all(ks.map(carga)); if (seq !== EUSEQ) return;
     const parcial = ks.some(k => !lista(k));
     const on = {'': [], a: [], s: [], h: []};
-    for (const k of ks) for (const {f, m, g} of (EUC[k] || [])) if (geoOk(g) && pasaF(f)) on[grupoDe(f[2])].push(m);
+    for (const k of ks) for (const {f, m, g, d} of (EUC[k] || [])) { if (geoOk(g) && pasaF(f)) on[grupoDe(f[2])].push(m); if (d && geoOk(g) && pasaF(d.f)) on.h.push(d.m); }   // v3.68
     const sig = 'G' + geoSig() + '|' + ks.filter(lista).join(',') + '|' + F.sig + '|' + q + '|' + (CEN ? [CEN.lat, CEN.lng, R] : '');
     if (sig !== EUSIG) { EUSIG = sig; clEU.clearLayers(); clEU.addLayers(on['']); clEUa.clearLayers(); clEUa.addLayers(on.a); clEUs.clearLayers(); clEUs.addLayers(on.s); clEUh.clearLayers(); clEUh.addLayers(on.h); }
     if (EUBSIG) { bur.clearLayers(); burA.clearLayers(); burS.clearLayers(); burH.clearLayers(); EUBSIG = ''; }
@@ -1631,7 +1662,7 @@ async function aplicaEU(seq) {
   await Promise.all(ks.filter(k => vis.has(k)).map(carga));   // primero las visibles
   if (seq !== EUSEQ) return;
   const on = {'': [], a: [], s: [], h: []};
-  for (const k of ks) for (const {f, m, g} of (EUC[k] || [])) if (geoOk(g) && pasaF(f)) on[grupoDe(f[2])].push(m);
+  for (const k of ks) for (const {f, m, g, d} of (EUC[k] || [])) { if (geoOk(g) && pasaF(f)) on[grupoDe(f[2])].push(m); if (d && geoOk(g) && pasaF(d.f)) on.h.push(d.m); }   // v3.68
   const sig = geoSig() + '|' + ks.filter(lista).join(',') + '|' + F.sig + '|' + q + '|' + (CEN ? [CEN.lat, CEN.lng, R] : '');
   if (sig !== EUSIG) { EUSIG = sig; clEU.clearLayers(); clEU.addLayers(on['']); clEUa.clearLayers(); clEUa.addLayers(on.a); clEUs.clearLayers(); clEUs.addLayers(on.s); clEUh.clearLayers(); clEUh.addLayers(on.h); }
   if (EUBSIG) { bur.clearLayers(); burA.clearLayers(); burS.clearLayers(); burH.clearLayers(); EUBSIG = ''; }   // las burbujas se quitan DESPUÉS de pintar los puntos
@@ -1810,11 +1841,12 @@ function aplicar() {
       onN.push(m); } } catch (e) { console.warn('nuevos', e); }
   cl.clearLayers(); cl.addLayers(on.concat(onN)); VIS = on.map(m => m._p); pintaParkings(VIS);
   // E-073: agua y servicios (capas aparte). Solo se vuelven a agrupar si cambia algo que les afecta (son ~60.000 puntos).
-  const XS = vals('cap'), XKs = vals('xk'), XG = vals('xg'), onA = [], onS = [], onH = [], duY = !!($('duPlaya') && $('duPlaya').checked);   // v2.09
+  const XS = vals('cap'), XKs = vals('xk'), XG = vals('xg'), onA = [], onS = [], onH = [], duY = !!($('duPlaya') && $('duPlaya').checked), duPr = duProbOn();   // v2.09; v3.68
   if (XS.size && X.length) X.forEach((x, j) => {
     if (!XS.has(xCap(x.k)) || !XKs.has(x.k)) return;
     if ((x.k === 'v' || x.k === 'd' || x.k === 'h') && !XG.has(x.pg || '?')) return;
     if (x.k === 'h' && x.ex && x.ex[6] === 'y' && !duY) return;   // v2.09: duchas de playa solo con «Incluir duchas de playa»
+    if (x.k === 'h' && !duPr && duP(x)) return;   // v3.68: duchas probables (campings, polideportivos…) con «Incluir duchas probables»
     if (GS && !geoOk(x.g)) return;
     if (q && !(x.n + ' ' + x.pr + ' ' + x.cc + ' ' + XK[x.k].n).toLowerCase().includes(q)) return;
     const atX = x.k === 'h' ? atEstado(x, 'h') : 1; if (!atX) return;   // v2.99
@@ -1822,7 +1854,7 @@ function aplicar() {
     if (x.k === 'h' && XMK[j] && XMK[j].setOpacity) XMK[j].setOpacity(atX === 2 ? .4 : 1);
     (x.k === 'v' ? onS : x.k === 'h' ? onH : onA).push(XMK[j]);
   });
-  const sig = [[...XS], [...XKs], [...XG], geoSig(), q, CEN ? [CEN.lat, CEN.lng, R] : '', X.length, duY, atSig()].join('|');
+  const sig = [[...XS], [...XKs], [...XG], geoSig(), q, CEN ? [CEN.lat, CEN.lng, R] : '', X.length, duY, duPr, atSig()].join('|');
   if (sig !== XSIG) { XSIG = sig; clA.clearLayers(); clA.addLayers(onA); clS.clearLayers(); clS.addLayers(onS); clH.clearLayers(); clH.addLayers(onH); }
   const tY = aplicarY(CC, PR, q, R, cerca, VIS.filter(p => p.t === 'r' && p.ek === 'l').length);   // E-101
   ES_N = on.length + (XS.size && X.length ? onA.length + onS.length + onH.length : 0);   // v2.47
@@ -2337,7 +2369,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.68';
+const APP_V = 'v3.69';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
