@@ -1,3 +1,4 @@
+// v3.58 (2026-12-11 01:20, chat CanterMaps botón nieve): botón fijo ❄️ en el mapa con panel de la zona visible (ver «BOTÓN FIJO» abajo).
 // CanterMaps v3.55 (2026-12-11, chat CanterMaps aludes y meteo): «❄️ Aludes y meteo en esta zona» en las fichas de invierno
 // (esquí de travesía, raquetas, alpinismo, crestas, hielo y esquí nórdico) y sección general «Aludes y meteo» (botón del panel, #aludes-meteo).
 // - Fuentes por zona ordenadas por fiabilidad (oficial > institucional > modelo automático > comercial); AEMET es UNA fuente más.
@@ -183,7 +184,14 @@
 #almD details.almzz{border-top:1px solid #ddd;padding:4px 0}#almD details.almzz>summary{cursor:pointer;font-weight:bold;padding:5px 0}
 #almD .almley span{margin-right:4px}
 #almBtn{display:block;width:100%;margin:6px 0;padding:7px 10px;text-align:left;background:#e8f1ff;border:1px solid #2f6fd0;color:#123d7a;border-radius:8px;font-weight:bold;cursor:pointer}
-@media(prefers-color-scheme:dark){.alm{background:#16233a;border-color:#3b5f99}#almD .almcj{background:#1e1e1e;color:#eee}.almav{background:#3a2200}.almnota{color:#ffb74d}#almBtn{background:#16233a;color:#cfe0ff}}`;
+@media(prefers-color-scheme:dark){.alm{background:#16233a;border-color:#3b5f99}#almD .almcj{background:#1e1e1e;color:#eee}.almav{background:#3a2200}.almnota{color:#ffb74d}#almBtn{background:#16233a;color:#cfe0ff}}
+.nbW{margin-top:6px!important}.nbB{width:40px;height:40px;margin:0;padding:0;font-size:19px;line-height:1;font-weight:bold;border-radius:8px;border:2px solid #0003;background:#fff;color:#123d7a;box-shadow:0 1px 5px #0004;cursor:pointer}
+.nbB.nbx{font-size:15px;border-color:#0006}
+#nbP{position:fixed;inset:0;z-index:4000;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+#nbP[hidden]{display:none}#nbP .almcj{background:#fff;color:#222;width:min(560px,100%);max-height:85vh;overflow:auto;padding:12px 16px calc(20px + env(safe-area-inset-bottom));box-sizing:border-box;border-radius:12px 12px 0 0;overflow-wrap:anywhere}
+@media(min-width:800px){#nbP{align-items:center}#nbP .almcj{border-radius:10px}}
+#nbP h2{margin:4px 0 6px;font-size:1.2em}#nbP .almX{float:right;font-size:1.2em;padding:4px 10px}#nbP ol.alml,#nbP ul.alml{margin:2px 0 8px;padding-left:20px}#nbP p{margin:4px 0 8px}
+@media(prefers-color-scheme:dark){#nbP .almcj{background:#1e1e1e;color:#eee}}`;
   let dlg = null;
   function abre() {
     if (!dlg) {
@@ -209,13 +217,80 @@
       return `<details class="almzz"><summary>${esc(z.n)} ${r0 ? caja(r0[1]) : ''}</summary>${niv}${bloqueZona(zk, null, null, null)}</details>`; }).join('');
     const l = dlg.querySelector('.almlista'); l.innerHTML = html;
   }
-  window.cmAludes = {ficha, abre};
+  // ── v3.58 (2026-12-11, chat CanterMaps botón nieve; encargo de Rafael 2026-12-11 00:33): BOTÓN FIJO ❄️ en el mapa ──
+  // Solo sale con algún deporte de nieve en los filtros (esquí de travesía, raquetas, alpinismo, crestas, hielo o esquí nórdico).
+  // Color: peligro MÁXIMO de hoy de las microzonas EAWS que caen en la pantalla (por su recuadro: aproximado); gris si no hay dato.
+  // Al tocarlo, panel con la zona del CENTRO del mapa: nivel del día con fecha y boletín, meteo, carreteras, partes, webcams y rescate.
+  // Reutiliza Z, L y bloqueZona; no pide nada más que lo que ya pedía la sección (ratings del día y aludes-zonas.json), sin cookies.
+  const EXC = {dgt: 'c', sct: 'c', atudem: 'p', snevP: 'p', valdez: 'p', valdesqui: 'p', leitariegos: 'p', baqueira: 'pw', pinilla: 'pw', aramon: 'w', grandvalira: 'w', snevW: 'w', campoo: 'w', navacerrada: 'w'};
+  const NIEVE = () => [...document.querySelectorAll('input.act:checked')].some(e => /^[erach]$/.test(e.value)) || !!document.querySelector('input.t[value="n"]:checked');
+  let nbC = null, nbB = null, nbP = null, nbT = 0;
+  const mapa = () => { try { return typeof map !== 'undefined' && map && map.getBounds ? map : null; } catch (e) { return null; } };
+  function maxVis(m, bb) {
+    if (!m || !ZON) return 0; let x = 0;
+    for (const z of ZON) { const b = z[1], v = m[z[0]]; if (!v || v <= x) continue;
+      if (b[2] < bb.getWest() || b[0] > bb.getEast() || b[3] < bb.getSouth() || b[1] > bb.getNorth()) continue; x = v; }
+    return x;
+  }
+  async function nbColor() {
+    const M = mapa(); if (!nbB || !M || nbC.style.display === 'none') return;
+    await zonas(); const m = await ratings(diaMad(0)), x = maxVis(m, M.getBounds());
+    nbB.style.background = x ? NIV[x][2] : '#fff'; nbB.style.color = x ? NIV[x][3] : '#123d7a'; nbB.classList.toggle('nbx', !!x);
+    nbB.textContent = x ? '❄' + x : '❄️';
+    nbB.title = x ? `Aludes y meteo — peligro máximo hoy en lo que ves: ${x} (${NIV[x][1]}). Toca para ver la zona` : 'Aludes y meteo de esta zona (sin nivel del día en datos abiertos)';
+    nbB.setAttribute('aria-label', nbB.title);
+  }
+  function nbVer() {
+    if (!nbC) return; const on = NIEVE(); nbC.style.display = on ? '' : 'none';
+    if (on) nbColor(); else if (nbP && !nbP.hidden) nbP.hidden = true;
+  }
+  const lis = (t, ks) => `<b>${t}</b>` + (ks.length ? `<ul class="alml">${ks.map(k => enl(k)).join('')}</ul>` : '<p><small>Sin fuente comprobada para esta zona.</small></p>');
+  async function nbAbre() {
+    const M = mapa(); if (!M) return abre();
+    if (!nbP) {
+      nbP = document.createElement('div'); nbP.id = 'nbP'; nbP.hidden = true; nbP.setAttribute('role', 'dialog'); nbP.setAttribute('aria-modal', 'true'); nbP.setAttribute('aria-labelledby', 'nbT');
+      nbP.innerHTML = '<div class="almcj"><button type="button" class="almX" aria-label="Cerrar">✕</button><h2 id="nbT">❄️ Nieve en esta zona</h2><div class="nbc"></div></div>';
+      document.body.append(nbP);
+      const cierra = () => { nbP.hidden = true; }; nbP.querySelector('.almX').onclick = cierra; nbP.addEventListener('click', e => { if (e.target === nbP) cierra(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && !nbP.hidden) cierra(); });
+    }
+    nbP.hidden = false; const c = nbP.querySelector('.nbc'); c.innerHTML = '<small>Cargando…</small>';
+    await zonas(); const ce = M.getCenter(), la = ce.lat, lo = ce.lng, {z: zk, id} = zonaDe(la, lo, null), z = Z[zk] || Z.eu, t0 = ++nbT;
+    const d0 = diaMad(0), d1 = diaMad(1), [m0, m1] = await Promise.all([ratings(d0), ratings(d1)]); if (t0 !== nbT) return;
+    const ofi = z.al[0] && L[z.al[0]], h = nivelTxt(m0, id), t = nivelTxt(m1, id), x = maxVis(m0, M.getBounds());
+    const niv = (h || t ? `<div class="almdia">${h ? `<div>Hoy, ${fTxt(d0)}: ${h}</div>` : `<div><small>Hoy, ${fTxt(d0)}: sin dato</small></div>`}${t ? `<div>Mañana, ${fTxt(d1)}: ${t}</div>` : ''}</div>`
+        : `<p><small>${id ? `Hoy (${fTxt(d0)}) no hay nivel publicado en los datos abiertos para esta microzona: mira el boletín oficial.` : z.al.length ? 'El nivel del día de esta zona no se publica en datos abiertos: míralo en el boletín oficial.' : 'Esta zona no tiene boletín oficial de peligro de aludes.'}</small></p>`)
+      + (x ? `<p><small>Peligro máximo hoy (${fTxt(d0)}) en lo que ves en pantalla: ${caja(x)}</small></p>` : '')
+      + (ofi ? `<p><small>Boletín oficial: <a href="${esc(ofi[1])}" target="_blank" rel="noopener noreferrer">${esc(ofi[0])}</a>${h || t || x ? ' — nivel tomado de los datos abiertos de EAWS, que recogen los boletines oficiales' : ''}.</small></p>` : '');
+    const ex = z.ex, de = f => ex.filter(k => (EXC[k] || '').includes(f));
+    c.innerHTML = `<p class="almz">Centro del mapa: <b>${esc(z.n)}</b>${id ? ` <small>(microzona EAWS ${esc(NOMID(id))})</small>` : ''}<br><small>Mueve el mapa y vuelve a tocar ❄️ para otra zona.</small></p>`
+      + `<p class="almav">⚠️ Consulta siempre el boletín oficial completo antes de salir; el nivel puede cambiar a lo largo del día.</p>`
+      + (z.nota ? `<p class="almnota">${esc(z.nota)}</p>` : '') + `<b>Peligro de aludes del día</b>${niv}`
+      + `<b>Boletines de aludes</b><ol class="alml">${z.al.map(k => enl(k)).join('')}<li><a href="${EAWS[1]}" target="_blank" rel="noopener noreferrer">${esc(EAWS[0])}</a> ${chip('i')}<br><small>${esc(EAWS[2])}</small></li></ol>`
+      + `<b>Meteo de montaña</b><ol class="alml">${z.me.map(k => enl(k)).join('')}${modelos(la, lo)}</ol>`
+      + lis('🚗 Puertos y carreteras', de('c')) + lis('📋 Partes de nieve', de('p')) + lis('📷 Webcams', de('w'))
+      + `<b>🆘 Rescate</b><p>${z.t}</p>${vecina(zk, la, lo)}`
+      + `<p><button type="button" class="almtodo">❄️ Aludes y meteo: todas las zonas</button></p>`;
+    c.querySelector('.almtodo').onclick = () => { nbP.hidden = true; abre(); };
+  }
+  function nbInicia() {
+    const M = mapa(), LF = window.L; if (!M || !LF) return;   // ojo: aquí «L» es la tabla de fuentes
+    const C = LF.Control.extend({options: {position: 'topright'}, onAdd() {
+      const d = LF.DomUtil.create('div', 'leaflet-control nbW'); nbB = LF.DomUtil.create('button', 'nbB', d); nbB.type = 'button'; nbB.textContent = '❄️';
+      LF.DomEvent.disableClickPropagation(d); LF.DomEvent.disableScrollPropagation(d); nbB.onclick = nbAbre; return d; }});
+    new C().addTo(M); nbC = nbB.parentNode; nbC.style.display = 'none';
+    let tm = 0; M.on('moveend', () => { clearTimeout(tm); tm = setTimeout(nbColor, 400); });
+    document.addEventListener('change', e => { if (e.target && e.target.matches && e.target.matches('input.act, input.t')) nbVer(); });
+    nbVer(); setTimeout(nbVer, 1500); setTimeout(nbVer, 5000);   // la selección guardada se restaura al cargar
+  }
+  window.cmAludes = {ficha, abre, nieve: nbAbre};
   function inicia() {
     const st = document.createElement('style'); st.textContent = css; document.head.append(st);
     const b = document.createElement('button'); b.id = 'almBtn'; b.type = 'button'; b.textContent = '❄️ Aludes y meteo de montaña'; b.title = 'Boletines de peligro de aludes y meteo de montaña por zonas'; b.onclick = abre;
     const ancla = document.getElementById('amBtn') || document.getElementById('novP') || document.querySelector('.cabh');
     if (ancla && ancla.parentNode) ancla.parentNode.insertBefore(b, ancla.nextSibling);
     if (location.hash === '#aludes-meteo') abre();
+    try { nbInicia(); } catch (e) {}
     addEventListener('hashchange', () => { if (location.hash === '#aludes-meteo') abre(); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', inicia); else setTimeout(inicia, 0);
