@@ -1,3 +1,4 @@
+// CanterMaps v3.62 (2026-12-11 11:40, chat CanterMaps menú; encargo de Rafael 11:09): MENÚ ☰ — la barra de arriba queda en buscador + ☰; el menú (panel lateral, botones grandes con descripción) tiene Actualizar, Proponer, Compartir, Guardar sin cobertura, Información, Idioma, Boletín de nieve (sección «Aludes y meteo») y Material a retirar (sección «Avisos de material», con nº y punto rojo en ☰ si hay avisos de los últimos 6 meses). Se cierra con ✕, tocando fuera, Esc o atrás. Los botones de antes quedan ocultos y el menú los pulsa (mismos manejadores).
 // CanterMaps v3.61 (2026-12-11 11:05, chat CanterMaps fotos reales avisos): FOTOS REALES en «⚠️ Avisos de material» (avisos-material.js/.json, img/material/avisos/); en app.js solo cambia APP_V.
 // CanterMaps v3.60 (2026-12-11 02:24, chat CanterMaps nieve filtros): FILTROS DE NIEVE en «Filtros ▾» de raquetas (nivel R, iniciación/familias, desnivel, km, horas, circular, altitud, exposición, orientación, regulación), esquí de travesía (nivel, Toponeige, desnivel, cumbre, orientación, exposición, un día), hielo y mixto (WI, M, global, cascada/goulotte, compromiso), alpinismo y crestas (global F–ED, desnivel, cumbre, compromiso, exposición) y esquí nórdico (km, altitud, alquiler, raquetas, escuela, skating, iluminado, gratis); «Incluir las que no tienen el dato» marcada de serie (propuestas/filtros-nieve.md).
 // CanterMaps v3.59 (2026-12-11 01:44, chat CanterMaps arreglo satélite; avisos de Rafael 2026-12-11 00:25–00:27): SATÉLITE nítido en las fronteras — cada ortofoto nacional (PNOA España y Canarias, IGN Francia, swisstopo, basemap.at, DGT Portugal) se pinta SOLO dentro del contorno de su país (geo/contornos-sat.json, Natural Earth); fuera queda Sentinel-2 de EOX. Antes el relleno borroso del PNOA tapaba Francia en el Pirineo. Aviso de fallo 🐞 sin duplicados (fallo.js: identificador único por aviso, sin reintento si el servidor tarda, «Enviando…/Enviado»).
@@ -2301,7 +2302,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.61';
+const APP_V = 'v3.62';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
@@ -2322,7 +2323,7 @@ function esperaControl(sw, candidato) {
   });
 }
 try { const inst = (matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true || /[?&]pruebas\b/.test(location.search) || localStorage.getItem('e114-pruebas');
-  const b = $('btnAct'); if (b && inst) { b.hidden = false; b.onclick = async () => {
+  const b = $('btnAct'); if (b) { if (inst) b.hidden = false; b.onclick = async () => {
     if (navigator.onLine === false) { estado('Sin conexión: conservamos la versión guardada.'); return; }
     const icono = b.textContent;
     b.disabled = true; b.textContent = '⏳'; estado('Buscando una versión nueva…');
@@ -2738,6 +2739,42 @@ $('btnTopInst').onclick = async () => { gEvento('boton-instalar'); const pr = pr
   promptInst = null; try { pr.prompt(); const r = await pr.userChoice; gEvento(r && r.outcome === 'accepted' ? 'acepta' : 'rechaza'); if (r && r.outcome === 'accepted') guardado(); } catch (e) {} pintaInst(); };
 addEventListener('appinstalled', pintaInst); pintaInst();
 $('btnShare').onclick = () => { try { window.GC && GC.compartir('mapa'); } catch (e) {} comparte('Mapa de actividades', INVITA, MAPA_URL); };
+// ---------- v3.62 (2026-12-11, chat CanterMaps menú; encargo de Rafael 11:09): MENÚ ☰ ----------
+// La barra de arriba queda en buscador + ☰. Los botones de antes siguen en el DOM (ocultos en #topOld) y cada opción
+// del menú los pulsa, así se reutilizan sus manejadores (también el delegado de edicion.js para «➕»).
+(() => {
+  const D = $('menuD'), B = $('btnMenu'); if (!D || !B) return;
+  let push = false, tras = null;
+  const items = () => [...D.querySelectorAll('[role=menuitem]')].filter(x => !x.hidden);
+  const pinta = () => { const ti = $('btnTopInst'); D.querySelector('[data-mn=inst]').hidden = !!(ti && ti.hidden); };
+  function abre() { pinta(); D.hidden = false; B.setAttribute('aria-expanded', 'true');
+    try { history.pushState({cmMenu: 1}, ''); push = true; } catch (e) { push = false; }
+    setTimeout(() => { const i = items()[0]; if (i) i.focus(); }, 30); }
+  function fin() { D.hidden = true; B.setAttribute('aria-expanded', 'false'); const f = tras; tras = null; if (f) setTimeout(f, 0); else B.focus(); }
+  function cierra(f) { if (D.hidden) return; tras = f || null; if (push) { push = false; history.back(); } else fin(); }
+  addEventListener('popstate', () => { if (!D.hidden) { push = false; fin(); } });
+  B.onclick = abre; $('menuX').onclick = () => cierra();
+  D.addEventListener('click', e => { if (e.target === D) cierra(); });
+  D.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { e.preventDefault(); cierra(); return; }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { const l = items(), k = l.indexOf(document.activeElement); e.preventDefault();
+      const n = l[(k + (e.key === 'ArrowDown' ? 1 : l.length - 1)) % l.length]; if (n) n.focus(); }
+    if (e.key === 'Tab') { const l = [$('menuX'), ...items()], k = l.indexOf(document.activeElement);
+      if (e.shiftKey && k <= 0) { e.preventDefault(); l[l.length - 1].focus(); } else if (!e.shiftKey && k === l.length - 1) { e.preventDefault(); l[0].focus(); } } });
+  const ACC = {
+    act: () => $('btnAct').click(), prop: () => $('btnAnadir').click(), share: () => $('btnShare').click(), inst: () => $('btnTopInst').click(),
+    info: () => $('btnInfo').click(), lang: () => $('btnLang').click(),
+    nieve: () => { if (window.cmAludes && cmAludes.abre) cmAludes.abre(); else location.hash = '#aludes-meteo'; },
+    aviso: () => { if (window.cmAvisosMaterial) cmAvisosMaterial(); else location.hash = '#avisos-material'; } };
+  D.querySelectorAll('[data-mn]').forEach(b => { b.onclick = () => { const f = ACC[b.dataset.mn]; try { gEvento('menu-' + b.dataset.mn); } catch (e) {} cierra(f); }; });
+  // Avisos de material de los últimos 6 meses (misma regla que avisos-material.js): número en la opción y punto en ☰
+  const h6 = (() => { const d = new Date(); d.setMonth(d.getMonth() - 6); return d.toISOString().slice(0, 10); })();
+  fetch('avisos-material.json').then(r => r.json()).then(j => {
+    const n = (j.avisos || []).filter(a => !!a.fecha && (a.fecha.length === 7 ? a.fecha + '-31' : a.fecha) >= h6).length;
+    if (!n) return; const s = $('menuAvN'); s.textContent = n; s.title = n + (n === 1 ? ' aviso' : ' avisos') + ' de los últimos 6 meses'; s.hidden = false;
+    $('menuPto').hidden = false; B.setAttribute('aria-label', B.getAttribute('aria-label') + ' (' + n + (n === 1 ? ' aviso' : ' avisos') + ' de material recientes)');
+  }).catch(() => {});
+})();
 // v2.23: origen de un punto que no es de la tabla de España: x = agua/servicios/duchas, y<capa> = capas (escalada, montaña…), eu = fuera de España
 function origenLL(la, lo) {
   if (X.some(x => x.la === la && x.lo === lo)) return 'x';
