@@ -1,11 +1,11 @@
 {
  "v": 1,
- "generado": "2026-12-11T14:22:05Z",
+ "generado": "2026-12-11T19:00:21Z",
  "aludes": {
-  "generado": "2026-12-11T14:21:11Z",
+  "generado": "2026-12-11T18:52:11Z",
   "temporada": true,
   "vigilar": true,
-  "ultimo_boletin": "2026-12-11T07:02:03+00:00",
+  "ultimo_boletin": "2026-12-11T16:00:00+01:00",
   "activos": [
    "andorra",
    "aragon",
@@ -17,8 +17,8 @@
   "max_horas": 24
  },
  "datos_mapa": {
-  "fecha": "2026-12-11T05:59:55Z",
-  "ultimo_cambio": "2026-12-11T01:24:53Z",
+  "fecha": "2026-12-11T17:42:42Z",
+  "ultimo_cambio": "2026-12-11T17:42:38Z",
   "max_horas": 72
  },
  "reglas": "Avisar solo si se para: aludes.generado con más de 24 h cuando aludes.vigilar es true (diciembre–mayo o con boletines activos); datos_mapa.fecha con más de 3 días."
