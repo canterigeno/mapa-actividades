@@ -1,5 +1,5 @@
 {
- "version": "faltan-invierno v1 (2026-12-10 23:36, CanterMaps invierno — deportista local)",
+ "version": "faltan-invierno v2 (2026-12-11 02:50, CanterMaps nieve filtros) · antes: faltan-invierno v1 (2026-12-10 23:36, CanterMaps invierno — deportista local)",
  "nota": "Itinerarios de hielo, mixto, corredores, alpinismo, crestas, raquetas y esquí de montaña de España que citan fuentes locales pero NO se han puesto en el mapa (sin posición publicada, duplicado, posible solape o sin fuente local), y regulaciones sin texto definitivo leído o sin zona clara. Solo datos factuales con su fuente.",
  "itinerarios": [
   {
@@ -1446,5 +1446,328 @@
   {
    "nota": "Regulación de Picos de Europa: el PRUG se aprobó en 2026 (Asturias, Decreto 21/2026) pero no se ha leído el articulado; no se ha puesto aviso. Faltan también Gredos (Parque Regional), Alt Pirineu, Posets-Maladeta, Cadí-Moixeró y el Valle de Arán."
   }
- ]
+ ],
+ "nieve_filtros_2026_12_11": {
+  "pendientes": [
+   {
+    "nombre": "Lakeleta — tubo Este (esquí)",
+    "actividad": "corredor",
+    "zona": "Pirineo navarro (Belagua)",
+    "provincia": "Navarra",
+    "municipio": "Isaba",
+    "lat": null,
+    "lon": null,
+    "pt": "sin posición publicada (sale al collado de Arrakogoiti)",
+    "pf": null,
+    "posicion_deducida": false,
+    "dificultad": "F, E1/3.2",
+    "r": null,
+    "topo": "3.2",
+    "wi": null,
+    "m": null,
+    "dn": 800,
+    "km": null,
+    "du": "5 h",
+    "circular": null,
+    "alt_max": 1905,
+    "alt_ini": null,
+    "pend": 40,
+    "or": "E",
+    "long": null,
+    "aprox": "1 h",
+    "glaciar": null,
+    "crampones": null,
+    "refugio": null,
+    "ref_url": null,
+    "ep": null,
+    "ac": "Venta de Juan Pito, camino de Arrakogoiti",
+    "fn": "Pyrenaica nº 267 (P. Viscarret / A. Urtasun), «Esquí y alpinismo en Belagua»",
+    "fu": "https://pyrenaica.emf.eus/wp-content/uploads/hemeroteka/267/pdf/pyrenaica_267_67.pdf",
+    "track": null,
+    "reg": "Reserva Natural de Larra",
+    "ru": null,
+    "fx": [],
+    "global": "F",
+    "motivo": "sin posición publicada"
+   },
+   {
+    "nombre": "Moncayo con esquís desde Cueva de Ágreda (Trasmoncayo)",
+    "actividad": "esquí de travesía",
+    "zona": "Ibérica (Moncayo)",
+    "provincia": "Soria",
+    "municipio": "Cueva de Ágreda",
+    "lat": 41.7872,
+    "lon": -1.8393,
+    "pt": "cumbre del Moncayo (coordenadas aproximadas, no publicadas por la fuente)",
+    "pf": null,
+    "posicion_deducida": true,
+    "dificultad": "S2.1, E1 (Nevasport)",
+    "r": null,
+    "topo": null,
+    "wi": null,
+    "m": null,
+    "dn": 1000,
+    "km": null,
+    "du": "4–5 h",
+    "circular": null,
+    "alt_max": 2315,
+    "alt_ini": 1300,
+    "pend": 30,
+    "or": "NE-E",
+    "long": null,
+    "aprox": null,
+    "glaciar": null,
+    "crampones": null,
+    "refugio": null,
+    "ref_url": null,
+    "ep": "enero-marzo",
+    "ac": "Cueva de Ágreda (SO-P-2106), parte alta del pueblo; río Trasmoncayo → El Manadero → canal a la cresta; bajada por collado de Castilla y Peña Negrilla",
+    "fn": "Revista NIX / Nevasport (Quique R., 12/01/2025)",
+    "fu": "https://www.nevasport.com/nix/art/67365/moncayo-la-cupula-dle-viento/",
+    "track": null,
+    "reg": "Parque Natural del Moncayo",
+    "ru": null,
+    "fx": [
+     [
+      "Aviso de la fuente: riesgo de alud en el circo de El Cucharón (cara N), no en esta ruta",
+      "https://www.nevasport.com/nix/art/67365/moncayo-la-cupula-dle-viento/"
+     ]
+    ],
+    "global": null,
+    "motivo": "posición deducida o aproximada"
+   },
+   {
+    "nombre": "Moncayo invernal circular: Cueva de Ágreda–Cerro San Juan–Moncayo–Peña Negrilla",
+    "actividad": "alpinismo invernal",
+    "zona": "Ibérica (Moncayo)",
+    "provincia": "Soria",
+    "municipio": "Cueva de Ágreda",
+    "lat": 41.7872,
+    "lon": -1.8393,
+    "pt": "cumbre del Moncayo (coordenadas aproximadas, no publicadas por la fuente)",
+    "pf": null,
+    "posicion_deducida": true,
+    "dificultad": "física alta, técnica alta (Pegaso); variante ida y vuelta Moncayo–Peña Negrilla 14 km/+1235 m, física y técnica media",
+    "r": null,
+    "topo": null,
+    "wi": null,
+    "m": null,
+    "dn": 1645,
+    "km": 16.9,
+    "du": "8 h",
+    "circular": true,
+    "alt_max": 2315,
+    "alt_ini": null,
+    "pend": null,
+    "or": null,
+    "long": null,
+    "aprox": null,
+    "glaciar": null,
+    "crampones": true,
+    "refugio": null,
+    "ref_url": null,
+    "ep": "invierno (salida del 25/01/2025)",
+    "ac": "Cueva de Ágreda, junto al bar",
+    "fn": "A.D. Grupo de Montaña Pegaso (programa de actividad)",
+    "fu": "https://montanapegaso.es/carteles/2025/Negri2025_info.pdf",
+    "track": null,
+    "reg": "Parque Natural del Moncayo",
+    "ru": null,
+    "fx": [],
+    "global": null,
+    "motivo": "posición deducida o aproximada"
+   },
+   {
+    "nombre": "Pico Cornón desde Santa María del Puerto (Somiedo)",
+    "actividad": "esquí de travesía",
+    "zona": "Cantábrica (Somiedo)",
+    "provincia": "Asturias / León",
+    "municipio": "Somiedo",
+    "lat": 43.02847,
+    "lon": -6.30648,
+    "pt": "cumbre — OpenStreetMap",
+    "pf": "https://www.openstreetmap.org/node/8096811487",
+    "posicion_deducida": false,
+    "dificultad": "alta (ruta oficial a pie, Turismo Asturias)",
+    "r": null,
+    "topo": null,
+    "wi": null,
+    "m": null,
+    "dn": 1200,
+    "km": 7.8,
+    "du": "4 h 30 min (a pie)",
+    "circular": false,
+    "alt_max": 2188,
+    "alt_ini": 1486,
+    "pend": null,
+    "or": null,
+    "long": null,
+    "aprox": null,
+    "glaciar": null,
+    "crampones": null,
+    "refugio": null,
+    "ref_url": null,
+    "ep": "enero-abril",
+    "ac": "Santa María del Puerto, Puerto de Somiedo (1486 m)",
+    "fn": "Turismo Asturias — Pico Cornón",
+    "fu": "https://www.turismoasturias.es/descubre/naturaleza/rutas/ascensiones/pico-cornon",
+    "track": null,
+    "reg": "Parque Natural de Somiedo (urogallo)",
+    "ru": null,
+    "fx": [
+     [
+      "Geographica (raquetas, 15/02/2025)",
+      "https://geographica.es/uploads/viajes/v4220-somiedo-y-leitariegos-con-raquetas.pdf"
+     ]
+    ],
+    "global": null,
+    "motivo": "revisar: datos de la ruta a pie (Cornón) o punto tomado de otra vía de Camptocamp (La Galana)"
+   },
+   {
+    "nombre": "La Galana desde la Plataforma de Gredos (invernal, circular)",
+    "actividad": "raquetas",
+    "zona": "Gredos",
+    "provincia": "Ávila",
+    "municipio": "Hoyos del Espino",
+    "lat": 40.25592,
+    "lon": -5.29968,
+    "pt": "cumbre de La Galana — Camptocamp (punto de la vía Portilla de la Muesca) (lat/lon tomadas de montana-camptocamp.json)",
+    "pf": null,
+    "posicion_deducida": false,
+    "dificultad": "física muy alta, técnica alta (Pegaso)",
+    "r": null,
+    "topo": null,
+    "wi": null,
+    "m": null,
+    "dn": 1290,
+    "km": 20.2,
+    "du": null,
+    "circular": true,
+    "alt_max": 2564,
+    "alt_ini": 1760,
+    "pend": null,
+    "or": null,
+    "long": null,
+    "aprox": null,
+    "glaciar": null,
+    "crampones": null,
+    "refugio": null,
+    "ref_url": null,
+    "ep": "invierno",
+    "ac": "Plataforma de Gredos (1760 m)",
+    "fn": "A.D. Grupo de Montaña Pegaso (programa de actividad) — Gredos invernal 2025",
+    "fu": "https://montanapegaso.es/carteles/2025/GREDOSINV2025_info.pdf",
+    "track": null,
+    "reg": "Parque Regional de la Sierra de Gredos",
+    "ru": null,
+    "fx": [],
+    "global": null,
+    "motivo": "revisar: datos de la ruta a pie (Cornón) o punto tomado de otra vía de Camptocamp (La Galana)"
+   },
+   {
+    "nombre": "Raquetas a la Laguna del Buey por el Pico Buey desde Santa Inés",
+    "actividad": "raquetas",
+    "zona": "Ibérica (Urbión)",
+    "provincia": "Soria",
+    "municipio": "Vinuesa",
+    "lat": null,
+    "lon": null,
+    "pt": "sin posición publicada (punto de nieve de Santa Inés)",
+    "pf": null,
+    "posicion_deducida": false,
+    "dificultad": "media",
+    "r": null,
+    "topo": null,
+    "wi": null,
+    "m": null,
+    "dn": 281,
+    "km": 5,
+    "du": "3 h",
+    "circular": null,
+    "alt_max": 2034,
+    "alt_ini": 1753,
+    "pend": null,
+    "or": null,
+    "long": null,
+    "aprox": null,
+    "glaciar": null,
+    "crampones": null,
+    "refugio": null,
+    "ref_url": null,
+    "ep": "febrero (salida guiada anual)",
+    "ac": "Punto de nieve de Santa Inés; reunión en la Casa del Parque de la Laguna Negra",
+    "fn": "El Mirón de Soria — ruta guiada de la Fundación Patrimonio Natural (2016)",
+    "fu": "https://elmirondesoria.es/cyl/junta-de-castilla-y-leon/ruta-con-raquetas-de-nieve-por-el-entorno-de-la-laguna-negra-de-urbion/amp",
+    "track": null,
+    "reg": "Parque Natural Laguna Negra y Circos Glaciares de Urbión",
+    "ru": null,
+    "fx": [],
+    "global": null,
+    "motivo": "sin posición publicada"
+   }
+  ],
+  "resueltos_al_mapa": [
+   "Circuito de raquetas de nieve de Gabardito",
+   "Circuito de raquetas de nieve El Ferial (Utzigagna)",
+   "Lakora — cara norte (esquí)",
+   "Peña Trevinca con esquís desde la Laguna de los Peces",
+   "Catoute invernal desde Colinas del Campo de Martín Moro",
+   "La Mira con esquís desde el refugio Elola",
+   "Pico del Lobo invernal: La Pinilla–Tres Provincias–Somosierra",
+   "La Covacha con esquís desde el Puerto de Umbrías"
+  ],
+  "fuentes_locales": {
+   "Pirineo": [
+    [
+     "Senditur (circuitos de raquetas señalizados)",
+     "https://www.senditur.com/es/categoria/comarcas/los-pirineos/"
+    ],
+    [
+     "Pyrenaica (hemeroteca EMF)",
+     "https://pyrenaica.emf.eus/"
+    ]
+   ],
+   "Cantábrica": [
+    [
+     "Turismo Asturias — rutas de montañeros",
+     "https://www.turismoasturias.es/descubre/naturaleza/rutas/ascensiones/pico-cornon"
+    ],
+    [
+     "Fundación Patrimonio Natural CyL — fichas de montañas",
+     "https://patrimonionatural.org/ficheros/fichasmontanasdecastillayleonpdf091210_103223.pdf"
+    ]
+   ],
+   "Gredos-Guadarrama": [
+    [
+     "A.D. Grupo de Montaña Pegaso (programas con datos)",
+     "https://www.montanapegaso.es/"
+    ],
+    [
+     "Revista NIX / Nevasport",
+     "https://www.nevasport.com/nix/"
+    ]
+   ],
+   "Sierra Nevada": [
+    [
+     "Pyrenaica nº 168 (J. Sánchez) — ya usada",
+     "https://pyrenaica.emf.eus/wp-content/uploads/hemeroteka/168/pdf/pyrenaica_168_16.pdf"
+    ],
+    [
+     "Spanish Highs (guías locales) — no leída",
+     "https://spanishhighs.com/guidebook/post/winter-mountaineering-routes-veleta/"
+    ]
+   ],
+   "Ibérica": [
+    [
+     "Revista NIX / Nevasport — Moncayo",
+     "https://www.nevasport.com/nix/art/67365/moncayo-la-cupula-dle-viento/"
+    ],
+    [
+     "Casa del Parque Laguna Negra (Patrimonio Natural)",
+     "https://www.turismocastillayleon.com/es/naturaleza/parque-natural-laguna-negra-circos-glaciares-urbion"
+    ]
+   ],
+   "Andorra": []
+  }
+ }
 }

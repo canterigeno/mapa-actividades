@@ -1,5 +1,5 @@
 {
- "version": "faltan-nordico v3 (2026-12-10 23:05, deportista local cat) · antes: faltan-nordico v2 (2026-12-10 13:50, deportista local cat)",
+ "version": "faltan-nordico v4 (2026-12-11 02:55, CanterMaps nieve filtros) · antes: faltan-nordico v3 (2026-12-10 23:05, deportista local cat) · antes: faltan-nordico v2 (2026-12-10 13:50, deportista local cat)",
  "nota": "Estaciones o circuitos de esquí nórdico de España que faltan en el tipo nuevo «Esquí nórdico» porque OpenStreetMap no tiene la estación ni sus pistas nordic (sin coordenadas reutilizables). Para revisar: confirmar que siguen abiertas y su posición. v2: Tavascan y Virós-Vallferrera pasan al mapa con la posición de Wikidata; Bonabé, Pineta, Linza, Abodi, La Ragua y Griegos siguen aquí con su estado. v3: Puerto de la Ragua pasa al mapa (decisión de Rafael 23:04; posición de OSM citada).",
  "faltan": [
   {
@@ -37,5 +37,264 @@
    "enlace": "https://www.openstreetmap.org/search?query=Griegos",
    "estado": "no se encuentra ninguna estación ni circuito de fondo activo en fuentes oficiales ni en prensa: probablemente no existe o es histórico; quitar de la lista si se confirma"
   }
- ]
+ ],
+ "nieve_filtros_2026_12_11": {
+  "nota": "Estaciones nuevas de Aragón con posición DEDUCIDA (nodo OSM de un refugio, parador o núcleo, no de la pista): no van al mapa hasta confirmar el punto de salida de las pistas. Datos y fuentes de cada una.",
+  "nuevas": [
+   {
+    "nombre": "Espacio Nórdico Pineta",
+    "municipio": "Bielsa",
+    "provincia": "Huesca",
+    "ccaa": "Aragón",
+    "lat": 42.6793,
+    "lon": 0.0849,
+    "pos_fuente": "OSM node 470486788 (Parador de Bielsa); según la prensa los aparcamientos de las pistas están poco antes del Parador",
+    "posicion_deducida": true,
+    "km": 24,
+    "alt_min": null,
+    "alt_max": null,
+    "clasico": null,
+    "skating": null,
+    "alquiler": true,
+    "raquetas": true,
+    "raquetas_km": null,
+    "iluminado": null,
+    "escuela": true,
+    "precio": null,
+    "web": null,
+    "fuentes": [
+     [
+      "Carreras de Montaña (2023)",
+      "https://carrerasdemontana.com/2023/02/11/espacio-nordico-pineta-esqui-de-fondo-mayayo/"
+     ],
+     [
+      "Travesía Pirenaica – cross-country skiing Pyrenees (secundaria)",
+      "https://travesiapirenaica.com/en/cross-country-skiing-pyrenees/"
+     ]
+    ],
+    "consultado": "2026-12-11",
+    "nota": "4 pistas (Felqueral, Pradas, Ronatiza, Mañaneto); sale de faltan-nordico.json"
+   },
+   {
+    "nombre": "Linza (esquí de fondo)",
+    "municipio": "Ansó",
+    "provincia": "Huesca",
+    "ccaa": "Aragón",
+    "lat": 42.8983,
+    "lon": -0.7995,
+    "pos_fuente": "OSM way 320664347 (Refugio de Linza); circuitos junto al refugio según prensa",
+    "posicion_deducida": true,
+    "km": 7.5,
+    "alt_min": null,
+    "alt_max": null,
+    "clasico": null,
+    "skating": null,
+    "alquiler": null,
+    "raquetas": null,
+    "raquetas_km": null,
+    "iluminado": null,
+    "escuela": null,
+    "precio": "10 € (Travesía Pirenaica; temporada no indicada)",
+    "web": null,
+    "fuentes": [
+     [
+      "Travesía Pirenaica – cross-country skiing Pyrenees (secundaria)",
+      "https://travesiapirenaica.com/en/cross-country-skiing-pyrenees/"
+     ],
+     [
+      "Sportaragon",
+      "https://www.sportaragon.com/linza-escenario-del-campeonato-de-espana-de-esqui-de-fondo"
+     ]
+    ],
+    "consultado": "2026-12-11",
+    "nota": "sale de faltan-nordico.json; sin web oficial"
+   },
+   {
+    "nombre": "Espacio nórdico de Lizara",
+    "municipio": "Aragüés del Puerto",
+    "provincia": "Huesca",
+    "ccaa": "Aragón",
+    "lat": 42.7641,
+    "lon": -0.6341,
+    "pos_fuente": "OSM way 320664348 (Refugio de Lizara)",
+    "posicion_deducida": true,
+    "km": 5,
+    "alt_min": null,
+    "alt_max": null,
+    "clasico": null,
+    "skating": null,
+    "alquiler": null,
+    "raquetas": null,
+    "raquetas_km": null,
+    "iluminado": null,
+    "escuela": null,
+    "precio": null,
+    "web": null,
+    "fuentes": [
+     [
+      "Travesía Pirenaica – cross-country skiing Pyrenees (secundaria)",
+      "https://travesiapirenaica.com/en/cross-country-skiing-pyrenees/"
+     ],
+     [
+      "Sportaragon (2021)",
+      "https://sportaragon.com/mas-de-200-kilometros-para-esquiar-en-aragon"
+     ]
+    ],
+    "consultado": "2026-12-11",
+    "nota": "4 pistas; estado actual sin confirmar en fuente oficial"
+   },
+   {
+    "nombre": "Gabardito (Oza-Gabardito)",
+    "municipio": "Valle de Hecho",
+    "provincia": "Huesca",
+    "ccaa": "Aragón",
+    "lat": 42.7826,
+    "lon": -0.7127,
+    "pos_fuente": "OSM node 1241928137 (paraje de Gabardito)",
+    "posicion_deducida": true,
+    "km": null,
+    "alt_min": null,
+    "alt_max": null,
+    "clasico": null,
+    "skating": null,
+    "alquiler": null,
+    "raquetas": true,
+    "raquetas_km": null,
+    "iluminado": null,
+    "escuela": null,
+    "precio": null,
+    "web": null,
+    "fuentes": [
+     [
+      "Travesía Pirenaica – cross-country skiing Pyrenees (secundaria)",
+      "https://travesiapirenaica.com/en/cross-country-skiing-pyrenees/"
+     ],
+     [
+      "Senditur – circuito de raquetas de Gabardito",
+      "https://www.senditur.com/es/ruta/circuito-de-raquetas-de-nieve-de-gabardito/"
+     ]
+    ],
+    "consultado": "2026-12-11",
+    "nota": "km no publicados; circuito infantil según Sportaragon 2021"
+   },
+   {
+    "nombre": "Circuito nórdico del Balneario de Panticosa",
+    "municipio": "Panticosa",
+    "provincia": "Huesca",
+    "ccaa": "Aragón",
+    "lat": 42.7611,
+    "lon": -0.2326,
+    "pos_fuente": "OSM way 138422907 (Balneario de Panticosa)",
+    "posicion_deducida": true,
+    "km": 5.5,
+    "alt_min": 1636,
+    "alt_max": null,
+    "clasico": null,
+    "skating": null,
+    "alquiler": null,
+    "raquetas": null,
+    "raquetas_km": null,
+    "iluminado": null,
+    "escuela": null,
+    "precio": null,
+    "web": null,
+    "fuentes": [
+     [
+      "Travesía Pirenaica – cross-country skiing Pyrenees (secundaria)",
+      "https://travesiapirenaica.com/en/cross-country-skiing-pyrenees/"
+     ],
+     [
+      "Esquiades (noticia)",
+      "https://www.esquiades.com/en/news/balneario-de-panticosa-opens-with-6-kilometers-of-skiing-and-several-new-features"
+     ]
+    ],
+    "consultado": "2026-12-11",
+    "nota": "3 pistas (circuito homologado FIS según Sportaragon 2021); 5,5 km vs ~6 km según fuente"
+   },
+   {
+    "nombre": "Circuitos de fondo de Candanchú",
+    "municipio": "Aísa",
+    "provincia": "Huesca",
+    "ccaa": "Aragón",
+    "lat": 42.7854,
+    "lon": -0.5267,
+    "pos_fuente": "OSM node 251164135 (núcleo de Candanchú)",
+    "posicion_deducida": true,
+    "km": 15,
+    "alt_min": null,
+    "alt_max": null,
+    "clasico": null,
+    "skating": null,
+    "alquiler": null,
+    "raquetas": null,
+    "raquetas_km": null,
+    "iluminado": null,
+    "escuela": null,
+    "precio": "8 € (Travesía Pirenaica; temporada no indicada)",
+    "web": null,
+    "fuentes": [
+     [
+      "Travesía Pirenaica – cross-country skiing Pyrenees (secundaria)",
+      "https://travesiapirenaica.com/en/cross-country-skiing-pyrenees/"
+     ],
+     [
+      "Sportaragon – Candanchú se suma a los espacios nórdicos",
+      "https://sportaragon.com/candanchu-se-suma-a-los-espacios-nordicos-de-aragon"
+     ]
+    ],
+    "consultado": "2026-12-11",
+    "nota": "posición exacta de las pistas de fondo desconocida"
+   },
+   {
+    "nombre": "Espacio nórdico de Fanlo – Valle de Vió",
+    "municipio": "Fanlo",
+    "provincia": "Huesca",
+    "ccaa": "Aragón",
+    "lat": 42.5715,
+    "lon": 0.0185,
+    "pos_fuente": "OSM way 1582461173 (Valle de Vió)",
+    "posicion_deducida": true,
+    "km": 35,
+    "alt_min": null,
+    "alt_max": null,
+    "clasico": null,
+    "skating": null,
+    "alquiler": null,
+    "raquetas": null,
+    "raquetas_km": null,
+    "iluminado": null,
+    "escuela": null,
+    "precio": null,
+    "web": null,
+    "fuentes": [
+     [
+      "Travesía Pirenaica – cross-country skiing Pyrenees (secundaria)",
+      "https://travesiapirenaica.com/en/cross-country-skiing-pyrenees/"
+     ]
+    ],
+    "consultado": "2026-12-11",
+    "nota": "solo una fuente secundaria; confirmar que sigue abierto antes de publicar"
+   }
+  ],
+  "sin_cambios": {
+   "Abodi": "sin fuente nueva que confirme funcionamiento ni posición",
+   "Bonabé": "sigue fuera del dossier 2025-26 de Lleida",
+   "Griegos": "sin fuente; probable histórico"
+  },
+  "avisos": [
+   "Precio Lleida es de 2025-26; el dossier 2026-27 no se localizó",
+   "URLs no leídas por permiso no concedido: guils.com, esquilarrabelagua.com/tarifas, llanosdelhospital.com/espacionordico, web.sierranevada.es",
+   "ariegepyrenees.com prohíbe a Claude en robots.txt: solo enlazado",
+   "Nuevas de Aragón con posición de un refugio/núcleo de OSM, no de la pista: posicion_deducida=true"
+  ],
+  "fuentes_locales": [
+   "Dossier anual de neu de la Diputació de Lleida (aralleida.cat) y Tot Nòrdic (totnordic.com)",
+   "sportaragon.com (crónicas de apertura de espacios nórdicos de Aragón)",
+   "Turismo de Aragón – nieve en Aragón (robots no accesible)",
+   "Nordic France y Alti-Mag (fichas de domaines nordiques)",
+   "Turismo Castilla y León / Turismo Asturias (fichas de estaciones)",
+   "Webs propias de refugios guardados (Linza, Lizara, Pineta)",
+   "RFEDI/FADI calendarios de fondo (dónde hay pistas trazadas)"
+  ]
+ }
 }

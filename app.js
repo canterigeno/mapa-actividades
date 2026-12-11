@@ -1,3 +1,4 @@
+// CanterMaps v3.60 (2026-12-11 03:00, chat CanterMaps nieve filtros): FILTROS DE NIEVE en «Filtros ▾» de raquetas (nivel R, iniciación/familias, desnivel, km, horas, circular, altitud, exposición, orientación, regulación), esquí de travesía (nivel, Toponeige, desnivel, cumbre, orientación, exposición, un día), hielo y mixto (WI, M, global, cascada/goulotte, compromiso), alpinismo y crestas (global F–ED, desnivel, cumbre, compromiso, exposición) y esquí nórdico (km, altitud, alquiler, raquetas, escuela, skating, iluminado, gratis); «Incluir las que no tienen el dato» marcada de serie (propuestas/filtros-nieve.md).
 // CanterMaps v3.59 (2026-12-11 01:44, chat CanterMaps arreglo satélite; avisos de Rafael 2026-12-11 00:25–00:27): SATÉLITE nítido en las fronteras — cada ortofoto nacional (PNOA España y Canarias, IGN Francia, swisstopo, basemap.at, DGT Portugal) se pinta SOLO dentro del contorno de su país (geo/contornos-sat.json, Natural Earth); fuera queda Sentinel-2 de EOX. Antes el relleno borroso del PNOA tapaba Francia en el Pirineo. Aviso de fallo 🐞 sin duplicados (fallo.js: identificador único por aviso, sin reintento si el servidor tarda, «Enviando…/Enviado»).
 // CanterMaps v3.58 (2026-12-11 01:20, chat CanterMaps botón nieve; encargo de Rafael 2026-12-11 00:33): botón fijo «❄️» en el mapa (arriba a la derecha, bajo el de satélite) que SOLO sale con algún deporte de nieve en los filtros (esquí de travesía, raquetas, alpinismo, crestas, hielo o esquí nórdico); color = peligro de aludes MÁXIMO de hoy de las microzonas EAWS que se ven en pantalla (gris/blanco si no hay dato); al tocarlo, panel de la zona del centro del mapa: nivel del día con fecha y boletín oficial, boletines, meteo de montaña, puertos y carreteras, partes de nieve, webcams, rescate y enlace a «Aludes y meteo» (reutiliza aludes-meteo.js)
 // CanterMaps v3.57 (2026-12-11 01:30, chat CanterMaps fotos avisos; encargo de Rafael 2026-12-11 00:04): imagen en cada aviso de «⚠️ Avisos de material» — dibujo SVG propio del tipo de material (img/material/), con «Imagen orientativa, no es el modelo afectado…» y enlace al comunicado; se amplía al tocarla. Código en avisos-material.js; datos (imagenes_tipo, crédito y licencia) en avisos-material.json.
@@ -1399,6 +1400,7 @@ function aplicarY(CC, PR, q, R, cerca, nRL) {
   rlRejilla();
   NF_YB = [];   // v2.42: barrancos de Europa que pasan (para la lista del rápel)
   const YS = vals('cy'), YG = vals('ym'), sinDup = $('ydup') && $('ydup').checked, onM = [], onR = [], onB = [], onZ = [], zSin = !!($('escSin') && $('escSin').checked); const ZF = zFil();   // v3.43
+  const NVF = nvFil();   // v3.60: filtros de nieve
   // E-114b: barrancos de Europa de OpenCanyon con «Fuera de España» + tipo Barrancos y los mismos filtros de barrancos
   const OCB = !!(vals('t').has('b')), LVs = vals('lv'), inc = $('incSin').checked, sinComb = $('sinComb').checked || $('conComb').checked;
   const bf = ['vmax', 'amax', 'ret', 'apx', 'dsc'].map(k => num($(k).value)), okMax = (v, m) => m == null || (v == null ? inc : v <= m), okRet = (v, m) => m == null || (v == null ? inc : m === 0 ? v === 0 : v < m);
@@ -1408,6 +1410,7 @@ function aplicarY(CC, PR, q, R, cerca, nRL) {
     if (y.y === 'b') { if (!OCB || !pasaB(y)) return; } else if (!YS.has(y.y === 'n' ? 'm' : y.y)) return;   // v1.86: n va con «⛰ Montaña»
     if ((y.y === 'm' || y.y === 'n') && ![...y.gg].some(g => YG.has(g))) return;
     if ((y.y === 'm' || y.y === 'n') && ![...y.gg].some(g => g !== 'a' && YG.has(g)) && !alpPasa(y)) return;   // v3.10: alpinismo / crestas / hielo por separado
+    if ((y.y === 'm' || y.y === 'n') && NVF && !nvPasa(y, NVF)) return;   // v3.60: filtros de nieve
     if (y.y === 'r' && sinDup && (y.eu ? y.dup : rlCerca(y))) return;   // v3.37: en España, repetido = hay un refugio VISIBLE de la tabla a < 150 m (así nunca se quedan los dos ni ninguno)
     if (y.y === 'z' && y.oc && !zSin) return;   // v1.84: zonas de escalada sin datos, ocultas por defecto
     if (y.y === 'z' && ZF && !zPasa(y, ZF)) return;   // v3.43: filtros de escalada
@@ -1418,7 +1421,7 @@ function aplicarY(CC, PR, q, R, cerca, nRL) {
     if (y.y === 'b') NF_YB.push(j);   // v2.42
     (y.y === 'm' || y.y === 'n' ? onM : y.y === 'b' ? onB : y.y === 'z' ? onZ : onR).push(YMK[j]);
   });
-  const sig = [[...YS], [...YG], sinDup, VIS ? VIS.length : 0, nRL || 0, [...vals('t')].join(''), [...vals('re')].join(''), geoSig(), q, CEN ? [CEN.lat, CEN.lng, R] : '', Y.length, OCB, [...LVs], bf, inc, sinComb, zSin, zFsig(ZF), $('rdesde').value, $('rhasta').value, $('rSin').checked].join('|');   // v2.26 / v2.32 rango
+  const sig = [[...YS], [...YG], sinDup, VIS ? VIS.length : 0, nRL || 0, [...vals('t')].join(''), [...vals('re')].join(''), geoSig(), q, CEN ? [CEN.lat, CEN.lng, R] : '', Y.length, OCB, [...LVs], bf, inc, sinComb, zSin, zFsig(ZF), nvSig(NVF), $('rdesde').value, $('rhasta').value, $('rSin').checked].join('|');   // v2.26 / v2.32 rango
   Y_N = onM.length + onR.length + onB.length + onZ.length;   // v2.47: para «Ver mapa (N puntos)»
   if (sig !== YSIG) { YSIG = sig; clM.clearLayers(); clM.addLayers(onM); clR.clearLayers(); clR.addLayers(onR); clB.clearLayers(); clB.addLayers(onB); clZ.clearLayers(); clZ.addLayers(onZ); }
   const t = (YS.has('m') ? (Y.some(y => y.y === 'm') ? ` · ⛰ ${onM.length.toLocaleString('es-ES')} de montaña` : ' · cargando montaña…') : '') +
@@ -1734,7 +1737,7 @@ function aplicar() {
   const sinComb = $('sinComb').checked, conComb = $('conComb').checked, inc = $('incSin').checked, CC = $('cc').value, PR = $('pr').value;
   const okMax = (v, m) => m == null || (v == null ? inc : v <= m);
   const okRet = (v, m) => m == null || (v == null ? inc : m === 0 ? v === 0 : v < m);
-  radSync(); const on = [], cerca = [], R = num($('rad').value), RLc = vals('cy').has('r');   // v3.37: «🛖 Refugios libres» también enseña los refugios libres de la tabla
+  const NNF = nnFil(); radSync(); const on = [], cerca = [], R = num($('rad').value), RLc = vals('cy').has('r');   // v3.37: «🛖 Refugios libres» también enseña los refugios libres de la tabla
   P.forEach((p, i) => {
     const soloRL = !T.has(p.t) && RLc && p.t === 'r' && p.ek === 'l';   // v3.37 (fallo de usuario, Selva de Oza): sin «Refugios» marcado, los libres van con la capa
     if (!T.has(p.t) && !soloRL) return;
@@ -1743,6 +1746,7 @@ function aplicar() {
       if (sinComb && (p.comb ? p.comb.startsWith('s') : !inc)) return;
       if (conComb && (p.comb ? !p.comb.startsWith('s') : !inc)) return; }   // v2.74 (Rafael 11:44): también «Con combinación»
     if (p.t === 'f' && !Ks.has(p.K)) return;
+    if (p.t === 'n' && NNF && !nnPasa(p, NNF)) return;   // v3.60: filtros de esquí nórdico
     if (p.t === 'p' && (!PT.has(p.pt) || !PG.has(p.pg))) return;
     if (p.t === 'r' && !soloRL && !vals('re').has(p.ek)) return;
     if (p.t === 'c' && $('soloTopo').checked && !p.nt) return;   // partir-datos: p.nt = nº de topos (ya en la base)
@@ -2296,7 +2300,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.59';
+const APP_V = 'v3.60';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
@@ -3978,6 +3982,92 @@ function satBtn(m, fondo) {   // fondo(): capa actual de ese mapa; se sustituye 
 // Actividades todavía por rellenar: al marcarlas sale un aviso con guasa (Rafael: «No seas ansioso, esto todavía está por desarrollar y rellenar»).
 function regY(x) { return x && x.reg ? `<div class="alud"><b>⚠ Regulación</b><br>${esc(x.reg)}${x.ru ? ` <a href="${esc(x.ru)}" target="_blank" rel="noopener">Norma / fuente oficial</a>` : ''}</div>` : ''; }   // v3.50: aviso de regulación en rutas de invierno y montaña
 function alpPasa(y) { const A = vals('act'); if (y.ak == null) y.ak = ACT_RE_H.test(y.gr || '') ? 'h' : ACT_RE_C.test(y.n || '') ? 'c' : 'a'; return A.has(y.ak); }
+// ---------- v3.60 (2026-12-11, chat CanterMaps nieve filtros): FILTROS PROPIOS DE NIEVE (raquetas, esquí de travesía, hielo y mixto, alpinismo, crestas y esquí nórdico) ----------
+// Propuesta y criterio en propuestas/filtros-nieve.md. Se leen los datos que ya traen las capas: Camptocamp (gr «esquí 4.1, Labande PD, raquetas R2, global AD,
+// hielo 4, mixto M5, compromiso III, exposición E2», dn, am, or, du), OSM/Data ES/fuentes locales de invierno.json (dif, x.dn, x.km, x.du, x.or, x.gr y los
+// campos nuevos r, topo, global, wi, m, am, circ…) y el texto de servicios de las estaciones de nórdico (C). Sin el dato: sale salvo que se desmarque «Incluir…».
+const NV_G = ['F', 'PD', 'AD', 'D', 'TD', 'ED'], NV_ROM = {I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6};
+function nvDat(y) {
+  if (y._nd) return y._nd;
+  const x = y.x || {}, g = String(y.gr || '') + ' ' + String(x.gr || ''), d = String(y.dif || ''), f = v => { const n = parseFloat(String(v ?? '').replace(',', '.')); return isFinite(n) ? n : null; };
+  let m, o = {};
+  o.topo = f(x.topo) ?? ((m = g.match(/esquí (\d\.\d)/)) ? +m[1] : null);
+  o.lab = (m = g.match(/Labande (F|PD|AD|D|TD|ED)/)) ? NV_G.indexOf(m[1]) : null;
+  o.glob = x.global ? NV_G.indexOf(String(x.global).toUpperCase().replace(/[^A-Z]/g, '')) : (m = g.match(/global (F|PD|AD|D|TD|ED)/) || (y.y === 'n' ? g.match(/\b(F|PD|AD|D|TD|ED)\b(?! ?\d)/) : null)) ? NV_G.indexOf(m[1]) : null;
+  if (o.glob === -1) o.glob = null;
+  o.r = x.r ? f(String(x.r).replace(/\D/g, '')) : (m = g.match(/raquetas R(\d)/) || d.match(/\bR(\d)\b/)) ? +m[1] : null;
+  o.wi = f(x.wi) ?? ((m = g.match(/hielo (\d)/) || g.match(/WI ?(\d)/i) || g.match(/hielo hasta (\d)/)) ? +m[1] : null);
+  o.m = x.m ? f(String(x.m).replace(/[^\d.]/g, '')) : (m = g.match(/\bM(\d{1,2})/)) ? +m[1] : null;
+  o.co = (m = g.match(/compromiso (VI|IV|V|I{1,3})\b/)) ? NV_ROM[m[1]] : null;
+  o.ex = (m = g.match(/exposición E(\d)/)) ? +m[1] : null;
+  o.dn = f(y.dn) || f(x.dn) || null; o.am = f(y.am) || f(x.am) || f(x.alt_max) || null; o.km = f(x.km) || null;
+  const dus = String(x.du || '').match(/\d+(?:[.,]\d+)?/g); o.du = dus ? Math.max(...dus.map(v => parseFloat(v.replace(',', '.')))) : null;
+  o.d1 = y.y === 'm' ? (y.du === '1' ? true : y.du ? false : null) : o.du != null ? o.du <= 14 : null;
+  o.or = zOris(y.or || x.or);
+  o.ci = x.circ === true || x.circular === true || /\b(circular|boucle|circuit|circuito|bucle|vuelta|anillo|tour)\b/i.test(y.n) ? true : x.circ === false || x.circular === false ? false : null;
+  o.reg = !!x.reg;
+  const tx = (d + ' ' + g).toLowerCase();
+  o.tx = /muy dif|extrem|freeride|expert/.test(tx) ? 3 : /difícil|dificil|alta|advanced|rojo|negro/.test(tx) ? 2 : /intermedi|media|moderad|azul/.test(tx) ? 1 : /principiante|fácil|facil|inicia|novice|easy|verde|baja/.test(tx) ? 0 : null;
+  const t = (String(y.tp || '') + ' ' + y.n).toLowerCase();
+  o.htp = /goulotte|corredor|couloir|canal|gully|canaleta/.test(t) ? 'g' : /cascada|cascade|chorrera|cascata|wasserfall|icefall|chorro/.test(t) ? 'c' : null;
+  return (y._nd = o); }
+function nvNivE(o) { if (o.topo != null) return o.topo < 2.2 ? 0 : o.topo < 3.3 ? 1 : o.topo < 4.4 ? 2 : 3; if (o.lab != null) return [0, 1, 1, 2, 3, 3][o.lab]; return o.tx; }
+function nvNivR(o) { if (o.r != null) return o.r <= 2 ? 0 : o.r === 3 ? 1 : 2; return o.tx == null ? null : Math.min(o.tx, 2); }
+function nvFil() {
+  if (!$('nve_inc')) return null; const v = id => $(id) ? $(id).value : '', n = id => { const a = num(v(id)); return a > 0 ? a : null; }, sv = id => v(id) === '' ? null : +v(id), F = {};
+  const base = k => ({dn1: n('nv' + k + '_d1'), dn2: n('nv' + k + '_d2'), am: n('nv' + k + '_am'), or: vals('nv' + k + 'or'), ex: sv('nv' + k + '_ex'), co: sv('nv' + k + '_co'), d1: !!($('nv' + k + '_1d') && $('nv' + k + '_1d').checked), rg: v('nv' + k + '_rg'), inc: $('nv' + k + '_inc').checked});
+  const act = o => Object.entries(o).some(([k, x]) => k !== 'inc' && (x instanceof Set ? x.size : x != null && x !== false && x !== ''));
+  for (const k of ['e', 'r', 'a', 'c', 'h']) { const o = base(k);
+    if (k === 'e') Object.assign(o, {niv: vals('nvEniv'), t1: num(v('nve_t1')), t2: num(v('nve_t2'))});
+    if (k === 'r') Object.assign(o, {niv: vals('nvRniv'), fam: $('nvr_fam').checked, km: n('nvr_km'), du: n('nvr_du'), ci: $('nvr_ci').checked});
+    if (k === 'a' || k === 'c' || k === 'h') Object.assign(o, {g1: sv('nv' + k + '_g1'), g2: sv('nv' + k + '_g2')});
+    if (k === 'h') Object.assign(o, {w1: sv('nvh_w1'), w2: sv('nvh_w2'), mm: sv('nvh_m'), tp: vals('nvHtp')});
+    if (act(o)) F[k] = o; }
+  return Object.keys(F).length ? F : null; }
+const nvSig = F => F ? JSON.stringify(F, (k, v) => v instanceof Set ? [...v] : v) : '';
+function nvPasaK(y, f, k) {
+  const o = nvDat(y), ok = (hay, c) => hay ? c : f.inc;
+  if (f.dn1 != null && !ok(o.dn != null, o.dn >= f.dn1)) return false;
+  if (f.dn2 != null && !ok(o.dn != null, o.dn <= f.dn2)) return false;
+  if (f.am != null && !ok(o.am != null, o.am >= f.am)) return false;
+  if (f.or.size && !ok(o.or, [...(o.or || [])].some(x => f.or.has(x)))) return false;
+  if (f.ex != null && !ok(o.ex != null, o.ex <= f.ex)) return false;
+  if (f.co != null && !ok(o.co != null, o.co <= f.co)) return false;
+  if (f.d1 && !ok(o.d1 != null, o.d1)) return false;
+  if (f.rg && (f.rg === 'sin' ? o.reg : !o.reg)) return false;
+  if (f.g1 != null || f.g2 != null) { if (!ok(o.glob != null, (f.g1 == null || o.glob >= f.g1) && (f.g2 == null || o.glob <= f.g2))) return false; }
+  if (k === 'e') { const nv = nvNivE(o); if (f.niv.size && !ok(nv != null, f.niv.has(String(nv)))) return false;
+    if ((f.t1 != null || f.t2 != null) && !ok(o.topo != null, (f.t1 == null || o.topo >= f.t1) && (f.t2 == null || o.topo <= f.t2))) return false; }
+  if (k === 'r') { const nv = nvNivR(o); if (f.niv.size && !ok(nv != null, f.niv.has(String(nv)))) return false;
+    if (f.fam && !ok(nv != null && (nv > 0 || o.dn != null), nv === 0 && o.dn <= 400)) return false;
+    if (f.km != null && !ok(o.km != null, o.km <= f.km)) return false;
+    if (f.du != null && !ok(o.du != null, o.du <= f.du)) return false;
+    if (f.ci && !ok(o.ci != null, o.ci)) return false; }
+  if (k === 'h') { if ((f.w1 != null || f.w2 != null) && !ok(o.wi != null, (f.w1 == null || o.wi >= f.w1) && (f.w2 == null || o.wi <= f.w2))) return false;
+    if (f.mm != null && !ok(o.m != null, o.m <= f.mm)) return false;
+    if (f.tp.size && !ok(o.htp, f.tp.has(o.htp))) return false; }
+  return true; }
+function nvPasa(y, F) {   // pasa si cumple los filtros de ALGUNA de sus actividades encendidas (una ruta «esquí + alpinismo» vale por cualquiera)
+  const A = vals('act'), ks = [...new Set([...(y.gg || '')].map(g => g === 'a' ? (alpPasa(y), y.ak) : g))].filter(k => A.has(k));
+  if (!ks.length) return true; return ks.some(k => !F[k] || nvPasaK(y, F[k], k)); }
+// Esquí nórdico (tabla, tipo n): km (V), altitud (A) y servicios leídos del texto C («alquiler: sí / sin dato», «raquetas: sí», «escuela…», «forfait: … €» o «gratis»).
+const NN_RE = {alq: /alquiler|location/i, raq: /raquet/i, esc: /escuela|clases|monitor/i, ska: /skating|patinador/i, ilu: /ilumin/i, gra: /gratu|gratis|sin forfait|forfait|€/i};
+function nnSv(p, k) {
+  if (!p._nn) p._nn = {}; if (k in p._nn) return p._nn[k];
+  const segs = String(p.C || '').split(/\s*[·;]\s*/).filter(s => NN_RE[k].test(s)); let r = null;
+  for (const s of segs) { if (/sin dato/i.test(s) && !(k === 'raq' && /\d+ ?km/.test(s))) continue;
+    if (k === 'gra') { r = /gratu|gratis|sin forfait/i.test(s) ? true : /\d ?€|forfait: ?\d/i.test(s) ? false : r; continue; }
+    r = /:\s*no\b|\bno hay\b|\bsin (alquiler|escuela)/i.test(s) ? false : true; if (r) break; }
+  return (p._nn[k] = r); }
+function nnFil() {
+  if (!$('nvn_inc')) return null; const km = num($('nvn_km').value), al = num($('nvn_al').value), sv = vals('nvNsv');
+  return km > 0 || al > 0 || sv.size ? {km: km > 0 ? km : null, al: al > 0 ? al : null, sv, inc: $('nvn_inc').checked} : null; }
+function nnPasa(p, f) {
+  const ok = (hay, c) => hay ? c : f.inc;
+  if (f.km != null && !ok(p.V != null && p.V !== '', +p.V >= f.km)) return false;
+  if (f.al != null && !ok(p.A != null && p.A !== '', +p.A >= f.al)) return false;
+  for (const k of f.sv) { const v = nnSv(p, k); if (!ok(v != null, v)) return false; }
+  return true; }
 const ANSIA = {a: 'el alpinismo', c: 'las crestas', h: 'el hielo', s: 'la escalada', r: 'las raquetas', e: 'el esquí de travesía'};
 // v3.26 (Rafael 2026-12-08 19:10): el aviso «en pañales» ya no es un mensaje que salta; va DENTRO de «Filtros ▾» de cada una de estas actividades (index.html, .panal).
 
