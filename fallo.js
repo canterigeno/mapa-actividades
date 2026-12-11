@@ -13,7 +13,9 @@ window.CM_FETCH = async function (url, opt, conf) {
     if (i > 1) { if (conf && conf.alReintentar) try { conf.alReintentar(i, n); } catch (e) {} await new Promise(r => setTimeout(r, esp[i - 2])); }
     const ctl = typeof AbortController === 'function' ? new AbortController() : null, tm = ctl ? setTimeout(() => ctl.abort(), lim) : null;
     try { const r = await fetch(url, Object.assign({}, opt || {}, ctl ? {signal: ctl.signal} : {})); if (r.status >= 500) throw new Error('HTTP ' + r.status); return r; }
-    catch (e) { ult = e; if (navigator.onLine === false) break; } finally { if (tm) clearTimeout(tm); }
+    catch (e) { ult = e; if (navigator.onLine === false) break;
+      if (ctl && ctl.signal.aborted && conf && conf.sinReintentoTrasEspera) { const x = new Error('tiempo'); x.tiempo = true; throw x; } }   // v3.59: pudo llegar; no se repite
+    finally { if (tm) clearTimeout(tm); }
   }
   throw ult || new Error('red');
 };
@@ -66,8 +68,17 @@ async function captura() {
   const f = $f('fa_foto') && $f('fa_foto').files[0]; if (!f) return null;
   const img = await createImageBitmap(f), m = Math.min(1, 1280 / Math.max(img.width, img.height));
   const c = document.createElement('canvas'); c.width = Math.round(img.width * m); c.height = Math.round(img.height * m);
-  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', 0.75);
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); let u = c.toDataURL('image/jpeg', 0.75);
+  if (u.length > 700000) u = c.toDataURL('image/jpeg', 0.55);   // v3.59: captura más ligera = envío más rápido por datos móviles
+  return u;
 }
+// v3.59 (Rafael 2026-12-11 00:25-00:27: llegaron TRES avisos casi iguales): cada aviso lleva un IDENTIFICADOR ÚNICO (datos.idem) que se
+// conserva con el borrador hasta que el servidor confirma; los reintentos y el «Enviar» repetido llevan el mismo, así el servidor (parche
+// servidor/fallo-idem.gs, pendiente del OK de Rafael) no lo guarda dos veces. Si el servidor tarda y se agota la espera NO se reintenta solo
+// (puede que ya lo tenga). Si ya se confirmó un aviso con el mismo texto hace menos de 30 min, no se vuelve a mandar.
+const ULT_K = 'e114-fallo-ultimo';
+function nuevoIdem() { try { if (crypto.randomUUID) return 'f-' + crypto.randomUUID(); } catch (e) {} return 'f-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12); }
+function huella(t) { let h = 0; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return String(h); }
 function abre() {
   const d = $f('falloD'); if (!d) return; try { if (typeof cierraCafe === 'function') cierraCafe(); } catch (e) {}
   const x = datos();
@@ -89,19 +100,29 @@ async function envia() {
   if (ENVIANDO) return; const est = $f('fa_est'), txt = ($f('fa_txt').value || '').trim(), mail = ($f('fa_mail').value || '').trim();
   if (txt.length < 5) { est.textContent = 'Cuéntanos en unas palabras qué ha pasado.'; return; }
   if (mail && !/^[^\s@<>]{1,64}@[^\s@<>]{1,100}\.[a-z]{2,}$/i.test(mail)) { est.textContent = 'Ese correo no parece válido (o déjalo vacío).'; return; }
-  ENVIANDO = true; $f('fa_si').disabled = true; est.textContent = 'Enviando…';
+  try { const u = JSON.parse(localStorage.getItem(ULT_K) || 'null'); if (u && u.h === huella(txt) && Date.now() - u.f < 30 * 60000) {
+    est.textContent = '✅ Este aviso ya se envió a las ' + new Date(u.f).toTimeString().slice(0, 5) + '. No hace falta mandarlo otra vez.'; return; } } catch (e) {}
+  let bor = null; try { bor = JSON.parse(localStorage.getItem(BORR_K) || 'null'); } catch (e) {}
+  const idem = (bor && bor.idem) || nuevoIdem(), conFoto = !!($f('fa_foto') && $f('fa_foto').files[0]);
+  ENVIANDO = true; $f('fa_si').disabled = true; $f('fa_no').disabled = true; est.textContent = conFoto ? '⏳ Preparando la captura…' : '⏳ Enviando…';
   try {
     let img = null; try { img = await captura(); } catch (e) { img = null; }
-    try { localStorage.setItem(BORR_K, JSON.stringify({t: txt, m: mail})); } catch (e) {}   // v3.29: lo escrito no se pierde si falla
-    const r = await (await window.CM_FETCH(srv(), {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'},
-      body: JSON.stringify({a: 'fallo', disp: disp(), abierto_ms: Date.now() - ABIERTO, trampa: $f('fa_web').value || '', texto: txt, correo: mail, datos: datos(), foto: img})},
-      {intentos: 3, limite: 40000, alReintentar: (i, n) => { est.textContent = 'Reintentando… (' + i + '/' + n + ')'; }})).json();
-    if (r && r.ok) { try { localStorage.removeItem(BORR_K); } catch (e) {} try { const K = 'e114-mis-fallos', L0 = JSON.parse(localStorage.getItem(K) || '[]'); L0.push({f: new Date().toISOString(), t: txt.slice(0, 140), id: r.id || ''});   // v2.80: «Mis propuestas» enseña también los avisos de fallo enviados
+    try { localStorage.setItem(BORR_K, JSON.stringify({t: txt, m: mail, idem})); } catch (e) {}   // v3.29: lo escrito no se pierde si falla (v3.59: con su identificador)
+    est.textContent = img ? '⏳ Enviando con la captura… (puede tardar hasta un minuto; no cierres la web)' : '⏳ Enviando…';
+    const dd = datos(); dd.idem = idem; dd.con_captura = !!img;
+    const resp = await window.CM_FETCH(srv(), {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'},
+      body: JSON.stringify({a: 'fallo', disp: disp(), abierto_ms: Date.now() - ABIERTO, trampa: $f('fa_web').value || '', texto: txt, correo: mail, datos: dd, foto: img})},
+      {intentos: 3, limite: img ? 90000 : 45000, sinReintentoTrasEspera: true, alReintentar: (i, n) => { est.textContent = '⏳ Sin conexión con el servidor; reintentando… (' + i + '/' + n + ')'; }});
+    let r = null; try { r = await resp.json(); } catch (e) { r = {error: 'respuesta'}; }
+    if (r && r.ok) { try { localStorage.removeItem(BORR_K); localStorage.setItem(ULT_K, JSON.stringify({h: huella(txt), f: Date.now(), idem})); } catch (e) {}
+      try { const K = 'e114-mis-fallos', L0 = JSON.parse(localStorage.getItem(K) || '[]'); if (!L0.some(x => x.idem === idem)) L0.push({f: new Date().toISOString(), t: txt.slice(0, 140), id: r.id || '', idem});   // v2.80: «Mis propuestas» enseña también los avisos de fallo enviados
         localStorage.setItem(K, JSON.stringify(L0.slice(-50))); dispatchEvent(new Event('e114-fallo-enviado')); } catch (e) {}
-      est.textContent = '✅ ¡Gracias! Aviso enviado.' + (mail ? ' Te contestaremos a tu correo.' : ''); setTimeout(cierra, 1800); }
+      est.textContent = '✅ Enviado. ¡Gracias!' + (mail ? ' Te contestaremos a tu correo.' : ''); setTimeout(cierra, 2200); }
+    else if (r && r.error === 'respuesta') est.textContent = '⚠️ El servidor contestó de forma rara y puede que el aviso haya llegado. Lo escrito queda guardado; si lo reenvías, va con el mismo identificador y no debería duplicarse.';
     else est.textContent = ({rapido: 'Espera unos segundos y vuelve a enviarlo.', limite: 'Has enviado muchos avisos hoy; prueba mañana.', grande: 'La captura es demasiado grande.'})[r && r.error] || 'No se ha podido enviar. Prueba más tarde.';
-  } catch (e) { est.textContent = '📴 No se ha podido enviar (sin conexión con el servidor). Lo que has escrito queda guardado: pulsa «Enviar aviso» otra vez cuando tengas cobertura.'; }
-  finally { ENVIANDO = false; const b = $f('fa_si'); if (b) b.disabled = false; }
+  } catch (e) { est.textContent = e && e.tiempo ? '⌛ El servidor está tardando mucho en contestar y puede que el aviso ya haya llegado. Lo escrito queda guardado; si lo reenvías, va con el mismo identificador y no debería duplicarse.'
+      : '📴 No se ha podido enviar (sin conexión con el servidor). Lo que has escrito queda guardado: pulsa «Enviar aviso» otra vez cuando tengas cobertura.'; }
+  finally { ENVIANDO = false; const b = $f('fa_si'), c = $f('fa_no'); if (b) b.disabled = false; if (c) c.disabled = false; }
 }
 async function activa() {   // solo si el servidor ya sabe recibir fallos (ping v ≥ 2)
   if (LISTO) return; const u = srv(); if (!u) return;

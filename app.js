@@ -1,3 +1,4 @@
+// CanterMaps v3.59 (2026-12-11 01:44, chat CanterMaps arreglo satélite; avisos de Rafael 2026-12-11 00:25–00:27): SATÉLITE nítido en las fronteras — cada ortofoto nacional (PNOA España y Canarias, IGN Francia, swisstopo, basemap.at, DGT Portugal) se pinta SOLO dentro del contorno de su país (geo/contornos-sat.json, Natural Earth); fuera queda Sentinel-2 de EOX. Antes el relleno borroso del PNOA tapaba Francia en el Pirineo. Aviso de fallo 🐞 sin duplicados (fallo.js: identificador único por aviso, sin reintento si el servidor tarda, «Enviando…/Enviado»).
 // CanterMaps v3.58 (2026-12-11 01:20, chat CanterMaps botón nieve; encargo de Rafael 2026-12-11 00:33): botón fijo «❄️» en el mapa (arriba a la derecha, bajo el de satélite) que SOLO sale con algún deporte de nieve en los filtros (esquí de travesía, raquetas, alpinismo, crestas, hielo o esquí nórdico); color = peligro de aludes MÁXIMO de hoy de las microzonas EAWS que se ven en pantalla (gris/blanco si no hay dato); al tocarlo, panel de la zona del centro del mapa: nivel del día con fecha y boletín oficial, boletines, meteo de montaña, puertos y carreteras, partes de nieve, webcams, rescate y enlace a «Aludes y meteo» (reutiliza aludes-meteo.js)
 // CanterMaps v3.57 (2026-12-11 01:30, chat CanterMaps fotos avisos; encargo de Rafael 2026-12-11 00:04): imagen en cada aviso de «⚠️ Avisos de material» — dibujo SVG propio del tipo de material (img/material/), con «Imagen orientativa, no es el modelo afectado…» y enlace al comunicado; se amplía al tocarla. Código en avisos-material.js; datos (imagenes_tipo, crédito y licencia) en avisos-material.json.
 // CanterMaps v3.56 (2026-12-11 00:40, chat CanterMaps estado barrancos; encargo de Rafael 2026-12-10 23:25 y 23:28): ESTADO DE LAS FUENTES en la ficha del barranco, junto al «Último estado reportado» — observaciones de caudal con fecha de Descente-Canyon (estado-barrancos.json; > 2 años = antiguo) y «Caudal orientativo» de la estación de aforo del mismo río (caudal/, CEDEX ROEA) con gráficas por meses y por años; avisos oficiales (AEMET, Météo-France, ACA). Código en estado-barrancos.js.
@@ -2295,7 +2296,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.58';
+const APP_V = 'v3.59';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
@@ -3889,19 +3890,58 @@ const SAT_PT = 'Ortofotos 2021 © <a href="https://www.dgterritorio.gov.pt/dados
 const SAT_CH = '© <a href="https://www.swisstopo.admin.ch" target="_blank" rel="noopener">swisstopo</a>', SAT_AT = 'Datenquelle: <a href="https://www.basemap.at" target="_blank" rel="noopener">basemap.at</a>';
 const SAT_ES = 'PNOA cedido por © <a href="https://www.ign.es" target="_blank" rel="noopener">Instituto Geográfico Nacional</a>', SAT_FR = 'Orthophotos © <a href="https://geoservices.ign.fr" target="_blank" rel="noopener">IGN France</a> (Licence Ouverte Etalab 2.0)';
 function satOn() { try { return localStorage.getItem(SAT_K) === '1'; } catch (e) { return false; } }
-function satCapa(maxZoom) { const mz = maxZoom || 19; return L.layerGroup([
+// v3.59 (Rafael 2026-12-11 00:25, «No se ve bien el mapa» en el Pirineo): fuera de su país el PNOA y el IGN francés NO dejan hueco,
+// devuelven una tesela de relleno borrosa que tapaba la ortofoto del vecino. Ahora cada ortofoto nacional se pinta SOLO dentro del
+// contorno de su país (geo/contornos-sat.json: Natural Earth 1:10m, dominio público, simplificado y ensanchado ~350 m —herramientas/
+// contornos_satelite.py—). Teselas enteras dentro: imagen normal; enteras fuera: ni se piden; en la frontera: canvas recortado.
+let SAT_CONT = null, SAT_CONT_P = null;
+function satCont() { return SAT_CONT_P || (SAT_CONT_P = fetch('geo/contornos-sat.json').then(r => r.ok ? r.json() : null).then(j => (SAT_CONT = j || {})).catch(() => (SAT_CONT = {}))); }
+const SAT_PROY = {};   // contorno proyectado a píxeles por país y zoom (anillos con su caja)
+function satAnillos(k, z) { const c = SAT_PROY[k] || (SAT_PROY[k] = {}); if (c[z]) return c[z];
+  return (c[z] = (SAT_CONT[k] || []).map(r => { const p = r.map(q => L.CRS.EPSG3857.latLngToPoint(L.latLng(q[0], q[1]), z)); let a = 1e12, b = 1e12, d = -1e12, e = -1e12;
+    p.forEach(q => { if (q.x < a) a = q.x; if (q.y < b) b = q.y; if (q.x > d) d = q.x; if (q.y > e) e = q.y; }); return {p, a, b, d, e}; })); }
+function satClase(k, z, x0, y0, t) {   // 'dentro' | 'fuera' | 'borde' de la tesela [x0, y0, x0+t, y0+t] respecto al contorno k
+  const R = satAnillos(k, z), x1 = x0 + t, y1 = y0 + t, cx = x0 + t / 2, cy = y0 + t / 2; let den = false;
+  for (const r of R) { if (r.d < x0 || r.a > x1 || r.e < y0 || r.b > y1) continue; const p = r.p, n = p.length;
+    for (let i = 0, j = n - 1; i < n; j = i++) { const A = p[i], B = p[j];
+      if (Math.max(A.x, B.x) >= x0 && Math.min(A.x, B.x) <= x1 && Math.max(A.y, B.y) >= y0 && Math.min(A.y, B.y) <= y1) return 'borde';
+      if ((A.y > cy) !== (B.y > cy) && cx < (B.x - A.x) * (cy - A.y) / (B.y - A.y) + A.x) den = !den; } }
+  return den ? 'dentro' : 'fuera'; }
+const SatRecorte = {
+  createTile(coords, done) {
+    const k = this.options.pais, base = L.TileLayer.prototype.createTile, t = this.getTileSize().x, x0 = coords.x * t, y0 = coords.y * t;
+    if (!k || (SAT_CONT && !SAT_CONT[k])) return base.call(this, coords, done);   // sin contorno (no se pudo leer): como antes
+    let c = SAT_CONT && satClase(k, coords.z, x0, y0, t);
+    if (c === 'dentro') return base.call(this, coords, done);   // lo normal: imagen tal cual, sin canvas
+    const el = document.createElement('canvas'); el.width = el.height = t;
+    const pinta = () => { if (!this._map) return; c = c || satClase(k, coords.z, x0, y0, t);
+      if (c === 'fuera') return done(null, el);   // ni se pide: queda debajo EOX
+      const img = new Image(); if (this.options.referrerPolicy) img.referrerPolicy = this.options.referrerPolicy;
+      img.onload = () => { img.onload = img.onerror = null; el._img = null; const g = el.getContext('2d');
+        if (c === 'borde') { g.beginPath(); satAnillos(k, coords.z).forEach(r => { if (r.d < x0 || r.a > x0 + t || r.e < y0 || r.b > y0 + t) return;
+          r.p.forEach((q, i) => i ? g.lineTo(q.x - x0, q.y - y0) : g.moveTo(q.x - x0, q.y - y0)); g.closePath(); }); g.clip(); }
+        g.drawImage(img, 0, 0, t, t); done(null, el); };
+      img.onerror = e => { img.onload = img.onerror = null; el._img = null; done(e, el); }; el._img = img; img.src = this.getTileUrl(coords); };
+    if (c === 'fuera') setTimeout(() => done(null, el), 0); else if (c) pinta(); else satCont().then(() => SAT_CONT[k] ? pinta() : done(null, el));
+    return el; },
+  _abortLoading() { for (const i in this._tiles) { const tl = this._tiles[i]; if (tl.coords.z === this._tileZoom) continue; const el = tl.el; let fuera = false;
+    if (el.tagName === 'IMG') { el.onload = el.onerror = L.Util.falseFn; if (!el.complete) { el.src = L.Util.emptyImageUrl; fuera = true; } }
+    else if (el._img) { el._img.onload = el._img.onerror = null; el._img.src = L.Util.emptyImageUrl; el._img = null; fuera = true; }
+    if (fuera) { L.DomUtil.remove(el); delete this._tiles[i]; this.fire('tileabort', {tile: el, coords: tl.coords}); } } } };
+const SatTesela = L.TileLayer.extend(SatRecorte), SatWms = L.TileLayer.WMS.extend(SatRecorte);
+function satCapa(maxZoom) { const mz = maxZoom || 19; satCont(); return L.layerGroup([
   L.tileLayer('https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg', {maxZoom: mz, maxNativeZoom: 14}),
-  L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&FORMAT=image/jpeg',
-    {maxZoom: mz, maxNativeZoom: 19, minZoom: 6, bounds: [[41.3, -5.2], [51.15, 9.6]]}),
-  L.tileLayer('https://www.ign.es/wmts/pnoa-ma?request=GetTile&service=WMTS&VERSION=1.0.0&Layer=OI.OrthoimageCoverage&Style=default&Format=image/jpeg&TileMatrixSet=GoogleMapsCompatible&TileMatrix={z}&TileRow={y}&TileCol={x}',
-    {maxZoom: mz, maxNativeZoom: 19, minZoom: 6, bounds: [[35.9, -9.4], [43.85, 4.4]]}),
-  L.tileLayer('https://www.ign.es/wmts/pnoa-ma?request=GetTile&service=WMTS&VERSION=1.0.0&Layer=OI.OrthoimageCoverage&Style=default&Format=image/jpeg&TileMatrixSet=GoogleMapsCompatible&TileMatrix={z}&TileRow={y}&TileCol={x}',
-    {maxZoom: mz, maxNativeZoom: 19, minZoom: 6, bounds: [[27.6, -18.2], [29.5, -13.3]]}),   // Canarias
+  new SatTesela('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&FORMAT=image/jpeg',
+    {pais: 'fr', maxZoom: mz, maxNativeZoom: 19, minZoom: 6, bounds: [[41.3, -5.2], [51.15, 9.6]]}),
+  new SatTesela('https://www.ign.es/wmts/pnoa-ma?request=GetTile&service=WMTS&VERSION=1.0.0&Layer=OI.OrthoimageCoverage&Style=default&Format=image/jpeg&TileMatrixSet=GoogleMapsCompatible&TileMatrix={z}&TileRow={y}&TileCol={x}',
+    {pais: 'es', maxZoom: mz, maxNativeZoom: 19, minZoom: 6, bounds: [[35.1, -9.4], [43.85, 4.4]]}),
+  new SatTesela('https://www.ign.es/wmts/pnoa-ma?request=GetTile&service=WMTS&VERSION=1.0.0&Layer=OI.OrthoimageCoverage&Style=default&Format=image/jpeg&TileMatrixSet=GoogleMapsCompatible&TileMatrix={z}&TileRow={y}&TileCol={x}',
+    {pais: 'ic', maxZoom: mz, maxNativeZoom: 19, minZoom: 6, bounds: [[27.6, -18.2], [29.5, -13.3]]}),   // Canarias
   // v3.09: Suiza (swisstopo SWISSIMAGE, OGD: uso libre también comercial citando la fuente) y Austria (basemap.at Orthofoto, CC BY 4.0)
-  L.tileLayer('https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/{z}/{x}/{y}.jpeg', {maxZoom: mz, maxNativeZoom: 19, minZoom: 8, bounds: [[45.8, 5.95], [47.81, 10.5]]}),
-  L.tileLayer('https://mapsneu.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/{z}/{y}/{x}.jpeg', {maxZoom: mz, maxNativeZoom: 19, minZoom: 8, bounds: [[46.37, 9.53], [49.02, 17.17]]}),
+  new SatTesela('https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/{z}/{x}/{y}.jpeg', {pais: 'ch', maxZoom: mz, maxNativeZoom: 19, minZoom: 8, bounds: [[45.8, 5.95], [47.81, 10.5]]}),
+  new SatTesela('https://mapsneu.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/{z}/{y}/{x}.jpeg', {pais: 'at', maxZoom: mz, maxNativeZoom: 19, minZoom: 8, bounds: [[46.37, 9.53], [49.02, 17.17]]}),
   // v3.12: Portugal continental — ortofotos 2021 de la DGT (datos abiertos, CC BY 4.0), por WMS en Web Mercator (solo PNG)
-  L.tileLayer.wms('https://cartografia.dgterritorio.gov.pt/ortos2021/service', {layers: 'Ortos2021-RGB', format: 'image/png', transparent: true, version: '1.3.0', maxZoom: mz, maxNativeZoom: 19, minZoom: 8, bounds: [[36.9, -9.6], [42.2, -6.15]]})]); }
+  new SatWms('https://cartografia.dgterritorio.gov.pt/ortos2021/service', {pais: 'pt', layers: 'Ortos2021-RGB', format: 'image/png', transparent: true, version: '1.3.0', maxZoom: mz, maxNativeZoom: 19, minZoom: 8, bounds: [[36.9, -9.6], [42.2, -6.15]]})]); }
 function capaBase(maxZoom) {   // capa de fondo para un mapa pequeño según la preferencia (con su crédito, también en los pequeños)
   if (!satOn()) return L.tileLayer(TILE, {maxZoom: maxZoom || 18, attribution: '© OpenStreetMap'});
   const g = satCapa(maxZoom); g.getLayers()[0].options.attribution = 'Satélite: ' + SAT_EOX.replace('Sentinel-2 cloudless - https://s2maps.eu', 'Sentinel-2 cloudless') + ' · ' + SAT_ES + ' · ' + SAT_FR + ' · ' + SAT_CH + ' · ' + SAT_AT + ' · ' + SAT_PT; return g; }
@@ -3928,7 +3968,7 @@ function satBtn(m, fondo) {   // fondo(): capa actual de ese mapa; se sustituye 
   const ac = map.attributionControl; if (!ac) return;
   const fija = () => { [SAT_EOX, SAT_FR, SAT_ES, SAT_CH, SAT_AT, SAT_PT].forEach(t => ac.removeAttribution(t)); if (!satOn() || !map.getContainer().querySelector('img[src*="eox.at"],img[src*="geopf.fr"],img[src*="ign.es"]') && !satOn()) return;
     const v = map.getBounds(), z = map.getZoom(); ac.addAttribution(SAT_EOX);
-    if (z >= 6 && v.intersects(B.fr) && !B.es.contains(v)) ac.addAttribution(SAT_FR); if (z >= 6 && (v.intersects(B.es) || v.intersects(B.ca))) ac.addAttribution(SAT_ES);
+    if (z >= 6 && v.intersects(B.fr)) ac.addAttribution(SAT_FR);   // v3.59: también en la frontera (antes se omitía si la vista caía en el rectángulo de España) if (z >= 6 && (v.intersects(B.es) || v.intersects(B.ca))) ac.addAttribution(SAT_ES);
     if (z >= 8 && v.intersects(B.ch)) ac.addAttribution(SAT_CH); if (z >= 8 && v.intersects(B.at)) ac.addAttribution(SAT_AT); if (z >= 8 && v.intersects(B.pt)) ac.addAttribution(SAT_PT); };
   map.eachLayer(l => { if (l.getAttribution && /s2maps|IGN France|PNOA/.test(l.getAttribution() || '')) ac.removeAttribution(l.getAttribution()); });
   map.on('moveend zoomend layeradd', () => setTimeout(fija, 0)); fija(); })();

@@ -51,3 +51,5 @@ SVN ADM2 (213 unidades): Open Data Commons Open Database License 1.0 — OpenStr
 SWE ADM3 (2652 unidades): Public Domain — Lantmateriet, Statistics Sweden — Public Domain https://www.lantmateriet.se/sv/Kartor-och-geografisk-information/oppna-data/?faq=d3f4
 UKR ADM3 (10375 unidades): Creative Commons Attribution-ShareAlike 2.0 — Open Street Map —  https://www.openstreetmap.org/copyright
 XKX ADM2 (38 unidades): Creative Commons Attribution-ShareAlike 2.0 — OpenStreetMap, Wambacher —  https://www.openstreetmap.org/copyright
+
+Contornos de la vista de satélite (geo/contornos-sat.json, v3.59, 2026-12-11): Natural Earth 1:10m Admin 0 – Countries (dominio público), simplificados y ensanchados ~350 m con herramientas/contornos_satelite.py.
