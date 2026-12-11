@@ -1,5 +1,5 @@
 {
- "version": "faltan-nordico v4 (2026-12-11 02:55, CanterMaps nieve filtros) · antes: faltan-nordico v3 (2026-12-10 23:05, deportista local cat) · antes: faltan-nordico v2 (2026-12-10 13:50, deportista local cat)",
+ "version": "faltan-nordico v4 (2026-12-11 02:24, CanterMaps nieve filtros) · antes: faltan-nordico v3 (2026-12-10 23:05, deportista local cat) · antes: faltan-nordico v2 (2026-12-10 13:50, deportista local cat)",
  "nota": "Estaciones o circuitos de esquí nórdico de España que faltan en el tipo nuevo «Esquí nórdico» porque OpenStreetMap no tiene la estación ni sus pistas nordic (sin coordenadas reutilizables). Para revisar: confirmar que siguen abiertas y su posición. v2: Tavascan y Virós-Vallferrera pasan al mapa con la posición de Wikidata; Bonabé, Pineta, Linza, Abodi, La Ragua y Griegos siguen aquí con su estado. v3: Puerto de la Ragua pasa al mapa (decisión de Rafael 23:04; posición de OSM citada).",
  "faltan": [
   {

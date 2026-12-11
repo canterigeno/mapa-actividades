@@ -1,4 +1,4 @@
-# Filtros de nieve — propuesta y lo aplicado (2026-12-11 02:30, chat CanterMaps nieve filtros)
+# Filtros de nieve — propuesta y lo aplicado (2026-12-11 02:24, chat CanterMaps nieve filtros)
 
 Método: ponerse en el perfil de quien practica cada deporte, pensar qué busca y cómo lo busca, y definir el filtro aunque hoy falte el dato. **Las fichas sin el dato no desaparecen**: cada actividad tiene «Incluir las que no tienen el dato» (marcada de serie). Los filtros van dentro de «Filtros ▾» de cada actividad (Tipo de actividad), con el estilo de los de escalada. Valen para Camptocamp (España y Europa), OpenStreetMap, Data ES y fuentes locales (invierno.json).
 
