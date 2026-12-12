@@ -4,7 +4,8 @@
   "mantenimiento": false,
   "publico": {
     "cuentas_visibles": false,
-    "fuiste_por_servidor": true
+    "fuiste_por_servidor": true,
+    "cuentas_activas": true
   },
   "proxy": [],
   "comentarios": {
