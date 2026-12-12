@@ -2186,7 +2186,7 @@ window.confirmaPk = () => { if (!MARCANDO || !MKPK) return; const {id, k} = MARC
     if (otro.sa) MIOS[id][k].sa = 1;   // «No lo sé»: los dos sin asignar
     guardaMios(); rehaz();
     if (DESHACER) { DESHACER.o = o; DESHACER.antesO = antesO; }
-    avisoMarca(`✅ Guardados los dos parkings de «${esc(p.n)}»: el nuevo como <b>${nomPk(p, k)}</b> y el que había como <b>${nomPk(p, o)}</b> (en este móvil). <button type="button" data-on="proponParking" data-a="${encA(id, k)}">📤 Enviar propuesta</button> <button type="button" data-on="deshacerPk">↩ Deshacer</button>`);
+    avisoMarca(`✅ «${esc(p.n)}»: ${otro.mal ? `nuevo <b>${nomPk(p, k)}</b> guardado y el que había, marcado como mal (se propone quitarlo)` : otro.sa ? 'los dos parkings guardados sin asignar (opción 1 y 2)' : `el nuevo como <b>${nomPk(p, k)}</b> y el que había como <b>${nomPk(p, o)}</b>`} (en este móvil). <button type="button" data-on="proponParking" data-a="${encA(id, k)}">📤 Enviar propuesta</button> <button type="button" data-on="deshacerPk">↩ Deshacer</button>`);
     fichaDe(p); } };
 // v3.75 (Rafael 2026-12-12 10:22): «➕ Añadir otro parking» en un barranco con un solo parking. Se elige si el nuevo es el de arriba o el de abajo;
 // el que ya había pasa a la otra posición (mismo sitio). Va como UNA propuesta (el nuevo + «tambien»: el que había, reasignado).
