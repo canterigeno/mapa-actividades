@@ -1,3 +1,4 @@
+// CanterMaps v3.73 (2026-12-12 03:00, tarea en la nube FUSIÓN FICHAS DE FERRATAS; encargo de Rafael 2026-12-11 22:07): datos de las 6 zonas (propuestas/ferratas-fichas/) fusionados en datos.json (tabla v168; solo campos con fuente; choques en propuestas/ferratas-fichas/fusion-2026-12-12.json) y la ficha de ferrata enseña además desnivel, longitud equipada, altitud del inicio, orientación, precio, web oficial y el grado tal como lo da la fuente.
 // CanterMaps v3.72 (2026-12-12 00:16, agente Fable — revisión de propuestas; encargo de Rafael 2026-12-11 23:51): solo datos — parkings confirmados por la fuente en 28 barrancos (tabla v167; lista y pruebas en propuestas/revision-2026-12-12.json). Sin cambios de código.
 // CanterMaps v3.70 (2026-12-11 18:50, tarea en la nube esquí alpino; encargo de Rafael 2026-12-11 18:04): tipo nuevo ESQUÍ ALPINO (t = u): casilla «⛷️ Esquí alpino» en Actividades con «Filtros ▾» (km de pistas, cota máxima, con pistas negras), icono propio (esquiador bajando, añil), leyenda, contador de la cabecera, buscador (alpino/pistas) y ficha con pistas por color, remontes y cotas; 63 estaciones de España, Andorra y el Pirineo francés de OpenStreetMap vía OpenSkiMap (ODbL) — herramientas/esqui_alpino.py; el botón ❄️ y «Aludes y meteo en esta zona» también con esquí alpino.
 // CanterMaps v3.69 (2026-12-11 15:33, chat duchas ampliadas; encargo de Rafael 2026-12-11 13:20–13:23): DUCHAS PROBABLES — al filtrar por ducha salen TODOS los campings (España: 1.567 de la tabla en capas.json, con Camping Canfranc; fuera de España: los ~107.000 campings de eu/c/ como ducha probable generada en el navegador, salvo shower=no y áreas de vivac) y polideportivos/pabellones, piscinas (cubiertas todo el año; de verano «solo verano»), spas/balnearios, gimnasios y sitios con shower=* de OpenStreetMap en España (Overpass 2026-12-11), en morado «ducha probable (pagando la entrada o la estancia; confirmar)», con tipo, precio (real o ≈ESTIMADO), temporada, fuente y fecha; casilla «Duchas probables» (marcada) en 🚿 Duchas. herramientas/duchas_probables.py (idempotente).
@@ -398,16 +399,18 @@ function normal(o) {
     comb:String(o.comb || '').toLowerCase(), restr:o.restr || '', ep:o.epoca || '', pt, pg, de:o.desc || '', url:o.url || '', cau:o.caudal || '', fu:o.fuente || '', pr:o.prov || '', cc:o.ccaa || '', pn:o.pnota || '', pf:o.pfu || '', est, ek,
     ps: num(o.ps_lat) != null ? {la: num(o.ps_lat), lo: num(o.ps_lon), fu: o.ps_fu || '', d: !!o.ps_d || pkDedRe.test(o.ps_fu || '')} : null,   // v3.47: d = POSIBLE parking (deducido)
     pi: num(o.pi_lat) != null ? {la: num(o.pi_lat), lo: num(o.pi_lon), fu: o.pi_fu || '', d: !!o.pi_d || pkDedRe.test(o.pi_fu || '')} : null,
-    topo: enl(o.topo), acc: enl(o.acceso), si: o._si != null ? !!o._si : sinInfo(o, t), nt: o._nt != null ? +o._nt : enl(o.topo).length, det: o._si == null, g: o._g, nd: t === 'c' ? String(o.nd || '') : '', rm: t === 'b' ? num(o.rm) : null};   // v2.26: rm = rápel máximo (m)   // v1.97: nd = motivo de «sin interés deportivo»
+    topo: enl(o.topo), acc: enl(o.acceso), si: o._si != null ? !!o._si : sinInfo(o, t), nt: o._nt != null ? +o._nt : enl(o.topo).length, det: o._si == null, g: o._g, nd: t === 'c' ? String(o.nd || '') : '', rm: t === 'b' ? num(o.rm) : null,
+    ...(t === 'f' ? {kf: o.kf || '', desn: num(o.desn), lonm: num(o.lonm), ori: o.ori || '', alt0: num(o.alt0), prc: o.precio || '', web: /^https?:\/\//.test(o.web || '') ? o.web : ''} : {})};   // v3.73: ficha de ferrata completa (kf grado de la fuente, desnivel, longitud, orientación, altitud de inicio, precio, web oficial)   // v2.26: rm = rápel máximo (m)   // v1.97: nd = motivo de «sin interés deportivo»
 }
 // E-063: enlaces «fuente|texto|url ‖ …» (topografías y accesos; solo enlaces a la web de origen, en el orden de la tabla: Espeleoclub Viana primero)
 function enl(v) { return String(v || '').split(' ‖ ').map(x => x.split('|')).filter(x => x.length >= 3 && /^https?:/.test(x[2])).map(x => ({fu: x[0], t: x[1], u: x.slice(2).join('|')})); }
 function fichaEnlaces(p) {
   if (p.det === false) return '<div class="pks"><small>⏳ Cargando descripción, topografías y enlaces…</small></div>';   // partir-datos: el detalle de este punto aún no ha llegado
   if (p.si) return '<div class="pks"><small>ℹ️ Sin topografía ni datos espeleológicos en las fuentes (solo catálogo). Sale porque está marcada «Cuevas sin información».</small></div>' + (p.acc.length ? fichaEnlaces({...p, si: false, topo: []}) : '');   // E-114a
-  if (!p.topo.length && !p.acc.length) return p.t === 'c' ? '<div class="pks"><small>Topografía: sin enlace todavía.</small></div>' : '';
+  const web = p.t === 'f' && p.web ? `<div><b>🌐 Web oficial</b><br><a href="${esc(p.web)}" target="_blank" rel="noopener">${esc(p.web.replace(/^https?:\/\/(www\.)?/, '').split('/')[0])}</a></div>` : '';   // v3.73
+  if (!p.topo.length && !p.acc.length) return p.t === 'c' ? '<div class="pks"><small>Topografía: sin enlace todavía.</small></div>' : web ? `<div class="pks">${web}</div>` : '';
   const li = (l, cab) => l.length ? `<div><b>${cab}</b><br>${l.map(x => `<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a> <small>(${esc(x.fu)})</small>`).join('<br>')}</div>` : '';
-  return `<div class="pks">${li(p.topo, p.topo.length > 1 ? `📐 Topografías (${p.topo.length}, por fuente; Viana primero)` : '📐 Topografía (fuente)')}${li(p.acc, '🥾 Acceso / ficha de la fuente')}</div>`;
+  return `<div class="pks">${web}${li(p.topo, p.topo.length > 1 ? `📐 Topografías (${p.topo.length}, por fuente; Viana primero)` : '📐 Topografía (fuente)')}${li(p.acc, '🥾 Acceso / ficha de la fuente')}</div>`;
 }
 function parseCSV(txt) {
   const out = []; let row = [], cur = '', q = false;
@@ -545,6 +548,7 @@ function detalleAplica(j, x) {
     const o = Object.assign({}, b); delete o._si; delete o._nt; for (let i = 1; i < cs.length; i++) if (r[i] != null) o[cs[i]] = r[i];
     const q = normal(o);
     p.de = q.de; p.url = q.url; p.cau = q.cau; p.fu = q.fu; p.pf = q.pf; p.ep = q.ep; p.topo = q.topo; p.acc = q.acc; p.nt = q.nt;
+    if (p.t === 'f') { p.kf = q.kf; p.desn = q.desn; p.lonm = q.lonm; p.ori = q.ori; p.alt0 = q.alt0; p.prc = q.prc; p.web = q.web; }   // v3.73
     if (p.si !== q.si) { p.si = q.si; siCambia = true; }
     if (p.ps0 && q.ps) { p.ps0.fu = q.ps.fu; p.ps0.d = q.ps.d; } if (p.pi0 && q.pi) { p.pi0.fu = q.pi.fu; p.pi0.d = q.pi.d; }
     if (p.t === 'c') { delete p.cv; cuevas = true; } p.det = true; }
@@ -712,9 +716,13 @@ function ficha(p) {
     p.t === 'b' && (p.V != null || p.A != null) ? ['Graduación', `V${p.V ?? '?'} A${p.A ?? '?'} ${p.C}`] : null,
     p.t === 'b' ? ['Rápel máx.', p.rm != null ? p.rm + ' m' : 'sin dato'] : null,   // v2.26 (Rafael 23:05)
     p.t === 'c' && cvTexto(cvP(p), true) ? ['Datos de la cueva', cvTexto(cvP(p), true) + ' (según ' + (p.fu || 'la fuente').split(/[(·,]/)[0].trim() + ')'] : null,   // v2.34
-    p.t === 'f' ? ['K', p.K || 'sin dato'] : null,
+    p.t === 'f' ? ['K', (p.K || 'sin dato') + (p.kf ? ' (según la fuente: ' + p.kf + ')' : '')] : null,
+    p.t === 'f' && p.desn != null ? ['Desnivel', p.desn.toLocaleString('es-ES') + ' m'] : null,   // v3.73: fichas de ferratas completadas (fuente de cada dato en propuestas/ferratas-fichas/)
+    p.t === 'f' && p.lonm != null ? ['Longitud equipada', p.lonm.toLocaleString('es-ES') + ' m'] : null,
+    p.t === 'f' && p.alt0 != null ? ['Altitud del inicio', p.alt0.toLocaleString('es-ES') + ' m'] : null,
+    p.t === 'f' && p.ori ? ['Orientación', p.ori] : null,
     min(p.ta) ? ['Aproximación', min(p.ta)] : null, min(p.td) ? [p.t === 'b' ? 'Descenso' : 'Actividad', min(p.td)] : null, min(p.tr) ? ['Retorno', min(p.tr)] : null,
-    p.comb ? ['Combinación de coches', p.comb] : null, p.restr ? ['Restricciones', p.restr] : null,
+    p.comb ? ['Combinación de coches', p.comb] : null, p.restr ? ['Restricciones', p.restr] : null, p.t === 'f' && p.prc ? ['Precio', p.prc] : null,
     p.t === 'r' ? ['Estado', p.est || 'sin dato'] : null,
     p.t === 'n' ? ['Circuitos de fondo', p.V != null ? p.V.toLocaleString('es-ES') + ' km' : 'sin dato de km'] : null,   // v3.42: esquí nórdico (V = km de pistas, A = altitud, C = servicios)
     p.t === 'n' && p.A != null ? ['Altitud', p.A.toLocaleString('es-ES') + ' m'] : null,
@@ -2378,7 +2386,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.72';
+const APP_V = 'v3.73';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
