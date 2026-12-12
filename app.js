@@ -2179,7 +2179,10 @@ const NOMT = {b: 'barrancos', c: 'cuevas', r: 'refugios', f: 'ferratas'};
 const txtLejos = (p, la, lo) => `⛔ Demasiado lejos: ese parking está a ${(map.distance([la, lo], [p.la, p.lo]) / 1000).toFixed(1).replace('.', ',')} km de «${esc(p.n)}» y el máximo en ${NOMT[p.t] || 'esta actividad'} es ${pkMax(p)} km. Acércalo al sitio real.`;
 window.confirmaPk = () => { if (!MARCANDO || !MKPK) return; const {id, k} = MARCANDO, ll = MKPK.getLatLng(), p = P.find(x => x.id === id);
   if (p && pkLejos(p, ll.lat, ll.lng)) { estado(txtLejos(p, ll.lat, ll.lng).replace(/<[^>]+>/g, '')); avisoMarca(txtLejos(p, ll.lat, ll.lng) + ' <button type="button" data-on="confirmaPk">✔ Confirmar</button>'); return; }   // no se guarda: el marcador sigue para moverlo
-  const otro = MARCANDO.otro; MARCANDO = null; quitaMk(); guardaPk(id, k, ll.lat, ll.lng, '');
+  const otro = MARCANDO.otro; MARCANDO = null; quitaMk();
+  if (otro && otro.alt && p) { avisoMarca(''); confirma({tipo: 'parking', id_actividad: id, tipo_actividad: ({b: 'barranco', f: 'ferrata', c: 'cueva', r: 'refugio'})[p.t] || p.t, nombre_actividad: p.n, k, alternativo: true,
+    parking: 'Parking alternativo (' + PKNOM(p, k) + ')', la: +ll.lat.toFixed(6), lo: +ll.lng.toFixed(6), nota: 'otro parking más; el que ya había sigue siendo válido', dist_al_punto_m: Math.round(map.distance([ll.lat, ll.lng], [p.la, p.lo]))}, [p.la, p.lo]); return; }
+  guardaPk(id, k, ll.lat, ll.lng, '');
   if (otro && p) {   // v3.75: el parking que ya había pasa a la otra posición, sin moverse de sitio
     const o = k === 's' ? 'i' : 's', antesO = MIOS[id] && MIOS[id][o] ? {...MIOS[id][o]} : null;
     MIOS[id][o] = otro.mal ? {la: otro.la, lo: otro.lo, f: new Date().toISOString(), mv: 1, x: 1} : {la: otro.la, lo: otro.lo, f: new Date().toISOString(), mv: 1, ...(otro.sa ? {sa: 1} : {})};
@@ -2205,11 +2208,13 @@ window.asignaPk = (id, k, d) => { const p = P.find(x => x.id === id); if (!p || 
 window.otroPk = (id, k) => { const p = P.find(x => x.id === id); if (!p) return;
   const ex = p.ps || p.pi; if (!ex || (p.ps && p.pi)) return marcaParking(id, k);
   const o = k === 's' ? 'i' : 's';
-  avisoMarca(`El nuevo será el <b>${nomPk(p, k)}</b>. ¿El parking que ya había es el <b>${nomPk(p, o)}</b>? <button type="button" data-on="otroPkSi" data-a="${encA(id, k)}">✔ Sí</button> <button type="button" data-on="otroPkMal" data-a="${encA(id, k)}">✖ No, está mal</button> <button type="button" data-on="otroPkNs" data-a="${encA(id, k)}">🤷 No lo sé</button>`);
+  avisoMarca(`El nuevo será el <b>${nomPk(p, k)}</b>. ¿El parking que ya había es el <b>${nomPk(p, o)}</b>? <button type="button" data-on="otroPkSi" data-a="${encA(id, k)}">✔ Sí</button> <button type="button" data-on="otroPkMal" data-a="${encA(id, k)}">✖ No, está mal</button> <button type="button" data-on="otroPkNs" data-a="${encA(id, k)}">🤷 No lo sé</button> <button type="button" data-on="otroPkAlt" data-a="${encA(id, k)}">➕ Es otro parking más</button>`);
   $('marcaX').textContent = 'Cancelar'; };
 window.otroPkSi = (id, k) => { const p = P.find(x => x.id === id), ex = p && (p.ps || p.pi); if (ex) marcaParking(id, k, {la: ex.la, lo: ex.lo}); };
 // «No, está mal»: el que había no es ningún parking de este barranco → se propone quitarlo y queda solo el nuevo
 window.otroPkMal = (id, k) => { const p = P.find(x => x.id === id), ex = p && (p.ps || p.pi); if (ex) marcaParking(id, k, {la: ex.la, lo: ex.lo, mal: 1}); };
+// «Es otro parking más»: el que había sigue igual; el nuevo va como propuesta de parking ALTERNATIVO (la tabla solo tiene dos huecos: lo decide la revisión)
+window.otroPkAlt = (id, k) => { const p = P.find(x => x.id === id), ex = p && (p.ps || p.pi); if (ex) marcaParking(id, k, {la: ex.la, lo: ex.lo, alt: 1}); };
 window.otroPkNs = (id, k) => { const p = P.find(x => x.id === id), ex = p && (p.ps || p.pi); if (ex) marcaParking(id, k, {la: ex.la, lo: ex.lo, sa: 1}); };
 $('marcaX').onclick = () => { MARCANDO = null; quitaMk(); DESHACER = null; avisoMarca(''); $('marcaX').textContent = 'Cancelar'; };
 // v1.25 (E-067): guardar con «↩ Deshacer».
@@ -3767,7 +3772,7 @@ if ($('cafeD')) {
 // CanterMaps v2.20 (E-114 seguridad): manejador delegado para los enlaces/botones con data-on (antes onclick en línea, que la CSP bloquea).
 // Fase de captura: Leaflet para la propagación de clics dentro de sus paneles. Solo funciones de la lista blanca.
 window.verEn = (la, lo) => map.setView([la, lo], 16);
-{ const ACC = new Set(['corrigePernocta', 'alrededor', 'marcaParking', 'proponParking', 'quitaParking', 'verFicha', 'confirmaPk', 'deshacerPk', 'sigPernocta', 'verEn', 'verPk', 'otroParking', 'otroPk', 'asignaPk', 'otroPkSi', 'otroPkNs', 'otroPkMal']);
+{ const ACC = new Set(['corrigePernocta', 'alrededor', 'marcaParking', 'proponParking', 'quitaParking', 'verFicha', 'confirmaPk', 'deshacerPk', 'sigPernocta', 'verEn', 'verPk', 'otroParking', 'otroPk', 'asignaPk', 'otroPkSi', 'otroPkNs', 'otroPkMal', 'otroPkAlt']);
   document.addEventListener('click', e => { const el = e.target && e.target.closest ? e.target.closest('[data-on]') : null; if (!el) return;
     const f = el.dataset.on; if (!ACC.has(f) || typeof window[f] !== 'function') return; e.preventDefault();
     let args = []; try { args = JSON.parse(el.dataset.a || '[]'); } catch (er) { return; }
