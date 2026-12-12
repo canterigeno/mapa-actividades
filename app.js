@@ -1,3 +1,4 @@
+// CanterMaps v3.76b (2026-12-12 12:40, chat principal — Rafael 12:35): al duplicar parking se PREGUNTA si el que había es el contrario («Sí» / «No lo sé» → los dos sin asignar), en vez de darlo por hecho. Solo PRUEBAS.
 // CanterMaps v3.76 (2026-12-12 10:35, chat principal — Rafael 10:29): parkings SIN ASIGNAR — dos parkings de un barranco sin saber cuál es el de arriba y cuál el de abajo («[sin asignar]» en ps_fu/pi_fu; bit 2 de ps_d/pi_d en los trozos): «Parking (opción 1/2)», iconos P1/P2, botones «El de arriba / El de abajo» → propuesta. Datos: 6 barrancos (tabla v170). Solo PRUEBAS.
 // CanterMaps v3.75 (2026-12-12 10:30, chat principal — petición de Rafael 10:22 y 10:24): barranco con UN solo parking → casilla «Duplicar parking (superior / inferior)», desmarcada al principio; al marcarla se elige si el nuevo es el de arriba o el de abajo y el que había pasa a la otra posición (mismo sitio); una sola propuesta (campo «tambien»); «Deshacer» deshace los dos; el parking único se corrige como «P» sin flecha. Solo PRUEBAS.
 // CanterMaps v3.74 (2026-12-12 09:35, agente Fable — revisión de propuestas, corrección de Rafael 09:32): solo datos — 20 posibles parkings (marcados [deducido], naranja) donde se deja el coche en el carril o al inicio de la senda, en 20 barrancos (tabla v169; propuestas/revision-2026-12-12.json). Sin cambios de código.
@@ -2141,7 +2142,7 @@ function aplicaMios() {
   P.forEach(p => { if (!(p.id in ORIG)) ORIG[p.id] = {ps: p.ps, pi: p.pi};
     const m = MIOS[p.id] || {};
     ['s', 'i'].forEach(k => { const c = k === 's' ? 'ps' : 'pi';
-      p[c] = m[k] ? {la: m[k].la, lo: m[k].lo, fu: `Marcado a mano en la web el ${m[k].f.slice(0, 10)} (manda sobre la fuente)`} : ORIG[p.id][c]; }); });
+      p[c] = m[k] ? {la: m[k].la, lo: m[k].lo, a: !!m[k].sa, fu: `Marcado a mano en la web el ${m[k].f.slice(0, 10)}${m[k].sa ? ' [sin asignar]' : ''} (manda sobre la fuente)`} : ORIG[p.id][c]; }); });
 }
 function rehaz() { aplicaMios(); aplicar(); }
 let MARCANDO = null;
@@ -2181,7 +2182,9 @@ window.confirmaPk = () => { if (!MARCANDO || !MKPK) return; const {id, k} = MARC
   const otro = MARCANDO.otro; MARCANDO = null; quitaMk(); guardaPk(id, k, ll.lat, ll.lng, '');
   if (otro && p) {   // v3.75: el parking que ya había pasa a la otra posición, sin moverse de sitio
     const o = k === 's' ? 'i' : 's', antesO = MIOS[id] && MIOS[id][o] ? {...MIOS[id][o]} : null;
-    MIOS[id][o] = {la: otro.la, lo: otro.lo, f: new Date().toISOString(), mv: 1}; guardaMios(); rehaz();
+    MIOS[id][o] = {la: otro.la, lo: otro.lo, f: new Date().toISOString(), mv: 1, ...(otro.sa ? {sa: 1} : {})};
+    if (otro.sa) MIOS[id][k].sa = 1;   // «No lo sé»: los dos sin asignar
+    guardaMios(); rehaz();
     if (DESHACER) { DESHACER.o = o; DESHACER.antesO = antesO; }
     avisoMarca(`✅ Guardados los dos parkings de «${esc(p.n)}»: el nuevo como <b>${nomPk(p, k)}</b> y el que había como <b>${nomPk(p, o)}</b> (en este móvil). <button type="button" data-on="proponParking" data-a="${encA(id, k)}">📤 Enviar propuesta</button> <button type="button" data-on="deshacerPk">↩ Deshacer</button>`);
     fichaDe(p); } };
@@ -2198,9 +2201,14 @@ window.asignaPk = (id, k, d) => { const p = P.find(x => x.id === id); if (!p || 
   guardaMios(); rehaz();
   avisoMarca(`✅ Asignados en «${esc(p.n)}»: <b>${nomPk(p, d)}</b> y <b>${nomPk(p, o)}</b> (en este móvil). <button type="button" data-on="proponParking" data-a="${encA(id, d)}">📤 Enviar propuesta</button> <button type="button" data-on="deshacerPk">↩ Deshacer</button>`);
   $('marcaX').textContent = 'Cerrar'; fichaDe(p); };
+// v3.76b (Rafael 12:35): NO se da por hecho que el que había sea el contrario: se pregunta. «Sí» → pasa al contrario; «No lo sé» → los dos quedan SIN ASIGNAR (opción 1 / 2).
 window.otroPk = (id, k) => { const p = P.find(x => x.id === id); if (!p) return;
   const ex = p.ps || p.pi; if (!ex || (p.ps && p.pi)) return marcaParking(id, k);
-  marcaParking(id, k, {la: ex.la, lo: ex.lo}); };
+  const o = k === 's' ? 'i' : 's';
+  avisoMarca(`El nuevo será el <b>${nomPk(p, k)}</b>. ¿El parking que ya había es el <b>${nomPk(p, o)}</b>? <button type="button" data-on="otroPkSi" data-a="${encA(id, k)}">✔ Sí</button> <button type="button" data-on="otroPkNs" data-a="${encA(id, k)}">🤷 No lo sé</button>`);
+  $('marcaX').textContent = 'Cancelar'; };
+window.otroPkSi = (id, k) => { const p = P.find(x => x.id === id), ex = p && (p.ps || p.pi); if (ex) marcaParking(id, k, {la: ex.la, lo: ex.lo}); };
+window.otroPkNs = (id, k) => { const p = P.find(x => x.id === id), ex = p && (p.ps || p.pi); if (ex) marcaParking(id, k, {la: ex.la, lo: ex.lo, sa: 1}); };
 $('marcaX').onclick = () => { MARCANDO = null; quitaMk(); DESHACER = null; avisoMarca(''); $('marcaX').textContent = 'Cancelar'; };
 // v1.25 (E-067): guardar con «↩ Deshacer».
 const nomPk = (p, k) => p.t === 'b' ? PK[k].t.toLowerCase() : p.t === 'f' ? (k === 's' ? 'parking de inicio' : 'parking de fin') : 'parking';
@@ -2425,7 +2433,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.76';
+const APP_V = 'v3.76b';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
@@ -2521,7 +2529,7 @@ window.proponParking = (id, k) => {
   confirma({tipo: 'parking', id_actividad: id, tipo_actividad: ({b: 'barranco', f: 'ferrata', c: 'cueva', r: 'refugio'})[p.t] || p.t,
     nombre_actividad: p.n, k, parking: PKNOM(p, k), la: m.la, lo: m.lo, antes: antes ? {la: antes.la, lo: antes.lo, fuente: String(antes.fu || '').slice(0, 200)} : null,
     dist_al_punto_m: Math.round(map.distance([m.la, m.lo], [p.la, p.lo])),
-    ...(() => { const o = k === 's' ? 'i' : 's', mo = MIOS[id] && MIOS[id][o]; return mo && mo.mv ? {tambien: {k: o, parking: PKNOM(p, o), la: mo.la, lo: mo.lo, nota: 'el parking que ya había pasa a ser el ' + PKNOM(p, o) + ' (mismo sitio)'}} : {}; })()}, [p.la, p.lo]);
+    ...(() => { const o = k === 's' ? 'i' : 's', mo = MIOS[id] && MIOS[id][o]; return mo && mo.mv ? (mo.sa ? {sin_asignar: true, tambien: {k: o, la: mo.la, lo: mo.lo, nota: 'dos parkings SIN ASIGNAR: quien propone no sabe cuál es el de arriba y cuál el de abajo'}} : {tambien: {k: o, parking: PKNOM(p, o), la: mo.la, lo: mo.lo, nota: 'el parking que ya había pasa a ser el ' + PKNOM(p, o) + ' (mismo sitio, confirmado por quien propone)'}}) : {}; })()}, [p.la, p.lo]);
 };
 
 // --- 2) SITIO DE PERNOCTA nuevo (o corrección de uno existente si está a < 100 m) ---
@@ -3757,7 +3765,7 @@ if ($('cafeD')) {
 // CanterMaps v2.20 (E-114 seguridad): manejador delegado para los enlaces/botones con data-on (antes onclick en línea, que la CSP bloquea).
 // Fase de captura: Leaflet para la propagación de clics dentro de sus paneles. Solo funciones de la lista blanca.
 window.verEn = (la, lo) => map.setView([la, lo], 16);
-{ const ACC = new Set(['corrigePernocta', 'alrededor', 'marcaParking', 'proponParking', 'quitaParking', 'verFicha', 'confirmaPk', 'deshacerPk', 'sigPernocta', 'verEn', 'verPk', 'otroParking', 'otroPk', 'asignaPk']);
+{ const ACC = new Set(['corrigePernocta', 'alrededor', 'marcaParking', 'proponParking', 'quitaParking', 'verFicha', 'confirmaPk', 'deshacerPk', 'sigPernocta', 'verEn', 'verPk', 'otroParking', 'otroPk', 'asignaPk', 'otroPkSi', 'otroPkNs']);
   document.addEventListener('click', e => { const el = e.target && e.target.closest ? e.target.closest('[data-on]') : null; if (!el) return;
     const f = el.dataset.on; if (!ACC.has(f) || typeof window[f] !== 'function') return; e.preventDefault();
     let args = []; try { args = JSON.parse(el.dataset.a || '[]'); } catch (er) { return; }
