@@ -615,7 +615,7 @@
    "id": "B-IB-1081",
    "nombre": "Barranc del Pas Tancat y Torrent de Garx",
    "parking": "P↑ superior",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     38.694067,
     -0.127958
@@ -630,14 +630,16 @@
     "https://www.openstreetmap.org/node/2196247973"
    ],
    "nota": "Hay un aparcamiento de OSM en el punto (a 668 m del inicio); Descente-Canyon dice que arriba se aparca donde acaba el asfalto, 2,2 km después del puente verde, sin coordenada.",
-   "parking_unico": "U019"
+   "parking_unico": "U019",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:34 (voz): parking de otro tramo / barranco de nombre parecido / ficha lejos → descartado («no vamos a inventarnos el parking»)"
   },
   {
    "grupo": "parkings-combinacion",
    "id": "B-IB-1081",
    "nombre": "Barranc del Pas Tancat y Torrent de Garx",
    "parking": "P↓ inferior",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": null,
    "posicion_final": null,
    "aplicado": "no",
@@ -646,7 +648,9 @@
     "https://www.opencanyon.org/es/canyon/a569bb79-69b8-4f87-879c-77cd1dd5fe90",
     "https://www.descente-canyon.com/canyoning/canyon/21262/Pas-Tancat.html"
    ],
-   "nota": "No hay punto propuesto (ninguna fuente marca ese extremo): nada que comprobar. Descente-Canyon: abajo se aparca antes del puente verde (a ~2,5 km de Bolulla)."
+   "nota": "No hay punto propuesto (ninguna fuente marca ese extremo): nada que comprobar. Descente-Canyon: abajo se aparca antes del puente verde (a ~2,5 km de Bolulla).",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:34 (voz): parking de otro tramo / barranco de nombre parecido / ficha lejos → descartado («no vamos a inventarnos el parking»)"
   },
   {
    "grupo": "parkings-combinacion",
@@ -1135,7 +1139,7 @@
    "id": "B-IB-0889",
    "nombre": "Barranco Estrecho (= Estrechos de Balces, B-OC-0009, duplicado)",
    "parking": "P↓ inferior",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": null,
    "posicion_final": null,
    "aplicado": "no",
@@ -1145,7 +1149,9 @@
    "nota": "No hay punto en carril que valorar: es el parking de entrada del Balcés SUPERIOR de OpenCanyon (42.3404, -0.002682), a ~11 km del Estrecho. Pasa de MALO a DUDOSO.",
    "veredicto_anterior": "MALO",
    "nota_anterior": "Ese parking de entrada (42.3404, -0.002682) es del Balcés SUPERIOR de OpenCanyon, a ~11 km: no es el P↑ del Estrecho.",
-   "revision": "revisado con criterio de Rafael 12-12 09:32"
+   "revision": "revisado con criterio de Rafael 12-12 09:32",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:34 (voz): parking de otro tramo / barranco de nombre parecido / ficha lejos → descartado («no vamos a inventarnos el parking»)"
   },
   {
    "grupo": "parkings-aproximados",
@@ -1251,7 +1257,7 @@
    "id": "B-OC-0202",
    "nombre": "Espinea",
    "parking": "P↑ superior",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     38.35751,
     -2.33115
@@ -1262,7 +1268,9 @@
     "https://www.google.com/maps/d/viewer?mid=15gJkFKp_kZGlhqmQHQKcGH-cIDk"
    ],
    "nota": "Es el «Aparcamiento 2. Cuesta Empedrada» de la FCME; Espinea queda a 1,5 km y la FCME no lo nombra.",
-   "parking_unico": "U039"
+   "parking_unico": "U039",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:34 (voz): parking de otro tramo / barranco de nombre parecido / ficha lejos → descartado («no vamos a inventarnos el parking»)"
   },
   {
    "grupo": "parkings-aproximados",
@@ -1308,7 +1316,7 @@
    "id": "B-IB-0977",
    "nombre": "Cañón Casas del Cerro",
    "parking": "P↑ superior",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     39.17913,
     -1.41168
@@ -1319,7 +1327,9 @@
     "https://www.google.com/maps/d/viewer?mid=15gJkFKp_kZGlhqmQHQKcGH-cIDk"
    ],
    "nota": "Es el aparcamiento de «Nogueras I y II» de la FCME; la FCME tiene Casas del Cerro como barranco aparte (inicio a ~1 km) y sin aparcamiento propio.",
-   "parking_unico": "U042"
+   "parking_unico": "U042",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:34 (voz): parking de otro tramo / barranco de nombre parecido / ficha lejos → descartado («no vamos a inventarnos el parking»)"
   },
   {
    "grupo": "parkings-aproximados",
@@ -1369,7 +1379,7 @@
    "id": "B-IB-1649",
    "nombre": "Barranco del Vallegón Inferior",
    "parking": "P↑ superior",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     43.235451,
     -5.07607
@@ -1380,7 +1390,9 @@
     "https://www.descente-canyon.com/canyoning/canyon/21648/Vallegon.html"
    ],
    "nota": "Es el «parking amont» del Vallegón ENTERO (a 1,1 km); sin fuente que diga que el tramo inferior se empieza desde ahí.",
-   "parking_unico": "U045"
+   "parking_unico": "U045",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:34 (voz): parking de otro tramo / barranco de nombre parecido / ficha lejos → descartado («no vamos a inventarnos el parking»)"
   },
   {
    "grupo": "parkings-aproximados",
@@ -1605,7 +1617,7 @@
    "id": "B-IB-1153",
    "nombre": "Hoz del Vau Azones",
    "parking": "P↑ superior",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     43.296074,
     -4.770234
@@ -1616,14 +1628,16 @@
     "https://www.descente-canyon.com/canyoning/canyon/22239/I-Caleyu-et-La-Hoz-de-Minances.html"
    ],
    "nota": "Parking de «I Caleyu et La Hoz de Miñances» de Descente-Canyon, a 1,6 km; nombres distintos, sin confirmar.",
-   "parking_unico": "U055"
+   "parking_unico": "U055",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:34 (voz): parking de otro tramo / barranco de nombre parecido / ficha lejos → descartado («no vamos a inventarnos el parking»)"
   },
   {
    "grupo": "parkings-aproximados",
    "id": "B-IB-1499",
    "nombre": "Hoz de Mildón",
    "parking": "P↑ superior",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     43.296074,
     -4.770234
@@ -1634,14 +1648,16 @@
     "https://www.descente-canyon.com/canyoning/canyon/22239/I-Caleyu-et-La-Hoz-de-Minances.html"
    ],
    "nota": "Parking de «I Caleyu et La Hoz de Miñances», a 1,3 km; no consta que Miñances sea Mildón.",
-   "parking_unico": "U055"
+   "parking_unico": "U055",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:34 (voz): parking de otro tramo / barranco de nombre parecido / ficha lejos → descartado («no vamos a inventarnos el parking»)"
   },
   {
    "grupo": "parkings-aproximados",
    "id": "B-IB-2032",
    "nombre": "Salt des Mirador des Pi",
    "parking": "P↑ superior",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     39.70779,
     2.596775
@@ -1653,7 +1669,9 @@
     "https://www.openstreetmap.org/way/390972190"
    ],
    "nota": "Es el «parking amont» del Salt de Vistamar (otro nombre), a 3,3 km; Descente-Canyon avisa además de que es el de un hotel cerrado.",
-   "parking_unico": "U056"
+   "parking_unico": "U056",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:34 (voz): parking de otro tramo / barranco de nombre parecido / ficha lejos → descartado («no vamos a inventarnos el parking»)"
   },
   {
    "grupo": "parkings-aproximados",
@@ -2336,7 +2354,7 @@
    "id": "B-IB-1691",
    "nombre": "Garganta Perdida",
    "parking": "P↓ inferior",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     40.171707,
     -6.001518
@@ -2347,7 +2365,9 @@
     "https://www.opencanyon.org/es/canyon/e6cdf534-1c9d-423f-b916-52ecfce89819"
    ],
    "nota": "El punto de OpenCanyon se llama «Lavadero» (en el pueblo, a 2,2 km de la ficha): no dice parking.",
-   "parking_unico": "U087"
+   "parking_unico": "U087",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:34 (voz): parking de otro tramo / barranco de nombre parecido / ficha lejos → descartado («no vamos a inventarnos el parking»)"
   },
   {
    "grupo": "parkings-aproximados",
@@ -2690,7 +2710,7 @@
    "id": "B-IB-0414",
    "nombre": "Estrechos del Balcez",
    "parking": "parking",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     42.240021,
     -0.063322
@@ -2702,14 +2722,16 @@
     "https://www.openstreetmap.org/node/1444883319"
    ],
    "nota": "Mismo nombre que la ficha de Descente-Canyon («Estrechos del Balcez»), pero nuestra ficha está a 3,3 km de ese parking y a 3,2 km del inicio de Descente-Canyon: o la ficha está mal situada (duplicado de B-OC-0009) o es otro tramo. Revisar primero la ficha.",
-   "parking_unico": "U101"
+   "parking_unico": "U101",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:34 (voz): parking de otro tramo / barranco de nombre parecido / ficha lejos → descartado («no vamos a inventarnos el parking»)"
   },
   {
    "grupo": "parkings-aproximados-arn",
    "id": "B-ARC-0004",
    "nombre": "Barranco Estrecho Balced",
    "parking": "parking",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     42.240021,
     -0.063322
@@ -2721,7 +2743,9 @@
     "https://www.openstreetmap.org/node/1444883319"
    ],
    "nota": "Ficha del censo de Aragón con nombre parecido, a 3,4 km del parking: sin confirmar que sea el mismo barranco.",
-   "parking_unico": "U101"
+   "parking_unico": "U101",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:34 (voz): parking de otro tramo / barranco de nombre parecido / ficha lejos → descartado («no vamos a inventarnos el parking»)"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -2750,7 +2774,7 @@
    "id": "B-IB-1409",
    "nombre": "Barranco de Trigás Superior",
    "parking": "parking",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     42.516933,
     0.377827
@@ -2761,14 +2785,16 @@
     "https://www.descente-canyon.com/canyoning/canyon/22589/Trigas.html"
    ],
    "nota": "Es el «parking amont» de Trigás (tramo de Descente-Canyon); el Superior empieza ~1,6 km más arriba. Sin fuente para el superior.",
-   "parking_unico": "U103"
+   "parking_unico": "U103",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:34 (voz): parking de otro tramo / barranco de nombre parecido / ficha lejos → descartado («no vamos a inventarnos el parking»)"
   },
   {
    "grupo": "parkings-aproximados-arn",
    "id": "B-IB-0797",
    "nombre": "Barranco Gallinés Sup",
    "parking": "parking",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     42.558834,
     0.28234
@@ -2779,7 +2805,9 @@
     "https://www.descente-canyon.com/canyoning/canyon/21535/Gallines-inferieur.html"
    ],
    "nota": "Es el «parking amont» de Gallinés INFERIOR; el superior empieza ~1,1 km más arriba. Sin fuente para el superior.",
-   "parking_unico": "U104"
+   "parking_unico": "U104",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:34 (voz): parking de otro tramo / barranco de nombre parecido / ficha lejos → descartado («no vamos a inventarnos el parking»)"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -2810,7 +2838,7 @@
    "id": "B-OC-0218",
    "nombre": "Sante",
    "parking": "parking",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     42.543129,
     0.195147
@@ -2821,14 +2849,16 @@
     "https://www.descente-canyon.com/canyoning/canyon/22930/Omprio-inferieur.html"
    ],
    "nota": "Parking «Lafortunada» de Omprio inferior, a 178 m de la ficha de OpenCanyon «Sante»; el inicio de Omprio inferior está a 1,2 km. No consta que «Sante» sea ese tramo.",
-   "parking_unico": "U106"
+   "parking_unico": "U106",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:34 (voz): parking de otro tramo / barranco de nombre parecido / ficha lejos → descartado («no vamos a inventarnos el parking»)"
   },
   {
    "grupo": "parkings-aproximados-arn",
    "id": "B-OC-0290",
    "nombre": "Arpan",
    "parking": "parking",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     42.190628,
     0.051799
@@ -2839,7 +2869,9 @@
     "https://www.descente-canyon.com/canyoning/canyon/21455/Alpan.html"
    ],
    "nota": "Parking de «Alpan» de Descente-Canyon; nuestro «Arpan» (OpenCanyon) está a 1,3 km. Nombre casi igual, sin confirmar.",
-   "parking_unico": "U107"
+   "parking_unico": "U107",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:34 (voz): parking de otro tramo / barranco de nombre parecido / ficha lejos → descartado («no vamos a inventarnos el parking»)"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -3920,7 +3952,7 @@
    "id": "B-OC-0299",
    "nombre": "Diable (Lerida)",
    "parking": "P↑ (amont)",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     42.358578,
     0.937111
@@ -3931,14 +3963,16 @@
     "https://www.descente-canyon.com/canyoning/canyon/24110/Llenguadera-y-del-Diable.html"
    ],
    "nota": "«Parking amont» de «Llenguadera y del Diable» de Descente-Canyon; el inicio de esa ficha está a 3,4 km de la nuestra: puede ser otro tramo.",
-   "parking_unico": "U137"
+   "parking_unico": "U137",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:34 (voz): parking de otro tramo / barranco de nombre parecido / ficha lejos → descartado («no vamos a inventarnos el parking»)"
   },
   {
    "grupo": "parkings-aproximados-cne",
    "id": "B-OC-0299",
    "nombre": "Diable (Lerida)",
    "parking": "P↓ (aval)",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     42.334995,
     0.948014
@@ -3949,14 +3983,16 @@
     "https://www.descente-canyon.com/canyoning/canyon/24110/Llenguadera-y-del-Diable.html"
    ],
    "nota": "«Parking aval» de «Llenguadera y del Diable», a 141 m de nuestra ficha; pero el inicio de Descente-Canyon está a 3,4 km: sin confirmar que sea el mismo descenso.",
-   "parking_unico": "U138"
+   "parking_unico": "U138",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:34 (voz): parking de otro tramo / barranco de nombre parecido / ficha lejos → descartado («no vamos a inventarnos el parking»)"
   },
   {
    "grupo": "parkings-aproximados-cne",
    "id": "B-IB-1271",
    "nombre": "Barranc de Riqüerna Superior",
    "parking": "parking",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     42.473934,
     0.992323
@@ -3967,7 +4003,9 @@
     "https://www.descente-canyon.com/canyoning/canyon/23694/Riquerna.html"
    ],
    "nota": "Es el parking de «Riqüerna» (tramo inferior), a 3,3 km del Superior: sin fuente para el superior.",
-   "parking_unico": "U139"
+   "parking_unico": "U139",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:34 (voz): parking de otro tramo / barranco de nombre parecido / ficha lejos → descartado («no vamos a inventarnos el parking»)"
   },
   {
    "grupo": "parkings-aproximados-cne",
