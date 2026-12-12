@@ -1,3 +1,4 @@
+// CanterMaps v3.79: ampliación parcial de Wikiloc desde Infobarrancos; tabla v172. Solo PRUEBAS.
 // CanterMaps v3.78 (2026-12-12 14:01, tarea en la nube Wikiloc — petición de Rafael 10:46–10:55): apartado «🥾 Ruta en Wikiloc» en la ficha de barranco con el enlace OFICIAL (el que pone la ficha del barranco en su fuente: OpenCanyon, Descente-Canyon, mapa de Infobarrancos; columna wl, origen en propuestas/wikiloc-enlaces.json); si no hay, «➕ Añadir enlace a la ruta de Wikiloc» → propuesta tipo 'wikiloc' (solo https://*.wikiloc.com, nunca la descarga). Datos tabla v171. Solo PRUEBAS.
 // CanterMaps v3.77 (2026-12-12 13:30, tarea en la nube «parking en todas las actividades» — Rafael 12:40–12:42): PARKING en TODAS las actividades: además de barrancos, ferratas, cuevas y refugios, también esquí nórdico y alpino y las capas aparte (escalada de todas las fuentes, Camptocamp —travesía, raquetas, alpinismo, escalada—, invierno OSM / Data ES, barrancos de OpenCanyon y refugios de Refuges.info) con «📍 Marcar parking» y propuesta (pseudo-puntos YP; límites: escalada 3 km, nórdico y alpino 10 km, travesía, raquetas y alpinismo 15 km). En el «¿Fuiste?», pregunta del parking: con parking «¿Está bien el parking?» Sí / No, está mal / Hay otro; sin parking «¿Dónde aparcaste?» con «📍 Marcarlo en el mapa» (lo marcado va como propuesta; la respuesta va en el item como pkq). El «¿Fuiste?» se arma también en refugios, nórdico, alpino y montaña/invierno/refugios de las capas aparte. Ningún parking deducido ni dato nuevo.
 // CanterMaps v3.76b (2026-12-12 12:40, chat principal — Rafael 12:35): al duplicar parking se PREGUNTA qué es el que había: «Sí, es el contrario» / «No, está mal» (se propone quitarlo) / «No lo sé» (los dos sin asignar), en vez de darlo por hecho. Solo PRUEBAS.
@@ -2476,7 +2477,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.78';
+const APP_V = 'v3.79';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);

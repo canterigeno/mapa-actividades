@@ -2,20 +2,39 @@
  "generado": "2026-12-12 (tarea Wikiloc, hora de Madrid en CAMBIOS/cola)",
  "criterio": "solo enlaces a la página de la ruta que pone la ficha del barranco en su fuente; nada leído de wikiloc.com",
  "barrancos_visibles": 2784,
- "barrancos_con_enlace": 286,
- "barrancos_visibles_con_enlace": 286,
- "enlaces": 480,
+ "barrancos_con_enlace": 304,
+ "barrancos_visibles_con_enlace": 304,
+ "enlaces": 527,
  "enlaces_por_fuente": {
   "Infobarrancos (mapa de origen)": 2,
   "OpenCanyon": 474,
+  "Infobarrancos": 49,
+  "Infobarrancos — Retorno": 2,
+  "Infobarrancos — Acceso": 3,
+  "Infobarrancos — Aproximación": 2,
   "Descente-Canyon": 6
  },
  "fichas_leidas": {
   "OpenCanyon": 2440,
-  "Descente-Canyon": 726
+  "Descente-Canyon": 726,
+  "Infobarrancos": 51
  },
- "errores_de_lectura": 0,
- "errores_muestra": [],
+ "errores_de_lectura": 13,
+ "errores_muestra": [
+  "HTTP Error 503: Service Temporarily Unavailable",
+  "HTTP Error 503: Service Temporarily Unavailable",
+  "HTTP Error 503: Service Temporarily Unavailable",
+  "HTTP Error 503: Service Temporarily Unavailable",
+  "HTTP Error 503: Service Temporarily Unavailable",
+  "HTTP Error 503: Service Temporarily Unavailable",
+  "HTTP Error 503: Service Temporarily Unavailable",
+  "HTTP Error 503: Service Temporarily Unavailable",
+  "HTTP Error 503: Service Temporarily Unavailable",
+  "HTTP Error 503: Service Temporarily Unavailable",
+  "HTTP Error 503: Service Temporarily Unavailable",
+  "HTTP Error 503: Service Temporarily Unavailable",
+  "HTTP Error 503: Service Temporarily Unavailable"
+ ],
  "enlaces_lista": [
   {
    "id": "B-IB-2029",
@@ -58,11 +77,41 @@
    "fecha": "2026-12-12"
   },
   {
+   "id": "B-IB-0001",
+   "nombre": "Papuos",
+   "enlace": "https://www.wikiloc.com/canyoneering-trails/barranco-de-los-papuos-jerte-caceres-196793037",
+   "enlace_original": null,
+   "fuente_del_enlace": "Infobarrancos",
+   "pagina_fuente": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:caceres:papuos",
+   "contexto": "Descripción General",
+   "fecha": "2026-12-12"
+  },
+  {
+   "id": "B-IB-0001",
+   "nombre": "Papuos",
+   "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/barranco-papuos-18873280",
+   "enlace_original": null,
+   "fuente_del_enlace": "Infobarrancos — Retorno",
+   "pagina_fuente": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:caceres:papuos",
+   "contexto": "Retorno:",
+   "fecha": "2026-12-12"
+  },
+  {
+   "id": "B-IB-0001",
+   "nombre": "Papuos",
+   "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/retorno-barranco-de-los-papuos-26506397",
+   "enlace_original": null,
+   "fuente_del_enlace": "Infobarrancos — Retorno",
+   "pagina_fuente": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:caceres:papuos",
+   "contexto": "Retorno:",
+   "fecha": "2026-12-12"
+  },
+  {
    "id": "B-IB-0005",
    "nombre": "Barranco de Consusa Inferior",
    "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/201806-17-barranco-consusa-inferior-by-kiko-javier-26051985",
    "enlace_original": null,
-   "fuente_del_enlace": "OpenCanyon",
+   "fuente_del_enlace": "OpenCanyon + Infobarrancos",
    "pagina_fuente": "https://www.opencanyon.org/es/canyon/6fc8e788-a475-4837-bed8-66565de85fe9",
    "contexto": "Mapa <a class=\"hover:text-blue-700\" href=\"",
    "fecha": "2026-12-12"
@@ -108,11 +157,21 @@
    "fecha": "2026-12-12"
   },
   {
+   "id": "B-IB-0008",
+   "nombre": "Mascún Superior",
+   "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/bco-mascun-superior-101712270",
+   "enlace_original": null,
+   "fuente_del_enlace": "Infobarrancos",
+   "pagina_fuente": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:huesca:mascun_superior",
+   "contexto": "Descripción General",
+   "fecha": "2026-12-12"
+  },
+  {
    "id": "B-IB-0009",
    "nombre": "Amanaderos",
    "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/barranco-amanaderos-con-un-coche-aproximacion-por-nuevo-camino-equipado-riodeva-teruel-113880244",
    "enlace_original": null,
-   "fuente_del_enlace": "OpenCanyon",
+   "fuente_del_enlace": "OpenCanyon + Infobarrancos",
    "pagina_fuente": "https://www.opencanyon.org/es/canyon/dde21f8e-09c4-4222-9807-c5e1317ad159",
    "contexto": "Mapa <a class=\"hover:text-blue-700\" href=\"",
    "fecha": "2026-12-12"
@@ -138,11 +197,51 @@
    "fecha": "2026-12-12"
   },
   {
+   "id": "B-IB-0009",
+   "nombre": "Amanaderos",
+   "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/barranco-de-los-amanaderos-acceso-parking-cabecera-26073107",
+   "enlace_original": null,
+   "fuente_del_enlace": "Infobarrancos",
+   "pagina_fuente": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:teruel:amanaderos",
+   "contexto": "Descripción General",
+   "fecha": "2026-12-12"
+  },
+  {
+   "id": "B-IB-0009",
+   "nombre": "Amanaderos",
+   "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/barranco-amanaderos-un-coche-desde-camarena-de-la-sierra-y-retorno-por-gr-riodeva-teruel-135238263",
+   "enlace_original": null,
+   "fuente_del_enlace": "Infobarrancos",
+   "pagina_fuente": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:teruel:amanaderos",
+   "contexto": "Descripción General",
+   "fecha": "2026-12-12"
+  },
+  {
+   "id": "B-IB-0009",
+   "nombre": "Amanaderos",
+   "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/barranco-amanaderos-combinacion-coches-riodeva-13738192",
+   "enlace_original": null,
+   "fuente_del_enlace": "Infobarrancos — Acceso",
+   "pagina_fuente": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:teruel:amanaderos",
+   "contexto": "Acceso",
+   "fecha": "2026-12-12"
+  },
+  {
+   "id": "B-IB-0009",
+   "nombre": "Amanaderos",
+   "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/barranco-de-los-amanaderos-retorno-26073261",
+   "enlace_original": null,
+   "fuente_del_enlace": "Infobarrancos — Aproximación",
+   "pagina_fuente": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:teruel:amanaderos",
+   "contexto": "Aproximación",
+   "fecha": "2026-12-12"
+  },
+  {
    "id": "B-IB-0010",
    "nombre": "Hoz del Jucar",
    "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/barranco-hoz-del-jucar-26071755",
    "enlace_original": null,
-   "fuente_del_enlace": "OpenCanyon",
+   "fuente_del_enlace": "OpenCanyon + Infobarrancos",
    "pagina_fuente": "https://www.opencanyon.org/es/canyon/7acf2dea-fada-4138-be9b-8ce67abd28c7",
    "contexto": "ratavillalbadelasierra.com/ Otra opción es aparcar a la derecha de la carretera en la curva que sube al ventano, en la zona que se ensancha (antigua carretera)",
    "fecha": "2026-12-12"
@@ -152,7 +251,7 @@
    "nombre": "Hoz Somera",
    "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/hoz-somera-tramo-inferior-18227316",
    "enlace_original": null,
-   "fuente_del_enlace": "OpenCanyon",
+   "fuente_del_enlace": "OpenCanyon + Infobarrancos",
    "pagina_fuente": "https://www.opencanyon.org/es/canyon/12d21b1e-5024-477b-9397-14552e2dc1f7",
    "contexto": "Desde Cañamares dirección Cañizares por la CM210, después del tunel de por el km 34 sale una pista a la izquierda que nos lleva a Santa Cristina. Seguir track.",
    "fecha": "2026-12-12"
@@ -165,6 +264,16 @@
    "fuente_del_enlace": "OpenCanyon",
    "pagina_fuente": "https://www.opencanyon.org/es/canyon/6f833e56-393a-4bf6-aaec-cf9dd7fb4857",
    "contexto": "41414\" d=\"M32 5H4C1.791 5 0 6.791 0 9v5h36V9c0-2.209-1.791-4-4-4z\"/> Siehe",
+   "fecha": "2026-12-12"
+  },
+  {
+   "id": "B-IB-0013",
+   "nombre": "Buitre o Cerrada de",
+   "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/castril-barranco-del-buitre-cerrada-de-lezar-8435117",
+   "enlace_original": null,
+   "fuente_del_enlace": "Infobarrancos",
+   "pagina_fuente": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:granada:buitre",
+   "contexto": "Descripción General",
    "fecha": "2026-12-12"
   },
   {
@@ -198,6 +307,36 @@
    "fecha": "2026-12-12"
   },
   {
+   "id": "B-IB-0015",
+   "nombre": "Basender",
+   "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/barranco-basender-y-escaleretas-del-vero-desde-lecina-11851114",
+   "enlace_original": null,
+   "fuente_del_enlace": "Infobarrancos",
+   "pagina_fuente": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:huesca:basender",
+   "contexto": "Descripción General",
+   "fecha": "2026-12-12"
+  },
+  {
+   "id": "B-IB-0015",
+   "nombre": "Basender",
+   "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/barranco-basender-retorno-corto-lecina-huesca-245963291",
+   "enlace_original": null,
+   "fuente_del_enlace": "Infobarrancos",
+   "pagina_fuente": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:huesca:basender",
+   "contexto": "Descripción General",
+   "fecha": "2026-12-12"
+  },
+  {
+   "id": "B-IB-0015",
+   "nombre": "Basender",
+   "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/barranco-de-la-portiacha-y-barranco-de-basender-lecina-huesca-120652934",
+   "enlace_original": null,
+   "fuente_del_enlace": "Infobarrancos",
+   "pagina_fuente": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:huesca:basender",
+   "contexto": "Descripción General",
+   "fecha": "2026-12-12"
+  },
+  {
    "id": "B-IB-0020",
    "nombre": "Barranco de Gorgonchón",
    "enlace": "http://www.wikiloc.com/wikiloc/view.do?id=3091995",
@@ -208,11 +347,21 @@
    "fecha": "2026-12-12"
   },
   {
+   "id": "B-IB-0020",
+   "nombre": "Barranco de Gorgonchón",
+   "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/barranco-de-gorgonchon-yaso-guara-aproximacion-descenso-y-retorno-9578576",
+   "enlace_original": null,
+   "fuente_del_enlace": "Infobarrancos",
+   "pagina_fuente": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:huesca:gorgonchon",
+   "contexto": "Descripción General",
+   "fecha": "2026-12-12"
+  },
+  {
    "id": "B-IB-0024",
    "nombre": "Barranco de Garganta Mayor",
    "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/garganta-mayor-18009872",
    "enlace_original": null,
-   "fuente_del_enlace": "OpenCanyon",
+   "fuente_del_enlace": "OpenCanyon + Infobarrancos — Acceso",
    "pagina_fuente": "https://www.opencanyon.org/es/canyon/a9ff29ae-e018-437d-980f-42600fd7e673",
    "contexto": "f]--> Acceso: Acceso 1:",
    "fecha": "2026-12-12"
@@ -222,7 +371,7 @@
    "nombre": "Barranco de Garganta Mayor",
    "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/barranco-garganta-mayor-27214087",
    "enlace_original": null,
-   "fuente_del_enlace": "OpenCanyon",
+   "fuente_del_enlace": "OpenCanyon + Infobarrancos",
    "pagina_fuente": "https://www.opencanyon.org/es/canyon/a9ff29ae-e018-437d-980f-42600fd7e673",
    "contexto": "ad de ellos cementados, se llega a un ensanche justo al final del mismo, donde hay que estacionar el vehiculo, estando a 200m del inicio del descenso. Acceso2:",
    "fecha": "2026-12-12"
@@ -235,6 +384,16 @@
    "fuente_del_enlace": "OpenCanyon",
    "pagina_fuente": "https://www.opencanyon.org/es/canyon/5bf9fcec-498a-4aae-9783-ad4a757bbec1",
    "contexto": "Mapa <a class=\"hover:text-blue-700\" href=\"",
+   "fecha": "2026-12-12"
+  },
+  {
+   "id": "B-IB-0027",
+   "nombre": "Barranco de la Nava, Galin Gómez, Enebro",
+   "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/barranco-de-la-nava-40742985",
+   "enlace_original": null,
+   "fuente_del_enlace": "Infobarrancos",
+   "pagina_fuente": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:avila:nava",
+   "contexto": "Descripción General",
    "fecha": "2026-12-12"
   },
   {
@@ -288,6 +447,16 @@
    "fecha": "2026-12-12"
   },
   {
+   "id": "B-IB-0028",
+   "nombre": "Gorgas Negras",
+   "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/guara-barranco-de-gorgas-negras-3335065",
+   "enlace_original": null,
+   "fuente_del_enlace": "Infobarrancos",
+   "pagina_fuente": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:huesca:gorgas_negras",
+   "contexto": "Descripción General",
+   "fecha": "2026-12-12"
+  },
+  {
    "id": "B-IB-0030",
    "nombre": "Barranco de San Martín de la Val de Onsera",
    "enlace": "http://www.wikiloc.com/wikiloc/view.do?id=1869900",
@@ -298,6 +467,16 @@
    "fecha": "2026-12-12"
   },
   {
+   "id": "B-IB-0030",
+   "nombre": "Barranco de San Martín de la Val de Onsera",
+   "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/barranco-de-s-martin-de-la-val-donsera-11102325",
+   "enlace_original": null,
+   "fuente_del_enlace": "Infobarrancos",
+   "pagina_fuente": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:huesca:barranco_san_martin_de_la_val_d_onsera",
+   "contexto": "Descripción General",
+   "fecha": "2026-12-12"
+  },
+  {
    "id": "B-IB-0031",
    "nombre": "Barranco de Palomeras del Flumen",
    "enlace": "http://www.wikiloc.com/wikiloc/view.do?id=14136276",
@@ -305,6 +484,16 @@
    "fuente_del_enlace": "OpenCanyon",
    "pagina_fuente": "https://www.opencanyon.org/es/canyon/388e76fb-c5a6-48bb-9745-75ad4e505d55",
    "contexto": "Otra lnlace web <a class=\"hover:text-blue-700\" href=\"",
+   "fecha": "2026-12-12"
+  },
+  {
+   "id": "B-IB-0031",
+   "nombre": "Barranco de Palomeras del Flumen",
+   "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/palomeras-del-flumen-14136276",
+   "enlace_original": null,
+   "fuente_del_enlace": "Infobarrancos",
+   "pagina_fuente": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:huesca:barranco_palomeras_del_flumen",
+   "contexto": "Descripción General",
    "fecha": "2026-12-12"
   },
   {
@@ -398,6 +587,16 @@
    "fecha": "2026-12-12"
   },
   {
+   "id": "B-IB-0033",
+   "nombre": "Cañón de la Peonera Inferior",
+   "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/barranco-peonera-inferior-combinacion-de-coches-by-rocjumper-5047999",
+   "enlace_original": null,
+   "fuente_del_enlace": "Infobarrancos",
+   "pagina_fuente": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:huesca:peonera_inferior",
+   "contexto": "Descripción General",
+   "fecha": "2026-12-12"
+  },
+  {
    "id": "B-IB-0034",
    "nombre": "Barranco de Cueva Cabrito",
    "enlace": "http://www.wikiloc.com/wikiloc/view.do?id=4720504",
@@ -415,6 +614,16 @@
    "fuente_del_enlace": "OpenCanyon",
    "pagina_fuente": "https://www.opencanyon.org/es/canyon/547a8718-4742-4076-b211-b25131f3d751",
    "contexto": "Mapa <a class=\"hover:text-blue-700\" href=\"",
+   "fecha": "2026-12-12"
+  },
+  {
+   "id": "B-IB-0034",
+   "nombre": "Barranco de Cueva Cabrito",
+   "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/cueva-cabrito-101559380",
+   "enlace_original": null,
+   "fuente_del_enlace": "Infobarrancos",
+   "pagina_fuente": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:huesca:cueva_cabrito",
+   "contexto": "Descripción General",
    "fecha": "2026-12-12"
   },
   {
@@ -458,6 +667,16 @@
    "fecha": "2026-12-12"
   },
   {
+   "id": "B-IB-0035",
+   "nombre": "Barranco de Cautiecho",
+   "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/barranco-cautiecho-as-canals-las-almunias-10469256",
+   "enlace_original": null,
+   "fuente_del_enlace": "Infobarrancos",
+   "pagina_fuente": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:huesca:cautiecho",
+   "contexto": "Descripción General",
+   "fecha": "2026-12-12"
+  },
+  {
    "id": "B-IB-0037",
    "nombre": "Cueva de la Leze",
    "enlace": "https://ca.wikiloc.com/rutes-descens-de-barrancs/ojo-de-buho-rapeles-y-cueva-de-la-leze-barranco-acuatico-espeleo-111186169",
@@ -472,7 +691,7 @@
    "nombre": "Cueva de la Leze",
    "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/cueva-de-la-leze-aproximacion-42209513",
    "enlace_original": null,
-   "fuente_del_enlace": "OpenCanyon",
+   "fuente_del_enlace": "OpenCanyon + Infobarrancos",
    "pagina_fuente": "https://www.opencanyon.org/es/canyon/b7cef12f-5a02-4148-8611-f02b60b37871",
    "contexto": "Mapa <a class=\"hover:text-blue-700\" href=\"",
    "fecha": "2026-12-12"
@@ -485,6 +704,26 @@
    "fuente_del_enlace": "OpenCanyon",
    "pagina_fuente": "https://www.opencanyon.org/es/canyon/b7cef12f-5a02-4148-8611-f02b60b37871",
    "contexto": "Mapa <a class=\"hover:text-blue-700\" href=\"",
+   "fecha": "2026-12-12"
+  },
+  {
+   "id": "B-IB-0037",
+   "nombre": "Cueva de la Leze",
+   "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/barranco-cueva-leze-por-el-ojo-del-buho-egino-alava-187258759",
+   "enlace_original": null,
+   "fuente_del_enlace": "Infobarrancos",
+   "pagina_fuente": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:alava:cueva_de_la_leze",
+   "contexto": "Descripción General",
+   "fecha": "2026-12-12"
+  },
+  {
+   "id": "B-IB-0037",
+   "nombre": "Cueva de la Leze",
+   "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/barranco-cueva-de-leze-egino-alava-220365448",
+   "enlace_original": null,
+   "fuente_del_enlace": "Infobarrancos",
+   "pagina_fuente": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:alava:cueva_de_la_leze",
+   "contexto": "Descripción General",
    "fecha": "2026-12-12"
   },
   {
@@ -512,7 +751,7 @@
    "nombre": "Barranco de Ixostia o Diablozulo",
    "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/barranco-ixostia-o-diablozulo-barranco-jehesua-monreal-navarra-10389663",
    "enlace_original": null,
-   "fuente_del_enlace": "OpenCanyon",
+   "fuente_del_enlace": "OpenCanyon + Infobarrancos",
    "pagina_fuente": "https://www.opencanyon.org/es/canyon/db186f8e-284b-4f95-9861-268e3f66864c",
    "contexto": "Mapa <a class=\"hover:text-blue-700\" href=\"",
    "fecha": "2026-12-12"
@@ -522,7 +761,7 @@
    "nombre": "Barranco de Ixostia o Diablozulo",
    "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/barranco-diablozulo-70248639",
    "enlace_original": "https://es.wikiloc.com/rutas-descenso-de-barrancos/barranco-diablozulo-70248639?utm_medium=app&utm_campaign=share&utm_source=2066125",
-   "fuente_del_enlace": "OpenCanyon",
+   "fuente_del_enlace": "OpenCanyon + Infobarrancos",
    "pagina_fuente": "https://www.opencanyon.org/es/canyon/db186f8e-284b-4f95-9861-268e3f66864c",
    "contexto": "Mapa <a class=\"hover:text-blue-700\" href=\"",
    "fecha": "2026-12-12"
@@ -4815,6 +5054,256 @@
    "fuente_del_enlace": "Descente-Canyon",
    "pagina_fuente": "https://www.descente-canyon.com/canyoning/canyon-bibliographie/23950/guides-et-cartes.html",
    "contexto": "/canyon-contrib/23950/formulaire.html\" rel=\"nofollow\">compléter la fiche-canyon à l'aide des formulaires . Site internet <a href=\"",
+   "fecha": "2026-12-12"
+  },
+  {
+   "id": "B-IB-0002",
+   "nombre": "Barranco el Gargantón",
+   "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/barranco-del-garganton-89072056",
+   "enlace_original": null,
+   "fuente_del_enlace": "Infobarrancos",
+   "pagina_fuente": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:caceres:garganton",
+   "contexto": "Descripción General",
+   "fecha": "2026-12-12"
+  },
+  {
+   "id": "B-IB-0003",
+   "nombre": "Poyatos",
+   "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/barranco-de-poyatos-cuenca-aproximacion-17912511",
+   "enlace_original": null,
+   "fuente_del_enlace": "Infobarrancos",
+   "pagina_fuente": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:cuenca:barranco_poyatos",
+   "contexto": "Descripción General",
+   "fecha": "2026-12-12"
+  },
+  {
+   "id": "B-IB-0003",
+   "nombre": "Poyatos",
+   "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/barranco-de-poyatos-o-arroyo-de-la-dehesa-poyatos-cuenca-2-coches-164055666",
+   "enlace_original": null,
+   "fuente_del_enlace": "Infobarrancos",
+   "pagina_fuente": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:cuenca:barranco_poyatos",
+   "contexto": "Descripción General",
+   "fecha": "2026-12-12"
+  },
+  {
+   "id": "B-IB-0006",
+   "nombre": "Portilla o Gollizno",
+   "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/2019-05-13-08-10-barranco-de-portilla-o-arroyo-de-hociquillo-36440422",
+   "enlace_original": null,
+   "fuente_del_enlace": "Infobarrancos",
+   "pagina_fuente": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:cuenca:portilla_gollizno",
+   "contexto": "Descripción General",
+   "fecha": "2026-12-12"
+  },
+  {
+   "id": "B-IB-0007",
+   "nombre": "Oscuros del Balced",
+   "enlace": "https://es.wikiloc.com/rutas-alpinismo/barranco-de-los-oscuros-del-balces-183368",
+   "enlace_original": null,
+   "fuente_del_enlace": "Infobarrancos",
+   "pagina_fuente": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:huesca:oscuros_de_balced",
+   "contexto": "Descripción General",
+   "fecha": "2026-12-12"
+  },
+  {
+   "id": "B-IB-0012",
+   "nombre": "Higuera",
+   "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/barranco-de-la-higuera-almadenes-cieza-18309876",
+   "enlace_original": null,
+   "fuente_del_enlace": "Infobarrancos",
+   "pagina_fuente": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:murcia:higuera",
+   "contexto": "Descripción General",
+   "fecha": "2026-12-12"
+  },
+  {
+   "id": "B-IB-0014",
+   "nombre": "Arbillas",
+   "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/arbillas-total-29-oct-16-15427810",
+   "enlace_original": null,
+   "fuente_del_enlace": "Infobarrancos",
+   "pagina_fuente": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:avila:arbillas",
+   "contexto": "Descripción General",
+   "fecha": "2026-12-12"
+  },
+  {
+   "id": "B-IB-0016",
+   "nombre": "Somosierra",
+   "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/barranco-somosierra-22044587",
+   "enlace_original": null,
+   "fuente_del_enlace": "Infobarrancos",
+   "pagina_fuente": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:madrid:somosierra",
+   "contexto": "Descripción General",
+   "fecha": "2026-12-12"
+  },
+  {
+   "id": "B-IB-0017",
+   "nombre": "Barranco de Garganta del río Gállego o de Escarrilla",
+   "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/escarrilla-27491619",
+   "enlace_original": null,
+   "fuente_del_enlace": "Infobarrancos",
+   "pagina_fuente": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:huesca:garganta_del_rio_gallego_o_de_escarrilla",
+   "contexto": "Descripción General",
+   "fecha": "2026-12-12"
+  },
+  {
+   "id": "B-IB-0017",
+   "nombre": "Barranco de Garganta del río Gállego o de Escarrilla",
+   "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/barranco-de-escarrilla-y-de-costechal-escarrilla-huesca-con-2-coches-270224532",
+   "enlace_original": null,
+   "fuente_del_enlace": "Infobarrancos",
+   "pagina_fuente": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:huesca:garganta_del_rio_gallego_o_de_escarrilla",
+   "contexto": "Descripción General",
+   "fecha": "2026-12-12"
+  },
+  {
+   "id": "B-IB-0017",
+   "nombre": "Barranco de Garganta del río Gállego o de Escarrilla",
+   "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/garganta-escarrilla-y-costechal-via-ferrata-84174339",
+   "enlace_original": null,
+   "fuente_del_enlace": "Infobarrancos",
+   "pagina_fuente": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:huesca:garganta_del_rio_gallego_o_de_escarrilla",
+   "contexto": "Descripción General",
+   "fecha": "2026-12-12"
+  },
+  {
+   "id": "B-IB-0018",
+   "nombre": "B. Hoyos",
+   "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/barranco-del-hoyo-274781823",
+   "enlace_original": null,
+   "fuente_del_enlace": "Infobarrancos",
+   "pagina_fuente": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:caceres:hoyos",
+   "contexto": "Descripción General",
+   "fecha": "2026-12-12"
+  },
+  {
+   "id": "B-IB-0019",
+   "nombre": "Nogaleas",
+   "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/nogaleas-14308046",
+   "enlace_original": null,
+   "fuente_del_enlace": "Infobarrancos",
+   "pagina_fuente": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:caceres:nogaleas",
+   "contexto": "Descripción General",
+   "fecha": "2026-12-12"
+  },
+  {
+   "id": "B-IB-0019",
+   "nombre": "Nogaleas",
+   "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/barranco-de-las-nogaleas-tramo-inferior-navaconcejo-caceres-196946693",
+   "enlace_original": null,
+   "fuente_del_enlace": "Infobarrancos",
+   "pagina_fuente": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:caceres:nogaleas",
+   "contexto": "Descripción General",
+   "fecha": "2026-12-12"
+  },
+  {
+   "id": "B-IB-0021",
+   "nombre": "Barranco Chorro de la Ventera",
+   "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/chorro-la-ventera-108541457",
+   "enlace_original": null,
+   "fuente_del_enlace": "Infobarrancos",
+   "pagina_fuente": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:caceres:chorro_de_la_ventera",
+   "contexto": "Descripción General",
+   "fecha": "2026-12-12"
+  },
+  {
+   "id": "B-IB-0021",
+   "nombre": "Barranco Chorro de la Ventera",
+   "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/acceso-barranco-chorro-de-la-ventera-27109579",
+   "enlace_original": null,
+   "fuente_del_enlace": "Infobarrancos — Acceso",
+   "pagina_fuente": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:caceres:chorro_de_la_ventera",
+   "contexto": "Acceso",
+   "fecha": "2026-12-12"
+  },
+  {
+   "id": "B-IB-0021",
+   "nombre": "Barranco Chorro de la Ventera",
+   "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/aprox-chorro-de-la-ventera-26633737",
+   "enlace_original": null,
+   "fuente_del_enlace": "Infobarrancos — Aproximación",
+   "pagina_fuente": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:caceres:chorro_de_la_ventera",
+   "contexto": "Aproximación",
+   "fecha": "2026-12-12"
+  },
+  {
+   "id": "B-IB-0023",
+   "nombre": "Garganta Vadillo",
+   "enlace": "https://es.wikiloc.com/rutas-outdoor/barranco-garganta-vadillo-27251172",
+   "enlace_original": null,
+   "fuente_del_enlace": "Infobarrancos",
+   "pagina_fuente": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:caceres:vadillo",
+   "contexto": "Descripción General",
+   "fecha": "2026-12-12"
+  },
+  {
+   "id": "B-IB-0025",
+   "nombre": "Barranco de la Hoz",
+   "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/barranco-garganta-de-la-hoz-131105806",
+   "enlace_original": null,
+   "fuente_del_enlace": "Infobarrancos",
+   "pagina_fuente": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:caceres:hoz",
+   "contexto": "Descripción General",
+   "fecha": "2026-12-12"
+  },
+  {
+   "id": "B-IB-0026",
+   "nombre": "Garganta de la Desesperá",
+   "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/garganta-tejada-39266393",
+   "enlace_original": null,
+   "fuente_del_enlace": "Infobarrancos",
+   "pagina_fuente": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:caceres:desespera",
+   "contexto": "Descripción General",
+   "fecha": "2026-12-12"
+  },
+  {
+   "id": "B-IB-0029",
+   "nombre": "Barranco de Formiga",
+   "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/barranco-del-formiga-panzano-guara-14587406",
+   "enlace_original": null,
+   "fuente_del_enlace": "Infobarrancos",
+   "pagina_fuente": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:huesca:formiga",
+   "contexto": "Descripción General",
+   "fecha": "2026-12-12"
+  },
+  {
+   "id": "B-IB-0032",
+   "nombre": "Barranco de Escomentué o Pinzas",
+   "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/escomentue-1292578",
+   "enlace_original": null,
+   "fuente_del_enlace": "Infobarrancos",
+   "pagina_fuente": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:huesca:escomentue_o_pinzas",
+   "contexto": "Descripción General",
+   "fecha": "2026-12-12"
+  },
+  {
+   "id": "B-IB-0036",
+   "nombre": "Cañon del Vero",
+   "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/barranco-del-vero-14253554",
+   "enlace_original": null,
+   "fuente_del_enlace": "Infobarrancos",
+   "pagina_fuente": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:huesca:vero",
+   "contexto": "Descripción General",
+   "fecha": "2026-12-12"
+  },
+  {
+   "id": "B-IB-0042",
+   "nombre": "Boca del Infierno",
+   "enlace": "https://es.wikiloc.com/rutas-senderismo/barranco-boca-del-infierno-acceso-por-la-calzada-romana-hecho-selva-de-oza-hu-10402038",
+   "enlace_original": null,
+   "fuente_del_enlace": "Infobarrancos",
+   "pagina_fuente": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:huesca:boca_del_infierno",
+   "contexto": "Descripción General",
+   "fecha": "2026-12-12"
+  },
+  {
+   "id": "B-IB-0042",
+   "nombre": "Boca del Infierno",
+   "enlace": "https://es.wikiloc.com/rutas-descenso-de-barrancos/barranco-boca-del-infierno-siresa-huesca-276983098",
+   "enlace_original": null,
+   "fuente_del_enlace": "Infobarrancos",
+   "pagina_fuente": "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:huesca:boca_del_infierno",
+   "contexto": "Descripción General",
    "fecha": "2026-12-12"
   }
  ]

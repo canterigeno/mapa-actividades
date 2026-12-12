@@ -4,6 +4,7 @@ barranco en su fuente (el «medio oficial»), no una ruta cualquiera. No se lee 
 
 Entradas:
   - datos.json: columna url (mapa de origen de Infobarrancos, que ya trae la ruta de Wikiloc) y textos desc/topo/acceso.
+  - propuestas/wikiloc-rastreo/ib.jsonl: enlaces de las fichas de Infobarrancos, petición directa de Rafael del 12-12-2026.
   - propuestas/wikiloc-rastreo/oc.jsonl y dc.jsonl: lo que sacó herramientas/wikiloc_rastreo.py de las fichas de OpenCanyon y de
     Descente-Canyon (descripción y bibliografía) — robots.txt de ambas lo permite; ≥2 s entre peticiones.
 Salidas:
@@ -46,6 +47,11 @@ def main(comprobar=False):
         for r in d['rows']: r.append(None)
     # fichas de la fuente → filas
     por_oc, por_dc = {}, {}
+    # Importación local: el rastreador también utiliza ruta() de este módulo.
+    from wikiloc_infobarrancos import indices
+    ib_ids = indices(d)
+    filas = {r[I['id']]: r for r in d['rows']}
+    por_ib = {k: [filas[i] for i in ids] for k, ids in ib_ids.items()}
     for r in d['rows']:
         if r[I['t']] != 'b': continue
         s = ' '.join(str(r[I[k]] or '') for k in ('url', 'desc', 'topo', 'acceso'))
@@ -73,8 +79,8 @@ def main(comprobar=False):
         for k in ('desc', 'topo', 'acceso'):
             for m in WL.finditer(str(r[I[k]] or '')): pon(r, m.group(0), fu.split('(')[0].strip() or 'fuente de la ficha', '', f'columna {k} de datos.json')
     # 2) rastreo de OpenCanyon y Descente-Canyon
-    leidas = {'OpenCanyon': 0, 'Descente-Canyon': 0}; errores = []
-    for f, nom, por in (('oc.jsonl', 'OpenCanyon', por_oc), ('dc.jsonl', 'Descente-Canyon', por_dc)):
+    leidas = {'OpenCanyon': 0, 'Descente-Canyon': 0, 'Infobarrancos': 0}; errores = []
+    for f, nom, por in (('oc.jsonl', 'OpenCanyon', por_oc), ('dc.jsonl', 'Descente-Canyon', por_dc), ('ib.jsonl', 'Infobarrancos', por_ib)):
         p = os.path.join(RAS, f)
         if not os.path.exists(p): continue
         for l in open(p, encoding='utf-8'):
@@ -82,8 +88,16 @@ def main(comprobar=False):
             except ValueError: continue
             leidas[nom] += 1
             if x.get('err'): errores.append(x['err'])
+            if x.get('err'): continue
             for w in x['wl']:
-                for r in por.get(x['k'], []): pon(r, w['url'], nom, w['pag'], w.get('ctx'))
+                # No se importan rutas de otros descensos citadas en combinaciones.
+                ctx = w.get('ctx') or ''
+                if nom == 'Infobarrancos' and not re.search(r'descripci.n general|aproximaci.n|acceso|descenso|retorno', ctx, re.I):
+                    continue
+                etiqueta = nom
+                if nom == 'Infobarrancos' and re.search(r'aproximaci.n|acceso|retorno', ctx, re.I):
+                    etiqueta += ' — ' + ctx.rstrip(':')
+                for r in por.get(x['k'], []): pon(r, w['url'], etiqueta, w['pag'], ctx)
     # columna wl
     n_b = sum(1 for r in d['rows'] if r[I['t']] == 'b' and not r[I['oculto']])
     for r in d['rows']:
@@ -100,9 +114,9 @@ def main(comprobar=False):
     print(json.dumps({k: v for k, v in res.items() if k not in ('enlaces_lista', 'errores_muestra')}, ensure_ascii=False))
     if comprobar: return
     json.dump(res, open(SAL, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    if d.get('version') and 'tabla v171' not in d['version']:
-        d['version'] = (f"tabla v171 ({FECHA} 14:01 tarea Wikiloc — petición de Rafael 10:46): columna wl = ruta de Wikiloc que enlaza la ficha del barranco en su fuente "
-                        f"(OpenCanyon, Descente-Canyon, mapa de Infobarrancos) en {len(enl)} barrancos; lista y origen en propuestas/wikiloc-enlaces.json · antes: " + d['version'])
+    if d.get('version') and 'tabla v172' not in d['version']:
+        d['version'] = (f"tabla v172 ({FECHA} 17:45 chat Wikiloc desde Infobarrancos): ampliación parcial con enlaces de las fichas de Infobarrancos; "
+                        f"{len(enl)} barrancos con enlace; rastreo detenido por HTTP 503; lista y origen en propuestas/wikiloc-enlaces.json · antes: " + d['version'])
     open(TB.DATOS, 'w', encoding='utf-8').write(TB.js(d))
 
 
