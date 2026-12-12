@@ -1,3 +1,4 @@
+// CanterMaps v3.74 (2026-12-12 09:35, agente Fable — revisión de propuestas, corrección de Rafael 09:32): solo datos — 20 posibles parkings (marcados [deducido], naranja) donde se deja el coche en el carril o al inicio de la senda, en 20 barrancos (tabla v169; propuestas/revision-2026-12-12.json). Sin cambios de código.
 // CanterMaps v3.73 (2026-12-12 03:00, tarea en la nube FUSIÓN FICHAS DE FERRATAS; encargo de Rafael 2026-12-11 22:07): datos de las 6 zonas (propuestas/ferratas-fichas/) fusionados en datos.json (tabla v168; solo campos con fuente; choques en propuestas/ferratas-fichas/fusion-2026-12-12.json) y la ficha de ferrata enseña además desnivel, longitud equipada, altitud del inicio, orientación, precio, web oficial y el grado tal como lo da la fuente.
 // CanterMaps v3.72 (2026-12-12 00:16, agente Fable — revisión de propuestas; encargo de Rafael 2026-12-11 23:51): solo datos — parkings confirmados por la fuente en 28 barrancos (tabla v167; lista y pruebas en propuestas/revision-2026-12-12.json). Sin cambios de código.
 // CanterMaps v3.70 (2026-12-11 18:50, tarea en la nube esquí alpino; encargo de Rafael 2026-12-11 18:04): tipo nuevo ESQUÍ ALPINO (t = u): casilla «⛷️ Esquí alpino» en Actividades con «Filtros ▾» (km de pistas, cota máxima, con pistas negras), icono propio (esquiador bajando, añil), leyenda, contador de la cabecera, buscador (alpino/pistas) y ficha con pistas por color, remontes y cotas; 63 estaciones de España, Andorra y el Pirineo francés de OpenStreetMap vía OpenSkiMap (ODbL) — herramientas/esqui_alpino.py; el botón ❄️ y «Aludes y meteo en esta zona» también con esquí alpino.
@@ -2386,7 +2387,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.73';
+const APP_V = 'v3.74';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
