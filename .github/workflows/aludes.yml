@@ -8,8 +8,9 @@
 name: Aludes — paquete del día
 on:
   schedule:
-    - {cron: '17 * * 12,1-5 *'}
-    - {cron: '47 */6 * 6-11 *'}
+    - cron: '17 * * 12 *'
+    - cron: '17 * * 1-5 *'
+    - cron: '47 */6 * 6-11 *'
   workflow_dispatch: {}
 permissions: {contents: write, actions: read}
 concurrency: {group: aludes-paquete, cancel-in-progress: false}
