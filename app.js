@@ -2939,7 +2939,8 @@ $('btnShare').onclick = () => { try { window.GC && GC.compartir('mapa'); } catch
   const D = $('menuD'), B = $('btnMenu'); if (!D || !B) return;
   let push = false, tras = null;
   const items = () => [...D.querySelectorAll('[role=menuitem]')].filter(x => !x.hidden);
-  const pinta = () => { const ti = $('btnTopInst'); D.querySelector('[data-mn=inst]').hidden = !!(ti && ti.hidden); };
+  const pinta = () => { const ti = $('btnTopInst'); D.querySelector('[data-mn=inst]').hidden = !!(ti && ti.hidden);
+    const so = D.querySelector('[data-mn=salir]'); if (so) { let con = false; try { con = !!(window.CM_LISTAS && CM_LISTAS.conSesion && CM_LISTAS.conSesion()); } catch (e) {} so.hidden = !con; } };   // v3.84: «Cerrar sesión» solo con sesión abierta
   function abre() { pinta(); D.hidden = false; B.setAttribute('aria-expanded', 'true');
     try { history.pushState({cmMenu: 1}, ''); push = true; } catch (e) { push = false; }
     setTimeout(() => { const i = items()[0]; if (i) i.focus(); }, 30); }
@@ -2959,7 +2960,8 @@ $('btnShare').onclick = () => { try { window.GC && GC.compartir('mapa'); } catch
     mios: () => { if (window.CM_LISTAS && CM_LISTAS.abrePanel) CM_LISTAS.abrePanel(); },   // v3.81: ★ Mis sitios (cuentas.js; el botón ★ de arriba queda en #topOld, oculto)
     info: () => $('btnInfo').click(), lang: () => $('btnLang').click(), fondo: () => { if (window.cmFondoOffline) cmFondoOffline.abre(); },   // v3.66
     nieve: () => { if (window.cmAludes && cmAludes.abre) cmAludes.abre(); else location.hash = '#aludes-meteo'; },
-    aviso: () => { if (window.cmAvisosMaterial) cmAvisosMaterial(); else location.hash = '#avisos-material'; } };
+    aviso: () => { if (window.cmAvisosMaterial) cmAvisosMaterial(); else location.hash = '#avisos-material'; },
+    salir: () => { if (window.CM_LISTAS && CM_LISTAS.salir) CM_LISTAS.salir(); } };   // v3.84
   D.querySelectorAll('[data-mn]').forEach(b => { b.onclick = () => { const f = ACC[b.dataset.mn]; try { gEvento('menu-' + b.dataset.mn); } catch (e) {} cierra(f); }; });
   // Avisos de material de los últimos 6 meses (misma regla que avisos-material.js): número en la opción y punto en ☰
   const h6 = (() => { const d = new Date(); d.setMonth(d.getMonth() - 6); return d.toISOString().slice(0, 10); })();

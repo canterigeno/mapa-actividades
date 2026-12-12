@@ -231,7 +231,12 @@
   function abrePanel() { montaPanel(); ABIERTO = Date.now(); $$('misD').hidden = false; pintaPanel(); sincLuego(300); }
   function cierraPanel() { const d = $$('misD'); if (d) d.hidden = true; }
 
-  window.CM_LISTAS = {fichaHtml, abrePanel, sinc, fusiona, _L: () => L};
+  async function salir() {   // v3.84: «Cerrar sesión» al final del menú ☰ (Rafael 2026-12-13 00:45)
+    const s = sesion(); if (!s) return; try { await sinc(); } catch (e) {}
+    try { await post({a: 'cuenta_salir', token: s.t}); } catch (e) {}
+    quitaSesion(); avisa('Sesión cerrada. Tus listas se quedan en este navegador.', 3500); try { pintaPanel(); } catch (e) {}
+  }
+  window.CM_LISTAS = {fichaHtml, abrePanel, sinc, fusiona, salir, conSesion: () => !!sesion(), _L: () => L};
   const arranca = () => { montaPanel(); alVolver(); if (sesion()) sincLuego(2500); };
   addEventListener('hashchange', alVolver);   // enlace abierto en una pestaña donde el mapa ya estaba abierto
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arranca); else arranca();
