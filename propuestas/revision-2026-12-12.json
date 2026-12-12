@@ -189,7 +189,7 @@
    "id": "B-IB-0071",
    "nombre": "Barranco de Liri o de las Doce Cascadas",
    "parking": "P↓ inferior",
-   "veredicto": "BUENO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     42.527074,
     0.496658
@@ -209,7 +209,9 @@
    "veredicto_anterior": "MALO",
    "nota_anterior": "El punto cae sobre un sendero (no llegan coches) y la ficha ya tiene P↑ y P↓ de Descente-Canyon a 240 m entre sí. Descente-Canyon marca además «otro parking posible» en 42.518913, 0.490737 (sin aplicar: Rafael decide).",
    "revision": "revisado con criterio de Rafael 12-12 09:32",
-   "parking_unico": "U005"
+   "parking_unico": "U005",
+   "veredicto_anterior_2": "BUENO",
+   "decision_rafael": "2026-12-12 10:27 (voz): «pues fuera» — descartado: punto derivado de OpenStreetMap (pista/aparcamiento más cercano a la salida), sin fuente; no entra en el mapa"
   },
   {
    "grupo": "parkings-combinacion",
@@ -874,7 +876,7 @@
    "id": "B-IB-0588",
    "nombre": "Barranco Rasa de Coll del Port",
    "parking": "P↓ inferior",
-   "veredicto": "BUENO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     42.187451,
     1.580675
@@ -895,7 +897,9 @@
    "veredicto_anterior": "MALO",
    "nota_anterior": "No falta: la ficha ya tiene P↑ y P↓ de Descente-Canyon/OpenCanyon (a 180 m uno de otro); el aparcamiento de OSM propuesto (a 680 m) no lo da ninguna fuente.",
    "revision": "revisado con criterio de Rafael 12-12 09:32",
-   "parking_unico": "U027"
+   "parking_unico": "U027",
+   "veredicto_anterior_2": "BUENO",
+   "decision_rafael": "2026-12-12 10:27 (voz): «pues fuera» — descartado: punto derivado de OpenStreetMap (pista/aparcamiento más cercano a la salida), sin fuente; no entra en el mapa"
   },
   {
    "grupo": "parkings-combinacion",
@@ -970,7 +974,7 @@
    "id": "B-IB-0351",
    "nombre": "Barranco del río Fecha",
    "parking": "P↓ inferior",
-   "veredicto": "BUENO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     41.847136,
     -8.111177
@@ -992,7 +996,9 @@
    "veredicto_anterior": "MALO",
    "nota_anterior": "El punto cae sobre un sendero (no llegan coches). OpenCanyon marca un único aparcamiento de entrada y salida (ya en la ficha); Descente-Canyon dice que el coche de abajo se deja en el puente del río Caldo, sin coordenada.",
    "revision": "revisado con criterio de Rafael 12-12 09:32",
-   "parking_unico": "U030"
+   "parking_unico": "U030",
+   "veredicto_anterior_2": "BUENO",
+   "decision_rafael": "2026-12-12 10:27 (voz): «pues fuera» — descartado: punto derivado de OpenStreetMap (pista/aparcamiento más cercano a la salida), sin fuente; no entra en el mapa"
   },
   {
    "grupo": "parkings-combinacion",
