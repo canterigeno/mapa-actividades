@@ -1,3 +1,4 @@
+// CanterMaps v3.75 (2026-12-12 10:30, chat principal — petición de Rafael 10:22): barranco con UN solo parking → botón «➕ Añadir otro parking»; se elige si el nuevo es el de arriba o el de abajo y el que había pasa a la otra posición (mismo sitio); una sola propuesta (campo «tambien»); «Deshacer» deshace los dos; el parking único se corrige como «P» sin flecha. Solo PRUEBAS.
 // CanterMaps v3.74 (2026-12-12 09:35, agente Fable — revisión de propuestas, corrección de Rafael 09:32): solo datos — 20 posibles parkings (marcados [deducido], naranja) donde se deja el coche en el carril o al inicio de la senda, en 20 barrancos (tabla v169; propuestas/revision-2026-12-12.json). Sin cambios de código.
 // CanterMaps v3.73 (2026-12-12 03:00, tarea en la nube FUSIÓN FICHAS DE FERRATAS; encargo de Rafael 2026-12-11 22:07): datos de las 6 zonas (propuestas/ferratas-fichas/) fusionados en datos.json (tabla v168; solo campos con fuente; choques en propuestas/ferratas-fichas/fusion-2026-12-12.json) y la ficha de ferrata enseña además desnivel, longitud equipada, altitud del inicio, orientación, precio, web oficial y el grado tal como lo da la fuente.
 // CanterMaps v3.72 (2026-12-12 00:16, agente Fable — revisión de propuestas; encargo de Rafael 2026-12-11 23:51): solo datos — parkings confirmados por la fuente en 28 barrancos (tabla v167; lista y pruebas en propuestas/revision-2026-12-12.json). Sin cambios de código.
@@ -804,6 +805,8 @@ function origen(fu) { fu = String(fu).replace(pkDedRe, '').trim(); const u = (St
 function fichaParkings(p) {
   const comb = p.comb.startsWith('s'), kinds = p.t === 'b' || p.t === 'f' ? ['s', 'i'] : ['s'];   // E-079 (v1.48): ferratas con parking de inicio y de fin
   const uno = pkUno(p);
+  // v3.75 (Rafael 2026-12-12 10:22): parking único de un barranco → «➕ Añadir otro parking»; si el nuevo es el de abajo, el que había pasa a ser el de arriba (y al revés)
+  const otro = uno && p.t === 'b' ? ` <button type="button" data-on="otroParking" data-a="${encA(p.id)}">➕ Añadir otro parking</button>` : '';
   const fila = k => { const x = p[k === 's' ? 'ps' : 'pi'], nom = uno && x ? 'Parking' : p.t === 'b' ? PK[k].t : (p.t === 'r' || p.t === 'c') ? 'Parking / inicio a pie' : p.t === 'f' ? (k === 's' ? 'Parking de inicio' : 'Parking de fin') : 'Parking';
     const marca = `<br><span class="pkbt"><button type="button" data-on="marcaParking" data-a="${encA(p.id, k)}">📍 ${x ? 'Corregir' : 'Marcar'} ${uno && x ? 'parking' : nomPk(p, k)}</button></span>` + (MIOS[p.id] && MIOS[p.id][k] ? (yaPropuesto(p.id, k) ? ' <small>📤 propuesto</small>' : ` <button type="button" data-on="proponParking" data-a="${encA(p.id, k)}">📤 Enviar propuesta</button>`) + ` <a href="#" data-on="quitaParking" data-a="${encA(p.id, k)}">Quitar el mío</a>` : '');
     if (!x && k === 'i' && p.t === 'f') return `<div class="pkr"><span class="pkb" style="background:${PK[k].col}">${PK[k].ic}</span> <b>${nom}</b> <small>(solo si es distinto del de inicio)</small> · ${marca}</div>`;
@@ -813,8 +816,8 @@ function fichaParkings(p) {
     if (!x && k === 'i' && p.t === 'b' && comb) return `<div class="pkr pkfalta"><span class="pkb" style="background:${PK[k].col}">${PK[k].ic}</span> <b>⚠️ Combinación de coches: falta el parking de abajo, márcalo si lo conoces</b> · ${marca}</div>`;
     if (!x) return false ? ''
       : `<div class="pkr"><span class="pkb" style="background:${PK[k].col}">${PK[k].ic}</span> <b>${nom}</b> <small>(${PK[k].sub})</small>: sin verificar — mira la reseña o Wikiloc · ${marca}</div>`;
-    if (x.d) return `<div class="pkr pkdedr"><span class="pkb pkdedb" style="background:${PKDED_COL}">${uno ? 'P' : PK[k].ic}?</span> <b class="pkdedt">${pkDedTxt(x)}</b>${uno ? '' : ` <small>(${PK[k].sub})</small>`}<br><small>No es un parking marcado para este barranco por la fuente: compruébalo antes de ir.</small><br><a class="navb" href="${ir(x.la, x.lo)}" target="_blank" rel="noopener" title="Cómo llegar a este posible parking (GPS)" aria-label="Cómo llegar a este posible parking (GPS)">${GPSI} GPS</a> <button type="button" class="pkmap" data-on="verPk" data-a="${encA(p.id, k)}">🗺 Mapa</button> · ${marca}<br><small>Origen: ${origen(x.fu)}</small></div>`;   // v3.47
-    return `<div class="pkr"><span class="pkb" style="background:${PK[k].col}">${uno ? 'P' : PK[k].ic}</span> <b>${nom}</b>${uno ? '' : ` <small>(${PK[k].sub})</small>`}<br><a class="navb" href="${ir(x.la, x.lo)}" target="_blank" rel="noopener" title="Cómo llegar a este parking (GPS)" aria-label="Cómo llegar a este parking (GPS)">${GPSI} GPS</a> <button type="button" class="pkmap" data-on="verPk" data-a="${encA(p.id, k)}">🗺 Mapa</button> · ${marca}<br><small>Origen: ${origen(x.fu)}</small></div>`; };
+    if (x.d) return `<div class="pkr pkdedr"><span class="pkb pkdedb" style="background:${PKDED_COL}">${uno ? 'P' : PK[k].ic}?</span> <b class="pkdedt">${pkDedTxt(x)}</b>${uno ? '' : ` <small>(${PK[k].sub})</small>`}<br><small>No es un parking marcado para este barranco por la fuente: compruébalo antes de ir.</small><br><a class="navb" href="${ir(x.la, x.lo)}" target="_blank" rel="noopener" title="Cómo llegar a este posible parking (GPS)" aria-label="Cómo llegar a este posible parking (GPS)">${GPSI} GPS</a> <button type="button" class="pkmap" data-on="verPk" data-a="${encA(p.id, k)}">🗺 Mapa</button> · ${marca}${otro}<br><small>Origen: ${origen(x.fu)}</small></div>`;   // v3.47
+    return `<div class="pkr"><span class="pkb" style="background:${PK[k].col}">${uno ? 'P' : PK[k].ic}</span> <b>${nom}</b>${uno ? '' : ` <small>(${PK[k].sub})</small>`}<br><a class="navb" href="${ir(x.la, x.lo)}" target="_blank" rel="noopener" title="Cómo llegar a este parking (GPS)" aria-label="Cómo llegar a este parking (GPS)">${GPSI} GPS</a> <button type="button" class="pkmap" data-on="verPk" data-a="${encA(p.id, k)}">🗺 Mapa</button> · ${marca}${otro}<br><small>Origen: ${origen(x.fu)}</small></div>`; };
   return `<div class="pks">${kinds.map(fila).join('')}<a class="navb navaviso" href="${ir(p.la, p.lo)}" target="_blank" rel="noopener" title="Cómo llegar al punto del mapa (GPS)" aria-label="Cómo llegar al punto del mapa (GPS)">${GPSI} GPS al punto del mapa</a> <button type="button" class="pkmap" data-on="verPk" data-a="${encA(p.id, 'a')}">🗺 Mapa</button> <small>(puede que no sea el parking)</small></div>`;
 }
 const capaP = L.layerGroup().addTo(map);
@@ -2138,13 +2141,14 @@ function avisoMarca(t) { $('marca').hidden = !t; $('marcaTxt').innerHTML = t || 
 // GPS del móvil (si no hay GPS, en el parking actual o en el punto); se ARRASTRA con el dedo (o se toca el mapa) y «✔ Confirmar».
 let MKPK = null;
 const quitaMk = () => { if (MKPK) { map.removeLayer(MKPK); MKPK = null; } };
-window.marcaParking = (id, k) => {
+window.marcaParking = (id, k, otro) => {
   const p = P.find(x => x.id === id); if (!p) return; k = k || 's';
-  cierraFicha(); quitaMk(); MARCANDO = {id, k}; DESHACER = null;
-  const x = p[k === 's' ? 'ps' : 'pi'], ini = x ? [x.la, x.lo] : [p.la, p.lo];
-  MKPK = L.marker(ini, {draggable: true, autoPan: true, icon: L.divIcon({className: 'pk', html: `<span style="background:${PK[k].col};font-size:15px;padding:4px 7px">${PK[k].ic}</span>`, iconSize: [36, 26], iconAnchor: [18, 13]}), zIndexOffset: 2000}).addTo(map);
+  const unoIc = !otro && pkUno(p) && p[k === 's' ? 'ps' : 'pi'];   // v3.75: el parking único se corrige como «P», sin flecha
+  cierraFicha(); quitaMk(); MARCANDO = {id, k, otro: otro || null}; DESHACER = null;
+  const x = otro ? null : p[k === 's' ? 'ps' : 'pi'], ini = x ? [x.la, x.lo] : [p.la, p.lo];
+  MKPK = L.marker(ini, {draggable: true, autoPan: true, icon: L.divIcon({className: 'pk', html: `<span style="background:${PK[k].col};font-size:15px;padding:4px 7px">${unoIc ? 'P' : PK[k].ic}</span>`, iconSize: [36, 26], iconAnchor: [18, 13]}), zIndexOffset: 2000}).addTo(map);
   map.setView(ini, Math.max(map.getZoom(), 15));
-  const txt = (g) => `${g} Arrastra el marcador <b>${PK[k].ic}</b> con el dedo (o toca el mapa) hasta donde se aparca: <b>${nomPk(p, k)}</b> de «${esc(p.n)}». <button type="button" data-on="confirmaPk">✔ Confirmar</button>`;
+  const txt = (g) => `${g} Arrastra el marcador <b>${unoIc ? 'P' : PK[k].ic}</b> con el dedo (o toca el mapa) hasta donde se aparca: <b>${unoIc ? 'parking' : nomPk(p, k)}</b> de «${esc(p.n)}»${otro ? ` (el que ya había pasará a ser el ${nomPk(p, k === 's' ? 'i' : 's')})` : ''}. <button type="button" data-on="confirmaPk">✔ Confirmar</button>`;
   $('marcaX').textContent = 'Cancelar'; avisoMarca(txt('📡 Buscando tu GPS…'));
   if (navigator.geolocation) navigator.geolocation.getCurrentPosition(pos => {
     if (!MARCANDO || MARCANDO.id !== id || MKPK.movido) return;
@@ -2165,7 +2169,21 @@ const NOMT = {b: 'barrancos', c: 'cuevas', r: 'refugios', f: 'ferratas'};
 const txtLejos = (p, la, lo) => `⛔ Demasiado lejos: ese parking está a ${(map.distance([la, lo], [p.la, p.lo]) / 1000).toFixed(1).replace('.', ',')} km de «${esc(p.n)}» y el máximo en ${NOMT[p.t] || 'esta actividad'} es ${pkMax(p)} km. Acércalo al sitio real.`;
 window.confirmaPk = () => { if (!MARCANDO || !MKPK) return; const {id, k} = MARCANDO, ll = MKPK.getLatLng(), p = P.find(x => x.id === id);
   if (p && pkLejos(p, ll.lat, ll.lng)) { estado(txtLejos(p, ll.lat, ll.lng).replace(/<[^>]+>/g, '')); avisoMarca(txtLejos(p, ll.lat, ll.lng) + ' <button type="button" data-on="confirmaPk">✔ Confirmar</button>'); return; }   // no se guarda: el marcador sigue para moverlo
-  MARCANDO = null; quitaMk(); guardaPk(id, k, ll.lat, ll.lng, ''); };
+  const otro = MARCANDO.otro; MARCANDO = null; quitaMk(); guardaPk(id, k, ll.lat, ll.lng, '');
+  if (otro && p) {   // v3.75: el parking que ya había pasa a la otra posición, sin moverse de sitio
+    const o = k === 's' ? 'i' : 's', antesO = MIOS[id] && MIOS[id][o] ? {...MIOS[id][o]} : null;
+    MIOS[id][o] = {la: otro.la, lo: otro.lo, f: new Date().toISOString(), mv: 1}; guardaMios(); rehaz();
+    if (DESHACER) { DESHACER.o = o; DESHACER.antesO = antesO; }
+    avisoMarca(`✅ Guardados los dos parkings de «${esc(p.n)}»: el nuevo como <b>${nomPk(p, k)}</b> y el que había como <b>${nomPk(p, o)}</b> (en este móvil). <button type="button" data-on="proponParking" data-a="${encA(id, k)}">📤 Enviar propuesta</button> <button type="button" data-on="deshacerPk">↩ Deshacer</button>`);
+    fichaDe(p); } };
+// v3.75 (Rafael 2026-12-12 10:22): «➕ Añadir otro parking» en un barranco con un solo parking. Se elige si el nuevo es el de arriba o el de abajo;
+// el que ya había pasa a la otra posición (mismo sitio). Va como UNA propuesta (el nuevo + «tambien»: el que había, reasignado).
+window.otroParking = id => { const p = P.find(x => x.id === id); if (!p) return; cierraFicha();
+  avisoMarca(`➕ Otro parking para «${esc(p.n)}». ¿El nuevo es el de arriba o el de abajo? <button type="button" data-on="otroPk" data-a="${encA(id, 's')}">⬆ El de arriba (inicio)</button> <button type="button" data-on="otroPk" data-a="${encA(id, 'i')}">⬇ El de abajo (salida)</button>`);
+  $('marcaX').textContent = 'Cancelar'; };
+window.otroPk = (id, k) => { const p = P.find(x => x.id === id); if (!p) return;
+  const ex = p.ps || p.pi; if (!ex || (p.ps && p.pi)) return marcaParking(id, k);
+  marcaParking(id, k, {la: ex.la, lo: ex.lo}); };
 $('marcaX').onclick = () => { MARCANDO = null; quitaMk(); DESHACER = null; avisoMarca(''); $('marcaX').textContent = 'Cancelar'; };
 // v1.25 (E-067): guardar con «↩ Deshacer».
 const nomPk = (p, k) => p.t === 'b' ? PK[k].t.toLowerCase() : p.t === 'f' ? (k === 's' ? 'parking de inicio' : 'parking de fin') : 'parking';
@@ -2180,8 +2198,11 @@ function guardaPk(id, k, la, lo, como) {
   estado('Para que llegue a todos: «📤 Enviar propuesta» (se revisa antes de publicarse).');
   fichaDe(p);   // E-087: vuelve a abrir su ficha (panel propio)
 }
-window.deshacerPk = () => { if (!DESHACER) return; const {id, k, antes} = DESHACER; DESHACER = null;
+let DESHACER_O = null;
+window.deshacerPk = () => { if (!DESHACER) return; const {id, k, antes} = DESHACER; DESHACER_O = DESHACER.o ? {o: DESHACER.o, antesO: DESHACER.antesO} : null; DESHACER = null;
   if (antes) { MIOS[id] = MIOS[id] || {}; MIOS[id][k] = antes; } else if (MIOS[id]) { delete MIOS[id][k]; if (!MIOS[id].s && !MIOS[id].i) delete MIOS[id]; }
+  const {o, antesO} = DESHACER_O || {}; DESHACER_O = null;
+  if (o) { if (antesO) { MIOS[id] = MIOS[id] || {}; MIOS[id][o] = antesO; } else if (MIOS[id]) { delete MIOS[id][o]; if (!MIOS[id].s && !MIOS[id].i) delete MIOS[id]; } }
   guardaMios(); rehaz(); avisoMarca(''); $('marcaX').textContent = 'Cancelar'; estado('Deshecho: el parking vuelve a como estaba.'); };
 map.on('click', e => { if (!MARCANDO || !MKPK) return; MKPK.movido = true; MKPK.setLatLng(e.latlng); });
 window.quitaParking = (id, k) => { if (MIOS[id]) { delete MIOS[id][k]; if (!MIOS[id].s && !MIOS[id].i) delete MIOS[id]; } guardaMios(); rehaz(); verFicha(id); estado('Parking marcado quitado (vuelve el de la fuente, si lo hay).'); };
@@ -2387,7 +2408,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.74';
+const APP_V = 'v3.75';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
@@ -2482,7 +2503,8 @@ window.proponParking = (id, k) => {
   const antes = ORIG[id] && ORIG[id][k === 's' ? 'ps' : 'pi'];
   confirma({tipo: 'parking', id_actividad: id, tipo_actividad: ({b: 'barranco', f: 'ferrata', c: 'cueva', r: 'refugio'})[p.t] || p.t,
     nombre_actividad: p.n, k, parking: PKNOM(p, k), la: m.la, lo: m.lo, antes: antes ? {la: antes.la, lo: antes.lo, fuente: String(antes.fu || '').slice(0, 200)} : null,
-    dist_al_punto_m: Math.round(map.distance([m.la, m.lo], [p.la, p.lo]))}, [p.la, p.lo]);
+    dist_al_punto_m: Math.round(map.distance([m.la, m.lo], [p.la, p.lo])),
+    ...(() => { const o = k === 's' ? 'i' : 's', mo = MIOS[id] && MIOS[id][o]; return mo && mo.mv ? {tambien: {k: o, parking: PKNOM(p, o), la: mo.la, lo: mo.lo, nota: 'el parking que ya había pasa a ser el ' + PKNOM(p, o) + ' (mismo sitio)'}} : {}; })()}, [p.la, p.lo]);
 };
 
 // --- 2) SITIO DE PERNOCTA nuevo (o corrección de uno existente si está a < 100 m) ---
@@ -3718,7 +3740,7 @@ if ($('cafeD')) {
 // CanterMaps v2.20 (E-114 seguridad): manejador delegado para los enlaces/botones con data-on (antes onclick en línea, que la CSP bloquea).
 // Fase de captura: Leaflet para la propagación de clics dentro de sus paneles. Solo funciones de la lista blanca.
 window.verEn = (la, lo) => map.setView([la, lo], 16);
-{ const ACC = new Set(['corrigePernocta', 'alrededor', 'marcaParking', 'proponParking', 'quitaParking', 'verFicha', 'confirmaPk', 'deshacerPk', 'sigPernocta', 'verEn', 'verPk']);
+{ const ACC = new Set(['corrigePernocta', 'alrededor', 'marcaParking', 'proponParking', 'quitaParking', 'verFicha', 'confirmaPk', 'deshacerPk', 'sigPernocta', 'verEn', 'verPk', 'otroParking', 'otroPk']);
   document.addEventListener('click', e => { const el = e.target && e.target.closest ? e.target.closest('[data-on]') : null; if (!el) return;
     const f = el.dataset.on; if (!ACC.has(f) || typeof window[f] !== 'function') return; e.preventDefault();
     let args = []; try { args = JSON.parse(el.dataset.a || '[]'); } catch (er) { return; }
