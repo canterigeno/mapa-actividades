@@ -38,7 +38,8 @@ G0 = 1000000           # desplazamiento de gi por fichero extra
 BASE = ['id', 't', 'nombre', 'zona', 'lat', 'lon', 'plat', 'plon', 'lv', 'V', 'A', 'C', 'K', 'ta', 'td', 'tr', 'comb', 'pt', 'pg',
         'prov', 'ccaa', 'ps_lat', 'ps_lon', 'pi_lat', 'pi_lon', 'rm', 'nd', 'restr', 'pnota']
 DETALLE = ['desc', 'url', 'caudal', 'fuente', 'pfu', 'ps_fu', 'pi_fu', 'topo', 'acceso', 'epoca',
-           'kf', 'desn', 'lonm', 'ori', 'alt0', 'precio', 'web']   # v3.73: ficha de ferrata (solo filas f)
+           'kf', 'desn', 'lonm', 'ori', 'alt0', 'precio', 'web',   # v3.73: ficha de ferrata (solo filas f)
+           'wl']   # v3.77: rutas de Wikiloc que enlaza la ficha del barranco en su fuente («fuente|página de la fuente|enlace ‖ …»)
 NO_WEB = ['oculto', 'color', 'fija', 'posm', 'geo']   # la web no los usa (oculto: esas filas ni se publican; geo → _g)
 PERNOCTA = ('p', 'pernocta')
 js = TB.js

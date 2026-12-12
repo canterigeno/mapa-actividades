@@ -1,3 +1,4 @@
+// CanterMaps v3.78 (2026-12-12 14:01, tarea en la nube Wikiloc — petición de Rafael 10:46–10:55): apartado «🥾 Ruta en Wikiloc» en la ficha de barranco con el enlace OFICIAL (el que pone la ficha del barranco en su fuente: OpenCanyon, Descente-Canyon, mapa de Infobarrancos; columna wl, origen en propuestas/wikiloc-enlaces.json); si no hay, «➕ Añadir enlace a la ruta de Wikiloc» → propuesta tipo 'wikiloc' (solo https://*.wikiloc.com, nunca la descarga). Datos tabla v171. Solo PRUEBAS.
 // CanterMaps v3.77 (2026-12-12 13:30, tarea en la nube «parking en todas las actividades» — Rafael 12:40–12:42): PARKING en TODAS las actividades: además de barrancos, ferratas, cuevas y refugios, también esquí nórdico y alpino y las capas aparte (escalada de todas las fuentes, Camptocamp —travesía, raquetas, alpinismo, escalada—, invierno OSM / Data ES, barrancos de OpenCanyon y refugios de Refuges.info) con «📍 Marcar parking» y propuesta (pseudo-puntos YP; límites: escalada 3 km, nórdico y alpino 10 km, travesía, raquetas y alpinismo 15 km). En el «¿Fuiste?», pregunta del parking: con parking «¿Está bien el parking?» Sí / No, está mal / Hay otro; sin parking «¿Dónde aparcaste?» con «📍 Marcarlo en el mapa» (lo marcado va como propuesta; la respuesta va en el item como pkq). El «¿Fuiste?» se arma también en refugios, nórdico, alpino y montaña/invierno/refugios de las capas aparte. Ningún parking deducido ni dato nuevo.
 // CanterMaps v3.76b (2026-12-12 12:40, chat principal — Rafael 12:35): al duplicar parking se PREGUNTA qué es el que había: «Sí, es el contrario» / «No, está mal» (se propone quitarlo) / «No lo sé» (los dos sin asignar), en vez de darlo por hecho. Solo PRUEBAS.
 // CanterMaps v3.76 (2026-12-12 10:35, chat principal — Rafael 10:29): parkings SIN ASIGNAR — dos parkings de un barranco sin saber cuál es el de arriba y cuál el de abajo («[sin asignar]» en ps_fu/pi_fu; bit 2 de ps_d/pi_d en los trozos): «Parking (opción 1/2)», iconos P1/P2, botones «El de arriba / El de abajo» → propuesta. Datos: 6 barrancos (tabla v170). Solo PRUEBAS.
@@ -404,7 +405,7 @@ function normal(o) {
     comb:String(o.comb || '').toLowerCase(), restr:o.restr || '', ep:o.epoca || '', pt, pg, de:o.desc || '', url:o.url || '', cau:o.caudal || '', fu:o.fuente || '', pr:o.prov || '', cc:o.ccaa || '', pn:o.pnota || '', pf:o.pfu || '', est, ek,
     ps: num(o.ps_lat) != null ? {la: num(o.ps_lat), lo: num(o.ps_lon), fu: o.ps_fu || '', d: !!(o.ps_d & 1) || pkDedRe.test(o.ps_fu || ''), a: !!(o.ps_d & 2) || pkSARe.test(o.ps_fu || '')} : null,   // v3.47: d = POSIBLE parking (deducido)
     pi: num(o.pi_lat) != null ? {la: num(o.pi_lat), lo: num(o.pi_lon), fu: o.pi_fu || '', d: !!(o.pi_d & 1) || pkDedRe.test(o.pi_fu || ''), a: !!(o.pi_d & 2) || pkSARe.test(o.pi_fu || '')} : null,
-    topo: enl(o.topo), acc: enl(o.acceso), si: o._si != null ? !!o._si : sinInfo(o, t), nt: o._nt != null ? +o._nt : enl(o.topo).length, det: o._si == null, g: o._g, nd: t === 'c' ? String(o.nd || '') : '', rm: t === 'b' ? num(o.rm) : null,
+    topo: enl(o.topo), acc: enl(o.acceso), si: o._si != null ? !!o._si : sinInfo(o, t), nt: o._nt != null ? +o._nt : enl(o.topo).length, det: o._si == null, g: o._g, nd: t === 'c' ? String(o.nd || '') : '', rm: t === 'b' ? num(o.rm) : null, wl: t === 'b' ? enl(o.wl).filter(x => wlOk(x.u)) : [],   // v3.77: wl = rutas de Wikiloc enlazadas por la fuente
     ...(t === 'f' ? {kf: o.kf || '', desn: num(o.desn), lonm: num(o.lonm), ori: o.ori || '', alt0: num(o.alt0), prc: o.precio || '', web: /^https?:\/\//.test(o.web || '') ? o.web : ''} : {})};   // v3.73: ficha de ferrata completa (kf grado de la fuente, desnivel, longitud, orientación, altitud de inicio, precio, web oficial)   // v2.26: rm = rápel máximo (m)   // v1.97: nd = motivo de «sin interés deportivo»
 }
 // E-063: enlaces «fuente|texto|url ‖ …» (topografías y accesos; solo enlaces a la web de origen, en el orden de la tabla: Espeleoclub Viana primero)
@@ -552,7 +553,7 @@ function detalleAplica(j, x) {
   for (const r of j.rows) { const p = TROZOS.porGi.get(r[0]), b = TROZOS.base.get(r[0]); if (!p || !b) continue;
     const o = Object.assign({}, b); delete o._si; delete o._nt; for (let i = 1; i < cs.length; i++) if (r[i] != null) o[cs[i]] = r[i];
     const q = normal(o);
-    p.de = q.de; p.url = q.url; p.cau = q.cau; p.fu = q.fu; p.pf = q.pf; p.ep = q.ep; p.topo = q.topo; p.acc = q.acc; p.nt = q.nt;
+    p.de = q.de; p.url = q.url; p.cau = q.cau; p.fu = q.fu; p.pf = q.pf; p.ep = q.ep; p.topo = q.topo; p.acc = q.acc; p.nt = q.nt; p.wl = q.wl;
     if (p.t === 'f') { p.kf = q.kf; p.desn = q.desn; p.lonm = q.lonm; p.ori = q.ori; p.alt0 = q.alt0; p.prc = q.prc; p.web = q.web; }   // v3.73
     if (p.si !== q.si) { p.si = q.si; siCambia = true; }
     if (p.ps0 && q.ps) { p.ps0.fu = q.ps.fu; p.ps0.d = q.ps.d; } if (p.pi0 && q.pi) { p.pi0.fu = q.pi.fu; p.pi0.d = q.pi.d; }
@@ -740,9 +741,9 @@ function ficha(p) {
     p.t === 'p' ? ['Calidad', ['0/5 negro', '1/5 morado', '2/5 rojo', '3/5 azul', '4/5 verde', '5/5 verde'][calidad(p)] + ' — servicios + gratis'] : null,
     p.t === 'p' && p.pn ? ['Parking', p.pn.replace(/\s*https?:\/\/\S+$/, '')] : null, p.ep ? ['Época', p.ep] : null, p.de ? ['Nota', p.de] : null, VQ[p.t] ? valFilaQ(p.id, p.t) : null].filter(Boolean);   // v2.39
   const urls = '<small>Enlaces de las fuentes: arriba</small>';
-  return `<div class="pop"><b>${esc(p.n || '(sin nombre)')}</b>${p.nd ? `<div class="ndav">⚠️ <b>Sin interés deportivo</b>: ${esc(p.nd)}. Sale porque has desmarcado «Solo interés deportivo» (para investigación o exploración).</div>` : ''}${fichaFuentes(p)}<table>${R.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>${fichaEnlaces(p)}${p.t === 'n' || p.t === 'u' ? almFicha(p) : ''}${fichaMZ(p)}${PKT_P.has(p.t) ? fichaParkings(p) : ''}${urls}
+  return `<div class="pop"><b>${esc(p.n || '(sin nombre)')}</b>${p.nd ? `<div class="ndav">⚠️ <b>Sin interés deportivo</b>: ${esc(p.nd)}. Sale porque has desmarcado «Solo interés deportivo» (para investigación o exploración).</div>` : ''}${fichaFuentes(p)}<table>${R.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>${fichaEnlaces(p)}${fichaWikiloc(p)}${p.t === 'n' || p.t === 'u' ? almFicha(p) : ''}${fichaMZ(p)}${PKT_P.has(p.t) ? fichaParkings(p) : ''}${urls}
   
-  ${p.t === 'b' || p.t === 'f' ? ` · <a href="https://www.google.com/search?q=${encodeURIComponent('site:wikiloc.com ' + (p.n || '') + ' ' + (p.pr || ''))}" target="_blank" rel="noopener">${wikilocs(p).length ? 'Otras rutas en Wikiloc' : 'Buscar en Wikiloc'}</a>` : ''}
+  ${p.t === 'b' || p.t === 'f' ? ` · <a href="https://www.google.com/search?q=${encodeURIComponent('site:wikiloc.com ' + (p.n || '') + ' ' + (p.pr || ''))}" target="_blank" rel="noopener">${wikilocs(p).length || (p.wl || []).length ? 'Otras rutas en Wikiloc' : 'Buscar en Wikiloc'}</a>` : ''}
   ${p.t === 'b' || p.t === 'f' || p.t === 'r' ? '' : ` · <a href="https://www.google.com/maps/dir/?api=1&destination=${p.la},${p.lo}" target="_blank" rel="noopener" class="gps" title="Cómo llegar (GPS)" aria-label="Cómo llegar (GPS)">${GPSI} GPS</a>`}
   ${p.t === 'p' ? ` · <a href="#" data-on="corrigePernocta" data-a="${encA(p.id)}">✏ Proponer corrección de este sitio</a>` : ''}
   · <a href="#" data-on="alrededor" data-a="${encA(p.la, p.lo, String(p.n || 'este punto').replace(/'/g, ''))}">Buscar alrededor</a></div>`;
@@ -763,7 +764,8 @@ function enlacesFuente(p) {
   const urls = String(p.url).split(/\s*;\s*/).filter(Boolean), ib = urls.find(u => /infobarrancos/i.test(u)), w = wikilocs(p);
   if (p.t === 'b' || p.t === 'f') {           // Wikiloc primero: el directo del mapa de origen; si no, la ficha de Infobarrancos (lo trae dentro)
     w.forEach((u, i) => pon(u, 'Wikiloc' + (/^B-IB-/.test(p.id) ? ' (Infobarrancos)' : '') + (i ? ' ' + (i + 1) : ''), 'wl'));
-    if (!w.length && ib) { out.push({u: ib, n: 'Wikiloc (dentro de Infobarrancos)', cls: 'wl'}); }
+    (p.wl || []).forEach((x, i) => pon(x.u, 'Wikiloc (' + x.fu + ')' + (i ? ' ' + (i + 1) : ''), 'wl'));   // v3.77
+    if (!w.length && !(p.wl || []).length && ib) { out.push({u: ib, n: 'Wikiloc (dentro de Infobarrancos)', cls: 'wl'}); }
   }
   urls.forEach(u => pon(u));
   const nt = {}, tn = x => (x.fu ? x.fu.replace(/\s*\(.*$/, '') : fuNombre(x.u)); p.topo.forEach(x => { nt[tn(x)] = (nt[tn(x)] || 0) + 1; });
@@ -781,12 +783,17 @@ function fichaFuentes(p) {
 // Solo enlace (Wikiloc no permite copiar sus tracks). Si el My Maps de Infobarrancos trae el enlace, va el primero; si no, se manda a la
 // ficha de Infobarrancos, que suele llevar su ruta de Wikiloc, antes de la búsqueda genérica.
 function wikilocs(p) { return String(p.url).split(/\s*;\s*/).filter(u => /wikiloc\.com/i.test(u)); }
+// v3.77 (petición de Rafael 2026-12-12 10:46): apartado «Ruta en Wikiloc» del barranco = el enlace OFICIAL, el que ya pone la ficha del barranco
+// en su fuente (columna wl: «fuente|página de la fuente|enlace de Wikiloc ‖ …»; de dónde sale cada uno en propuestas/wikiloc-enlaces.json) o el
+// mapa de origen de Infobarrancos (columna url). Solo la página de la ruta, nunca la descarga. Si no hay, botón para proponerlo (tipo 'wikiloc').
+const wlOk = u => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) && /(^|\.)wikiloc\.com$/i.test(x.hostname) && !/download/i.test(x.pathname + x.search); } catch (e) { return false; } };
 function fichaWikiloc(p) {
-  if (p.t !== 'b' && p.t !== 'f') return '';
-  const w = wikilocs(p), ib = /^B-IB-/.test(p.id) ? String(p.url).split(/\s*;\s*/).find(u => /infobarrancos/i.test(u)) : null;
-  if (w.length) return `<div class="pks">🥾 <b><a href="${esc(w[0])}" target="_blank" rel="noopener">Ruta Wikiloc${/^B-IB-/.test(p.id) ? ' (Infobarrancos)' : ''}</a></b>${w.length > 1 ? w.slice(1).map((u, i) => ` · <a href="${esc(u)}" target="_blank" rel="noopener">otra ${i + 2}</a>`).join('') : ''}<br><small>Ruta enlazada en el mapa de origen (probada): úsala para el parking y el inicio.</small></div>`;
-  if (ib) return `<div class="pks">🥾 <b><a href="${esc(ib)}" target="_blank" rel="noopener">Ruta Wikiloc en la ficha de Infobarrancos</a></b><br><small>Su ficha suele traer la ruta de Wikiloc probada; si no, «Buscar en Wikiloc» abajo.</small></div>`;
-  return '';
+  if (p.t !== 'b' || p.det === false) return '';
+  const L0 = [], vis = new Set(), pon = (u, fu, pag) => { const k = u.replace(/^https?:\/\/(www\.|[a-z]{2}\.)?/i, ''); if (vis.has(k)) return; vis.add(k); L0.push({u, fu, pag}); };
+  wikilocs(p).filter(wlOk).forEach(u => pon(u, /^B-IB-/.test(p.id) ? 'mapa de Infobarrancos' : 'mapa de origen', ''));
+  (p.wl || []).forEach(x => pon(x.u, x.fu, /^https?:\/\//.test(x.t) ? x.t : ''));
+  if (!L0.length) return `<div class="pks"><b>🥾 Ruta en Wikiloc</b><br><small>Ninguna fuente enlaza todavía su ruta de Wikiloc.</small><br><button type="button" data-on="proponWikiloc" data-a="${encA(p.id)}">➕ Añadir enlace a la ruta de Wikiloc</button></div>`;
+  return `<div class="pks"><b>🥾 Ruta en Wikiloc</b><br>${L0.map((x, i) => `<a href="${esc(x.u)}" target="_blank" rel="noopener">Ruta en Wikiloc${L0.length > 1 ? ' ' + (i + 1) : ''}</a> <small>(enlazada en ${x.pag ? `<a href="${esc(x.pag)}" target="_blank" rel="noopener">${esc(x.fu)}</a>` : esc(x.fu)})</small>`).join('<br>')}</div>`;
 }
 // ---------- dos parkings: superior (inicio) e inferior (salida / coche de la combinación) — E-065 ----------
 const PK = {s: {t: 'Parking superior', sub: 'inicio, aproximación', col: '#1565c0', ic: 'P↑'}, i: {t: 'Parking inferior', sub: 'salida, coche de la combinación', col: '#2e7d32', ic: 'P↓'}};
@@ -2469,7 +2476,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.77';
+const APP_V = 'v3.78';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
@@ -2545,7 +2552,7 @@ const PKNOM = (p, k) => p.t === 'b' ? PK[k].t : p.t === 'f' ? (k === 's' ? 'Park
 const pkCapa = p => p.y ? ({z: p.y.c2c ? 'escalada-camptocamp' : p.y.mmg ? 'escalada-otras-fuentes' : 'escalada-osm', b: 'barrancos-opencanyon', m: 'montana-camptocamp', n: 'invierno-' + ({d: 'data-es', c: 'camptocamp', o: 'otra'}[p.y.fu] || 'osm'), r: 'refugios-refuges-info'})[p.y.y] + (p.y.eu ? '-europa' : '') : 'capa-aparte';
 const hoy = () => new Date().toISOString().slice(0, 10);
 const enviadasHoy = () => PROPS.filter(x => x.enviada && String(x.enviada).slice(0, 10) === hoy()).length;
-const claveProp = x => x.tipo === 'parking' ? `pk|${x.id_actividad}|${x.parking}|${x.la}|${x.lo}` : x.tipo === 'buzon' ? `bz|${x.asunto}|${x.punto_id || ''}|${String(x.mensaje).slice(0, 200)}` : `pn|${x.la}|${x.lo}|${x.nombre}`;
+const claveProp = x => x.tipo === 'wikiloc' ? `wl|${x.id_actividad}|${x.url}` : x.tipo === 'parking' ? `pk|${x.id_actividad}|${x.parking}|${x.la}|${x.lo}` : x.tipo === 'buzon' ? `bz|${x.asunto}|${x.punto_id || ''}|${String(x.mensaje).slice(0, 200)}` : `pn|${x.la}|${x.lo}|${x.nombre}`;
 const yaPropuesto = (id, k) => { const m = MIOS[id] && MIOS[id][k]; return !!m && PROPS.some(x => x.tipo === 'parking' && x.id_actividad === id && x.k === k && x.la === m.la && x.lo === m.lo); };
 
 // --- diálogo propio (no es un popup del mapa) ---
@@ -2567,6 +2574,21 @@ window.proponParking = (id, k) => {
     nombre_actividad: p.n, k, parking: PKNOM(p, k), la: m.la, lo: m.lo, antes: antes ? {la: antes.la, lo: antes.lo, fuente: String(antes.fu || '').slice(0, 200)} : null,
     dist_al_punto_m: Math.round(map.distance([m.la, m.lo], [p.la, p.lo])),
     ...(() => { const o = k === 's' ? 'i' : 's', mo = MIOS[id] && MIOS[id][o]; return mo && mo.mv ? (mo.x ? {quitar: {k: o, la: mo.la, lo: mo.lo, nota: 'el parking que había está MAL según quien propone: quitarlo'}} : mo.sa ? {sin_asignar: true, tambien: {k: o, la: mo.la, lo: mo.lo, nota: 'dos parkings SIN ASIGNAR: quien propone no sabe cuál es el de arriba y cuál el de abajo'}} : {tambien: {k: o, parking: PKNOM(p, o), la: mo.la, lo: mo.lo, nota: 'el parking que ya había pasa a ser el ' + PKNOM(p, o) + ' (mismo sitio, confirmado por quien propone)'}}) : {}; })()}, [p.la, p.lo]);
+};
+
+// --- 1b) v3.77: ENLACE A LA RUTA DE WIKILOC de un barranco que no lo tiene (solo la página de la ruta, https://*.wikiloc.com/…, nunca la descarga) ---
+const wlValida = u => { u = String(u || '').trim(); if (!/^https:\/\//i.test(u) || u.length > 400) return null; try { const x = new URL(u);
+  if (!/(^|\.)wikiloc\.com$/i.test(x.hostname) || /download/i.test(x.pathname + x.search) || x.pathname.length < 2) return null; return x.href; } catch (e) { return null; } };
+window.proponWikiloc = (id, previo) => {
+  const p = P.find(x => x.id === id); if (!p) return; cierraFicha();
+  abreProp('Enlace a la ruta de Wikiloc', `<p><b>${esc(p.n)}</b></p>
+  <p><small>Pega el enlace a la <b>página de la ruta</b> en Wikiloc (no el de descargar el GPX). Mejor la que enlaza la ficha oficial del barranco (Infobarrancos, OpenCanyon, Descente-Canyon, la federación…).</small></p>
+  <form id="wlF"><label>Enlace de Wikiloc<br><input name="url" type="url" required maxlength="400" placeholder="https://es.wikiloc.com/rutas-descenso-de-barrancos/…" style="width:100%" value="${esc(previo && previo.url || '')}"></label>
+  <label>¿Dónde lo has visto enlazado? (opcional)<br><input name="origen" maxlength="200" placeholder="p. ej. ficha de Infobarrancos" style="width:100%" value="${esc(previo && previo.origen || '')}"></label>
+  <p class="pbts"><button type="submit">Continuar</button></p><p id="wlE" role="alert" style="color:#c62828"></p></form>`);
+  $('wlF').onsubmit = e => { e.preventDefault(); const f = new FormData(e.target), u = wlValida(f.get('url'));
+    if (!u) { $('wlE').textContent = 'El enlace tiene que ser de wikiloc.com, empezar por https:// y ser la página de la ruta (no la descarga).'; return; }
+    confirma({tipo: 'wikiloc', id_actividad: id, tipo_actividad: 'barranco', nombre_actividad: p.n, url: u, origen: String(f.get('origen') || '').trim().slice(0, 200) || null, la: p.la, lo: p.lo}); };
 };
 
 // --- 2) SITIO DE PERNOCTA nuevo (o corrección de uno existente si está a < 100 m) ---
@@ -2647,7 +2669,8 @@ function formPernocta(ll, cerca, d, previo) {
 
 // --- 3) RECUADRO DE CONFIRMACIÓN: resumen esquemático + minimapa; «Enviar» / «Corregir» ---
 function confirma(x, otro) {
-  const T = x.tipo === 'parking'
+  const T = x.tipo === 'wikiloc' ? [['Qué', 'Enlace a la ruta de Wikiloc'], ['Barranco', x.nombre_actividad], ['Enlace', x.url], ['Dónde lo has visto', x.origen || '—']]
+    : x.tipo === 'parking'
     ? [['Qué', `${x.parking} de ${x.tipo_actividad}`], ['Actividad', x.nombre_actividad], ['Coordenadas', `${x.la}, ${x.lo}`],
        ['Distancia al punto del mapa', x.dist_al_punto_m >= 1000 ? (x.dist_al_punto_m / 1000).toFixed(1) + ' km' : x.dist_al_punto_m + ' m'],
        ['Parking que había', x.antes ? `${x.antes.la}, ${x.antes.lo}` : 'ninguno']]
@@ -2667,7 +2690,7 @@ function confirma(x, otro) {
     if (otro) { L.circleMarker(otro, {radius: 6, color: '#0008', weight: 1, fillColor: '#2f6fd0', fillOpacity: .9}).addTo(MINI);
       L.polyline([otro, [x.la, x.lo]], {color: '#2f6fd0', dashArray: '4 6', weight: 2}).addTo(MINI);
       MINI.fitBounds(L.latLngBounds([otro, [x.la, x.lo]]).pad(.4), {maxZoom: 17}); } }, 60);
-  $('pCor').onclick = () => { if (x.tipo === 'parking') { cierraProp(); marcaParking(x.id_actividad, x.k); }
+  $('pCor').onclick = () => { if (x.tipo === 'wikiloc') proponWikiloc(x.id_actividad, x); else if (x.tipo === 'parking') { cierraProp(); marcaParking(x.id_actividad, x.k); }
     else { const c = x.correccion_de ? P.find(p => p.id === x.correccion_de) : null; formPernocta({lat: x.la, lng: x.lo}, c, x.dist_al_existente_m || 0, x); } };
   $('pEnv').onclick = () => envia(x);
 }
@@ -2685,7 +2708,7 @@ async function envia(x) {
   gcEv('propuesta/' + x.tipo + (y.enviada ? '' : '-en-cola'), 'Propuesta ' + x.tipo);   // v2.19
   avisoMarca(y.enviada ? '✅ Propuesta enviada. Queda pendiente de revisión; si se aprueba, saldrá en una versión próxima del mapa.' : '📴 Sin conexión: la propuesta queda guardada y se enviará sola al volver la cobertura.');
   $('marcaX').textContent = 'Cerrar';
-  if (x.tipo === 'parking') verFicha(x.id_actividad);
+  if (x.tipo === 'parking' || x.tipo === 'wikiloc') verFicha(x.id_actividad);
 }
 let MANDANDO = false;
 async function mandaPendientes() {
@@ -2710,7 +2733,7 @@ function pintaMisProps() {
     u.innerHTML = F.length ? F.slice().reverse().map(x => `<li>${esc(String(x.f).slice(0, 10))} · 🐞 ${esc(x.t)}${x.id ? ` <small>(${esc(x.id)})</small>` : ''}</li>`).join('') : '<li>Aún no has enviado ninguno.</li>'; const cd = $('misDisp'); if (cd) cd.textContent = dispositivo(); } catch (e) {} }, 0);
   const pend = PROPS.filter(x => !x.enviada).length;
   $('misPropsN').textContent = PROPS.length ? ` (${PROPS.length}${pend ? `, ${pend} sin enviar` : ''})` : '';
-  el.innerHTML = PROPS.length ? PROPS.slice().reverse().slice(0, 50).map(x => `<li>${esc(String(x.fecha).slice(0, 10))} · ${x.tipo === 'parking' ? '🅿 ' + esc(x.parking) + ' — ' + esc(x.nombre_actividad) : x.tipo === 'buzon' ? '✉ ' + esc((BUZ_TIPOS.find(t => t[0] === x.asunto) || ['', 'Mensaje'])[1]) + ': ' + esc(String(x.mensaje).slice(0, 60)) : '🚐 ' + esc(x.nombre) + (x.correccion_de ? ' (corrección)' : '')}${x.la != null ? ` · <a href="#" data-on="verEn" data-a="${encA(x.la, x.lo)}">ver</a>` : ''} · ${x.enviada ? 'enviada' : '<b>pendiente de envío</b>'}</li>`).join('') : '<li>Aún no has enviado ninguna.</li>';
+  el.innerHTML = PROPS.length ? PROPS.slice().reverse().slice(0, 50).map(x => `<li>${esc(String(x.fecha).slice(0, 10))} · ${x.tipo === 'wikiloc' ? '🥾 Ruta de Wikiloc — ' + esc(x.nombre_actividad) : x.tipo === 'parking' ? '🅿 ' + esc(x.parking) + ' — ' + esc(x.nombre_actividad) : x.tipo === 'buzon' ? '✉ ' + esc((BUZ_TIPOS.find(t => t[0] === x.asunto) || ['', 'Mensaje'])[1]) + ': ' + esc(String(x.mensaje).slice(0, 60)) : '🚐 ' + esc(x.nombre) + (x.correccion_de ? ' (corrección)' : '')}${x.la != null ? ` · <a href="#" data-on="verEn" data-a="${encA(x.la, x.lo)}">ver</a>` : ''} · ${x.enviada ? 'enviada' : '<b>pendiente de envío</b>'}</li>`).join('') : '<li>Aún no has enviado ninguna.</li>';
 }
 pintaMisProps();
 
@@ -3840,7 +3863,7 @@ if ($('cafeD')) {
 // CanterMaps v2.20 (E-114 seguridad): manejador delegado para los enlaces/botones con data-on (antes onclick en línea, que la CSP bloquea).
 // Fase de captura: Leaflet para la propagación de clics dentro de sus paneles. Solo funciones de la lista blanca.
 window.verEn = (la, lo) => map.setView([la, lo], 16);
-{ const ACC = new Set(['corrigePernocta', 'alrededor', 'marcaParking', 'proponParking', 'quitaParking', 'verFicha', 'confirmaPk', 'deshacerPk', 'sigPernocta', 'verEn', 'verPk', 'otroParking', 'otroPk', 'asignaPk', 'otroPkSi', 'otroPkNs', 'otroPkMal', 'otroPkAlt']);
+{ const ACC = new Set(['corrigePernocta', 'alrededor', 'marcaParking', 'proponParking', 'quitaParking', 'verFicha', 'confirmaPk', 'deshacerPk', 'sigPernocta', 'verEn', 'verPk', 'otroParking', 'otroPk', 'asignaPk', 'otroPkSi', 'otroPkNs', 'otroPkMal', 'otroPkAlt', 'proponWikiloc']);
   document.addEventListener('click', e => { const el = e.target && e.target.closest ? e.target.closest('[data-on]') : null; if (!el) return;
     const f = el.dataset.on; if (!ACC.has(f) || typeof window[f] !== 'function') return; e.preventDefault();
     let args = []; try { args = JSON.parse(el.dataset.a || '[]'); } catch (er) { return; }
