@@ -1269,7 +1269,7 @@
    "id": "B-IB-0088",
    "nombre": "Barranco de las Majadas u Hocecilla",
    "parking": "P↑ superior",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     40.25422,
     -2.07835
@@ -1280,7 +1280,9 @@
     "https://www.google.com/maps/d/viewer?mid=15gJkFKp_kZGlhqmQHQKcGH-cIDk"
    ],
    "nota": "La FCME sí tiene «Aparcamiento Las Majadas» y un «Barranco de las Majadas» (inicio 40.2664, -2.0622), pero el punto de la ficha está a 6,7 km: o la ficha está mal situada o es otro barranco. Revisar primero la posición de la ficha.",
-   "parking_unico": "U040"
+   "parking_unico": "U040",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:33 (voz): parking de un barranco vecino sin fuente que lo confirme para este → «No los ponemos»"
   },
   {
    "grupo": "parkings-aproximados",
@@ -2904,7 +2906,7 @@
    "id": "B-OC-0116",
    "nombre": "Regacens",
    "parking": "parking",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     42.176254,
     0.051734
@@ -2915,7 +2917,9 @@
     "https://www.descente-canyon.com/canyoning/canyon/21980/Trucho.html"
    ],
    "nota": "Parking «Alternative 1» de «O Trucho» de Descente-Canyon, a 87 m de la ficha de «Regacens»; otro barranco, sin confirmar.",
-   "parking_unico": "U110"
+   "parking_unico": "U110",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:33 (voz): parking de un barranco vecino sin fuente que lo confirme para este → «No los ponemos»"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -2945,7 +2949,7 @@
    "id": "B-OC-0293",
    "nombre": "Guatizalema (Lower)",
    "parking": "parking",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     42.238335,
     -0.28573
@@ -2957,14 +2961,16 @@
     "https://www.openstreetmap.org/node/2278457165"
    ],
    "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (el de Vadiello, de Escomentué y vecinos); ninguna fuente dice que sirva para este. Aparcamiento de OSM a 17 m.",
-   "parking_unico": "U111"
+   "parking_unico": "U111",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:33 (voz): parking de un barranco vecino sin fuente que lo confirme para este → «No los ponemos»"
   },
   {
    "grupo": "parkings-aproximados-arn",
    "id": "B-OC-0294",
    "nombre": "Isarre (Lower)",
    "parking": "parking",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     42.238335,
     -0.28573
@@ -2976,14 +2982,16 @@
     "https://www.openstreetmap.org/node/2278457165"
    ],
    "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (el de Vadiello, de Escomentué y vecinos); ninguna fuente dice que sirva para este. Aparcamiento de OSM a 17 m.",
-   "parking_unico": "U111"
+   "parking_unico": "U111",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:33 (voz): parking de un barranco vecino sin fuente que lo confirme para este → «No los ponemos»"
   },
   {
    "grupo": "parkings-aproximados-arn",
    "id": "B-IB-0864",
    "nombre": "Barranco de la Peña Foratata",
    "parking": "parking",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     42.238335,
     -0.28573
@@ -2995,14 +3003,16 @@
     "https://www.openstreetmap.org/node/2278457165"
    ],
    "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (el de Vadiello, de Escomentué y vecinos); ninguna fuente dice que sirva para este. Aparcamiento de OSM a 17 m.",
-   "parking_unico": "U111"
+   "parking_unico": "U111",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:33 (voz): parking de un barranco vecino sin fuente que lo confirme para este → «No los ponemos»"
   },
   {
    "grupo": "parkings-aproximados-arn",
    "id": "B-IB-0865",
    "nombre": "Barranco de San Chinés",
    "parking": "parking",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     42.238335,
     -0.28573
@@ -3014,14 +3024,16 @@
     "https://www.openstreetmap.org/node/2278457165"
    ],
    "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (el de Vadiello, de Escomentué y vecinos); ninguna fuente dice que sirva para este. Aparcamiento de OSM a 17 m.",
-   "parking_unico": "U111"
+   "parking_unico": "U111",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:33 (voz): parking de un barranco vecino sin fuente que lo confirme para este → «No los ponemos»"
   },
   {
    "grupo": "parkings-aproximados-arn",
    "id": "B-IB-0866",
    "nombre": "Barranco a Buitrera",
    "parking": "parking",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     42.238335,
     -0.28573
@@ -3033,14 +3045,16 @@
     "https://www.openstreetmap.org/node/2278457165"
    ],
    "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (el de Vadiello, de Escomentué y vecinos); ninguna fuente dice que sirva para este. Aparcamiento de OSM a 17 m.",
-   "parking_unico": "U111"
+   "parking_unico": "U111",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:33 (voz): parking de un barranco vecino sin fuente que lo confirme para este → «No los ponemos»"
   },
   {
    "grupo": "parkings-aproximados-arn",
    "id": "B-IB-0871",
    "nombre": "Barranco de las Cuevas de la Reina",
    "parking": "parking",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     42.249043,
     -0.251055
@@ -3051,14 +3065,16 @@
     "https://www.descente-canyon.com/canyoning/canyon/2815/Huevo.html"
    ],
    "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon («Huevo»); ninguna fuente dice que sirva para este. Además Descente-Canyon avisa de que no es seguro poder llegar hasta ahí en coche.",
-   "parking_unico": "U112"
+   "parking_unico": "U112",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:33 (voz): parking de un barranco vecino sin fuente que lo confirme para este → «No los ponemos»"
   },
   {
    "grupo": "parkings-aproximados-arn",
    "id": "B-IB-0872",
    "nombre": "Barranco de la Canaleta",
    "parking": "parking",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     42.249043,
     -0.251055
@@ -3069,14 +3085,16 @@
     "https://www.descente-canyon.com/canyoning/canyon/2815/Huevo.html"
    ],
    "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon («Huevo»); ninguna fuente dice que sirva para este. Además Descente-Canyon avisa de que no es seguro poder llegar hasta ahí en coche.",
-   "parking_unico": "U112"
+   "parking_unico": "U112",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:33 (voz): parking de un barranco vecino sin fuente que lo confirme para este → «No los ponemos»"
   },
   {
    "grupo": "parkings-aproximados-arn",
    "id": "B-IB-0873",
    "nombre": "Barranco de Nora y Naia",
    "parking": "parking",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     42.249043,
     -0.251055
@@ -3087,14 +3105,16 @@
     "https://www.descente-canyon.com/canyoning/canyon/2815/Huevo.html"
    ],
    "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon («Huevo»); ninguna fuente dice que sirva para este. Además Descente-Canyon avisa de que no es seguro poder llegar hasta ahí en coche.",
-   "parking_unico": "U112"
+   "parking_unico": "U112",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:33 (voz): parking de un barranco vecino sin fuente que lo confirme para este → «No los ponemos»"
   },
   {
    "grupo": "parkings-aproximados-arn",
    "id": "B-IB-0874",
    "nombre": "Barranco de las Cabras",
    "parking": "parking",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     42.249043,
     -0.251055
@@ -3105,14 +3125,16 @@
     "https://www.descente-canyon.com/canyoning/canyon/2815/Huevo.html"
    ],
    "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon («Huevo»); ninguna fuente dice que sirva para este. Además Descente-Canyon avisa de que no es seguro poder llegar hasta ahí en coche.",
-   "parking_unico": "U112"
+   "parking_unico": "U112",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:33 (voz): parking de un barranco vecino sin fuente que lo confirme para este → «No los ponemos»"
   },
   {
    "grupo": "parkings-aproximados-arn",
    "id": "B-IB-0121",
    "nombre": "Barranco de Na Graus",
    "parking": "parking",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     40.832546,
     0.216036
@@ -3123,14 +3145,16 @@
     "https://www.descente-canyon.com/canyoning/canyon/2562/Penyagalera.html"
    ],
    "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Penyagalera; hay un aparcamiento de OSM «P5» a 35 m); ninguna fuente dice que sirva para este. .",
-   "parking_unico": "U113"
+   "parking_unico": "U113",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:33 (voz): parking de un barranco vecino sin fuente que lo confirme para este → «No los ponemos»"
   },
   {
    "grupo": "parkings-aproximados-arn",
    "id": "B-IB-0136",
    "nombre": "Barranco de Maclac",
    "parking": "parking",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     40.81295,
     0.244809
@@ -3142,14 +3166,16 @@
     "https://www.openstreetmap.org/way/1191507660"
    ],
    "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Costa de la Llosa; aparcamiento de OSM «P15» a 6 m); ninguna fuente dice que sirva para este. .",
-   "parking_unico": "U114"
+   "parking_unico": "U114",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:33 (voz): parking de un barranco vecino sin fuente que lo confirme para este → «No los ponemos»"
   },
   {
    "grupo": "parkings-aproximados-arn",
    "id": "B-IB-0772",
    "nombre": "Barranco de Rinero",
    "parking": "parking",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     42.622101,
     0.537257
@@ -3160,14 +3186,16 @@
     "https://www.descente-canyon.com/canyoning/canyon/21981/Sacs.html"
    ],
    "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Sacs); ninguna fuente dice que sirva para este. .",
-   "parking_unico": "U115"
+   "parking_unico": "U115",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:33 (voz): parking de un barranco vecino sin fuente que lo confirme para este → «No los ponemos»"
   },
   {
    "grupo": "parkings-aproximados-arn",
    "id": "B-IB-0773",
    "nombre": "Canal de Chuisé",
    "parking": "parking",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     42.622101,
     0.537257
@@ -3178,14 +3206,16 @@
     "https://www.descente-canyon.com/canyoning/canyon/21981/Sacs.html"
    ],
    "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Sacs); ninguna fuente dice que sirva para este. .",
-   "parking_unico": "U115"
+   "parking_unico": "U115",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:33 (voz): parking de un barranco vecino sin fuente que lo confirme para este → «No los ponemos»"
   },
   {
    "grupo": "parkings-aproximados-arn",
    "id": "B-IB-0776",
    "nombre": "Gorgas de Alba",
    "parking": "parking",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     42.666862,
     0.578188
@@ -3197,14 +3227,16 @@
     "https://www.openstreetmap.org/way/769254179"
    ],
    "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Literola inferior; aparcamiento de OSM a 16 m); ninguna fuente dice que sirva para este. .",
-   "parking_unico": "U116"
+   "parking_unico": "U116",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:33 (voz): parking de un barranco vecino sin fuente que lo confirme para este → «No los ponemos»"
   },
   {
    "grupo": "parkings-aproximados-arn",
    "id": "B-IB-0789",
    "nombre": "Barranco la Valle",
    "parking": "parking",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     42.507057,
     0.125023
@@ -3215,14 +3247,16 @@
     "https://www.descente-canyon.com/canyoning/canyon/21049/Los-Pueyos.html"
    ],
    "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Los Pueyos); ninguna fuente dice que sirva para este. .",
-   "parking_unico": "U117"
+   "parking_unico": "U117",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:33 (voz): parking de un barranco vecino sin fuente que lo confirme para este → «No los ponemos»"
   },
   {
    "grupo": "parkings-aproximados-arn",
    "id": "B-IB-0792",
    "nombre": "Afluente Mirabal",
    "parking": "parking",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     42.576138,
     0.156555
@@ -3233,14 +3267,16 @@
     "https://www.descente-canyon.com/canyoning/canyon/2961/Miraval.html"
    ],
    "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Miraval, parking aval); ninguna fuente dice que sirva para este. .",
-   "parking_unico": "U118"
+   "parking_unico": "U118",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:33 (voz): parking de un barranco vecino sin fuente que lo confirme para este → «No los ponemos»"
   },
   {
    "grupo": "parkings-aproximados-arn",
    "id": "B-IB-0833",
    "nombre": "Barranco de Rutaviesas",
    "parking": "parking",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     42.755962,
     -0.314612
@@ -3251,14 +3287,16 @@
     "https://www.descente-canyon.com/canyoning/canyon/21548/Portet.html"
    ],
    "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Portet); ninguna fuente dice que sirva para este. .",
-   "parking_unico": "U119"
+   "parking_unico": "U119",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:33 (voz): parking de un barranco vecino sin fuente que lo confirme para este → «No los ponemos»"
   },
   {
    "grupo": "parkings-aproximados-arn",
    "id": "B-IB-0837",
    "nombre": "Barranco de Campaniles",
    "parking": "parking",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     42.714512,
     -0.525756
@@ -3269,14 +3307,16 @@
     "https://www.descente-canyon.com/canyoning/canyon/21433/Aguare.html"
    ],
    "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Aguaré, parking aval); ninguna fuente dice que sirva para este. .",
-   "parking_unico": "U120"
+   "parking_unico": "U120",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:33 (voz): parking de un barranco vecino sin fuente que lo confirme para este → «No los ponemos»"
   },
   {
    "grupo": "parkings-aproximados-arn",
    "id": "B-IB-0876",
    "nombre": "Barranco de la Predicadera",
    "parking": "parking",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     42.249043,
     -0.251055
@@ -3287,14 +3327,16 @@
     "https://www.descente-canyon.com/canyoning/canyon/2815/Huevo.html"
    ],
    "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon («Huevo»); ninguna fuente dice que sirva para este. Además Descente-Canyon avisa de que no es seguro poder llegar hasta ahí en coche.",
-   "parking_unico": "U112"
+   "parking_unico": "U112",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:33 (voz): parking de un barranco vecino sin fuente que lo confirme para este → «No los ponemos»"
   },
   {
    "grupo": "parkings-aproximados-arn",
    "id": "B-IB-0897",
    "nombre": "Barranco de Los Paules",
    "parking": "parking",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     42.21965,
     0.045383
@@ -3306,14 +3348,16 @@
     "https://www.openstreetmap.org/way/266133285"
    ],
    "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Argatín inferior (río Vero)); ninguna fuente dice que sirva para este. .",
-   "parking_unico": "U105"
+   "parking_unico": "U105",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:33 (voz): parking de un barranco vecino sin fuente que lo confirme para este → «No los ponemos»"
   },
   {
    "grupo": "parkings-aproximados-arn",
    "id": "B-IB-0963",
    "nombre": "Racó Sant Antoni",
    "parking": "parking",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     40.832546,
     0.216036
@@ -3324,14 +3368,16 @@
     "https://www.descente-canyon.com/canyoning/canyon/2562/Penyagalera.html"
    ],
    "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Penyagalera; aparcamiento de OSM «P5» a 35 m); ninguna fuente dice que sirva para este. .",
-   "parking_unico": "U113"
+   "parking_unico": "U113",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:33 (voz): parking de un barranco vecino sin fuente que lo confirme para este → «No los ponemos»"
   },
   {
    "grupo": "parkings-aproximados-arn",
    "id": "B-IB-1374",
    "nombre": "Barranco de Gabieto",
    "parking": "parking",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     42.695526,
     -0.105639
@@ -3342,14 +3388,16 @@
     "https://www.descente-canyon.com/canyoning/canyon/21048/Lapazosa.html"
    ],
    "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Lapazosa; a 128 m del «Aparcamiento de Bujaruelo» de OSM); ninguna fuente dice que sirva para este. .",
-   "parking_unico": "U121"
+   "parking_unico": "U121",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:33 (voz): parking de un barranco vecino sin fuente que lo confirme para este → «No los ponemos»"
   },
   {
    "grupo": "parkings-aproximados-arn",
    "id": "B-IB-1395",
    "nombre": "Barranco del Picholón",
    "parking": "parking",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     42.762444,
     -0.233009
@@ -3360,14 +3408,16 @@
     "https://www.descente-canyon.com/canyoning/canyon/23059/Caldares.html"
    ],
    "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Caldarés); ninguna fuente dice que sirva para este. .",
-   "parking_unico": "U122"
+   "parking_unico": "U122",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:33 (voz): parking de un barranco vecino sin fuente que lo confirme para este → «No los ponemos»"
   },
   {
    "grupo": "parkings-aproximados-arn",
    "id": "B-IB-1398",
    "nombre": "Barranco Cuesta Barón",
    "parking": "parking",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     42.702545,
     0.200339
@@ -3379,14 +3429,16 @@
     "https://www.openstreetmap.org/way/513160990"
    ],
    "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Barrosa, «parking secondaire»; aparcamiento de OSM «Canyoning» a 7 m); ninguna fuente dice que sirva para este. .",
-   "parking_unico": "U123"
+   "parking_unico": "U123",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:33 (voz): parking de un barranco vecino sin fuente que lo confirme para este → «No los ponemos»"
   },
   {
    "grupo": "parkings-aproximados-arn",
    "id": "B-IB-1404",
    "nombre": "Barranco de Gargalluso",
    "parking": "parking",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     42.512634,
     0.371175
@@ -3397,14 +3449,16 @@
     "https://www.descente-canyon.com/canyoning/canyon/21549/Bilse-superior.html"
    ],
    "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Bilse superior); ninguna fuente dice que sirva para este. .",
-   "parking_unico": "U124"
+   "parking_unico": "U124",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:33 (voz): parking de un barranco vecino sin fuente que lo confirme para este → «No los ponemos»"
   },
   {
    "grupo": "parkings-aproximados-arn",
    "id": "B-IB-1408",
    "nombre": "Barranco de Pegueras",
    "parking": "parking",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     42.598129,
     0.238749
@@ -3415,14 +3469,16 @@
     "https://www.descente-canyon.com/canyoning/canyon/2965/Foz-de-la-Canal.html"
    ],
    "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Foz de la Canal); ninguna fuente dice que sirva para este. .",
-   "parking_unico": "U125"
+   "parking_unico": "U125",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:33 (voz): parking de un barranco vecino sin fuente que lo confirme para este → «No los ponemos»"
   },
   {
    "grupo": "parkings-aproximados-arn",
    "id": "B-IB-1711",
    "nombre": "Canal d Arrancapets",
    "parking": "parking",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     40.832546,
     0.216036
@@ -3433,14 +3489,16 @@
     "https://www.descente-canyon.com/canyoning/canyon/2562/Penyagalera.html"
    ],
    "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Penyagalera; aparcamiento de OSM «P5» a 35 m); ninguna fuente dice que sirva para este. .",
-   "parking_unico": "U113"
+   "parking_unico": "U113",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:33 (voz): parking de un barranco vecino sin fuente que lo confirme para este → «No los ponemos»"
   },
   {
    "grupo": "parkings-aproximados-arn",
    "id": "B-IB-2057",
    "nombre": "Barranco de Losera",
    "parking": "parking",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     42.729584,
     -0.277748
@@ -3451,14 +3509,16 @@
     "https://www.descente-canyon.com/canyoning/canyon/21502/Forronias.html"
    ],
    "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Forronías); ninguna fuente dice que sirva para este. .",
-   "parking_unico": "U126"
+   "parking_unico": "U126",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:33 (voz): parking de un barranco vecino sin fuente que lo confirme para este → «No los ponemos»"
   },
   {
    "grupo": "parkings-aproximados-arn",
    "id": "B-DC-0006",
    "nombre": "Cantera Antona",
    "parking": "parking",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     42.701088,
     0.182381
@@ -3469,14 +3529,16 @@
     "https://www.descente-canyon.com/canyoning/canyon/23465/Los-Corners.html"
    ],
    "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Los Corners, «parking 4x4»); ninguna fuente dice que sirva para este. .",
-   "parking_unico": "U127"
+   "parking_unico": "U127",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:33 (voz): parking de un barranco vecino sin fuente que lo confirme para este → «No los ponemos»"
   },
   {
    "grupo": "parkings-aproximados-arn",
    "id": "B-OC-0190",
    "nombre": "Galantes",
    "parking": "parking",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     42.622101,
     0.537257
@@ -3487,14 +3549,16 @@
     "https://www.descente-canyon.com/canyoning/canyon/21981/Sacs.html"
    ],
    "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Sacs); ninguna fuente dice que sirva para este. .",
-   "parking_unico": "U115"
+   "parking_unico": "U115",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:33 (voz): parking de un barranco vecino sin fuente que lo confirme para este → «No los ponemos»"
   },
   {
    "grupo": "parkings-aproximados-arn",
    "id": "B-OC-0252",
    "nombre": "Santa Isabel",
    "parking": "parking",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     42.544987,
     0.255904
@@ -3505,7 +3569,9 @@
     "https://www.descente-canyon.com/canyoning/canyon/21536/Saravillo.html"
    ],
    "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Saravillo, parking aval); ninguna fuente dice que sirva para este. .",
-   "parking_unico": "U128"
+   "parking_unico": "U128",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:33 (voz): parking de un barranco vecino sin fuente que lo confirme para este → «No los ponemos»"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -3534,7 +3600,7 @@
    "id": "B-OC-0286",
    "nombre": "Gradiello (Upper)",
    "parking": "parking",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     42.544987,
     0.255904
@@ -3545,14 +3611,16 @@
     "https://www.descente-canyon.com/canyoning/canyon/21536/Saravillo.html"
    ],
    "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Saravillo, parking aval); ninguna fuente dice que sirva para este. .",
-   "parking_unico": "U128"
+   "parking_unico": "U128",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:33 (voz): parking de un barranco vecino sin fuente que lo confirme para este → «No los ponemos»"
   },
   {
    "grupo": "parkings-aproximados-arn",
    "id": "B-OC-0295",
    "nombre": "Trillas",
    "parking": "parking",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     42.212929,
     -0.061283
@@ -3563,14 +3631,16 @@
     "https://www.descente-canyon.com/canyoning/canyon/2821/Alborzeral.html"
    ],
    "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Alborzeral); ninguna fuente dice que sirva para este. .",
-   "parking_unico": "U130"
+   "parking_unico": "U130",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:33 (voz): parking de un barranco vecino sin fuente que lo confirme para este → «No los ponemos»"
   },
   {
    "grupo": "parkings-aproximados-arn",
    "id": "B-OC-0313",
    "nombre": "Arnales",
    "parking": "parking",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     42.762444,
     -0.233009
@@ -3581,7 +3651,9 @@
     "https://www.descente-canyon.com/canyoning/canyon/23059/Caldares.html"
    ],
    "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Caldarés, a 397 m de la ficha); ninguna fuente dice que sirva para este. .",
-   "parking_unico": "U122"
+   "parking_unico": "U122",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:33 (voz): parking de un barranco vecino sin fuente que lo confirme para este → «No los ponemos»"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -3612,7 +3684,7 @@
    "id": "B-OC-0386",
    "nombre": "Piatra",
    "parking": "parking",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     42.228043,
     -0.179214
@@ -3623,14 +3695,16 @@
     "https://www.descente-canyon.com/canyoning/canyon/22535/Chorroteras.html"
    ],
    "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Chorroteras); ninguna fuente dice que sirva para este. .",
-   "parking_unico": "U132"
+   "parking_unico": "U132",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:33 (voz): parking de un barranco vecino sin fuente que lo confirme para este → «No los ponemos»"
   },
   {
    "grupo": "parkings-aproximados-arn",
    "id": "B-OC-0409",
    "nombre": "IP BARRANCO TRAMO MEDIO BESERA",
    "parking": "parking",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     42.721825,
     -0.524597
@@ -3641,14 +3715,16 @@
     "https://www.descente-canyon.com/canyoning/canyon/21433/Aguare.html"
    ],
    "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Aguaré, parking amont, a 218 m de la ficha); ninguna fuente dice que sirva para este. .",
-   "parking_unico": "U133"
+   "parking_unico": "U133",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:33 (voz): parking de un barranco vecino sin fuente que lo confirme para este → «No los ponemos»"
   },
   {
    "grupo": "parkings-aproximados-arn",
    "id": "B-OC-0411",
    "nombre": "IP Barranco Inferior",
    "parking": "parking",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     42.721825,
     -0.524597
@@ -3659,14 +3735,16 @@
     "https://www.descente-canyon.com/canyoning/canyon/21433/Aguare.html"
    ],
    "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Aguaré, parking amont); ninguna fuente dice que sirva para este. .",
-   "parking_unico": "U133"
+   "parking_unico": "U133",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:33 (voz): parking de un barranco vecino sin fuente que lo confirme para este → «No los ponemos»"
   },
   {
    "grupo": "parkings-aproximados-arn",
    "id": "B-ARC-0003",
    "nombre": "Barranco Torla",
    "parking": "parking",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     42.212929,
     -0.061283
@@ -3677,14 +3755,16 @@
     "https://www.descente-canyon.com/canyoning/canyon/2821/Alborzeral.html"
    ],
    "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Alborzeral); ninguna fuente dice que sirva para este. .",
-   "parking_unico": "U130"
+   "parking_unico": "U130",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:33 (voz): parking de un barranco vecino sin fuente que lo confirme para este → «No los ponemos»"
   },
   {
    "grupo": "parkings-aproximados-arn",
    "id": "B-ARC-0009",
    "nombre": "Barranco Viñamatriz",
    "parking": "parking",
-   "veredicto": "DUDOSO",
+   "veredicto": "DESCARTADO",
    "posicion_propuesta": [
     42.190628,
     0.051799
@@ -3695,7 +3775,9 @@
     "https://www.descente-canyon.com/canyoning/canyon/21455/Alpan.html"
    ],
    "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Alpan); ninguna fuente dice que sirva para este. .",
-   "parking_unico": "U107"
+   "parking_unico": "U107",
+   "veredicto_anterior_2": "DUDOSO",
+   "decision_rafael": "2026-12-12 10:33 (voz): parking de un barranco vecino sin fuente que lo confirme para este → «No los ponemos»"
   },
   {
    "grupo": "parkings-aproximados-arn",
