@@ -1,16 +1,16 @@
 {
- "version": "revision-2026-12-12 v1 (2026-12-12 00:20, hora de Madrid; agente Fable, encargo de Rafael por voz 2026-12-11 23:51)",
+ "version": "revision-2026-12-12 v2 (2026-12-12 09:35, hora de Madrid; agente Fable; revisado con criterio de Rafael 12-12 09:32) · antes: revision-2026-12-12 v1 (2026-12-12 00:20, hora de Madrid; agente Fable, encargo de Rafael por voz 2026-12-11 23:51)",
  "criterio": "BUENO = al menos una fuente fiable confirma el punto y su posición (la fuente lo rotula como parking de ESE barranco, o su ficha tiene el mismo nombre, o fuente oficial + aparcamiento de OSM). MALO = la fuente lo contradice (su propia etiqueta dice que no es un parking, cae en un sendero, repite un parking que ya está, o es de otro tramo). DUDOSO = no se puede confirmar a distancia. Nada inventado: lo deducido se queda en DUDOSO.",
  "como_se_comprobo": "Descargadas las fichas y mapas de Descente-Canyon (92) y OpenCanyon (68) citados (su robots.txt lo permite), el KML del My Maps de la FCME, y consultado OpenStreetMap (Overpass) alrededor de los 145 puntos con coordenadas. No se han leído Infobarrancos, Ropewiki, Wikiloc ni 27crags. No se han mirado ortofotos.",
  "resumen": {
   "parkings-combinacion": {
-   "BUENO": 5,
-   "MALO": 11,
-   "DUDOSO": 35
+   "BUENO": 8,
+   "MALO": 5,
+   "DUDOSO": 38
   },
   "parkings-aproximados": {
-   "BUENO": 22,
-   "MALO": 27,
+   "BUENO": 49,
+   "MALO": 0,
    "DUDOSO": 21
   },
   "parkings-aproximados-arn": {
@@ -98,7 +98,8 @@
     "https://www.descente-canyon.com/canyoning/canyon-carte/21920/carte.html).",
     "https://www.openstreetmap.org/way/58772216"
    ],
-   "nota": "Punto derivado (vía de OSM más cercana), no publicado como parking por ninguna fuente; cae en la «Pista Precar» a 111 m del inicio; Descente-Canyon solo dice de texto que arriba se aparca junto a una casa tras 500 m de pista: compatible, pero sin coordenada de fuente."
+   "nota": "Punto derivado (vía de OSM más cercana), no publicado como parking por ninguna fuente; cae en la «Pista Precar» a 111 m del inicio; Descente-Canyon solo dice de texto que arriba se aparca junto a una casa tras 500 m de pista: compatible, pero sin coordenada de fuente.",
+   "parking_unico": "U001"
   },
   {
    "grupo": "parkings-combinacion",
@@ -117,7 +118,8 @@
     "https://www.descente-canyon.com/canyoning/canyon-carte/21951/carte.html).",
     "https://www.openstreetmap.org/way/374100428"
    ],
-   "nota": "Punto derivado (vía de OSM más cercana), no publicado como parking por ninguna fuente; pista a 796 m del final; Descente-Canyon solo marca el parking del refugio de Santa Isabel y dice que la vuelta es remontando al refugio o 1 h hasta Irués."
+   "nota": "Punto derivado (vía de OSM más cercana), no publicado como parking por ninguna fuente; pista a 796 m del final; Descente-Canyon solo marca el parking del refugio de Santa Isabel y dice que la vuelta es remontando al refugio o 1 h hasta Irués.",
+   "parking_unico": "U002"
   },
   {
    "grupo": "parkings-combinacion",
@@ -154,7 +156,11 @@
     "https://www.descente-canyon.com/canyoning/canyon-carte/21051/carte.html).",
     "https://www.openstreetmap.org/node/12331542424"
    ],
-   "nota": "El punto cae a 12 m del P↓ que ya tiene (es el mismo aparcamiento del puente del Furco): no sirve como P↑. Descente-Canyon dice que arriba se aparca mal en el borde de la carretera de Buesa."
+   "nota": "Sigue MALO (duplicado exacto: cae a 12 m del P↓ que ya tiene).",
+   "veredicto_anterior": "MALO",
+   "nota_anterior": "El punto cae a 12 m del P↓ que ya tiene (es el mismo aparcamiento del puente del Furco): no sirve como P↑. Descente-Canyon dice que arriba se aparca mal en el borde de la carretera de Buesa.",
+   "revision": "revisado con criterio de Rafael 12-12 09:32",
+   "parking_unico": "U003"
   },
   {
    "grupo": "parkings-combinacion",
@@ -175,33 +181,42 @@
     "https://www.descente-canyon.com/canyoning/canyon-carte/2961/carte.html).",
     "https://www.openstreetmap.org/node/12072905243"
    ],
-   "nota": "Hay un aparcamiento en OSM en el punto, pero ninguna fuente lo da como parking de este barranco (a 788 m del final)."
+   "nota": "Hay un aparcamiento en OSM en el punto, pero ninguna fuente lo da como parking de este barranco (a 788 m del final).",
+   "parking_unico": "U004"
   },
   {
    "grupo": "parkings-combinacion",
    "id": "B-IB-0071",
    "nombre": "Barranco de Liri o de las Doce Cascadas",
    "parking": "P↓ inferior",
-   "veredicto": "MALO",
+   "veredicto": "BUENO",
    "posicion_propuesta": [
     42.527074,
     0.496658
    ],
-   "posicion_final": null,
+   "posicion_final": [
+    42.527074,
+    0.496658
+   ],
    "aplicado": "no",
    "fuentes": [
+    "https://www.openstreetmap.org/way/228460623",
     "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:huesca:doce_cascadas_liri",
     "https://www.descente-canyon.com/canyoning/canyon-carte/2769/carte.html).",
     "https://www.openstreetmap.org/way/228460623"
    ],
-   "nota": "El punto cae sobre un sendero (no llegan coches) y la ficha ya tiene P↑ y P↓ de Descente-Canyon a 240 m entre sí. Descente-Canyon marca además «otro parking posible» en 42.518913, 0.490737 (sin aplicar: Rafael decide)."
+   "nota": "BUENO con el criterio de Rafael: el punto está en una pista/carril de OpenStreetMap (a 0 m, https://www.openstreetmap.org/way/228460623): se aparca en el carril / al inicio de la senda. NO aplicado: la ficha ya tiene P↓ (42.529835, 0.501569) y no se sobrescribe; queda anotado.",
+   "veredicto_anterior": "MALO",
+   "nota_anterior": "El punto cae sobre un sendero (no llegan coches) y la ficha ya tiene P↑ y P↓ de Descente-Canyon a 240 m entre sí. Descente-Canyon marca además «otro parking posible» en 42.518913, 0.490737 (sin aplicar: Rafael decide).",
+   "revision": "revisado con criterio de Rafael 12-12 09:32",
+   "parking_unico": "U005"
   },
   {
    "grupo": "parkings-combinacion",
    "id": "B-IB-0850",
    "nombre": "Barranco de la Garona",
    "parking": "P↑ superior",
-   "veredicto": "MALO",
+   "veredicto": "DUDOSO",
    "posicion_propuesta": [
     42.664159,
     -1.038954
@@ -215,7 +230,11 @@
     "https://www.descente-canyon.com/canyoning/canyon-carte/21818/carte.html).",
     "https://www.openstreetmap.org/way/107738270"
    ],
-   "nota": "La fuente lo contradice: Descente-Canyon dice que NO conviene subir hacia Castillonuevo y que se aparca junto al cementerio de Salvatierra de Esca (50 min de pista a pie)."
+   "nota": "El punto está en una pista (a 0 m), pero la reseña de Descente-Canyon dice expresamente que NO conviene subir por ahí y que se aparca junto al cementerio de Salvatierra de Esca: pasa de MALO a DUDOSO, decide Rafael.",
+   "veredicto_anterior": "MALO",
+   "nota_anterior": "La fuente lo contradice: Descente-Canyon dice que NO conviene subir hacia Castillonuevo y que se aparca junto al cementerio de Salvatierra de Esca (50 min de pista a pie).",
+   "revision": "revisado con criterio de Rafael 12-12 09:32",
+   "parking_unico": "U006"
   },
   {
    "grupo": "parkings-combinacion",
@@ -236,14 +255,15 @@
     "https://www.opencanyon.org/es/canyon/127620ee-a439-40de-8477-39ba4628668b).",
     "https://www.openstreetmap.org/way/1336607978"
    ],
-   "nota": "Punto derivado (vía de OSM más cercana), no publicado como parking por ninguna fuente; cae en la A-137 a 9 m del final; cuadra con el texto de Descente-Canyon («parking aval entre los km 5 y 6 de la A-137, a unos 2 km de Salvatierra»), pero la fuente no da coordenada."
+   "nota": "Punto derivado (vía de OSM más cercana), no publicado como parking por ninguna fuente; cae en la A-137 a 9 m del final; cuadra con el texto de Descente-Canyon («parking aval entre los km 5 y 6 de la A-137, a unos 2 km de Salvatierra»), pero la fuente no da coordenada.",
+   "parking_unico": "U007"
   },
   {
    "grupo": "parkings-combinacion",
    "id": "B-IB-0878",
    "nombre": "Barranco Loma de Güerga",
    "parking": "P↑ superior",
-   "veredicto": "MALO",
+   "veredicto": "DUDOSO",
    "posicion_propuesta": [
     42.202379,
     -0.067195
@@ -258,7 +278,11 @@
     "https://www.descente-canyon.com/canyoning/canyon-carte/21041/carte.html).",
     "https://www.openstreetmap.org/way/129972588"
    ],
-   "nota": "La fuente lo contradice: Descente-Canyon dice que se aparca en el parking principal de la Peonera (km 12 de la carretera de Rodellar), no en la pista."
+   "nota": "El punto está en una pista (a 0 m), pero la reseña de Descente-Canyon dice que se aparca en el parking principal de la Peonera (km 12 de la carretera de Rodellar): pasa de MALO a DUDOSO, decide Rafael.",
+   "veredicto_anterior": "MALO",
+   "nota_anterior": "La fuente lo contradice: Descente-Canyon dice que se aparca en el parking principal de la Peonera (km 12 de la carretera de Rodellar), no en la pista.",
+   "revision": "revisado con criterio de Rafael 12-12 09:32",
+   "parking_unico": "U008"
   },
   {
    "grupo": "parkings-combinacion",
@@ -280,7 +304,8 @@
     "https://www.descente-canyon.com/canyoning/canyon-carte/21041/carte.html).",
     "https://www.openstreetmap.org/way/129972588"
    ],
-   "nota": "Punto derivado (vía de OSM más cercana), no publicado como parking por ninguna fuente; pista a 500 m del final; el barranco acaba en la confluencia con la Peonera inferior y Descente-Canyon habla de volver a dedo por la salida de la Peonera."
+   "nota": "Punto derivado (vía de OSM más cercana), no publicado como parking por ninguna fuente; pista a 500 m del final; el barranco acaba en la confluencia con la Peonera inferior y Descente-Canyon habla de volver a dedo por la salida de la Peonera.",
+   "parking_unico": "U009"
   },
   {
    "grupo": "parkings-combinacion",
@@ -302,7 +327,8 @@
     "https://www.descente-canyon.com/canyoning/canyon-carte/21344/carte.html).",
     "https://www.openstreetmap.org/way/129715889"
    ],
-   "nota": "Punto derivado (vía de OSM más cercana), no publicado como parking por ninguna fuente; pista a 623 m del final; el barranco acaba en el Alcanadre (inicio de la Peonera inferior): la salida real es la de la Peonera."
+   "nota": "Punto derivado (vía de OSM más cercana), no publicado como parking por ninguna fuente; pista a 623 m del final; el barranco acaba en el Alcanadre (inicio de la Peonera inferior): la salida real es la de la Peonera.",
+   "parking_unico": "U010"
   },
   {
    "grupo": "parkings-combinacion",
@@ -322,7 +348,8 @@
     "https://www.descente-canyon.com/canyoning/canyon-carte/2807/carte.html).",
     "https://www.openstreetmap.org/way/131532529"
    ],
-   "nota": "Punto derivado (vía de OSM más cercana), no publicado como parking por ninguna fuente; pista a 560 m del inicio; Descente-Canyon solo marca un parking (16 km de combinación)."
+   "nota": "Punto derivado (vía de OSM más cercana), no publicado como parking por ninguna fuente; pista a 560 m del inicio; Descente-Canyon solo marca un parking (16 km de combinación).",
+   "parking_unico": "U011"
   },
   {
    "grupo": "parkings-combinacion",
@@ -342,7 +369,8 @@
     "https://www.descente-canyon.com/canyoning/canyon-carte/21783/carte.html).",
     "https://www.openstreetmap.org/way/488233462"
    ],
-   "nota": "Punto derivado (vía de OSM más cercana), no publicado como parking por ninguna fuente; cae en la A-1604 a 92 m del inicio; cuadra con Descente-Canyon (el inicio se ve desde la carretera, 1,5 km antes de Campodarbe; aproximación inmediata), sin coordenada de fuente."
+   "nota": "Punto derivado (vía de OSM más cercana), no publicado como parking por ninguna fuente; cae en la A-1604 a 92 m del inicio; cuadra con Descente-Canyon (el inicio se ve desde la carretera, 1,5 km antes de Campodarbe; aproximación inmediata), sin coordenada de fuente.",
+   "parking_unico": "U012"
   },
   {
    "grupo": "parkings-combinacion",
@@ -362,7 +390,8 @@
     "https://www.descente-canyon.com/canyoning/canyon-carte/2807/carte.html).",
     "https://www.openstreetmap.org/way/127773813"
    ],
-   "nota": "Punto derivado (vía de OSM más cercana), no publicado como parking por ninguna fuente; pista a 823 m del final; Descente-Canyon solo marca un parking."
+   "nota": "Punto derivado (vía de OSM más cercana), no publicado como parking por ninguna fuente; pista a 823 m del final; Descente-Canyon solo marca un parking.",
+   "parking_unico": "U013"
   },
   {
    "grupo": "parkings-combinacion",
@@ -382,7 +411,8 @@
     "https://www.descente-canyon.com/canyoning/canyon-carte/21041/carte.html).",
     "https://www.openstreetmap.org/way/129972588"
    ],
-   "nota": "Punto derivado (vía de OSM más cercana), no publicado como parking por ninguna fuente; pista a 500 m del final; mismo caso que Loma de Güerga (B-IB-0878)."
+   "nota": "Punto derivado (vía de OSM más cercana), no publicado como parking por ninguna fuente; pista a 500 m del final; mismo caso que Loma de Güerga (B-IB-0878).",
+   "parking_unico": "U009"
   },
   {
    "grupo": "parkings-combinacion",
@@ -403,7 +433,8 @@
     "https://www.descente-canyon.com/canyoning/canyon-carte/21534/carte.html).",
     "https://www.openstreetmap.org/way/702195151"
    ],
-   "nota": "Hay un aparcamiento de OSM a 4 m, a 633 m del inicio; Descente-Canyon dice que arriba se aparca «a la altura de las curvas» de la carretera de Vibolí, sin coordenada. Probable, sin confirmar."
+   "nota": "Hay un aparcamiento de OSM a 4 m, a 633 m del inicio; Descente-Canyon dice que arriba se aparca «a la altura de las curvas» de la carretera de Vibolí, sin coordenada. Probable, sin confirmar.",
+   "parking_unico": "U014"
   },
   {
    "grupo": "parkings-combinacion",
@@ -424,7 +455,8 @@
     "https://www.descente-canyon.com/canyoning/canyon-carte/21534/carte.html).",
     "https://www.openstreetmap.org/way/702281687"
    ],
-   "nota": "Hay un aparcamiento de OSM a 1 m, junto a la N-625 y a 160 m del final; Descente-Canyon dice que abajo se aparca en el puente de Agüera (hay un bar), sin coordenada. Probable, sin confirmar."
+   "nota": "Hay un aparcamiento de OSM a 1 m, junto a la N-625 y a 160 m del final; Descente-Canyon dice que abajo se aparca en el puente de Agüera (hay un bar), sin coordenada. Probable, sin confirmar.",
+   "parking_unico": "U015"
   },
   {
    "grupo": "parkings-combinacion",
@@ -448,7 +480,8 @@
     "https://www.opencanyon.org/es/canyon/942772ce-9c6c-4586-8f7f-3003af671cf1).",
     "https://www.openstreetmap.org/node/13681533713"
    ],
-   "nota": "El punto propuesto era el P↓ repetido (MALO), pero la propia ficha de OpenCanyon trae el de arriba: «Parking II 40,138498 -0,405614», junto al inicio. Se corrige a ese punto (se mueve ~500 m)."
+   "nota": "El punto propuesto era el P↓ repetido (MALO), pero la propia ficha de OpenCanyon trae el de arriba: «Parking II 40,138498 -0,405614», junto al inicio. Se corrige a ese punto (se mueve ~500 m).",
+   "parking_unico": "U016"
   },
   {
    "grupo": "parkings-combinacion",
@@ -469,7 +502,8 @@
     "https://www.opencanyon.org/es/canyon/cc5ded1c-afe2-40b9-9c86-f3d057284dc9).",
     "https://www.openstreetmap.org/node/11500804379"
    ],
-   "nota": "Hay un aparcamiento de OSM en el punto (a 558 m del inicio), pero ninguna fuente lo da como parking del barranco."
+   "nota": "Hay un aparcamiento de OSM en el punto (a 558 m del inicio), pero ninguna fuente lo da como parking del barranco.",
+   "parking_unico": "U017"
   },
   {
    "grupo": "parkings-combinacion",
@@ -506,7 +540,8 @@
     "https://www.opencanyon.org/es/canyon/a84056e3-10e4-40ec-8765-fd19508a4248).",
     "https://www.openstreetmap.org/way/235690157"
    ],
-   "nota": "Hay un aparcamiento de OSM a 7 m, en Abdet. Según el texto de Descente-Canyon el «gran parking» de Abdet es donde se deja el coche de ABAJO (P↓), no el de arriba; arriba solo cabe un coche junto al cruce del barranco, 700 m más adelante. Rafael decide si entra como P↓."
+   "nota": "Hay un aparcamiento de OSM a 7 m, en Abdet. Según el texto de Descente-Canyon el «gran parking» de Abdet es donde se deja el coche de ABAJO (P↓), no el de arriba; arriba solo cabe un coche junto al cruce del barranco, 700 m más adelante. Rafael decide si entra como P↓.",
+   "parking_unico": "U018"
   },
   {
    "grupo": "parkings-combinacion",
@@ -538,7 +573,10 @@
     "https://www.opencanyon.org/es/canyon/7fc91f4a-159d-4554-b9f9-c0f72d6e5262",
     "https://www.descente-canyon.com/canyoning/canyon/21279/Carcalin.html"
    ],
-   "nota": "No falta ningún parking: OpenCanyon marca entrada y salida a 90 m (el mismo sitio, ya en la ficha) y Descente-Canyon pone «navette: néant»."
+   "nota": "Sigue MALO (no hay punto nuevo: los dos parkings que da la fuente ya están en la ficha (a 90 m uno de otro)).",
+   "veredicto_anterior": "MALO",
+   "nota_anterior": "No falta ningún parking: OpenCanyon marca entrada y salida a 90 m (el mismo sitio, ya en la ficha) y Descente-Canyon pone «navette: néant».",
+   "revision": "revisado con criterio de Rafael 12-12 09:32"
   },
   {
    "grupo": "parkings-combinacion",
@@ -589,7 +627,8 @@
     "https://www.opencanyon.org/es/canyon/a569bb79-69b8-4f87-879c-77cd1dd5fe90).",
     "https://www.openstreetmap.org/node/2196247973"
    ],
-   "nota": "Hay un aparcamiento de OSM en el punto (a 668 m del inicio); Descente-Canyon dice que arriba se aparca donde acaba el asfalto, 2,2 km después del puente verde, sin coordenada."
+   "nota": "Hay un aparcamiento de OSM en el punto (a 668 m del inicio); Descente-Canyon dice que arriba se aparca donde acaba el asfalto, 2,2 km después del puente verde, sin coordenada.",
+   "parking_unico": "U019"
   },
   {
    "grupo": "parkings-combinacion",
@@ -639,7 +678,8 @@
     "https://www.opencanyon.org/es/canyon/24406993-b8b8-415d-9c02-70fc236e67cf).",
     "https://www.openstreetmap.org/way/164016090"
    ],
-   "nota": "Punto derivado (vía de OSM más cercana), no publicado como parking por ninguna fuente; pista a 433 m del inicio; Descente-Canyon describe la subida por Teno Alto sin coordenada."
+   "nota": "Punto derivado (vía de OSM más cercana), no publicado como parking por ninguna fuente; pista a 433 m del inicio; Descente-Canyon describe la subida por Teno Alto sin coordenada.",
+   "parking_unico": "U020"
   },
   {
    "grupo": "parkings-combinacion",
@@ -660,7 +700,11 @@
     "https://www.descente-canyon.com/canyoning/canyon-carte/21667/carte.html).",
     "https://www.openstreetmap.org/way/178875677"
    ],
-   "nota": "El punto cae a 148 m del parking que ya tiene (Ventano del Diablo): no es un segundo parking. Descente-Canyon dice que el de arriba está antes de Uña, 100 m antes del puente, sin coordenada."
+   "nota": "Sigue MALO (es el mismo parking que ya tiene (a 148 m; menos de 300 m = el mismo)).",
+   "veredicto_anterior": "MALO",
+   "nota_anterior": "El punto cae a 148 m del parking que ya tiene (Ventano del Diablo): no es un segundo parking. Descente-Canyon dice que el de arriba está antes de Uña, 100 m antes del puente, sin coordenada.",
+   "revision": "revisado con criterio de Rafael 12-12 09:32",
+   "parking_unico": "U021"
   },
   {
    "grupo": "parkings-combinacion",
@@ -680,7 +724,11 @@
     "https://www.descente-canyon.com/canyoning/canyon-carte/24097/carte.html).",
     "https://www.openstreetmap.org/way/221887023"
    ],
-   "nota": "El punto cae a 151 m del parking que ya tiene (el único que marcan Descente-Canyon y OpenCanyon)."
+   "nota": "Sigue MALO (es el mismo parking que ya tiene (a 151 m; menos de 300 m = el mismo)).",
+   "veredicto_anterior": "MALO",
+   "nota_anterior": "El punto cae a 151 m del parking que ya tiene (el único que marcan Descente-Canyon y OpenCanyon).",
+   "revision": "revisado con criterio de Rafael 12-12 09:32",
+   "parking_unico": "U022"
   },
   {
    "grupo": "parkings-combinacion",
@@ -700,7 +748,8 @@
     "https://www.descente-canyon.com/canyoning/canyon-carte/2754/carte.html).",
     "https://www.openstreetmap.org/way/428134925"
    ],
-   "nota": "Hay un aparcamiento de OSM a 4 m, pero OpenCanyon marca un único «aparcamiento de entrada y salida» (el que ya tiene la ficha)."
+   "nota": "Hay un aparcamiento de OSM a 4 m, pero OpenCanyon marca un único «aparcamiento de entrada y salida» (el que ya tiene la ficha).",
+   "parking_unico": "U023"
   },
   {
    "grupo": "parkings-combinacion",
@@ -721,7 +770,8 @@
     "https://www.descente-canyon.com/canyoning/canyon-carte/24035/carte.html).",
     "https://www.openstreetmap.org/way/240709245"
    ],
-   "nota": "Punto derivado (vía de OSM más cercana), no publicado como parking por ninguna fuente; pista a 1,4 km del inicio; Descente-Canyon describe las dos pistas de texto, sin coordenadas."
+   "nota": "Punto derivado (vía de OSM más cercana), no publicado como parking por ninguna fuente; pista a 1,4 km del inicio; Descente-Canyon describe las dos pistas de texto, sin coordenadas.",
+   "parking_unico": "U024"
   },
   {
    "grupo": "parkings-combinacion",
@@ -742,7 +792,8 @@
     "https://www.descente-canyon.com/canyoning/canyon-carte/24035/carte.html).",
     "https://www.openstreetmap.org/way/204138102"
    ],
-   "nota": "Punto derivado (vía de OSM más cercana), no publicado como parking por ninguna fuente; pista a 154 m del final (Vall d’Hortmoier); sin coordenada de fuente."
+   "nota": "Punto derivado (vía de OSM más cercana), no publicado como parking por ninguna fuente; pista a 154 m del final (Vall d’Hortmoier); sin coordenada de fuente.",
+   "parking_unico": "U025"
   },
   {
    "grupo": "parkings-combinacion",
@@ -782,7 +833,8 @@
     "https://www.descente-canyon.com/canyoning/canyon-carte/24034/carte.html).",
     "https://www.openstreetmap.org/way/492253986"
    ],
-   "nota": "Punto derivado (vía de OSM más cercana), no publicado como parking por ninguna fuente; pista a 690 m del final."
+   "nota": "Punto derivado (vía de OSM más cercana), no publicado como parking por ninguna fuente; pista a 690 m del final.",
+   "parking_unico": "U026"
   },
   {
    "grupo": "parkings-combinacion",
@@ -822,20 +874,28 @@
    "id": "B-IB-0588",
    "nombre": "Barranco Rasa de Coll del Port",
    "parking": "P↓ inferior",
-   "veredicto": "MALO",
+   "veredicto": "BUENO",
    "posicion_propuesta": [
     42.187451,
     1.580675
    ],
-   "posicion_final": null,
+   "posicion_final": [
+    42.187451,
+    1.580675
+   ],
    "aplicado": "no",
    "fuentes": [
+    "https://www.openstreetmap.org/way/107071861",
     "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:lleida:rasa_de_coll_del_port",
     "https://www.opencanyon.org/es/canyon/d848f704-deae-4997-acf2-89b5d28b5241",
     "https://www.descente-canyon.com/canyoning/canyon-carte/21245/carte.html).",
     "https://www.openstreetmap.org/way/1372042051"
    ],
-   "nota": "No falta: la ficha ya tiene P↑ y P↓ de Descente-Canyon/OpenCanyon (a 180 m uno de otro); el aparcamiento de OSM propuesto (a 680 m) no lo da ninguna fuente."
+   "nota": "BUENO con el criterio de Rafael: el punto está en una carretera «C-462» de OpenStreetMap (a 4 m, https://www.openstreetmap.org/way/107071861): se aparca en el carril / al inicio de la senda. Además coincide con un aparcamiento de OSM (a 2 m). NO aplicado: la ficha ya tiene P↓ (42.190132, 1.573695) y no se sobrescribe; queda anotado.",
+   "veredicto_anterior": "MALO",
+   "nota_anterior": "No falta: la ficha ya tiene P↑ y P↓ de Descente-Canyon/OpenCanyon (a 180 m uno de otro); el aparcamiento de OSM propuesto (a 680 m) no lo da ninguna fuente.",
+   "revision": "revisado con criterio de Rafael 12-12 09:32",
+   "parking_unico": "U027"
   },
   {
    "grupo": "parkings-combinacion",
@@ -855,7 +915,11 @@
     "https://www.opencanyon.org/es/canyon/8f2162e4-def0-44e8-9796-2a7530245cc7).",
     "https://www.openstreetmap.org/way/503222048"
    ],
-   "nota": "El punto cae a 3 m del P↓ que ya tiene: no sirve como P↑."
+   "nota": "Sigue MALO (duplicado exacto: cae a 3 m del P↓ que ya tiene).",
+   "veredicto_anterior": "MALO",
+   "nota_anterior": "El punto cae a 3 m del P↓ que ya tiene: no sirve como P↑.",
+   "revision": "revisado con criterio de Rafael 12-12 09:32",
+   "parking_unico": "U028"
   },
   {
    "grupo": "parkings-combinacion",
@@ -879,7 +943,8 @@
     "https://www.opencanyon.org/es/canyon/9ada7d0e-e00a-437c-9f96-7902e59fe086).",
     "https://www.openstreetmap.org/way/282161627"
    ],
-   "nota": "El punto derivado no vale, pero la ficha de OpenCanyon trae el de arriba: waypoint «Parking coche arriba» (40.771245, 0.314256). Se corrige a ese punto (se mueve ~1,9 km)."
+   "nota": "El punto derivado no vale, pero la ficha de OpenCanyon trae el de arriba: waypoint «Parking coche arriba» (40.771245, 0.314256). Se corrige a ese punto (se mueve ~1,9 km).",
+   "parking_unico": "U029"
   },
   {
    "grupo": "parkings-combinacion",
@@ -905,21 +970,29 @@
    "id": "B-IB-0351",
    "nombre": "Barranco del río Fecha",
    "parking": "P↓ inferior",
-   "veredicto": "MALO",
+   "veredicto": "BUENO",
    "posicion_propuesta": [
     41.847136,
     -8.111177
    ],
-   "posicion_final": null,
+   "posicion_final": [
+    41.847136,
+    -8.111177
+   ],
    "aplicado": "no",
    "fuentes": [
+    "https://www.openstreetmap.org/way/395195105",
     "https://www.docuwiki.infobarrancos.es/doku.php?id=barrancos:ourense:fecha",
     "https://www.opencanyon.org/es/canyon/3f8c5758-2632-4dc4-a0cb-0ed959c598c3",
     "https://patrimonionatural.xunta.gal/sites/default/files/parques/DECRETO_24_2022_modificacion_PORN_e_publicacion_PRUX_BL-SX_cas.pdf",
     "https://www.descente-canyon.com/canyoning/canyon-carte/21558/carte.html).",
     "https://www.openstreetmap.org/way/395195105"
    ],
-   "nota": "El punto cae sobre un sendero (no llegan coches). OpenCanyon marca un único aparcamiento de entrada y salida (ya en la ficha); Descente-Canyon dice que el coche de abajo se deja en el puente del río Caldo, sin coordenada."
+   "nota": "BUENO con el criterio de Rafael: el punto está en una pista/carril de OpenStreetMap (a 0 m, https://www.openstreetmap.org/way/395195105): se aparca en el carril / al inicio de la senda. NO aplicado: la ficha ya tiene P↓ (41.858135, -8.10585) y no se sobrescribe; queda anotado.",
+   "veredicto_anterior": "MALO",
+   "nota_anterior": "El punto cae sobre un sendero (no llegan coches). OpenCanyon marca un único aparcamiento de entrada y salida (ya en la ficha); Descente-Canyon dice que el coche de abajo se deja en el puente del río Caldo, sin coordenada.",
+   "revision": "revisado con criterio de Rafael 12-12 09:32",
+   "parking_unico": "U030"
   },
   {
    "grupo": "parkings-combinacion",
@@ -940,7 +1013,8 @@
     "https://www.opencanyon.org/es/canyon/8221c2a3-8d1b-4d86-ab9d-bd20fd49bdbb).",
     "https://www.openstreetmap.org/node/13640957577"
    ],
-   "nota": "Hay un aparcamiento de OSM en el punto (a 887 m del inicio); Descente-Canyon dice que arriba se aparca en el área recreativa Menut II: sin confirmar que sea ese."
+   "nota": "Hay un aparcamiento de OSM en el punto (a 887 m del inicio); Descente-Canyon dice que arriba se aparca en el área recreativa Menut II: sin confirmar que sea ese.",
+   "parking_unico": "U031"
   },
   {
    "grupo": "parkings-combinacion",
@@ -976,7 +1050,8 @@
     "https://www.opencanyon.org/es/canyon/a66481d9-4997-43af-8544-b6aed690546b).",
     "https://www.openstreetmap.org/way/280716720"
    ],
-   "nota": "Punto derivado (vía de OSM más cercana), no publicado como parking por ninguna fuente; cae en el «camí de Lassarell» a 5 m del inicio; sin fuente que diga que se llega en coche."
+   "nota": "Punto derivado (vía de OSM más cercana), no publicado como parking por ninguna fuente; cae en el «camí de Lassarell» a 5 m del inicio; sin fuente que diga que se llega en coche.",
+   "parking_unico": "U032"
   },
   {
    "grupo": "parkings-combinacion",
@@ -1012,7 +1087,8 @@
     "https://www.descente-canyon.com/canyoning/canyon-carte/2956/carte.html).",
     "https://www.openstreetmap.org/node/4781476027"
    ],
-   "nota": "Hay un aparcamiento de OSM en el punto (a 540 m del final), pero Descente-Canyon y OpenCanyon marcan un único parking (el que ya tiene)."
+   "nota": "Hay un aparcamiento de OSM en el punto (a 540 m del final), pero Descente-Canyon y OpenCanyon marcan un único parking (el que ya tiene).",
+   "parking_unico": "U033"
   },
   {
    "grupo": "parkings-combinacion (otros puntos publicados)",
@@ -1053,14 +1129,17 @@
    "id": "B-IB-0889",
    "nombre": "Barranco Estrecho (= Estrechos de Balces, B-OC-0009, duplicado)",
    "parking": "P↓ inferior",
-   "veredicto": "MALO",
+   "veredicto": "DUDOSO",
    "posicion_propuesta": null,
    "posicion_final": null,
    "aplicado": "no",
    "fuentes": [
     "https://www.opencanyon.org/es/canyon/700d4799-5571-40e3-8147-593e427e5e93"
    ],
-   "nota": "Ese parking de entrada (42.3404, -0.002682) es del Balcés SUPERIOR de OpenCanyon, a ~11 km: no es el P↑ del Estrecho."
+   "nota": "No hay punto en carril que valorar: es el parking de entrada del Balcés SUPERIOR de OpenCanyon (42.3404, -0.002682), a ~11 km del Estrecho. Pasa de MALO a DUDOSO.",
+   "veredicto_anterior": "MALO",
+   "nota_anterior": "Ese parking de entrada (42.3404, -0.002682) es del Balcés SUPERIOR de OpenCanyon, a ~11 km: no es el P↑ del Estrecho.",
+   "revision": "revisado con criterio de Rafael 12-12 09:32"
   },
   {
    "grupo": "parkings-aproximados",
@@ -1080,7 +1159,8 @@
    "fuentes": [
     "https://www.google.com/maps/d/viewer?mid=15gJkFKp_kZGlhqmQHQKcGH-cIDk"
    ],
-   "nota": "Comprobado en el KML de la FCME: «Aparcamiento con Combinación de vehículos. Cañón de Poyatos o Arroyo de la Dehesa» (40.43426, -2.034411). OJO al papel: está junto al INICIO (la FCME pone el inicio en 40.4344, -2.0277 y el final en 40.4162, -2.0308), así que es el P↑; el parking que ya tenía la ficha (40.416142, -2.031143) está junto al final y pasa a P↓."
+   "nota": "Comprobado en el KML de la FCME: «Aparcamiento con Combinación de vehículos. Cañón de Poyatos o Arroyo de la Dehesa» (40.43426, -2.034411). OJO al papel: está junto al INICIO (la FCME pone el inicio en 40.4344, -2.0277 y el final en 40.4162, -2.0308), así que es el P↑; el parking que ya tenía la ficha (40.416142, -2.031143) está junto al final y pasa a P↓.",
+   "parking_unico": "U034"
   },
   {
    "grupo": "parkings-aproximados",
@@ -1100,7 +1180,8 @@
    "fuentes": [
     "https://www.google.com/maps/d/viewer?mid=15gJkFKp_kZGlhqmQHQKcGH-cIDk"
    ],
-   "nota": "Comprobado en el KML de la FCME: «Aparcamiento 1 (Chorreones)» (38.292684, -2.424615). NO aplicado: la ficha ya lleva el aparcamiento 2 y el 3 (abajo) y no hay hueco para un tercero."
+   "nota": "Comprobado en el KML de la FCME: «Aparcamiento 1 (Chorreones)» (38.292684, -2.424615). NO aplicado: la ficha ya lleva el aparcamiento 2 y el 3 (abajo) y no hay hueco para un tercero.",
+   "parking_unico": "U035"
   },
   {
    "grupo": "parkings-aproximados",
@@ -1120,7 +1201,8 @@
    "fuentes": [
     "https://www.google.com/maps/d/viewer?mid=15gJkFKp_kZGlhqmQHQKcGH-cIDk"
    ],
-   "nota": "Comprobado en el KML de la FCME: «Aparcamiento 3. Chorreones» (38.2885625, -2.4233868), a ~70 m de la «salida» del barranco que marca la FCME: entra como P↓ (no como superior)."
+   "nota": "Comprobado en el KML de la FCME: «Aparcamiento 3. Chorreones» (38.2885625, -2.4233868), a ~70 m de la «salida» del barranco que marca la FCME: entra como P↓ (no como superior).",
+   "parking_unico": "U036"
   },
   {
    "grupo": "parkings-aproximados",
@@ -1137,7 +1219,8 @@
    "fuentes": [
     "https://www.google.com/maps/d/viewer?mid=15gJkFKp_kZGlhqmQHQKcGH-cIDk"
    ],
-   "nota": "La FCME lo da como «Aparcamiento 2 (Guerreros)», del Salto del Guerrero; a 474 m del Salto del Pájaro. Sin fuente que lo atribuya a este."
+   "nota": "La FCME lo da como «Aparcamiento 2 (Guerreros)», del Salto del Guerrero; a 474 m del Salto del Pájaro. Sin fuente que lo atribuya a este.",
+   "parking_unico": "U037"
   },
   {
    "grupo": "parkings-aproximados",
@@ -1154,7 +1237,8 @@
    "fuentes": [
     "https://www.google.com/maps/d/viewer?mid=15gJkFKp_kZGlhqmQHQKcGH-cIDk"
    ],
-   "nota": "La FCME lo da como «Aparcamiento 1 (Guerreros)»; a 852 m del Salto del Tornajico. Sin fuente que lo atribuya a este."
+   "nota": "La FCME lo da como «Aparcamiento 1 (Guerreros)»; a 852 m del Salto del Tornajico. Sin fuente que lo atribuya a este.",
+   "parking_unico": "U038"
   },
   {
    "grupo": "parkings-aproximados",
@@ -1171,7 +1255,8 @@
    "fuentes": [
     "https://www.google.com/maps/d/viewer?mid=15gJkFKp_kZGlhqmQHQKcGH-cIDk"
    ],
-   "nota": "Es el «Aparcamiento 2. Cuesta Empedrada» de la FCME; Espinea queda a 1,5 km y la FCME no lo nombra."
+   "nota": "Es el «Aparcamiento 2. Cuesta Empedrada» de la FCME; Espinea queda a 1,5 km y la FCME no lo nombra.",
+   "parking_unico": "U039"
   },
   {
    "grupo": "parkings-aproximados",
@@ -1188,7 +1273,8 @@
    "fuentes": [
     "https://www.google.com/maps/d/viewer?mid=15gJkFKp_kZGlhqmQHQKcGH-cIDk"
    ],
-   "nota": "La FCME sí tiene «Aparcamiento Las Majadas» y un «Barranco de las Majadas» (inicio 40.2664, -2.0622), pero el punto de la ficha está a 6,7 km: o la ficha está mal situada o es otro barranco. Revisar primero la posición de la ficha."
+   "nota": "La FCME sí tiene «Aparcamiento Las Majadas» y un «Barranco de las Majadas» (inicio 40.2664, -2.0622), pero el punto de la ficha está a 6,7 km: o la ficha está mal situada o es otro barranco. Revisar primero la posición de la ficha.",
+   "parking_unico": "U040"
   },
   {
    "grupo": "parkings-aproximados",
@@ -1206,7 +1292,8 @@
     "https://www.google.com/maps/d/viewer?mid=15gJkFKp_kZGlhqmQHQKcGH-cIDk",
     "https://www.openstreetmap.org/way/845961493"
    ],
-   "nota": "Es el «Aparcamiento Cañón del Júcar» de la FCME (hay aparcamiento de OSM a 2 m); queda a ~560 m del «Final Arroyo de Santa María» de la FCME, que no lo atribuye a este barranco. Probable, sin confirmar."
+   "nota": "Es el «Aparcamiento Cañón del Júcar» de la FCME (hay aparcamiento de OSM a 2 m); queda a ~560 m del «Final Arroyo de Santa María» de la FCME, que no lo atribuye a este barranco. Probable, sin confirmar.",
+   "parking_unico": "U041"
   },
   {
    "grupo": "parkings-aproximados",
@@ -1223,7 +1310,8 @@
    "fuentes": [
     "https://www.google.com/maps/d/viewer?mid=15gJkFKp_kZGlhqmQHQKcGH-cIDk"
    ],
-   "nota": "Es el aparcamiento de «Nogueras I y II» de la FCME; la FCME tiene Casas del Cerro como barranco aparte (inicio a ~1 km) y sin aparcamiento propio."
+   "nota": "Es el aparcamiento de «Nogueras I y II» de la FCME; la FCME tiene Casas del Cerro como barranco aparte (inicio a ~1 km) y sin aparcamiento propio.",
+   "parking_unico": "U042"
   },
   {
    "grupo": "parkings-aproximados",
@@ -1243,7 +1331,8 @@
    "fuentes": [
     "https://www.google.com/maps/d/viewer?mid=15gJkFKp_kZGlhqmQHQKcGH-cIDk"
    ],
-   "nota": "Comprobado en el KML de la FCME: «Aparcamiento Umbría de Guillomar» (40.385838, -1.963328) está a 115 m del «Final Lagunillos» de la misma FCME. Entra como P↓ (no superior), diciendo que la FCME lo nombra por el barranco vecino."
+   "nota": "Comprobado en el KML de la FCME: «Aparcamiento Umbría de Guillomar» (40.385838, -1.963328) está a 115 m del «Final Lagunillos» de la misma FCME. Entra como P↓ (no superior), diciendo que la FCME lo nombra por el barranco vecino.",
+   "parking_unico": "U043"
   },
   {
    "grupo": "parkings-aproximados",
@@ -1264,7 +1353,8 @@
     "https://www.descente-canyon.com/canyoning/canyon-carte/21648/carte.html",
     "https://www.descente-canyon.com/canyoning/canyon/21648/Vallegon.html"
    ],
-   "nota": "Descente-Canyon «Cañón de Vallegón» (21648): «parking aval» en el punto; el final de su ficha está a 213 m de la nuestra y el tramo inferior acaba en el mismo sitio."
+   "nota": "Descente-Canyon «Cañón de Vallegón» (21648): «parking aval» en el punto; el final de su ficha está a 213 m de la nuestra y el tramo inferior acaba en el mismo sitio.",
+   "parking_unico": "U044"
   },
   {
    "grupo": "parkings-aproximados",
@@ -1281,7 +1371,8 @@
    "fuentes": [
     "https://www.descente-canyon.com/canyoning/canyon/21648/Vallegon.html"
    ],
-   "nota": "Es el «parking amont» del Vallegón ENTERO (a 1,1 km); sin fuente que diga que el tramo inferior se empieza desde ahí."
+   "nota": "Es el «parking amont» del Vallegón ENTERO (a 1,1 km); sin fuente que diga que el tramo inferior se empieza desde ahí.",
+   "parking_unico": "U045"
   },
   {
    "grupo": "parkings-aproximados",
@@ -1302,7 +1393,8 @@
     "https://www.descente-canyon.com/canyoning/canyon-carte/22285/carte.html",
     "https://www.descente-canyon.com/canyoning/canyon/22285/Vica.html"
    ],
-   "nota": "Descente-Canyon «Barranco de la Vica» (22285, Agulo): «parking amont» en el punto. Mismo nombre (Bica/Vica)."
+   "nota": "Descente-Canyon «Barranco de la Vica» (22285, Agulo): «parking amont» en el punto. Mismo nombre (Bica/Vica).",
+   "parking_unico": "U046"
   },
   {
    "grupo": "parkings-aproximados",
@@ -1323,7 +1415,8 @@
     "https://www.descente-canyon.com/canyoning/canyon-carte/22285/carte.html",
     "https://www.descente-canyon.com/canyoning/canyon/22285/Vica.html"
    ],
-   "nota": "Descente-Canyon «Barranco de la Vica» (22285): «parking aval» en el punto."
+   "nota": "Descente-Canyon «Barranco de la Vica» (22285): «parking aval» en el punto.",
+   "parking_unico": "U047"
   },
   {
    "grupo": "parkings-aproximados",
@@ -1345,7 +1438,8 @@
     "https://www.descente-canyon.com/canyoning/canyon/24073/Lomo-Morin.html",
     "https://www.openstreetmap.org/way/455097437"
    ],
-   "nota": "Descente-Canyon titula la ficha 24073 «Barranco de Lomo Morin, Mantuba» (inicio a 275 m del nuestro): es el mismo. «Parking amont» en el punto (aparcamiento de OSM a 8 m)."
+   "nota": "Descente-Canyon titula la ficha 24073 «Barranco de Lomo Morin, Mantuba» (inicio a 275 m del nuestro): es el mismo. «Parking amont» en el punto (aparcamiento de OSM a 8 m).",
+   "parking_unico": "U048"
   },
   {
    "grupo": "parkings-aproximados",
@@ -1367,7 +1461,8 @@
     "https://www.descente-canyon.com/canyoning/canyon/24073/Lomo-Morin.html",
     "https://www.openstreetmap.org/way/401611841"
    ],
-   "nota": "Mismo barranco (Lomo Morin = Mantuba). «Parking aval» de Descente-Canyon con la nota «parking único (o aval si hay combinación)»; aparcamiento de OSM a 4 m."
+   "nota": "Mismo barranco (Lomo Morin = Mantuba). «Parking aval» de Descente-Canyon con la nota «parking único (o aval si hay combinación)»; aparcamiento de OSM a 4 m.",
+   "parking_unico": "U049"
   },
   {
    "grupo": "parkings-aproximados",
@@ -1384,7 +1479,8 @@
    "fuentes": [
     "https://www.descente-canyon.com/canyoning/canyon/24078/Cochinos.html"
    ],
-   "nota": "Descente-Canyon lo da para «Barranco de los Cochinos» (final a 406 m de nuestra ficha); no consta que Cuevas Negras sea el mismo barranco."
+   "nota": "Descente-Canyon lo da para «Barranco de los Cochinos» (final a 406 m de nuestra ficha); no consta que Cuevas Negras sea el mismo barranco.",
+   "parking_unico": "U050"
   },
   {
    "grupo": "parkings-aproximados",
@@ -1402,7 +1498,8 @@
     "https://www.descente-canyon.com/canyoning/canyon/24078/Cochinos.html",
     "https://www.openstreetmap.org/way/401611841"
    ],
-   "nota": "Igual que el anterior (parking aval de «Cochinos»; aparcamiento de OSM a 5 m)."
+   "nota": "Igual que el anterior (parking aval de «Cochinos»; aparcamiento de OSM a 5 m).",
+   "parking_unico": "U049"
   },
   {
    "grupo": "parkings-aproximados",
@@ -1423,7 +1520,8 @@
     "https://www.descente-canyon.com/canyoning/canyon-carte/24080/carte.html",
     "https://www.descente-canyon.com/canyoning/canyon/24080/Castillo.html"
    ],
-   "nota": "Descente-Canyon titula la ficha 24080 «Barranco del Castillo, San Jeronimo» (inicio a 194 m del nuestro): es el mismo. «Parking amont» en el punto."
+   "nota": "Descente-Canyon titula la ficha 24080 «Barranco del Castillo, San Jeronimo» (inicio a 194 m del nuestro): es el mismo. «Parking amont» en el punto.",
+   "parking_unico": "U051"
   },
   {
    "grupo": "parkings-aproximados",
@@ -1445,7 +1543,8 @@
     "https://www.descente-canyon.com/canyoning/canyon/24080/Castillo.html",
     "https://www.openstreetmap.org/way/51016691"
    ],
-   "nota": "Mismo barranco (Castillo = San Jerónimo). «Parking aval» en el punto (aparcamiento de OSM a 4 m)."
+   "nota": "Mismo barranco (Castillo = San Jerónimo). «Parking aval» en el punto (aparcamiento de OSM a 4 m).",
+   "parking_unico": "U052"
   },
   {
    "grupo": "parkings-aproximados",
@@ -1467,7 +1566,8 @@
     "https://www.descente-canyon.com/canyoning/canyon-carte/23409/carte.html",
     "https://www.descente-canyon.com/canyoning/canyon/23424/Lances.html"
    ],
-   "nota": "El Barranco de las Hayas NO es «Lances»: Descente-Canyon titula la ficha 23409 «Barranco de los Garañones [Gomera], Barranco de las Hayas». Su «parking amont» (28.128212, -17.312162) está a 5 m del propuesto: vale, con la fuente corregida."
+   "nota": "El Barranco de las Hayas NO es «Lances»: Descente-Canyon titula la ficha 23409 «Barranco de los Garañones [Gomera], Barranco de las Hayas». Su «parking amont» (28.128212, -17.312162) está a 5 m del propuesto: vale, con la fuente corregida.",
+   "parking_unico": "U053"
   },
   {
    "grupo": "parkings-aproximados",
@@ -1489,7 +1589,8 @@
     "https://www.descente-canyon.com/canyoning/canyon-carte/23409/carte.html",
     "https://www.descente-canyon.com/canyoning/canyon/23424/Lances.html"
    ],
-   "nota": "El punto propuesto era el «parking aval» de Lances (otro barranco). El de la ficha «Garañones, Barranco de las Hayas» (23409) es 28.12077, -17.31242: se corrige a ese (se mueve ~270 m)."
+   "nota": "El punto propuesto era el «parking aval» de Lances (otro barranco). El de la ficha «Garañones, Barranco de las Hayas» (23409) es 28.12077, -17.31242: se corrige a ese (se mueve ~270 m).",
+   "parking_unico": "U054"
   },
   {
    "grupo": "parkings-aproximados",
@@ -1506,7 +1607,8 @@
    "fuentes": [
     "https://www.descente-canyon.com/canyoning/canyon/22239/I-Caleyu-et-La-Hoz-de-Minances.html"
    ],
-   "nota": "Parking de «I Caleyu et La Hoz de Miñances» de Descente-Canyon, a 1,6 km; nombres distintos, sin confirmar."
+   "nota": "Parking de «I Caleyu et La Hoz de Miñances» de Descente-Canyon, a 1,6 km; nombres distintos, sin confirmar.",
+   "parking_unico": "U055"
   },
   {
    "grupo": "parkings-aproximados",
@@ -1523,7 +1625,8 @@
    "fuentes": [
     "https://www.descente-canyon.com/canyoning/canyon/22239/I-Caleyu-et-La-Hoz-de-Minances.html"
    ],
-   "nota": "Parking de «I Caleyu et La Hoz de Miñances», a 1,3 km; no consta que Miñances sea Mildón."
+   "nota": "Parking de «I Caleyu et La Hoz de Miñances», a 1,3 km; no consta que Miñances sea Mildón.",
+   "parking_unico": "U055"
   },
   {
    "grupo": "parkings-aproximados",
@@ -1541,24 +1644,33 @@
     "https://www.descente-canyon.com/canyoning/canyon/2847/Salt-de-Vistamar.html",
     "https://www.openstreetmap.org/way/390972190"
    ],
-   "nota": "Es el «parking amont» del Salt de Vistamar (otro nombre), a 3,3 km; Descente-Canyon avisa además de que es el de un hotel cerrado."
+   "nota": "Es el «parking amont» del Salt de Vistamar (otro nombre), a 3,3 km; Descente-Canyon avisa además de que es el de un hotel cerrado.",
+   "parking_unico": "U056"
   },
   {
    "grupo": "parkings-aproximados",
    "id": "B-IB-0171",
    "nombre": "Barranco de las Tabernillas",
    "parking": "P↑ superior",
-   "veredicto": "MALO",
+   "veredicto": "BUENO",
    "posicion_propuesta": [
     37.838207,
     -2.773327
    ],
-   "posicion_final": null,
-   "aplicado": "no",
+   "posicion_final": [
+    37.838207,
+    -2.773327
+   ],
+   "aplicado": "sí, v3.74 / tabla v169 (P↑ o parking único, marcado «posible parking (deducido)» en naranja)",
    "fuentes": [
+    "https://www.openstreetmap.org/way/1535774901",
     "https://www.opencanyon.org/es/canyon/a79d41b9-077f-4ee2-94ac-d847044cf169"
    ],
-   "nota": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «CARRIL»."
+   "nota": "BUENO con el criterio de Rafael: el punto está en una vía de servicio de OpenStreetMap (a 9 m, https://www.openstreetmap.org/way/1535774901): se aparca en el carril / al inicio de la senda. Etiqueta del punto en OpenCanyon: «CARRIL».",
+   "veredicto_anterior": "MALO",
+   "nota_anterior": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «CARRIL».",
+   "revision": "revisado con criterio de Rafael 12-12 09:32",
+   "parking_unico": "U057"
   },
   {
    "grupo": "parkings-aproximados",
@@ -1579,7 +1691,8 @@
     "https://www.opencanyon.org/es/canyon/6c488a23-7091-4ea2-810c-a78e1e378b9c",
     "https://www.openstreetmap.org/way/598195546"
    ],
-   "nota": "El punto de la ficha de OpenCanyon se llama «Parking» y coincide (0 m) con un aparcamiento de OSM, a 300 m del inicio."
+   "nota": "El punto de la ficha de OpenCanyon se llama «Parking» y coincide (0 m) con un aparcamiento de OSM, a 300 m del inicio.",
+   "parking_unico": "U058"
   },
   {
    "grupo": "parkings-aproximados",
@@ -1597,24 +1710,33 @@
     "https://www.opencanyon.org/es/canyon/badf0384-8fcf-423d-af5a-da1fc050c817",
     "https://www.openstreetmap.org/way/368466342"
    ],
-   "nota": "El punto de OpenCanyon se llama «Seceda» (la aldea) y cae a 1 m de un aparcamiento de OSM, a ~700 m del barranco. Probable (se sale de Seceda), pero la fuente no dice «parking»."
+   "nota": "El punto de OpenCanyon se llama «Seceda» (la aldea) y cae a 1 m de un aparcamiento de OSM, a ~700 m del barranco. Probable (se sale de Seceda), pero la fuente no dice «parking».",
+   "parking_unico": "U059"
   },
   {
    "grupo": "parkings-aproximados",
    "id": "B-IB-0488",
    "nombre": "Forcas do Fial",
    "parking": "P↑ superior",
-   "veredicto": "MALO",
+   "veredicto": "BUENO",
    "posicion_propuesta": [
     42.625115,
     -7.223804
    ],
-   "posicion_final": null,
-   "aplicado": "no",
+   "posicion_final": [
+    42.625115,
+    -7.223804
+   ],
+   "aplicado": "sí, v3.74 / tabla v169 (P↑ o parking único, marcado «posible parking (deducido)» en naranja)",
    "fuentes": [
+    "https://www.openstreetmap.org/way/216602682",
     "https://www.opencanyon.org/es/canyon/badf0384-8fcf-423d-af5a-da1fc050c817"
    ],
-   "nota": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «PR-G 220». (es el sendero)."
+   "nota": "BUENO con el criterio de Rafael: el punto está en una pista/carril de OpenStreetMap (a 5 m, https://www.openstreetmap.org/way/216602682): se aparca en el carril / al inicio de la senda. Etiqueta del punto en OpenCanyon: «PR-G 220».",
+   "veredicto_anterior": "MALO",
+   "nota_anterior": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «PR-G 220». (es el sendero).",
+   "revision": "revisado con criterio de Rafael 12-12 09:32",
+   "parking_unico": "U060"
   },
   {
    "grupo": "parkings-aproximados",
@@ -1631,7 +1753,8 @@
    "fuentes": [
     "https://www.opencanyon.org/es/canyon/17560a5b-39a2-4a3b-a378-3c5e2ad1dcd3"
    ],
-   "nota": "El punto de OpenCanyon se llama «Pobo de Féais» (la aldea); no dice parking y OSM no tiene aparcamiento."
+   "nota": "El punto de OpenCanyon se llama «Pobo de Féais» (la aldea); no dice parking y OSM no tiene aparcamiento.",
+   "parking_unico": "U061"
   },
   {
    "grupo": "parkings-aproximados",
@@ -1648,41 +1771,58 @@
    "fuentes": [
     "https://www.opencanyon.org/es/canyon/c8d4d708-1b59-45c7-8c6b-f7bbb36cbe54"
    ],
-   "nota": "El punto de OpenCanyon se llama «Pista/panel informativo»: puede ser donde se deja el coche, pero no lo dice."
+   "nota": "El punto de OpenCanyon se llama «Pista/panel informativo»: puede ser donde se deja el coche, pero no lo dice.",
+   "parking_unico": "U062"
   },
   {
    "grupo": "parkings-aproximados",
    "id": "B-IB-1067",
    "nombre": "Barranco de Sierra Cortina",
    "parking": "P↑ superior",
-   "veredicto": "MALO",
+   "veredicto": "BUENO",
    "posicion_propuesta": [
     38.55188,
     -0.186324
    ],
-   "posicion_final": null,
-   "aplicado": "no",
+   "posicion_final": [
+    38.55188,
+    -0.186324
+   ],
+   "aplicado": "sí, v3.74 / tabla v169 (P↑ o parking único, marcado «posible parking (deducido)» en naranja)",
    "fuentes": [
+    "https://www.openstreetmap.org/way/114584159",
     "https://www.opencanyon.org/es/canyon/48b71064-2fe2-482e-88dc-a33c6e204409"
    ],
-   "nota": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «Derecha e izquierda!». (un cruce de la aproximación)."
+   "nota": "BUENO con el criterio de Rafael: el punto está en una calle «Carrer Illa Gran Canària» de OpenStreetMap (a 7 m, https://www.openstreetmap.org/way/114584159): se aparca en el carril / al inicio de la senda. Etiqueta del punto en OpenCanyon: «Derecha e izquierda!».",
+   "veredicto_anterior": "MALO",
+   "nota_anterior": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «Derecha e izquierda!». (un cruce de la aproximación).",
+   "revision": "revisado con criterio de Rafael 12-12 09:32",
+   "parking_unico": "U063"
   },
   {
    "grupo": "parkings-aproximados",
    "id": "B-IB-1086",
    "nombre": "Barranco de les Revoltes",
    "parking": "P↓ inferior",
-   "veredicto": "MALO",
+   "veredicto": "BUENO",
    "posicion_propuesta": [
     38.645213,
     -0.049127
    ],
-   "posicion_final": null,
-   "aplicado": "no",
+   "posicion_final": [
+    38.645213,
+    -0.049127
+   ],
+   "aplicado": "sí, v3.74 / tabla v169 (P↓, marcado «posible parking (deducido)» en naranja)",
    "fuentes": [
+    "https://www.openstreetmap.org/way/354342661",
     "https://www.opencanyon.org/es/canyon/bf7a457c-d0e7-4d85-9bed-d53a7df4cbc3"
    ],
-   "nota": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «Derecha por PR»."
+   "nota": "BUENO con el criterio de Rafael: el punto está en una vía de servicio de OpenStreetMap (a 4 m, https://www.openstreetmap.org/way/354342661): se aparca en el carril / al inicio de la senda. Etiqueta del punto en OpenCanyon: «Derecha por PR».",
+   "veredicto_anterior": "MALO",
+   "nota_anterior": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «Derecha por PR».",
+   "revision": "revisado con criterio de Rafael 12-12 09:32",
+   "parking_unico": "U064"
   },
   {
    "grupo": "parkings-aproximados",
@@ -1699,41 +1839,58 @@
    "fuentes": [
     "https://www.opencanyon.org/es/canyon/08d6d685-e44e-4db5-9479-3eebe5c867c8"
    ],
-   "nota": "El punto de OpenCanyon se llama como el barranco («Barranco de Robles») y cae en una pista a 220 m: no dice parking."
+   "nota": "El punto de OpenCanyon se llama como el barranco («Barranco de Robles») y cae en una pista a 220 m: no dice parking.",
+   "parking_unico": "U065"
   },
   {
    "grupo": "parkings-aproximados",
    "id": "B-IB-1259",
    "nombre": "Barranco del Tesoro",
    "parking": "P↑ superior",
-   "veredicto": "MALO",
+   "veredicto": "BUENO",
    "posicion_propuesta": [
     39.652623,
     -0.893193
    ],
-   "posicion_final": null,
-   "aplicado": "no",
+   "posicion_final": [
+    39.652623,
+    -0.893193
+   ],
+   "aplicado": "sí, v3.74 / tabla v169 (P↑ o parking único, marcado «posible parking (deducido)» en naranja)",
    "fuentes": [
+    "https://www.openstreetmap.org/way/222474424",
     "https://www.opencanyon.org/es/canyon/86bba139-36c2-4a62-bf83-a7ac4ee43f73"
    ],
-   "nota": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «Derecha por senda»."
+   "nota": "BUENO con el criterio de Rafael: el punto está en una pista/carril «PR-CV 77 Chulilla-Sot de Chera» de OpenStreetMap (a 3 m, https://www.openstreetmap.org/way/222474424): se aparca en el carril / al inicio de la senda. Etiqueta del punto en OpenCanyon: «Derecha por senda».",
+   "veredicto_anterior": "MALO",
+   "nota_anterior": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «Derecha por senda».",
+   "revision": "revisado con criterio de Rafael 12-12 09:32",
+   "parking_unico": "U066"
   },
   {
    "grupo": "parkings-aproximados",
    "id": "B-IB-1426",
    "nombre": "Barranco de Setal Inferior",
    "parking": "P↓ inferior",
-   "veredicto": "MALO",
+   "veredicto": "BUENO",
    "posicion_propuesta": [
     43.167721,
     -3.51556
    ],
-   "posicion_final": null,
-   "aplicado": "no",
+   "posicion_final": [
+    43.167721,
+    -3.51556
+   ],
+   "aplicado": "sí, v3.74 / tabla v169 (P↓, marcado «posible parking (deducido)» en naranja)",
    "fuentes": [
+    "https://www.openstreetmap.org/way/1327075468",
     "https://www.opencanyon.org/es/canyon/3e6a24d6-da09-402f-9856-460876f3dd19"
    ],
-   "nota": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «Izquierda»."
+   "nota": "BUENO con el criterio de Rafael: el punto está en una pista/carril de OpenStreetMap (a 5 m, https://www.openstreetmap.org/way/1327075468): se aparca en el carril / al inicio de la senda. Etiqueta del punto en OpenCanyon: «Izquierda».",
+   "veredicto_anterior": "MALO",
+   "nota_anterior": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «Izquierda».",
+   "revision": "revisado con criterio de Rafael 12-12 09:32",
+   "parking_unico": "U067"
   },
   {
    "grupo": "parkings-aproximados",
@@ -1753,7 +1910,8 @@
    "fuentes": [
     "https://www.opencanyon.org/es/canyon/6fb7c4b0-690a-455b-9867-a16d2b87ae7d"
    ],
-   "nota": "El punto de la ficha de OpenCanyon se llama «pk SUP baulalastras inf» (parking superior del Baulalastras inferior), sobre una pista."
+   "nota": "El punto de la ficha de OpenCanyon se llama «pk SUP baulalastras inf» (parking superior del Baulalastras inferior), sobre una pista.",
+   "parking_unico": "U068"
   },
   {
    "grupo": "parkings-aproximados",
@@ -1773,7 +1931,8 @@
    "fuentes": [
     "https://www.opencanyon.org/es/canyon/6fb7c4b0-690a-455b-9867-a16d2b87ae7d"
    ],
-   "nota": "El punto de la ficha de OpenCanyon se llama «pk baulalastras inf 2» (segundo parking del Baulalastras inferior). Entra como P↓ diciendo que la fuente no precisa si es el de salida."
+   "nota": "El punto de la ficha de OpenCanyon se llama «pk baulalastras inf 2» (segundo parking del Baulalastras inferior). Entra como P↓ diciendo que la fuente no precisa si es el de salida.",
+   "parking_unico": "U069"
   },
   {
    "grupo": "parkings-aproximados",
@@ -1793,24 +1952,33 @@
    "fuentes": [
     "https://www.opencanyon.org/es/canyon/5285868f-76a7-4c85-bc1a-c814cc0d7018"
    ],
-   "nota": "El punto de la ficha de OpenCanyon se llama «pk baulalastras SUP» (parking del Baulalastras superior), sobre una pista."
+   "nota": "El punto de la ficha de OpenCanyon se llama «pk baulalastras SUP» (parking del Baulalastras superior), sobre una pista.",
+   "parking_unico": "U070"
   },
   {
    "grupo": "parkings-aproximados",
    "id": "B-IB-1429",
    "nombre": "Barranco del Baulalastras Superior",
    "parking": "P↓ inferior",
-   "veredicto": "MALO",
+   "veredicto": "BUENO",
    "posicion_propuesta": [
     43.15001,
     -3.50637
    ],
-   "posicion_final": null,
-   "aplicado": "no",
+   "posicion_final": [
+    43.15001,
+    -3.50637
+   ],
+   "aplicado": "sí, v3.74 / tabla v169 (P↓, marcado «posible parking (deducido)» en naranja)",
    "fuentes": [
+    "https://www.openstreetmap.org/way/1444973919",
     "https://www.opencanyon.org/es/canyon/5285868f-76a7-4c85-bc1a-c814cc0d7018"
    ],
-   "nota": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «baulalastras SUP camino». (el camino, no el parking)."
+   "nota": "BUENO con el criterio de Rafael: el punto está en una pista/carril de OpenStreetMap (a 12 m, https://www.openstreetmap.org/way/1444973919): se aparca en el carril / al inicio de la senda. Etiqueta del punto en OpenCanyon: «baulalastras SUP camino».",
+   "veredicto_anterior": "MALO",
+   "nota_anterior": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «baulalastras SUP camino». (el camino, no el parking).",
+   "revision": "revisado con criterio de Rafael 12-12 09:32",
+   "parking_unico": "U071"
   },
   {
    "grupo": "parkings-aproximados",
@@ -1830,7 +1998,8 @@
    "fuentes": [
     "https://www.opencanyon.org/es/canyon/4c857287-2b18-4cdc-99fd-423deb30617b"
    ],
-   "nota": "El punto de la ficha de OpenCanyon se llama «pk los tojos» (parking de Los Tojos), en una calle del pueblo a 240 m del inicio."
+   "nota": "El punto de la ficha de OpenCanyon se llama «pk los tojos» (parking de Los Tojos), en una calle del pueblo a 240 m del inicio.",
+   "parking_unico": "U072"
   },
   {
    "grupo": "parkings-aproximados",
@@ -1850,7 +2019,8 @@
    "fuentes": [
     "https://www.opencanyon.org/es/canyon/8179aef4-ba7e-4754-9534-82508af405d6"
    ],
-   "nota": "El punto de la ficha de OpenCanyon se llama «pk rovente y provedo libro» (parking de Rovente y Provedo según el libro), en la carretera."
+   "nota": "El punto de la ficha de OpenCanyon se llama «pk rovente y provedo libro» (parking de Rovente y Provedo según el libro), en la carretera.",
+   "parking_unico": "U073"
   },
   {
    "grupo": "parkings-aproximados",
@@ -1871,7 +2041,8 @@
    "fuentes": [
     "https://www.opencanyon.org/es/canyon/a030e555-90e8-41bf-a8a0-b6958b798d43"
    ],
-   "nota": "El punto propuesto («subestacion electrica») no es un parking, pero la ficha de OpenCanyon de Rovente trae el suyo: «pk rovente y provedo libro» (43.161652, -3.463543). Se corrige a ese (se mueve ~1,1 km)."
+   "nota": "El punto propuesto («subestacion electrica») no es un parking, pero la ficha de OpenCanyon de Rovente trae el suyo: «pk rovente y provedo libro» (43.161652, -3.463543). Se corrige a ese (se mueve ~1,1 km).",
+   "parking_unico": "U074"
   },
   {
    "grupo": "parkings-aproximados",
@@ -1892,7 +2063,8 @@
    "fuentes": [
     "https://www.opencanyon.org/es/canyon/a030e555-90e8-41bf-a8a0-b6958b798d43"
    ],
-   "nota": "El punto propuesto («pista salida») no es un parking, pero la ficha de OpenCanyon trae el de abajo: «Casa Del Brillante pk rovente integral» (43.169374, -3.483891), a ~130 m del final. Se corrige a ese (se mueve ~580 m)."
+   "nota": "El punto propuesto («pista salida») no es un parking, pero la ficha de OpenCanyon trae el de abajo: «Casa Del Brillante pk rovente integral» (43.169374, -3.483891), a ~130 m del final. Se corrige a ese (se mueve ~580 m).",
+   "parking_unico": "U075"
   },
   {
    "grupo": "parkings-aproximados",
@@ -1912,126 +2084,183 @@
    "fuentes": [
     "https://www.opencanyon.org/es/canyon/cf0b0420-c22e-4cdb-a8b1-054f6fe6d5f1"
    ],
-   "nota": "El punto de la ficha de OpenCanyon se llama «Coche2» (donde se deja el segundo coche), en una carretera a 119 m de la ficha. Entra como parking sin precisar si es entrada o salida."
+   "nota": "El punto de la ficha de OpenCanyon se llama «Coche2» (donde se deja el segundo coche), en una carretera a 119 m de la ficha. Entra como parking sin precisar si es entrada o salida.",
+   "parking_unico": "U076"
   },
   {
    "grupo": "parkings-aproximados",
    "id": "B-IB-1616",
    "nombre": "Cañón de Santa María",
    "parking": "P↑ superior",
-   "veredicto": "MALO",
+   "veredicto": "BUENO",
    "posicion_propuesta": [
     40.224667,
     -2.05892
    ],
-   "posicion_final": null,
+   "posicion_final": [
+    40.224667,
+    -2.05892
+   ],
    "aplicado": "no",
    "fuentes": [
+    "https://www.openstreetmap.org/way/569644989",
     "https://www.opencanyon.org/es/canyon/656775bf-01e0-4561-8a8c-8eeb321a089d"
    ],
-   "nota": "No es un parking: el punto de OpenCanyon se llama «Barranco Santa María» y está a 10 m de la propia ficha (es el barranco)."
+   "nota": "BUENO con el criterio de Rafael: el punto está en una pista/carril de OpenStreetMap (a 10 m, https://www.openstreetmap.org/way/569644989): se aparca en el carril / al inicio de la senda. Etiqueta del punto en OpenCanyon: «Barranco Santa María». OJO: es el punto que OpenCanyon rotula con el nombre del barranco, pegado a la ficha. NO aplicado: para este barranco hay dos puntos válidos para el mismo hueco y se ha puesto el otro (el del arranque de la senda); este queda anotado.",
+   "veredicto_anterior": "MALO",
+   "nota_anterior": "No es un parking: el punto de OpenCanyon se llama «Barranco Santa María» y está a 10 m de la propia ficha (es el barranco).",
+   "revision": "revisado con criterio de Rafael 12-12 09:32",
+   "parking_unico": "U077"
   },
   {
    "grupo": "parkings-aproximados",
    "id": "B-IB-1616",
    "nombre": "Cañón de Santa María",
    "parking": "P↑ superior",
-   "veredicto": "MALO",
+   "veredicto": "BUENO",
    "posicion_propuesta": [
     40.223443,
     -2.060373
    ],
-   "posicion_final": null,
-   "aplicado": "no",
+   "posicion_final": [
+    40.223443,
+    -2.060373
+   ],
+   "aplicado": "sí, v3.74 / tabla v169 (P↑ o parking único, marcado «posible parking (deducido)» en naranja)",
    "fuentes": [
+    "https://www.openstreetmap.org/way/1392143468",
     "https://www.opencanyon.org/es/canyon/656775bf-01e0-4561-8a8c-8eeb321a089d"
    ],
-   "nota": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «Izquierda a barranco»."
+   "nota": "BUENO con el criterio de Rafael: el punto está en una pista/carril de OpenStreetMap (a 5 m, https://www.openstreetmap.org/way/1392143468): se aparca en el carril / al inicio de la senda. Etiqueta del punto en OpenCanyon: «Izquierda a barranco».",
+   "veredicto_anterior": "MALO",
+   "nota_anterior": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «Izquierda a barranco».",
+   "revision": "revisado con criterio de Rafael 12-12 09:32",
+   "parking_unico": "U078"
   },
   {
    "grupo": "parkings-aproximados",
    "id": "B-IB-1620",
    "nombre": "Barranco de la Era",
    "parking": "P↑ superior",
-   "veredicto": "MALO",
+   "veredicto": "BUENO",
    "posicion_propuesta": [
     36.798762,
     -3.186872
    ],
-   "posicion_final": null,
+   "posicion_final": [
+    36.798762,
+    -3.186872
+   ],
    "aplicado": "no",
    "fuentes": [
+    "https://www.openstreetmap.org/way/1345098801",
     "https://www.opencanyon.org/es/canyon/36c23021-72bd-417b-b1a7-9fe77f2e6322"
    ],
-   "nota": "No es un parking: el punto de OpenCanyon se llama «Barranco de la era» y está a 29 m de la propia ficha."
+   "nota": "BUENO con el criterio de Rafael: el punto está en una pista/carril de OpenStreetMap (a 4 m, https://www.openstreetmap.org/way/1345098801): se aparca en el carril / al inicio de la senda. Etiqueta del punto en OpenCanyon: «Barranco de la era». OJO: es el punto que OpenCanyon rotula con el nombre del barranco, pegado a la ficha. NO aplicado: para este barranco hay dos puntos válidos para el mismo hueco y se ha puesto el otro (el del arranque de la senda); este queda anotado.",
+   "veredicto_anterior": "MALO",
+   "nota_anterior": "No es un parking: el punto de OpenCanyon se llama «Barranco de la era» y está a 29 m de la propia ficha.",
+   "revision": "revisado con criterio de Rafael 12-12 09:32",
+   "parking_unico": "U079"
   },
   {
    "grupo": "parkings-aproximados",
    "id": "B-IB-1620",
    "nombre": "Barranco de la Era",
    "parking": "P↑ superior",
-   "veredicto": "MALO",
+   "veredicto": "BUENO",
    "posicion_propuesta": [
     36.801767,
     -3.182578
    ],
-   "posicion_final": null,
-   "aplicado": "no",
+   "posicion_final": [
+    36.801767,
+    -3.182578
+   ],
+   "aplicado": "sí, v3.74 / tabla v169 (P↑ o parking único, marcado «posible parking (deducido)» en naranja)",
    "fuentes": [
+    "https://www.openstreetmap.org/way/1345098801",
     "https://www.opencanyon.org/es/canyon/36c23021-72bd-417b-b1a7-9fe77f2e6322"
    ],
-   "nota": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «Izquierda a barranco»."
+   "nota": "BUENO con el criterio de Rafael: el punto está en una pista/carril de OpenStreetMap (a 4 m, https://www.openstreetmap.org/way/1345098801): se aparca en el carril / al inicio de la senda. Etiqueta del punto en OpenCanyon: «Izquierda a barranco».",
+   "veredicto_anterior": "MALO",
+   "nota_anterior": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «Izquierda a barranco».",
+   "revision": "revisado con criterio de Rafael 12-12 09:32",
+   "parking_unico": "U080"
   },
   {
    "grupo": "parkings-aproximados",
    "id": "B-IB-1659",
    "nombre": "Barranco del Arroyo de la Miel",
    "parking": "P↑ superior",
-   "veredicto": "MALO",
+   "veredicto": "BUENO",
    "posicion_propuesta": [
     36.448097,
     -5.194038
    ],
-   "posicion_final": null,
-   "aplicado": "no",
+   "posicion_final": [
+    36.448097,
+    -5.194038
+   ],
+   "aplicado": "sí, v3.74 / tabla v169 (P↑ o parking único, marcado «posible parking (deducido)» en naranja)",
    "fuentes": [
+    "https://www.openstreetmap.org/way/81370656",
     "https://www.opencanyon.org/es/canyon/2402ff37-4b30-4ffe-a5d4-a2bccc46d807"
    ],
-   "nota": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «Giro a la derecha»."
+   "nota": "BUENO con el criterio de Rafael: el punto está en una carretera local de OpenStreetMap (a 3 m, https://www.openstreetmap.org/way/81370656): se aparca en el carril / al inicio de la senda. Etiqueta del punto en OpenCanyon: «Giro a la derecha».",
+   "veredicto_anterior": "MALO",
+   "nota_anterior": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «Giro a la derecha».",
+   "revision": "revisado con criterio de Rafael 12-12 09:32",
+   "parking_unico": "U081"
   },
   {
    "grupo": "parkings-aproximados",
    "id": "B-IB-1660",
    "nombre": "Barranco del Arroyo de los Chivos",
    "parking": "P↑ superior",
-   "veredicto": "MALO",
+   "veredicto": "BUENO",
    "posicion_propuesta": [
     36.448195,
     -5.19046
    ],
-   "posicion_final": null,
+   "posicion_final": [
+    36.448195,
+    -5.19046
+   ],
    "aplicado": "no",
    "fuentes": [
+    "https://www.openstreetmap.org/way/81370656",
     "https://www.opencanyon.org/es/canyon/d6cbd351-a207-4cf5-a086-d7c31d9aff6c"
    ],
-   "nota": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «Giro a la derecha»."
+   "nota": "BUENO con el criterio de Rafael: el punto está en una carretera local de OpenStreetMap (a 3 m, https://www.openstreetmap.org/way/81370656): se aparca en el carril / al inicio de la senda. Etiqueta del punto en OpenCanyon: «Giro a la derecha». NO aplicado: para este barranco hay dos puntos válidos para el mismo hueco y se ha puesto el otro (el del arranque de la senda); este queda anotado.",
+   "veredicto_anterior": "MALO",
+   "nota_anterior": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «Giro a la derecha».",
+   "revision": "revisado con criterio de Rafael 12-12 09:32",
+   "parking_unico": "U082"
   },
   {
    "grupo": "parkings-aproximados",
    "id": "B-IB-1660",
    "nombre": "Barranco del Arroyo de los Chivos",
    "parking": "P↑ superior",
-   "veredicto": "MALO",
+   "veredicto": "BUENO",
    "posicion_propuesta": [
     36.457328,
     -5.191636
    ],
-   "posicion_final": null,
-   "aplicado": "no",
+   "posicion_final": [
+    36.457328,
+    -5.191636
+   ],
+   "aplicado": "sí, v3.74 / tabla v169 (P↑ o parking único, marcado «posible parking (deducido)» en naranja)",
    "fuentes": [
+    "https://www.openstreetmap.org/way/652769370",
     "https://www.opencanyon.org/es/canyon/d6cbd351-a207-4cf5-a086-d7c31d9aff6c"
    ],
-   "nota": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «Torre electricidad»."
+   "nota": "BUENO con el criterio de Rafael: el punto está en una pista/carril de OpenStreetMap (a 7 m, https://www.openstreetmap.org/way/652769370): se aparca en el carril / al inicio de la senda. Etiqueta del punto en OpenCanyon: «Torre electricidad».",
+   "veredicto_anterior": "MALO",
+   "nota_anterior": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «Torre electricidad».",
+   "revision": "revisado con criterio de Rafael 12-12 09:32",
+   "parking_unico": "U083"
   },
   {
    "grupo": "parkings-aproximados",
@@ -2048,24 +2277,33 @@
    "fuentes": [
     "https://www.opencanyon.org/es/canyon/cad1e472-2833-49e5-8d61-1c92180f1a4b"
    ],
-   "nota": "Waypoint sin nombre de OpenCanyon sobre una pista a 110 m del inicio: no se sabe qué marca."
+   "nota": "Waypoint sin nombre de OpenCanyon sobre una pista a 110 m del inicio: no se sabe qué marca.",
+   "parking_unico": "U084"
   },
   {
    "grupo": "parkings-aproximados",
    "id": "B-IB-1670",
    "nombre": "Barranco de Dílar",
    "parking": "P↑ superior",
-   "veredicto": "MALO",
+   "veredicto": "BUENO",
    "posicion_propuesta": [
     37.067154,
     -3.549072
    ],
-   "posicion_final": null,
-   "aplicado": "no",
+   "posicion_final": [
+    37.067154,
+    -3.549072
+   ],
+   "aplicado": "sí, v3.74 / tabla v169 (P↑ o parking único, marcado «posible parking (deducido)» en naranja)",
    "fuentes": [
+    "https://www.openstreetmap.org/way/229674431",
     "https://www.opencanyon.org/es/canyon/8d68915b-3a07-4720-93ae-30fa3ca467fd"
    ],
-   "nota": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «cruce boca pesca»."
+   "nota": "BUENO con el criterio de Rafael: el punto está en una pista/carril «Camino de La Fábrica» de OpenStreetMap (a 16 m, https://www.openstreetmap.org/way/229674431): se aparca en el carril / al inicio de la senda. Etiqueta del punto en OpenCanyon: «cruce boca pesca».",
+   "veredicto_anterior": "MALO",
+   "nota_anterior": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «cruce boca pesca».",
+   "revision": "revisado con criterio de Rafael 12-12 09:32",
+   "parking_unico": "U085"
   },
   {
    "grupo": "parkings-aproximados",
@@ -2082,7 +2320,8 @@
    "fuentes": [
     "https://www.opencanyon.org/es/canyon/05c29710-a9c0-4ef9-a7ad-cd1fec7628dd"
    ],
-   "nota": "Punto «Waypoint no: 2» de OpenCanyon en una calle: no se sabe qué marca."
+   "nota": "Punto «Waypoint no: 2» de OpenCanyon en una calle: no se sabe qué marca.",
+   "parking_unico": "U086"
   },
   {
    "grupo": "parkings-aproximados",
@@ -2099,194 +2338,283 @@
    "fuentes": [
     "https://www.opencanyon.org/es/canyon/e6cdf534-1c9d-423f-b916-52ecfce89819"
    ],
-   "nota": "El punto de OpenCanyon se llama «Lavadero» (en el pueblo, a 2,2 km de la ficha): no dice parking."
+   "nota": "El punto de OpenCanyon se llama «Lavadero» (en el pueblo, a 2,2 km de la ficha): no dice parking.",
+   "parking_unico": "U087"
   },
   {
    "grupo": "parkings-aproximados",
    "id": "B-IB-1691",
    "nombre": "Garganta Perdida",
    "parking": "P↓ inferior",
-   "veredicto": "MALO",
+   "veredicto": "BUENO",
    "posicion_propuesta": [
     40.171016,
     -6.000325
    ],
-   "posicion_final": null,
-   "aplicado": "no",
+   "posicion_final": [
+    40.171016,
+    -6.000325
+   ],
+   "aplicado": "sí, v3.74 / tabla v169 (P↓, marcado «posible parking (deducido)» en naranja)",
    "fuentes": [
+    "https://www.openstreetmap.org/way/444554910",
     "https://www.opencanyon.org/es/canyon/e6cdf534-1c9d-423f-b916-52ecfce89819"
    ],
-   "nota": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «Intersección»."
+   "nota": "BUENO con el criterio de Rafael: el punto está en una calle de OpenStreetMap (a 5 m, https://www.openstreetmap.org/way/444554910): se aparca en el carril / al inicio de la senda. Etiqueta del punto en OpenCanyon: «Intersección».",
+   "veredicto_anterior": "MALO",
+   "nota_anterior": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «Intersección».",
+   "revision": "revisado con criterio de Rafael 12-12 09:32",
+   "parking_unico": "U088"
   },
   {
    "grupo": "parkings-aproximados",
    "id": "B-IB-1714",
    "nombre": "Barranco de los Pisaderos",
    "parking": "P↓ inferior",
-   "veredicto": "MALO",
+   "veredicto": "BUENO",
    "posicion_propuesta": [
     40.074575,
     -0.421665
    ],
-   "posicion_final": null,
-   "aplicado": "no",
+   "posicion_final": [
+    40.074575,
+    -0.421665
+   ],
+   "aplicado": "sí, v3.74 / tabla v169 (P↓, marcado «posible parking (deducido)» en naranja)",
    "fuentes": [
+    "https://www.openstreetmap.org/way/1017440043",
     "https://www.opencanyon.org/es/canyon/9959c28c-d40d-403a-8b86-872e102590a7"
    ],
-   "nota": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «Pista/remontar»."
+   "nota": "BUENO con el criterio de Rafael: el punto está en una pista/carril de OpenStreetMap (a 4 m, https://www.openstreetmap.org/way/1017440043): se aparca en el carril / al inicio de la senda. Etiqueta del punto en OpenCanyon: «Pista/remontar».",
+   "veredicto_anterior": "MALO",
+   "nota_anterior": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «Pista/remontar».",
+   "revision": "revisado con criterio de Rafael 12-12 09:32",
+   "parking_unico": "U089"
   },
   {
    "grupo": "parkings-aproximados",
    "id": "B-IB-1741",
    "nombre": "Gargantilla del Topo",
    "parking": "P↓ inferior",
-   "veredicto": "MALO",
+   "veredicto": "BUENO",
    "posicion_propuesta": [
     40.310312,
     -4.855283
    ],
-   "posicion_final": null,
-   "aplicado": "no",
+   "posicion_final": [
+    40.310312,
+    -4.855283
+   ],
+   "aplicado": "sí, v3.74 / tabla v169 (P↓, marcado «posible parking (deducido)» en naranja)",
    "fuentes": [
+    "https://www.openstreetmap.org/way/370149348",
     "https://www.opencanyon.org/es/canyon/4dcfa668-b8a3-422a-80eb-9cec71899a43"
    ],
-   "nota": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «Entrada camino, encima piedra número 15»."
+   "nota": "BUENO con el criterio de Rafael: el punto está en una pista/carril de OpenStreetMap (a 26 m, https://www.openstreetmap.org/way/370149348): se aparca en el carril / al inicio de la senda. Etiqueta del punto en OpenCanyon: «Entrada camino, encima piedra número 15».",
+   "veredicto_anterior": "MALO",
+   "nota_anterior": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «Entrada camino, encima piedra número 15».",
+   "revision": "revisado con criterio de Rafael 12-12 09:32",
+   "parking_unico": "U090"
   },
   {
    "grupo": "parkings-aproximados",
    "id": "B-IB-1775",
    "nombre": "Barranco de las Ánimas",
    "parking": "P↑ superior",
-   "veredicto": "MALO",
+   "veredicto": "BUENO",
    "posicion_propuesta": [
     38.51789,
     -2.286107
    ],
-   "posicion_final": null,
-   "aplicado": "no",
+   "posicion_final": [
+    38.51789,
+    -2.286107
+   ],
+   "aplicado": "sí, v3.74 / tabla v169 (P↑ o parking único, marcado «posible parking (deducido)» en naranja)",
    "fuentes": [
+    "https://www.openstreetmap.org/way/1554753002",
     "https://www.opencanyon.org/es/canyon/070b2d6b-5bdf-4cfa-beab-3d07afa3fe69"
    ],
-   "nota": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «Derecha»."
+   "nota": "BUENO con el criterio de Rafael: el punto está en una pista/carril de OpenStreetMap (a 11 m, https://www.openstreetmap.org/way/1554753002): se aparca en el carril / al inicio de la senda. Etiqueta del punto en OpenCanyon: «Derecha».",
+   "veredicto_anterior": "MALO",
+   "nota_anterior": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «Derecha».",
+   "revision": "revisado con criterio de Rafael 12-12 09:32",
+   "parking_unico": "U091"
   },
   {
    "grupo": "parkings-aproximados",
    "id": "B-IB-1775",
    "nombre": "Barranco de las Ánimas",
    "parking": "P↑ superior",
-   "veredicto": "MALO",
+   "veredicto": "BUENO",
    "posicion_propuesta": [
     38.515164,
     -2.291741
    ],
-   "posicion_final": null,
+   "posicion_final": [
+    38.515164,
+    -2.291741
+   ],
    "aplicado": "no",
    "fuentes": [
+    "https://www.openstreetmap.org/way/1554752998",
     "https://www.opencanyon.org/es/canyon/070b2d6b-5bdf-4cfa-beab-3d07afa3fe69"
    ],
-   "nota": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «Izquierda»."
+   "nota": "BUENO con el criterio de Rafael: el punto está en una pista/carril de OpenStreetMap (a 15 m, https://www.openstreetmap.org/way/1554752998): se aparca en el carril / al inicio de la senda. Etiqueta del punto en OpenCanyon: «Izquierda». NO aplicado: para este barranco hay dos puntos válidos para el mismo hueco y se ha puesto el otro (el del arranque de la senda); este queda anotado.",
+   "veredicto_anterior": "MALO",
+   "nota_anterior": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «Izquierda».",
+   "revision": "revisado con criterio de Rafael 12-12 09:32",
+   "parking_unico": "U092"
   },
   {
    "grupo": "parkings-aproximados",
    "id": "B-IB-1794",
    "nombre": "Barranco de los Toneleros",
    "parking": "P↑ superior",
-   "veredicto": "MALO",
+   "veredicto": "BUENO",
    "posicion_propuesta": [
     28.539615,
     -16.266432
    ],
-   "posicion_final": null,
-   "aplicado": "no",
+   "posicion_final": [
+    28.539615,
+    -16.266432
+   ],
+   "aplicado": "sí, v3.74 / tabla v169 (P↑ o parking único, marcado «posible parking (deducido)» en naranja)",
    "fuentes": [
+    "https://www.openstreetmap.org/way/121102257",
     "https://www.opencanyon.org/es/canyon/5092cdfe-a023-4418-88e1-9b5cac8ad85a"
    ],
-   "nota": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «Vista a la derecha del camino.»."
+   "nota": "BUENO con el criterio de Rafael: el punto está en una pista/carril de OpenStreetMap (a 11 m, https://www.openstreetmap.org/way/121102257): se aparca en el carril / al inicio de la senda. Etiqueta del punto en OpenCanyon: «Vista a la derecha del camino.».",
+   "veredicto_anterior": "MALO",
+   "nota_anterior": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «Vista a la derecha del camino.».",
+   "revision": "revisado con criterio de Rafael 12-12 09:32",
+   "parking_unico": "U093"
   },
   {
    "grupo": "parkings-aproximados",
    "id": "B-IB-1794",
    "nombre": "Barranco de los Toneleros",
    "parking": "P↑ superior",
-   "veredicto": "MALO",
+   "veredicto": "BUENO",
    "posicion_propuesta": [
     28.539776,
     -16.266393
    ],
-   "posicion_final": null,
+   "posicion_final": [
+    28.539776,
+    -16.266393
+   ],
    "aplicado": "no",
    "fuentes": [
+    "https://www.openstreetmap.org/way/121102257",
     "https://www.opencanyon.org/es/canyon/5092cdfe-a023-4418-88e1-9b5cac8ad85a"
    ],
-   "nota": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «Camino»."
+   "nota": "BUENO con el criterio de Rafael: el punto está en una pista/carril de OpenStreetMap (a 7 m, https://www.openstreetmap.org/way/121102257): se aparca en el carril / al inicio de la senda. Etiqueta del punto en OpenCanyon: «Camino». NO aplicado: para este barranco hay dos puntos válidos para el mismo hueco y se ha puesto el otro (el del arranque de la senda); este queda anotado.",
+   "veredicto_anterior": "MALO",
+   "nota_anterior": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «Camino».",
+   "revision": "revisado con criterio de Rafael 12-12 09:32",
+   "parking_unico": "U093"
   },
   {
    "grupo": "parkings-aproximados",
    "id": "B-IB-1795",
    "nombre": "Barranc del Pla dels Domenges",
    "parking": "P↑ superior",
-   "veredicto": "MALO",
+   "veredicto": "BUENO",
    "posicion_propuesta": [
     40.627203,
     0.171742
    ],
-   "posicion_final": null,
+   "posicion_final": [
+    40.627203,
+    0.171742
+   ],
    "aplicado": "no",
    "fuentes": [
+    "https://www.openstreetmap.org/way/1515463881",
     "https://www.opencanyon.org/es/canyon/fc6e6460-ea92-4278-9df2-cae60bc30ace"
    ],
-   "nota": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «Puertas»."
+   "nota": "BUENO con el criterio de Rafael: el punto está en una pista/carril de OpenStreetMap (a 28 m, https://www.openstreetmap.org/way/1515463881): se aparca en el carril / al inicio de la senda. Etiqueta del punto en OpenCanyon: «Puertas». NO aplicado: para este barranco hay dos puntos válidos para el mismo hueco y se ha puesto el otro (el del arranque de la senda); este queda anotado.",
+   "veredicto_anterior": "MALO",
+   "nota_anterior": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «Puertas».",
+   "revision": "revisado con criterio de Rafael 12-12 09:32",
+   "parking_unico": "U094"
   },
   {
    "grupo": "parkings-aproximados",
    "id": "B-IB-1795",
    "nombre": "Barranc del Pla dels Domenges",
    "parking": "P↑ superior",
-   "veredicto": "MALO",
+   "veredicto": "BUENO",
    "posicion_propuesta": [
     40.631048,
     0.176783
    ],
-   "posicion_final": null,
-   "aplicado": "no",
+   "posicion_final": [
+    40.631048,
+    0.176783
+   ],
+   "aplicado": "sí, v3.74 / tabla v169 (P↑ o parking único, marcado «posible parking (deducido)» en naranja)",
    "fuentes": [
+    "https://www.openstreetmap.org/way/1469943162",
     "https://www.opencanyon.org/es/canyon/fc6e6460-ea92-4278-9df2-cae60bc30ace"
    ],
-   "nota": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «Puerta/sendero PR izquierda!»."
+   "nota": "BUENO con el criterio de Rafael: el punto está en una pista/carril de OpenStreetMap (a 5 m, https://www.openstreetmap.org/way/1469943162): se aparca en el carril / al inicio de la senda. Etiqueta del punto en OpenCanyon: «Puerta/sendero PR izquierda!».",
+   "veredicto_anterior": "MALO",
+   "nota_anterior": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «Puerta/sendero PR izquierda!».",
+   "revision": "revisado con criterio de Rafael 12-12 09:32",
+   "parking_unico": "U095"
   },
   {
    "grupo": "parkings-aproximados",
    "id": "B-IB-1816",
    "nombre": "Barranco de Lere",
    "parking": "P↑ superior",
-   "veredicto": "MALO",
+   "veredicto": "BUENO",
    "posicion_propuesta": [
     28.409412,
     -16.412798
    ],
-   "posicion_final": null,
+   "posicion_final": [
+    28.409412,
+    -16.412798
+   ],
    "aplicado": "no",
    "fuentes": [
+    "https://www.openstreetmap.org/way/27799803",
     "https://www.opencanyon.org/es/canyon/bfbedf84-fe50-4351-8455-a5969b9ee373"
    ],
-   "nota": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «Pasar la valla»."
+   "nota": "BUENO con el criterio de Rafael: el punto está en una pista/carril «Pista Boca del Valle» de OpenStreetMap (a 6 m, https://www.openstreetmap.org/way/27799803): se aparca en el carril / al inicio de la senda. Etiqueta del punto en OpenCanyon: «Pasar la valla». NO aplicado: para este barranco hay dos puntos válidos para el mismo hueco y se ha puesto el otro (el del arranque de la senda); este queda anotado.",
+   "veredicto_anterior": "MALO",
+   "nota_anterior": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «Pasar la valla».",
+   "revision": "revisado con criterio de Rafael 12-12 09:32",
+   "parking_unico": "U096"
   },
   {
    "grupo": "parkings-aproximados",
    "id": "B-IB-1816",
    "nombre": "Barranco de Lere",
    "parking": "P↑ superior",
-   "veredicto": "MALO",
+   "veredicto": "BUENO",
    "posicion_propuesta": [
     28.406293,
     -16.417335
    ],
-   "posicion_final": null,
-   "aplicado": "no",
+   "posicion_final": [
+    28.406293,
+    -16.417335
+   ],
+   "aplicado": "sí, v3.74 / tabla v169 (P↑ o parking único, marcado «posible parking (deducido)» en naranja)",
    "fuentes": [
+    "https://www.openstreetmap.org/way/27799803",
     "https://www.opencanyon.org/es/canyon/bfbedf84-fe50-4351-8455-a5969b9ee373"
    ],
-   "nota": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «Bajada izquierda al barranco»."
+   "nota": "BUENO con el criterio de Rafael: el punto está en una pista/carril «Pista Boca del Valle» de OpenStreetMap (a 13 m, https://www.openstreetmap.org/way/27799803): se aparca en el carril / al inicio de la senda. Etiqueta del punto en OpenCanyon: «Bajada izquierda al barranco».",
+   "veredicto_anterior": "MALO",
+   "nota_anterior": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «Bajada izquierda al barranco».",
+   "revision": "revisado con criterio de Rafael 12-12 09:32",
+   "parking_unico": "U097"
   },
   {
    "grupo": "parkings-aproximados",
@@ -2303,24 +2631,33 @@
    "fuentes": [
     "https://www.opencanyon.org/es/canyon/9f7d2e98-1e41-4ea6-b777-80cc183bfcc1"
    ],
-   "nota": "Punto «Lap 1» de OpenCanyon (marca de GPS) sobre una pista: no se sabe qué marca."
+   "nota": "Punto «Lap 1» de OpenCanyon (marca de GPS) sobre una pista: no se sabe qué marca.",
+   "parking_unico": "U098"
   },
   {
    "grupo": "parkings-aproximados",
    "id": "B-IB-1992",
    "nombre": "Barranco Fte de Alcoy",
    "parking": "P↓ inferior",
-   "veredicto": "MALO",
+   "veredicto": "BUENO",
    "posicion_propuesta": [
     39.186917,
     -0.667207
    ],
-   "posicion_final": null,
-   "aplicado": "no",
+   "posicion_final": [
+    39.186917,
+    -0.667207
+   ],
+   "aplicado": "sí, v3.74 / tabla v169 (P↓, marcado «posible parking (deducido)» en naranja)",
    "fuentes": [
+    "https://www.openstreetmap.org/way/200255531",
     "https://www.opencanyon.org/es/canyon/1831a73d-21a9-41c3-a972-1ebcdc2a16e2"
    ],
-   "nota": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «Bajada a cauce campo a través»."
+   "nota": "BUENO con el criterio de Rafael: el punto está en una pista/carril de OpenStreetMap (a 6 m, https://www.openstreetmap.org/way/200255531): se aparca en el carril / al inicio de la senda. Etiqueta del punto en OpenCanyon: «Bajada a cauce campo a través».",
+   "veredicto_anterior": "MALO",
+   "nota_anterior": "El punto de la ficha de OpenCanyon no es un parking: su propia etiqueta dice «Bajada a cauce campo a través».",
+   "revision": "revisado con criterio de Rafael 12-12 09:32",
+   "parking_unico": "U099"
   },
   {
    "grupo": "parkings-aproximados",
@@ -2337,7 +2674,8 @@
    "fuentes": [
     "https://www.opencanyon.org/es/canyon/1831a73d-21a9-41c3-a972-1ebcdc2a16e2"
    ],
-   "nota": "El punto de OpenCanyon se llama «Antigua pista/a cochecito!»: es por donde se vuelve al coche, no dice dónde está aparcado."
+   "nota": "El punto de OpenCanyon se llama «Antigua pista/a cochecito!»: es por donde se vuelve al coche, no dice dónde está aparcado.",
+   "parking_unico": "U100"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -2355,7 +2693,8 @@
     "https://www.descente-canyon.com/canyoning/canyon/2807/Balcez-Estrechos-del.html",
     "https://www.openstreetmap.org/node/1444883319"
    ],
-   "nota": "Mismo nombre que la ficha de Descente-Canyon («Estrechos del Balcez»), pero nuestra ficha está a 3,3 km de ese parking y a 3,2 km del inicio de Descente-Canyon: o la ficha está mal situada (duplicado de B-OC-0009) o es otro tramo. Revisar primero la ficha."
+   "nota": "Mismo nombre que la ficha de Descente-Canyon («Estrechos del Balcez»), pero nuestra ficha está a 3,3 km de ese parking y a 3,2 km del inicio de Descente-Canyon: o la ficha está mal situada (duplicado de B-OC-0009) o es otro tramo. Revisar primero la ficha.",
+   "parking_unico": "U101"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -2373,7 +2712,8 @@
     "https://www.descente-canyon.com/canyoning/canyon/2807/Balcez-Estrechos-del.html",
     "https://www.openstreetmap.org/node/1444883319"
    ],
-   "nota": "Ficha del censo de Aragón con nombre parecido, a 3,4 km del parking: sin confirmar que sea el mismo barranco."
+   "nota": "Ficha del censo de Aragón con nombre parecido, a 3,4 km del parking: sin confirmar que sea el mismo barranco.",
+   "parking_unico": "U101"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -2394,7 +2734,8 @@
     "https://www.descente-canyon.com/canyoning/canyon-carte/21538/carte.html",
     "https://www.descente-canyon.com/canyoning/canyon/21538/San-Julian.html"
    ],
-   "nota": "Descente-Canyon titula la ficha 21538 «Gorgas de San Julian, Barranco de (las Gorgas de) San Julian» (inicio a 288 m del nuestro): es el mismo barranco que B-IB-0860 y su parking único vale también aquí."
+   "nota": "Descente-Canyon titula la ficha 21538 «Gorgas de San Julian, Barranco de (las Gorgas de) San Julian» (inicio a 288 m del nuestro): es el mismo barranco que B-IB-0860 y su parking único vale también aquí.",
+   "parking_unico": "U102"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -2411,7 +2752,8 @@
    "fuentes": [
     "https://www.descente-canyon.com/canyoning/canyon/22589/Trigas.html"
    ],
-   "nota": "Es el «parking amont» de Trigás (tramo de Descente-Canyon); el Superior empieza ~1,6 km más arriba. Sin fuente para el superior."
+   "nota": "Es el «parking amont» de Trigás (tramo de Descente-Canyon); el Superior empieza ~1,6 km más arriba. Sin fuente para el superior.",
+   "parking_unico": "U103"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -2428,7 +2770,8 @@
    "fuentes": [
     "https://www.descente-canyon.com/canyoning/canyon/21535/Gallines-inferieur.html"
    ],
-   "nota": "Es el «parking amont» de Gallinés INFERIOR; el superior empieza ~1,1 km más arriba. Sin fuente para el superior."
+   "nota": "Es el «parking amont» de Gallinés INFERIOR; el superior empieza ~1,1 km más arriba. Sin fuente para el superior.",
+   "parking_unico": "U104"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -2451,7 +2794,8 @@
     "https://www.descente-canyon.com/canyoning/canyon/2823/Argatin-inferior-.html",
     "https://www.openstreetmap.org/way/266133285"
    ],
-   "nota": "Lo dice la reseña de Descente-Canyon de Argatín superior (22694): se aparca en el parking del río Vero, el 2.º coche en el inicio del Fornocal, y la vuelta acaba en el parking del río Vero. El punto es el «Parking touristique du Rio Vero» de Descente-Canyon (aparcamiento de OSM a 10 m). Entra como P↓ (salida)."
+   "nota": "Lo dice la reseña de Descente-Canyon de Argatín superior (22694): se aparca en el parking del río Vero, el 2.º coche en el inicio del Fornocal, y la vuelta acaba en el parking del río Vero. El punto es el «Parking touristique du Rio Vero» de Descente-Canyon (aparcamiento de OSM a 10 m). Entra como P↓ (salida).",
+   "parking_unico": "U105"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -2468,7 +2812,8 @@
    "fuentes": [
     "https://www.descente-canyon.com/canyoning/canyon/22930/Omprio-inferieur.html"
    ],
-   "nota": "Parking «Lafortunada» de Omprio inferior, a 178 m de la ficha de OpenCanyon «Sante»; el inicio de Omprio inferior está a 1,2 km. No consta que «Sante» sea ese tramo."
+   "nota": "Parking «Lafortunada» de Omprio inferior, a 178 m de la ficha de OpenCanyon «Sante»; el inicio de Omprio inferior está a 1,2 km. No consta que «Sante» sea ese tramo.",
+   "parking_unico": "U106"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -2485,7 +2830,8 @@
    "fuentes": [
     "https://www.descente-canyon.com/canyoning/canyon/21455/Alpan.html"
    ],
-   "nota": "Parking de «Alpan» de Descente-Canyon; nuestro «Arpan» (OpenCanyon) está a 1,3 km. Nombre casi igual, sin confirmar."
+   "nota": "Parking de «Alpan» de Descente-Canyon; nuestro «Arpan» (OpenCanyon) está a 1,3 km. Nombre casi igual, sin confirmar.",
+   "parking_unico": "U107"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -2502,7 +2848,8 @@
    "fuentes": [
     "https://www.descente-canyon.com/canyoning/canyon/23962/Cueva-del-Oso.html"
    ],
-   "nota": "Parking de «Cueva del Oso» de Descente-Canyon, a 22 m de la ficha (aparcamiento de OSM a 46 m); nombres distintos, sin confirmar que sea el mismo barranco."
+   "nota": "Parking de «Cueva del Oso» de Descente-Canyon, a 22 m de la ficha (aparcamiento de OSM a 46 m); nombres distintos, sin confirmar que sea el mismo barranco.",
+   "parking_unico": "U108"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -2524,7 +2871,8 @@
     "https://www.descente-canyon.com/canyoning/canyon/21920/Hospital.html",
     "https://www.openstreetmap.org/way/747934495"
    ],
-   "nota": "Descente-Canyon titula la ficha 21920 «Barranco Hospital, Siresa» (inicio a 395 m del nuestro): es el mismo barranco. Su parking (el del puente de la entrada de Siresa, el de abajo según la reseña) coincide con un aparcamiento de OSM (2 m). Entra como P↓."
+   "nota": "Descente-Canyon titula la ficha 21920 «Barranco Hospital, Siresa» (inicio a 395 m del nuestro): es el mismo barranco. Su parking (el del puente de la entrada de Siresa, el de abajo según la reseña) coincide con un aparcamiento de OSM (2 m). Entra como P↓.",
+   "parking_unico": "U109"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -2542,7 +2890,8 @@
     "https://www.descente-canyon.com/canyoning/canyon/2822/Fontaneta.html",
     "https://www.openstreetmap.org/node/1444883319"
    ],
-   "nota": "Parking de «Fontaneta» de Descente-Canyon (inicio a 244 m de nuestra «Sella» de OpenCanyon); nombres distintos, sin confirmar."
+   "nota": "Parking de «Fontaneta» de Descente-Canyon (inicio a 244 m de nuestra «Sella» de OpenCanyon); nombres distintos, sin confirmar.",
+   "parking_unico": "U101"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -2559,7 +2908,8 @@
    "fuentes": [
     "https://www.descente-canyon.com/canyoning/canyon/21980/Trucho.html"
    ],
-   "nota": "Parking «Alternative 1» de «O Trucho» de Descente-Canyon, a 87 m de la ficha de «Regacens»; otro barranco, sin confirmar."
+   "nota": "Parking «Alternative 1» de «O Trucho» de Descente-Canyon, a 87 m de la ficha de «Regacens»; otro barranco, sin confirmar.",
+   "parking_unico": "U110"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -2581,7 +2931,8 @@
     "https://www.descente-canyon.com/canyoning/canyon/2823/Argatin-inferior-.html",
     "https://www.openstreetmap.org/way/266133285"
    ],
-   "nota": "Mismo barranco (Argatín/Argantín): es el «Parking touristique du Rio Vero» que Descente-Canyon da para Argatín (aparcamiento de OSM a 10 m). La ficha del censo no dice tramo."
+   "nota": "Mismo barranco (Argatín/Argantín): es el «Parking touristique du Rio Vero» que Descente-Canyon da para Argatín (aparcamiento de OSM a 10 m). La ficha del censo no dice tramo.",
+   "parking_unico": "U105"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -2599,7 +2950,8 @@
     "https://www.descente-canyon.com/canyoning/canyon/21964/Escomentue.html",
     "https://www.openstreetmap.org/node/2278457165"
    ],
-   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (el de Vadiello, de Escomentué y vecinos); ninguna fuente dice que sirva para este. Aparcamiento de OSM a 17 m."
+   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (el de Vadiello, de Escomentué y vecinos); ninguna fuente dice que sirva para este. Aparcamiento de OSM a 17 m.",
+   "parking_unico": "U111"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -2617,7 +2969,8 @@
     "https://www.descente-canyon.com/canyoning/canyon/21964/Escomentue.html",
     "https://www.openstreetmap.org/node/2278457165"
    ],
-   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (el de Vadiello, de Escomentué y vecinos); ninguna fuente dice que sirva para este. Aparcamiento de OSM a 17 m."
+   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (el de Vadiello, de Escomentué y vecinos); ninguna fuente dice que sirva para este. Aparcamiento de OSM a 17 m.",
+   "parking_unico": "U111"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -2635,7 +2988,8 @@
     "https://www.descente-canyon.com/canyoning/canyon/21964/Escomentue.html",
     "https://www.openstreetmap.org/node/2278457165"
    ],
-   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (el de Vadiello, de Escomentué y vecinos); ninguna fuente dice que sirva para este. Aparcamiento de OSM a 17 m."
+   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (el de Vadiello, de Escomentué y vecinos); ninguna fuente dice que sirva para este. Aparcamiento de OSM a 17 m.",
+   "parking_unico": "U111"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -2653,7 +3007,8 @@
     "https://www.descente-canyon.com/canyoning/canyon/21964/Escomentue.html",
     "https://www.openstreetmap.org/node/2278457165"
    ],
-   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (el de Vadiello, de Escomentué y vecinos); ninguna fuente dice que sirva para este. Aparcamiento de OSM a 17 m."
+   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (el de Vadiello, de Escomentué y vecinos); ninguna fuente dice que sirva para este. Aparcamiento de OSM a 17 m.",
+   "parking_unico": "U111"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -2671,7 +3026,8 @@
     "https://www.descente-canyon.com/canyoning/canyon/21964/Escomentue.html",
     "https://www.openstreetmap.org/node/2278457165"
    ],
-   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (el de Vadiello, de Escomentué y vecinos); ninguna fuente dice que sirva para este. Aparcamiento de OSM a 17 m."
+   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (el de Vadiello, de Escomentué y vecinos); ninguna fuente dice que sirva para este. Aparcamiento de OSM a 17 m.",
+   "parking_unico": "U111"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -2688,7 +3044,8 @@
    "fuentes": [
     "https://www.descente-canyon.com/canyoning/canyon/2815/Huevo.html"
    ],
-   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon («Huevo»); ninguna fuente dice que sirva para este. Además Descente-Canyon avisa de que no es seguro poder llegar hasta ahí en coche."
+   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon («Huevo»); ninguna fuente dice que sirva para este. Además Descente-Canyon avisa de que no es seguro poder llegar hasta ahí en coche.",
+   "parking_unico": "U112"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -2705,7 +3062,8 @@
    "fuentes": [
     "https://www.descente-canyon.com/canyoning/canyon/2815/Huevo.html"
    ],
-   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon («Huevo»); ninguna fuente dice que sirva para este. Además Descente-Canyon avisa de que no es seguro poder llegar hasta ahí en coche."
+   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon («Huevo»); ninguna fuente dice que sirva para este. Además Descente-Canyon avisa de que no es seguro poder llegar hasta ahí en coche.",
+   "parking_unico": "U112"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -2722,7 +3080,8 @@
    "fuentes": [
     "https://www.descente-canyon.com/canyoning/canyon/2815/Huevo.html"
    ],
-   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon («Huevo»); ninguna fuente dice que sirva para este. Además Descente-Canyon avisa de que no es seguro poder llegar hasta ahí en coche."
+   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon («Huevo»); ninguna fuente dice que sirva para este. Además Descente-Canyon avisa de que no es seguro poder llegar hasta ahí en coche.",
+   "parking_unico": "U112"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -2739,7 +3098,8 @@
    "fuentes": [
     "https://www.descente-canyon.com/canyoning/canyon/2815/Huevo.html"
    ],
-   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon («Huevo»); ninguna fuente dice que sirva para este. Además Descente-Canyon avisa de que no es seguro poder llegar hasta ahí en coche."
+   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon («Huevo»); ninguna fuente dice que sirva para este. Además Descente-Canyon avisa de que no es seguro poder llegar hasta ahí en coche.",
+   "parking_unico": "U112"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -2756,7 +3116,8 @@
    "fuentes": [
     "https://www.descente-canyon.com/canyoning/canyon/2562/Penyagalera.html"
    ],
-   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Penyagalera; hay un aparcamiento de OSM «P5» a 35 m); ninguna fuente dice que sirva para este. ."
+   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Penyagalera; hay un aparcamiento de OSM «P5» a 35 m); ninguna fuente dice que sirva para este. .",
+   "parking_unico": "U113"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -2774,7 +3135,8 @@
     "https://www.descente-canyon.com/canyoning/canyon/22076/Costa-de-la-Llosa.html",
     "https://www.openstreetmap.org/way/1191507660"
    ],
-   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Costa de la Llosa; aparcamiento de OSM «P15» a 6 m); ninguna fuente dice que sirva para este. ."
+   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Costa de la Llosa; aparcamiento de OSM «P15» a 6 m); ninguna fuente dice que sirva para este. .",
+   "parking_unico": "U114"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -2791,7 +3153,8 @@
    "fuentes": [
     "https://www.descente-canyon.com/canyoning/canyon/21981/Sacs.html"
    ],
-   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Sacs); ninguna fuente dice que sirva para este. ."
+   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Sacs); ninguna fuente dice que sirva para este. .",
+   "parking_unico": "U115"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -2808,7 +3171,8 @@
    "fuentes": [
     "https://www.descente-canyon.com/canyoning/canyon/21981/Sacs.html"
    ],
-   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Sacs); ninguna fuente dice que sirva para este. ."
+   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Sacs); ninguna fuente dice que sirva para este. .",
+   "parking_unico": "U115"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -2826,7 +3190,8 @@
     "https://www.descente-canyon.com/canyoning/canyon/22119/Literola-inferior.html",
     "https://www.openstreetmap.org/way/769254179"
    ],
-   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Literola inferior; aparcamiento de OSM a 16 m); ninguna fuente dice que sirva para este. ."
+   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Literola inferior; aparcamiento de OSM a 16 m); ninguna fuente dice que sirva para este. .",
+   "parking_unico": "U116"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -2843,7 +3208,8 @@
    "fuentes": [
     "https://www.descente-canyon.com/canyoning/canyon/21049/Los-Pueyos.html"
    ],
-   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Los Pueyos); ninguna fuente dice que sirva para este. ."
+   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Los Pueyos); ninguna fuente dice que sirva para este. .",
+   "parking_unico": "U117"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -2860,7 +3226,8 @@
    "fuentes": [
     "https://www.descente-canyon.com/canyoning/canyon/2961/Miraval.html"
    ],
-   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Miraval, parking aval); ninguna fuente dice que sirva para este. ."
+   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Miraval, parking aval); ninguna fuente dice que sirva para este. .",
+   "parking_unico": "U118"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -2877,7 +3244,8 @@
    "fuentes": [
     "https://www.descente-canyon.com/canyoning/canyon/21548/Portet.html"
    ],
-   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Portet); ninguna fuente dice que sirva para este. ."
+   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Portet); ninguna fuente dice que sirva para este. .",
+   "parking_unico": "U119"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -2894,7 +3262,8 @@
    "fuentes": [
     "https://www.descente-canyon.com/canyoning/canyon/21433/Aguare.html"
    ],
-   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Aguaré, parking aval); ninguna fuente dice que sirva para este. ."
+   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Aguaré, parking aval); ninguna fuente dice que sirva para este. .",
+   "parking_unico": "U120"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -2911,7 +3280,8 @@
    "fuentes": [
     "https://www.descente-canyon.com/canyoning/canyon/2815/Huevo.html"
    ],
-   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon («Huevo»); ninguna fuente dice que sirva para este. Además Descente-Canyon avisa de que no es seguro poder llegar hasta ahí en coche."
+   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon («Huevo»); ninguna fuente dice que sirva para este. Además Descente-Canyon avisa de que no es seguro poder llegar hasta ahí en coche.",
+   "parking_unico": "U112"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -2929,7 +3299,8 @@
     "https://www.descente-canyon.com/canyoning/canyon/2823/Argatin-inferior-.html",
     "https://www.openstreetmap.org/way/266133285"
    ],
-   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Argatín inferior (río Vero)); ninguna fuente dice que sirva para este. ."
+   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Argatín inferior (río Vero)); ninguna fuente dice que sirva para este. .",
+   "parking_unico": "U105"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -2946,7 +3317,8 @@
    "fuentes": [
     "https://www.descente-canyon.com/canyoning/canyon/2562/Penyagalera.html"
    ],
-   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Penyagalera; aparcamiento de OSM «P5» a 35 m); ninguna fuente dice que sirva para este. ."
+   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Penyagalera; aparcamiento de OSM «P5» a 35 m); ninguna fuente dice que sirva para este. .",
+   "parking_unico": "U113"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -2963,7 +3335,8 @@
    "fuentes": [
     "https://www.descente-canyon.com/canyoning/canyon/21048/Lapazosa.html"
    ],
-   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Lapazosa; a 128 m del «Aparcamiento de Bujaruelo» de OSM); ninguna fuente dice que sirva para este. ."
+   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Lapazosa; a 128 m del «Aparcamiento de Bujaruelo» de OSM); ninguna fuente dice que sirva para este. .",
+   "parking_unico": "U121"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -2980,7 +3353,8 @@
    "fuentes": [
     "https://www.descente-canyon.com/canyoning/canyon/23059/Caldares.html"
    ],
-   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Caldarés); ninguna fuente dice que sirva para este. ."
+   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Caldarés); ninguna fuente dice que sirva para este. .",
+   "parking_unico": "U122"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -2998,7 +3372,8 @@
     "https://www.descente-canyon.com/canyoning/canyon/2866/Barrosa.html",
     "https://www.openstreetmap.org/way/513160990"
    ],
-   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Barrosa, «parking secondaire»; aparcamiento de OSM «Canyoning» a 7 m); ninguna fuente dice que sirva para este. ."
+   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Barrosa, «parking secondaire»; aparcamiento de OSM «Canyoning» a 7 m); ninguna fuente dice que sirva para este. .",
+   "parking_unico": "U123"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -3015,7 +3390,8 @@
    "fuentes": [
     "https://www.descente-canyon.com/canyoning/canyon/21549/Bilse-superior.html"
    ],
-   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Bilse superior); ninguna fuente dice que sirva para este. ."
+   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Bilse superior); ninguna fuente dice que sirva para este. .",
+   "parking_unico": "U124"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -3032,7 +3408,8 @@
    "fuentes": [
     "https://www.descente-canyon.com/canyoning/canyon/2965/Foz-de-la-Canal.html"
    ],
-   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Foz de la Canal); ninguna fuente dice que sirva para este. ."
+   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Foz de la Canal); ninguna fuente dice que sirva para este. .",
+   "parking_unico": "U125"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -3049,7 +3426,8 @@
    "fuentes": [
     "https://www.descente-canyon.com/canyoning/canyon/2562/Penyagalera.html"
    ],
-   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Penyagalera; aparcamiento de OSM «P5» a 35 m); ninguna fuente dice que sirva para este. ."
+   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Penyagalera; aparcamiento de OSM «P5» a 35 m); ninguna fuente dice que sirva para este. .",
+   "parking_unico": "U113"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -3066,7 +3444,8 @@
    "fuentes": [
     "https://www.descente-canyon.com/canyoning/canyon/21502/Forronias.html"
    ],
-   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Forronías); ninguna fuente dice que sirva para este. ."
+   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Forronías); ninguna fuente dice que sirva para este. .",
+   "parking_unico": "U126"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -3083,7 +3462,8 @@
    "fuentes": [
     "https://www.descente-canyon.com/canyoning/canyon/23465/Los-Corners.html"
    ],
-   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Los Corners, «parking 4x4»); ninguna fuente dice que sirva para este. ."
+   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Los Corners, «parking 4x4»); ninguna fuente dice que sirva para este. .",
+   "parking_unico": "U127"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -3100,7 +3480,8 @@
    "fuentes": [
     "https://www.descente-canyon.com/canyoning/canyon/21981/Sacs.html"
    ],
-   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Sacs); ninguna fuente dice que sirva para este. ."
+   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Sacs); ninguna fuente dice que sirva para este. .",
+   "parking_unico": "U115"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -3117,7 +3498,8 @@
    "fuentes": [
     "https://www.descente-canyon.com/canyoning/canyon/21536/Saravillo.html"
    ],
-   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Saravillo, parking aval); ninguna fuente dice que sirva para este. ."
+   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Saravillo, parking aval); ninguna fuente dice que sirva para este. .",
+   "parking_unico": "U128"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -3138,7 +3520,8 @@
     "https://www.descente-canyon.com/canyoning/canyon-carte/24149/carte.html",
     "https://www.descente-canyon.com/canyoning/canyon/24149/Bergazo.html"
    ],
-   "nota": "Descente-Canyon titula la ficha 24149 «Barranco Bergazo, San Climende/San Clemente, El Fabar»: es el mismo barranco. Su parking está a 8 m de nuestra ficha, en una calle."
+   "nota": "Descente-Canyon titula la ficha 24149 «Barranco Bergazo, San Climende/San Clemente, El Fabar»: es el mismo barranco. Su parking está a 8 m de nuestra ficha, en una calle.",
+   "parking_unico": "U129"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -3155,7 +3538,8 @@
    "fuentes": [
     "https://www.descente-canyon.com/canyoning/canyon/21536/Saravillo.html"
    ],
-   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Saravillo, parking aval); ninguna fuente dice que sirva para este. ."
+   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Saravillo, parking aval); ninguna fuente dice que sirva para este. .",
+   "parking_unico": "U128"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -3172,7 +3556,8 @@
    "fuentes": [
     "https://www.descente-canyon.com/canyoning/canyon/2821/Alborzeral.html"
    ],
-   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Alborzeral); ninguna fuente dice que sirva para este. ."
+   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Alborzeral); ninguna fuente dice que sirva para este. .",
+   "parking_unico": "U130"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -3189,7 +3574,8 @@
    "fuentes": [
     "https://www.descente-canyon.com/canyoning/canyon/23059/Caldares.html"
    ],
-   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Caldarés, a 397 m de la ficha); ninguna fuente dice que sirva para este. ."
+   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Caldarés, a 397 m de la ficha); ninguna fuente dice que sirva para este. .",
+   "parking_unico": "U122"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -3212,7 +3598,8 @@
     "https://www.descente-canyon.com/canyoning/canyon/22622/Eriste-III-med.html",
     "https://www.openstreetmap.org/way/228452609"
    ],
-   "nota": "Es el aparcamiento de la cascada de la Espigantosa: el Gobierno de Aragón dice que la pista de Eriste llega «hasta el aparcamiento próximo a la cascada de Espigantosa»; OSM lo tiene como aparcamiento («Plleta de l’Estallo») a 6 m del punto, que es el «parking amont» de Descente-Canyon (Eriste III). A 346 m de la ficha."
+   "nota": "Es el aparcamiento de la cascada de la Espigantosa: el Gobierno de Aragón dice que la pista de Eriste llega «hasta el aparcamiento próximo a la cascada de Espigantosa»; OSM lo tiene como aparcamiento («Plleta de l’Estallo») a 6 m del punto, que es el «parking amont» de Descente-Canyon (Eriste III). A 346 m de la ficha.",
+   "parking_unico": "U131"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -3229,7 +3616,8 @@
    "fuentes": [
     "https://www.descente-canyon.com/canyoning/canyon/22535/Chorroteras.html"
    ],
-   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Chorroteras); ninguna fuente dice que sirva para este. ."
+   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Chorroteras); ninguna fuente dice que sirva para este. .",
+   "parking_unico": "U132"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -3246,7 +3634,8 @@
    "fuentes": [
     "https://www.descente-canyon.com/canyoning/canyon/21433/Aguare.html"
    ],
-   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Aguaré, parking amont, a 218 m de la ficha); ninguna fuente dice que sirva para este. ."
+   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Aguaré, parking amont, a 218 m de la ficha); ninguna fuente dice que sirva para este. .",
+   "parking_unico": "U133"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -3263,7 +3652,8 @@
    "fuentes": [
     "https://www.descente-canyon.com/canyoning/canyon/21433/Aguare.html"
    ],
-   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Aguaré, parking amont); ninguna fuente dice que sirva para este. ."
+   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Aguaré, parking amont); ninguna fuente dice que sirva para este. .",
+   "parking_unico": "U133"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -3280,7 +3670,8 @@
    "fuentes": [
     "https://www.descente-canyon.com/canyoning/canyon/2821/Alborzeral.html"
    ],
-   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Alborzeral); ninguna fuente dice que sirva para este. ."
+   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Alborzeral); ninguna fuente dice que sirva para este. .",
+   "parking_unico": "U130"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -3297,7 +3688,8 @@
    "fuentes": [
     "https://www.descente-canyon.com/canyoning/canyon/21455/Alpan.html"
    ],
-   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Alpan); ninguna fuente dice que sirva para este. ."
+   "nota": "Deducido: es el parking de OTRO barranco de Descente-Canyon (Alpan); ninguna fuente dice que sirva para este. .",
+   "parking_unico": "U107"
   },
   {
    "grupo": "parkings-aproximados-arn",
@@ -3332,7 +3724,8 @@
    "fuentes": [
     "https://www.descente-canyon.com/canyoning/canyon/21246/Saltant.html"
    ],
-   "nota": "«Parking amont» de «Rasa de la Saltant» entera (Descente-Canyon); no consta cuál sirve al tramo superior."
+   "nota": "«Parking amont» de «Rasa de la Saltant» entera (Descente-Canyon); no consta cuál sirve al tramo superior.",
+   "parking_unico": "U134"
   },
   {
    "grupo": "parkings-aproximados-cne",
@@ -3349,7 +3742,8 @@
    "fuentes": [
     "https://www.descente-canyon.com/canyoning/canyon/21246/Saltant.html"
    ],
-   "nota": "«Parking aval» de «Rasa de la Saltant» entera; no consta cuál sirve al tramo superior."
+   "nota": "«Parking aval» de «Rasa de la Saltant» entera; no consta cuál sirve al tramo superior.",
+   "parking_unico": "U027"
   },
   {
    "grupo": "parkings-aproximados-cne",
@@ -3367,7 +3761,8 @@
     "https://www.descente-canyon.com/canyoning/canyon/23604/Nervion.html",
     "https://www.openstreetmap.org/way/184839083"
    ],
-   "nota": "Es el parking de arriba del «Salto del Nervión» de Descente-Canyon («Aparcamiento 3» en OSM); el inicio de esa ficha está a 218 m de la «Colgada»: misma pared, pero otra línea; probable, sin confirmar."
+   "nota": "Es el parking de arriba del «Salto del Nervión» de Descente-Canyon («Aparcamiento 3» en OSM); el inicio de esa ficha está a 218 m de la «Colgada»: misma pared, pero otra línea; probable, sin confirmar.",
+   "parking_unico": "U135"
   },
   {
    "grupo": "parkings-aproximados-cne",
@@ -3384,7 +3779,8 @@
    "fuentes": [
     "https://www.descente-canyon.com/canyoning/canyon/23604/Nervion.html"
    ],
-   "nota": "Parking de abajo (Delika, «jardín de infancia») del «Salto del Nervión» de Descente-Canyon; mismo caso que el anterior."
+   "nota": "Parking de abajo (Delika, «jardín de infancia») del «Salto del Nervión» de Descente-Canyon; mismo caso que el anterior.",
+   "parking_unico": "U136"
   },
   {
    "grupo": "parkings-aproximados-cne",
@@ -3406,7 +3802,8 @@
     "https://www.descente-canyon.com/canyoning/canyon/23604/Nervion.html",
     "https://www.openstreetmap.org/way/184839083"
    ],
-   "nota": "Descente-Canyon «Salto del Nervion, Cascade de Delika» (23604): su inicio está a 130 m de nuestra ficha (el salto, junto al mirador). «Parking amont» en el punto, que en OSM es el «Aparcamiento 3» (a 6 m)."
+   "nota": "Descente-Canyon «Salto del Nervion, Cascade de Delika» (23604): su inicio está a 130 m de nuestra ficha (el salto, junto al mirador). «Parking amont» en el punto, que en OSM es el «Aparcamiento 3» (a 6 m).",
+   "parking_unico": "U135"
   },
   {
    "grupo": "parkings-aproximados-cne",
@@ -3427,7 +3824,8 @@
     "https://www.descente-canyon.com/canyoning/canyon-carte/23604/carte.html",
     "https://www.descente-canyon.com/canyoning/canyon/23604/Nervion.html"
    ],
-   "nota": "Mismo barranco (Salto del Nervión, a 130 m). Parking de abajo de Descente-Canyon, en Delika (nota de la fuente: «jardín de infancia»), sobre una calle."
+   "nota": "Mismo barranco (Salto del Nervión, a 130 m). Parking de abajo de Descente-Canyon, en Delika (nota de la fuente: «jardín de infancia»), sobre una calle.",
+   "parking_unico": "U136"
   },
   {
    "grupo": "parkings-aproximados-cne",
@@ -3444,7 +3842,8 @@
    "fuentes": [
     "https://www.descente-canyon.com/canyoning/canyon/24110/Llenguadera-y-del-Diable.html"
    ],
-   "nota": "«Parking amont» de «Llenguadera y del Diable» de Descente-Canyon; el inicio de esa ficha está a 3,4 km de la nuestra: puede ser otro tramo."
+   "nota": "«Parking amont» de «Llenguadera y del Diable» de Descente-Canyon; el inicio de esa ficha está a 3,4 km de la nuestra: puede ser otro tramo.",
+   "parking_unico": "U137"
   },
   {
    "grupo": "parkings-aproximados-cne",
@@ -3461,7 +3860,8 @@
    "fuentes": [
     "https://www.descente-canyon.com/canyoning/canyon/24110/Llenguadera-y-del-Diable.html"
    ],
-   "nota": "«Parking aval» de «Llenguadera y del Diable», a 141 m de nuestra ficha; pero el inicio de Descente-Canyon está a 3,4 km: sin confirmar que sea el mismo descenso."
+   "nota": "«Parking aval» de «Llenguadera y del Diable», a 141 m de nuestra ficha; pero el inicio de Descente-Canyon está a 3,4 km: sin confirmar que sea el mismo descenso.",
+   "parking_unico": "U138"
   },
   {
    "grupo": "parkings-aproximados-cne",
@@ -3478,7 +3878,8 @@
    "fuentes": [
     "https://www.descente-canyon.com/canyoning/canyon/23694/Riquerna.html"
    ],
-   "nota": "Es el parking de «Riqüerna» (tramo inferior), a 3,3 km del Superior: sin fuente para el superior."
+   "nota": "Es el parking de «Riqüerna» (tramo inferior), a 3,3 km del Superior: sin fuente para el superior.",
+   "parking_unico": "U139"
   },
   {
    "grupo": "parkings-aproximados-cne",
@@ -3495,7 +3896,8 @@
    "fuentes": [
     "https://www.descente-canyon.com/canyoning/canyon/22209/Travesseres.html"
    ],
-   "nota": "Parking de «Travesseres» de Descente-Canyon (inicio a 460 m del nuestro); no consta que sea el Boç."
+   "nota": "Parking de «Travesseres» de Descente-Canyon (inicio a 460 m del nuestro); no consta que sea el Boç.",
+   "parking_unico": "U140"
   },
   {
    "grupo": "parkings-aproximados-cne",
@@ -3516,7 +3918,8 @@
     "https://www.descente-canyon.com/canyoning/canyon-carte/24097/carte.html",
     "https://www.descente-canyon.com/canyoning/canyon/24097/Gorga.html"
    ],
-   "nota": "Descente-Canyon titula la ficha 24097 «Salt de la Gorga, Riera de Romanyac» (inicio a 90 m del nuestro): es el mismo barranco. Su parking único, a 112 m de la ficha."
+   "nota": "Descente-Canyon titula la ficha 24097 «Salt de la Gorga, Riera de Romanyac» (inicio a 90 m del nuestro): es el mismo barranco. Su parking único, a 112 m de la ficha.",
+   "parking_unico": "U141"
   },
   {
    "grupo": "faltan-nordico",
@@ -3751,5 +4154,131 @@
    ],
    "nota": "El fallo (salía «portal oficial») ya está corregido desde la v3.49 (commit dc55bee4): en app.js de main, zOgL() devuelve «blog La Zona Sucia» para esos enlaces y es la única función que rotula el origen, tanto en las filas gch como en las unidas a OSM. Comprobado leyendo el código, no en el navegador. Si Rafael se refería a otra etiqueta, que diga cuál."
   }
- ]
+ ],
+ "resumen_anterior_00h20": {
+  "parkings-combinacion": {
+   "BUENO": 5,
+   "MALO": 11,
+   "DUDOSO": 35
+  },
+  "parkings-aproximados": {
+   "BUENO": 22,
+   "MALO": 27,
+   "DUDOSO": 21
+  },
+  "parkings-aproximados-arn": {
+   "BUENO": 7,
+   "MALO": 0,
+   "DUDOSO": 48
+  },
+  "parkings-aproximados-cne": {
+   "BUENO": 3,
+   "MALO": 0,
+   "DUDOSO": 8
+  },
+  "faltan-nordico": {
+   "BUENO": 0,
+   "MALO": 1,
+   "DUDOSO": 9
+  },
+  "escalada (gch3 dudosos)": {
+   "BUENO": 1,
+   "MALO": 0,
+   "DUDOSO": 2
+  },
+  "etiqueta de La Zona Sucia": {
+   "BUENO": 1,
+   "MALO": 0,
+   "DUDOSO": 0
+  }
+ },
+ "criterio_rafael_2026_12_12_09_32": "Corrección de Rafael (voz): en barrancos se aparca donde se deja el coche en el carril o al empezar la senda. Punto en carril/pista/carretera o en el arranque de una senda junto a una vía para coches → BUENO; punto en mitad de una senda lejos de toda vía → DUDOSO con la distancia; solo siguen MALOS los duplicados de un parking que ya está y Bonabé. Comprobado con OpenStreetMap: los 30 puntos pasados a BUENO están a ≤ 28 m de una vía para coches (ninguno quedó en mitad de una senda). Los aplicados llevan la marca [deducido] (posible parking, naranja), como manda LEEME-DATOS.md para lo que no rotula la fuente y aprueba Rafael.",
+ "aplicado_v2": {
+  "version": "CanterMaps v3.74 (solo PRUEBAS), tabla v169",
+  "filas": [
+   "B-IB-0171",
+   "B-IB-0488",
+   "B-IB-1067",
+   "B-IB-1086",
+   "B-IB-1259",
+   "B-IB-1426",
+   "B-IB-1429",
+   "B-IB-1616",
+   "B-IB-1620",
+   "B-IB-1659",
+   "B-IB-1660",
+   "B-IB-1670",
+   "B-IB-1691",
+   "B-IB-1714",
+   "B-IB-1741",
+   "B-IB-1775",
+   "B-IB-1794",
+   "B-IB-1795",
+   "B-IB-1816",
+   "B-IB-1992"
+  ],
+  "commit": "83f4daf9"
+ },
+ "recuento_cuadrado": {
+  "nota": "Corrección de Rafael 12-12 09:34 (deben ser 138, no 187). 187 eran FILAS de propuesta (un mismo aparcamiento propuesto para varios barrancos cuenta varias veces, y hay filas sin ningún punto), no parkings.",
+  "filas_de_propuesta": 187,
+  "filas_sin_punto": {
+   "total": 18,
+   "detalle": "14 huecos de parkings-combinacion donde ninguna fuente marca ese extremo, 3 «otros puntos publicados» (dos segundos parkings aval que ya publica Descente-Canyon y un parking de otro tramo) y El Parrizal en -arn (fuente oficial sin coordenadas)"
+  },
+  "filas_con_punto": 169,
+  "filas_repetidas_mismo_parking_para_varios_barrancos": {
+   "total": 28,
+   "detalle": "18 aparcamientos propuestos a la vez para 2-5 barrancos (Vadiello ×5, Huevo ×5, río Vero ×3, Balcez ×3, Penyagalera ×3, Sacs ×3…); 21 de las 28 están dentro de parkings-aproximados-arn. Entre archivos distintos solo hay 1 repetición (combinación ↔ -cne, Rasa de Coll del Port/Saltant)."
+  },
+  "parkings_unicos_a_menos_de_50_m": 141,
+  "de_ellos_coinciden_con_un_parking_que_ya_esta_en_la_ficha": {
+   "total": 3,
+   "ids": [
+    "B-IB-0051 Furco (12 m)",
+    "B-IB-0240 Centenario (6 m)",
+    "B-IB-0601 Sant Pere de Rúbies (3 m)"
+   ]
+  },
+  "parkings_unicos_nuevos": 138,
+  "aviso": "141 − 3 = 138 cuadra con la cifra de Rafael, pero es mi reconstrucción: no sé con qué cuenta sacó él 138. Sin esa resta son 141.",
+  "por_archivo_unicos": {
+   "parkings-combinacion": 33,
+   "parkings-aproximados": 67,
+   "parkings-aproximados-arn": 33,
+   "parkings-aproximados-cne": 9,
+   "suma": 142,
+   "nota": "142 − 1 repetido entre archivos = 141"
+  },
+  "veredicto_sobre_los_141_unicos": {
+   "BUENO": 61,
+   "MALO": 4,
+   "DUDOSO": 76,
+   "nota": "Un parking único cuenta como BUENO si vale para al menos un barranco; 5 son mixtos (buenos para un barranco y dudosos o repetidos para otro)."
+  },
+  "filas_sin_punto_veredicto": {
+   "DUDOSO": 13,
+   "MALO": 1,
+   "BUENO": 4
+  },
+  "barrancos_afectados": {
+   "total": 150,
+   "con_algun_punto_propuesto": 140,
+   "por_archivo": {
+    "parkings-combinacion": 37,
+    "otros puntos publicados": 3,
+    "parkings-aproximados": 49,
+    "parkings-aproximados-arn": 55,
+    "parkings-aproximados-cne": 7
+   },
+   "nota": "la suma por archivo da 151: un barranco (B-IB-0889) sale en dos listas"
+  },
+  "parkings_unicos_por_papel": {
+   "P↑ superior": 68,
+   "P↓ inferior": 36,
+   "sin papel (la propuesta no dice si es de inicio o de final: todo -arn y parte de -cne)": 37,
+   "suma": 141
+  },
+  "con_que_cifra_sale_138": "Con ninguna de las directas: barrancos = 150 (140 con punto); parkings únicos P↑ + P↓ = 104 (141 con los 37 sin papel); pares barranco+papel con punto = 155. Solo sale 138 restando a los 141 únicos los 3 que repiten un parking que ya está en la ficha."
+ }
 }
