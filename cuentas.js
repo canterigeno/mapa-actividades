@@ -190,8 +190,9 @@
     const c = CFG || configYa(); if (!idOk(c) || !await cargaGsi()) return false;   // v3.88: no espera al servidor
     if (GSI_ID !== c.google_id || !GSI_N) {   // un nonce nuevo para cada entrada
       GSI_N = azar(24); GSI_ID = c.google_id;
+      // v4.11 (Rafael 2026-12-13 12:37, tablets): use_fedcm_for_button false — con FedCM el botón «Continuar como …» volvía a sacar el selector de cuentas
       try { google.accounts.id.initialize({client_id: c.google_id, callback: credencial, nonce: GSI_N, auto_select: false, cancel_on_tap_outside: true,
-        context: 'signin', ux_mode: 'popup', itp_support: true, use_fedcm_for_prompt: true, use_fedcm_for_button: true}); } catch (e) { GSI_ID = ''; return false; }
+        context: 'signin', ux_mode: 'popup', itp_support: true, use_fedcm_for_prompt: true, use_fedcm_for_button: false}); } catch (e) { GSI_ID = ''; return false; }
     }
     return true;
   }
