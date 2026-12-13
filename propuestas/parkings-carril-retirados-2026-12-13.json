@@ -1,0 +1,214 @@
+{
+ "fecha": "2026-12-13 10:50",
+ "motivo": "Rafael voz 10:49: «si no estaba claro, no se ponía». Puntos de paso del track de OpenCanyon convertidos en parking por la regla del carril (2026-12-12): retirados.",
+ "quitados": [
+  {
+   "id": "B-IB-0171",
+   "nombre": "Barranco de las Tabernillas",
+   "k": "ps",
+   "lat": 37.838207,
+   "lon": -2.773327,
+   "fu": "[deducido: se aparca en el carril / al inicio de la senda; criterio de Rafael 2026-12-12 09:32] OpenCanyon (punto «CARRIL» de la ficha, sobre una vía de servicio de OSM; CC BY-NC-SA 4.0) · https://www.opencanyon.org/es/canyon/a79d41b9-077f-4ee2-94ac-d847044cf169"
+  },
+  {
+   "id": "B-IB-0488",
+   "nombre": "Forcas do Fial",
+   "k": "ps",
+   "lat": 42.625115,
+   "lon": -7.223804,
+   "fu": "[deducido: se aparca en el carril / al inicio de la senda; criterio de Rafael 2026-12-12 09:32] OpenCanyon (punto «PR-G 220» de la ficha, sobre una pista/carril de OSM; CC BY-NC-SA 4.0) · https://www.opencanyon.org/es/canyon/badf0384-8fcf-423d-af5a-da1fc050c817"
+  },
+  {
+   "id": "B-IB-1067",
+   "nombre": "Barranco de Sierra Cortina",
+   "k": "ps",
+   "lat": 38.55188,
+   "lon": -0.186324,
+   "fu": "[deducido: se aparca en el carril / al inicio de la senda; criterio de Rafael 2026-12-12 09:32] OpenCanyon (punto «Derecha e izquierda!» de la ficha, sobre una calle «Carrer Illa Gran Canària» de OSM; CC BY-NC-SA 4.0) · https://www.opencanyon.org/es/canyon/48b71064-2fe2-482e-88dc-a33c6e204409"
+  },
+  {
+   "id": "B-IB-1086",
+   "nombre": "Barranco de les Revoltes",
+   "k": "pi",
+   "lat": 38.645213,
+   "lon": -0.049127,
+   "fu": "[deducido: se aparca en el carril / al inicio de la senda; criterio de Rafael 2026-12-12 09:32] OpenCanyon (punto «Derecha por PR» de la ficha, sobre una vía de servicio de OSM; CC BY-NC-SA 4.0) · https://www.opencanyon.org/es/canyon/bf7a457c-d0e7-4d85-9bed-d53a7df4cbc3"
+  },
+  {
+   "id": "B-IB-1259",
+   "nombre": "Barranco del Tesoro",
+   "k": "ps",
+   "lat": 39.652623,
+   "lon": -0.893193,
+   "fu": "[deducido: se aparca en el carril / al inicio de la senda; criterio de Rafael 2026-12-12 09:32] OpenCanyon (punto «Derecha por senda» de la ficha, sobre una pista/carril «PR-CV 77 Chulilla-Sot de Chera» de OSM; CC BY-NC-SA 4.0) · https://www.opencanyon.org/es/canyon/86bba139-36c2-4a62-bf83-a7ac4ee43f73"
+  },
+  {
+   "id": "B-IB-1426",
+   "nombre": "Barranco de Setal Inferior",
+   "k": "pi",
+   "lat": 43.167721,
+   "lon": -3.51556,
+   "fu": "[deducido: se aparca en el carril / al inicio de la senda; criterio de Rafael 2026-12-12 09:32] OpenCanyon (punto «Izquierda» de la ficha, sobre una pista/carril de OSM; CC BY-NC-SA 4.0) · https://www.opencanyon.org/es/canyon/3e6a24d6-da09-402f-9856-460876f3dd19"
+  },
+  {
+   "id": "B-IB-1429",
+   "nombre": "Barranco del Baulalastras Superior",
+   "k": "pi",
+   "lat": 43.15001,
+   "lon": -3.50637,
+   "fu": "[deducido: se aparca en el carril / al inicio de la senda; criterio de Rafael 2026-12-12 09:32] OpenCanyon (punto «baulalastras SUP camino» de la ficha, sobre una pista/carril de OSM; CC BY-NC-SA 4.0) · https://www.opencanyon.org/es/canyon/5285868f-76a7-4c85-bc1a-c814cc0d7018"
+  },
+  {
+   "id": "B-IB-1616",
+   "nombre": "Cañón de Santa María",
+   "k": "ps",
+   "lat": 40.223443,
+   "lon": -2.060373,
+   "fu": "[deducido: se aparca en el carril / al inicio de la senda; criterio de Rafael 2026-12-12 09:32] [sin asignar] OpenCanyon (punto «Izquierda a barranco» de la ficha, sobre una pista/carril de OSM; CC BY-NC-SA 4.0) · https://www.opencanyon.org/es/canyon/656775bf-01e0-4561-8a8c-8eeb321a089d"
+  },
+  {
+   "id": "B-IB-1616",
+   "nombre": "Cañón de Santa María",
+   "k": "pi",
+   "lat": 40.224667,
+   "lon": -2.05892,
+   "fu": "[deducido: se aparca en el carril / al inicio de la senda; criterio de Rafael 2026-12-12 09:32] [sin asignar] OpenCanyon (punto «Barranco Santa María» de la ficha, sobre una pista/carril de OSM; CC BY-NC-SA 4.0) · https://www.opencanyon.org/es/canyon/656775bf-01e0-4561-8a8c-8eeb321a089d"
+  },
+  {
+   "id": "B-IB-1620",
+   "nombre": "Barranco de la Era",
+   "k": "ps",
+   "lat": 36.801767,
+   "lon": -3.182578,
+   "fu": "[deducido: se aparca en el carril / al inicio de la senda; criterio de Rafael 2026-12-12 09:32] [sin asignar] OpenCanyon (punto «Izquierda a barranco» de la ficha, sobre una pista/carril de OSM; CC BY-NC-SA 4.0) · https://www.opencanyon.org/es/canyon/36c23021-72bd-417b-b1a7-9fe77f2e6322"
+  },
+  {
+   "id": "B-IB-1620",
+   "nombre": "Barranco de la Era",
+   "k": "pi",
+   "lat": 36.798762,
+   "lon": -3.186872,
+   "fu": "[deducido: se aparca en el carril / al inicio de la senda; criterio de Rafael 2026-12-12 09:32] [sin asignar] OpenCanyon (punto «Barranco de la era» de la ficha, sobre una pista/carril de OSM; CC BY-NC-SA 4.0) · https://www.opencanyon.org/es/canyon/36c23021-72bd-417b-b1a7-9fe77f2e6322"
+  },
+  {
+   "id": "B-IB-1659",
+   "nombre": "Barranco del Arroyo de la Miel",
+   "k": "ps",
+   "lat": 36.448097,
+   "lon": -5.194038,
+   "fu": "[deducido: se aparca en el carril / al inicio de la senda; criterio de Rafael 2026-12-12 09:32] OpenCanyon (punto «Giro a la derecha» de la ficha, sobre una carretera local de OSM; CC BY-NC-SA 4.0) · https://www.opencanyon.org/es/canyon/2402ff37-4b30-4ffe-a5d4-a2bccc46d807"
+  },
+  {
+   "id": "B-IB-1660",
+   "nombre": "Barranco del Arroyo de los Chivos",
+   "k": "ps",
+   "lat": 36.457328,
+   "lon": -5.191636,
+   "fu": "[deducido: se aparca en el carril / al inicio de la senda; criterio de Rafael 2026-12-12 09:32] [sin asignar] OpenCanyon (punto «Torre electricidad» de la ficha, sobre una pista/carril de OSM; CC BY-NC-SA 4.0) · https://www.opencanyon.org/es/canyon/d6cbd351-a207-4cf5-a086-d7c31d9aff6c"
+  },
+  {
+   "id": "B-IB-1660",
+   "nombre": "Barranco del Arroyo de los Chivos",
+   "k": "pi",
+   "lat": 36.448195,
+   "lon": -5.19046,
+   "fu": "[deducido: se aparca en el carril / al inicio de la senda; criterio de Rafael 2026-12-12 09:32] [sin asignar] OpenCanyon (punto «Giro a la derecha» de la ficha, sobre una pista/carril de OSM; CC BY-NC-SA 4.0) · https://www.opencanyon.org/es/canyon/d6cbd351-a207-4cf5-a086-d7c31d9aff6c"
+  },
+  {
+   "id": "B-IB-1670",
+   "nombre": "Barranco de Dílar",
+   "k": "ps",
+   "lat": 37.067154,
+   "lon": -3.549072,
+   "fu": "[deducido: se aparca en el carril / al inicio de la senda; criterio de Rafael 2026-12-12 09:32] OpenCanyon (punto «cruce boca pesca» de la ficha, sobre una pista/carril «Camino de La Fábrica» de OSM; CC BY-NC-SA 4.0) · https://www.opencanyon.org/es/canyon/8d68915b-3a07-4720-93ae-30fa3ca467fd"
+  },
+  {
+   "id": "B-IB-1691",
+   "nombre": "Garganta Perdida",
+   "k": "pi",
+   "lat": 40.171016,
+   "lon": -6.000325,
+   "fu": "[deducido: se aparca en el carril / al inicio de la senda; criterio de Rafael 2026-12-12 09:32] OpenCanyon (punto «Intersección» de la ficha, sobre una calle de OSM; CC BY-NC-SA 4.0) · https://www.opencanyon.org/es/canyon/e6cdf534-1c9d-423f-b916-52ecfce89819"
+  },
+  {
+   "id": "B-IB-1714",
+   "nombre": "Barranco de los Pisaderos",
+   "k": "pi",
+   "lat": 40.074575,
+   "lon": -0.421665,
+   "fu": "[deducido: se aparca en el carril / al inicio de la senda; criterio de Rafael 2026-12-12 09:32] OpenCanyon (punto «Pista/remontar» de la ficha, sobre una pista/carril de OSM; CC BY-NC-SA 4.0) · https://www.opencanyon.org/es/canyon/9959c28c-d40d-403a-8b86-872e102590a7"
+  },
+  {
+   "id": "B-IB-1741",
+   "nombre": "Gargantilla del Topo",
+   "k": "pi",
+   "lat": 40.310312,
+   "lon": -4.855283,
+   "fu": "[deducido: se aparca en el carril / al inicio de la senda; criterio de Rafael 2026-12-12 09:32] OpenCanyon (punto «Entrada camino, encima piedra número 15» de la ficha, sobre una pista/carril de OSM; CC BY-NC-SA 4.0) · https://www.opencanyon.org/es/canyon/4dcfa668-b8a3-422a-80eb-9cec71899a43"
+  },
+  {
+   "id": "B-IB-1775",
+   "nombre": "Barranco de las Ánimas",
+   "k": "ps",
+   "lat": 38.51789,
+   "lon": -2.286107,
+   "fu": "[deducido: se aparca en el carril / al inicio de la senda; criterio de Rafael 2026-12-12 09:32] [sin asignar] OpenCanyon (punto «Derecha» de la ficha, sobre una pista/carril de OSM; CC BY-NC-SA 4.0) · https://www.opencanyon.org/es/canyon/070b2d6b-5bdf-4cfa-beab-3d07afa3fe69"
+  },
+  {
+   "id": "B-IB-1775",
+   "nombre": "Barranco de las Ánimas",
+   "k": "pi",
+   "lat": 38.515164,
+   "lon": -2.291741,
+   "fu": "[deducido: se aparca en el carril / al inicio de la senda; criterio de Rafael 2026-12-12 09:32] [sin asignar] OpenCanyon (punto «Izquierda» de la ficha, sobre una pista/carril de OSM; CC BY-NC-SA 4.0) · https://www.opencanyon.org/es/canyon/070b2d6b-5bdf-4cfa-beab-3d07afa3fe69"
+  },
+  {
+   "id": "B-IB-1794",
+   "nombre": "Barranco de los Toneleros",
+   "k": "ps",
+   "lat": 28.539615,
+   "lon": -16.266432,
+   "fu": "[deducido: se aparca en el carril / al inicio de la senda; criterio de Rafael 2026-12-12 09:32] OpenCanyon (punto «Vista a la derecha del camino.» de la ficha, sobre una pista/carril de OSM; CC BY-NC-SA 4.0) · https://www.opencanyon.org/es/canyon/5092cdfe-a023-4418-88e1-9b5cac8ad85a"
+  },
+  {
+   "id": "B-IB-1795",
+   "nombre": "Barranc del Pla dels Domenges",
+   "k": "ps",
+   "lat": 40.631048,
+   "lon": 0.176783,
+   "fu": "[deducido: se aparca en el carril / al inicio de la senda; criterio de Rafael 2026-12-12 09:32] [sin asignar] OpenCanyon (punto «Puerta/sendero PR izquierda!» de la ficha, sobre una pista/carril de OSM; CC BY-NC-SA 4.0) · https://www.opencanyon.org/es/canyon/fc6e6460-ea92-4278-9df2-cae60bc30ace"
+  },
+  {
+   "id": "B-IB-1795",
+   "nombre": "Barranc del Pla dels Domenges",
+   "k": "pi",
+   "lat": 40.627203,
+   "lon": 0.171742,
+   "fu": "[deducido: se aparca en el carril / al inicio de la senda; criterio de Rafael 2026-12-12 09:32] [sin asignar] OpenCanyon (punto «Puertas» de la ficha, sobre una pista/carril de OSM; CC BY-NC-SA 4.0) · https://www.opencanyon.org/es/canyon/fc6e6460-ea92-4278-9df2-cae60bc30ace"
+  },
+  {
+   "id": "B-IB-1816",
+   "nombre": "Barranco de Lere",
+   "k": "ps",
+   "lat": 28.406293,
+   "lon": -16.417335,
+   "fu": "[deducido: se aparca en el carril / al inicio de la senda; criterio de Rafael 2026-12-12 09:32] [sin asignar] OpenCanyon (punto «Bajada izquierda al barranco» de la ficha, sobre una pista/carril «Pista Boca del Valle» de OSM; CC BY-NC-SA 4.0) · https://www.opencanyon.org/es/canyon/bfbedf84-fe50-4351-8455-a5969b9ee373"
+  },
+  {
+   "id": "B-IB-1816",
+   "nombre": "Barranco de Lere",
+   "k": "pi",
+   "lat": 28.409412,
+   "lon": -16.412798,
+   "fu": "[deducido: se aparca en el carril / al inicio de la senda; criterio de Rafael 2026-12-12 09:32] [sin asignar] OpenCanyon (punto «Pasar la valla» de la ficha, sobre una pista/carril de OSM; CC BY-NC-SA 4.0) · https://www.opencanyon.org/es/canyon/bfbedf84-fe50-4351-8455-a5969b9ee373"
+  },
+  {
+   "id": "B-IB-1992",
+   "nombre": "Barranco Fte de Alcoy",
+   "k": "pi",
+   "lat": 39.186917,
+   "lon": -0.667207,
+   "fu": "[deducido: se aparca en el carril / al inicio de la senda; criterio de Rafael 2026-12-12 09:32] OpenCanyon (punto «Bajada a cauce campo a través» de la ficha, sobre una pista/carril de OSM; CC BY-NC-SA 4.0) · https://www.opencanyon.org/es/canyon/1831a73d-21a9-41c3-a972-1ebcdc2a16e2"
+  }
+ ]
+}
