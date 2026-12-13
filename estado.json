@@ -1,8 +1,8 @@
 {
  "v": 1,
- "generado": "2026-12-12T23:42:44Z",
+ "generado": "2026-12-13T01:09:31Z",
  "aludes": {
-  "generado": "2026-12-12T23:36:24Z",
+  "generado": "2026-12-13T01:05:58Z",
   "temporada": true,
   "vigilar": true,
   "ultimo_boletin": "2026-12-13T00:00:00+01:00",
@@ -14,12 +14,14 @@
    "meteofrance"
   ],
   "errores": [],
-  "max_horas": 24
+  "max_horas": 24,
+  "vigente_hasta": "2026-12-14T22:59:59Z",
+  "caducado": false
  },
  "datos_mapa": {
   "fecha": "2026-12-12T16:47:35Z",
   "ultimo_cambio": "2026-12-12T16:47:31Z",
   "max_horas": 72
  },
- "reglas": "Avisar solo si se para: aludes.generado con más de 24 h cuando aludes.vigilar es true (diciembre–mayo o con boletines activos); datos_mapa.fecha con más de 3 días."
+ "reglas": "Avisar si aludes.caducado es true con aludes.vigilar true (todos los boletines han caducado). Avisar también si se para: aludes.generado con más de 24 h cuando aludes.vigilar es true (diciembre–mayo o con boletines activos); datos_mapa.fecha con más de 3 días."
 }
