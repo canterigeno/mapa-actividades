@@ -112,6 +112,29 @@ def entrada_caaml(b, dia, bol_url):
     return e
 
 
+def plantilla(cfg, rid):
+    """v4.12 (2026-12-13, enlaces de aludes): plantilla del enlace al boletín de ESA microzona. «porZona» (lista [re, url]) manda sobre «bol»."""
+    for rx, u in cfg.get('porZona') or []:
+        if re.search(rx, rid or ''):
+            return u
+    return cfg.get('bol')
+
+
+def url_bol(tpl, dia, rid, pub):
+    """Rellena {d} (día del boletín), {id} (microzona EAWS) y {p} (día de publicación en Madrid). Sin {p} conocido → None (la web usa «web»)."""
+    if not tpl:
+        return None
+    p = None
+    if pub:
+        try:
+            p = dt.datetime.fromisoformat(pub.replace('Z', '+00:00')).astimezone(MAD).date().isoformat()
+        except ValueError:
+            p = pub[:10]
+    if '{p}' in tpl and not p:
+        return None
+    return tpl.replace('{d}', dia).replace('{id}', rid or '').replace('{p}', p or '')
+
+
 def mezcla(a, b):
     """Dos entradas del mismo día (dos boletines que tocan la misma microzona): vale la peor y se juntan problemas."""
     if a is None:
@@ -224,13 +247,17 @@ def fuente_eaws(cfg, dias, hereda):
             break
     for d, bs in vistos.items():
         for b in bs:
-            e = entrada_caaml(b, d, cfg.get('bol'))
+            e = entrada_caaml(b, d, None)
             ult_pub = max(filter(None, [ult_pub, e.get('pub')]), default=None)
             for r in b.get('regions') or []:
                 rid = r.get('regionID')
                 for fino in hereda.get(rid, [rid]):
                     lst = out.setdefault(fino, {})
-                    lst[d] = mezcla(lst.get(d), dict(e, via=rid) if fino != rid else e)
+                    ef = dict(e, via=rid) if fino != rid else dict(e)
+                    u = url_bol(plantilla(cfg, fino), d, fino, e.get('pub'))  # v4.12: enlace al boletín de ESA microzona
+                    if u:
+                        ef['url'] = u
+                    lst[d] = mezcla(lst.get(d), ef)
     return {k: [v[d] for d in sorted(v)] for k, v in out.items()}, ult_pub
 
 

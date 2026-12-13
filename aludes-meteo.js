@@ -30,10 +30,10 @@
     aemetAr: ['AEMET — BPA del Pirineo aragonés (PDF)', AE + 'BPA_PirineoAragones.pdf', 'Copia en PDF del mismo boletín de Aragón', 'o'],
     alurte: ['A Lurte — Centro de gestión de riesgos de montaña', 'https://www.alurte.es/', 'Observación, formación y gestión del riesgo en el Pirineo aragonés; no emite boletín propio (remite al de Aragón)', 'i'],
     icgc: ['ICGC — Butlletí de perill d\'allaus (Pirineu de Catalunya)', 'https://bpa.icgc.cat/', 'Boletín oficial de aludes de la Generalitat por zonas del Pirineo catalán. Diario en temporada', 'o'],
-    lauegi: ['Centre de Lauegi d\'Aran — boletín de aludes', 'https://lauegi.report/', 'Boletín oficial del Conselh Generau d\'Aran para la Val d\'Aran. Diario en temporada', 'o'],
+    lauegi: ['Centre de Lauegi d\'Aran — boletín de aludes', 'https://lauegi.report/bulletin/latest', 'Boletín oficial del Conselh Generau d\'Aran para la Val d\'Aran. Diario en temporada', 'o'],
     aemetCat: ['AEMET — BPA del Pirineo catalán (PDF)', AE + 'BPA_Pirineo_Cat.pdf', 'Boletín de AEMET; diario en campaña (el 10/12/2026 aún mostraba el fin de la campaña anterior)', 'o'],
     aemetNav: ['AEMET — BPA del Pirineo navarro (PDF)', AE + 'BPA_Pirineo_Nav.pdf', 'Único boletín oficial de aludes de Navarra; diario en campaña (el 10/12/2026 aún no había empezado la campaña 2026-27)', 'o'],
-    andorra: ['Servei Meteorològic Nacional d\'Andorra — estat de la neu', 'https://www.meteo.ad/estatneu', 'Butlletí oficial del perill d\'allaus de Andorra (3 zonas) y espesores de nieve. Cada 1–2 días', 'o'],
+    andorra: ['Servei Meteorològic Nacional d\'Andorra — estat de la neu', 'https://www.meteo.ad/es/estadonieve', 'Butlletí oficial del perill d\'allaus de Andorra (3 zonas) y espesores de nieve. Cada 1–2 días', 'o'],
     mfPyr: ['Météo-France — BERA Pirineos (por macizo)', 'https://meteofrance.com/meteo-montagne/pyrenees/risques-avalanche', 'Boletín oficial francés de riesgo de aludes; elige el macizo en la página. Diario (~16 h)', 'o'],
     mfAlpN: ['Météo-France — BERA Alpes del Norte', 'https://meteofrance.com/meteo-montagne/alpes-du-nord/risques-avalanche', 'Boletín oficial por macizo (elige el macizo en la página). Diario', 'o'],
     mfAlpS: ['Météo-France — BERA Alpes del Sur', 'https://meteofrance.com/meteo-montagne/alpes-du-sud/risques-avalanche', 'Boletín oficial por macizo (elige el macizo en la página). Diario', 'o'],
@@ -43,7 +43,7 @@
     aemetBPA: ['AEMET — todos los boletines de peligro de aludes', 'https://www.aemet.es/es/eltiempo/prediccion/montana/boletin_peligro_aludes', 'Índice de los PDF de AEMET por zona', 'o'],
     slf: ['SLF — boletín de aludes de Suiza', 'https://www.slf.ch/en/avalanche-bulletin-and-snow-situation/', 'Boletín oficial nacional; dos veces al día (8 h y 17 h)', 'o'],
     whiterisk: ['WhiteRisk (SLF)', 'https://whiterisk.ch/en/conditions', 'Boletín, condiciones y planificación de rutas del SLF', 'o'],
-    euregio: ['Euregio avalanche.report (Tirol, Südtirol, Trentino)', 'https://avalanche.report/', 'Boletín oficial transfronterizo; a las 17 h con actualización a las 8 h', 'o'],
+    euregio: ['Euregio avalanche.report (Tirol, Südtirol, Trentino y Carintia)', 'https://es.avalanche.report/bulletin/latest', 'Boletín oficial transfronterizo; a las 17 h con actualización a las 8 h', 'o'],
     lawinen: ['Lawinenwarndienste Österreich', 'https://www.lawinen.at/', 'Portal de los servicios de aludes de cada Land de Austria', 'o'],
     bayern: ['Lawinenwarndienst Bayern', 'https://lawinenwarndienst.bayern.de/', 'Boletín oficial de los Alpes bávaros. Diario', 'o'],
     meteomont: ['Meteomont (Carabinieri)', 'https://meteomont.carabinieri.it/', 'Boletín de aludes de Italia (Apeninos y zonas sin servicio regional)', 'o'],
@@ -178,12 +178,12 @@
     const pick = s => { const e = cuando ? siguiente(s, id, t) : entrada(s, id, t); return e && e.n != null ? e : null; };
     let best = null;
     for (const s of srcsDe(id, modo)) { const e = pick(s); if (!e) continue;
-      if (modo !== 'max') return {n: e.n, src: s, e}; if (!best || e.n > best.n) best = {n: e.n, src: s, e}; }
+      if (modo !== 'max') return {n: e.n, src: s, e, id}; if (!best || e.n > best.n) best = {n: e.n, src: s, e, id}; }
     return best; }
   function ultimo(id, modo) {   // {n, src, e} del último boletín ya no vigente (histórico), de las fuentes del selector
     if (!PAQ || !FUE || !id) return null; const t = ahora(); let b = null;
     for (const s of srcsDe(id, modo)) { const e = ultimaDe(s, id, t); if (!e) continue; const k = tms(e.hasta) != null ? 1e15 + tms(e.hasta) : tms(e.d + 'T23:59:59') || 0;
-      if (!b || k > b.k) b = {n: e.n, src: s, e, k}; }
+      if (!b || k > b.k) b = {n: e.n, src: s, e, k, id}; }
     return b; }
   // Próximo instante en que cambia lo vigente: un «desde» o «hasta» del paquete, o la medianoche de Madrid (cambia «hoy»/«mañana»).
   let EPOCA = 0, CORTE = -Infinity, HAYV = null, tmH = 0;
@@ -207,7 +207,7 @@
   const cajaHist = n => n == null ? '' : `<span class="almn almnH" title="Histórico: ya no vale">${n === 0 ? 'sin nieve / sin nivel' : n + ' · ' + NIV[n][1]} — histórico</span>`;
   function sinVigHTML(id, modo) {
     const u = ultimo(id, modo);
-    return `<div class="almsinv">${sinVigTxt(u)}</div>` + (u ? `<details class="almx almhist"><summary>Ver el último como histórico (no vale para ahora)</summary><div class="almhis"><b>HISTÓRICO</b> ${cajaHist(u.n)} <small>(${esc(nomF(u.src))})</small>${fechaBol(u.e, u.src)}</div></details>` : ''); }
+    return `<div class="almsinv">${sinVigTxt(u)}</div>` + (u ? `<details class="almx almhist"><summary>Ver el último como histórico (no vale para ahora)</summary><div class="almhis"><b>HISTÓRICO</b> ${cajaHist(u.n)} <small>(${esc(nomF(u.src))})</small>${fechaBol(u.e, u.src, id)}</div></details>` : ''); }
   const PROB = {new_snow: ['❄️', 'Nieve reciente', 'La nieve nueva aún no se ha asentado: aludes durante la nevada y los días siguientes.'],
     wind_slab: ['🌬️', 'Placas de viento', 'El viento acumula nieve en placas (detrás de crestas, collados y cambios de pendiente): rompen al pisarlas.'],
     persistent_weak_layers: ['🧱', 'Capas débiles persistentes', 'Una capa frágil enterrada puede romper con poco peso y días después de nevar; no se ve desde fuera.'],
@@ -245,8 +245,20 @@
   function viejoTxt(e) {   // aviso de dato desfasado: publicado hace más de 24 h y ya fuera de su validez (o sin validez conocida)
     const t = Date.parse(e.pub || e.d); if (isNaN(t)) return ''; const h = (Date.now() - t) / 36e5, fin = Date.parse(e.hasta || '');
     return h > 24 && (isNaN(fin) || fin < Date.now()) ? '<div class="almviejo">⚠️ Dato de hace más de 24 h: puede estar desfasado.</div>' : ''; }
-  function fechaBol(e, src) {
-    const f = FUE.fuentes[src] || {}, url = e.url || f.bol || f.web;
+  // v4.12 (2026-12-13, enlaces de aludes; encargo de Rafael 16:38): el enlace lleva al boletín de ESA microzona (macizo/región), no a la portada.
+  //   Plantilla de aludes-fuentes.json: «porZona» [expresión, url] manda sobre «bol»; {d} día del boletín («latest» sin dato), {id} microzona, {p} día de publicación.
+  //   Se calcula aquí (no se fía del «url» guardado en el paquete, que podía venir con una ruta vieja rota, p. ej. aludes.aragon.es/bulletin/…).
+  const diaP = s => { try { return new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date(s)); } catch (x) { return String(s).slice(0, 10); } };
+  function urlF(src, id, e) {
+    const f = (FUE && FUE.fuentes[src]) || {}; let t = f.bol;
+    for (const z of f.porZona || []) { try { if (id && new RegExp(z[0]).test(id)) { t = z[1]; break; } } catch (x) {} }
+    if (!t) return (e && e.url) || f.web || '';
+    const p = e && e.pub && !isNaN(Date.parse(e.pub)) ? diaP(e.pub) : null;
+    if (/\{p\}/.test(t) && !p) return f.web || '';
+    if (!id) t = t.replace(/[?&]region=\{id\}/, '');
+    return t.replace('{d}', e && /^\d{4}-\d\d-\d\d$/.test(e.d || '') ? e.d : 'latest').replace('{id}', id || '').replace('{p}', p || ''); }
+  function fechaBol(e, src, id) {
+    const url = urlF(src, id, e);
     return `<div class="almfch">📅 ${e.pdf ? 'Boletín del ' + fHora(e.d) : e.pub ? `Boletín publicado el ${fHora(e.pub)}` : `Máximo de los boletines del ${fHora(e.d)} (EAWS)`}${e.hasta ? ` · válido hasta ${fHora(e.hasta)}` : ' · <b>sin vigencia acreditada</b>'}${url ? ` · <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">boletín original ›</a>` : ''}</div>`; }
   function explica(v, compacto) {   // nivel + frase + problemas + rosa + fecha (la «explicación sencilla»)
     const e = v.e, n = v.n, {s, min} = aspectos(e);
@@ -255,7 +267,7 @@
     const ros = n > 0 ? rosa(e, n) : '';
     return `<div class="almexp"><div class="almexn">${caja(n)}${e.auto ? ' <small>(leído del PDF; compruébalo)</small>' : ''}</div>${detalleNivel(e)}<p class="almfr">${FRASE[n] || ''}</p>`
       + (pr || ros ? `<div class="almpr">${ros ? `<div class="almrw">${ros}<small>${s.size === 8 ? 'Todas las orientaciones' : 'Orientaciones peligrosas'}${min ? `<br>por encima de ${cotaTxt(min)}` : ''}</small></div>` : ''}${pr ? `<ul class="almpl">${pr}</ul>` : ''}</div>` : '')
-      + fechaBol(e, v.src) + viejoTxt(e) + '</div>'; }
+      + fechaBol(e, v.src, v.id) + viejoTxt(e) + '</div>'; }
   function estadoFuente(s, id) {   // texto corto de una fuente sin boletín vigente ahora
     const f = PAQ.f && PAQ.f[s] || {}; if (f.pdf && f.pdf.campana === false) return `fuera de campaña${f.pdf.fecha ? ' (último PDF del ' + fHora(f.pdf.fecha) + ')' : ''}`;
     const u = ultimaDe(s, id, ahora()), ut = u ? ` — último: para el ${fTxt(u.d)}, ${finTxt(u)}` : '';
@@ -264,7 +276,7 @@
     return 'sin boletín vigente para esta microzona' + ut; }
   function fuentesHTML(id) {   // TODAS las fuentes que cubren el punto, con la ⭐ recomendada y si no coinciden (solo boletines VIGENTES)
     const r = regla(id), fs = fuentesDe(id), rec = fs[0], vs = [], t = ahora();
-    const li = fs.map(s => { const f = FUE.fuentes[s] || {}, e0 = entrada(s, id, t), e = e0 && e0.n != null ? e0 : null, url = (e && e.url) || f.bol || f.web;
+    const li = fs.map(s => { const f = FUE.fuentes[s] || {}, e0 = entrada(s, id, t), e = e0 && e0.n != null ? e0 : null, url = urlF(s, id, e);
       if (e && e.n != null && s !== 'eaws') vs.push([s, e.n]);
       return `<li${s === rec ? ' class="almrecf"' : ''}>${s === rec ? '<b class="almstar">⭐ recomendada para esta zona</b><br>' : ''}<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(f.n || s)}</a> ${e && e.n != null ? caja(e.n) : `<small>— ${estadoFuente(s, id)}</small>`}`
         + `${e ? `<br><small>${e.pdf ? 'PDF del ' + fHora(e.d) : e.pub ? 'publicado ' + fHora(e.pub) : 'máximo de los boletines del ' + fHora(e.d)} · válido hasta ${fHora(e.hasta)} · ${esc(f.cada || '')}</small>` : `<br><small>${esc(f.cada || '')}</small>`}${s === rec && r.motivo ? `<br><small class="almpor">Por qué: ${esc(r.motivo)}</small>` : ''}</li>`; }).join('');
