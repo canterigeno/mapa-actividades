@@ -2304,6 +2304,7 @@ window.confirmaPk = () => { if (!MARCANDO || !MKPK) return; const {id, k} = MARC
   if (otro && otro.alt && p) { avisoMarca(''); confirma({tipo: 'parking', id_actividad: id, tipo_actividad: tipoAct(p), ...(p.yo ? {capa: pkCapa(p)} : {}), nombre_actividad: p.n, k, alternativo: true,
     parking: 'Parking alternativo (' + PKNOM(p, k) + ')', la: +ll.lat.toFixed(6), lo: +ll.lng.toFixed(6), nota: 'otro parking más; el que ya había sigue siendo válido', dist_al_punto_m: Math.round(map.distance([ll.lat, ll.lng], [p.la, p.lo]))}, [p.la, p.lo]); return; }
   guardaPk(id, k, ll.lat, ll.lng, '');
+  setTimeout(() => { if (MIOS[id] && MIOS[id][k]) proponParking(id, k); }, 250);   // v4.07: directo a «Revisa antes de enviar» (Enviar o Guardar en la lista)
   if (otro && p) {   // v3.75: el parking que ya había pasa a la otra posición, sin moverse de sitio
     const o = k === 's' ? 'i' : 's', antesO = MIOS[id] && MIOS[id][o] ? {...MIOS[id][o]} : null;
     MIOS[id][o] = otro.mal ? {la: otro.la, lo: otro.lo, f: new Date().toISOString(), mv: 1, x: 1} : {la: otro.la, lo: otro.lo, f: new Date().toISOString(), mv: 1, ...(otro.sa ? {sa: 1} : {})};
@@ -2341,7 +2342,7 @@ $('marcaX').onclick = () => { MARCANDO = null; quitaMk(); DESHACER = null; aviso
 // v1.25 (E-067): guardar con «↩ Deshacer».
 const nomPk = (p, k) => p.t === 'b' ? PK[k].t.toLowerCase() : p.t === 'f' ? (k === 's' ? 'parking de inicio' : 'parking de fin') : 'parking';
 let DESHACER = null;
-function guardaPk(id, k, la, lo, como) {
+function guardaPk(id, k, la, lo, como) { setTimeout(() => { try { lotePinta(); } catch (e) {} }, 0);
   const p = pkP(id); if (!p) return;
   DESHACER = {id, k, antes: MIOS[id] && MIOS[id][k] ? {...MIOS[id][k]} : null};
   MIOS[id] = MIOS[id] || {n: p.n}; MIOS[id][k] = {la: +(+la).toFixed(6), lo: +(+lo).toFixed(6), f: new Date().toISOString()};
@@ -2585,7 +2586,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v4.06';
+const APP_V = 'v4.07';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
@@ -2648,7 +2649,7 @@ cargar();
 // (un número al azar guardado en este navegador, no identifica a nadie). Sin cobertura, la propuesta queda «pendiente de envío» y se manda
 // sola al volver la conexión. Registro de lo enviado en este dispositivo: «Mis propuestas».
 const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScV536HoYBmnX16zdvjXRYb89ZudhUi_K6WHa14-i85tzaNeA/formResponse', FORM_CAMPO = 'entry.77776280';
-const PROP_KEY = 'e079-propuestas-v1', DISP_KEY = 'e079-dispositivo', PROP_LIM_DIA = 10, PROP_MIN_MS = 3000, CERCA_M = 100;
+const PROP_KEY = 'e079-propuestas-v1', DISP_KEY = 'e079-dispositivo', PROP_LIM_DIA = 30, PROP_MIN_MS = 1500, CERCA_M = 100;
 const SERV = [['agua', 'Agua potable'], ['grises', 'Vaciado de grises'], ['negras', 'Vaciado de negras / WC químico'], ['luz', 'Electricidad'],
   ['ducha', 'Ducha'], ['wc', 'WC'], ['basura', 'Basura'], ['wifi', 'Wifi'], ['cobertura', 'Cobertura 4G/5G'], ['sombra', 'Sombra'],
   ['tranquilo', 'Tranquilo de noche'], ['grande', 'Apto furgo / autocaravana grande']];
@@ -2675,15 +2676,25 @@ $('propX').onclick = cierraProp;
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('propD').hidden) cierraProp(); });
 
 // --- 1) PARKING: tras marcarlo («📍 Marcar/Corregir», flujo de la v1.25), «📤 Enviar propuesta» ---
+// v4.07: la propuesta de un parking marcado (sirve también para la lista de cambios y para avisar de lo que queda SIN ENVIAR)
+function pkPropuesta(id, k) { const p = pkP(id), m = MIOS[id] && MIOS[id][k]; if (!p || !m || m.x) return null;
+  const antes = ORIG[id] && ORIG[id][k === 's' ? 'ps' : 'pi'];
+  return {tipo: 'parking', id_actividad: id, tipo_actividad: tipoAct(p), ...(p.yo ? {capa: pkCapa(p)} : {}),
+    nombre_actividad: p.n, k, parking: PKNOM(p, k), la: m.la, lo: m.lo, antes: antes ? {la: antes.la, lo: antes.lo, fuente: String(antes.fu || '').slice(0, 200)} : null,
+    dist_al_punto_m: Math.round(map.distance([m.la, m.lo], [p.la, p.lo])),
+    ...(() => { const o = k === 's' ? 'i' : 's', mo = MIOS[id] && MIOS[id][o]; return mo && mo.mv ? (mo.x ? {quitar: {k: o, la: mo.la, lo: mo.lo, nota: 'el parking que había está MAL según quien propone: quitarlo'}} : mo.sa ? {sin_asignar: true, tambien: {k: o, la: mo.la, lo: mo.lo, nota: 'dos parkings SIN ASIGNAR: quien propone no sabe cuál es el de arriba y cuál el de abajo'}} : {tambien: {k: o, parking: PKNOM(p, o), la: mo.la, lo: mo.lo, nota: 'el parking que ya había pasa a ser el ' + PKNOM(p, o) + ' (mismo sitio, confirmado por quien propone)'}}) : {}; })()}; }
 window.proponParking = (id, k) => {
   const p = pkP(id), m = MIOS[id] && MIOS[id][k]; if (!p || !m) return estado('Primero marca el parking.');
   if (pkLejos(p, m.la, m.lo)) { avisoMarca(txtLejos(p, m.la, m.lo) + ` <button type="button" data-on="marcaParking" data-a="${encA(id, k)}">📍 Corregir</button>`); return; }   // E-097: tampoco se envía
-  const antes = ORIG[id] && ORIG[id][k === 's' ? 'ps' : 'pi'];
-  confirma({tipo: 'parking', id_actividad: id, tipo_actividad: tipoAct(p), ...(p.yo ? {capa: pkCapa(p)} : {}),
-    nombre_actividad: p.n, k, parking: PKNOM(p, k), la: m.la, lo: m.lo, antes: antes ? {la: antes.la, lo: antes.lo, fuente: String(antes.fu || '').slice(0, 200)} : null,
-    dist_al_punto_m: Math.round(map.distance([m.la, m.lo], [p.la, p.lo])),
-    ...(() => { const o = k === 's' ? 'i' : 's', mo = MIOS[id] && MIOS[id][o]; return mo && mo.mv ? (mo.x ? {quitar: {k: o, la: mo.la, lo: mo.lo, nota: 'el parking que había está MAL según quien propone: quitarlo'}} : mo.sa ? {sin_asignar: true, tambien: {k: o, la: mo.la, lo: mo.lo, nota: 'dos parkings SIN ASIGNAR: quien propone no sabe cuál es el de arriba y cuál el de abajo'}} : {tambien: {k: o, parking: PKNOM(p, o), la: mo.la, lo: mo.lo, nota: 'el parking que ya había pasa a ser el ' + PKNOM(p, o) + ' (mismo sitio, confirmado por quien propone)'}}) : {}; })()}, [p.la, p.lo]);
+  confirma(pkPropuesta(id, k), [p.la, p.lo]);
 };
+// v4.07 (Rafael voz 2026-12-13 11:44: «se quedan ahí atrás y parece que se han enviado pero no»): parkings marcados en este móvil que NO
+// se han enviado nunca. Cuentan en el botón «📦 N por enviar» y entran solos en la lista al revisarla.
+function pkSinEnviar() { const out = [];
+  for (const id in MIOS) for (const k of ['s', 'i']) { const m = MIOS[id] && MIOS[id][k]; if (!m || m.mv || m.x || !pkP(id)) continue;
+    const x = pkPropuesta(id, k); if (!x || pkLejos(pkP(id), m.la, m.lo)) continue;
+    const r = Object.assign({}, x); if (PROPS.some(y => claveProp(y) === claveProp(r)) || LOTE.some(y => loteClave(y) === loteClave(r))) continue; out.push(x); }
+  return out; }
 
 // --- 1b) v3.77: ENLACE A LA RUTA DE WIKILOC de un barranco que no lo tiene (solo la página de la ruta, https://*.wikiloc.com/…, nunca la descarga) ---
 const wlValida = u => { u = String(u || '').trim(); if (!/^https:\/\//i.test(u) || u.length > 400) return null; try { const x = new URL(u);
@@ -2818,10 +2829,10 @@ function loteMete(x) { const c = loteClave(x), i = LOTE.findIndex(y => loteClave
 function lotePinta() { let b = $('loteBtn'); if (!b) { b = document.createElement('button'); b.id = 'loteBtn'; b.type = 'button'; b.dataset.on = 'loteRevisa';
     b.style.cssText = 'position:fixed;right:10px;bottom:84px;z-index:1200;padding:10px 14px;border-radius:22px;border:0;background:#1565c0;color:#fff;font-weight:700;box-shadow:0 2px 8px #0006';
     document.body.appendChild(b); }
-  b.hidden = !LOTE.length; b.textContent = `📦 ${LOTE.length} por enviar`; }
+  const n = LOTE.length + (typeof pkSinEnviar === 'function' ? pkSinEnviar().length : 0); b.hidden = !n; b.textContent = `📦 ${n} por enviar`; }
 const loteTxt = x => x.tipo === 'wikiloc' ? 'Ruta de Wikiloc' : x.tipo === 'punto' ? x.punto : x.parking;
 const loteDist = m => m >= 1000 ? (m / 1000).toFixed(1) + ' km' : m + ' m';
-window.loteRevisa = () => { if (!LOTE.length) { lotePinta(); return; }
+window.loteRevisa = () => { const se = pkSinEnviar(); if (se.length) { LOTE.push(...se); loteGuarda(); } if (!LOTE.length) { lotePinta(); return; }
   abreProp('Revisa los cambios antes de enviar', `<p><small>${LOTE.length} cambio${LOTE.length > 1 ? 's' : ''} guardado${LOTE.length > 1 ? 's' : ''} en este móvil. Quita los que no quieras y envíalos todos juntos.</small></p>
   <table class="ptab">${LOTE.map((x, i) => `<tr><td><b>${esc(loteTxt(x))}</b><br><small>${esc(x.nombre_actividad || '')}${x.la != null ? ' · ' + x.la + ', ' + x.lo : ''}${x.dist_al_punto_m != null ? ' · a ' + loteDist(x.dist_al_punto_m) + ' del punto' : ''}</small></td><td><button type="button" data-lq="${i}" aria-label="Quitar de la lista">✕</button></td></tr>`).join('')}</table>
   <div id="miniMapa"></div>
@@ -2834,7 +2845,7 @@ window.loteRevisa = () => { if (!LOTE.length) { lotePinta(); return; }
   $('propC').querySelectorAll('[data-lq]').forEach(b => { b.onclick = () => { LOTE.splice(+b.dataset.lq, 1); loteGuarda(); cierraProp(); if (LOTE.length) loteRevisa(); }; });
   $('lSeg').onclick = () => cierraProp();
   $('lEnv').onclick = async () => {
-    if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa la lista un momento antes de enviar.');
+    { const w = PROP_MIN_MS - (Date.now() - PROP_ABIERTA); if (w > 0) { estado('Enviando…'); await new Promise(r => setTimeout(r, w)); } }
     let n = 0, rep = 0; const ahora = new Date().toISOString(), resto = [];
     for (const x of LOTE) { const r = Object.assign({v: 1, app: APP_V, fecha: ahora, disp: dispositivo(), lote: LOTE.length}, x);
       if (PROPS.some(y => claveProp(y) === claveProp(r))) { rep++; continue; }
@@ -2865,11 +2876,11 @@ window.confirmaPunto = () => { if (!MARCANDO || !MARCANDO.punto || !MKPK) return
 
 // --- 4) ENVÍO (con cola sin cobertura) ---
 async function envia(x) {
-  if (Date.now() - PROP_ABIERTA < PROP_MIN_MS) return estado('Revisa el resumen un momento antes de enviar.');
+  { const w = PROP_MIN_MS - (Date.now() - PROP_ABIERTA); if (w > 0) { estado('Enviando…'); await new Promise(r => setTimeout(r, w)); } }   // v4.07: antes se negaba en silencio y parecía enviado
   if (enviadasHoy() >= PROP_LIM_DIA) return estado(`Máximo ${PROP_LIM_DIA} propuestas al día desde este dispositivo. Prueba mañana.`);
   const r = Object.assign({v: 1, app: APP_V, fecha: new Date().toISOString(), disp: dispositivo()}, x);
   if (PROPS.some(y => claveProp(y) === claveProp(r))) { cierraProp(); return estado('Esa propuesta ya estaba enviada o en cola.'); }
-  PROPS.push(r); guardaProps(); cierraProp();
+  PROPS.push(r); guardaProps(); cierraProp(); try { lotePinta(); } catch (e) {}
   await mandaPendientes();
   const y = PROPS[PROPS.length - 1];
   if (x.tipo === 'buzon') { estado(y.enviada ? '✅ Mensaje enviado. ¡Gracias!' + (x.correo ? ' Te contestaremos a tu correo.' : '') : '📴 Sin conexión: el mensaje queda guardado y se enviará solo al volver la cobertura.'); pintaMisProps(); return; }
