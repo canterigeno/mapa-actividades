@@ -1,4 +1,4 @@
-{"que": "Cavidades de Espeleoíndex cuya ficha dice «Coordenades aproximades» en «Situació» (solo ese dato). Lo genera verificador/espeleoindex_aprox.py; lo aplica verificador/espeleoindex.py.", "actualizado": "2026-12-10 09:01 UTC", "leidas": 4916, "aproximadas": 1126,"cavitats":{
+{"que": "Cavidades de Espeleoíndex cuya ficha dice «Coordenades aproximades» en «Situació» (solo ese dato). Lo genera verificador/espeleoindex_aprox.py; lo aplica verificador/espeleoindex.py.", "actualizado": "2026-12-13 16:40 UTC", "leidas": 4918, "aproximadas": 1125,"cavitats":{
 "1":{"aprox":false,"leida":"2026-12-10","mod":"2026-12-07 16:19:45"},
 "2":{"aprox":false,"leida":"2026-12-10","mod":"2026-05-02 11:54:50"},
 "3":{"aprox":false,"leida":"2026-12-10","mod":"2026-05-01 18:04:44"},
@@ -967,7 +967,7 @@
 "985":{"aprox":false,"leida":"2026-12-10","mod":"2012-11-17 12:42:01"},
 "986":{"aprox":false,"leida":"2026-12-10","mod":"2012-11-17 12:42:56"},
 "987":{"aprox":false,"leida":"2026-12-10","mod":"2012-11-17 12:42:56"},
-"988":{"aprox":false,"leida":"2026-12-10","mod":"2012-11-17 12:42:56"},
+"988":{"aprox":false,"leida":"2026-12-13","mod":"2026-12-12 20:23:43"},
 "989":{"aprox":false,"leida":"2026-12-10","mod":"2014-11-01 15:12:31"},
 "990":{"aprox":false,"leida":"2026-12-10","mod":"2024-10-20 11:01:38"},
 "991":{"aprox":true,"leida":"2026-12-10","mod":"2016-11-27 06:31:19","frase":"Coordenades aproximades"},
@@ -2009,7 +2009,7 @@
 "2027":{"aprox":false,"leida":"2026-12-10","mod":"2013-06-02 16:15:49"},
 "2028":{"aprox":false,"leida":"2026-12-10","mod":"2025-02-21 12:56:11"},
 "2029":{"aprox":false,"leida":"2026-12-10","mod":"2013-06-09 14:53:19"},
-"2030":{"aprox":true,"leida":"2026-12-10","mod":"2013-06-09 15:47:59","frase":"Coordenades aproximades"},
+"2030":{"aprox":false,"leida":"2026-12-13","mod":"2026-12-13 11:50:14"},
 "2031":{"aprox":false,"leida":"2026-12-10","mod":"2013-06-11 07:06:08"},
 "2032":{"aprox":false,"leida":"2026-12-10","mod":"2013-06-15 15:52:38"},
 "2033":{"aprox":true,"leida":"2026-12-10","mod":"2013-06-15 16:19:51","frase":"Coordenades molt aproximades"},
@@ -4533,7 +4533,7 @@
 "4555":{"aprox":false,"leida":"2026-12-10","mod":"2023-11-27 13:29:38"},
 "4556":{"aprox":false,"leida":"2026-12-10","mod":"2023-12-05 22:10:46"},
 "4557":{"aprox":false,"leida":"2026-12-10","mod":"2023-12-05 22:16:21"},
-"4558":{"aprox":false,"leida":"2026-12-10","mod":"2023-12-05 22:42:19"},
+"4558":{"aprox":false,"leida":"2026-12-13","mod":"2026-12-12 19:58:49"},
 "4559":{"aprox":false,"leida":"2026-12-10","mod":"2023-12-10 22:33:21"},
 "4560":{"aprox":false,"leida":"2026-12-10","mod":"2023-12-10 22:44:01"},
 "4561":{"aprox":false,"leida":"2026-12-10","mod":"2023-12-10 22:52:15"},
@@ -4910,9 +4910,11 @@
 "4932":{"aprox":false,"leida":"2026-12-10","mod":"2026-11-15 18:01:58"},
 "4933":{"aprox":false,"leida":"2026-12-10","mod":"2026-11-22 13:01:48"},
 "4934":{"aprox":false,"leida":"2026-12-10","mod":"2026-11-24 17:52:26"},
-"4935":{"aprox":false,"leida":"2026-12-10","mod":"2026-12-07 16:22:59"},
+"4935":{"aprox":false,"leida":"2026-12-13","mod":"2026-12-09 18:50:37"},
 "4936":{"aprox":false,"leida":"2026-12-10","mod":"2026-11-27 11:51:06"},
 "4937":{"aprox":false,"leida":"2026-12-10","mod":"2026-11-27 11:58:02"},
 "4938":{"aprox":false,"leida":"2026-12-10","mod":"2026-11-29 19:15:44"},
-"4939":{"aprox":false,"leida":"2026-12-10","mod":"2026-12-07 16:32:33"}
+"4939":{"aprox":false,"leida":"2026-12-10","mod":"2026-12-07 16:32:33"},
+"4940":{"aprox":false,"leida":"2026-12-13","mod":"2026-12-12 19:48:14"},
+"4941":{"aprox":false,"leida":"2026-12-13","mod":"2026-12-10 20:49:25"}
 }}
