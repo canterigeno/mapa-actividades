@@ -2263,14 +2263,12 @@ window.marcaParking = (id, k, otro) => {
   MKPK = L.marker(ini, {draggable: true, autoPan: true, icon: L.divIcon({className: 'pk', html: `<span style="background:${PK[k].col};font-size:15px;padding:4px 7px">${unoIc ? 'P' : PK[k].ic}</span>`, iconSize: [36, 26], iconAnchor: [18, 13]}), zIndexOffset: 2000}).addTo(map);
   map.setView(ini, Math.max(map.getZoom(), 15));
   const txt = (g) => `${g} Arrastra el marcador <b>${unoIc ? 'P' : PK[k].ic}</b> con el dedo (o toca el mapa) hasta donde se aparca: <b>${unoIc ? 'parking' : nomPk(p, k)}</b> de «${esc(p.n)}»${otro && otro.alt ? ' (otro parking más: el que ya había se queda)' : otro && !otro.mal && !otro.sa ? ` (el que ya había pasará a ser el ${nomPk(p, k === 's' ? 'i' : 's')})` : ''}. <button type="button" data-on="confirmaPk">✔ Confirmar</button>`;
-  $('marcaX').textContent = 'Cancelar'; avisoMarca(txt('📡 Buscando tu GPS…'));
-  if (navigator.geolocation) navigator.geolocation.getCurrentPosition(pos => {
-    if (!MARCANDO || MARCANDO.id !== id || MKPK.movido) return;
-    const {latitude: la, longitude: lo, accuracy: ac} = pos.coords, d = Math.round(map.distance([la, lo], [p.la, p.lo]));
-    MKPK.setLatLng([la, lo]); map.setView([la, lo], Math.max(map.getZoom(), 16));
-    avisoMarca(txt(`📍 Puesto en tu GPS (±${Math.round(ac)} m, a ${d >= 1000 ? (d / 1000).toFixed(1) + ' km' : d + ' m'} del punto${d > pkMax(p) * 1000 ? ` — ⛔ más de ${pkMax(p)} km: así no se podrá guardar` : d > 5000 ? ' — ⚠ estás lejos' : ''}).`));
-  }, () => { if (MARCANDO && MARCANDO.id === id && !(MKPK && MKPK.movido)) avisoMarca(txt('Sin GPS: el marcador está en el parking actual o en el punto.')); }, {enableHighAccuracy: true, timeout: 20000, maximumAge: 0});
-  else avisoMarca(txt('Sin GPS en este móvil.'));
+  // v4.02 (Rafael voz 2026-12-13 10:58): ya NO salta solo a tu GPS (te mandaba a 400 km): el marcador empieza en el parking actual o en el
+  // punto, y el botón «📍 Mi ubicación» lo lleva a tu posición solo si lo pides.
+  $('marcaX').textContent = 'Cancelar';
+  const BTN_YO = ' <button type="button" data-on="pkMiUbic">📍 Mi ubicación</button>';
+  MARCANDO.txt = txt; MARCANDO.btn = BTN_YO;
+  avisoMarca(txt((x ? 'Empieza en el parking actual.' : 'Empieza en el punto de la actividad.')) + BTN_YO);
   MKPK.on('dragstart', () => { MKPK.movido = true; });
 };
 // E-097 (v1.50): límite de distancia (línea recta) entre el parking y el punto de la actividad. Elegido con los datos de la tabla v44:
@@ -2278,6 +2276,14 @@ window.marcaParking = (id, k, otro) => {
 // (inicios de track del Espeleoclub Viana), refugios 7,1 km, ferratas 1,5 km (aproximaciones cortas). Margen por encima de lo razonable.
 const PK_MAX_KM = {b: 15, c: 15, r: 15, f: 6, z: 3, n: 10, u: 10, tr: 15, rq: 15, al: 15};   // v3.77: escalada 3 km; nórdico y alpino 10 km; travesía, raquetas y alpinismo 15 km
 const pkMax = p => PK_MAX_KM[p.t] || 15;
+window.pkMiUbic = () => { const M = MARCANDO; if (!M || !MKPK) return; const p = pkP(M.id); if (!p) return;
+  if (!navigator.geolocation) { avisoMarca(M.txt('Sin GPS en este móvil.')); return; }
+  avisoMarca(M.txt('📡 Buscando tu GPS…'));
+  navigator.geolocation.getCurrentPosition(pos => { if (MARCANDO !== M || !MKPK) return;
+    const {latitude: la, longitude: lo, accuracy: ac} = pos.coords, d = Math.round(map.distance([la, lo], [p.la, p.lo]));
+    MKPK.setLatLng([la, lo]); map.setView([la, lo], Math.max(map.getZoom(), 16));
+    avisoMarca(M.txt(`📍 Puesto en tu GPS (±${Math.round(ac)} m, a ${d >= 1000 ? (d / 1000).toFixed(1) + ' km' : d + ' m'} del punto${d > pkMax(p) * 1000 ? ` — ⛔ más de ${pkMax(p)} km: así no se podrá guardar` : d > 5000 ? ' — ⚠ estás lejos' : ''}).`) + M.btn);
+  }, () => { if (MARCANDO === M) avisoMarca(M.txt('No se pudo leer tu GPS.') + M.btn); }, {enableHighAccuracy: true, timeout: 20000, maximumAge: 0}); };
 const pkLejos = (p, la, lo) => map.distance([la, lo], [p.la, p.lo]) > pkMax(p) * 1000;
 const NOMT = {b: 'barrancos', c: 'cuevas', r: 'refugios', f: 'ferratas', z: 'escalada', n: 'esquí nórdico', u: 'esquí alpino', tr: 'esquí de travesía', rq: 'raquetas', al: 'alpinismo'};
 const txtLejos = (p, la, lo) => `⛔ Demasiado lejos: ese parking está a ${(map.distance([la, lo], [p.la, p.lo]) / 1000).toFixed(1).replace('.', ',')} km de «${esc(p.n)}» y el máximo en ${NOMT[p.t] || 'esta actividad'} es ${pkMax(p)} km. Acércalo al sitio real.`;
@@ -2568,7 +2574,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v4.02';
+const APP_V = 'v4.03';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
@@ -3959,7 +3965,7 @@ if ($('cafeD')) {
 // CanterMaps v2.20 (E-114 seguridad): manejador delegado para los enlaces/botones con data-on (antes onclick en línea, que la CSP bloquea).
 // Fase de captura: Leaflet para la propagación de clics dentro de sus paneles. Solo funciones de la lista blanca.
 window.verEn = (la, lo) => map.setView([la, lo], 16);
-{ const ACC = new Set(['corrigePernocta', 'alrededor', 'marcaParking', 'proponParking', 'quitaParking', 'verFicha', 'confirmaPk', 'deshacerPk', 'sigPernocta', 'verEn', 'verPk', 'otroParking', 'otroPk', 'asignaPk', 'otroPkSi', 'otroPkNs', 'otroPkMal', 'otroPkAlt', 'proponWikiloc', 'fueraFilVer']);
+{ const ACC = new Set(['corrigePernocta', 'alrededor', 'marcaParking', 'proponParking', 'quitaParking', 'verFicha', 'confirmaPk', 'deshacerPk', 'sigPernocta', 'verEn', 'verPk', 'otroParking', 'otroPk', 'asignaPk', 'otroPkSi', 'otroPkNs', 'otroPkMal', 'otroPkAlt', 'proponWikiloc', 'fueraFilVer', 'pkMiUbic']);
   document.addEventListener('click', e => { const el = e.target && e.target.closest ? e.target.closest('[data-on]') : null; if (!el) return;
     const f = el.dataset.on; if (!ACC.has(f) || typeof window[f] !== 'function') return; e.preventDefault();
     let args = []; try { args = JSON.parse(el.dataset.a || '[]'); } catch (er) { return; }
