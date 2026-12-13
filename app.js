@@ -2492,6 +2492,15 @@ function pintaBusca() {
 }
 new MutationObserver(() => { if ($('bres').hidden) map.getContainer().classList.remove('busca-on'); }).observe(document.body, {subtree: true, attributes: true, attributeFilter: ['hidden']});
 var BUSCA_SIN_T = null;
+// v4.01 (Rafael voz 2026-12-13 10:56 y 10:57): lo elegido en el buscador, además de centrarse, queda MARCADO con un círculo rojo
+// MIENTRAS siga escrito en el buscador: se quita al borrar (✕) o cambiar el texto de la búsqueda. Mover el mapa no lo quita.
+const buscaMk = L.circleMarker([0, 0], {radius: 22, color: '#d50000', weight: 4, fill: false, interactive: false, className: 'buscaMk'});
+let buscaTxt = null;
+function marcaBusca(ll) { if (!ll) return; buscaTxt = $('bq').value; buscaMk.setLatLng(ll); if (!map.hasLayer(buscaMk)) buscaMk.addTo(map); try { buscaMk.bringToFront(); } catch (e) {} }
+function quitaBuscaSiCambia() { if (map.hasLayer(buscaMk) && $('bq').value !== buscaTxt) { buscaMk.remove(); buscaTxt = null; } }
+$('bq').addEventListener('input', quitaBuscaSiCambia);
+$('bx').addEventListener('click', () => setTimeout(quitaBuscaSiCambia, 0));
+setInterval(quitaBuscaSiCambia, 1000);   // por si otra parte de la app vacía el buscador sin evento
 function eligeBusca(n) {
   const r = Bsel.res[n]; if (!r) return;
   try { if (window.GC && r.k !== 'll') { if (r.k === 'l') GC.busca('lugar', r.l.m); else if (r.k === 'p') GC.busca(BNOM[P[r.i].t] || P[r.i].t, P[r.i].n); else if (r.k === 'y') GC.busca('capa', Y[r.j].n); else if (r.k === 'e') GC.busca('europa', r.r[0]); else if (r.k === 'ye') GC.busca('capa', r.r[0]); else GC.busca('agua-servicios', X[r.j].n); } } catch (e) {}   // E-102: lo elegido, no lo escrito
@@ -2500,16 +2509,16 @@ function eligeBusca(n) {
   try { const qb = String($('bq').value || '').trim().slice(0, 40); if (qb && window.cmReg) cmReg('busca', qb); } catch (e) {}
   $('bres').hidden = true; $('bq').blur();
   if ($('app').classList.contains('m-filtros')) ponModo('normal', false);
-  if (r.k === 'll') { $('bx').hidden = false; cierraFicha(); if ($('rad').value === '') $('rad').value = '5'; setTimeout(() => { map.invalidateSize(); ponCentro(r.ll, 'alrededor de ' + r.ll[0].toFixed(5) + ', ' + r.ll[1].toFixed(5)); map.setView(r.ll, Math.max(map.getZoom(), 14)); }, 60); return; }   // v4.00
-  if (r.k === 'l') { $('bq').value = r.l.m; $('bx').hidden = false; cierraFicha(); setTimeout(() => { map.invalidateSize(); ponCentro([r.l.la, r.l.lo], 'alrededor de ' + r.l.m); }, 60); return; }
-  if (r.k === 'al') { $('bq').value = r.a[3]; $('bx').hidden = false; cierraFicha(); setTimeout(() => { map.invalidateSize(); map.setView([r.a[1], r.a[2]], Math.max(map.getZoom(), 15)); }, 60); return; }   // v3.16
+  if (r.k === 'll') { $('bx').hidden = false; cierraFicha(); if ($('rad').value === '') $('rad').value = '5'; setTimeout(() => { map.invalidateSize(); ponCentro(r.ll, 'alrededor de ' + r.ll[0].toFixed(5) + ', ' + r.ll[1].toFixed(5)); map.setView(r.ll, Math.max(map.getZoom(), 14)); marcaBusca(r.ll); }, 60); return; }   // v4.00
+  if (r.k === 'l') { $('bq').value = r.l.m; $('bx').hidden = false; cierraFicha(); setTimeout(() => { map.invalidateSize(); ponCentro([r.l.la, r.l.lo], 'alrededor de ' + r.l.m); marcaBusca([r.l.la, r.l.lo]); }, 60); return; }
+  if (r.k === 'al') { $('bq').value = r.a[3]; $('bx').hidden = false; cierraFicha(); setTimeout(() => { map.invalidateSize(); map.setView([r.a[1], r.a[2]], Math.max(map.getZoom(), 15)); marcaBusca([r.a[1], r.a[2]]); }, 60); return; }   // v3.16
   if (r.k === 'p') { const p = P[r.i]; $('bq').value = p.n; pkFicha(p); }
   else if (r.k === 'y') { const y = Y[r.j]; $('bq').value = y.n; abreFicha(fichaY(y), [y.la, y.lo], null); }
-  else if (r.k === 'ye') { $('bq').value = r.r[0]; $('bx').hidden = false; yeuAbre(r.r).then(() => setTimeout(() => { map.invalidateSize(); map.setView(FICHA_LL || [r.r[1], r.r[2]], Math.max(map.getZoom(), 14)); }, 60)); return; }   // E-115 F1b-2
-  else if (r.k === 'e') { $('bq').value = r.r[0]; $('bx').hidden = false; euAbre(r.r).then(() => setTimeout(() => { map.invalidateSize(); map.setView(FICHA_LL, Math.max(map.getZoom(), 14)); }, 60)); return; }   // E-124
+  else if (r.k === 'ye') { $('bq').value = r.r[0]; $('bx').hidden = false; yeuAbre(r.r).then(() => setTimeout(() => { map.invalidateSize(); map.setView(FICHA_LL || [r.r[1], r.r[2]], Math.max(map.getZoom(), 14)); marcaBusca(FICHA_LL || [r.r[1], r.r[2]]); }, 60)); return; }   // E-115 F1b-2
+  else if (r.k === 'e') { $('bq').value = r.r[0]; $('bx').hidden = false; euAbre(r.r).then(() => setTimeout(() => { map.invalidateSize(); map.setView(FICHA_LL, Math.max(map.getZoom(), 14)); marcaBusca(FICHA_LL); }, 60)); return; }   // E-124
   else { const x = X[r.j]; $('bq').value = x.n; abreFicha(fichaX(x), [x.la, x.lo], null); }
   $('bx').hidden = false;
-  setTimeout(() => { map.invalidateSize(); map.setView(FICHA_LL, Math.max(map.getZoom(), 14)); }, 60);
+  setTimeout(() => { map.invalidateSize(); map.setView(FICHA_LL, Math.max(map.getZoom(), 14)); marcaBusca(FICHA_LL); }, 60);
 }
 // E-096 (v1.49): el buscador ya no es un control encima del mapa; está en la franja #top de index.html.
 { let tmo = null; $('bq').addEventListener('input', () => { clearTimeout(tmo); Bsel.act = -1; tmo = setTimeout(pintaBusca, 120);
@@ -2533,7 +2542,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v4.00';
+const APP_V = 'v4.01';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
