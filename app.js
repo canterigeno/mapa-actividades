@@ -2586,7 +2586,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v4.07';
+const APP_V = 'v4.08';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
@@ -2827,7 +2827,7 @@ function loteMete(x) { const c = loteClave(x), i = LOTE.findIndex(y => loteClave
   avisoMarca(`📦 Guardado en la lista (${LOTE.length}). Sigue marcando lo que quieras y, al acabar, <button type="button" data-on="loteRevisa">📤 Revisar y enviar todo</button>`); $('marcaX').textContent = 'Cerrar';
   if (x.id_actividad && P.find(p => p.id === x.id_actividad)) verFicha(x.id_actividad); }
 function lotePinta() { let b = $('loteBtn'); if (!b) { b = document.createElement('button'); b.id = 'loteBtn'; b.type = 'button'; b.dataset.on = 'loteRevisa';
-    b.style.cssText = 'position:fixed;right:10px;bottom:84px;z-index:1200;padding:10px 14px;border-radius:22px;border:0;background:#1565c0;color:#fff;font-weight:700;box-shadow:0 2px 8px #0006';
+    b.style.cssText = 'position:fixed;right:10px;bottom:84px;z-index:1200;padding:10px 14px;border-radius:22px;border:0;background:#2e7d32;color:#fff;font-weight:700;box-shadow:0 2px 8px #0006';
     document.body.appendChild(b); }
   const n = LOTE.length + (typeof pkSinEnviar === 'function' ? pkSinEnviar().length : 0); b.hidden = !n; b.textContent = `📦 ${n} por enviar`; }
 const loteTxt = x => x.tipo === 'wikiloc' ? 'Ruta de Wikiloc' : x.tipo === 'punto' ? x.punto : x.parking;
