@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """Avisos de material (CanterMaps v3.54, 2026-12-10 23:53, chat CanterMaps avisos de material).
 
-Revisa las fuentes OFICIALES de avisos de seguridad y retiradas de material de montaña y PROPONE
+Revisa las fuentes OFICIALES de avisos de seguridad y retiradas de material de montaña y de otros deportes y trabajos verticales, y PROPONE
 los enlaces nuevos en propuestas/avisos-material-nuevos.json («nuevos»). NO publica nada:
 Rafael o un chat leen el comunicado oficial y, si procede, lo pasan a avisos-material.json
 (resumen con palabras propias, sin inventar datos).
 
 Fuentes:
   - las páginas índice de avisos de cada marca (avisos-material.json → «fuentes», las accesibles),
-  - la API pública de retiradas de la CPSC (EE. UU.), filtrada por palabras de material de montaña.
+  - la API pública de retiradas de la CPSC (EE. UU.), filtrada por palabras de material de montaña,
+  - RappelConso (Francia, rappel.conso.gouv.fr): datos abiertos (Licence Ouverte) en data.economie.gouv.fr, filtrados por palabras de material
+    de montaña, trabajos verticales y deportes al aire libre (añadido 2026-12-13).
 Filtro de ruido (2026-12-13): solo enlaces cuyo título o dirección dicen que son un aviso (parece_aviso) y que no sean
 un aviso ya publicado con otro enlace (ya_publicado). Probado con la lista del 10-12: de 34 de ruido pasa 1.
 Respeta robots.txt; no usa logins. Safety Gate (UE) solo funciona con JavaScript: se revisa a mano.
@@ -61,6 +63,13 @@ CPSC_PAL = ['carabiner', 'harness', 'climbing', 'belay', 'avalanche', 'transceiv
 CPSC_MARCAS = ['petzl', 'black diamond', 'edelrid', 'dmm', 'mammut', 'beal', 'camp', 'climbing technology', 'grivel', 'salewa',
                'wild country', 'ocun', 'singing rock', 'kong', 'austrialpin', 'fixe', 'faders', 'edelweiss', 'simond', 'decathlon',
                'ortovox', 'pieps', 'arva', 'metolius', 'trango', 'mad rock', 'sterling', 'bluewater', 'cypher']
+
+RC_PAL = ['mousqueton', 'harnais escalade', 'corde escalade', 'casque escalade', 'crampon', 'piolet', 'via ferrata', 'ARVA', 'DVA avalanche',
+          'descendeur', 'airbag avalanche', 'baudrier', 'assureur', 'canyoning', 'parapente', 'slackline', 'longe de sécurité', 'antichute']
+# solo material de deporte/trabajo en altura; se descartan comida, coches, cosmética, juguetes y llaveros
+RC_FILTRO = (r'escalad|alpinis|montagne|mousqueton|harnais|baudrier|crampon|piolet|ferrata|\barva\b|avalanche|descendeur|assureur|'
+             r'canyon|sp[ée]l[ée]o|parapente|slackline|antichute|longe de s[ée]curit|arbor|[ée]lagage|corde (?:d|de )?(?:escalade|rappel)')
+RC_NO = re.compile(r'alimentation|automobile|beaut|hygi|jouet|puericulture|puériculture|porte-cl|peluche|thon|maison', re.I)
 
 
 def lee(url, tiempo=25):
@@ -119,13 +128,13 @@ def main():
     def propone(marca, url, titulo, origen):
         k = norm_u(url)
         if k in conocidos: return
-        if origen != 'CPSC' and not parece_aviso(url, titulo): return   # 2026-12-13: sin ruido
+        if origen not in ('CPSC', 'RappelConso') and not parece_aviso(url, titulo): return   # 2026-12-13: sin ruido
         if ya_publicado(marca, titulo, D): return
         conocidos.add(k); nuevos.append({'detectado': hoy, 'marca': marca, 'url': url, 'titulo': titulo, 'origen': origen, 'estado': 'por revisar'})
 
     for f in D.get('fuentes', []):
         url = f.get('url') or ''
-        if not url.startswith('http') or f.get('accesible') is False: continue
+        if not url.startswith('http') or f.get('accesible') is False or 'rappel.conso.gouv.fr' in url: continue   # RappelConso va por su API abierta (abajo)
         try:
             if not permitido(url): problemas.append(f"{f['marca']}: robots.txt no permite {url}"); continue
             txt = lee(url)
@@ -149,6 +158,21 @@ def main():
                 propone(marca.title() or 'CPSC', r.get('URL') or '', tit[:160] + ' (' + (r.get('RecallDate') or '')[:10] + ')', 'CPSC')
         except Exception as e:
             problemas.append(f'CPSC «{pal}»: {e}')
+
+    # RappelConso (Francia): datos abiertos de rappel.conso.gouv.fr (Licence Ouverte), últimos 400 días
+    for pal in RC_PAL:
+        api = ('https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/rappelconso-v2-gtin-espaces/records?limit=50&order_by=date_publication%20desc'
+               '&where=' + urllib.parse.quote('date_publication>="' + desde + '" and search("' + pal + '")'))
+        try:
+            for r in json.loads(lee(api, 40)).get('results', []):
+                txt = ' '.join(str(r.get(k) or '') for k in ('sous_categorie_produit', 'marque_produit', 'modeles_ou_references', 'motif_rappel', 'categorie_produit')).lower()
+                if not re.search(RC_FILTRO, txt) or RC_NO.search(txt): continue
+                marca = (r.get('marque_produit') or 'RappelConso').title()
+                url = r.get('lien_vers_la_fiche_rappel') or ''
+                tit = ((r.get('modeles_ou_references') or r.get('sous_categorie_produit') or '')[:120] + ' — ' + (r.get('motif_rappel') or '')[:80]).strip(' —')
+                propone(marca, url, tit + ' (' + (r.get('date_publication') or '')[:10] + ')', 'RappelConso')
+        except Exception as e:
+            problemas.append(f'RappelConso «{pal}»: {e}')
 
     print(f'Fuentes con problemas: {len(problemas)}'); [print('  -', p) for p in problemas]
     for n in nuevos: print('NUEVO', n['marca'], n['url'], '·', n['titulo'])

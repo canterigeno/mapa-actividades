@@ -355,7 +355,7 @@
    "marca": "RappelConso (Francia)",
    "url": "https://rappel.conso.gouv.fr/",
    "accesible": true,
-   "nota": "Base oficial francesa de retiradas (DGCCRF); de aquí sale el Wedze Airbag 30."
+   "nota": "Base oficial francesa de retiradas (DGCCRF); de aquí sale el Wedze Airbag 30. Desde 2026-12-13 la revisión semanal consulta sus datos abiertos (data.economie.gouv.fr, Licence Ouverte) por palabras de material de montaña, escalada, ferratas, avalancha y trabajo en altura."
   },
   {
    "marca": "CPSC",

@@ -186,7 +186,7 @@
     const x = el('button', {type: 'button', class: 'amx', 'aria-label': 'Cerrar', text: '✕'});
     d = el('div', {id: 'amD', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'amH', hidden: ''},
       el('div', {class: 'amc'}, x, el('h2', {id: 'amH', text: '⚠️ Avisos de material'}),
-        el('p', {class: 'amsub', id: 'amS', text: 'Avisos de seguridad y retiradas de material de montaña publicados por los fabricantes y los organismos oficiales.'}),
+        el('p', {class: 'amsub', id: 'amS', text: 'Avisos de seguridad y retiradas de material deportivo (montaña, escalada, barrancos, esquí, ferratas…) y de trabajos en altura, publicados por los fabricantes y los organismos oficiales (CPSC, Safety Gate, RappelConso…).'}),
         el('div', {class: 'ambus'}, el('label', {for: 'amQ'}, el('b', {text: '🔎 Comprueba tu material'})), inp, el('div', {class: 'amres', id: 'amR', 'aria-live': 'polite'})),
         el('div', {class: 'amchips', id: 'amT', role: 'group', 'aria-label': 'Tipo de material'}),
         el('div', {id: 'amL'}, el('p', {text: 'Cargando avisos…'})),
@@ -225,7 +225,7 @@
     carga().then(() => {
       const n = D.avisos.filter(reciente).length;
       if (n) { const s = b.querySelector('.amn'); s.textContent = n + ' nuevo' + (n === 1 ? '' : 's'); s.hidden = false; s.title = 'Avisos de los últimos 6 meses';
-        if (lb) { lb.firstChild.textContent = '⚠️ ' + n + (n === 1 ? ' aviso' : ' avisos') + ' de material de montaña en los últimos 6 meses: compruébalos'; lb.hidden = false; } }
+        if (lb) { lb.firstChild.textContent = '⚠️ ' + n + (n === 1 ? ' aviso' : ' avisos') + ' de material (deporte y montaña) en los últimos 6 meses: compruébalos'; lb.hidden = false; } }
     }).catch(() => {});
     if (location.hash === '#avisos-material') abre();
     addEventListener('hashchange', () => { if (location.hash === '#avisos-material') abre(); });
