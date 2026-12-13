@@ -1,5 +1,5 @@
 {
-"version": "2026-12-11 chat CanterMaps bienvenida y guías: primera versión (140 guías; solo datos bibliográficos y enlace de compra, de las fichas de Librería Desnivel y webs de editoriales)",
+"version": "2026-12-13 02:35 tarea guías en papel (Rafael por voz 01:44–01:50): +192 guías (54 barrancos, 82 escalada/boulder, 25 alpinismo y crestas, 19 esquí de travesía, 5 raquetas, 7 ferratas) y cruce con las fichas de barrancos, escalada, ferratas, montaña e invierno («ids» por nombre o municipio; «idsz» guías de provincia/comarca); solo datos bibliográficos y enlace",
 "nota": "Cruces de guías en papel que NO se han aplicado: zonas generales (provincia, región, «N zonas»), coincidencias parciales o sin provincia segura, nombres sin fila en el mapa y actividades sin capa cruzable (alpinismo, esquí). Revisar a mano y pasar los ids buenos a «ids» de guias-papel.json.",
 "propuestas": [
 {
@@ -2349,6 +2349,5679 @@
 "guia": "grandes-cuevas-simas-espana",
 "termino": "España (catálogo)",
 "motivo": "zona general (provincia/comarca/región): no se cruza solo; revisar a mano"
-}
+},
+{
+"guia": "roca-caliente-pirineos",
+"termino": "Pared de la Tubería",
+"motivo": "homónimos lejanos o coincidencia demasiado genérica",
+"filas": [
+[
+"c1651754",
+"Pared de la Tubería",
+"Huesca",
+"Montanuy"
+],
+[
+"c1133950",
+"Pared de la Tuberia",
+"Huesca",
+"Panticosa"
 ]
+],
+"auto2": 1
+},
+{
+"guia": "barrancos-andalucia-30",
+"termino": "Río Verde",
+"motivo": "homónimos lejanos o coincidencia demasiado genérica",
+"filas": [
+[
+"B-IB-0163",
+"Cañon del Rio Verde",
+"Granada",
+"Otívar"
+],
+[
+"B-IB-0396",
+"Garganta Verde",
+"Cádiz",
+"Zahara"
+],
+[
+"B-DC-0052",
+"Verde (superior)",
+"Cádiz",
+"Zahara"
+]
+],
+"auto2": 1
+},
+{
+"guia": "barrancos-andalucia-30",
+"termino": "Buitre",
+"motivo": "homónimos lejanos o coincidencia demasiado genérica",
+"filas": [
+[
+"B-IB-0013",
+"Buitre o Cerrada de",
+"Granada",
+"Castril"
+],
+[
+"B-IB-0421",
+"Barranco de Aguas Buitre",
+"Jaén",
+"Santiago-Pontones"
+]
+],
+"auto2": 1
+},
+{
+"guia": "barrancos-guara-salamero",
+"termino": "San Martin de Val d'Onsera inf.",
+"motivo": "homónimos lejanos o coincidencia demasiado genérica",
+"filas": [
+[
+"B-IB-0030",
+"Barranco de San Martín de la Val de Onsera",
+"Huesca",
+"Loporzano"
+],
+[
+"B-IB-0882",
+"Barranco de San Martin",
+"Huesca",
+"Bierge"
+],
+[
+"B-DC-0044",
+"San Martin",
+"Huesca",
+"Santaliestra y San Quílez"
+]
+],
+"auto2": 1
+},
+{
+"guia": "canyonisme-guara",
+"termino": "San Martin de Val d'Onsera inf.",
+"motivo": "homónimos lejanos o coincidencia demasiado genérica",
+"filas": [
+[
+"B-IB-0030",
+"Barranco de San Martín de la Val de Onsera",
+"Huesca",
+"Loporzano"
+],
+[
+"B-IB-0882",
+"Barranco de San Martin",
+"Huesca",
+"Bierge"
+],
+[
+"B-DC-0044",
+"San Martin",
+"Huesca",
+"Santaliestra y San Quílez"
+]
+],
+"auto2": 1
+},
+{
+"guia": "gomez-tejero-sierra-de-guara",
+"termino": "San Martin de Val d'Onsera inf.",
+"motivo": "homónimos lejanos o coincidencia demasiado genérica",
+"filas": [
+[
+"B-IB-0030",
+"Barranco de San Martín de la Val de Onsera",
+"Huesca",
+"Loporzano"
+],
+[
+"B-IB-0882",
+"Barranco de San Martin",
+"Huesca",
+"Bierge"
+],
+[
+"B-DC-0044",
+"San Martin",
+"Huesca",
+"Santaliestra y San Quílez"
+]
+],
+"auto2": 1
+},
+{
+"guia": "gomez-tejero-pirineos",
+"termino": "Boca del Infierno",
+"motivo": "homónimos lejanos o coincidencia demasiado genérica",
+"filas": [
+[
+"B-IB-0042",
+"Boca del Infierno",
+"Huesca",
+"Valle de Hecho"
+],
+[
+"B-IB-0826",
+"Barranco del Infierno",
+"Huesca",
+"Yésero"
+]
+],
+"auto2": 1
+},
+{
+"guia": "gomez-tejero-asturias-cuenca-granada-mallorca",
+"termino": "Palomas",
+"motivo": "homónimos lejanos o coincidencia demasiado genérica",
+"filas": [
+[
+"B-IB-0098",
+"Pozo de las Palomas y Cascada del Pajazo",
+"Teruel",
+"Utrillas"
+],
+[
+"B-IB-0166",
+"Barranco de las Palomas",
+"Granada",
+"Lentegí"
+]
+],
+"auto2": 1
+},
+{
+"guia": "guara-total",
+"termino": "San Martin de Val d'Onsera inf.",
+"motivo": "homónimos lejanos o coincidencia demasiado genérica",
+"filas": [
+[
+"B-IB-0030",
+"Barranco de San Martín de la Val de Onsera",
+"Huesca",
+"Loporzano"
+],
+[
+"B-IB-0882",
+"Barranco de San Martin",
+"Huesca",
+"Bierge"
+],
+[
+"B-DC-0044",
+"San Martin",
+"Huesca",
+"Santaliestra y San Quílez"
+]
+],
+"auto2": 1
+},
+{
+"guia": "gomez-soro-cataluna-mallorca-esera",
+"termino": "Sant Pere",
+"motivo": "homónimos lejanos o coincidencia demasiado genérica",
+"filas": [
+[
+"B-IB-0586",
+"Barranc de Sant Pere (Maleses)",
+"Lleida",
+"La Pobla de Segur"
+],
+[
+"B-IB-0601",
+"Barranc de Sant Pere de Rúbies",
+"Lleida",
+"Vilanova de Meià"
+],
+[
+"B-IB-1312",
+"Barranc de Sant Pere de Burgal",
+"Lleida",
+"La Guingueta d'Àneu"
+],
+[
+"B-IB-1851",
+"Bac de Sant Pere",
+"Girona",
+"Molló"
+],
+[
+"B-OC-0172",
+"Sant Pere (Queralt)",
+"Lleida",
+"Les Avellanes i Santa Linya"
+],
+[
+"OC085fb202-2b25-42df-a26d-620a60a7eac2",
+"Bac de Sant Pere",
+"Girona",
+"Molló"
+]
+],
+"auto2": 1
+},
+{
+"guia": "gomez-soro-cataluna-mallorca-esera",
+"termino": "Canals",
+"motivo": "homónimos lejanos o coincidencia demasiado genérica",
+"filas": [
+[
+"B-IB-0079",
+"Barranco de Les Canals",
+"Girona",
+"Albanyà"
+],
+[
+"B-IB-1976",
+"Llau Fonda o Les Canals",
+"Lleida",
+"Tremp"
+]
+],
+"auto2": 1
+},
+{
+"guia": "gomez-soro-cataluna-mallorca-esera",
+"termino": "Vall Figuera",
+"motivo": "homónimos lejanos o coincidencia demasiado genérica",
+"filas": [
+[
+"B-OC-0015",
+"Vall Figuera",
+"Tarragona",
+"Alfara de Carles"
+],
+[
+"B-OC-0106",
+"Figuera",
+"Illes Balears",
+"Escorca"
+]
+],
+"auto2": 1
+},
+{
+"guia": "gomez-soro-cataluna-mallorca-esera",
+"termino": "Infern",
+"motivo": "homónimos lejanos o coincidencia demasiado genérica",
+"filas": [
+[
+"B-IB-0072",
+"Barranco del Infern",
+"Lleida",
+"Conca de Dalt"
+],
+[
+"B-IB-2012",
+"Torrent des Clot de l Infern",
+"Illes Balears",
+"Escorca"
+]
+],
+"auto2": 1
+},
+{
+"guia": "biarge-salamero-huesca-sierras",
+"termino": "San Martin de Val d'Onsera inf.",
+"motivo": "homónimos lejanos o coincidencia demasiado genérica",
+"filas": [
+[
+"B-IB-0030",
+"Barranco de San Martín de la Val de Onsera",
+"Huesca",
+"Loporzano"
+],
+[
+"B-IB-0882",
+"Barranco de San Martin",
+"Huesca",
+"Bierge"
+],
+[
+"B-DC-0044",
+"San Martin",
+"Huesca",
+"Santaliestra y San Quílez"
+]
+],
+"auto2": 1
+},
+{
+"guia": "biarge-salamero-huesca-pirineo",
+"termino": "Boca del Infierno",
+"motivo": "homónimos lejanos o coincidencia demasiado genérica",
+"filas": [
+[
+"B-IB-0042",
+"Boca del Infierno",
+"Huesca",
+"Valle de Hecho"
+],
+[
+"B-IB-0826",
+"Barranco del Infierno",
+"Huesca",
+"Yésero"
+]
+],
+"auto2": 1
+},
+{
+"guia": "biarge-aragon-gargantas-pirineo-central",
+"termino": "Boca del Infierno",
+"motivo": "homónimos lejanos o coincidencia demasiado genérica",
+"filas": [
+[
+"B-IB-0042",
+"Boca del Infierno",
+"Huesca",
+"Valle de Hecho"
+],
+[
+"B-IB-0826",
+"Barranco del Infierno",
+"Huesca",
+"Yésero"
+]
+],
+"auto2": 1
+},
+{
+"guia": "biarge-salamero-canyons-guara-fr",
+"termino": "San Martin de Val d'Onsera inf.",
+"motivo": "homónimos lejanos o coincidencia demasiado genérica",
+"filas": [
+[
+"B-IB-0030",
+"Barranco de San Martín de la Val de Onsera",
+"Huesca",
+"Loporzano"
+],
+[
+"B-IB-0882",
+"Barranco de San Martin",
+"Huesca",
+"Bierge"
+],
+[
+"B-DC-0044",
+"San Martin",
+"Huesca",
+"Santaliestra y San Quílez"
+]
+],
+"auto2": 1
+},
+{
+"guia": "biarge-pontroue-alto-aragon-1986",
+"termino": "San Martin de Val d'Onsera inf.",
+"motivo": "homónimos lejanos o coincidencia demasiado genérica",
+"filas": [
+[
+"B-IB-0030",
+"Barranco de San Martín de la Val de Onsera",
+"Huesca",
+"Loporzano"
+],
+[
+"B-IB-0882",
+"Barranco de San Martin",
+"Huesca",
+"Bierge"
+],
+[
+"B-DC-0044",
+"San Martin",
+"Huesca",
+"Santaliestra y San Quílez"
+]
+],
+"auto2": 1
+},
+{
+"guia": "pontroue-mont-perdu-guara-1985",
+"termino": "San Martin de Val d'Onsera inf.",
+"motivo": "homónimos lejanos o coincidencia demasiado genérica",
+"filas": [
+[
+"B-IB-0030",
+"Barranco de San Martín de la Val de Onsera",
+"Huesca",
+"Loporzano"
+],
+[
+"B-IB-0882",
+"Barranco de San Martin",
+"Huesca",
+"Bierge"
+],
+[
+"B-DC-0044",
+"San Martin",
+"Huesca",
+"Santaliestra y San Quílez"
+]
+],
+"auto2": 1
+},
+{
+"guia": "pontroue-biarge-haut-aragon-1987",
+"termino": "San Martin de Val d'Onsera inf.",
+"motivo": "homónimos lejanos o coincidencia demasiado genérica",
+"filas": [
+[
+"B-IB-0030",
+"Barranco de San Martín de la Val de Onsera",
+"Huesca",
+"Loporzano"
+],
+[
+"B-IB-0882",
+"Barranco de San Martin",
+"Huesca",
+"Bierge"
+],
+[
+"B-DC-0044",
+"San Martin",
+"Huesca",
+"Santaliestra y San Quílez"
+]
+],
+"auto2": 1
+},
+{
+"guia": "pontroue-foehn-mont-perdu-gavarnie-guara",
+"termino": "San Martin de Val d'Onsera inf.",
+"motivo": "homónimos lejanos o coincidencia demasiado genérica",
+"filas": [
+[
+"B-IB-0030",
+"Barranco de San Martín de la Val de Onsera",
+"Huesca",
+"Loporzano"
+],
+[
+"B-IB-0882",
+"Barranco de San Martin",
+"Huesca",
+"Bierge"
+],
+[
+"B-DC-0044",
+"San Martin",
+"Huesca",
+"Santaliestra y San Quílez"
+]
+],
+"auto2": 1
+},
+{
+"guia": "gimat-pontroue-haut-aragon-1",
+"termino": "Boca del Infierno",
+"motivo": "homónimos lejanos o coincidencia demasiado genérica",
+"filas": [
+[
+"B-IB-0042",
+"Boca del Infierno",
+"Huesca",
+"Valle de Hecho"
+],
+[
+"B-IB-0826",
+"Barranco del Infierno",
+"Huesca",
+"Yésero"
+]
+],
+"auto2": 1
+},
+{
+"guia": "gimat-pontroue-haut-aragon-1",
+"termino": "San Martin de Val d'Onsera inf.",
+"motivo": "homónimos lejanos o coincidencia demasiado genérica",
+"filas": [
+[
+"B-IB-0030",
+"Barranco de San Martín de la Val de Onsera",
+"Huesca",
+"Loporzano"
+],
+[
+"B-IB-0882",
+"Barranco de San Martin",
+"Huesca",
+"Bierge"
+],
+[
+"B-DC-0044",
+"San Martin",
+"Huesca",
+"Santaliestra y San Quílez"
+]
+],
+"auto2": 1
+},
+{
+"guia": "senderos-agua-rio-ara",
+"termino": "cañón de San Martín",
+"motivo": "homónimos lejanos o coincidencia demasiado genérica",
+"filas": [
+[
+"B-IB-0030",
+"Barranco de San Martín de la Val de Onsera",
+"Huesca",
+"Loporzano"
+],
+[
+"B-IB-0820",
+"Barranco de San Martín de Ara",
+"Huesca",
+"Broto"
+],
+[
+"B-IB-0882",
+"Barranco de San Martin",
+"Huesca",
+"Bierge"
+],
+[
+"B-DC-0044",
+"San Martin",
+"Huesca",
+"Santaliestra y San Quílez"
+]
+],
+"auto2": 1
+},
+{
+"guia": "mateos-canones-pirineo-occidental",
+"termino": "Boca del Infierno",
+"motivo": "homónimos lejanos o coincidencia demasiado genérica",
+"filas": [
+[
+"B-IB-0042",
+"Boca del Infierno",
+"Huesca",
+"Valle de Hecho"
+],
+[
+"B-IB-0826",
+"Barranco del Infierno",
+"Huesca",
+"Yésero"
+]
+],
+"auto2": 1
+},
+{
+"guia": "batllori-30-millors-barrancs",
+"termino": "Boca del Infierno",
+"motivo": "homónimos lejanos o coincidencia demasiado genérica",
+"filas": [
+[
+"B-IB-0042",
+"Boca del Infierno",
+"Huesca",
+"Valle de Hecho"
+],
+[
+"B-IB-0826",
+"Barranco del Infierno",
+"Huesca",
+"Yésero"
+]
+],
+"auto2": 1
+},
+{
+"guia": "miralles-barrancs-engorjats-catalunya",
+"termino": "Sant Pere",
+"motivo": "homónimos lejanos o coincidencia demasiado genérica",
+"filas": [
+[
+"B-IB-0586",
+"Barranc de Sant Pere (Maleses)",
+"Lleida",
+"La Pobla de Segur"
+],
+[
+"B-IB-0601",
+"Barranc de Sant Pere de Rúbies",
+"Lleida",
+"Vilanova de Meià"
+],
+[
+"B-IB-1312",
+"Barranc de Sant Pere de Burgal",
+"Lleida",
+"La Guingueta d'Àneu"
+],
+[
+"B-IB-1851",
+"Bac de Sant Pere",
+"Girona",
+"Molló"
+],
+[
+"B-OC-0172",
+"Sant Pere (Queralt)",
+"Lleida",
+"Les Avellanes i Santa Linya"
+],
+[
+"OC085fb202-2b25-42df-a26d-620a60a7eac2",
+"Bac de Sant Pere",
+"Girona",
+"Molló"
+]
+],
+"auto2": 1
+},
+{
+"guia": "miralles-barrancs-engorjats-catalunya",
+"termino": "Vall Figuera",
+"motivo": "homónimos lejanos o coincidencia demasiado genérica",
+"filas": [
+[
+"B-OC-0015",
+"Vall Figuera",
+"Tarragona",
+"Alfara de Carles"
+],
+[
+"B-OC-0106",
+"Figuera",
+"Illes Balears",
+"Escorca"
+]
+],
+"auto2": 1
+},
+{
+"guia": "miralles-barrancs-engorjats-catalunya",
+"termino": "Infern",
+"motivo": "homónimos lejanos o coincidencia demasiado genérica",
+"filas": [
+[
+"B-IB-0072",
+"Barranco del Infern",
+"Lleida",
+"Conca de Dalt"
+],
+[
+"B-IB-2012",
+"Torrent des Clot de l Infern",
+"Illes Balears",
+"Escorca"
+]
+],
+"auto2": 1
+},
+{
+"guia": "rother-pyrenaen-canyoning",
+"termino": "Boca del Infierno",
+"motivo": "homónimos lejanos o coincidencia demasiado genérica",
+"filas": [
+[
+"B-IB-0042",
+"Boca del Infierno",
+"Huesca",
+"Valle de Hecho"
+],
+[
+"B-IB-0826",
+"Barranco del Infierno",
+"Huesca",
+"Yésero"
+]
+],
+"auto2": 1
+},
+{
+"guia": "rother-pyrenaen-canyoning",
+"termino": "Canals",
+"motivo": "homónimos lejanos o coincidencia demasiado genérica",
+"filas": [
+[
+"B-IB-0079",
+"Barranco de Les Canals",
+"Girona",
+"Albanyà"
+],
+[
+"B-IB-1976",
+"Llau Fonda o Les Canals",
+"Lleida",
+"Tremp"
+]
+],
+"auto2": 1
+},
+{
+"guia": "rother-pyrenaen-canyoning",
+"termino": "San Martin de Val d'Onsera inf.",
+"motivo": "homónimos lejanos o coincidencia demasiado genérica",
+"filas": [
+[
+"B-IB-0030",
+"Barranco de San Martín de la Val de Onsera",
+"Huesca",
+"Loporzano"
+],
+[
+"B-IB-0882",
+"Barranco de San Martin",
+"Huesca",
+"Bierge"
+],
+[
+"B-DC-0044",
+"San Martin",
+"Huesca",
+"Santaliestra y San Quílez"
+]
+],
+"auto2": 1
+},
+{
+"guia": "mateo-randonnees-aquatiques",
+"termino": "Boca del Infierno",
+"motivo": "homónimos lejanos o coincidencia demasiado genérica",
+"filas": [
+[
+"B-IB-0042",
+"Boca del Infierno",
+"Huesca",
+"Valle de Hecho"
+],
+[
+"B-IB-0826",
+"Barranco del Infierno",
+"Huesca",
+"Yésero"
+]
+],
+"auto2": 1
+},
+{
+"guia": "mateo-randonnees-aquatiques",
+"termino": "San Martin de Val d'Onsera inf.",
+"motivo": "homónimos lejanos o coincidencia demasiado genérica",
+"filas": [
+[
+"B-IB-0030",
+"Barranco de San Martín de la Val de Onsera",
+"Huesca",
+"Loporzano"
+],
+[
+"B-IB-0882",
+"Barranco de San Martin",
+"Huesca",
+"Bierge"
+],
+[
+"B-DC-0044",
+"San Martin",
+"Huesca",
+"Santaliestra y San Quílez"
+]
+],
+"auto2": 1
+},
+{
+"guia": "sierra-de-la-cabrera-fmm",
+"termino": "Aguja Sin Nombre",
+"motivo": "homónimos lejanos o coincidencia demasiado genérica",
+"filas": [
+[
+"n815603773",
+"Zona de escalada sin nombre",
+"Madrid",
+"Manzanares el Real"
+],
+[
+"n6367269332",
+"Zona de escalada sin nombre",
+"Madrid",
+"Guadalix de la Sierra"
+],
+[
+"w643276415",
+"Zona de escalada sin nombre",
+"Madrid",
+"Manzanares el Real"
+],
+[
+"w1180769581",
+"Zona de escalada sin nombre",
+"Madrid",
+"Madrid"
+],
+[
+"n6054089330",
+"Zona de escalada sin nombre",
+"Madrid",
+"Manzanares el Real"
+],
+[
+"n13141985994",
+"Zona de escalada sin nombre",
+"Madrid",
+"Manzanares el Real"
+],
+[
+"n13142229675",
+"Zona de escalada sin nombre",
+"Madrid",
+"Manzanares el Real"
+],
+[
+"n13142004948",
+"Zona de escalada sin nombre",
+"Madrid",
+"Manzanares el Real"
+],
+[
+"n4994196436",
+"Zona de escalada sin nombre",
+"Madrid",
+"Madrid"
+],
+[
+"n8094568573",
+"Zona de escalada sin nombre",
+"Madrid",
+"Manzanares el Real"
+],
+[
+"w1527174621",
+"Zona de escalada sin nombre",
+"Madrid",
+"Madrid"
+]
+],
+"auto2": 1
+},
+{
+"guia": "mejores-vias-deportiva-espana",
+"termino": "El Chorro",
+"motivo": "homónimos lejanos o coincidencia demasiado genérica",
+"filas": [
+[
+"r21515648",
+"El Chorro",
+"Málaga",
+"Álora"
+],
+[
+"pnsg900",
+"Peñas Buitreras (El Chorro Chico)",
+"Madrid",
+""
+],
+[
+"pnsg901",
+"Chorro Chico (El Chorro Chico)",
+"Madrid",
+""
+],
+[
+"boja-gaitanes01",
+"Desfiladero Norte (Desfiladero de los Gaitanes, El Chorro)",
+"Málaga",
+"Ardales"
+],
+[
+"boja-gaitanes02",
+"Los Albercones Bajos (Desfiladero de los Gaitanes, El Chorro)",
+"Málaga",
+"Álora"
+],
+[
+"boja-gaitanes03",
+"Paredes Frontales (Desfiladero de los Gaitanes, El Chorro)",
+"Málaga",
+"Álora"
+],
+[
+"boja-gaitanes04",
+"Placas de Atrás centro (Desfiladero de los Gaitanes, El Chorro)",
+"Málaga",
+"Álora"
+],
+[
+"boja-gaitanes18",
+"El Corral (Desfiladero de los Gaitanes, El Chorro)",
+"Málaga",
+"Álora"
+],
+[
+"boja-gaitanes19",
+"Donde y Rocabella (Desfiladero de los Gaitanes, El Chorro)",
+"Málaga",
+"Álora"
+],
+[
+"boja-gaitanes20",
+"Placas de Atrás oeste (Desfiladero de los Gaitanes, El Chorro)",
+"Málaga",
+"Álora"
+],
+[
+"boja-gaitanes21",
+"Placas de Atrás este (Desfiladero de los Gaitanes, El Chorro)",
+"Málaga",
+"Álora"
+],
+[
+"boja-gaitanes26",
+"Pared este Desfiladero Sur (Desfiladero de los Gaitanes, El Chorro) — ESCALADA PROHIBIDA",
+"Málaga",
+"Ardales"
+]
+],
+"auto2": 1
+},
+{
+"guia": "pirineos-100-cumbres-longas",
+"termino": "Encantats",
+"motivo": "homónimos lejanos o coincidencia demasiado genérica",
+"filas": [
+[
+"C2C:190054",
+"Tour dans le massif des Encantats — Partie N dans le sens anti-horaire",
+"Lleida",
+"Naut Aran"
+],
+[
+"C2C:264247",
+"Tour dans le massif des Encantats — Sens horaire par Amitges, Blanc, Llong et Ventosa",
+"Lleida",
+"La Torre de Cabdella"
+],
+[
+"C2C:853330",
+"Tour dans le massif des Encantats — Partie N",
+"Lleida",
+"La Vall de Boí"
+],
+[
+"C2C:858844",
+"Montserrat - Secteurs Frares Encantats — Agulla del Centenar - Diedre CADE",
+"Barcelona",
+"El Bruc"
+],
+[
+"C2C:1399580",
+"Encantats Nord : Tour anti-horaire en 5 j.",
+"Lleida",
+"Naut Aran"
+],
+[
+"C2C:1490594",
+"Gran Encantat — Canal Central dels Encantats",
+"Lleida",
+"Espot"
+],
+[
+"C2C:1756790",
+"Vielha — Les Encantats en traversée en ski de rando",
+"Lleida",
+"Espot"
+]
+],
+"auto2": 1
+},
+{
+"tipo": "barrancos-sin-guia",
+"motivo": "barrancos de España/Andorra sin guía en papel conocida (ni por nombre ni de su provincia/comarca); no se inventa ninguna",
+"por_provincia": {
+"València/Valencia": 89,
+"Alacant/Alicante": 89,
+"Las Palmas": 89,
+"Albacete": 29,
+"León": 22,
+"La Rioja": 21,
+"Murcia": 14,
+"Burgos": 9,
+"Canillo": 9,
+"Encamp": 5,
+"Ordino": 4,
+"Soria": 3,
+"Zamora": 3,
+"Sant Julià de Lòria": 3,
+"Ciudad Real": 3,
+"Palencia": 2
+},
+"filas": [
+[
+"B-OC-0341",
+"Alcoi",
+"Alacant/Alicante",
+"Banyeres de Mariola"
+],
+[
+"B-IB-1040",
+"Barranc de Fontanarets o Cadiella",
+"Alacant/Alicante",
+"Alfafara"
+],
+[
+"B-IB-1050",
+"Barranc de Fontcalent",
+"Alacant/Alicante",
+"Alicante/Alacant"
+],
+[
+"B-IB-1077",
+"Barranc de Sitjar",
+"Alacant/Alicante",
+"Beniardá"
+],
+[
+"B-IB-1079",
+"Barranc de la Font Major",
+"Alacant/Alicante",
+"Benimantell"
+],
+[
+"B-IB-1097",
+"Barranc de les Manueles",
+"Alacant/Alicante",
+"la Vall de Laguar"
+],
+[
+"B-IB-1076",
+"Barranc de les Mates (o La Canal)",
+"Alacant/Alicante",
+"Beniardá"
+],
+[
+"B-IB-1082",
+"Barranc de les Viudes",
+"Alacant/Alicante",
+"Tàrbena"
+],
+[
+"B-IB-1054",
+"Barranc del Alquitrá",
+"Alacant/Alicante",
+"Crevillent"
+],
+[
+"B-IB-1047",
+"Barranc del Bessó",
+"Alacant/Alicante",
+"Monforte del Cid"
+],
+[
+"B-IB-1048",
+"Barranc del Bessó (afluente)",
+"Alacant/Alicante",
+"Monforte del Cid"
+],
+[
+"B-IB-1051",
+"Barranc del Fort",
+"Alacant/Alicante",
+"Crevillent"
+],
+[
+"B-IB-1083",
+"Barranc del Lliset del Salt",
+"Alacant/Alicante",
+"Tàrbena"
+],
+[
+"B-IB-1060",
+"Barranc del Marxant",
+"Alacant/Alicante",
+"Crevillent"
+],
+[
+"B-IB-1046",
+"Barranc del Negre",
+"Alacant/Alicante",
+"Castalla"
+],
+[
+"B-IB-1081",
+"Barranc del Pas Tancat y Torrent de Garx",
+"Alacant/Alicante",
+"Bolulla"
+],
+[
+"B-IB-1078",
+"Barranc del Racó de la Figuera",
+"Alacant/Alicante",
+"Beniardá"
+],
+[
+"B-IB-1092",
+"Barranc del Salt de Fleix",
+"Alacant/Alicante",
+"la Vall de Laguar"
+],
+[
+"B-IB-1074",
+"Barranc del Sord o del Sant",
+"Alacant/Alicante",
+"Confrides"
+],
+[
+"B-IB-1095",
+"Barranc dels Llidoners",
+"Alacant/Alicante",
+"la Vall de Laguar"
+],
+[
+"B-IB-1094",
+"Barranc dels Oms",
+"Alacant/Alicante",
+"Orba"
+],
+[
+"B-IB-1096",
+"Barranc dels Racons",
+"Alacant/Alicante",
+"la Vall de Laguar"
+],
+[
+"B-IB-1034",
+"Barranco Boronat",
+"Alacant/Alicante",
+"Lorcha/l'Orxa"
+],
+[
+"B-IB-1996",
+"Barranco Convento",
+"Alacant/Alicante",
+"Onil"
+],
+[
+"B-IB-1522",
+"Barranco De La Primera Boquera",
+"Alacant/Alicante",
+"Callosa de Segura"
+],
+[
+"B-IB-1688",
+"Barranco De La Segunda Boquera",
+"Alacant/Alicante",
+"Callosa de Segura"
+],
+[
+"B-IB-1075",
+"Barranco Fanalic",
+"Alacant/Alicante",
+"Confrides"
+],
+[
+"B-IB-1085",
+"Barranco Fondo",
+"Alacant/Alicante",
+"Altea"
+],
+[
+"B-IB-0403",
+"Barranco Mela o Abdet",
+"Alacant/Alicante",
+"Confrides"
+],
+[
+"B-IB-1063",
+"Barranco Salt del Molí",
+"Alacant/Alicante",
+"Benilloba"
+],
+[
+"B-IB-1080",
+"Barranco de Almedia",
+"Alacant/Alicante",
+"Callosa d'en Sarrià"
+],
+[
+"B-IB-1256",
+"Barranco de Amorós",
+"Alacant/Alicante",
+"Orihuela"
+],
+[
+"B-IB-1053",
+"Barranco de Barbereta",
+"Alacant/Alicante",
+"Crevillent"
+],
+[
+"B-IB-1073",
+"Barranco de Cova Pinar",
+"Alacant/Alicante",
+"Confrides"
+],
+[
+"B-IB-0962",
+"Barranco de Cucales",
+"Alacant/Alicante",
+"Planes"
+],
+[
+"B-IB-1414",
+"Barranco de Cueva Colora",
+"Alacant/Alicante",
+"Cox"
+],
+[
+"B-IB-1687",
+"Barranco de Eneco",
+"Alacant/Alicante",
+"Agost"
+],
+[
+"B-IB-1093",
+"Barranco de La Corredora",
+"Alacant/Alicante",
+"la Vall de Laguar"
+],
+[
+"B-IB-1069",
+"Barranco de La Rubia",
+"Alacant/Alicante",
+"Polop"
+],
+[
+"B-IB-1089",
+"Barranco de La Vieja",
+"Alacant/Alicante",
+"Altea"
+],
+[
+"B-IB-1056",
+"Barranco de Las Paleras",
+"Alacant/Alicante",
+"Orihuela"
+],
+[
+"B-IB-1066",
+"Barranco de Les Perxes o Diví",
+"Alacant/Alicante",
+"Sella"
+],
+[
+"B-IB-1068",
+"Barranco de Mascarat",
+"Alacant/Alicante",
+"Altea"
+],
+[
+"B-IB-1098",
+"Barranco de Pas de Calvo",
+"Alacant/Alicante",
+"la Vall d'Ebo"
+],
+[
+"B-IB-1693",
+"Barranco de Penya Blanca",
+"Alacant/Alicante",
+"Balones"
+],
+[
+"B-IB-0237",
+"Barranco de Penyals",
+"Alacant/Alicante",
+"Vall de Gallinera"
+],
+[
+"B-IB-1065",
+"Barranco de Relleu",
+"Alacant/Alicante",
+"Relleu"
+],
+[
+"B-IB-1057",
+"Barranco de Sanes",
+"Alacant/Alicante",
+"Orihuela"
+],
+[
+"B-IB-1067",
+"Barranco de Sierra Cortina",
+"Alacant/Alicante",
+"Finestrat"
+],
+[
+"B-IB-1041",
+"Barranco de Soler",
+"Alacant/Alicante",
+"Alcoy/Alcoi"
+],
+[
+"B-IB-1043",
+"Barranco de la Cueva de la A",
+"Alacant/Alicante",
+"Onil"
+],
+[
+"B-IB-1059",
+"Barranco de la Higuerica",
+"Alacant/Alicante",
+"Orihuela"
+],
+[
+"B-IB-1042",
+"Barranco de les Raboses",
+"Alacant/Alicante",
+"Ibi"
+],
+[
+"B-IB-1086",
+"Barranco de les Revoltes",
+"Alacant/Alicante",
+"Altea"
+],
+[
+"B-IB-1038",
+"Barranco de les Vinyes",
+"Alacant/Alicante",
+"Alfafara"
+],
+[
+"B-IB-1055",
+"Barranco de los Muertos",
+"Alacant/Alicante",
+"Orihuela"
+],
+[
+"B-IB-1045",
+"Barranco del Cagarnero",
+"Alacant/Alicante",
+"Biar"
+],
+[
+"B-IB-1064",
+"Barranco del Castell",
+"Alacant/Alicante",
+"Penàguila"
+],
+[
+"B-IB-1474",
+"Barranco del Colcho",
+"Alacant/Alicante",
+"Crevillent"
+],
+[
+"B-IB-0979",
+"Barranco del Curt o Pas dels Bandolers",
+"Alacant/Alicante",
+"Xaló"
+],
+[
+"B-IB-1058",
+"Barranco del Embudo",
+"Alacant/Alicante",
+"Orihuela"
+],
+[
+"B-IB-1044",
+"Barranco del Fontanal",
+"Alacant/Alicante",
+"Onil"
+],
+[
+"B-IB-1070",
+"Barranco del Fraimó",
+"Alacant/Alicante",
+"Alcoleja"
+],
+[
+"B-IB-1084",
+"Barranco del Llosar",
+"Alacant/Alicante",
+"Altea"
+],
+[
+"B-IB-1998",
+"Barranco del Migjorn",
+"Alacant/Alicante",
+"Tibi"
+],
+[
+"B-IB-1072",
+"Barranco del Olvido",
+"Alacant/Alicante",
+"Confrides"
+],
+[
+"B-IB-1039",
+"Barranco del Pantanet",
+"Alacant/Alicante",
+"Alfafara"
+],
+[
+"B-IB-1483",
+"Barranco del Pantano de Tibi",
+"Alacant/Alicante",
+"Tibi"
+],
+[
+"B-IB-1087",
+"Barranco del Paret o Parent",
+"Alacant/Alicante",
+"Altea"
+],
+[
+"B-IB-1088",
+"Barranco del Pinar de Calces",
+"Alacant/Alicante",
+"Altea"
+],
+[
+"B-IB-1052",
+"Barranco del Replá dels Pins",
+"Alacant/Alicante",
+"Crevillent"
+],
+[
+"B-IB-1689",
+"Barranco del Tío Pintado",
+"Alacant/Alicante",
+"Jijona/Xixona"
+],
+[
+"B-IB-1071",
+"Canal de Mika",
+"Alacant/Alicante",
+"Confrides"
+],
+[
+"B-IB-1995",
+"Canal del Bolón",
+"Alacant/Alicante",
+"Elda"
+],
+[
+"B-DC-0005",
+"Cantacuc",
+"Alacant/Alicante",
+"Planes"
+],
+[
+"B-IB-1694",
+"Cueva Fosca",
+"Alacant/Alicante",
+"el Verger"
+],
+[
+"B-OC-0215",
+"Curt",
+"Alacant/Alicante",
+"Xaló"
+],
+[
+"B-OC-0387",
+"Encantada",
+"Alacant/Alicante",
+"Planes"
+],
+[
+"B-IB-0235",
+"Estret de les Penyes",
+"Alacant/Alicante",
+"Bolulla"
+],
+[
+"B-IB-1090",
+"Estrets de Cardos",
+"Alacant/Alicante",
+"Benissa"
+],
+[
+"B-IB-1091",
+"Falla del Moraig",
+"Alacant/Alicante",
+"Benitachell/el Poble Nou de Benitatxell"
+],
+[
+"B-OC-0113",
+"Paso de los Bandoleros",
+"Alacant/Alicante",
+"Alicante/Alacant"
+],
+[
+"B-OC-0268",
+"Penaguila",
+"Alacant/Alicante",
+"Penàguila"
+],
+[
+"B-OC-0383",
+"Peña Blanca",
+"Alacant/Alicante",
+"Planes"
+],
+[
+"B-IB-1061",
+"Rambla del Xoli",
+"Alacant/Alicante",
+"Petrer"
+],
+[
+"B-IB-1062",
+"Salt d Alcoy",
+"Alacant/Alicante",
+"Alcoy/Alcoi"
+],
+[
+"B-IB-1049",
+"Salt de la Solana",
+"Alacant/Alicante",
+"Petrer"
+],
+[
+"B-OC-0283",
+"Salt de la Solana",
+"Alacant/Alicante",
+"Agost"
+],
+[
+"B-OC-0118",
+"Sijar",
+"Alacant/Alicante",
+"Beniardá"
+],
+[
+"B-IB-1029",
+"Barranco Cuesta Empedrada",
+"Albacete",
+"Yeste"
+],
+[
+"B-IB-0972",
+"Barranco Mingo Andrés",
+"Albacete",
+"Villa de Ves"
+],
+[
+"B-IB-1804",
+"Barranco Salsipuedes",
+"Albacete",
+"Ayna"
+],
+[
+"B-IB-1030",
+"Barranco de Chorreones",
+"Albacete",
+"Yeste"
+],
+[
+"B-IB-1635",
+"Barranco de Chorreones Inferior",
+"Albacete",
+"Yeste"
+],
+[
+"B-IB-0974",
+"Barranco de Don Sancho",
+"Albacete",
+"Villa de Ves"
+],
+[
+"B-IB-1863",
+"Barranco de Letur",
+"Albacete",
+"Letur"
+],
+[
+"B-IB-1630",
+"Barranco de la Chiquera",
+"Albacete",
+"Villa de Ves"
+],
+[
+"B-IB-0978",
+"Barranco de la Noguera 1 y 2",
+"Albacete",
+"Alcalá del Júcar"
+],
+[
+"B-FC-0018",
+"Barranco de la Pared o de la Oliverilla",
+"Albacete",
+"Balsa de Ves"
+],
+[
+"B-IB-1775",
+"Barranco de las Ánimas",
+"Albacete",
+"Molinicos"
+],
+[
+"B-FC-0047",
+"Barranco de los Batanes",
+"Albacete",
+"Alcaraz"
+],
+[
+"B-IB-0971",
+"Barranco del Arroyo de las Marinas",
+"Albacete",
+"Yeste"
+],
+[
+"B-IB-0973",
+"Barranco del Molinar",
+"Albacete",
+"Villa de Ves"
+],
+[
+"B-IB-0975",
+"Barranco del Santuario",
+"Albacete",
+"Villa de Ves"
+],
+[
+"B-IB-0967",
+"Barranco del Tranco del Lobo",
+"Albacete",
+"Casas de Ves"
+],
+[
+"B-IB-0274",
+"Barrancos de Caudete",
+"Albacete",
+"Caudete"
+],
+[
+"B-FC-0048",
+"Baño de Mulas",
+"Albacete",
+"Ossa de Montiel"
+],
+[
+"B-IB-0977",
+"Cañón Casas del Cerro",
+"Albacete",
+"Alcalá del Júcar"
+],
+[
+"B-IB-0976",
+"Cañón de La Gila o Tolosa",
+"Albacete",
+"Alcalá del Júcar"
+],
+[
+"B-OC-0202",
+"Espinea",
+"Albacete",
+"Yeste"
+],
+[
+"B-FC-0050",
+"La Quebrada del Toro",
+"Albacete",
+"Ossa de Montiel"
+],
+[
+"B-FC-0049",
+"Río Vadillos-Mundo",
+"Albacete",
+"Bogarra"
+],
+[
+"B-IB-1028",
+"Salto de Fuensanta",
+"Albacete",
+"Yeste"
+],
+[
+"B-IB-1636",
+"Salto de Tinjarra",
+"Albacete",
+"Yeste"
+],
+[
+"B-IB-1026",
+"Salto del Cerezo",
+"Albacete",
+"Yeste"
+],
+[
+"B-IB-1027",
+"Salto del Guerrero",
+"Albacete",
+"Yeste"
+],
+[
+"B-IB-1226",
+"Salto del Pájaro",
+"Albacete",
+"Yeste"
+],
+[
+"B-IB-1227",
+"Salto del Tornajico",
+"Albacete",
+"Yeste"
+],
+[
+"B-IB-1988",
+"Barranco Cascadas de Altuzarra",
+"Burgos",
+"Santa Cruz del Valle Urbión"
+],
+[
+"B-IB-0379",
+"Barranco de Cillaperlata",
+"Burgos",
+"Cillaperlata"
+],
+[
+"B-IB-0374",
+"Barranco de la Tejada",
+"Burgos",
+"Tejada"
+],
+[
+"B-IB-1447",
+"Barranco de las Calderas",
+"Burgos",
+"Valle de Valdelaguna"
+],
+[
+"B-OC-0241",
+"Calderas",
+"Burgos",
+"Quintanar de la Sierra"
+],
+[
+"B-OC-0245",
+"Cambrones",
+"Burgos",
+"Quintanar de la Sierra"
+],
+[
+"B-IB-1370",
+"Cascada de San Miguel el Viejo",
+"Burgos",
+"Valle de Losa"
+],
+[
+"B-IB-1448",
+"Cascada del Chorlón",
+"Burgos",
+"Quintanar de la Sierra"
+],
+[
+"B-IB-0378",
+"Desfiladero de la Yecla",
+"Burgos",
+"Santo Domingo de Silos"
+],
+[
+"B-IB-1253",
+"Barranc del Riu de Manegor",
+"Canillo",
+"Canillo"
+],
+[
+"B-IB-1589",
+"Barranco de Cabana Sorda",
+"Canillo",
+"Canillo"
+],
+[
+"OCaf6addd0-66b7-4ffc-a482-baa1f2d58f4c",
+"Barranco de Cabana Sorda",
+"Canillo",
+"Canillo"
+],
+[
+"B-IB-1592",
+"Barranco de la ferrata de Gos",
+"Canillo",
+"Canillo"
+],
+[
+"B-IB-1249",
+"Cascada de Les Moles",
+"Canillo",
+"Canillo"
+],
+[
+"OC7d38cb4f-afdc-49e9-9298-1b7a1563e02f",
+"Cascada de Les Moles",
+"Canillo",
+"Canillo"
+],
+[
+"B-IB-1579",
+"Cascades del Clot d Encarners",
+"Canillo",
+"Canillo"
+],
+[
+"B-IB-1251",
+"Cascades del riu Jan",
+"Canillo",
+"Canillo"
+],
+[
+"B-IB-0629",
+"Gorga de Ransol",
+"Canillo",
+"Canillo"
+],
+[
+"B-FC-0046",
+"Arroyo de Peña Escrita",
+"Ciudad Real",
+"Fuencaliente"
+],
+[
+"B-FC-0045",
+"Barranco de La Batanera",
+"Ciudad Real",
+"Fuencaliente"
+],
+[
+"B-OC-0166",
+"Simon Chorros",
+"Ciudad Real",
+"Piedrabuena"
+],
+[
+"B-IB-1254",
+"Toll de Bullidor",
+"Encamp",
+"Canillo"
+],
+[
+"B-IB-0624",
+"Torrent d Urina",
+"Encamp",
+"Canillo"
+],
+[
+"B-IB-1590",
+"Torrent de l Aviar",
+"Encamp",
+"Encamp"
+],
+[
+"OC48dcbbd1-d9df-43e7-99c7-5f5d1cc04a65",
+"Torrent de l Aviar",
+"Encamp",
+"Encamp"
+],
+[
+"B-IB-0627",
+"Torrent del Grau",
+"Encamp",
+"Canillo"
+],
+[
+"B-IB-1600",
+"Arroyo de las Truchas",
+"La Rioja",
+"Ventrosa"
+],
+[
+"B-IB-0302",
+"Barranco Bocino",
+"La Rioja",
+"Brieva de Cameros"
+],
+[
+"B-IB-1445",
+"Barranco de Carrasconal",
+"La Rioja",
+"Navajún"
+],
+[
+"B-IB-1799",
+"Barranco de Hoya Calera",
+"La Rioja",
+"Arnedillo"
+],
+[
+"B-IB-0306",
+"Barranco de Llano de la Casa",
+"La Rioja",
+"Ezcaray"
+],
+[
+"B-IB-1722",
+"Barranco de Río Seco",
+"La Rioja",
+"Pinillos"
+],
+[
+"B-IB-1719",
+"Barranco de San Martín",
+"La Rioja",
+"Santa Engracia del Jubera"
+],
+[
+"B-IB-1705",
+"Barranco de Trevijano",
+"La Rioja",
+"Soto en Cameros"
+],
+[
+"B-IB-1420",
+"Barranco de Zunarro",
+"La Rioja",
+"Ezcaray"
+],
+[
+"B-IB-1425",
+"Barranco del Baden",
+"La Rioja",
+"Viguera"
+],
+[
+"B-IB-1424",
+"Barranco del Baden 2",
+"La Rioja",
+"Viguera"
+],
+[
+"B-IB-1456",
+"Barranco del Colorado",
+"La Rioja",
+"Daroca de Rioja"
+],
+[
+"B-IB-0307",
+"Barranco del Río Pedroso",
+"La Rioja",
+"Pedroso"
+],
+[
+"B-OC-0353",
+"Campos Blancos",
+"La Rioja",
+"Ezcaray"
+],
+[
+"B-IB-1718",
+"Cascada de Peña Puerta",
+"La Rioja",
+"Viguera"
+],
+[
+"B-IB-1423",
+"Cascada de las Terrazas del Fresno",
+"La Rioja",
+"Viguera"
+],
+[
+"B-IB-0305",
+"Cañón del Leza",
+"La Rioja",
+"Soto en Cameros"
+],
+[
+"B-OC-0158",
+"Chorron",
+"La Rioja",
+"Arnedillo"
+],
+[
+"B-OC-0345",
+"Ezcaray",
+"La Rioja",
+"Ezcaray"
+],
+[
+"B-OC-0346",
+"Pico Urdaña",
+"La Rioja",
+"Villavelayo"
+],
+[
+"B-OC-0355",
+"Regatillo",
+"La Rioja",
+"Anguiano"
+],
+[
+"B-IB-1940",
+"Barranco Corralete",
+"Las Palmas",
+"Agaete"
+],
+[
+"B-IB-1913",
+"Barranco Fuente Canaria",
+"Las Palmas",
+"Mogán"
+],
+[
+"B-IB-1899",
+"Barranco Hondo o Hornilla",
+"Las Palmas",
+"Agüimes"
+],
+[
+"B-IB-1945",
+"Barranco Hoya del Laurel",
+"Las Palmas",
+"Agaete"
+],
+[
+"B-IB-1896",
+"Barranco Martillo",
+"Las Palmas",
+"Agüimes"
+],
+[
+"B-IB-1887",
+"Barranco Retoco",
+"Las Palmas",
+"Moya"
+],
+[
+"B-IB-1883",
+"Barranco Valeron",
+"Las Palmas",
+"Santa María de Guía de Gran Canaria"
+],
+[
+"B-IB-1921",
+"Barranco Vigaroe",
+"Las Palmas",
+"Tejeda"
+],
+[
+"B-IB-1955",
+"Barranco de Agaete",
+"Las Palmas",
+"Agaete"
+],
+[
+"B-IB-1904",
+"Barranco de Berriel",
+"Las Palmas",
+"San Bartolomé de Tirajana"
+],
+[
+"B-IB-1953",
+"Barranco de Bracamonte",
+"Las Palmas",
+"Gáldar"
+],
+[
+"B-IB-1942",
+"Barranco de Cha Catalina",
+"Las Palmas",
+"Artenara"
+],
+[
+"B-IB-1943",
+"Barranco de Cho Ildefonso",
+"Las Palmas",
+"Agaete"
+],
+[
+"B-IB-1957",
+"Barranco de Cueva Blanca",
+"Las Palmas",
+"Santa Lucía de Tirajana"
+],
+[
+"B-IB-1927",
+"Barranco de Culogallina",
+"Las Palmas",
+"San Bartolomé de Tirajana"
+],
+[
+"B-IB-1882",
+"Barranco de Guayarmina",
+"Las Palmas",
+"Santa María de Guía de Gran Canaria"
+],
+[
+"B-IB-1948",
+"Barranco de Guayedra",
+"Las Palmas",
+"Agaete"
+],
+[
+"B-IB-1947",
+"Barranco de Juanjorro",
+"Las Palmas",
+"Agaete"
+],
+[
+"B-IB-1917",
+"Barranco de Las Escaleras",
+"Las Palmas",
+"La Aldea de San Nicolás"
+],
+[
+"B-IB-1944",
+"Barranco de Lomo Molina",
+"Las Palmas",
+"Agaete"
+],
+[
+"B-IB-1937",
+"Barranco de Lugarejos",
+"Las Palmas",
+"Artenara"
+],
+[
+"B-IB-1929",
+"Barranco de Magaz",
+"Las Palmas",
+"San Bartolomé de Tirajana"
+],
+[
+"B-IB-1892",
+"Barranco de Matos",
+"Las Palmas",
+"Las Palmas de Gran Canaria"
+],
+[
+"B-IB-1893",
+"Barranco de Mocanes",
+"Las Palmas",
+"Valsequillo de Gran Canaria"
+],
+[
+"B-IB-1952",
+"Barranco de Palos Blancos",
+"Las Palmas",
+"Agaete"
+],
+[
+"B-IB-1920",
+"Barranco de Pino Gordo",
+"Las Palmas",
+"La Aldea de San Nicolás"
+],
+[
+"B-IB-1881",
+"Barranco de Silva",
+"Las Palmas",
+"Santa María de Guía de Gran Canaria"
+],
+[
+"B-IB-1949",
+"Barranco de la Acedera",
+"Las Palmas",
+"Agaete"
+],
+[
+"B-IB-1950",
+"Barranco de la Acedera Inferior",
+"Las Palmas",
+"Agaete"
+],
+[
+"B-IB-1907",
+"Barranco de la Cueva de Sama",
+"Las Palmas",
+"San Bartolomé de Tirajana"
+],
+[
+"B-IB-1954",
+"Barranco de la Culata",
+"Las Palmas",
+"Gáldar"
+],
+[
+"B-IB-1903",
+"Barranco de la Juliana",
+"Las Palmas",
+"San Bartolomé de Tirajana"
+],
+[
+"B-IB-1914",
+"Barranco de la Manta",
+"Las Palmas",
+"Mogán"
+],
+[
+"B-IB-1925",
+"Barranco de la Meca",
+"Las Palmas",
+"San Bartolomé de Tirajana"
+],
+[
+"B-IB-1934",
+"Barranco de la Mina",
+"Las Palmas",
+"Tejeda"
+],
+[
+"B-IB-1922",
+"Barranco de la Peña",
+"Las Palmas",
+"Tejeda"
+],
+[
+"B-IB-1928",
+"Barranco de la Quebrada",
+"Las Palmas",
+"Tejeda"
+],
+[
+"B-IB-1935",
+"Barranco de las Helecheras",
+"Las Palmas",
+"Valleseco"
+],
+[
+"B-IB-1918",
+"Barranco de las Huesas",
+"Las Palmas",
+"La Aldea de San Nicolás"
+],
+[
+"B-IB-1908",
+"Barranco de las Kabras",
+"Las Palmas",
+"Tejeda"
+],
+[
+"B-IB-1901",
+"Barranco de las Melosas y de las Palmitas",
+"Las Palmas",
+"Agüimes"
+],
+[
+"B-IB-1902",
+"Barranco de las Palmas",
+"Las Palmas",
+"San Bartolomé de Tirajana"
+],
+[
+"B-IB-1898",
+"Barranco de las Pilas",
+"Las Palmas",
+"Agüimes"
+],
+[
+"B-IB-1900",
+"Barranco de las Vacas",
+"Las Palmas",
+"Agüimes"
+],
+[
+"B-IB-1939",
+"Barranco de los Berros",
+"Las Palmas",
+"Artenara"
+],
+[
+"B-IB-1894",
+"Barranco de los Cernícalos",
+"Las Palmas",
+"Telde"
+],
+[
+"B-IB-1958",
+"Barranco de los Pilones",
+"Las Palmas",
+"Agaete"
+],
+[
+"B-IB-1931",
+"Barranco de los Solapones",
+"Las Palmas",
+"San Bartolomé de Tirajana"
+],
+[
+"B-IB-1884",
+"Barranco del Calabozo",
+"Las Palmas",
+"Santa María de Guía de Gran Canaria"
+],
+[
+"B-IB-1941",
+"Barranco del Carreño",
+"Las Palmas",
+"Artenara"
+],
+[
+"B-IB-1938",
+"Barranco del Chorro",
+"Las Palmas",
+"Agaete"
+],
+[
+"B-IB-1919",
+"Barranco del Cofre",
+"Las Palmas",
+"Tejeda"
+],
+[
+"B-IB-1895",
+"Barranco del Draguillo",
+"Las Palmas",
+"Ingenio"
+],
+[
+"B-IB-1912",
+"Barranco del Durazno",
+"Las Palmas",
+"Mogán"
+],
+[
+"B-IB-1897",
+"Barranco del Escarabajo",
+"Las Palmas",
+"Agüimes"
+],
+[
+"B-IB-1930",
+"Barranco del Manantial Grande",
+"Las Palmas",
+"San Bartolomé de Tirajana"
+],
+[
+"B-IB-1915",
+"Barranco del Medio",
+"Las Palmas",
+"Mogán"
+],
+[
+"B-IB-1911",
+"Barranco del Mulato",
+"Las Palmas",
+"Mogán"
+],
+[
+"B-IB-1924",
+"Barranco del Negro",
+"Las Palmas",
+"San Bartolomé de Tirajana"
+],
+[
+"B-IB-1946",
+"Barranco del Palmar",
+"Las Palmas",
+"Agaete"
+],
+[
+"B-IB-1926",
+"Barranco del Perro",
+"Las Palmas",
+"San Bartolomé de Tirajana"
+],
+[
+"B-IB-1936",
+"Barranco del Pollo",
+"Las Palmas",
+"Artenara"
+],
+[
+"B-IB-1906",
+"Barranco del Toro",
+"Las Palmas",
+"San Bartolomé de Tirajana"
+],
+[
+"B-IB-1951",
+"Barranco del Vaquero",
+"Las Palmas",
+"Artenara"
+],
+[
+"B-IB-1905",
+"Barranco del Águila",
+"Las Palmas",
+"San Bartolomé de Tirajana"
+],
+[
+"B-IB-1886",
+"Barranco el Altillo",
+"Las Palmas",
+"Moya"
+],
+[
+"B-IB-1910",
+"Barranco el Chorro de la Burra",
+"Las Palmas",
+"Mogán"
+],
+[
+"B-IB-1885",
+"Barranco las Cigalas",
+"Las Palmas",
+"Santa María de Guía de Gran Canaria"
+],
+[
+"B-OC-0258",
+"Berrazales",
+"Las Palmas",
+"Gáldar"
+],
+[
+"B-IB-1909",
+"Caidero de Soria",
+"Las Palmas",
+"Mogán"
+],
+[
+"B-IB-1959",
+"Caidero del Gallego",
+"Las Palmas",
+"Santa Lucía de Tirajana"
+],
+[
+"B-IB-1916",
+"Caidero del Viento o Bco del Palo",
+"Las Palmas",
+"Mogán"
+],
+[
+"B-OC-0309",
+"Carapachas",
+"Las Palmas",
+"San Bartolomé de Tirajana"
+],
+[
+"B-IB-1932",
+"Cañadon del Jierro",
+"Las Palmas",
+"San Bartolomé de Tirajana"
+],
+[
+"B-IB-1933",
+"Cañadón sombrío",
+"Las Palmas",
+"San Bartolomé de Tirajana"
+],
+[
+"B-OC-0306",
+"Cuevita",
+"Las Palmas",
+"Mogán"
+],
+[
+"B-OC-0204",
+"Hiedra",
+"Las Palmas",
+"San Bartolomé de Tirajana"
+],
+[
+"B-DC-0021",
+"Horno",
+"Las Palmas",
+"Mogán"
+],
+[
+"B-OC-0111",
+"Manta",
+"Las Palmas",
+"Las Palmas de Gran Canaria"
+],
+[
+"B-OC-0381",
+"Negro (Gran Canaria)",
+"Las Palmas",
+"San Bartolomé de Tirajana"
+],
+[
+"B-DC-0033",
+"Niñas",
+"Las Palmas",
+"Tejeda"
+],
+[
+"B-OC-0157",
+"Palo Blanco",
+"Las Palmas",
+"Agaete"
+],
+[
+"B-OC-0320",
+"Palomino",
+"Las Palmas",
+"Agaete"
+],
+[
+"B-OC-0310",
+"Riscos",
+"Las Palmas",
+"Agaete"
+],
+[
+"B-OC-0304",
+"Roque (Inaguna)",
+"Las Palmas",
+"Mogán"
+],
+[
+"B-IB-1923",
+"Saltadero del Rajón",
+"Las Palmas",
+"Tejeda"
+],
+[
+"B-OC-0305",
+"Tejeda (Upper)",
+"Las Palmas",
+"Tejeda"
+],
+[
+"B-OC-0307",
+"Temisas",
+"Las Palmas",
+"Agüimes"
+],
+[
+"B-OC-0308",
+"Toscon",
+"Las Palmas",
+"Tejeda"
+],
+[
+"B-IB-0380",
+"Barranco 40 Aniversario",
+"León",
+"Vegacervera"
+],
+[
+"B-IB-1137",
+"Barranco El Resbalón",
+"León",
+"Molinaseca"
+],
+[
+"B-IB-0366",
+"Barranco Pico Moro",
+"León",
+"Cistierna"
+],
+[
+"B-IB-0375",
+"Barranco Quincoajo o Pincuejo",
+"León",
+"Sena de Luna"
+],
+[
+"B-IB-0376",
+"Barranco de Cacabillos",
+"León",
+"Sena de Luna"
+],
+[
+"B-IB-1140",
+"Barranco de Montrondo",
+"León",
+"Murias de Paredes"
+],
+[
+"B-IB-1422",
+"Barranco de Peguera",
+"León",
+"Posada de Valdeón"
+],
+[
+"B-IB-0183",
+"Barranco de Peña Campanario",
+"León",
+"San Emiliano"
+],
+[
+"B-IB-0182",
+"Barranco de Taràn",
+"León",
+"San Emiliano"
+],
+[
+"B-IB-1144",
+"Barranco de Tendeña",
+"León",
+"Riaño"
+],
+[
+"B-IB-0367",
+"Barranco de Valdorria",
+"León",
+"Valdepiélago"
+],
+[
+"B-IB-1136",
+"Barranco de las Siete Fuentes",
+"León",
+"Ponferrada"
+],
+[
+"B-IB-1138",
+"Barranco el Solitario",
+"León",
+"Molinaseca"
+],
+[
+"B-IB-1503",
+"Beyu la Escosal Inferior",
+"León",
+"Oseja de Sajambre"
+],
+[
+"B-IB-1505",
+"Cascada San Pedru Orzales",
+"León",
+"Oseja de Sajambre"
+],
+[
+"B-IB-1143",
+"Cueva de Valporquero",
+"León",
+"Vegacervera"
+],
+[
+"B-OC-0344",
+"Escaleras",
+"León",
+"Crémenes"
+],
+[
+"B-IB-1494",
+"Estrechos de Crispín",
+"León",
+"Valdelugueros"
+],
+[
+"B-IB-0192",
+"Estrechos del Rio Sella, Foz de Cobarcil",
+"León",
+"Oseja de Sajambre"
+],
+[
+"B-OC-0339",
+"Saltu Carneru",
+"León",
+"Oseja de Sajambre"
+],
+[
+"B-OC-0225",
+"Suplicios",
+"León",
+"Cistierna"
+],
+[
+"B-OC-0119",
+"Tolivia",
+"León",
+"Oseja de Sajambre"
+],
+[
+"B-OC-0359",
+"Almadenes",
+"Murcia",
+"Cieza"
+],
+[
+"B-IB-1454",
+"Barranco Cueva del Gigante",
+"Murcia",
+"Cartagena"
+],
+[
+"B-IB-1108",
+"Barranco Oscuro",
+"Murcia",
+"Lorca"
+],
+[
+"B-IB-1104",
+"Barranco Rambla del Cigarron",
+"Murcia",
+"Murcia"
+],
+[
+"B-IB-1103",
+"Barranco Umbría de Los Lages",
+"Murcia",
+"Murcia"
+],
+[
+"B-IB-1106",
+"Barranco Virgen del Oro",
+"Murcia",
+"Abarán"
+],
+[
+"B-IB-1107",
+"Barranco de la Algualeja",
+"Murcia",
+"Aledo"
+],
+[
+"B-IB-1102",
+"Barranco de la Herrera",
+"Murcia",
+"Fortuna"
+],
+[
+"B-IB-1997",
+"Barranco del Agua",
+"Murcia",
+"Caravaca de la Cruz"
+],
+[
+"B-IB-1101",
+"Barranco del Bolbo Negro",
+"Murcia",
+"Moratalla"
+],
+[
+"B-IB-1267",
+"Barranco del Búho",
+"Murcia",
+"Santomera"
+],
+[
+"B-IB-1105",
+"Barranco del Ciervo",
+"Murcia",
+"Mula"
+],
+[
+"B-IB-1099",
+"Barranco del Saltador",
+"Murcia",
+"Jumilla"
+],
+[
+"B-IB-0012",
+"Higuera",
+"Murcia",
+"Cieza"
+],
+[
+"B-IB-0557",
+"Barranc de Encodina",
+"Ordino",
+"Ordino"
+],
+[
+"B-IB-0620",
+"Barranc de Segudet",
+"Ordino",
+"Ordino"
+],
+[
+"B-IB-0623",
+"Barranc de l Ensegur",
+"Ordino",
+"Ordino"
+],
+[
+"B-IB-0617",
+"Barranc de la Canaleta",
+"Ordino",
+"Ordino"
+],
+[
+"B-IB-1506",
+"Cascada de Mazobre",
+"Palencia",
+"Velilla del Río Carrión"
+],
+[
+"B-OC-0363",
+"Mazobres",
+"Palencia",
+"Polentinos"
+],
+[
+"B-IB-1591",
+"Barranco de Aixovall",
+"Sant Julià de Lòria",
+"Sant Julia de Loria"
+],
+[
+"B-IB-1301",
+"Torrent de Bixec",
+"Sant Julià de Lòria",
+"Sant Julia de Loria"
+],
+[
+"OCf80b4648-1854-42f3-b652-57a526b4dcd5",
+"Torrent de Bixec",
+"Sant Julià de Lòria",
+"Sant Julia de Loria"
+],
+[
+"B-IB-1803",
+"Barranco de San Cabras",
+"Soria",
+"Yanguas"
+],
+[
+"B-IB-0339",
+"Barranco de la Atalaya",
+"Soria",
+"Beratón"
+],
+[
+"B-IB-1446",
+"Cascada del Médico",
+"Soria",
+"Covaleda"
+],
+[
+"B-IB-1033",
+"Barranc de Fondo o dels Morts",
+"València/Valencia",
+"Xeraco"
+],
+[
+"B-IB-1031",
+"Barranc de la Cova d En Senent",
+"València/Valencia",
+"Cullera"
+],
+[
+"B-IB-1035",
+"Barranc de la Font d Arnau o de Vallada",
+"València/Valencia",
+"Vallada"
+],
+[
+"B-IB-1032",
+"Barranc del Bolomor",
+"València/Valencia",
+"Tavernes de la Valldigna"
+],
+[
+"B-IB-1007",
+"Barranco Arroyo de Cortes",
+"València/Valencia",
+"Cortes de Pallás"
+],
+[
+"B-IB-1012",
+"Barranco Arroyo de la Umbría",
+"València/Valencia",
+"Dos Aguas"
+],
+[
+"B-IB-0984",
+"Barranco Doña Juana",
+"València/Valencia",
+"Aras de los Olmos"
+],
+[
+"B-IB-1013",
+"Barranco Falón",
+"València/Valencia",
+"Dos Aguas"
+],
+[
+"B-IB-1992",
+"Barranco Fte de Alcoy",
+"València/Valencia",
+"Tous"
+],
+[
+"B-IB-1015",
+"Barranco Fuente de la Partición (afl izd)",
+"València/Valencia",
+"Cortes de Pallás"
+],
+[
+"B-IB-0993",
+"Barranco Gabaldón",
+"València/Valencia",
+"Gestalgar"
+],
+[
+"B-IB-0995",
+"Barranco Peñas del Campillo",
+"València/Valencia",
+"Gestalgar"
+],
+[
+"B-IB-1010",
+"Barranco Peñas del Pastor",
+"València/Valencia",
+"Cortes de Pallás"
+],
+[
+"B-IB-1004",
+"Barranco de Alejo Gómez",
+"València/Valencia",
+"Jalance"
+],
+[
+"B-IB-0989",
+"Barranco de Barchel",
+"València/Valencia",
+"Benagéber"
+],
+[
+"B-IB-0333",
+"Barranco de Bercolón",
+"València/Valencia",
+"Tuéjar"
+],
+[
+"B-IB-0987",
+"Barranco de Bercuta",
+"València/Valencia",
+"Chelva"
+],
+[
+"B-IB-1009",
+"Barranco de Bujete",
+"València/Valencia",
+"Cortes de Pallás"
+],
+[
+"B-IB-0997",
+"Barranco de Carcalín",
+"València/Valencia",
+"Buñol"
+],
+[
+"B-IB-0128",
+"Barranco de Casas Blancas",
+"València/Valencia",
+"Alpuente"
+],
+[
+"B-IB-1011",
+"Barranco de Dos Aguas",
+"València/Valencia",
+"Dos Aguas"
+],
+[
+"B-IB-0129",
+"Barranco de Escaiz",
+"València/Valencia",
+"Aras de los Olmos"
+],
+[
+"B-IB-1016",
+"Barranco de Fuente Trinidad",
+"València/Valencia",
+"Millares"
+],
+[
+"B-IB-1025",
+"Barranco de Hongares",
+"València/Valencia",
+"Bicorp"
+],
+[
+"B-IB-0999",
+"Barranco de Hueñas",
+"València/Valencia",
+"Yátova"
+],
+[
+"B-IB-1859",
+"Barranco de Jinete",
+"València/Valencia",
+"Bicorp"
+],
+[
+"B-IB-0998",
+"Barranco de Juanes",
+"València/Valencia",
+"Yátova"
+],
+[
+"B-IB-1776",
+"Barranco de La Losa",
+"València/Valencia",
+"Dos Aguas"
+],
+[
+"B-IB-0968",
+"Barranco de Moluengo",
+"València/Valencia",
+"Villargordo del Cabriel"
+],
+[
+"B-IB-0960",
+"Barranco de Murta",
+"València/Valencia",
+"Xeresa"
+],
+[
+"B-IB-1860",
+"Barranco de Mátalo",
+"València/Valencia",
+"Bicorp"
+],
+[
+"B-IB-1017",
+"Barranco de Ortiz",
+"València/Valencia",
+"Millares"
+],
+[
+"B-IB-0334",
+"Barranco de Otonel",
+"València/Valencia",
+"Cortes de Pallás"
+],
+[
+"B-IB-1020",
+"Barranco de Pertecates",
+"València/Valencia",
+"Tous"
+],
+[
+"B-IB-0331",
+"Barranco de Peñas Albas",
+"València/Valencia",
+"Chiva"
+],
+[
+"B-IB-1100",
+"Barranco de Robles",
+"València/Valencia",
+"Jalance"
+],
+[
+"B-IB-1014",
+"Barranco de Toll de la Zorra",
+"València/Valencia",
+"Millares"
+],
+[
+"B-IB-0991",
+"Barranco de Tuesa",
+"València/Valencia",
+"Calles"
+],
+[
+"B-IB-1022",
+"Barranco de Xella o Chella",
+"València/Valencia",
+"Chella"
+],
+[
+"B-IB-1000",
+"Barranco de la Carrasca",
+"València/Valencia",
+"Jalance"
+],
+[
+"B-IB-1418",
+"Barranco de la Casoleta",
+"València/Valencia",
+"Cortes de Pallás"
+],
+[
+"B-IB-1008",
+"Barranco de la Morera o del Oro",
+"València/Valencia",
+"Cortes de Pallás"
+],
+[
+"B-IB-1019",
+"Barranco de la Olla",
+"València/Valencia",
+"Tous"
+],
+[
+"B-IB-1710",
+"Barranco de la Pariderilla",
+"València/Valencia",
+"Cortes de Pallás"
+],
+[
+"B-IB-0996",
+"Barranco de la Parra",
+"València/Valencia",
+"Chiva"
+],
+[
+"B-IB-1780",
+"Barranco de la Plata",
+"València/Valencia",
+"Dos Aguas"
+],
+[
+"B-IB-1999",
+"Barranco de la Presa",
+"València/Valencia",
+"Cortes de Pallás"
+],
+[
+"B-IB-1005",
+"Barranco de la Zangarriana",
+"València/Valencia",
+"Cortes de Pallás"
+],
+[
+"B-IB-0969",
+"Barranco de las Cañadas",
+"València/Valencia",
+"Ademuz"
+],
+[
+"B-IB-0982",
+"Barranco de las Palomarejas",
+"València/Valencia",
+"Sinarcas"
+],
+[
+"B-IB-0992",
+"Barranco de las Vallejadas",
+"València/Valencia",
+"Losa del Obispo"
+],
+[
+"B-IB-1002",
+"Barranco de los Capellanes",
+"València/Valencia",
+"Jalance"
+],
+[
+"B-IB-1001",
+"Barranco de los Useros",
+"València/Valencia",
+"Jalance"
+],
+[
+"B-IB-1018",
+"Barranco del Agua",
+"València/Valencia",
+"Millares"
+],
+[
+"B-IB-1738",
+"Barranco del Alto de Ayora",
+"València/Valencia",
+"Cortes de Pallás"
+],
+[
+"B-IB-0994",
+"Barranco del Barco",
+"València/Valencia",
+"Gestalgar"
+],
+[
+"B-IB-1023",
+"Barranco del Castellet",
+"València/Valencia",
+"Tous"
+],
+[
+"B-IB-0986",
+"Barranco del Chorro de las Piteras",
+"València/Valencia",
+"Chelva"
+],
+[
+"B-IB-1024",
+"Barranco del Duende",
+"València/Valencia",
+"Tous"
+],
+[
+"B-IB-1003",
+"Barranco del Largo",
+"València/Valencia",
+"Jalance"
+],
+[
+"B-IB-0988",
+"Barranco del Mas de Solaz",
+"València/Valencia",
+"Calles"
+],
+[
+"B-IB-0336",
+"Barranco del Nacimiento",
+"València/Valencia",
+"Millares"
+],
+[
+"B-IB-1820",
+"Barranco del Pico del Ave",
+"València/Valencia",
+"Dos Aguas"
+],
+[
+"B-IB-0981",
+"Barranco del Regajo",
+"València/Valencia",
+"Titaguas"
+],
+[
+"B-IB-1021",
+"Barranco del Río Fraile",
+"València/Valencia",
+"Bicorp"
+],
+[
+"B-IB-1259",
+"Barranco del Tesoro",
+"València/Valencia",
+"Chulilla"
+],
+[
+"B-IB-1006",
+"Barranco del Toll",
+"València/Valencia",
+"Cortes de Pallás"
+],
+[
+"B-IB-1037",
+"Barranco del río Clariano",
+"València/Valencia",
+"Ontinyent"
+],
+[
+"B-IB-0980",
+"Barranco la Cingla",
+"València/Valencia",
+"Andilla"
+],
+[
+"B-OC-0182",
+"Bercuta",
+"València/Valencia",
+"Chelva"
+],
+[
+"B-OC-0376",
+"Canjiron",
+"València/Valencia",
+"Tuéjar"
+],
+[
+"B-IB-0990",
+"Cascada de Domeño",
+"València/Valencia",
+"Domeño"
+],
+[
+"B-OC-0208",
+"Cañadas",
+"València/Valencia",
+"Ademuz"
+],
+[
+"B-OC-0212",
+"Cinorrio",
+"València/Valencia",
+"Villargordo del Cabriel"
+],
+[
+"B-OC-0378",
+"Cofretes",
+"València/Valencia",
+"Cofrentes"
+],
+[
+"B-IB-0111",
+"Estrechos del Ebrón. Castielfabid",
+"València/Valencia",
+"Castielfabib"
+],
+[
+"B-IB-0335",
+"Gorgo de la Escalera",
+"València/Valencia",
+"Anna"
+],
+[
+"B-OC-0161",
+"Hoz (Valencia)",
+"València/Valencia",
+"Chera"
+],
+[
+"B-OC-0266",
+"Hueñas",
+"València/Valencia",
+"Requena"
+],
+[
+"B-OC-0331",
+"Losilla",
+"València/Valencia",
+"Aras de los Olmos"
+],
+[
+"B-OC-0112",
+"Mozul",
+"València/Valencia",
+"Chelva"
+],
+[
+"B-OC-0164",
+"Palomarejas",
+"València/Valencia",
+"Aras de los Olmos"
+],
+[
+"B-OC-0160",
+"Parras (Tributary)",
+"València/Valencia",
+"Chiva"
+],
+[
+"B-OC-0162",
+"Pertecates",
+"València/Valencia",
+"Tous"
+],
+[
+"B-OC-0271",
+"Piteras Chelva",
+"València/Valencia",
+"Chelva"
+],
+[
+"B-OC-0240",
+"Pumera",
+"València/Valencia",
+"Cortes de Pallás"
+],
+[
+"B-IB-0985",
+"Rambla de Ahillas",
+"València/Valencia",
+"Chelva"
+],
+[
+"B-IB-1036",
+"Túnel del Sumidor",
+"València/Valencia",
+"Vallada"
+],
+[
+"B-IB-1706",
+"Vertical del Picayo",
+"València/Valencia",
+"Sagunto/Sagunt"
+],
+[
+"B-IB-0365",
+"Barranco de Fariza",
+"Zamora",
+"Fariza"
+],
+[
+"B-IB-2062",
+"Cañón del Tuela",
+"Zamora",
+"Lubián"
+],
+[
+"B-OC-0223",
+"Tera",
+"Zamora",
+"Zamora"
+]
+],
+"auto2": 1
+},
+{
+"tipo": "escalada-sin-guia",
+"motivo": "escalada de España/Andorra sin guía en papel conocida (ni por nombre ni de su provincia/comarca); no se inventa ninguna",
+"por_provincia": {
+"Huesca": 82,
+"Teruel": 28,
+"Burgos": 21,
+"Cáceres": 20,
+"Toledo": 17,
+"Murcia": 16,
+"Barcelona": 16,
+"Huelva": 13,
+"Ciudad Real": 13,
+"Guadalajara": 12,
+"Soria": 8,
+"Tarragona": 8,
+"Lleida": 8,
+"Alacant/Alicante": 8,
+"Ávila": 7,
+"Castelló/Castellón": 7,
+"Girona": 7,
+"Santa Cruz de Tenerife": 7,
+"Pontevedra": 6,
+"Madrid": 5,
+"Albacete": 5,
+"Badajoz": 4,
+"Salamanca": 4,
+"Cádiz": 4,
+"Andorra la Vella": 3,
+"Escaldes-Engordany": 3,
+"Zamora": 3,
+"Palencia": 3,
+"Illes Balears": 3,
+"Sevilla": 3,
+"València/Valencia": 3,
+"Navarra": 2,
+"León": 2,
+"Zaragoza": 2,
+"Jaén": 2,
+"Ordino": 1,
+"La Massana": 1,
+"Cantabria": 1,
+"Gipuzkoa/Guipúzcoa": 1,
+"Segovia": 1,
+"Cuenca": 1,
+"Málaga": 1,
+"Granada": 1
+},
+"filas": [
+[
+"esc-bulder-la-serreta-99692",
+"Búlder La Serreta",
+"Alacant/Alicante",
+""
+],
+[
+"esc-cova-de-la-gota-68851",
+"Cova de la Gota",
+"Alacant/Alicante",
+"Crevillent"
+],
+[
+"gch2-76",
+"Crevillente",
+"Alacant/Alicante",
+"Crevillent"
+],
+[
+"gch2-102",
+"Denia",
+"Alacant/Alicante",
+"Dénia"
+],
+[
+"gch2-106",
+"Elche",
+"Alacant/Alicante",
+"Elche/Elx"
+],
+[
+"gch2-105",
+"Moraira",
+"Alacant/Alicante",
+"Teulada"
+],
+[
+"gch2-109",
+"Racoó del Cortés",
+"Alacant/Alicante",
+"Relleu"
+],
+[
+"gch2-110",
+"Villajoyosa",
+"Alacant/Alicante",
+"Villajoyosa/la Vila Joiosa"
+],
+[
+"gch2-133",
+"Chinchilla",
+"Albacete",
+"Chinchilla de Monte-Aragón"
+],
+[
+"esc-el-molinar-40297",
+"El Molinar",
+"Albacete",
+"Villa de Ves"
+],
+[
+"esc-molinicos-66296",
+"Molinicos",
+"Albacete",
+"Molinicos"
+],
+[
+"esc-olula-bloque-86122",
+"Olula Bloque",
+"Albacete",
+"Almansa"
+],
+[
+"esc-pena-el-roble-88169",
+"Peña El Roble",
+"Albacete",
+""
+],
+[
+"c1486768",
+"Andorre-La-Vieille - Secteur Piràmide -Sector de Baix",
+"Andorra la Vella",
+"Andorra la Vella"
+],
+[
+"n8953744091",
+"Sant Antoni de la Grella",
+"Andorra la Vella",
+"La Massana"
+],
+[
+"c1685101",
+"Sola d’enclar",
+"Andorra la Vella",
+"Andorra la Vella"
+],
+[
+"gch3-1",
+"Alange",
+"Badajoz",
+"Alange"
+],
+[
+"gch2-40",
+"Bloque del Búho",
+"Badajoz",
+""
+],
+[
+"esc-la-puebla-de-don-rodrigo-14853",
+"La Puebla de Don Rodrigo",
+"Badajoz",
+""
+],
+[
+"gch3-39",
+"Sierra del Castellar, Zafra",
+"Badajoz",
+""
+],
+[
+"gch1-28",
+"Begues",
+"Barcelona",
+"Begues"
+],
+[
+"gch1-466",
+"Blocs de Santa Cilia",
+"Barcelona",
+"Tavertet"
+],
+[
+"esc-can-bartomeu-53498",
+"Can Bartomeu",
+"Barcelona",
+""
+],
+[
+"gch2-22",
+"Can Boquet",
+"Barcelona",
+"Mataró"
+],
+[
+"gch1-31",
+"Can Boquet",
+"Barcelona",
+"Cabrils"
+],
+[
+"gch1-30",
+"Can Bruguera",
+"Barcelona",
+"Mataró"
+],
+[
+"gch2-145",
+"Can Burguera",
+"Barcelona",
+"Mataró"
+],
+[
+"gch2-71",
+"Castell d'en Boix",
+"Barcelona",
+"Taradell"
+],
+[
+"gch2-73",
+"Corbera de Llobregat",
+"Barcelona",
+"Corbera de Llobregat"
+],
+[
+"gch1-496",
+"El Dorado Gavà",
+"Barcelona",
+"Gavà"
+],
+[
+"gch2-69",
+"Fussimanya",
+"Barcelona",
+"Tavèrnoles"
+],
+[
+"gch2-70",
+"La Comarca",
+"Barcelona",
+"Les Masies de Roda"
+],
+[
+"gch1-27",
+"La llacuna",
+"Barcelona",
+"La Llacuna"
+],
+[
+"gch2-72",
+"Montseny",
+"Barcelona",
+"Fogars de Montclús"
+],
+[
+"gch2-129",
+"Saldes",
+"Barcelona",
+"Saldes"
+],
+[
+"gch1-16",
+"Tavertet",
+"Barcelona",
+"Tavertet"
+],
+[
+"esc-basconcillos-del-tozo-51250",
+"Basconcillos del Tozo",
+"Burgos",
+"Basconcillos del Tozo"
+],
+[
+"esc-desfiladero-de-la-horadada-43784",
+"Desfiladero de la Horadada",
+"Burgos",
+"Oña"
+],
+[
+"gch1-501",
+"El Bernacho",
+"Burgos",
+"Espinosa de los Monteros"
+],
+[
+"esc-escano-villarcayo-89851",
+"Escaño (Villarcayo)",
+"Burgos",
+""
+],
+[
+"n5001737354",
+"Escuela Escalada Pancorbo",
+"Burgos",
+"Pancorbo"
+],
+[
+"gch3-243",
+"Garganchón",
+"Burgos",
+""
+],
+[
+"gch1-350",
+"Las Rasas de Montejo de Brícia",
+"Burgos",
+"Valle de Valdebezana"
+],
+[
+"esc-pena-los-moros-70777",
+"Peña Los Moros",
+"Burgos",
+""
+],
+[
+"esc-penahorada-villaverde-de-penahorada-48512",
+"Peñahorada (Villaverde de Peñahorada)",
+"Burgos",
+"Merindad de Río Ubierna"
+],
+[
+"n8908193313",
+"Rocódromo",
+"Burgos",
+"Burgos"
+],
+[
+"gch2-84",
+"Rozas",
+"Burgos",
+"Merindad de Valdeporres"
+],
+[
+"esc-san-martin-de-ubierna-68553",
+"San Martín de Ubierna",
+"Burgos",
+"Merindad de Río Ubierna"
+],
+[
+"esc-tobes-85835",
+"Tobes",
+"Burgos",
+""
+],
+[
+"n7476766167",
+"Zona de escalada sin nombre",
+"Burgos",
+"Merindad de Río Ubierna"
+],
+[
+"n2273793116",
+"Zona de escalada sin nombre",
+"Burgos",
+"Merindad de Río Ubierna"
+],
+[
+"n2912374387",
+"Zona de escalada sin nombre",
+"Burgos",
+"Burgos"
+],
+[
+"n6897850516",
+"Zona de escalada sin nombre",
+"Burgos",
+"Merindad de Río Ubierna"
+],
+[
+"n6897850517",
+"Zona de escalada sin nombre",
+"Burgos",
+"Merindad de Río Ubierna"
+],
+[
+"n7476766168",
+"Zona de escalada sin nombre",
+"Burgos",
+"Merindad de Río Ubierna"
+],
+[
+"n2273793110",
+"Zona de escalada sin nombre",
+"Burgos",
+"Merindad de Río Ubierna"
+],
+[
+"n14409497901",
+"Zona de escalada sin nombre",
+"Burgos",
+"Merindad de Río Ubierna"
+],
+[
+"gch2-83",
+"Resconorio",
+"Cantabria",
+""
+],
+[
+"gch2-103",
+"Almenara",
+"Castelló/Castellón",
+"Almenara"
+],
+[
+"gch2-79",
+"Cervera del Maestre",
+"Castelló/Castellón",
+"Cervera del Maestre"
+],
+[
+"esc-la-rambla-cervera-36380",
+"La Rambla Cervera",
+"Castelló/Castellón",
+"Cervera del Maestre"
+],
+[
+"gch2-101",
+"Les Coves de Vinromà",
+"Castelló/Castellón",
+"les Coves de Vinromà"
+],
+[
+"gch2-107",
+"Navajas",
+"Castelló/Castellón",
+"Navajas"
+],
+[
+"esc-vallibona-62986",
+"Vallibona",
+"Castelló/Castellón",
+"Vallibona"
+],
+[
+"gch2-82",
+"Vilafames",
+"Castelló/Castellón",
+"Vilafamés"
+],
+[
+"esc-botellon-88425",
+"Botellón",
+"Ciudad Real",
+""
+],
+[
+"esc-callejones-del-bullaque-63499",
+"Callejones del bullaque",
+"Ciudad Real",
+""
+],
+[
+"esc-cueva-de-las-hoyas-13245",
+"Cueva de las hoyas",
+"Ciudad Real",
+""
+],
+[
+"esc-el-porrejon-73849",
+"El porrejon",
+"Ciudad Real",
+""
+],
+[
+"esc-farallon-del-pastor-49745",
+"Farallon del pastor",
+"Ciudad Real",
+""
+],
+[
+"esc-farallon-poniente-68257",
+"Farallón poniente",
+"Ciudad Real",
+""
+],
+[
+"esc-miraflores-boulder-26641",
+"Miraflores boulder",
+"Ciudad Real",
+""
+],
+[
+"esc-moral-de-calatrava-76176",
+"Moral de Calatrava",
+"Ciudad Real",
+""
+],
+[
+"esc-penarroya-20302",
+"Peñarroya",
+"Ciudad Real",
+"Argamasilla de Alba"
+],
+[
+"esc-penas-negras-72947",
+"Peñas negras",
+"Ciudad Real",
+""
+],
+[
+"esc-penon-de-ciruela-77782",
+"Peñon de Ciruela",
+"Ciudad Real",
+""
+],
+[
+"gch3-10",
+"Puertollano",
+"Ciudad Real",
+""
+],
+[
+"esc-san-carlos-del-valle-2516",
+"San Carlos del Valle",
+"Ciudad Real",
+""
+],
+[
+"gch1-5",
+"Valera",
+"Cuenca",
+"Las Valeras"
+],
+[
+"gch0-2",
+"AGUA DULCE",
+"Cáceres",
+"La Garganta"
+],
+[
+"gch1-11",
+"Barruecos",
+"Cáceres",
+""
+],
+[
+"esc-cabanas-del-castillo-26311",
+"Cabañas del Castillo",
+"Cáceres",
+""
+],
+[
+"gch2-36",
+"Casas de Monte",
+"Cáceres",
+"Jarilla"
+],
+[
+"esc-canamero-52374",
+"Cañamero",
+"Cáceres",
+""
+],
+[
+"gch2-41",
+"Cilleros",
+"Cáceres",
+""
+],
+[
+"gch2-98",
+"El Solitario",
+"Cáceres",
+"Baños de Montemayor"
+],
+[
+"gch2-130",
+"El Torno",
+"Cáceres",
+""
+],
+[
+"esc-escusa-9802",
+"Escusa",
+"Cáceres",
+""
+],
+[
+"gch2-2",
+"La Muela",
+"Cáceres",
+"La Garganta"
+],
+[
+"gch2-35",
+"Las Bichas",
+"Cáceres",
+"Valencia de Alcántara"
+],
+[
+"esc-las-monjas-9124",
+"Las Monjas",
+"Cáceres",
+"Navaconcejo"
+],
+[
+"gch2-11",
+"Lo Barruecos",
+"Cáceres",
+"Malpartida de Cáceres"
+],
+[
+"gch2-131",
+"Motemayor",
+"Cáceres",
+""
+],
+[
+"esc-puerto-roque-valencia-de-alcantara-23345",
+"Puerto Roque (Valencia de Alcántara)",
+"Cáceres",
+"Valencia de Alcántara"
+],
+[
+"esc-risco-de-san-blas-19721",
+"Risco de San Blas",
+"Cáceres",
+""
+],
+[
+"n8758865939",
+"Zona de escalada sin nombre",
+"Cáceres",
+"Plasencia"
+],
+[
+"n8758865940",
+"Zona de escalada sin nombre",
+"Cáceres",
+"Plasencia"
+],
+[
+"n8758865948",
+"Zona de escalada sin nombre",
+"Cáceres",
+"Plasencia"
+],
+[
+"w107467655",
+"Zona de escalada sin nombre",
+"Cáceres",
+"Cáceres"
+],
+[
+"gch2-96",
+"Alcaidesa",
+"Cádiz",
+"San Roque"
+],
+[
+"gch2-27",
+"Bolonia",
+"Cádiz",
+"Tarifa"
+],
+[
+"esc-hoyo-de-los-escobones-25021",
+"Hoyo de los Escobones",
+"Cádiz",
+""
+],
+[
+"boja-buho5",
+"Zona de bloque del Helechal (Sierra de San Bartolomé)",
+"Cádiz",
+"Tarifa"
+],
+[
+"osmcn3141318195",
+"Agulles d'Engolasters",
+"Escaldes-Engordany",
+""
+],
+[
+"c1767996",
+"Els Agols",
+"Escaldes-Engordany",
+"Encamp"
+],
+[
+"n13743773379",
+"Roc d'Esquers",
+"Escaldes-Engordany",
+"Escaldes-Engordany"
+],
+[
+"gch2-90",
+"Zumaia",
+"Gipuzkoa/Guipúzcoa",
+"Getaria"
+],
+[
+"esc-capmany-bloque-48063",
+"Capmany (bloque)",
+"Girona",
+"Capmany"
+],
+[
+"esc-guils-de-cerdanya-35095",
+"Guils de Cerdanya",
+"Girona",
+"Guils de Cerdanya"
+],
+[
+"esc-la-jonquera-puig-del-corb-65339",
+"La Jonquera (Puig del Corb)",
+"Girona",
+""
+],
+[
+"esc-malniu-10008",
+"Malniu",
+"Girona",
+"Meranges"
+],
+[
+"esc-meranges-44188",
+"Meranges",
+"Girona",
+"Meranges"
+],
+[
+"gch2-122",
+"Santa Coloma de Farnes",
+"Girona",
+""
+],
+[
+"gch2-88",
+"Vilajuïga",
+"Girona",
+"Vilajuïga"
+],
+[
+"esc-nivar-64660",
+"Nivar",
+"Granada",
+"Nívar"
+],
+[
+"gch3-2",
+"Barranco de Viana",
+"Guadalajara",
+""
+],
+[
+"gch2-136",
+"Barranco de la Hoz",
+"Guadalajara",
+"Corduente"
+],
+[
+"esc-callejones-de-pena-rubia-orea-48229",
+"Callejones de Peña Rubia, Orea",
+"Guadalajara",
+""
+],
+[
+"gch2-147",
+"Campisabalos",
+"Guadalajara",
+""
+],
+[
+"esc-entrepenas-44231",
+"Entrepeñas",
+"Guadalajara",
+"Sacedón"
+],
+[
+"c103409",
+"Patones - Stradivarius",
+"Guadalajara",
+"Valdepeñas de la Sierra"
+],
+[
+"esc-santamera-39956",
+"Santamera",
+"Guadalajara",
+"Riofrío del Llano"
+],
+[
+"gch2-99",
+"Tajamón",
+"Guadalajara",
+"Tamajón"
+],
+[
+"esc-tamajon-86337",
+"Tamajón",
+"Guadalajara",
+"Tamajón"
+],
+[
+"esc-viana-de-jadraque-29475",
+"Viana de Jadraque",
+"Guadalajara",
+""
+],
+[
+"w1515046837",
+"Zona de escalada sin nombre",
+"Guadalajara",
+"Uceda"
+],
+[
+"w1515046838",
+"Zona de escalada sin nombre",
+"Guadalajara",
+"Uceda"
+],
+[
+"w977924262",
+"Alpende",
+"Huelva",
+"Puebla de Guzmán"
+],
+[
+"n9048774770",
+"Bloques de la Escuela",
+"Huelva",
+"Puebla de Guzmán"
+],
+[
+"esc-cerro-de-san-cristobal-6727",
+"Cerro de San Cristobal",
+"Huelva",
+""
+],
+[
+"w977924256",
+"El Espolón",
+"Huelva",
+"Puebla de Guzmán"
+],
+[
+"w977924263",
+"El Garfio",
+"Huelva",
+"Puebla de Guzmán"
+],
+[
+"n9048774769",
+"El Monolito",
+"Huelva",
+"Puebla de Guzmán"
+],
+[
+"w977924257",
+"El Vertedero",
+"Huelva",
+"Puebla de Guzmán"
+],
+[
+"w977924265",
+"El Último",
+"Huelva",
+"Puebla de Guzmán"
+],
+[
+"w977924264",
+"La Escuela",
+"Huelva",
+"Puebla de Guzmán"
+],
+[
+"w977924266",
+"Norte",
+"Huelva",
+"Puebla de Guzmán"
+],
+[
+"esc-risco-de-levante-75261",
+"Risco de Levante",
+"Huelva",
+""
+],
+[
+"w977924261",
+"Rockatos",
+"Huelva",
+"Puebla de Guzmán"
+],
+[
+"w977924254",
+"Rockatos - Las Maminas",
+"Huelva",
+"Puebla de Guzmán"
+],
+[
+"c689729",
+"Ansó - Pared del Paso",
+"Huesca",
+"Ansó"
+],
+[
+"gch2-142",
+"Arguis",
+"Huesca",
+"Arguis"
+],
+[
+"n3163634665",
+"Argulla de la Craba",
+"Huesca",
+"Isábena"
+],
+[
+"esc-bal-de-chistau-55335",
+"Bal de Chistau",
+"Huesca",
+"Gistaín"
+],
+[
+"gomaESC055",
+"Baldellou",
+"Huesca",
+""
+],
+[
+"esc-baserca-93069",
+"Baserca",
+"Huesca",
+"Montanuy"
+],
+[
+"c1654042",
+"Baños de Panticosa - El Cantal",
+"Huesca",
+"Panticosa"
+],
+[
+"gch3-150",
+"Bielsa",
+"Huesca",
+"Bielsa"
+],
+[
+"c102273",
+"Bielsa",
+"Huesca",
+"Bielsa"
+],
+[
+"gomaESC019",
+"Bielsa. Foz de la Canal",
+"Huesca",
+"Tella-Sin"
+],
+[
+"gomaESC031",
+"Borda Arnaldet",
+"Huesca",
+"Sesué"
+],
+[
+"esc-campo-36021",
+"Campo",
+"Huesca",
+"Campo"
+],
+[
+"gomaESC008",
+"Canfranc",
+"Huesca",
+"Villanúa"
+],
+[
+"esc-castillonroi-71324",
+"Castillonroi",
+"Huesca",
+"Castillonroy"
+],
+[
+"c171500",
+"Circo de Soaso",
+"Huesca",
+"Torla-Ordesa"
+],
+[
+"w763727147",
+"Coll de Ladrones",
+"Huesca",
+"Canfranc"
+],
+[
+"c929505",
+"Congost de Ventamillo",
+"Huesca",
+"Castejón de Sos"
+],
+[
+"c1468961",
+"Contreforts du Pic d'Arriel",
+"Huesca",
+"Sallent de Gállego"
+],
+[
+"esc-cresta-vilet-23397",
+"Cresta Vilet",
+"Huesca",
+"Peralta de Calasanz"
+],
+[
+"esc-cueva-de-liesva-16361",
+"Cueva de Liesva",
+"Huesca",
+"Tella-Sin"
+],
+[
+"c470548",
+"Dalle du Port de Boucharo  (topo à faire)",
+"Huesca",
+"Torla-Ordesa"
+],
+[
+"w589506994",
+"El Camino",
+"Huesca",
+"Bierge"
+],
+[
+"w589511900",
+"El Delfín",
+"Huesca",
+"Bierge"
+],
+[
+"esc-el-tormo-aragon-37091",
+"El Tormo (Aragón)",
+"Huesca",
+""
+],
+[
+"gomaESC003",
+"Embún",
+"Huesca",
+""
+],
+[
+"n13294265707",
+"Ermita",
+"Huesca",
+"Bierge"
+],
+[
+"n5267864661",
+"Escuela escalada y via ferrata Escarrilla",
+"Huesca",
+"Sallent de Gállego"
+],
+[
+"c281034",
+"Faja de Pelay",
+"Huesca",
+"Torla-Ordesa"
+],
+[
+"c281030",
+"Faja del Canarellos o dels Petazals",
+"Huesca",
+"Torla-Ordesa"
+],
+[
+"c239597",
+"Faja del Racon",
+"Huesca",
+"Torla-Ordesa"
+],
+[
+"arcid933",
+"Ferronia",
+"Huesca",
+"Panticosa"
+],
+[
+"n2506301689",
+"Flaps-Potamo",
+"Huesca",
+"Laspaúles"
+],
+[
+"gomaESC024",
+"Fosado",
+"Huesca",
+"La Fueva"
+],
+[
+"esc-gabasa-3563",
+"Gabasa",
+"Huesca",
+""
+],
+[
+"n10781179787",
+"Gran Bóveda",
+"Huesca",
+"Bierge"
+],
+[
+"esc-la-ermita-de-san-cristobal-87785",
+"La Ermita de San Cristóbal",
+"Huesca",
+"Castejón de Sos"
+],
+[
+"esc-la-espluga-rincon-de-cecilia-63719",
+"La Espluga / Rincón de Cecilia",
+"Huesca",
+"Tella-Sin"
+],
+[
+"n10940281363",
+"La Piscineta",
+"Huesca",
+"Bierge"
+],
+[
+"c907741",
+"Las Devotas",
+"Huesca",
+"Tella-Sin"
+],
+[
+"c656929",
+"Las Devotas",
+"Huesca",
+"Tella-Sin"
+],
+[
+"gomaESC049",
+"Ligüerre de Cinca",
+"Huesca",
+"Abizanda"
+],
+[
+"c189366",
+"Montrebei - Paroi d'Aragon",
+"Huesca",
+"Viacamp y Litera"
+],
+[
+"c677309",
+"Mur de la Cascade de Bachimaña",
+"Huesca",
+"Panticosa"
+],
+[
+"esc-nueno-91756",
+"Nueno",
+"Huesca",
+"Nueno"
+],
+[
+"gomaESC017",
+"Oto",
+"Huesca",
+"Broto"
+],
+[
+"c1684494",
+"Pared Picapiedra",
+"Huesca",
+"Panticosa"
+],
+[
+"c676807",
+"Pared de Bozuelo",
+"Huesca",
+"Panticosa"
+],
+[
+"n3163636944",
+"Pared de Chordal",
+"Huesca",
+"Isábena"
+],
+[
+"c802090",
+"Pared de Plandescùn (penà de Sin)",
+"Huesca",
+"Plan"
+],
+[
+"c1966626",
+"Pared de la Sagüeta",
+"Huesca",
+"Canfranc"
+],
+[
+"w374480250",
+"Paredes de la Predicadera",
+"Huesca",
+"Casbas de Huesca"
+],
+[
+"c295852",
+"Paroi de la Cascade",
+"Huesca",
+"Fanlo"
+],
+[
+"gomaESC014",
+"Peña el Bubón",
+"Huesca",
+"Sallent de Gállego"
+],
+[
+"gomaESC009",
+"Peñas Bajas",
+"Huesca",
+"Villanúa"
+],
+[
+"c1780118",
+"Pic de la Solana de Llausset segundo piso",
+"Huesca",
+"Montanuy"
+],
+[
+"c1949758",
+"Piedras Rojas",
+"Huesca",
+"Aisa"
+],
+[
+"c277551",
+"Revilla",
+"Huesca",
+"Tella-Sin"
+],
+[
+"c1712923",
+"Revilla - Secteur Village",
+"Huesca",
+"Tella-Sin"
+],
+[
+"esc-rincon-de-sin-90137",
+"Rincón de Sin",
+"Huesca",
+"Tella-Sin"
+],
+[
+"gomaESC005",
+"Rioseta (pico Tobazo)",
+"Huesca",
+"Canfranc"
+],
+[
+"n10674135586",
+"Sala nowa",
+"Huesca",
+"Huesca"
+],
+[
+"gch2-115",
+"Salenques",
+"Huesca",
+"Montanuy"
+],
+[
+"c1965622",
+"Santa Ana",
+"Huesca",
+"Castillonroy"
+],
+[
+"c1701194",
+"Serra de Santa Quiteria",
+"Huesca",
+"Viacamp y Litera"
+],
+[
+"gomaESC022",
+"Tella",
+"Huesca",
+"Tella-Sin"
+],
+[
+"arcid1217",
+"Tramacastilla de Tena",
+"Huesca",
+"Sallent de Gállego"
+],
+[
+"esc-tunel-de-bielsa-boca-sur-36636",
+"Túnel de Bielsa, boca sur",
+"Huesca",
+"Bielsa"
+],
+[
+"n13397592879",
+"Valcheladas",
+"Huesca",
+"Castillazuelo"
+],
+[
+"c694012",
+"Vallée d'Ansó - Aiguille de l'italien",
+"Huesca",
+"Ansó"
+],
+[
+"c682886",
+"Vallée d'Ansó - Pared de Ur",
+"Huesca",
+"Ansó"
+],
+[
+"c688689",
+"Vallée d'Ansó - Tozal de la Espelunga",
+"Huesca",
+"Ansó"
+],
+[
+"arcid140",
+"Vías de Escalada de Canfranc",
+"Huesca",
+"Canfranc"
+],
+[
+"esc-yeba-84208",
+"Yeba",
+"Huesca",
+"Fanlo"
+],
+[
+"n11948611707",
+"Zona de escalada sin nombre",
+"Huesca",
+"Torla-Ordesa"
+],
+[
+"w799489845",
+"Zona de escalada sin nombre",
+"Huesca",
+"Sallent de Gállego"
+],
+[
+"w589514434",
+"Zona de escalada sin nombre",
+"Huesca",
+"Bierge"
+],
+[
+"w1004248907",
+"Zona de escalada sin nombre",
+"Huesca",
+"Torla-Ordesa"
+],
+[
+"n13165247456",
+"Zona de escalada sin nombre",
+"Huesca",
+"Panticosa"
+],
+[
+"n5918275200",
+"Zona de escalada sin nombre",
+"Huesca",
+"Fanlo"
+],
+[
+"w1419727547",
+"Zona de escalada sin nombre",
+"Huesca",
+"Sallent de Gállego"
+],
+[
+"gomaESC053",
+"Zurita",
+"Huesca",
+"Baélls"
+],
+[
+"n2987479762",
+"sector el Puente",
+"Huesca",
+"Laspaúles"
+],
+[
+"gch2-93",
+"Roca del Indio",
+"Illes Balears",
+"Es Mercadal"
+],
+[
+"gch2-94",
+"Santanyi",
+"Illes Balears",
+"Santanyí"
+],
+[
+"gch2-33",
+"Sétret",
+"Illes Balears",
+"Valldemossa"
+],
+[
+"gch2-138",
+"Pedalajar",
+"Jaén",
+"Cambil"
+],
+[
+"esc-pegalajar-80046",
+"Pegalajar",
+"Jaén",
+""
+],
+[
+"n14252930832",
+"Roc de Palinquerons",
+"La Massana",
+"Ordino"
+],
+[
+"gch2-97",
+"Millaro",
+"León",
+""
+],
+[
+"gch2-134",
+"Valderdín",
+"León",
+"Cármenes"
+],
+[
+"gch2-37",
+"Alguaire",
+"Lleida",
+""
+],
+[
+"gch2-39",
+"Castelldans",
+"Lleida",
+"Castelldans"
+],
+[
+"gch2-124",
+"Claravalls",
+"Lleida",
+""
+],
+[
+"esc-claverol-43495",
+"Claverol",
+"Lleida",
+"Conca de Dalt"
+],
+[
+"esc-la-bastida-28063",
+"La Bastida",
+"Lleida",
+"Sort"
+],
+[
+"esc-la-curva-boulders-81170",
+"La Curva Boulders",
+"Lleida",
+"Soriguera"
+],
+[
+"gch2-38",
+"L´Albagés",
+"Lleida",
+"L'Albagés"
+],
+[
+"esc-vimpela-42486",
+"Vimpela",
+"Lleida",
+""
+],
+[
+"esc-becerril-de-la-sierra-726",
+"Becerril de la Sierra",
+"Madrid",
+"Navacerrada"
+],
+[
+"esc-carretera-de-los-pantanos-75185",
+"Carretera de los pantanos",
+"Madrid",
+""
+],
+[
+"gch1-67",
+"La cabrera",
+"Madrid",
+"La Cabrera"
+],
+[
+"gch2-17",
+"Peñas Blancas",
+"Madrid",
+""
+],
+[
+"esc-sector-corona-17469",
+"Sector Corona",
+"Madrid",
+""
+],
+[
+"esc-algameca-47681",
+"Algameca",
+"Murcia",
+""
+],
+[
+"gch2-77",
+"Blanca",
+"Murcia",
+"Abarán"
+],
+[
+"gch2-146",
+"Cebezo Gordo",
+"Murcia",
+"Torre-Pacheco"
+],
+[
+"esc-el-nevazo-41929",
+"El Nevazo",
+"Murcia",
+"Caravaca de la Cruz"
+],
+[
+"c1259124",
+"El Portus secteur El Manantial",
+"Murcia",
+"Cartagena"
+],
+[
+"w1152708927",
+"El Pulgoso",
+"Murcia",
+"Totana"
+],
+[
+"esc-el-santuario-casas-nuevas-8335",
+"El Santuario Casas Nuevas",
+"Murcia",
+""
+],
+[
+"gch3-13",
+"El Valle de Leiva",
+"Murcia",
+"Alhama de Murcia"
+],
+[
+"c823603",
+"La Azohia",
+"Murcia",
+"Cartagena"
+],
+[
+"esc-la-magdalena-67276",
+"La Magdalena",
+"Murcia",
+""
+],
+[
+"n747347157",
+"La Panocha",
+"Murcia",
+"Murcia"
+],
+[
+"esc-la-piedra-del-castellar-42801",
+"La Piedra del Castellar",
+"Murcia",
+"Bullas"
+],
+[
+"w902293006",
+"Pared del Lavaor",
+"Murcia",
+"Alhama de Murcia"
+],
+[
+"w132482241",
+"Paredes de Leiva",
+"Murcia",
+"Alhama de Murcia"
+],
+[
+"esc-pena-rubia-cehegin-1441",
+"Peña Rubia (Cehegín)",
+"Murcia",
+"Cehegín"
+],
+[
+"w974067311",
+"Zona de escalada sin nombre",
+"Murcia",
+"Alhama de Murcia"
+],
+[
+"esc-hoyo-del-al-turca-66419",
+"Hoyo del al Turca",
+"Málaga",
+"Antequera"
+],
+[
+"gch2-26",
+"Larraona",
+"Navarra",
+"Aranarache/Aranaratxe"
+],
+[
+"esc-puente-de-caparroso-77691",
+"Puente de Caparroso",
+"Navarra",
+"Caparroso"
+],
+[
+"w997960810",
+"Zona d'escalada d'Encodina",
+"Ordino",
+"Ordino"
+],
+[
+"gch2-135",
+"Gama",
+"Palencia",
+""
+],
+[
+"gch2-25",
+"Las Tuerces",
+"Palencia",
+"Aguilar de Campoo"
+],
+[
+"esc-triollo-48236",
+"Triollo",
+"Palencia",
+""
+],
+[
+"gch2-52",
+"Cabo Udra",
+"Pontevedra",
+"Bueu"
+],
+[
+"gch2-51",
+"Caldas",
+"Pontevedra",
+"Caldas de Reis"
+],
+[
+"gch2-53",
+"Lagos",
+"Pontevedra",
+"Bueu"
+],
+[
+"gch2-55",
+"Menduiña",
+"Pontevedra",
+"Cangas"
+],
+[
+"gch2-56",
+"Mougás",
+"Pontevedra",
+"Oia"
+],
+[
+"gch2-54",
+"Reventóns",
+"Pontevedra",
+"Cangas"
+],
+[
+"gch2-42",
+"Fuentebuena",
+"Salamanca",
+"Béjar"
+],
+[
+"gch2-7",
+"Pereña",
+"Salamanca",
+"Pereña de la Ribera"
+],
+[
+"esc-perena-de-la-ribera-5433",
+"Pereña de la Ribera",
+"Salamanca",
+"Pereña de la Ribera"
+],
+[
+"gch2-60",
+"Sanchotello",
+"Salamanca",
+""
+],
+[
+"esc-agua-dulce-84669",
+"Agua dulce",
+"Santa Cruz de Tenerife",
+"Los Silos"
+],
+[
+"gch2-121",
+"Cañada del carpicho",
+"Santa Cruz de Tenerife",
+"La Orotava"
+],
+[
+"esc-cueva-del-aqua-5773",
+"Cueva del Aqua",
+"Santa Cruz de Tenerife",
+"San Miguel de Abona"
+],
+[
+"esc-escenario-43409",
+"Escenario",
+"Santa Cruz de Tenerife",
+""
+],
+[
+"gch2-120",
+"Poris",
+"Santa Cruz de Tenerife",
+"Arico"
+],
+[
+"esc-tegueste-36475",
+"Tegueste",
+"Santa Cruz de Tenerife",
+"San Cristóbal de La Laguna"
+],
+[
+"esc-tejina-3215",
+"Tejina",
+"Santa Cruz de Tenerife",
+"San Cristóbal de La Laguna"
+],
+[
+"gch2-111",
+"Zamarramala",
+"Segovia",
+"Segovia"
+],
+[
+"gch2-34",
+"Almadén de la Plata",
+"Sevilla",
+""
+],
+[
+"gch2-63",
+"Cerro del Hierro",
+"Sevilla",
+""
+],
+[
+"esc-gerena-3965",
+"Gerena",
+"Sevilla",
+""
+],
+[
+"esc-abioncillo-17680",
+"Abioncillo",
+"Soria",
+""
+],
+[
+"esc-anavieja-33465",
+"Añavieja",
+"Soria",
+""
+],
+[
+"gch3-242",
+"Boulder Valonsadero",
+"Soria",
+""
+],
+[
+"esc-boos-valdenebro-55088",
+"Boós-Valdenebro",
+"Soria",
+""
+],
+[
+"esc-covaleda-28743",
+"Covaleda",
+"Soria",
+"Covaleda"
+],
+[
+"gch3-241",
+"La Toba, Fuentetoba",
+"Soria",
+"Villaciervos"
+],
+[
+"esc-somaen-47882",
+"Somaén",
+"Soria",
+""
+],
+[
+"gch2-67",
+"Valonsadero",
+"Soria",
+""
+],
+[
+"gch2-125",
+"Altafulla",
+"Tarragona",
+"Altafulla"
+],
+[
+"esc-el-puerto-de-torredembarra-8746",
+"El Puerto de Torredembarra",
+"Tarragona",
+"Torredembarra"
+],
+[
+"gch1-500",
+"Els Pallaressos",
+"Tarragona",
+"Tarragona"
+],
+[
+"gch2-78",
+"La Mora",
+"Tarragona",
+"Tarragona"
+],
+[
+"gch1-499",
+"La Mora",
+"Tarragona",
+"Tarragona"
+],
+[
+"gch2-19",
+"Mont Roig del Camp",
+"Tarragona",
+"Pratdip"
+],
+[
+"gch1-497",
+"Mont-Roig del camp",
+"Tarragona",
+"Mont-roig del Camp"
+],
+[
+"esc-montroig-del-camp-66330",
+"Montroig del Camp",
+"Tarragona",
+"Mont-roig del Camp"
+],
+[
+"gomaESC075",
+"Aliaga",
+"Teruel",
+"Aliaga"
+],
+[
+"gomaESC092",
+"Barranco de la Hoz - Calomarde",
+"Teruel",
+"Calomarde"
+],
+[
+"gomaESC079",
+"Bco. Altabás - Alfambra",
+"Teruel",
+"Alfambra"
+],
+[
+"gomaESC090",
+"Bronchales",
+"Teruel",
+"Bronchales"
+],
+[
+"gomaESC077",
+"Calanda",
+"Teruel",
+""
+],
+[
+"gomaESC086",
+"Castellote",
+"Teruel",
+"Castellote"
+],
+[
+"w971357339",
+"Central park",
+"Teruel",
+"San Agustín"
+],
+[
+"gomaESC074",
+"Cirujeda",
+"Teruel",
+""
+],
+[
+"gomaESC073",
+"Cuatrineros - Montalbán",
+"Teruel",
+"Montalbán"
+],
+[
+"gomaESC083",
+"El Tranco - Villel",
+"Teruel",
+"Villel"
+],
+[
+"w971357343",
+"El paraiso",
+"Teruel",
+"San Agustín"
+],
+[
+"gomaESC087",
+"Embalse de Santolea",
+"Teruel",
+"Castellote"
+],
+[
+"esc-estrecho-del-crespol-70659",
+"Estrecho del Crespol",
+"Teruel",
+"Castellote"
+],
+[
+"gomaESC093",
+"Frías de Albarracín",
+"Teruel",
+"Frías de Albarracín"
+],
+[
+"esc-la-gotera-28491",
+"La Gotera",
+"Teruel",
+"La Iglesuela del Cid"
+],
+[
+"gomaESC088",
+"Ladruñán",
+"Teruel",
+"Castellote"
+],
+[
+"gomaESC085",
+"Molinos",
+"Teruel",
+"Molinos"
+],
+[
+"gomaESC099",
+"Monroyo",
+"Teruel",
+"Monroyo"
+],
+[
+"w971357340",
+"Obras selectas",
+"Teruel",
+"San Agustín"
+],
+[
+"c816816",
+"Organos de Montoro",
+"Teruel",
+"Villarluengo"
+],
+[
+"gomaESC080",
+"Pantano del Arquillo - San Blas",
+"Teruel",
+""
+],
+[
+"gomaESC078",
+"Peña Palomera",
+"Teruel",
+"Torremocha de Jiloca"
+],
+[
+"gomaESC081",
+"Peña del Macho",
+"Teruel",
+"Teruel"
+],
+[
+"gomaESC095",
+"Peñas de Santa Isabel",
+"Teruel",
+"Fuentes de Rubielos"
+],
+[
+"gomaESC097",
+"Ráfales",
+"Teruel",
+""
+],
+[
+"gomaESC082",
+"Sima de Valdecebro",
+"Teruel",
+""
+],
+[
+"w971357341",
+"Sombra perpetua / Tubo",
+"Teruel",
+"San Agustín"
+],
+[
+"gomaESC100",
+"Torre de Arcas",
+"Teruel",
+"Torre de Arcas"
+],
+[
+"gch2-12",
+"Bayuela",
+"Toledo",
+"Castillo de Bayuela"
+],
+[
+"gch3-6",
+"Castillo de Bayuela",
+"Toledo",
+"Castillo de Bayuela"
+],
+[
+"n7655558510",
+"Celtas",
+"Toledo",
+"Castillo de Bayuela"
+],
+[
+"n7655558518",
+"Celtas, bloques de arriba",
+"Toledo",
+"Castillo de Bayuela"
+],
+[
+"esc-mora-penas-negras-22719",
+"Mora - Peñas Negras",
+"Toledo",
+""
+],
+[
+"gch2-116",
+"San Vicente",
+"Toledo",
+"Castillo de Bayuela"
+],
+[
+"w717183545",
+"Sector Cerro del Bú",
+"Toledo",
+"Toledo"
+],
+[
+"w717183553",
+"Sector El Cubillo",
+"Toledo",
+"Toledo"
+],
+[
+"w717183551",
+"Sector Pared Yosemitica",
+"Toledo",
+"Toledo"
+],
+[
+"w717183548",
+"Sector Risco del Fraile",
+"Toledo",
+"Toledo"
+],
+[
+"w717183549",
+"Sector de La Cabeza",
+"Toledo",
+"Toledo"
+],
+[
+"w717183546",
+"Sector del Diamantista",
+"Toledo",
+"Toledo"
+],
+[
+"esc-toledo-escuela-del-tajo-94152",
+"Toledo (escuela del Tajo)",
+"Toledo",
+""
+],
+[
+"n13259722313",
+"Zona de escalada sin nombre",
+"Toledo",
+"Toledo"
+],
+[
+"n13259778698",
+"Zona de escalada sin nombre",
+"Toledo",
+"Toledo"
+],
+[
+"n13260165343",
+"Zona de escalada sin nombre",
+"Toledo",
+"Toledo"
+],
+[
+"n13259722315",
+"Zona de escalada sin nombre",
+"Toledo",
+"Toledo"
+],
+[
+"gch2-66",
+"El Garbi",
+"València/Valencia",
+"Segart"
+],
+[
+"gch2-137",
+"Kudolarium",
+"València/Valencia",
+"Jarafuel"
+],
+[
+"gch2-104",
+"Xátiva",
+"València/Valencia",
+"Xàtiva"
+],
+[
+"gch3-224",
+"Boulder en Muelas Del Pan",
+"Zamora",
+"Muelas del Pan"
+],
+[
+"gch2-127",
+"La Almendra",
+"Zamora",
+""
+],
+[
+"gch2-43",
+"Muelas del Pan",
+"Zamora",
+""
+],
+[
+"gch2-114",
+"Biota",
+"Zaragoza",
+"Layana"
+],
+[
+"esc-parque-de-las-delicias-63635",
+"Parque de las Delicias",
+"Zaragoza",
+"Zaragoza"
+],
+[
+"gch0-13",
+"EL LOSAR",
+"Ávila",
+""
+],
+[
+"gch2-62",
+"El Losal",
+"Ávila",
+""
+],
+[
+"gch1-70",
+"El tiemblo",
+"Ávila",
+"El Tiemblo"
+],
+[
+"gch2-132",
+"La Nava",
+"Ávila",
+"Navalonguilla"
+],
+[
+"gch2-75",
+"La Serrrada",
+"Ávila",
+"Muñopepe"
+],
+[
+"esc-pena-de-la-mora-91473",
+"Peña de la Mora",
+"Ávila",
+""
+],
+[
+"gch1-66",
+"Peñas blancas",
+"Ávila",
+""
+]
+],
+"auto2": 1
+}
+],
+"resumen": {
+"barrancos": {
+"total": 2297,
+"por_nombre": 292,
+"guia_de_zona": 1611,
+"sin_guia": 394
+},
+"escalada": {
+"total": 2757,
+"por_nombre": 1264,
+"guia_de_zona": 1130,
+"sin_guia": 363
+},
+"ferratas": {
+"total": 306,
+"por_nombre": 22,
+"guia_de_zona": 169,
+"sin_guia": 115
+},
+"cuevas": {
+"total": 8583,
+"por_nombre": 1181,
+"guia_de_zona": 0,
+"sin_guia": 7402
+}
+}
 }

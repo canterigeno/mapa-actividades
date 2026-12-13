@@ -11,6 +11,7 @@
 // CanterMaps v3.70 (2026-12-11 18:50, tarea en la nube esquí alpino; encargo de Rafael 2026-12-11 18:04): tipo nuevo ESQUÍ ALPINO (t = u): casilla «⛷️ Esquí alpino» en Actividades con «Filtros ▾» (km de pistas, cota máxima, con pistas negras), icono propio (esquiador bajando, añil), leyenda, contador de la cabecera, buscador (alpino/pistas) y ficha con pistas por color, remontes y cotas; 63 estaciones de España, Andorra y el Pirineo francés de OpenStreetMap vía OpenSkiMap (ODbL) — herramientas/esqui_alpino.py; el botón ❄️ y «Aludes y meteo en esta zona» también con esquí alpino.
 // CanterMaps v3.69 (2026-12-11 15:33, chat duchas ampliadas; encargo de Rafael 2026-12-11 13:20–13:23): DUCHAS PROBABLES — al filtrar por ducha salen TODOS los campings (España: 1.567 de la tabla en capas.json, con Camping Canfranc; fuera de España: los ~107.000 campings de eu/c/ como ducha probable generada en el navegador, salvo shower=no y áreas de vivac) y polideportivos/pabellones, piscinas (cubiertas todo el año; de verano «solo verano»), spas/balnearios, gimnasios y sitios con shower=* de OpenStreetMap en España (Overpass 2026-12-11), en morado «ducha probable (pagando la entrada o la estancia; confirmar)», con tipo, precio (real o ≈ESTIMADO), temporada, fuente y fecha; casilla «Duchas probables» (marcada) en 🚿 Duchas. herramientas/duchas_probables.py (idempotente).
 // CanterMaps v3.68 (2026-12-11 15:20, chat aludes capa + fuentes + filtros nieve; encargo y decisión de Rafael 14:38–14:47): ALUDES más fáciles — capa de peligro por microrregión (colores EAWS) que se pone y quita, explicación sencilla, TODAS las fuentes del punto con la ⭐ recomendada y selector de fuente (aludes-meteo.js), todo desde UN paquete aludes-hoy.json que genera un workflow sin IA cada 1–2 h (herramientas/aludes_paquete.py, aludes-fuentes.json, estado.json para Home Assistant, workflow «Mantener vivo»; LEEME-ALUDES.md). FILTROS DE NIEVE: explicación de la orientación, «⚠️ Evitar las orientaciones peligrosas del boletín de hoy», raquetas y esquí con los mismos filtros básicos (+ «Solo de un día» en raquetas) y filtros con datos en < 20 % de rutas ocultos (nvCob).
+// CanterMaps v3.96 (2026-12-13 02:35, tarea guías en papel — Rafael por voz 01:44–01:50): GUÍAS EN PAPEL en las fichas de barrancos (también los de OpenCanyon), escalada, ferratas, montaña e invierno: +192 guías en guias-papel.json; «idsz» = guías de toda la provincia/comarca, que la ficha enseña aparte como «Guías de la zona» (sin comprobar el sitio concreto); menú ☰ «📚 Guías en papel» (guias-papel.js: filtros por actividad y provincia, buscador y «Ver en el mapa» con guias-papel-puntos.json). Cruce: herramientas/guias_papel_cruce.py.
 // CanterMaps v3.67 (2026-12-11 14:25, piloto 1 Claude Code E-119; orden de Rafael 13:10): GUÍAS EN PAPEL DE CUEVAS Y SIMAS — +26 guías (25 verificadas en Librería Desnivel o web de la editorial, Puch 1998 sin ISBN; 166 en total) en guias-papel.json con actividad «cuevas»; cruzadas con las fichas por nombre propio o municipio que cita la ficha (Nerja, Sorbas, Valnera, Urbasa, Hundidero-Gato, Matienzo, Boquerón…); las de zona general van a propuestas/guias-papel-propuestas.json. Solo datos del libro y enlace; SHELL +1, DATOS sin cambio.
 // CanterMaps v3.66 (2026-12-11 14:30, chat mapa sin cobertura; encargo de Rafael 12:16): ☰ «🗺️ Guardar mapa de esta zona» (fondo-offline.js): descarga el mapa normal (IGN España / Plan IGN Francia, NO OpenStreetMap: su política prohíbe la descarga masiva) en 10/25/50 km alrededor de tu ubicación, caché 'fondo-offline-v1'; sin conexión se pinta encima y en satélite se ofrece cambiar.
 // CanterMaps v3.65 (2026-12-11 13:55, chat paso a estable v3.64→v3.65; batería de pruebas): vuelve el crédito «PNOA cedido por © Instituto Geográfico Nacional» en la vista satélite (desde la v3.59 la línea había quedado dentro de un comentario y no salía; el PNOA es CC BY 4.0 y exige citarlo).
@@ -980,13 +981,16 @@ function abreFicha(html, ll, p) {   // E-056 v1.93: botón del buzón al final d
 let GUIAS_P = null, GUIA_K = null;
 function guiasCarga() {
   if (!GUIAS_P) GUIAS_P = fetch('guias-papel.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(j => { const ix = {};
-    (j && j.guias || []).forEach(g => (g.ids || []).forEach(i => (ix[i] = ix[i] || []).push(g))); return ix; }).catch(() => { GUIAS_P = null; return null; });
+    (j && j.guias || []).forEach(g => { (g.ids || []).forEach(i => (ix[i] = ix[i] || []).push(g)); (g.idsz || []).forEach(i => (ix[i] = ix[i] || []).push({g, z: 1})); }); window.CM_GUIAS = j; return ix; }).catch(() => { GUIAS_P = null; return null; });   // v3.96: idsz = guías de la provincia/comarca
   return GUIAS_P; }
-function guiasHtml(gs) {
-  return `<div class="gpap"><b>📚 Guías en papel</b>${gs.map(g => { const ds = (g.donde || []).filter(d => d && /^https?:\/\//i.test(d.u));
+function guiasHtml(gs0) {
+  const gs = gs0.filter(g => !g.z), gz = gs0.filter(g => g.z).map(g => g.g);
+  const una = g => { const ds = (g.donde || []).filter(d => d && /^https?:\/\//i.test(d.u));
     return `<p><i>${esc(g.titulo)}</i>${(g.autores || []).length ? ' · ' + esc(g.autores.join(', ')) : ''}${g.editorial ? ' · ' + esc(g.editorial) : ''}${g.anio ? ' · ' + esc(g.anio) : ''}${g.nota ? ` <small>(${esc(g.nota)})</small>` : ''}`
-      + (ds.length ? `<br><a href="${esc(ds[0].u)}" target="_blank" rel="noopener">dónde conseguirla</a>${ds[0].t ? ` <small>(${esc(ds[0].t)})</small>` : ''}${ds.slice(1).map(d => ` · <a href="${esc(d.u)}" target="_blank" rel="noopener">${esc(d.t || 'otra tienda')}</a>`).join('')}` : '') + '</p>'; }).join('')}`
-    + `<small>Solo los datos del libro y dónde conseguirlo: el contenido es de sus autores y editoriales. ¿Falta una guía? Cuéntanoslo desde la ficha.</small></div>`; }
+      + (ds.length ? `<br><a href="${esc(ds[0].u)}" target="_blank" rel="noopener">dónde conseguirla</a>${ds[0].t ? ` <small>(${esc(ds[0].t)})</small>` : ''}${ds.slice(1).map(d => ` · <a href="${esc(d.u)}" target="_blank" rel="noopener">${esc(d.t || 'otra tienda')}</a>`).join('')}` : '') + '</p>'; };
+  return `<div class="gpap"><b>📚 Guías en papel</b>${gs.map(una).join('')}`
+    + (gz.length ? (gs.length ? `<details class="gpz"><summary>Guías de la zona (${gz.length})</summary>` : '<div class="gpz">') + `<small class="gpzn">Guías de la provincia o comarca: es probable que traigan este sitio, pero no lo hemos comprobado.</small>` + gz.map(una).join('') + (gs.length ? '</details>' : '</div>') : '')
+    + `<p class="gpm"><a href="#guias-papel">Ver todas las guías en papel</a></p><small>Solo los datos del libro y dónde conseguirlo: el contenido es de sus autores y editoriales. ¿Falta una guía? Cuéntanoslo desde la ficha.</small></div>`; }
 function guiasFicha(k) { const el = $('guiasF'); if (!el || !k) return;
   try { const f = el.closest('#ficha') || document, pk = f.querySelector('.pks'); if (pk && pk !== el && !pk.contains(el)) pk.after(el); } catch (e) {}   // v3.92 (Rafael 2026-12-13 01:51): ARRIBA, justo debajo de los enlaces de información (topografía/acceso/web) de la actividad
   guiasCarga().then(ix => { if (ix && ix[k] && el.isConnected) el.innerHTML = guiasHtml(ix[k]); }); }
@@ -1250,7 +1254,7 @@ function cargaY(k) {
   return YCARGA[k];
 }
 function fichaY(y) {
-  GUIA_K = y.y === 'z' ? y.osm : null;   // v3.53: guías en papel
+  GUIA_K = y.y === 'z' ? y.osm : y.y === 'b' ? 'OC' + y.id : y.y === 'm' ? 'C2C:' + y.id : y.y === 'n' ? 'N:' + [].concat(y.osm || []).join(';') : null;   // v3.53: guías en papel; v3.96: también barrancos de OpenCanyon, montaña de Camptocamp e invierno de OSM
   if (y.y === 'z') valCand(zVid(y), 'Z', y.n, 'Zona de escalada', y.la, y.lo); else if (y.y === 'b') valCand('OC' + y.id, 'Yb', y.n, 'Barranco', y.la, y.lo);
   else if (y.y === 'm' || y.y === 'n' || y.y === 'r') { const q = yPk(y); if (q) valCand(q.id, 'Y' + q.t, y.n, y.y === 'r' ? 'Refugio' : (TACT[q.t] || 'Actividad').replace(/^./, c => c.toUpperCase()), y.la, y.lo); }   // v3.77: «¿Fuiste?» (con la pregunta del parking) también en montaña, invierno y refugios de las capas aparte   // v3.50: «¿Fuiste?» y encuesta
   const gm = `<a href="https://www.google.com/maps/dir/?api=1&destination=${y.la},${y.lo}" target="_blank" rel="noopener" class="gps" title="Cómo llegar (GPS)" aria-label="Cómo llegar (GPS)">${GPSI} GPS ${gpsQueY(y)}</a> · <a href="#" data-on="alrededor" data-a="${encA(y.la, y.lo, String(y.n ?? '').replace(/'/g, ''))}">Buscar alrededor</a>`;
@@ -2505,7 +2509,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.95';
+const APP_V = 'v3.96';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
@@ -2989,6 +2993,7 @@ $('btnShare').onclick = () => { try { window.GC && GC.compartir('mapa'); } catch
     info: () => $('btnInfo').click(), lang: () => $('btnLang').click(), fondo: () => { if (window.cmFondoOffline) cmFondoOffline.abre(); },   // v3.66
     nieve: () => { if (window.cmAludes && cmAludes.abre) cmAludes.abre(); else location.hash = '#aludes-meteo'; },
     aviso: () => { if (window.cmAvisosMaterial) cmAvisosMaterial(); else location.hash = '#avisos-material'; },
+    guias: () => { if (window.cmGuiasPapel) cmGuiasPapel(); else location.hash = '#guias-papel'; },   // v3.96: 📚 Guías en papel (guias-papel.js)
     salir: () => { if (window.CM_LISTAS && CM_LISTAS.salir) CM_LISTAS.salir(); } };   // v3.84
   D.querySelectorAll('[data-mn]').forEach(b => { b.onclick = () => { const f = ACC[b.dataset.mn]; try { gEvento('menu-' + b.dataset.mn); } catch (e) {} cierra(f); }; });
   // Avisos de material de los últimos 6 meses (misma regla que avisos-material.js): número en la opción y punto en ☰
