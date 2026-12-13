@@ -206,7 +206,10 @@
     el.innerHTML = ''; const w = Math.max(220, Math.min(400, Math.floor(el.clientWidth || 300)));
     const box = document.createElement('div'); box.className = 'mgsiB'; el.appendChild(box);
     box.addEventListener('pointerdown', () => { GSI_DESDE = desde; }, true); box.addEventListener('click', () => { GSI_DESDE = desde; }, true);
-    try { google.accounts.id.renderButton(box, {type: 'standard', theme: 'filled_blue', size: 'large', shape: 'pill', text: texto || 'signin_with', logo_alignment: 'left', width: w, locale: 'es', click_listener: () => { GSI_DESDE = desde; }}); }
+    try { google.accounts.id.renderButton(box, {type: 'standard', theme: 'filled_blue', size: 'large', shape: 'pill', text: texto || 'signin_with', logo_alignment: 'left', width: w, locale: 'es', click_listener: () => { GSI_DESDE = desde; }});
+      // Por si Google no acepta el origen o el botón no responde: la vía de antes (redirección), discreta, debajo.
+      const alt = document.createElement('button'); alt.type = 'button'; alt.className = 'mgsiAlt'; alt.textContent = '¿No funciona el botón? Entrar con Google por otra vía';
+      alt.onclick = () => entraGoogle(desde); el.appendChild(alt); }
     catch (e) { el.innerHTML = '<button type="button" class="mb mp" data-g="redir">Entrar con Google</button>'; el.querySelector('button').onclick = () => entraGoogle(desde); }
   }
 
@@ -275,7 +278,7 @@
     '#misD .mcu{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}#misD .mcu button.mb{display:block;width:100%;margin:6px 0;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);font-size:15px}#misD .mcu button.mp{background:#1565c0;border-color:#1565c0;color:#fff;font-weight:700}' +
     '#misD .mcu input[type=email]{display:block;width:100%;box-sizing:border-box;margin:6px 0;padding:9px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--fg);font-size:16px}#misD .mtr{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}#misD .mpeq{font-size:.85em;opacity:.8}#misD details summary{cursor:pointer;margin:6px 0}#misD .mrojo{color:#c62828;border-color:#c62828!important}' +
     '.mlis{display:flex;gap:8px;margin:10px 0 4px}.mlis button{flex:1;padding:9px 6px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);font-size:15px;cursor:pointer}.mlis button.on{background:#2e7d32;border-color:#2e7d32;color:#fff;font-weight:700}.mlis button[data-li="1"].on{background:#f9a825;border-color:#f9a825;color:#3e2700}#btnMios{font-size:19px;color:#f9a825}' +
-    '.mgsi{min-height:48px;margin:8px 0;display:flex;justify-content:center}.mgsiB{display:flex;justify-content:center;width:100%}.mgsiE{text-align:center;width:100%}.mgsi button.mb{min-height:48px;font-size:16px}' +
+    '.mgsi{min-height:48px;margin:8px 0;display:flex;flex-direction:column;align-items:center}.mgsiAlt{margin:6px 0 0;padding:8px 4px;min-height:40px;border:0;background:none;color:inherit;opacity:.75;font-size:14px;text-decoration:underline;cursor:pointer}.mgsiB{display:flex;justify-content:center;width:100%}.mgsiE{text-align:center;width:100%}.mgsi button.mb{min-height:48px;font-size:16px}' +
     '#entD{position:fixed;inset:0;z-index:1446;background:#000a;display:flex;align-items:center;justify-content:center;padding:16px}#entD[hidden]{display:none}' +
     '#entD .bcj{position:relative;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:14px;width:min(420px,100%);max-height:calc(100% - 32px);overflow:auto;padding:18px 20px;box-shadow:0 8px 28px #0009;font-size:16px;line-height:1.4;text-align:center}' +
     '#entD h2{margin:4px 0 8px;font-size:20px}.entLogo{display:block;margin:0 auto}#entD .mpeq,.entBien .mpeq{font-size:.85em;opacity:.8}' +
