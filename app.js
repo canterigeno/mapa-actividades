@@ -2581,7 +2581,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v4.04';
+const APP_V = 'v4.05';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
@@ -3065,6 +3065,7 @@ $('btnShare').onclick = () => { try { window.GC && GC.compartir('mapa'); } catch
     info: () => $('btnInfo').click(), lang: () => $('btnLang').click(), fondo: () => { if (window.cmFondoOffline) cmFondoOffline.abre(); },   // v3.66
     nieve: () => { if (window.cmAludes && cmAludes.abre) cmAludes.abre(); else location.hash = '#aludes-meteo'; },
     aviso: () => { if (window.cmAvisosMaterial) cmAvisosMaterial(); else location.hash = '#avisos-material'; },
+    gpx: () => { if (window.cmMisGpx) cmMisGpx(); },   // v4.05: 🥾 Mis tracks GPX (mis-gpx.js, solo en este navegador)
     guias: () => { if (window.cmGuiasPapel) cmGuiasPapel(); else location.hash = '#guias-papel'; },   // v3.96: 📚 Guías en papel (guias-papel.js)
     salir: () => { if (window.CM_LISTAS && CM_LISTAS.salir) CM_LISTAS.salir(); } };   // v3.84
   D.querySelectorAll('[data-mn]').forEach(b => { b.onclick = () => { const f = ACC[b.dataset.mn]; try { gEvento('menu-' + b.dataset.mn); } catch (e) {} cierra(f); }; });
