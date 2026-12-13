@@ -2477,7 +2477,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.86';
+const APP_V = 'v3.87';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
@@ -2746,7 +2746,7 @@ function pintaVisitas() {   // E-114 v1.82: número de visitas (GoatCounter); si
   try { if (!window.GC || !GC.activo) return; pon(GC.ultimo(), true);
     GC.total().then(n => { if (n) pon({n}, false); }).catch(() => {}); } catch (e) {}
 }
-function abreBienvenida() { $('bienD').hidden = false; pintaVisitas(); setTimeout(() => $('bienOk').focus(), 30); }
+function abreBienvenida() { $('bienD').hidden = false; pintaVisitas(); setTimeout(() => { try { $('bienOk').focus({preventScroll: true}); } catch (e) {} const cj = $('bienD').querySelector('.bcj'); if (cj) cj.scrollTop = 0; }, 30); }   // v3.87: abre por ARRIBA (logo, avisos, novedades), no por el final (Rafael 2026-12-13 01:22)
 function cierraBienvenida() { $('bienD').hidden = true; try { localStorage.setItem(BIEN_KEY, '1'); } catch (e) {} }
 $('bienOk').onclick = cierraBienvenida;
 $('bienD').addEventListener('click', e => { if (e.target === $('bienD')) cierraBienvenida(); });
