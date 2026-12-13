@@ -1,6 +1,6 @@
 {
  "_nota": "Informe de herramientas/comprueba_fotos_avisos.py. Si una foto incrustada del fabricante deja de responder, la web muestra el botón «Ver foto oficial»; hay que buscar la nueva URL en el comunicado oficial.",
- "comprobado": "2026-12-11 10:30 UTC",
+ "comprobado": "2026-12-13 11:19 UTC",
  "rotas": 0,
  "filas": [
   {
@@ -23,6 +23,12 @@
    "src": "https://grivel.com/cdn/shop/files/19_BiFold.png?v=1790775775&width=1000",
    "ok": true,
    "detalle": "200 image/png"
+  },
+  {
+   "id": "namah-ropes-lynx-8-4-mm-y-genius-8-4-mm-cu-2026",
+   "modo": "boton",
+   "ok": true,
+   "detalle": ""
   },
   {
    "id": "simond-decathl-cintas-expres-alpinism-11-cm-4-2026",
@@ -81,6 +87,27 @@
    "detalle": "21.4 KB"
   },
   {
+   "id": "ocun-condor-hms-triple-03550-y-sets-2026",
+   "modo": "guardada",
+   "src": "img/material/avisos/ocun-condor-1.webp",
+   "ok": true,
+   "detalle": "5.0 KB"
+  },
+  {
+   "id": "ocun-condor-hms-triple-03550-y-sets-2026",
+   "modo": "guardada",
+   "src": "img/material/avisos/ocun-condor-2.webp",
+   "ok": true,
+   "detalle": "6.9 KB"
+  },
+  {
+   "id": "ocun-condor-hms-triple-03550-y-sets-2026",
+   "modo": "guardada",
+   "src": "img/material/avisos/ocun-condor-3.webp",
+   "ok": true,
+   "detalle": "8.5 KB"
+  },
+  {
    "id": "simond-decathl-sonda-de-avalanchas-probe-ski--2026",
    "modo": "guardada",
    "src": "img/material/avisos/simond-decathl-sonda-1.webp",
@@ -107,27 +134,6 @@
    "src": "https://grivel.com/cdn/shop/files/02.png?v=1777402329&width=1000",
    "ok": true,
    "detalle": "200 image/png"
-  },
-  {
-   "id": "ocun-condor-hms-triple-03550-y-sets-2026",
-   "modo": "guardada",
-   "src": "img/material/avisos/ocun-condor-1.webp",
-   "ok": true,
-   "detalle": "5.0 KB"
-  },
-  {
-   "id": "ocun-condor-hms-triple-03550-y-sets-2026",
-   "modo": "guardada",
-   "src": "img/material/avisos/ocun-condor-2.webp",
-   "ok": true,
-   "detalle": "6.9 KB"
-  },
-  {
-   "id": "ocun-condor-hms-triple-03550-y-sets-2026",
-   "modo": "guardada",
-   "src": "img/material/avisos/ocun-condor-3.webp",
-   "ok": true,
-   "detalle": "8.5 KB"
   },
   {
    "id": "mammut-skywalker-pro-skywalker-pro-tu-2025",
@@ -159,6 +165,12 @@
   },
   {
    "id": "beal-sunrise-9-2-mm-50-m-cuerda-din-2025",
+   "modo": "boton",
+   "ok": true,
+   "detalle": ""
+  },
+  {
+   "id": "lappas-anillas-soldadas-de-inox-316l-2025",
    "modo": "boton",
    "ok": true,
    "detalle": ""
@@ -269,6 +281,13 @@
    "detalle": "17.5 KB"
   },
   {
+   "id": "blue-ice-tornillos-de-hielo-aero-de-ace-2025",
+   "modo": "incrustada",
+   "src": "https://www.blueice.com/cdn/shop/files/Recall_ice_screw.png?v=1736517509&width=1000",
+   "ok": true,
+   "detalle": "200 image/jpeg"
+  },
+  {
    "id": "pieps-pieps-pro-ips-y-set-pro-ips-2024",
    "modo": "guardada",
    "src": "img/material/avisos/pieps-pieps-pro-ips-1.webp",
@@ -360,6 +379,13 @@
    "detalle": "27.0 KB"
   },
   {
+   "id": "edelrid-mega-jul-sf",
+   "modo": "guardada",
+   "src": "img/material/avisos/edelrid-mega-jul-1.webp",
+   "ok": true,
+   "detalle": "9.6 KB"
+  },
+  {
    "id": "simond-decathl-cuerda-edge-rope-9-mm-x-80-m-4-2023",
    "modo": "boton",
    "ok": true,
@@ -442,6 +468,12 @@
    "detalle": "25.8 KB"
   },
   {
+   "id": "ocun-set-de-via-ferrata-captur-0439-2022",
+   "modo": "boton",
+   "ok": true,
+   "detalle": ""
+  },
+  {
    "id": "petzl-scorpio-eashook-bagas-de-via-f-2022",
    "modo": "guardada",
    "src": "img/material/avisos/petzl-scorpio-1.webp",
@@ -454,6 +486,26 @@
    "src": "img/material/avisos/petzl-pirana-1.webp",
    "ok": true,
    "detalle": "19.8 KB"
+  },
+  {
+   "id": "climbing-techn-rollnlock-polea-bloqueador-ref-2021",
+   "modo": "incrustada",
+   "src": "https://www.climbingtechnology.com/wp-content/uploads/2021/11/Request_for_inspection-ROLLNLOCK.jpg",
+   "ok": true,
+   "detalle": "200 image/jpeg"
+  },
+  {
+   "id": "climbing-techn-rollnlock-polea-bloqueador-ref-2021",
+   "modo": "incrustada",
+   "src": "https://www.climbingtechnology.com/wp-content/uploads/2021/11/ROLLNLOCK-request_for_inspection-02.jpg",
+   "ok": true,
+   "detalle": "200 image/jpeg"
+  },
+  {
+   "id": "beal-tract-up-bloqueador-de-cuerda-2021",
+   "modo": "boton",
+   "ok": true,
+   "detalle": ""
   },
   {
    "id": "climbing-techn-easy-speed-2f714-2021",
@@ -512,6 +564,13 @@
    "detalle": "200 image/jpeg"
   },
   {
+   "id": "climbing-techn-q-link-08-maillon-de-8-mm-de-a-2021",
+   "modo": "incrustada",
+   "src": "https://www.climbingtechnology.com/wp-content/uploads/2021/04/Q-LINK-08-Alert.jpg",
+   "ok": true,
+   "detalle": "200 image/jpeg"
+  },
+  {
    "id": "salewa-stubai-pitones-de-anilla-art-418-ring-2021",
    "modo": "incrustada",
    "src": "https://cdn.media.amplience.net/i/oberalp/Recall-1FZDJRkikHv8Kk_800x800?w=628",
@@ -526,11 +585,24 @@
    "detalle": "200 image/jpeg"
   },
   {
+   "id": "beal-birdie-asegurador-1-generacion-2021",
+   "modo": "guardada",
+   "src": "img/material/avisos/beal-birdie-1.webp",
+   "ok": true,
+   "detalle": "22.5 KB"
+  },
+  {
    "id": "simond-decathl-disipador-de-via-ferrata-vital-2020",
    "modo": "guardada",
    "src": "img/material/avisos/simond-decathl-disipador-1.webp",
    "ok": true,
    "detalle": "29.0 KB"
+  },
+  {
+   "id": "mammut-mochilas-airbag-con-removable-2020",
+   "modo": "boton",
+   "ok": true,
+   "detalle": ""
   },
   {
    "id": "petzl-cuerdas-semiestaticas-axis-par-2020",
@@ -568,6 +640,20 @@
    "detalle": "200 image/jpeg"
   },
   {
+   "id": "dmm-nexus-cuerpo-giratorio-swivel-2019",
+   "modo": "incrustada",
+   "src": "https://cdn.shopify.com/s/files/1/0632/2697/0371/files/nexus-swivel-labelled_480x480.jpg?v=1656925286",
+   "ok": true,
+   "detalle": "200 image/jpeg"
+  },
+  {
+   "id": "dmm-nexus-cuerpo-giratorio-swivel-2019",
+   "modo": "incrustada",
+   "src": "https://cdn.shopify.com/s/files/1/0632/2697/0371/files/nexus-swivel-body-serial-number_480x480.jpg?v=1656925327",
+   "ok": true,
+   "detalle": "200 image/jpeg"
+  },
+  {
    "id": "simond-decathl-asegurador-toucan-light-art-25-2019",
    "modo": "guardada",
    "src": "img/material/avisos/simond-decathl-asegurador-toucan-1.webp",
@@ -589,20 +675,6 @@
    "detalle": "17.0 KB"
   },
   {
-   "id": "edelrid-turn-polea-2019",
-   "modo": "guardada",
-   "src": "img/material/avisos/edelrid-turn-1.webp",
-   "ok": true,
-   "detalle": "33.0 KB"
-  },
-  {
-   "id": "edelrid-turn-polea-2019",
-   "modo": "guardada",
-   "src": "img/material/avisos/edelrid-turn-2.webp",
-   "ok": true,
-   "detalle": "39.4 KB"
-  },
-  {
    "id": "ocun-set-de-via-ferrata-torq-2-0398-2019",
    "modo": "guardada",
    "src": "img/material/avisos/ocun-set-de-via-ferrata-torq-1.webp",
@@ -622,6 +694,20 @@
    "src": "img/material/avisos/ocun-set-de-via-ferrata-torq-3.webp",
    "ok": true,
    "detalle": "23.6 KB"
+  },
+  {
+   "id": "edelrid-turn-polea-2019",
+   "modo": "guardada",
+   "src": "img/material/avisos/edelrid-turn-1.webp",
+   "ok": true,
+   "detalle": "33.0 KB"
+  },
+  {
+   "id": "edelrid-turn-polea-2019",
+   "modo": "guardada",
+   "src": "img/material/avisos/edelrid-turn-2.webp",
+   "ok": true,
+   "detalle": "39.4 KB"
   },
   {
    "id": "edelrid-hms-bulletproof-triple-y-tripl-2018",
@@ -659,17 +745,58 @@
    "detalle": "2.7 KB"
   },
   {
+   "id": "omega-pacific-mosquetones-de-aluminio-serie-2017",
+   "modo": "guardada",
+   "src": "img/material/avisos/omega-pacific-g-first-1.webp",
+   "ok": true,
+   "detalle": "69.6 KB"
+  },
+  {
+   "id": "omega-pacific-mosquetones-de-aluminio-serie-2017",
+   "modo": "guardada",
+   "src": "img/material/avisos/omega-pacific-g-first-2.webp",
+   "ok": true,
+   "detalle": "64.9 KB"
+  },
+  {
+   "id": "omega-pacific-mosquetones-de-aluminio-serie-2017",
+   "modo": "guardada",
+   "src": "img/material/avisos/omega-pacific-g-first-3.webp",
+   "ok": true,
+   "detalle": "35.4 KB"
+  },
+  {
    "id": "fixe-chapas-fixe-1-plx-y-reuniones--2017",
    "modo": "boton",
    "ok": true,
    "detalle": ""
   },
   {
-   "id": "edelrid-mega-jul-sf",
+   "id": "trango-vergo-asegurador-de-frenado-as-2017",
    "modo": "guardada",
-   "src": "img/material/avisos/edelrid-mega-jul-1.webp",
+   "src": "img/material/avisos/trango-vergo-1.webp",
    "ok": true,
-   "detalle": "9.6 KB"
+   "detalle": "24.0 KB"
+  },
+  {
+   "id": "trango-vergo-asegurador-de-frenado-as-2017",
+   "modo": "guardada",
+   "src": "img/material/avisos/trango-vergo-2.webp",
+   "ok": true,
+   "detalle": "13.8 KB"
+  },
+  {
+   "id": "trango-vergo-asegurador-de-frenado-as-2017",
+   "modo": "guardada",
+   "src": "img/material/avisos/trango-vergo-3.webp",
+   "ok": true,
+   "detalle": "17.4 KB"
+  },
+  {
+   "id": "wild-country-friends-2-3-y-4-fabricados-en-2017",
+   "modo": "boton",
+   "ok": true,
+   "detalle": ""
   },
   {
    "id": "edelrid-crampones-con-fijacion-automat-sf",
@@ -731,6 +858,13 @@
    "id": "austrialpin-mosqueton-de-cierre-simple-uni-sf",
    "modo": "incrustada",
    "src": "https://www.austrialpin.at/typo3temp/assets/_processed_/f/2/csm_Karabiner-Austrialpin1_04_1fdfd8566f.jpg",
+   "ok": true,
+   "detalle": "200 image/jpeg"
+  },
+  {
+   "id": "arva-arva-neo-bt-pro-dva-comprobaci-sf",
+   "modo": "incrustada",
+   "src": "https://us.arva-equipment.com/modules/arvaextra/views/img/NEO-BT-PRO-SERIAL-NUMBER.jpg",
    "ok": true,
    "detalle": "200 image/jpeg"
   }

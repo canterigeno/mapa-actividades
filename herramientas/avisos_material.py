@@ -19,6 +19,7 @@ import datetime, html, json, os, re, sys, urllib.parse, urllib.request, urllib.r
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATOS = os.path.join(RAIZ, 'avisos-material.json')
 PROP = os.path.join(RAIZ, 'propuestas', 'avisos-material-nuevos.json')
+DESC = os.path.join(RAIZ, 'propuestas', 'avisos-material-descartados.json')   # lo quitado a mano al revisar (2026-12-13): no se vuelve a proponer
 UA = 'CanterMapsAvisosMaterial/1.0 (+https://cantermaps.com; revisión semanal de avisos de seguridad)'
 CLAVE_ENLACE = re.compile(r'recall|safety|security|alert|notice|rappel|richiamo|r%C3%BCckruf|rueckruf|ruckruf|retirada|aviso|warn|inspection|inspec', re.I)
 CPSC_PAL = ['carabiner', 'harness', 'climbing', 'belay', 'avalanche', 'transceiver', 'crampon', 'ice axe', 'via ferrata',
@@ -69,7 +70,15 @@ def main():
     conocidos = {norm_u(a['url']) for a in D['avisos']} | {norm_u(a.get('url_comprobar') or 'x') for a in D['avisos']}
     conocidos |= {norm_u(n['url']) for n in P['nuevos'] + P['descartados'] if n.get('url')}
     conocidos |= {norm_u(f['url']) for f in D.get('fuentes', []) if f.get('url')}
+    if os.path.exists(DESC):   # 2026-12-13 12:20 (tarea avisos de material): lo ya revisado y quitado (ruido, ya publicado, fuera de alcance, publicado)
+        for d in json.load(open(DESC, encoding='utf-8')).get('descartados', []):
+            if d.get('url'): conocidos.add(norm_u(d['url']))
+            for u in re.findall(r'https?://\S+', str(d.get('texto') or '')): conocidos.add(norm_u(u.rstrip(').,;')))
+    for a in D['avisos']:   # también las páginas de origen de las fotos y del botón de foto
+        for u in [(a.get('foto_boton') or {}).get('url')] + [f.get('url_origen') for f in a.get('fotos', [])]:
+            if u: conocidos.add(norm_u(u))
     for s in P.get('pendientes', []):
+        if isinstance(s, dict): s = ' '.join(str(v) for v in s.values())   # desde 2026-12-13 las dudas son objetos (marca, que, url, duda)
         for u in re.findall(r'https?://\S+', str(s)): conocidos.add(norm_u(u.rstrip(').,;')))
     hoy = datetime.date.today().isoformat(); nuevos = []; problemas = []
 
