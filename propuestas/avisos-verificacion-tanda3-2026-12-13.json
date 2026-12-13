@@ -1,0 +1,197 @@
+{
+ "_nota": "Verificación uno a uno de los 21 avisos de material de la tercera tanda (commits 34e0d02c7 y 3c1a662fd, de 84 a 105), solo en PRUEBAS: enlace, fuente y datos. Ids nuevos obtenidos comparando con avisos-material.json del commit 6ff35d625. Hecha el 2026-12-13 13:18 (Madrid). No modifica avisos-material.json.",
+ "fecha": "2026-12-13",
+ "hora": "13:18",
+ "verificados": 21,
+ "resumen": {
+  "OK": 19,
+  "ENLACE MAL": 0,
+  "FUENTE NO FIABLE": 0,
+  "DATOS NO COINCIDEN": 2,
+  "DUDA": 0
+ },
+ "metodo": "Cada url, url_comprobar y foto_boton.url se descargó y se leyó (curl; lector web para la CPSC y planetmountain, que dan 403 a curl; API pública de Safety Gate para la ficha A12/1497/19; pdftotext para los PDF de Wild Country y DMM; las tablas en imagen de Edelrid y Tendon se miraron una a una). Fechas contrastadas además con los índices oficiales de DMM, Wild Country y la lista de la UIAA. No se pudo abrir desde aquí la ficha de cpsc.gov del Syncro ni la API de la CPSC (caída en el momento de la comprobación); sus datos se contrastaron con la copia de la alerta que publica Wild Country.",
+ "observaciones": [
+  "Los 4 avisos de Salewa comparten como url la página única de retiradas de la marca; se dan por OK porque es la fuente oficial, contiene el texto completo y no hay enlace más concreto, pero no cumplen al pie de la letra lo de «ficha concreta».",
+  "Las 21 fuentes son fabricante u organismo reconocido (Safety Gate, CPSC, ICAR, DAV); ninguna es foro ni club local. planetmountain.com solo se usa como url_comprobar (reproduce el comunicado de La Sportiva)."
+ ],
+ "avisos": [
+  {
+   "id": "tendon-lanex-master-pro-9-2-mm-cs-cuerda-di-2023",
+   "marca": "Tendon (Lanex)",
+   "modelo": "Master Pro 9.2 mm CS (cuerda dinámica)",
+   "url": "https://www.alpine-rescue.org/articles/1024--product-recall-tendon-master-pro-9-2",
+   "veredicto": "DATOS NO COINCIDEN",
+   "explicacion": "El enlace de la ICAR abre, es la ficha concreta y la fuente es legítima; el texto coincide con esa copia (18 cuerdas, laboratorio francés, cambio por una nueva; ICAR 25/04/2023; UIAA 23/03/2023). Pero el aviso afirma que la página de Tendon ya no existe y que el lote no se conoce, y no es así: el comunicado original del fabricante sigue publicado (en checo; la ruta /en/ que enlazan la UIAA y la ICAR es la que da 404), fechado el 14/03/2023, con la tabla de las partidas afectadas y la foto de la etiqueta.",
+   "arreglo_propuesto": "url: https://mytendon.com/blogs/news/preventivni-stazeni-z-trhu-tendon-master-pro-9-2 (fabricante, 200). url_comprobar: dejar la copia de la ICAR (en inglés). fuente: fabricante. fecha: 2023-03-14. afectados: cuerdas con uno de estos números de «Zakázka» (pedido) en la etiqueta pegada abajo a la derecha de la cartela: 1602596, 1602608, 1612563, 1612569, 1613635, 1622593, 1622915, 1622916, 1623257, 1626971, 1623192 (referencias D092TP43C050C / C060C / C080C, es decir 50, 60 y 80 m). Quitar del resumen que la página no existe y que hay que preguntar el lote. Foto disponible para el aviso (etiqueta + tabla): https://cdn.shopify.com/s/files/1/1011/7952/3402/files/1678803580Blog-Banner-2000-700px-5.png (números leídos de esa imagen, ampliada). Actualizar también la nota de «Tendon (Lanex)» en fuentes."
+  },
+  {
+   "id": "la-sportiva-cascos-mulaz-y-skyline-casco-d-2019",
+   "marca": "La Sportiva",
+   "modelo": "Cascos Mulaz y Skyline (casco de escalada y alpinismo; Mulaz: código 66V)",
+   "url": "https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/385341?lang=en",
+   "veredicto": "OK",
+   "explicacion": "Ficha de Safety Gate leída por su API pública (la web solo carga con JavaScript): A12/1497/19, Bélgica, La Sportiva, modelos Mulaz y Skyline, 8020647485802, casco negro en caja negra y amarilla, fallo de penetración EN 12492, retirada obligatoria a consumidores en vigor desde 16/09/2019, notificación del 02/10/2019. url_comprobar (planetmountain, noticias de empresa) da 403 a curl pero abre con el lector web: comunicado de La Sportiva del 25/10/2019, Mulaz código 66V, ensayo de «Economie», otros ensayos positivos, devolver en tienda con el tique. Todo coincide. Matiz: Safety Gate pone 8020647485802 en el campo de lote, no en el de código de barras (por formato es un EAN).",
+   "mejora_opcional": "Ninguno obligatorio. Mejora: las 3 fotos sí se pueden descargar por la API: https://ec.europa.eu/safety-gate-alerts/public/api/notification/image/48429 (principal), /48430 y /48431 (comprobado: 200, image/jpeg); los datos, en https://ec.europa.eu/safety-gate-alerts/public/api/notification/385341?language=en"
+  },
+  {
+   "id": "pieps-mochilas-airbag-jetforce-antig-2018",
+   "marca": "Pieps",
+   "modelo": "Mochilas airbag JetForce antiguas: cuidado con el «modo de almacenamiento» tras actualizar el firmware",
+   "url": "https://www.alpenverein.de/artikel/pieps-jetforce-lawinenairbag-achtung-bei-update-aelterer-modelle_53b23674-559a-4a96-b2b4-8e7e2afb198c",
+   "veredicto": "OK",
+   "explicacion": "Nota del DAV (club alpino alemán, fuente reconocida) del 13/03/2018, ficha concreta: actualización desde 2016, modo de almacenamiento, batería antigua solo despierta enchufada a la red, «Made in Germany» antigua / «Made in Poland» nueva. Coincide. La UIAA enlaza esta misma nota (con la dirección antigua del DAV) con fecha 13/03/2018."
+  },
+  {
+   "id": "dmm-arneses-dmm-mithril-venture-ma-2016",
+   "marca": "DMM",
+   "modelo": "Arneses DMM (Mithril, Venture, Maverick 2, Vertex, Renegade 2, Puma 2, Viper 2, Vixen, Tomcat, Tomkitten, Super Couloir, Brenin, Centre Alpine y arnés de pecho)",
+   "url": "https://dmmwales.com/pages/request-for-user-inspection-dmm-harnesses-08-07-2016",
+   "veredicto": "OK",
+   "explicacion": "Página propia de DMM del 08/07/2016: arnés Brenin sin un remate, sin roturas ni accidentes, petición de inspección (no retirada), todos los arneses en uso de cualquier antigüedad, lista de modelos idéntica. Las fichas de inspección enlazadas abren (PDF en el CDN de DMM)."
+  },
+  {
+   "id": "wild-country-syncro-arnes-2016",
+   "marca": "Wild Country",
+   "modelo": "Syncro (arnés)",
+   "url": "https://oberalp.a.bigcontent.io/v1/static/5-Wild-Country-Syncro-Harness-Recall-VOLUNTARY-RECALL-NOTICE-ISSUED-20-06-2016",
+   "veredicto": "OK",
+   "explicacion": "PDF oficial de Wild Country (alojado en el CDN del grupo Oberalp y enlazado desde wildcountry.com/product-recall), emitido el 20/06/2016: todos los Syncro fabricados y vendidos en 2016, hebilla del cinturón que desliza, devolver sin excepción. Los datos de EE. UU. (30/08/2016, negro con interior naranja, lote 01 A 01 16, abril-junio de 2016, material sobrante en la lengüeta izquierda, un caso sin heridos, reembolso) coinciden con la alerta de la CPSC, leída en la copia que publica Wild Country. La ficha de cpsc.gov existe pero no se pudo abrir desde aquí (403 a lectores automáticos).",
+   "mejora_opcional": "Opcional: añadir url_comprobar con la alerta de EE. UU., que hoy se cita sin enlace: https://oberalp.a.bigcontent.io/v1/static/6-Wild-Country-Syncro-RecalledAlert_updatefromtheUSissued30-08-2016 (o la ficha https://www.cpsc.gov/Recalls/2016/Salewa-North-America-Recalls-Wild-Country-Climbing-Harnesses)."
+  },
+  {
+   "id": "edelrid-cabos-de-anclaje-en-y-de-parqu-2015",
+   "marca": "Edelrid",
+   "modelo": "Cabos de anclaje en Y de parques de aventura (riesgo de estrangulamiento)",
+   "url": "https://edelrid.com/ch-en/service/recalls/statement-strangulation",
+   "veredicto": "OK",
+   "explicacion": "Página propia de Edelrid «11.2015 - Statement strangulation»: aviso de SISKA de noviembre de 2015, dos escenarios (vía aérea y arterias del cuello), cabos asimétricos con al menos 20 cm, Pilot Bar con Smart Belay, comprobación rápida. Coincide."
+  },
+  {
+   "id": "dmm-mosquetones-de-seguro-ultra-d-2015",
+   "marca": "DMM",
+   "modelo": "Mosquetones de seguro Ultra D, Aero HMS, Zodiac, Klettersteig, Belay Master, Boa, Captive Eye, Sidewinder y de acero (empujador del gatillo, «gate pusher»)",
+   "url": "https://dmmwales.com/pages/dmm-product-recall",
+   "veredicto": "OK",
+   "explicacion": "Página propia de DMM del 14/09/2015 y su PDF (foto_boton, abre): los 15 modelos y códigos, series 14138xxxxX-14365xxxxX y 15001xxxxX-15254xxxxX, línea de moldeo = correcto, sin línea = retirar, pieza de acero inoxidable no afectada. Coincide."
+  },
+  {
+   "id": "black-diamond-mochilas-airbag-jetforce-de-pr-2015",
+   "marca": "Black Diamond",
+   "modelo": "Mochilas airbag JetForce de primera generación (Black Diamond Pilot 11, Halo 28 y Saga 40; PIEPS JetForce Tour Rider 24 y Tour Pro 34; POC Thorax 11)",
+   "url": "https://blackdiamondequipment.com/pages/jetforce-recall",
+   "veredicto": "OK",
+   "explicacion": "Página propia de Black Diamond: seis modelos (BD, PIEPS, POC), vendidas del 15/11/2014 al 07/07/2015, códigos 4275 a 5077, apagado o fallo de inflado, actualización gratuita, sin heridos. url_comprobar (CPSC, 403 a curl, leída con el lector web): retirada 15-181 del 09/07/2015, códigos 14275 a 15077, fallo del motor, sin incidentes. Coincide."
+  },
+  {
+   "id": "edelrid-conecto-conecto-small-y-conect-2013",
+   "marca": "Edelrid",
+   "modelo": "CONECTO, Conecto Small y Conecto Swivel (conectores atornillados) y sistemas que los llevan",
+   "url": "https://edelrid.com/ch-en/service/recalls/warning-conecto",
+   "veredicto": "DATOS NO COINCIDEN",
+   "explicacion": "Leve. Enlace y fuente correctos (página propia de Edelrid) y casi todo coincide: tornillos plateados por negros gratis, sistemas Scope, Belay Kit, Tree Core, Core Plus CL, Core Plus, Core Top y Core Sliding D-Kit con sus referencias, también los sin estrenar, suplemento del 20/09/2018, formulario PDF creado el 18/11/2013. Un dato está mal trasladado: Edelrid dice que muchos tornillos no se revisaban cada año (falta de revisión por parte de los usuarios), no que «no pasaban la revisión anual» (eso se lee como que la suspendían).",
+   "arreglo_propuesto": "En el resumen, cambiar «muchos no pasaban la revisión anual» por «muchos no se revisaban cada año». Nada más."
+  },
+  {
+   "id": "wild-country-classic-rocks-y-anodised-rocks-2013",
+   "marca": "Wild Country",
+   "modelo": "Classic Rocks y Anodised Rocks (fisureros)",
+   "url": "https://oberalp.a.bigcontent.io/v1/static/4-Wild-Country-Voluntary-Recall-Anodised-Rocks-and-Classic-Rocks",
+   "veredicto": "OK",
+   "explicacion": "PDF oficial de Wild Country emitido el 07/10/2013 (enlazado desde su página de retiradas): lotes AG, AH, BII y JBE, vendidos desde enero de 2010, tallas y juegos, rotura en uso sin heridos, más de 17 000 ensayados, por debajo de 7 kN, lote JBE. Coincide."
+  },
+  {
+   "id": "edelrid-sets-de-via-ferrata-con-freno-2013",
+   "marca": "Edelrid",
+   "modelo": "Sets de vía ferrata con freno de cuerda (Brenta sin mosquetones, Brenta De Luxe, Tofana, Civetta)",
+   "url": "https://edelrid.com/ch-en/service/recalls/precautionary-recall-of-edelrid-via-ferrata-sets-with-a-rope-brake",
+   "veredicto": "OK",
+   "explicacion": "Página propia de Edelrid, firmada el 25/02/2013: sets con freno de cuerda, fuerza de choque y brazos debilitados, menos de siete años se cambian por Cable Lite 2.2, los más antiguos se destruyen; Brenta Lite y Brenta Comfort 2.2 no afectados; Brenta Comfort ya retirado en agosto de 2012. Los modelos (Brenta sin mosquetones, Brenta De Luxe, Tofana, Civetta, desde 2010) y el lote «05» o anterior están en las tablas en imagen de la página, que se han mirado. Coincide."
+  },
+  {
+   "id": "wild-country-helium-mosqueton-y-cintas-expr-2012",
+   "marca": "Wild Country",
+   "modelo": "Helium (mosquetón) y cintas exprés Helium",
+   "url": "https://oberalp.a.bigcontent.io/v1/static/1-Wild-Country-VOLUNTARY-RECALL-NOTICE-WILD-COUNTRY-HELIUM-KARABINER-Frequently-Asked-Questions-2",
+   "veredicto": "OK",
+   "explicacion": "PDF oficial de Wild Country (preguntas frecuentes) del 10/12/2012: entregados después del 15/07/2012, los nueve códigos de lote, ensayo con gatillo cerrado, forjado de la nariz. Coincide. La página de retiradas de Wild Country lo titula «Helium Karabiner + quickdraws»."
+  },
+  {
+   "id": "wild-country-ropeman-3-bloqueador-2012",
+   "marca": "Wild Country",
+   "modelo": "Ropeman 3 (bloqueador)",
+   "url": "https://oberalp.a.bigcontent.io/v1/static/2-Wild-Country-FAQ-VOLUNTARY-RECALL-NOTICE-WILD-COUNTRY-ROPEMAN-3-Frequently-Asked-Questions",
+   "veredicto": "OK",
+   "explicacion": "PDF oficial de Wild Country (preguntas frecuentes) del 29/10/2012: leva de aluminio estriada, rojos o azules, los doce lotes, cumple EN 567 pero puede deslizar, retirada mundial, sin accidentes, Ropeman 1 y 2 no afectados. Coincide."
+  },
+  {
+   "id": "wild-country-via-ferrata-set-set-de-via-fer-2012",
+   "marca": "Wild Country",
+   "modelo": "Via Ferrata Set (set de vía ferrata con un brazo rojo y otro negro)",
+   "url": "https://oberalp.a.bigcontent.io/v1/static/Wild-Country-Klettersteigset-Rueckruf",
+   "veredicto": "OK",
+   "explicacion": "PDF oficial de Wild Country: accidente mortal con un set de alquiler parecido pero más ligero, brazos elásticos, un brazo rojo y otro negro, devolver para cambiar los brazos. El PDF no lleva fecha en el texto; la del 05/09/2012 la da la página de retiradas de Wild Country («Via Ferrata - Issued 05/09/2012»). Coincide."
+  },
+  {
+   "id": "edelrid-sets-de-via-ferrata-cable-lite-2012",
+   "marca": "Edelrid",
+   "modelo": "Sets de vía ferrata Cable Lite, Cable Comfort, Brenta Comfort, Cable Lite 2.0, Cable Comfort 2.0, Cable Kit 4.0 y Cable Kit Xtra-Light Schuster",
+   "url": "https://edelrid.com/ch-en/service/recalls/via-ferrata-edelrid-2012",
+   "veredicto": "OK",
+   "explicacion": "Página propia de Edelrid: los siete modelos con sus referencias, fabricados en 2010, 2011 y 2012, accidente mortal del 05/08/2012, retirada del 16/08/2012, modelos no afectados, y actualización firmada el 15/09/2024 (ya no se devuelven: desechar). Coincide, y «cerrado» es correcto."
+  },
+  {
+   "id": "dmm-dragon-cam-tallas-4-y-5-friend-2011",
+   "marca": "DMM",
+   "modelo": "Dragon Cam tallas 4 y 5 (friends) con casquillo del eje torneado",
+   "url": "https://dmmwales.com/pages/important-safety-notice-dragon-size-4-and-5-recall-16-02-2011",
+   "veredicto": "OK",
+   "explicacion": "Página propia de DMM del 16/02/2011: grietas en el casquillo del eje de dos Dragon de la talla 5 en una tienda de EE. UU., retirada de las tallas 4 y 5 con casquillo torneado (la 4 por precaución), se devuelven con casquillo forjado. Coincide."
+  },
+  {
+   "id": "dmm-dragon-cam-talla-6-friend-codi-2010",
+   "marca": "DMM",
+   "modelo": "Dragon Cam talla 6 (friend, código A7056A)",
+   "url": "https://dmmwales.com/pages/recall-on-the-dragon-camming-device-size-6-23-07-2010",
+   "veredicto": "OK",
+   "explicacion": "Página propia de DMM del 23/07/2010 (el PDF adjunto lleva fecha 22/07/2010): solo talla 6 (A7056A), defecto del material del casquillo de aluminio del eje, grietas que crecen, devolver para cambio. La frase sobre enero de 2011 coincide con la actualización de DMM del 24/01/2011. Matiz: el PDF original limita la retirada a doce rangos de nº de serie (604 unidades fabricadas del 28/04 al 30/06/2010), pero la actualización del 24/09/2010 pide devolver también los de otra serie, así que «los que llevan el casquillo original» es correcto.",
+   "mejora_opcional": "Opcional: añadir que el PDF de DMM trae los rangos de nº de serie (https://cdn.shopify.com/s/files/1/0632/2697/0371/files/Dragon6.pdf)."
+  },
+  {
+   "id": "salewa-civetta-ii-arnes-integral-y-ve-sf",
+   "marca": "Salewa",
+   "modelo": "Civetta II (arnés integral) y Vertigo 400 Alpindonna (arnés)",
+   "url": "https://www.salewa.com/recall",
+   "veredicto": "OK",
+   "explicacion": "La url es la página única de retiradas de Salewa (fabricante): abre (200) y contiene el texto completo de este aviso en un desplegable, pero es la misma página para todos los avisos de la marca y no admite enlace directo a cada uno (sin anclas ni PDF propios). No existe enlace oficial más concreto. Datos comprobados contra el texto: coinciden. La página no da fecha, como ya dice el aviso. Civetta II art. 0790 (kits 0955, 0946, 0706), lotes anteriores a 01/12; Vertigo 400 Alpindonna art. 0799, solo lote 2009.",
+   "mejora_opcional": "Opcional: usar https://www.salewa.com/es-es/recall (misma página oficial en español, abre con 200 y trae este aviso) y decir en el resumen cómo se titula el desplegable para encontrarlo."
+  },
+  {
+   "id": "salewa-sets-de-via-ferrata-con-freno-sf",
+   "marca": "Salewa",
+   "modelo": "Sets de vía ferrata con freno de cuerda (disipador de fricción), todos los modelos",
+   "url": "https://www.salewa.com/recall",
+   "veredicto": "OK",
+   "explicacion": "La url es la página única de retiradas de Salewa (fabricante): abre (200) y contiene el texto completo de este aviso en un desplegable, pero es la misma página para todos los avisos de la marca y no admite enlace directo a cada uno (sin anclas ni PDF propios). No existe enlace oficial más concreto. Datos comprobados contra el texto: coinciden. La página no da fecha, como ya dice el aviso. Todos los sets con freno de cuerda de los diez años anteriores, V09 = 2009, cambio gratis por uno con disipador textil. Sobre la fecha: la tabla de retiradas de la UIAA del 13/03/2013 ya recoge esta retirada de Salewa, lo que encaja con «2013».",
+   "mejora_opcional": "Opcional: usar https://www.salewa.com/es-es/recall (misma página oficial en español, abre con 200 y trae este aviso) y decir en el resumen cómo se titula el desplegable para encontrarlo."
+  },
+  {
+   "id": "salewa-verbier-26-pro-abs-mochila-air-sf",
+   "marca": "Salewa",
+   "modelo": "Verbier 26 Pro ABS (mochila airbag) y cartuchos de acero ABS",
+   "url": "https://www.salewa.com/recall",
+   "veredicto": "OK",
+   "explicacion": "La url es la página única de retiradas de Salewa (fabricante): abre (200) y contiene el texto completo de este aviso en un desplegable, pero es la misma página para todos los avisos de la marca y no admite enlace directo a cada uno (sin anclas ni PDF propios). No existe enlace oficial más concreto. Datos comprobados contra el texto: coinciden. La página no da fecha, como ya dice el aviso. Cartuchos de acero ABS contaminados en el llenado, tres casos, no afecta a carbono ni a los llenados después del 03/12/2014 ni a Monoairbag; la retirada la gestiona ABS.",
+   "mejora_opcional": "Opcional: usar https://www.salewa.com/es-es/recall (misma página oficial en español, abre con 200 y trae este aviso) y decir en el resumen cómo se titula el desplegable para encontrarlo."
+  },
+  {
+   "id": "salewa-hot-g2-bent-mosqueton-art-1557-sf",
+   "marca": "Salewa",
+   "modelo": "Hot G2 Bent (mosquetón, art. 1557, rojo)",
+   "url": "https://www.salewa.com/recall",
+   "veredicto": "OK",
+   "explicacion": "La url es la página única de retiradas de Salewa (fabricante): abre (200) y contiene el texto completo de este aviso en un desplegable, pero es la misma página para todos los avisos de la marca y no admite enlace directo a cada uno (sin anclas ni PDF propios). No existe enlace oficial más concreto. Datos comprobados contra el texto: coinciden. La página no da fecha, como ya dice el aviso. Art. 1557, color 0999 rojo, series 02 11 y 03 11, no afecta a las cintas exprés, ensayo en condiciones extremas.",
+   "mejora_opcional": "Opcional: usar https://www.salewa.com/es-es/recall (misma página oficial en español, abre con 200 y trae este aviso) y decir en el resumen cómo se titula el desplegable para encontrarlo."
+  }
+ ]
+}
