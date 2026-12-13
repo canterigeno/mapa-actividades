@@ -975,6 +975,11 @@ function abreFicha(html, ll, p) {   // E-056 v1.93: botón del buzón al final d
   cuerpo.insertAdjacentHTML('beforeend', (p && ATF[p.t] ? atFicha(p, p.t) : '') + (p && p.t === 'b' ? '<div id="estbF"></div>' : '') + '<div id="guiasF"></div>' + (window.CM_LISTAS ? window.CM_LISTAS.fichaHtml(ll, p) : '') + notaHtml(ll, p, html) + '<p class="fbuz"><button type="button" id="fichaBuz">✉ Sugerir / informar de un error</button></p>'); $('ficha').hidden = false; $('ficha').scrollTop = 0;
   guiasFicha(gk); try { if (p && p.t === 'b' && window.CM_ESTB) window.CM_ESTB(p); } catch (e) {} /* v3.56: estado de las fuentes y caudal orientativo (estado-barrancos.js) */ FICHA_LL = ll; if (p !== FICHA) pkSel.remove(); FICHA = p; FICHA_X = null;   // p: la actividad (también al abrir uno de sus parkings) o null (agua/servicios)
   selMk.setLatLng(ll); if (!map.hasLayer(selMk)) selMk.addTo(map);
+  // v3.99 (Rafael 2026-12-13 10:32): si lo abierto (p. ej. desde el buscador) NO entra en los filtros, su icono no está en el mapa y
+  // parecía roto: se pinta igualmente mientras la ficha está abierta y la ficha lo avisa.
+  fueraFil.clearLayers();
+  if (p && p.la != null && !VIS.includes(p)) { try { const m = marcador(p); m.on('click', () => pkFicha(p)); fueraFil.addLayer(m); fueraFil._p = p; if (!map.hasLayer(fueraFil)) fueraFil.addTo(map);
+    const cj = $('fichaC0'), av = document.createElement('p'); av.className = 'fueraFil'; av.innerHTML = '👁️ <b>No entra en tus filtros</b>: se muestra solo mientras tienes abierta su ficha. <button type="button" class="mb" data-on="fueraFilVer">Mostrar este tipo</button>'; cj.prepend(av); } catch (e) {} }
   pintaParkings(VIS);
 }
 // v3.53: GUÍAS EN PAPEL (guias-papel.json, solo datos del libro y enlace de compra): se descarga al abrir la primera ficha
@@ -997,7 +1002,11 @@ function guiasFicha(k) { const el = $('guiasF'); if (!el || !k) return;
 function gcEv(r, t, u) { try { if (window.GC && window.GC.activo && window.GC.evento) window.GC.evento(r, t, u); } catch (e) {} }   // v2.19: estadísticas sin datos personales
 function fichaDe(p) { abreFicha(ficha(p), [p.la, p.lo], p); if (p && !p.det && TROZOS.ix) { FICHA_PEND = p; trozoDe(p.gi, p.x); } if (p && p.id && (VQ[p.t] || PKT_P.has(p.t)) && p.la != null) valCand(p.id, 'P' + p.t, p.n, VQ_T[p.t] || BNOM[p.t], p.la, p.lo);   /* v3.77: también refugios, nórdico y alpino (pregunta del parking) */ /* v2.39; v2.53: se apunta al pulsar «Cómo llegar» */ try { window.GC && GC.ficha(p.id, p.n); } catch (e) {} gcEv('tipo/' + (BNOM[p.t] || p.t), 'Ficha de ' + (BNOM[p.t] || p.t)); }   // E-102: cuenta la ficha abierta; v2.19: y su tipo
 window.verFicha = id => { const p = pkP(id); if (p) pkFicha(p); };   // v3.77: también actividades de las capas aparte
-function cierraFicha() { pkSel.remove(); $('ficha').hidden = true; $('fichaC0').innerHTML = ''; FICHA = null; FICHA_LL = null; selMk.remove(); pintaParkings(VIS); }
+const fueraFil = L.layerGroup();   // v3.99: icono temporal de lo abierto que no entra en los filtros
+window.fueraFilVer = function () { const p = fueraFil._p; if (!p) return; const e = document.querySelector('#side input.t[value="' + p.t + '"], #side input.act[value="' + p.t + '"]');
+  if (e && !e.checked) { e.checked = true; e.dispatchEvent(new Event('change', {bubbles: true})); }
+  setTimeout(() => { if (!VIS.includes(p)) aviso('Ya está marcado su tipo, pero otro filtro (dificultad, zona…) lo deja fuera: revisa los filtros.', 5000); else { const x = document.querySelector('#fichaC0 .fueraFil'); if (x) x.remove(); fueraFil.clearLayers(); } }, 900); };
+function cierraFicha() { fueraFil.clearLayers(); pkSel.remove(); $('ficha').hidden = true; $('fichaC0').innerHTML = ''; FICHA = null; FICHA_LL = null; selMk.remove(); pintaParkings(VIS); }
 $('fichaX').onclick = cierraFicha;
 $('fichaCen').onclick = () => { if (FICHA_LL) map.setView(FICHA_LL, Math.max(map.getZoom(), 13)); };
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('ficha').hidden) cierraFicha(); });
@@ -2509,7 +2518,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.96';
+const APP_V = 'v3.99';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
@@ -3900,7 +3909,7 @@ if ($('cafeD')) {
 // CanterMaps v2.20 (E-114 seguridad): manejador delegado para los enlaces/botones con data-on (antes onclick en línea, que la CSP bloquea).
 // Fase de captura: Leaflet para la propagación de clics dentro de sus paneles. Solo funciones de la lista blanca.
 window.verEn = (la, lo) => map.setView([la, lo], 16);
-{ const ACC = new Set(['corrigePernocta', 'alrededor', 'marcaParking', 'proponParking', 'quitaParking', 'verFicha', 'confirmaPk', 'deshacerPk', 'sigPernocta', 'verEn', 'verPk', 'otroParking', 'otroPk', 'asignaPk', 'otroPkSi', 'otroPkNs', 'otroPkMal', 'otroPkAlt', 'proponWikiloc']);
+{ const ACC = new Set(['corrigePernocta', 'alrededor', 'marcaParking', 'proponParking', 'quitaParking', 'verFicha', 'confirmaPk', 'deshacerPk', 'sigPernocta', 'verEn', 'verPk', 'otroParking', 'otroPk', 'asignaPk', 'otroPkSi', 'otroPkNs', 'otroPkMal', 'otroPkAlt', 'proponWikiloc', 'fueraFilVer']);
   document.addEventListener('click', e => { const el = e.target && e.target.closest ? e.target.closest('[data-on]') : null; if (!el) return;
     const f = el.dataset.on; if (!ACC.has(f) || typeof window[f] !== 'function') return; e.preventDefault();
     let args = []; try { args = JSON.parse(el.dataset.a || '[]'); } catch (er) { return; }
