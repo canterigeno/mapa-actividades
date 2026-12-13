@@ -2980,14 +2980,17 @@ function irIdioma(tl) {
   if (navigator.onLine === false && tl !== 'es') { aviso('Sin cobertura no se puede traducir'); return; }
   setTimeout(() => { location.href = urlIdioma(tl); }, 150);
 }
+window.irIdiomaPropio = l => { const u = new URL(urlIdioma('es')); u.searchParams.set('lang', l); location.href = u.toString(); };   // v4.20: desde la traducción de Google a un idioma propio
 function abreIdioma() {
   const act = idiomaActual(), L = $('langL'); L.textContent = '';
-  for (const [c, n] of [['es', 'Español (original)']].concat(IDIOMAS)) {
+  const PROPIOS = (window.CMI18N && CMI18N.langs) || ['es'];   // v4.20: es/en/fr/pt son traducción propia (i18n.js); el resto, Google
+  if (window.CMI18N) CMI18N.pintaSelector($('langP'));
+  for (const [c, n] of (EN_TRAD ? [['es', 'Español (original)']] : []).concat(IDIOMAS.filter(x => !PROPIOS.includes(x[0])))) {
     const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.lang = c; b.translate = false;
     b.setAttribute('translate', 'no'); if (c === act) b.className = 'act'; b.onclick = () => irIdioma(c); L.appendChild(b);
   }
   $('langNota').textContent = EN_TRAD ? 'Traducción automática de Google. Sin cobertura, usa el mapa original en español.'
-    : 'Traducción automática con el Traductor de Google (la página se abre a través de Google). Sin cobertura, sigue en español.';
+    : 'Otros idiomas: traducción automática con el Traductor de Google (la página se abre a través de Google; sin cobertura no funciona).';
   $('langD').hidden = false; setTimeout(() => $('langX').focus(), 30);
 }
 const cierraIdioma = () => { $('langD').hidden = true; };
@@ -2998,6 +3001,8 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && !$('langD').hidden)
   if (EN_TRAD) return;
   let nav = ''; try { nav = (navigator.languages && navigator.languages[0]) || navigator.language || ''; } catch (e) {}
   const base = nav.toLowerCase().split('-')[0]; if (!base || base === 'es') return;
+  if (window.CMI18N && CMI18N.langs.includes(base)) return;   // v4.20: inglés, francés y portugués ya salen traducidos (i18n.js)
+  if (window.CMI18N && CMI18N.lang !== 'es') return;          // ya eligió un idioma propio
   const cod = base === 'zh' ? 'zh-CN' : base, it = IDIOMAS.find(x => x[0] === cod); if (!it) return;
   const b = $('bienLangB'); b.textContent = '🌐 ' + (AVISO_LANG[cod] || ('View this map in ' + it[1]));
   b.setAttribute('translate', 'no'); b.lang = cod; b.onclick = () => irIdioma(cod); $('bienLang').hidden = false;
