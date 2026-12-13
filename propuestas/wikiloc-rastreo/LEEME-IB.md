@@ -1,5 +1,16 @@
 # Wikiloc desde Infobarrancos — ampliación parcial
 
+## 2026-12-13 10:44 (Madrid) — tarea programada «Terminar enlaces Wikiloc de Infobarrancos» (Rafael por voz 10:39): DETENIDA SIN RASTREAR
+
+- El servidor responde (HTTP 200), pero `https://www.docuwiki.infobarrancos.es/robots.txt` contiene `Disallow: /` para **ClaudeBot, anthropic-ai, ChatGPT-User, GPTBot, OAI-SearchBot, PerplexityBot, CCBot, Google-Extended y FacebookBot**. El sitio excluye de forma expresa a los agentes de IA.
+- `herramientas/wikiloc_infobarrancos.py` se identifica como `ChatGPT-User`, un agente excluido. Cambiar el User-Agent para no coincidir sería eludir la exclusión, y las normas de la tarea lo prohíben («no eludir bloqueos»). Por eso **no se ha consultado ninguna ficha**. No cambia ningún dato: ni `datos.json`, ni `trozos/`, ni `ib.jsonl`, ni `ib-pendientes.json`.
+- Siguen pendientes las 1.790 fichas (13 con error 503 y 1.777 sin consultar). Leídas: 51 líneas en `ib.jsonl`.
+- **No reanudar el rastreador automático** mientras siga ese robots.txt. Alternativas que debe decidir Rafael:
+  1. Pedir permiso a Infobarrancos o una exportación de los enlaces. Con su autorización por escrito se podría continuar.
+  2. Que Rafael abra él mismo las fichas que le interesen y pase los enlaces.
+  3. Dar por buena la cobertura actual: 304 barrancos con enlace, más los de OpenCanyon/Descente-Canyon y el mapa de origen.
+
+
 2026-12-12 17:48 (Madrid), chat «Wikiloc desde Infobarrancos».
 
 Orden actual de Rafael: consultar los enlaces Wikiloc de las fichas de Infobarrancos e incorporarlos al barranco correspondiente. Amplía la tarea v3.78, que había omitido esas fichas. Solo PRUEBAS; no se publica estable.
