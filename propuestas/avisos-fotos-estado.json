@@ -1,8 +1,29 @@
 {
  "_nota": "Informe de herramientas/comprueba_fotos_avisos.py. Si una foto incrustada del fabricante deja de responder, la web muestra el botón «Ver foto oficial»; hay que buscar la nueva URL en el comunicado oficial.",
- "comprobado": "2026-12-13 11:19 UTC",
+ "comprobado": "2026-12-13 11:45 UTC",
  "rotas": 0,
  "filas": [
+  {
+   "id": "hunt-arsenal-maxx-step-double-modelo-1352-y-2026",
+   "modo": "guardada",
+   "src": "img/material/avisos/hunt-arsenal-maxx-step-1.webp",
+   "ok": true,
+   "detalle": "9.9 KB"
+  },
+  {
+   "id": "hunt-arsenal-maxx-step-double-modelo-1352-y-2026",
+   "modo": "guardada",
+   "src": "img/material/avisos/hunt-arsenal-maxx-step-2.webp",
+   "ok": true,
+   "detalle": "70.3 KB"
+  },
+  {
+   "id": "hunt-arsenal-maxx-step-double-modelo-1352-y-2026",
+   "modo": "guardada",
+   "src": "img/material/avisos/hunt-arsenal-maxx-step-3.webp",
+   "ok": true,
+   "detalle": "43.0 KB"
+  },
   {
    "id": "camp-x-dream-3570-x-dream-total-dry-2026",
    "modo": "guardada",
@@ -29,6 +50,20 @@
    "modo": "boton",
    "ok": true,
    "detalle": ""
+  },
+  {
+   "id": "courant-kalimba-con-terminal-cosido-em-2026",
+   "modo": "guardada",
+   "src": "img/material/avisos/courant-kalimba-1.webp",
+   "ok": true,
+   "detalle": "38.8 KB"
+  },
+  {
+   "id": "courant-kalimba-con-terminal-cosido-em-2026",
+   "modo": "guardada",
+   "src": "img/material/avisos/courant-kalimba-2.webp",
+   "ok": true,
+   "detalle": "12.4 KB"
   },
   {
    "id": "simond-decathl-cintas-expres-alpinism-11-cm-4-2026",
@@ -232,6 +267,41 @@
    "detalle": "46.3 KB"
   },
   {
+   "id": "petzl-swan-easyfit-steel-c062aa00-c0-2025",
+   "modo": "incrustada",
+   "src": "https://media.petzl.com/sfc/servlet.shepherd/version/download/068Tx00000DO9sLIAT",
+   "ok": true,
+   "detalle": "200 image/jpeg; charset=UTF-8"
+  },
+  {
+   "id": "petzl-swan-easyfit-steel-c062aa00-c0-2025",
+   "modo": "incrustada",
+   "src": "https://media.petzl.com/sfc/servlet.shepherd/version/download/068Tx00000DdKLxIAN",
+   "ok": true,
+   "detalle": "200 image/png; charset=UTF-8"
+  },
+  {
+   "id": "petzl-swan-easyfit-steel-c062aa00-c0-2025",
+   "modo": "incrustada",
+   "src": "https://media.petzl.com/sfc/servlet.shepherd/version/download/068Tx00000DNaHsIAL",
+   "ok": true,
+   "detalle": "200 image/jpeg; charset=UTF-8"
+  },
+  {
+   "id": "petzl-newton-c073aa01-02-newton-fast-2025",
+   "modo": "incrustada",
+   "src": "https://media.petzl.com/sfc/servlet.shepherd/version/download/068Tx00000DOINmIAP",
+   "ok": true,
+   "detalle": "200 image/jpeg; charset=UTF-8"
+  },
+  {
+   "id": "petzl-newton-c073aa01-02-newton-fast-2025",
+   "modo": "incrustada",
+   "src": "https://media.petzl.com/sfc/servlet.shepherd/version/download/068Tx00000DNHjuIAH",
+   "ok": true,
+   "detalle": "200 image/jpeg; charset=UTF-8"
+  },
+  {
    "id": "black-diamond-vision-arnes-todas-las-tallas--2025",
    "modo": "guardada",
    "src": "img/material/avisos/black-diamond-vision-1.webp",
@@ -365,6 +435,20 @@
    "detalle": "12.2 KB"
   },
   {
+   "id": "wild-country-ropeman-1-bloqueador-color-nar-2024",
+   "modo": "guardada",
+   "src": "img/material/avisos/wild-country-ropeman-1-2.webp",
+   "ok": true,
+   "detalle": "17.3 KB"
+  },
+  {
+   "id": "wild-country-ropeman-1-bloqueador-color-nar-2024",
+   "modo": "guardada",
+   "src": "img/material/avisos/wild-country-ropeman-1-1.webp",
+   "ok": true,
+   "detalle": "72.9 KB"
+  },
+  {
    "id": "black-diamond-neve-strap-crampones-verdes-20-2024",
    "modo": "guardada",
    "src": "img/material/avisos/black-diamond-neve-1.webp",
@@ -377,6 +461,27 @@
    "src": "img/material/avisos/black-diamond-neve-2.webp",
    "ok": true,
    "detalle": "27.0 KB"
+  },
+  {
+   "id": "petzl-grillon-grillon-hook-y-grillon-2024",
+   "modo": "incrustada",
+   "src": "https://media.petzl.com/sfc/servlet.shepherd/version/download/068Tx0000013tIpIAI",
+   "ok": true,
+   "detalle": "200 image/jpeg; charset=UTF-8"
+  },
+  {
+   "id": "petzl-grillon-grillon-hook-y-grillon-2024",
+   "modo": "incrustada",
+   "src": "https://media.petzl.com/sfc/servlet.shepherd/version/download/068Tx00000169i5IAA",
+   "ok": true,
+   "detalle": "200 image/jpeg; charset=UTF-8"
+  },
+  {
+   "id": "petzl-grillon-grillon-hook-y-grillon-2024",
+   "modo": "incrustada",
+   "src": "https://media.petzl.com/sfc/servlet.shepherd/version/download/068Tx0000013wyBIAQ",
+   "ok": true,
+   "detalle": "200 image/png; charset=UTF-8"
   },
   {
    "id": "edelrid-mega-jul-sf",
@@ -398,6 +503,19 @@
    "detalle": ""
   },
   {
+   "id": "petzl-astro-bod-fast-c083aa00-02-y-c-2023",
+   "modo": "incrustada",
+   "src": "https://media.petzl.com/sfc/servlet.shepherd/version/download/0686800000aLbLZAA0",
+   "ok": true,
+   "detalle": "200 image/jpeg; charset=UTF-8"
+  },
+  {
+   "id": "wedze-decathlo-mochila-airbag-wedze-airbag-30-2023",
+   "modo": "boton",
+   "ok": true,
+   "detalle": ""
+  },
+  {
    "id": "climbing-techn-arneses-integrales-gryphon-7h1-2023",
    "modo": "incrustada",
    "src": "https://www.climbingtechnology.com/wp-content/uploads/2023/05/Request_for_inspection-GRYPHON_cover.jpg",
@@ -412,11 +530,65 @@
    "detalle": "13.9 KB"
   },
   {
+   "id": "mammut-alugator-ride-3-0-hoe-y-alugat-2023",
+   "modo": "guardada",
+   "src": "img/material/avisos/mammut-alugator-ride-1.webp",
+   "ok": true,
+   "detalle": "9.9 KB"
+  },
+  {
+   "id": "mammut-alugator-ride-3-0-hoe-y-alugat-2023",
+   "modo": "guardada",
+   "src": "img/material/avisos/mammut-alugator-ride-2.webp",
+   "ok": true,
+   "detalle": "17.2 KB"
+  },
+  {
+   "id": "mammut-alugator-ride-3-0-hoe-y-alugat-2023",
+   "modo": "guardada",
+   "src": "img/material/avisos/mammut-alugator-ride-3.webp",
+   "ok": true,
+   "detalle": "25.9 KB"
+  },
+  {
+   "id": "mammut-alugator-ride-3-0-hoe-y-alugat-2023",
+   "modo": "guardada",
+   "src": "img/material/avisos/mammut-alugator-ride-4.webp",
+   "ok": true,
+   "detalle": "14.0 KB"
+  },
+  {
    "id": "wild-country-superlight-rocks-n-1-a-6-y-set-2023",
    "modo": "guardada",
    "src": "img/material/avisos/wild-country-superlight-1.webp",
    "ok": true,
    "detalle": "10.7 KB"
+  },
+  {
+   "id": "blue-ice-harfang-alpine-crampones-ref-1-2023",
+   "modo": "boton",
+   "ok": true,
+   "detalle": ""
+  },
+  {
+   "id": "ortovox-avabag-litric-tour-freeride-y-2022",
+   "modo": "incrustada",
+   "src": "https://www.ortovox.com/media/d4/67/9c/1757599051/230927-landingpage-litric-lrz-vergleich-1400x1000-01-en.webp",
+   "ok": true,
+   "detalle": "200 image/webp"
+  },
+  {
+   "id": "ortovox-avabag-litric-tour-freeride-y-2022",
+   "modo": "incrustada",
+   "src": "https://www.ortovox.com/media/2e/b2/e0/1757599050/230927-landingpage-litric-lrz-vergleich-1400x1000-02-en.webp",
+   "ok": true,
+   "detalle": "200 image/webp"
+  },
+  {
+   "id": "rock-exotica-omni-block-1-1-poleas-giratori-2022",
+   "modo": "boton",
+   "ok": true,
+   "detalle": ""
   },
   {
    "id": "dmm-unidades-giratorias-compactas--2022",
@@ -474,6 +646,20 @@
    "detalle": ""
   },
   {
+   "id": "petzl-trac-club-polea-de-tirolina-pa-2022",
+   "modo": "incrustada",
+   "src": "https://media.petzl.com/sfc/servlet.shepherd/version/download/06868000009Ss30AAC",
+   "ok": true,
+   "detalle": "200 image/jpeg; charset=UTF-8"
+  },
+  {
+   "id": "petzl-trac-club-polea-de-tirolina-pa-2022",
+   "modo": "incrustada",
+   "src": "https://media.petzl.com/sfc/servlet.shepherd/version/download/06868000009Ss8jAAC",
+   "ok": true,
+   "detalle": "200 image/jpeg; charset=UTF-8"
+  },
+  {
    "id": "petzl-scorpio-eashook-bagas-de-via-f-2022",
    "modo": "guardada",
    "src": "img/material/avisos/petzl-scorpio-1.webp",
@@ -488,6 +674,12 @@
    "detalle": "19.8 KB"
   },
   {
+   "id": "petzl-zigzag-y-zigzag-plus-prusik-me-2021",
+   "modo": "boton",
+   "ok": true,
+   "detalle": ""
+  },
+  {
    "id": "climbing-techn-rollnlock-polea-bloqueador-ref-2021",
    "modo": "incrustada",
    "src": "https://www.climbingtechnology.com/wp-content/uploads/2021/11/Request_for_inspection-ROLLNLOCK.jpg",
@@ -498,6 +690,20 @@
    "id": "climbing-techn-rollnlock-polea-bloqueador-ref-2021",
    "modo": "incrustada",
    "src": "https://www.climbingtechnology.com/wp-content/uploads/2021/11/ROLLNLOCK-request_for_inspection-02.jpg",
+   "ok": true,
+   "detalle": "200 image/jpeg"
+  },
+  {
+   "id": "edelrid-treerex-arnes-de-poda-hebillas-2021",
+   "modo": "incrustada",
+   "src": "https://edelrid.com/020-footer/Service/Recalls/triple-lock-schnalle/785/image-thumb__785__blog-image--full/ED_Schnalle_Bild-green.0f1a33d6.jpg",
+   "ok": true,
+   "detalle": "200 image/jpeg"
+  },
+  {
+   "id": "edelrid-treerex-arnes-de-poda-hebillas-2021",
+   "modo": "incrustada",
+   "src": "https://edelrid.com/020-footer/Service/Recalls/triple-lock-schnalle/784/image-thumb__784__blog-image--full/ED_Schnalle_bild_sleeve.2586fee3.jpg",
    "ok": true,
    "detalle": "200 image/jpeg"
   },
@@ -619,6 +825,12 @@
    "detalle": "22.4 KB"
   },
   {
+   "id": "skylotec-sam-2-0-arnes-de-escalada-2020",
+   "modo": "boton",
+   "ok": true,
+   "detalle": ""
+  },
+  {
    "id": "edelrid-fijaciones-blandas-soft-bindin-2020",
    "modo": "incrustada",
    "src": "https://edelrid.com/020-footer/Service/Recalls/crampon-binding/802/image-thumb__802__blog-image--full/Service_Recalls-Warnhinweis_Crampon_01_2020.png.ea9e0432.jpg",
@@ -710,6 +922,12 @@
    "detalle": "39.4 KB"
   },
   {
+   "id": "rock-empire-dynamax-set-de-via-ferrata-2019",
+   "modo": "boton",
+   "ok": true,
+   "detalle": ""
+  },
+  {
    "id": "edelrid-hms-bulletproof-triple-y-tripl-2018",
    "modo": "incrustada",
    "src": "https://edelrid.com/020-footer/Service/Recalls/hms-bulletproof/822/image-thumb__822__blog-image--full/Service_Sicherheitsueberpruefung_HMS-Bulletproof.ba618e2d.jpg",
@@ -745,6 +963,19 @@
    "detalle": "2.7 KB"
   },
   {
+   "id": "skylotec-mosquetones-skysafe-y-sets-de-2018",
+   "modo": "boton",
+   "ok": true,
+   "detalle": ""
+  },
+  {
+   "id": "edelrid-talon-espuelas-de-poda-para-tr-2018",
+   "modo": "incrustada",
+   "src": "https://edelrid.com/020-footer/Service/Recalls/talon/835/image-thumb__835__blog-image--full/Service_Recalls-Warnhinweis_Austausch_Talon.894cecda.jpg",
+   "ok": true,
+   "detalle": "200 image/jpeg"
+  },
+  {
    "id": "omega-pacific-mosquetones-de-aluminio-serie-2017",
    "modo": "guardada",
    "src": "img/material/avisos/omega-pacific-g-first-1.webp",
@@ -770,6 +1001,27 @@
    "modo": "boton",
    "ok": true,
    "detalle": ""
+  },
+  {
+   "id": "arc-teryx-procline-botas-de-esqui-de-mon-2017",
+   "modo": "guardada",
+   "src": "img/material/avisos/arcteryx-procline-1.webp",
+   "ok": true,
+   "detalle": "39.4 KB"
+  },
+  {
+   "id": "arc-teryx-procline-botas-de-esqui-de-mon-2017",
+   "modo": "guardada",
+   "src": "img/material/avisos/arcteryx-procline-2.webp",
+   "ok": true,
+   "detalle": "35.3 KB"
+  },
+  {
+   "id": "arc-teryx-procline-botas-de-esqui-de-mon-2017",
+   "modo": "guardada",
+   "src": "img/material/avisos/arcteryx-procline-3.webp",
+   "ok": true,
+   "detalle": "36.6 KB"
   },
   {
    "id": "trango-vergo-asegurador-de-frenado-as-2017",

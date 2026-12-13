@@ -1,5 +1,5 @@
 {
- "_nota": "Elementos quitados de propuestas/avisos-material-nuevos.json al revisarlos, con el motivo de cada uno, para poder recuperarlos. clasificacion: ruido (no es un aviso) · ya_publicado (mismo aviso que uno de avisos-material.json: ver aviso_id) · fuera_de_alcance (aviso real, pero anterior a diciembre de 2016 o de material que no es de montaña: arboricultura, trabajos verticales, parques de aventura, caza) · publicado_ahora (aviso legítimo que se pasó a avisos-material.json en esta revisión). herramientas/avisos_material.py lee las «url» de este archivo para no volver a proponerlas. Para recuperar uno: copiarlo a «nuevos» o «pendientes» de avisos-material-nuevos.json y borrarlo de aquí.",
+ "_nota": "Elementos quitados de propuestas/avisos-material-nuevos.json al revisarlos, con el motivo de cada uno, para poder recuperarlos. clasificacion: ruido (no es un aviso) · ya_publicado (mismo aviso que uno de avisos-material.json: ver aviso_id) · fuera_de_alcance (aviso real, pero anterior a diciembre de 2016 o de material que no es de montaña: arboricultura, trabajos verticales, parques de aventura, caza) · publicado_ahora (aviso legítimo que se pasó a avisos-material.json en esta revisión). herramientas/avisos_material.py lee las «url» de este archivo para no volver a proponerlas. Para recuperar uno: copiarlo a «nuevos» o «pendientes» de avisos-material-nuevos.json y borrarlo de aquí. Desde el 2026-12-13 12:31 el material que no es de montaña SÍ se publica (decisión de Rafael): «fuera_de_alcance» queda solo para lo anterior a diciembre de 2016.",
  "revisiones": [
   {
    "fecha": "2026-12-13 12:20 (Madrid)",
@@ -19,6 +19,17 @@
     "pendientes · ya_publicado": 6
    },
    "quedan_como_duda": 3
+  },
+  {
+   "fecha": "2026-12-13 12:45 (Madrid)",
+   "por": "tarea avisos de material no de montaña (Fable), decisión de Rafael por voz 2026-12-13 12:31",
+   "resumen": {
+    "fuera_de_alcance → publicado_ahora": 9,
+    "fuera_de_alcance que siguen fuera por ser anteriores a 12/2016 (o sin fuente oficial)": 8,
+    "fuera_de_alcance en duda por la fecha (CONECTO, 2 entradas del mismo aviso)": 2
+   },
+   "avisos_publicados": 9,
+   "nota": "9 entradas dan 9 avisos: las dos de TREEREX/Triple Lock son un solo aviso y la de SWAN EASYFIT y NEWTON son dos."
   }
  ],
  "descartados": [
@@ -103,47 +114,57 @@
   },
   {
    "lista": "nuevos",
-   "clasificacion": "fuera_de_alcance",
-   "motivo": "Aviso real de Edelrid (arneses de poda TREEREX, hebilla Triple Lock, 2021), pero es material de arboricultura, no de montaña.",
+   "clasificacion": "publicado_ahora",
+   "motivo": "Recuperado: Rafael decidió (voz, 2026-12-13 12:31) que también quiere los avisos de material que no es de montaña. Leído en fuente oficial y publicado en avisos-material.json (tipo «trabajo»).",
    "marca": "Edelrid",
    "url": "https://edelrid.com/ch-en/service/recalls/precautionary-call-for-retrofit-tree-care-harnesses",
    "titulo": "View now",
    "origen": "índice de la marca",
    "detectado": "2026-12-10",
-   "revisado": "2026-12-13 12:20 (Madrid)"
+   "revisado": "2026-12-13 12:20 (Madrid)",
+   "aviso_id": "edelrid-treerex-arnes-de-poda-hebillas-2021",
+   "publicado": "2026-12-13 12:45 (Madrid)",
+   "motivo_anterior": "Aviso real de Edelrid (arneses de poda TREEREX, hebilla Triple Lock, 2021), pero es material de arboricultura, no de montaña."
   },
   {
    "lista": "nuevos",
-   "clasificacion": "fuera_de_alcance",
-   "motivo": "Comunicado de Edelrid del 23/06/2021 sobre la hebilla Triple Lock de arneses de poda (arboricultura).",
+   "clasificacion": "publicado_ahora",
+   "motivo": "Recuperado: Rafael decidió (voz, 2026-12-13 12:31) que también quiere los avisos de material que no es de montaña. Leído en fuente oficial y publicado en avisos-material.json (tipo «trabajo»).",
    "marca": "Edelrid",
    "url": "https://edelrid.com/ch-en/service/recalls/statement-triple-lock-buckle",
    "titulo": "View now",
    "origen": "índice de la marca",
    "detectado": "2026-12-10",
-   "revisado": "2026-12-13 12:20 (Madrid)"
+   "revisado": "2026-12-13 12:20 (Madrid)",
+   "aviso_id": "edelrid-treerex-arnes-de-poda-hebillas-2021",
+   "publicado": "2026-12-13 12:45 (Madrid)",
+   "motivo_anterior": "Comunicado de Edelrid del 23/06/2021 sobre la hebilla Triple Lock de arneses de poda (arboricultura)."
   },
   {
    "lista": "nuevos",
    "clasificacion": "fuera_de_alcance",
-   "motivo": "Aviso real de Edelrid (tornillos de CONECTO / Conecto Small / Conecto Swivel y kits Scope, Belay Kit, Tree Core, Core Plus…; suplemento del 20/09/2018): material de parques de aventura, arboricultura y trabajos, no de montaña.",
+   "motivo": "Ya no se descarta por no ser de montaña (decisión de Rafael, 2026-12-13 12:31), pero el aviso original de CONECTO parece de noviembre de 2013 (anterior a diciembre de 2016) y solo el suplemento es del 20/09/2018: queda como duda para Rafael en «pendientes» de avisos-material-nuevos.json.",
    "marca": "Edelrid",
    "url": "https://edelrid.com/ch-en/service/recalls/warning-conecto",
    "titulo": "View now",
    "origen": "índice de la marca",
    "detectado": "2026-12-10",
-   "revisado": "2026-12-13 12:20 (Madrid)"
+   "revisado": "2026-12-13 12:45 (Madrid)",
+   "motivo_anterior": "Aviso real de Edelrid (tornillos de CONECTO / Conecto Small / Conecto Swivel y kits Scope, Belay Kit, Tree Core, Core Plus…; suplemento del 20/09/2018): material de parques de aventura, arboricultura y trabajos, no de montaña."
   },
   {
    "lista": "nuevos",
-   "clasificacion": "fuera_de_alcance",
-   "motivo": "Aviso real de Edelrid (espuelas de poda TALON): arboricultura.",
+   "clasificacion": "publicado_ahora",
+   "motivo": "Recuperado: Rafael decidió (voz, 2026-12-13 12:31) que también quiere los avisos de material que no es de montaña. Leído en fuente oficial y publicado en avisos-material.json (tipo «trabajo»).",
    "marca": "Edelrid",
    "url": "https://edelrid.com/ch-en/service/recalls/call-for-exchange-action-of-the-talon-tree-climbing",
    "titulo": "View now",
    "origen": "índice de la marca",
    "detectado": "2026-12-10",
-   "revisado": "2026-12-13 12:20 (Madrid)"
+   "revisado": "2026-12-13 12:20 (Madrid)",
+   "aviso_id": "edelrid-talon-espuelas-de-poda-para-tr-2018",
+   "publicado": "2026-12-13 12:45 (Madrid)",
+   "motivo_anterior": "Aviso real de Edelrid (espuelas de poda TALON): arboricultura."
   },
   {
    "lista": "nuevos",
@@ -903,25 +924,31 @@
   },
   {
    "lista": "nuevos",
-   "clasificacion": "fuera_de_alcance",
-   "motivo": "Retirada real (CPSC, 03/12/2026), pero son peldaños para subir a puestos de caza en árboles; no es material de montaña.",
+   "clasificacion": "publicado_ahora",
+   "motivo": "Recuperado: Rafael decidió (voz, 2026-12-13 12:31) que también quiere los avisos de material que no es de montaña. Leído en fuente oficial y publicado en avisos-material.json (tipo «trabajo»).",
    "marca": "CPSC",
    "url": "https://cpsc.gov/Recalls/2027/Hunt-Arsenal-Recalls-Climbing-Stick-Aiders-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard",
    "titulo": "Hunt Arsenal Recalls Climbing Stick Aiders Due to Risk of Serious Injury or Death from Fall Hazard (2026-12-03)",
    "origen": "CPSC",
    "detectado": "2026-12-10",
-   "revisado": "2026-12-13 12:20 (Madrid)"
+   "revisado": "2026-12-13 12:20 (Madrid)",
+   "aviso_id": "hunt-arsenal-maxx-step-double-modelo-1352-y-2026",
+   "publicado": "2026-12-13 12:45 (Madrid)",
+   "motivo_anterior": "Retirada real (CPSC, 03/12/2026), pero son peldaños para subir a puestos de caza en árboles; no es material de montaña."
   },
   {
    "lista": "nuevos",
-   "clasificacion": "fuera_de_alcance",
-   "motivo": "Retirada real (CPSC, 06/08/2026), pero son cuerdas de poda para arboristas; no es material de montaña.",
+   "clasificacion": "publicado_ahora",
+   "motivo": "Recuperado: Rafael decidió (voz, 2026-12-13 12:31) que también quiere los avisos de material que no es de montaña. Leído en fuente oficial y publicado en avisos-material.json (tipo «trabajo»).",
    "marca": "CPSC",
    "url": "https://www.cpsc.gov/Recalls/2026/Wichard-Groupe-North-America-Recalls-Courant-Spliced-Kalimba-Climbing-Ropes-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard",
    "titulo": "Wichard Groupe North America Recalls Courant Spliced Kalimba Climbing Ropes Due to Risk of Serious Injury or Death from Fall Hazard (2026-08-06)",
    "origen": "CPSC",
    "detectado": "2026-12-10",
-   "revisado": "2026-12-13 12:20 (Madrid)"
+   "revisado": "2026-12-13 12:20 (Madrid)",
+   "aviso_id": "courant-kalimba-con-terminal-cosido-em-2026",
+   "publicado": "2026-12-13 12:45 (Madrid)",
+   "motivo_anterior": "Retirada real (CPSC, 06/08/2026), pero son cuerdas de poda para arboristas; no es material de montaña."
   },
   {
    "lista": "nuevos",
@@ -937,31 +964,46 @@
   },
   {
    "lista": "pendientes",
-   "clasificacion": "fuera_de_alcance",
-   "motivo": "Petzl GRILLON es un elemento de amarre de posicionamiento para trabajos verticales (línea Operators): no es material de montaña.",
+   "clasificacion": "publicado_ahora",
+   "motivo": "Recuperado: Rafael decidió (voz, 2026-12-13 12:31) que también quiere los avisos de material que no es de montaña. Leído en fuente oficial y publicado en avisos-material.json (tipo «trabajo»).",
    "texto": "Petzl GRILLON – alerta y petición de inspección (2024-01-04): https://www.petzl.com/US/en/Operators/safety-alerts/2024-1-4/GRILLON-safety-alert--request-for-inspection (fallo al leer)",
-   "revisado": "2026-12-13 12:20 (Madrid)"
+   "revisado": "2026-12-13 12:20 (Madrid)",
+   "aviso_id": "petzl-grillon-grillon-hook-y-grillon-2024",
+   "publicado": "2026-12-13 12:45 (Madrid)",
+   "motivo_anterior": "Petzl GRILLON es un elemento de amarre de posicionamiento para trabajos verticales (línea Operators): no es material de montaña."
   },
   {
    "lista": "pendientes",
-   "clasificacion": "fuera_de_alcance",
-   "motivo": "Petzl TRAC CLUB es una polea de tirolina para parques de aventura: no es material de montaña.",
+   "clasificacion": "publicado_ahora",
+   "motivo": "Recuperado: Rafael decidió (voz, 2026-12-13 12:31) que también quiere los avisos de material que no es de montaña. Leído en fuente oficial y publicado en avisos-material.json (tipo «trabajo»).",
    "texto": "Petzl TRAC CLUB (poleas de parque, 2022-03-22, según lista UIAA) – no leído",
-   "revisado": "2026-12-13 12:20 (Madrid)"
+   "revisado": "2026-12-13 12:20 (Madrid)",
+   "aviso_id": "petzl-trac-club-polea-de-tirolina-pa-2022",
+   "publicado": "2026-12-13 12:45 (Madrid)",
+   "motivo_anterior": "Petzl TRAC CLUB es una polea de tirolina para parques de aventura: no es material de montaña."
   },
   {
    "lista": "pendientes",
-   "clasificacion": "fuera_de_alcance",
-   "motivo": "Arneses anticaídas de trabajo (el propio apunte ya los daba por fuera de alcance).",
+   "clasificacion": "publicado_ahora",
+   "motivo": "Recuperado: Rafael decidió (voz, 2026-12-13 12:31) que también quiere los avisos de material que no es de montaña. Leído en fuente oficial y publicado en avisos-material.json (tipo «trabajo»).",
    "texto": "Petzl SWAN EASYFIT y NEWTON (arneses anticaídas de trabajo, 2025-03-04) – fuera de alcance, listados en https://www.petzl.com/ca/en/operators/safety-alerts",
-   "revisado": "2026-12-13 12:20 (Madrid)"
+   "revisado": "2026-12-13 12:20 (Madrid)",
+   "aviso_id": [
+    "petzl-swan-easyfit-steel-c062aa00-c0-2025",
+    "petzl-newton-c073aa01-02-newton-fast-2025"
+   ],
+   "publicado": "2026-12-13 12:45 (Madrid)",
+   "motivo_anterior": "Arneses anticaídas de trabajo (el propio apunte ya los daba por fuera de alcance)."
   },
   {
    "lista": "pendientes",
-   "clasificacion": "fuera_de_alcance",
-   "motivo": "Leído en Health Canada (25/11/2021): ZIGZAG, ZIGZAG PLUS y ZILLON son un prusik mecánico y un elemento de amarre para arboristas; no es material de montaña.",
+   "clasificacion": "publicado_ahora",
+   "motivo": "Recuperado: Rafael decidió (voz, 2026-12-13 12:31) que también quiere los avisos de material que no es de montaña. Leído en fuente oficial y publicado en avisos-material.json (tipo «trabajo»).",
    "texto": "Petzl ZIGZAG/ZIGZAG PLUS/ZILLON (Health Canada): https://recalls-rappels.canada.ca/en/alert-recall/zigzag-zigzag-plus-and-zillon-recalled-due-possible-slippage-and-fall-hazard – no leído",
-   "revisado": "2026-12-13 12:20 (Madrid)"
+   "revisado": "2026-12-13 12:20 (Madrid)",
+   "aviso_id": "petzl-zigzag-y-zigzag-plus-prusik-me-2021",
+   "publicado": "2026-12-13 12:45 (Madrid)",
+   "motivo_anterior": "Leído en Health Canada (25/11/2021): ZIGZAG, ZIGZAG PLUS y ZILLON son un prusik mecánico y un elemento de amarre para arboristas; no es material de montaña."
   },
   {
    "lista": "pendientes",
@@ -1022,9 +1064,10 @@
   {
    "lista": "pendientes",
    "clasificacion": "fuera_de_alcance",
-   "motivo": "Aviso de Edelrid sobre CONECTO (parques de aventura, arboricultura y trabajos): no es material de montaña.",
+   "motivo": "Ya no se descarta por no ser de montaña (decisión de Rafael, 2026-12-13 12:31), pero el aviso original de CONECTO parece de noviembre de 2013 (anterior a diciembre de 2016) y solo el suplemento es del 20/09/2018: queda como duda para Rafael en «pendientes» de avisos-material-nuevos.json.",
    "texto": "Edelrid CONECTO – suplemento 2018-09-20 al aviso (excluye productos desde 2014), no incluido",
-   "revisado": "2026-12-13 12:20 (Madrid)"
+   "revisado": "2026-12-13 12:45 (Madrid)",
+   "motivo_anterior": "Aviso de Edelrid sobre CONECTO (parques de aventura, arboricultura y trabajos): no es material de montaña."
   },
   {
    "lista": "pendientes",

@@ -1,11 +1,36 @@
 {
- "_nota": "Avisos de material con indicios pero SIN fuente oficial confirmada. Revisado todo el 2026-12-13 12:20 (Madrid) por la tarea avisos de material (Fable): «nuevos» queda vacío y en «pendientes» solo quedan las dudas para Rafael. Lo quitado (ruido, ya publicado, fuera de alcance y lo que se publicó) está, con su motivo, en propuestas/avisos-material-descartados.json; herramientas/avisos_material.py lo lee para no volver a proponerlo.",
- "pendientes": [],
+ "_nota": "Avisos de material con indicios pero SIN fuente oficial confirmada. Revisado todo el 2026-12-13 12:20 (Madrid) por la tarea avisos de material (Fable): «nuevos» queda vacío y en «pendientes» solo quedan las dudas para Rafael. Lo quitado (ruido, ya publicado, fuera de alcance y lo que se publicó) está, con su motivo, en propuestas/avisos-material-descartados.json; herramientas/avisos_material.py lo lee para no volver a proponerlo. 2026-12-13 12:45: añadidas 4 dudas a «pendientes» (objetos {marca, que, url, duda}) por la tarea avisos de material no de montaña.",
+ "pendientes": [
+  {
+   "marca": "Edelrid",
+   "que": "CONECTO, Conecto Small y Conecto Swivel (y kits Scope, Belay Kit, Tree Core, Core Plus, Core Plus CL, Core Top, Core Sliding D-Kit): cambio de los tornillos plateados por tornillos negros",
+   "url": "https://edelrid.com/ch-en/service/recalls/warning-conecto",
+   "duda": "Leído en la web de Edelrid. La página no lleva fecha, pero el formulario de pedido es de noviembre de 2013 y el suplemento del 20/09/2018 dice que los fabricados desde 2014 con tornillos negros no entran: el aviso original parece anterior a diciembre de 2016. ¿Lo publico con la fecha del suplemento (2018) o se queda fuera por fecha?"
+  },
+  {
+   "marca": "Tendon (Lanex)",
+   "que": "Cuerda Master Pro 9.2 (aviso de 14/03/2023 según la tabla de la UIAA)",
+   "url": "https://www.mytendon.com/en/product-recall-tendon-master-pro-9-2/a-1128/",
+   "duda": "La página oficial que enlaza la UIAA da 404 y no encontré otra en mytendon.com; solo hay una copia en la web de la ICAR (alpine-rescue.org), que no es fabricante ni organismo de la lista. ¿Vale la ICAR como fuente, o lo dejo sin publicar?"
+  },
+  {
+   "marca": "La Sportiva",
+   "que": "Cascos Mulaz y Skyline (alerta Safety Gate A12/1497/19, recogida por la UIAA el 22/01/2020)",
+   "url": "https://www.theuiaa.org/information-on-climbing-equipment-recalls/",
+   "duda": "La nota de la UIAA solo los nombra, sin defecto ni lotes, y la alerta de Safety Gate no se deja leer sin JavaScript (no di con su ficha). ¿Lo abres tú en Safety Gate y me pasas la ficha, o lo publico solo con lo que dice la UIAA (muy poco)?"
+  },
+  {
+   "marca": "Pieps",
+   "que": "Mochilas airbag JetForce: aviso de 13/03/2018 sobre la actualización de firmware de los modelos antiguos (tabla de la UIAA)",
+   "url": "https://www.alpenverein.de/bergsport/sicherheit/warnhinweise/pieps-jetforce-lawinenairbag-achtung-bei-update-aelterer-modelle_aid_31240.html",
+   "duda": "La UIAA enlaza al Alpenverein alemán (DAV), que no es fabricante ni organismo oficial de producto; la página de retiradas de Pieps solo tiene los avisos de 2020, 2022 y 2024. ¿Vale el DAV como fuente para este, o se queda fuera?"
+  }
+ ],
  "nuevos": [],
  "descartados": [],
  "ultima_revision": "2026-12-10",
  "problemas_ultima_revision": [
   "Petzl: https://www.petzl.com/US/en/Sport/safety-alerts → HTTP Error 403: Forbidden"
  ],
- "ultima_revision_manual": "2026-12-13 12:20 (Madrid)"
+ "ultima_revision_manual": "2026-12-13 12:45 (Madrid)"
 }

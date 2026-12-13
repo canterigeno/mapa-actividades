@@ -1,8 +1,8 @@
 {
- "_nota": "Avisos de seguridad y retiradas de material de montaña. SOLO fuentes oficiales (fabricante, Safety Gate, CPSC, organismos oficiales, UIAA). Resumen con palabras propias + enlace. Lo nuevo entra por propuestas/avisos-material-nuevos.json (herramientas/avisos_material.py) y lo revisa Rafael o un chat antes de publicarse.",
+ "_nota": "Avisos de seguridad y retiradas de material de montaña y, desde el 2026-12-13 (decisión de Rafael por voz, 12:31), también de material que no es de montaña (trabajos verticales, arboricultura, parques de aventura, caza): ese va en el tipo «trabajo». SOLO fuentes oficiales (fabricante, Safety Gate, CPSC, organismos oficiales, UIAA). Resumen con palabras propias + enlace. Lo nuevo entra por propuestas/avisos-material-nuevos.json (herramientas/avisos_material.py) y lo revisa Rafael o un chat antes de publicarse.",
  "actualizado": "2026-12-13",
- "comprobado_por": "tarea avisos de material (Fable), 2026-12-13 12:20 Madrid: revisión de propuestas/avisos-material-nuevos.json, +14 avisos leídos en fuente oficial; antes: chat CanterMaps avisos de material (2026-12-10 23:40-23:53)",
- "alcance": "Avisos publicados desde diciembre de 2016",
+ "comprobado_por": "tarea avisos de material no de montaña (Fable), 2026-12-13 12:45 (Madrid): +9 avisos de material que no es de montaña recuperados de los «fuera de alcance» y +11 de montaña que faltaban (tabla de la UIAA y webs de marca), todos leídos en fuente oficial; Grivel Rambo 4 con la segunda fase (16/01/2026); antes: tarea avisos de material (Fable), 2026-12-13 12:20 Madrid: revisión de propuestas/avisos-material-nuevos.json, +14 avisos leídos en fuente oficial; antes: chat CanterMaps avisos de material (2026-12-10 23:40-23:53)",
+ "alcance": "Avisos publicados desde diciembre de 2016; material de montaña y también de trabajos verticales, arboricultura, parques de aventura y caza",
  "tipos": {
   "mosqueton": "Mosquetones",
   "arnes": "Arneses",
@@ -17,6 +17,7 @@
   "ferrata": "Vía ferrata",
   "arva": "ARVA/DVA y avalancha",
   "barranco": "Barranquismo y espeleo",
+  "trabajo": "Trabajo vertical, poda, parques y caza",
   "otro": "Otro material"
  },
  "_nota_imagenes": "Fotos de cada aviso (2026-12-11 11:05, encargo de Rafael; chat CanterMaps fotos reales avisos): «fotos» = foto REAL del modelo afectado y, si la fuente la da, la de dónde mirar el lote o el número de serie (rol modelo/lote/revisar). Orden de fuentes: (1) bases oficiales que permiten reutilizar: CPSC (retiradas con fotos, copia y difusión libres citando a la CPSC) y Safety Gate (reutilización autorizada citando la fuente, © Unión Europea) → modo «guardada», WebP ≤80 KB en img/material/avisos/; (2) si no está en ellas, foto del comunicado oficial del fabricante → modo «incrustada», se muestra desde su URL original, sin copiarla al repo; (3) si no hay imagen utilizable → «foto_boton» (botón al comunicado) y la marca en propuestas/avisos-fotos-permiso.json. NUNCA fotos de foros, tiendas o blogs. El dibujo de «imagenes_tipo» solo se usa pequeño si no hay ninguna foto. herramientas/comprueba_fotos_avisos.py comprueba cada semana que las fotos respondan.",
@@ -112,6 +113,13 @@
    "licencia": "Propia de CanterMaps (sin derechos de terceros)",
    "exacta": false
   },
+  "trabajo": {
+   "src": "img/material/trabajo.svg",
+   "alt": "Dibujo genérico: trabajo vertical, poda, parques y caza",
+   "credito": "Dibujo propio de CanterMaps",
+   "licencia": "Propia de CanterMaps (sin derechos de terceros)",
+   "exacta": false
+  },
   "otro": {
    "src": "img/material/otro.svg",
    "alt": "Dibujo genérico: otro material",
@@ -125,7 +133,7 @@
    "marca": "Petzl",
    "url": "https://www.petzl.com/US/en/Sport/safety-alerts",
    "accesible": true,
-   "nota": "Solo muestra avisos actuales (3); también https://www.petzl.com/ca/en/operators/safety-alerts. URLs antiguas con formato /AAAA-M-D/ fallan al leerlas."
+   "nota": "Solo muestra avisos actuales (3); también https://www.petzl.com/ca/en/operators/safety-alerts. URLs antiguas con formato /AAAA-M-D/ fallan al leerlas. Línea profesional (Operators): https://www.petzl.com/us/en/operators/safety-alerts y, con ?prefn1=Archive&prefv1=true, los archivados (GRILLON 2024, TRAC CLUB 2022, ASTRO/CANYON GUIDE 2023) (2026-12-13)."
   },
   {
    "marca": "Black Diamond",
@@ -143,7 +151,7 @@
    "marca": "Edelrid",
    "url": "https://edelrid.com/ch-en/service/recalls",
    "accesible": true,
-   "nota": "16 avisos; muchos sin fecha en el índice."
+   "nota": "16 avisos; muchos sin fecha en el índice. Incluye arboricultura (TREEREX, TALON) y CONECTO (2026-12-13)."
   },
   {
    "marca": "Mammut",
@@ -294,9 +302,112 @@
    "url": "https://www.theuiaa.org/safety/safety-recalls/",
    "accesible": true,
    "nota": "Listado agregado útil (72 entradas de 2017 a 2026, todas las marcas)"
+  },
+  {
+   "marca": "Rock Exotica",
+   "url": "https://www.rockexotica.com/pages/omni-recall",
+   "accesible": true,
+   "nota": "Página de la retirada Omni 1.1\"; el detalle va en PDF (inglés y español)."
+  },
+  {
+   "marca": "Skylotec",
+   "url": "https://www.skylotec.com/eu_en/returns-and-product-recalls/",
+   "accesible": false,
+   "nota": "La web bloquea la lectura automática (403, protección anti-robots); SAM 2.0 leído con el lector web; SKYSAFE solo en la nota de la UIAA (2026-12-13)."
+  },
+  {
+   "marca": "Arc'teryx",
+   "url": "https://arcteryx.com/us/en/help/recalls/procline-boot",
+   "accesible": true,
+   "nota": "Página de la retirada Procline (2017)."
+  },
+  {
+   "marca": "Rock Empire",
+   "url": "",
+   "accesible": false,
+   "nota": "La página del comunicado Dynamax que enlaza la UIAA ya no existe (404, 2026-12-13)."
+  },
+  {
+   "marca": "Tendon (Lanex)",
+   "url": "",
+   "accesible": false,
+   "nota": "La página del aviso Master Pro 9.2 que enlaza la UIAA da 404 y no se encontró otra oficial (2026-12-13)."
+  },
+  {
+   "marca": "RappelConso (Francia)",
+   "url": "https://rappel.conso.gouv.fr/",
+   "accesible": true,
+   "nota": "Base oficial francesa de retiradas (DGCCRF); de aquí sale el Wedze Airbag 30."
+  },
+  {
+   "marca": "CPSC",
+   "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallTitle=",
+   "accesible": true,
+   "nota": "API oficial de retiradas de la CPSC: añadir la marca al final de la URL."
   }
  ],
  "avisos": [
+  {
+   "marca": "Hunt Arsenal",
+   "modelo": "MAXX STEP Double (modelo 1352) y Triple (modelo 1353) – peldaños de cuerda para subir a puestos de caza en árboles",
+   "tipo": "trabajo",
+   "afectados": "Todos los que tienen un nº de serie cuyas cuatro primeras cifras acaban en «26» (fabricados en 2026; p. ej. 0726-00530 es julio de 2026). El número va grabado por debajo. Vendidos en EE. UU. de junio a octubre de 2026",
+   "fecha": "2026-12-03",
+   "accion": "dejar",
+   "resumen": "Material de caza, no de montaña. La cuerda que une los peldaños puede soltarse o romperse con la persona encima. Dejar de usarlos y pedir en la web de Hunt Arsenal el kit de reparación gratuito (cuerda de 3,5 mm ya montada, con instrucciones y vídeo); piden foto del peldaño y de las cuerdas viejas cortadas. 23 roturas comunicadas y una persona herida en las piernas.",
+   "url": "https://www.cpsc.gov/Recalls/2027/Hunt-Arsenal-Recalls-Climbing-Stick-Aiders-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard",
+   "url_comprobar": "",
+   "fuente": "cpsc",
+   "estado": "activo",
+   "id": "hunt-arsenal-maxx-step-double-modelo-1352-y-2026",
+   "fotos": [
+    {
+     "src": "img/material/avisos/hunt-arsenal-maxx-step-1.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "MAXX STEP Double",
+     "pie": "MAXX STEP Double",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2027/Hunt-Arsenal-Recalls-Climbing-Stick-Aiders-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/Hunt1.png",
+     "ancho": 300,
+     "alto": 493,
+     "bytes": 10164
+    },
+    {
+     "src": "img/material/avisos/hunt-arsenal-maxx-step-2.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "MAXX STEP Triple",
+     "pie": "MAXX STEP Triple",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2027/Hunt-Arsenal-Recalls-Climbing-Stick-Aiders-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/Hunt2.png",
+     "ancho": 675,
+     "alto": 402,
+     "bytes": 71968
+    },
+    {
+     "src": "img/material/avisos/hunt-arsenal-maxx-step-3.webp",
+     "modo": "guardada",
+     "rol": "lote",
+     "alt": "El número de serie va grabado por debajo",
+     "pie": "El número de serie va grabado por debajo",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2027/Hunt-Arsenal-Recalls-Climbing-Stick-Aiders-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/Hunt3.png",
+     "ancho": 626,
+     "alto": 445,
+     "bytes": 44040
+    }
+   ]
+  },
   {
    "marca": "Camp",
    "modelo": "X-Dream (3570), X-Dream Total Dry (3609), X-All Mountain Hammer (3630) / Adze (3631) y kit tornillo-tuerca (3641)",
@@ -387,6 +498,52 @@
     "url": "https://www.theuiaa.org/namah-ropes-lynx/",
     "motivo": "El comunicado de Namah es un PDF sin imagen suelta; la foto de la nota de la UIAA es solo ilustrativa. No está en CPSC ni Safety Gate."
    }
+  },
+  {
+   "marca": "Courant",
+   "modelo": "Kalimba con terminal cosido/empalmado (cuerda de poda): MH730JZC045/050/060 (color lollipop) y MH730MCC045/050/060 (color bubblegum)",
+   "tipo": "trabajo",
+   "afectados": "Esas seis referencias (45, 50 y 60 m) y cualquier otra Kalimba empalmada con el protocolo de Courant antes del 15/06/2026; vendidas en EE. UU. de enero de 2023 a junio de 2026. Marca, referencia, diámetro y largo van en la etiqueta del extremo",
+   "fecha": "2026-08-06",
+   "accion": "devolver",
+   "resumen": "Cuerda de arboricultura. El empalme del extremo puede fallar sin avisar. Dejar de usarla y pedir a Wichard Groupe North America, el importador, una cuerda de sustitución gratis; mandan etiqueta de envío prepagada. Dos empalmes fallados, sin heridos. La retirada es de EE. UU.; el fabricante, Courant, es francés.",
+   "url": "https://www.cpsc.gov/Recalls/2026/Wichard-Groupe-North-America-Recalls-Courant-Spliced-Kalimba-Climbing-Ropes-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard",
+   "url_comprobar": "",
+   "fuente": "cpsc",
+   "estado": "activo",
+   "id": "courant-kalimba-con-terminal-cosido-em-2026",
+   "fotos": [
+    {
+     "src": "img/material/avisos/courant-kalimba-1.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "Kalimba empalmada, color bubblegum",
+     "pie": "Kalimba empalmada, color bubblegum",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2026/Wichard-Groupe-North-America-Recalls-Courant-Spliced-Kalimba-Climbing-Ropes-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/kalimba-1.png",
+     "ancho": 488,
+     "alto": 499,
+     "bytes": 39690
+    },
+    {
+     "src": "img/material/avisos/courant-kalimba-2.webp",
+     "modo": "guardada",
+     "rol": "lote",
+     "alt": "Etiqueta del extremo: marca, referencia, tipo y largo",
+     "pie": "Etiqueta del extremo: marca, referencia, tipo y largo",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2026/Wichard-Groupe-North-America-Recalls-Courant-Spliced-Kalimba-Climbing-Ropes-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/kalimba-2.png",
+     "ancho": 447,
+     "alto": 438,
+     "bytes": 12732
+    }
+   ]
   },
   {
    "marca": "Simond (Decathlon)",
@@ -573,90 +730,6 @@
    ]
   },
   {
-   "marca": "Simond (Decathlon)",
-   "modelo": "Sonda de avalanchas PROBE SKI TOURING 240 cm (5698761) y 280 cm (5715775)",
-   "tipo": "arva",
-   "afectados": "Vendidas del 01/09/2025 al 29/01/2026",
-   "fecha": "2026-01-29",
-   "accion": "devolver",
-   "resumen": "Defecto que puede impedir que la sonda se despliegue, imposibilitando buscar a una víctima sepultada. Retirada al consumidor en la UE (riesgo grave).",
-   "url": "https://www.theuiaa.org/documents/safety/Product%20Recall%20Simond%20Probe%20Ski_Jan2026.pdf",
-   "url_comprobar": "",
-   "fuente": "uiaa",
-   "estado": "activo",
-   "id": "simond-decathl-sonda-de-avalanchas-probe-ski--2026",
-   "fotos": [
-    {
-     "src": "img/material/avisos/simond-decathl-sonda-1.webp",
-     "modo": "guardada",
-     "rol": "modelo",
-     "alt": "PROBE SKI TOURING 280 cm",
-     "pie": "PROBE SKI TOURING 280 cm",
-     "base": "safety-gate",
-     "credito": "Foto: Safety Gate (UE), alerta SR/00614/26",
-     "licencia": "Alerts from the Rapid Alert System for dangerous non-food products, published free of charge on the Safety Gate website (https://ec.europa.eu/safety-gate-alerts) © European Union, 2005 – 2026. Pie traducido al español.",
-     "url_origen": "https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/10097977",
-     "url_imagen": "https://ec.europa.eu/safety-gate-alerts/public/api/notification/image/10998016",
-     "ancho": 500,
-     "alto": 500,
-     "bytes": 13056
-    },
-    {
-     "src": "img/material/avisos/simond-decathl-sonda-2.webp",
-     "modo": "guardada",
-     "rol": "modelo",
-     "alt": "PROBE SKI TOURING 240 cm",
-     "pie": "PROBE SKI TOURING 240 cm",
-     "base": "safety-gate",
-     "credito": "Foto: Safety Gate (UE), alerta SR/00614/26",
-     "licencia": "Alerts from the Rapid Alert System for dangerous non-food products, published free of charge on the Safety Gate website (https://ec.europa.eu/safety-gate-alerts) © European Union, 2005 – 2026. Pie traducido al español.",
-     "url_origen": "https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/10097977",
-     "url_imagen": "https://ec.europa.eu/safety-gate-alerts/public/api/notification/image/10998017",
-     "ancho": 500,
-     "alto": 500,
-     "bytes": 11226
-    }
-   ]
-  },
-  {
-   "marca": "Grivel",
-   "modelo": "Rambo 4 Cramp-o-matic Evo (RARAM4.COME) y Evo America (RARAM4.COME.A)",
-   "tipo": "crampon",
-   "afectados": "Todos los Evo; no afecta a Rambo 4 Cramp-o-matic sin 'Evo' (RA077A41 / RA077A41A)",
-   "fecha": "2026-01-13",
-   "accion": "dejar",
-   "resumen": "La talonera trasera puede soltarse con más facilidad de lo previsto. Dejar de usar; Grivel publicó después (16 y 29/01/2026) la acción correctiva con kit de sustitución de la palanca del talón.",
-   "url": "https://grivel.com/blogs/communication/preliminary-safety-recall-rambo-4-cramp-o-matic-evo",
-   "url_comprobar": "",
-   "fuente": "fabricante",
-   "estado": "activo",
-   "id": "grivel-rambo-4-cramp-o-matic-evo-rara-2026",
-   "fotos": [
-    {
-     "src": "https://grivel.com/cdn/shop/files/01.png?v=1777402330&width=1000",
-     "modo": "incrustada",
-     "rol": "modelo",
-     "alt": "Rambo 4 Cramp-o-matic Evo: dónde mirar",
-     "pie": "Rambo 4 Cramp-o-matic Evo: dónde mirar",
-     "base": "fabricante",
-     "credito": "Foto: Grivel, comunicado oficial",
-     "licencia": "Imagen publicada por Grivel en su comunicado; se muestra desde su web, sin copiarla.",
-     "url_origen": "https://grivel.com/blogs/communication/preliminary-safety-recall-rambo-4-cramp-o-matic-evo"
-    },
-    {
-     "src": "https://grivel.com/cdn/shop/files/02.png?v=1777402329&width=1000",
-     "modo": "incrustada",
-     "rol": "revisar",
-     "alt": "Rambo 4 Cramp-o-matic Evo: detalle de la fijación",
-     "pie": "Rambo 4 Cramp-o-matic Evo: detalle de la fijación",
-     "base": "fabricante",
-     "credito": "Foto: Grivel, comunicado oficial",
-     "licencia": "Imagen publicada por Grivel en su comunicado; se muestra desde su web, sin copiarla.",
-     "url_origen": "https://grivel.com/blogs/communication/preliminary-safety-recall-rambo-4-cramp-o-matic-evo"
-    }
-   ]
-  },
-  {
    "marca": "Ocun",
    "modelo": "CONDOR HMS Triple (03550) y sets de aseguramiento 04106, 04716, 04717",
    "tipo": "mosqueton",
@@ -714,6 +787,90 @@
      "ancho": 641,
      "alto": 281,
      "bytes": 8680
+    }
+   ]
+  },
+  {
+   "marca": "Simond (Decathlon)",
+   "modelo": "Sonda de avalanchas PROBE SKI TOURING 240 cm (5698761) y 280 cm (5715775)",
+   "tipo": "arva",
+   "afectados": "Vendidas del 01/09/2025 al 29/01/2026",
+   "fecha": "2026-01-29",
+   "accion": "devolver",
+   "resumen": "Defecto que puede impedir que la sonda se despliegue, imposibilitando buscar a una víctima sepultada. Retirada al consumidor en la UE (riesgo grave).",
+   "url": "https://www.theuiaa.org/documents/safety/Product%20Recall%20Simond%20Probe%20Ski_Jan2026.pdf",
+   "url_comprobar": "",
+   "fuente": "uiaa",
+   "estado": "activo",
+   "id": "simond-decathl-sonda-de-avalanchas-probe-ski--2026",
+   "fotos": [
+    {
+     "src": "img/material/avisos/simond-decathl-sonda-1.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "PROBE SKI TOURING 280 cm",
+     "pie": "PROBE SKI TOURING 280 cm",
+     "base": "safety-gate",
+     "credito": "Foto: Safety Gate (UE), alerta SR/00614/26",
+     "licencia": "Alerts from the Rapid Alert System for dangerous non-food products, published free of charge on the Safety Gate website (https://ec.europa.eu/safety-gate-alerts) © European Union, 2005 – 2026. Pie traducido al español.",
+     "url_origen": "https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/10097977",
+     "url_imagen": "https://ec.europa.eu/safety-gate-alerts/public/api/notification/image/10998016",
+     "ancho": 500,
+     "alto": 500,
+     "bytes": 13056
+    },
+    {
+     "src": "img/material/avisos/simond-decathl-sonda-2.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "PROBE SKI TOURING 240 cm",
+     "pie": "PROBE SKI TOURING 240 cm",
+     "base": "safety-gate",
+     "credito": "Foto: Safety Gate (UE), alerta SR/00614/26",
+     "licencia": "Alerts from the Rapid Alert System for dangerous non-food products, published free of charge on the Safety Gate website (https://ec.europa.eu/safety-gate-alerts) © European Union, 2005 – 2026. Pie traducido al español.",
+     "url_origen": "https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/10097977",
+     "url_imagen": "https://ec.europa.eu/safety-gate-alerts/public/api/notification/image/10998017",
+     "ancho": 500,
+     "alto": 500,
+     "bytes": 11226
+    }
+   ]
+  },
+  {
+   "marca": "Grivel",
+   "modelo": "Rambo 4 Cramp-o-matic Evo (RARAM4.COME) y Evo America (RARAM4.COME.A)",
+   "tipo": "crampon",
+   "afectados": "Todos los Evo; no afecta a Rambo 4 Cramp-o-matic sin 'Evo' (RA077A41 / RA077A41A)",
+   "fecha": "2026-01-13",
+   "accion": "dejar",
+   "resumen": "La talonera trasera puede soltarse con más facilidad de lo previsto (aviso preliminar del 13/01/2026, con orden de dejar de usarlos). Segunda fase, acción correctiva del 16/01/2026: Grivel envía gratis la talonera del Rambo 4 Cramp-o-matic anterior (el que no es Evo), que sujeta mejor y ya estaba certificada, con instrucciones de montaje; se pide por correo a Grivel indicando modelo, país, dirección y dónde se compró, y sale en unos 5-10 días laborables. No usarlos hasta haberla cambiado; quien no quiera montarla tiene una alternativa de Grivel. Las instrucciones paso a paso son del 29/01/2026.",
+   "url": "https://grivel.com/blogs/communication/corrective-action-rambo-4-cramp-o-matic-evo",
+   "url_comprobar": "",
+   "fuente": "fabricante",
+   "estado": "activo",
+   "id": "grivel-rambo-4-cramp-o-matic-evo-rara-2026",
+   "fotos": [
+    {
+     "src": "https://grivel.com/cdn/shop/files/01.png?v=1777402330&width=1000",
+     "modo": "incrustada",
+     "rol": "modelo",
+     "alt": "Rambo 4 Cramp-o-matic Evo: dónde mirar",
+     "pie": "Rambo 4 Cramp-o-matic Evo: dónde mirar",
+     "base": "fabricante",
+     "credito": "Foto: Grivel, comunicado oficial",
+     "licencia": "Imagen publicada por Grivel en su comunicado; se muestra desde su web, sin copiarla.",
+     "url_origen": "https://grivel.com/blogs/communication/preliminary-safety-recall-rambo-4-cramp-o-matic-evo"
+    },
+    {
+     "src": "https://grivel.com/cdn/shop/files/02.png?v=1777402329&width=1000",
+     "modo": "incrustada",
+     "rol": "revisar",
+     "alt": "Rambo 4 Cramp-o-matic Evo: detalle de la fijación",
+     "pie": "Rambo 4 Cramp-o-matic Evo: detalle de la fijación",
+     "base": "fabricante",
+     "credito": "Foto: Grivel, comunicado oficial",
+     "licencia": "Imagen publicada por Grivel en su comunicado; se muestra desde su web, sin copiarla.",
+     "url_origen": "https://grivel.com/blogs/communication/preliminary-safety-recall-rambo-4-cramp-o-matic-evo"
     }
    ]
   },
@@ -978,6 +1135,93 @@
      "ancho": 900,
      "alto": 675,
      "bytes": 47376
+    }
+   ]
+  },
+  {
+   "marca": "Petzl",
+   "modelo": "SWAN EASYFIT STEEL (C062AA00, C062AA01) y SWAN EASYFIT STAINLESS (C062BA00, C062BA01) – arneses anticaídas, retirada de 2025",
+   "tipo": "trabajo",
+   "afectados": "Solo ciertos lotes (el lote son las 10 primeras cifras del número individual; la tabla de lotes está en el comunicado). En EE. UU. y Canadá, vendidos desde el 22/06/2022. Los SWAN FREEFALL no están afectados",
+   "fecha": "2025-03-04",
+   "accion": "devolver",
+   "resumen": "Arneses anticaídas de trabajo. Un lote de hebillas FAST LT (las de la espalda, que cierran el arnés) salió defectuoso: si se rompe una, el arnés deja de cerrar y la persona puede salirse y caer. Dejar de usarlos, apartarlos y enviarlos a Petzl, que los cambia o los revisa y los devuelve, con los portes pagados. Sin heridos comunicados. Es el mismo defecto de hebilla que la retirada de los NEWTON europeos; no confundir con el aviso de 2026 sobre los remaches de SIMBA y SWAN EASYFIT.",
+   "url": "https://www.petzl.com/us/en/operators/safety-alerts/important-voluntary-recall-swan-easyfit-steel-and-stainless-harness/-2025--SWAN_OPE_a7CTx0000000CijMAE.html",
+   "url_comprobar": "",
+   "fuente": "fabricante",
+   "estado": "activo",
+   "id": "petzl-swan-easyfit-steel-c062aa00-c0-2025",
+   "fotos": [
+    {
+     "src": "https://media.petzl.com/sfc/servlet.shepherd/version/download/068Tx00000DO9sLIAT",
+     "modo": "incrustada",
+     "rol": "modelo",
+     "alt": "SWAN EASYFIT STEEL y STAINLESS, y la hebilla FAST LT afectada",
+     "pie": "SWAN EASYFIT STEEL y STAINLESS, y la hebilla FAST LT afectada",
+     "base": "fabricante",
+     "credito": "Foto: Petzl, comunicado oficial",
+     "licencia": "Imagen publicada por Petzl en su comunicado; se muestra desde su web, sin copiarla.",
+     "url_origen": "https://www.petzl.com/us/en/operators/safety-alerts/important-voluntary-recall-swan-easyfit-steel-and-stainless-harness/-2025--SWAN_OPE_a7CTx0000000CijMAE.html"
+    },
+    {
+     "src": "https://media.petzl.com/sfc/servlet.shepherd/version/download/068Tx00000DdKLxIAN",
+     "modo": "incrustada",
+     "rol": "lote",
+     "alt": "Tabla de lotes afectados del comunicado",
+     "pie": "Tabla de lotes afectados del comunicado",
+     "base": "fabricante",
+     "credito": "Foto: Petzl, comunicado oficial",
+     "licencia": "Imagen publicada por Petzl en su comunicado; se muestra desde su web, sin copiarla.",
+     "url_origen": "https://www.petzl.com/us/en/operators/safety-alerts/important-voluntary-recall-swan-easyfit-steel-and-stainless-harness/-2025--SWAN_OPE_a7CTx0000000CijMAE.html"
+    },
+    {
+     "src": "https://media.petzl.com/sfc/servlet.shepherd/version/download/068Tx00000DNaHsIAL",
+     "modo": "incrustada",
+     "rol": "lote",
+     "alt": "El lote son las 10 primeras cifras del número individual de la etiqueta",
+     "pie": "El lote son las 10 primeras cifras del número individual de la etiqueta",
+     "base": "fabricante",
+     "credito": "Foto: Petzl, comunicado oficial",
+     "licencia": "Imagen publicada por Petzl en su comunicado; se muestra desde su web, sin copiarla.",
+     "url_origen": "https://www.petzl.com/us/en/operators/safety-alerts/important-voluntary-recall-swan-easyfit-steel-and-stainless-harness/-2025--SWAN_OPE_a7CTx0000000CijMAE.html"
+    }
+   ]
+  },
+  {
+   "marca": "Petzl",
+   "modelo": "NEWTON (C073AA01/02), NEWTON FAST (C073CA01/02) y NEWTON EASYFIT (C073EA01/02) – arneses anticaídas, versiones europeas",
+   "tipo": "trabajo",
+   "afectados": "Solo ciertos lotes fabricados en 2022 (lista de lotes y comprobador Excel en el comunicado). Las versiones internacionales, las que se venden en Norteamérica, no están afectadas",
+   "fecha": "2025-03-04",
+   "accion": "devolver",
+   "resumen": "Arneses anticaídas de trabajo. Un lote defectuoso de hebillas FAST LT, que en estos arneses va en el pecho: si se rompe estando enganchado por el punto dorsal, el arnés se abre y la persona puede salirse en una caída o al quedar colgada. El defecto no se ve a simple vista. Dejar de usarlos y enviarlos a Petzl, que los cambia o los revisa (a los revisados les corta una esquina de la etiqueta); portes a su cargo. Sin heridos conocidos. Última actualización del aviso: 19/03/2025.",
+   "url": "https://www.petzl.com/us/en/operators/safety-alerts/recall-of-newton-newton-fast-and-newton-easyfit-harnesses---european-versions/-2025--NEWTON-operateur_OPE_a7CTx0000000CsPMAU.html",
+   "url_comprobar": "",
+   "fuente": "fabricante",
+   "estado": "activo",
+   "id": "petzl-newton-c073aa01-02-newton-fast-2025",
+   "fotos": [
+    {
+     "src": "https://media.petzl.com/sfc/servlet.shepherd/version/download/068Tx00000DOINmIAP",
+     "modo": "incrustada",
+     "rol": "modelo",
+     "alt": "NEWTON, NEWTON FAST y NEWTON EASYFIT (versión europea) y la hebilla FAST LT",
+     "pie": "NEWTON, NEWTON FAST y NEWTON EASYFIT (versión europea) y la hebilla FAST LT",
+     "base": "fabricante",
+     "credito": "Foto: Petzl, comunicado oficial",
+     "licencia": "Imagen publicada por Petzl en su comunicado; se muestra desde su web, sin copiarla.",
+     "url_origen": "https://www.petzl.com/us/en/operators/safety-alerts/recall-of-newton-newton-fast-and-newton-easyfit-harnesses---european-versions/-2025--NEWTON-operateur_OPE_a7CTx0000000CsPMAU.html"
+    },
+    {
+     "src": "https://media.petzl.com/sfc/servlet.shepherd/version/download/068Tx00000DNHjuIAH",
+     "modo": "incrustada",
+     "rol": "lote",
+     "alt": "Referencia, número de serie y fecha de fabricación en la etiqueta",
+     "pie": "Referencia, número de serie y fecha de fabricación en la etiqueta",
+     "base": "fabricante",
+     "credito": "Foto: Petzl, comunicado oficial",
+     "licencia": "Imagen publicada por Petzl en su comunicado; se muestra desde su web, sin copiarla.",
+     "url_origen": "https://www.petzl.com/us/en/operators/safety-alerts/recall-of-newton-newton-fast-and-newton-easyfit-harnesses---european-versions/-2025--NEWTON-operateur_OPE_a7CTx0000000CsPMAU.html"
     }
    ]
   },
@@ -1375,6 +1619,52 @@
    ]
   },
   {
+   "marca": "Wild Country",
+   "modelo": "Ropeman 1 (bloqueador, color naranja)",
+   "tipo": "otro",
+   "afectados": "Lote 05A0722 (fabricados en julio de 2022); «ROPE MAN 1» y el lote van en blanco en el lateral. En EE. UU. se vendieron de diciembre de 2022 a abril de 2024",
+   "fecha": "2024-06-06",
+   "accion": "devolver",
+   "resumen": "Los dientes pueden no morder la cuerda, y entonces cuesta o es imposible subir por ella. Dejar de usarlo y pedir a Wild Country (o en una tienda autorizada) el cambio gratis por otro. Sin incidentes comunicados. Retirada publicada por la CPSC junto con Canadá; Wild Country mantiene su página de retiradas.",
+   "url": "https://www.cpsc.gov/Recalls/2024/Salewa-USA-Recalls-Wild-Country-Ropeman-1-Ascenders-Due-to-a-Failure-to-Ascend",
+   "url_comprobar": "",
+   "fuente": "cpsc",
+   "estado": "activo",
+   "id": "wild-country-ropeman-1-bloqueador-color-nar-2024",
+   "fotos": [
+    {
+     "src": "img/material/avisos/wild-country-ropeman-1-2.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "Ropeman 1 afectado",
+     "pie": "Ropeman 1 afectado",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2024/Salewa-USA-Recalls-Wild-Country-Ropeman-1-Ascenders-Due-to-a-Failure-to-Ascend",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/ascender-2.png",
+     "ancho": 900,
+     "alto": 696,
+     "bytes": 17708
+    },
+    {
+     "src": "img/material/avisos/wild-country-ropeman-1-1.webp",
+     "modo": "guardada",
+     "rol": "lote",
+     "alt": "Dónde va el lote, en el lateral",
+     "pie": "Dónde va el lote, en el lateral",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2024/Salewa-USA-Recalls-Wild-Country-Ropeman-1-Ascenders-Due-to-a-Failure-to-Ascend",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/ascender-1.jpg",
+     "ancho": 900,
+     "alto": 869,
+     "bytes": 74612
+    }
+   ]
+  },
+  {
    "marca": "Black Diamond",
    "modelo": "Neve Strap (crampones verdes 2024) y kits de fijación/tornillos del talón",
    "tipo": "crampon",
@@ -1417,6 +1707,55 @@
      "ancho": 586,
      "alto": 586,
      "bytes": 27664
+    }
+   ]
+  },
+  {
+   "marca": "Petzl",
+   "modelo": "GRILLON, GRILLON HOOK y GRILLON MGO (elemento de amarre regulable de posicionamiento; refs. L052AA00 a L052AA07, L052BA00/01, L052CA00/02/03, L052DA00)",
+   "tipo": "trabajo",
+   "afectados": "Fabricados en octubre, noviembre o diciembre de 2023 y marcados en el manguito de plástico del cabo libre (los marcados en etiqueta no entran). La lista de lotes está en el Excel/PDF del comunicado",
+   "fecha": "2024-01-04",
+   "accion": "revisar",
+   "resumen": "Material de trabajos verticales. En algunos GRILLON recién fabricados la cuerda venía montada al revés en el regulador y entonces no bloquea. Petzl pide dejar de usarlos y venderlos hasta mirar el sentido de la cuerda con las marcas de la placa móvil; si está mal, se vuelve a montar según el procedimiento y se hace la prueba de funcionamiento. A 02/01/2024 se habían detectado 8 unidades de un mismo lote y ningún herido. Petzl tiene el aviso archivado (última actualización 05/01/2024).",
+   "url": "https://www.petzl.com/us/en/operators/safety-alerts/grillon-safety-alert--request-for-inspection/OPERATORS---Appel-a-inspection-GRILLON_OPE_a7CTx00000001VZMAY.html",
+   "url_comprobar": "",
+   "fuente": "fabricante",
+   "estado": "activo",
+   "id": "petzl-grillon-grillon-hook-y-grillon-2024",
+   "fotos": [
+    {
+     "src": "https://media.petzl.com/sfc/servlet.shepherd/version/download/068Tx0000013tIpIAI",
+     "modo": "incrustada",
+     "rol": "modelo",
+     "alt": "Versiones de GRILLON incluidas en el aviso",
+     "pie": "Versiones de GRILLON incluidas en el aviso",
+     "base": "fabricante",
+     "credito": "Foto: Petzl, comunicado oficial",
+     "licencia": "Imagen publicada por Petzl en su comunicado; se muestra desde su web, sin copiarla.",
+     "url_origen": "https://www.petzl.com/us/en/operators/safety-alerts/grillon-safety-alert--request-for-inspection/OPERATORS---Appel-a-inspection-GRILLON_OPE_a7CTx00000001VZMAY.html"
+    },
+    {
+     "src": "https://media.petzl.com/sfc/servlet.shepherd/version/download/068Tx00000169i5IAA",
+     "modo": "incrustada",
+     "rol": "lote",
+     "alt": "La fecha de fabricación (MM/AA) está en el manguito de plástico, bajo el dibujo de la fábrica",
+     "pie": "La fecha de fabricación (MM/AA) está en el manguito de plástico, bajo el dibujo de la fábrica",
+     "base": "fabricante",
+     "credito": "Foto: Petzl, comunicado oficial",
+     "licencia": "Imagen publicada por Petzl en su comunicado; se muestra desde su web, sin copiarla.",
+     "url_origen": "https://www.petzl.com/us/en/operators/safety-alerts/grillon-safety-alert--request-for-inspection/OPERATORS---Appel-a-inspection-GRILLON_OPE_a7CTx00000001VZMAY.html"
+    },
+    {
+     "src": "https://media.petzl.com/sfc/servlet.shepherd/version/download/068Tx0000013wyBIAQ",
+     "modo": "incrustada",
+     "rol": "revisar",
+     "alt": "Sentido correcto de la cuerda, según las marcas de la placa móvil",
+     "pie": "Sentido correcto de la cuerda, según las marcas de la placa móvil",
+     "base": "fabricante",
+     "credito": "Foto: Petzl, comunicado oficial",
+     "licencia": "Imagen publicada por Petzl en su comunicado; se muestra desde su web, sin copiarla.",
+     "url_origen": "https://www.petzl.com/us/en/operators/safety-alerts/grillon-safety-alert--request-for-inspection/OPERATORS---Appel-a-inspection-GRILLON_OPE_a7CTx00000001VZMAY.html"
     }
    ]
   },
@@ -1488,6 +1827,51 @@
    }
   },
   {
+   "marca": "Petzl",
+   "modelo": "ASTRO BOD FAST (C083AA00-02 y C083BA00-05), ASTRO SIT FAST (C085AA00-02) y CANYON GUIDE (C086BA00/01) – petición de inspección de 2023",
+   "tipo": "arnes",
+   "afectados": "Todos los números de serie hasta 23J 0000000 000 incluido (etiqueta de plástico del interior del cinturón); si la etiqueta lleva una pegatina verde, ya está inspeccionado",
+   "fecha": "2023-10-25",
+   "accion": "revisar",
+   "resumen": "En un ASTRO, un mecanizado defectuoso de la anilla ventral metálica (la que se abre) dejaba salir del todo el eje aunque estuvieran los dos tornillos, con riesgo de caída o estrangulamiento. Prueba: con los dos tornillos puestos, empujar el eje con la mano; unos milímetros de juego son normales, pero si sale entero no se usa el arnés y se avisa a Petzl. Balance de Petzl a 31/12/2023: miles de arneses revisados y ningún otro con el defecto; aviso archivado. Para estos mismos arneses hay un aviso posterior, de 2026, con cambio de la anilla ventral.",
+   "url": "https://www.petzl.com/us/en/operators/safety-alerts/call-for-inspection-for-the-astro-and-canyon-guide-harnesses/OPERATORS---Appel-a-inspection-des-harnais-ASTRO-e_OPE_a7C68000000bodgEAA.html",
+   "url_comprobar": "",
+   "fuente": "fabricante",
+   "estado": "cerrado",
+   "id": "petzl-astro-bod-fast-c083aa00-02-y-c-2023",
+   "fotos": [
+    {
+     "src": "https://media.petzl.com/sfc/servlet.shepherd/version/download/0686800000aLbLZAA0",
+     "modo": "incrustada",
+     "rol": "modelo",
+     "alt": "ASTRO BOD FAST, ASTRO SIT FAST y CANYON GUIDE",
+     "pie": "ASTRO BOD FAST, ASTRO SIT FAST y CANYON GUIDE",
+     "base": "fabricante",
+     "credito": "Foto: Petzl, comunicado oficial",
+     "licencia": "Imagen publicada por Petzl en su comunicado; se muestra desde su web, sin copiarla.",
+     "url_origen": "https://www.petzl.com/us/en/operators/safety-alerts/call-for-inspection-for-the-astro-and-canyon-guide-harnesses/OPERATORS---Appel-a-inspection-des-harnais-ASTRO-e_OPE_a7C68000000bodgEAA.html"
+    }
+   ]
+  },
+  {
+   "marca": "Wedze (Decathlon)",
+   "modelo": "Mochila airbag Wedze Airbag 30 (código de artículo 4144380)",
+   "tipo": "arva",
+   "afectados": "Solo algunas de las vendidas entre el 07/12/2022 y el 16/08/2023 (GTIN 3608449812382, lote 2022)",
+   "fecha": "2023-10-17",
+   "accion": "dejar",
+   "resumen": "En parte de esas mochilas el balón está enrollado en lugar de plegado, y tarda en inflarse más de lo que admite la norma. Dejar de usarla y llamar a atención al cliente de Decathlon para que la pongan conforme (reparación). Ficha oficial francesa de RappelConso 2023-10-0085, retirada voluntaria; la UIAA la fecha el 17/11/2023.",
+   "url": "https://rappel.conso.gouv.fr/fiche-rappel/12566/Interne",
+   "url_comprobar": "",
+   "fuente": "RappelConso (Francia)",
+   "estado": "activo",
+   "id": "wedze-decathlo-mochila-airbag-wedze-airbag-30-2023",
+   "foto_boton": {
+    "url": "https://rappel.conso.gouv.fr/fiche-rappel/12566/Interne",
+    "motivo": "La foto es la de la ficha oficial francesa de RappelConso (no es una de las bases cuyas fotos se guardan); no se ha localizado en CPSC ni Safety Gate."
+   }
+  },
+  {
    "marca": "Climbing Technology",
    "modelo": "Arneses integrales Gryphon (7H174) y Gryphon Ascender (7H178)",
    "tipo": "arnes",
@@ -1546,6 +1930,82 @@
    ]
   },
   {
+   "marca": "Mammut",
+   "modelo": "Alugator Ride 3.0 Hoe y Alugator Ride SE (palas de avalancha; la SE va en los packs Barryvox Package, Barryvox S Package y Barryvox Package Tour)",
+   "tipo": "arva",
+   "afectados": "Alugator Ride 3.0 Hoe: lote de producción 1121. Alugator Ride SE: lotes 1221 y 0322. El nombre y el lote van impresos en el mango, cerca de la empuñadura",
+   "fecha": "2023-04-06",
+   "accion": "revisar",
+   "resumen": "El pasador de muelle que une el mango a la hoja no siempre queda en su sitio y la hoja puede soltarse justo al desenterrar a alguien. Dejar de usarla y hacer la comprobación que explica Mammut: si la unión no encaja y bloquea, Mammut la repara o la cambia gratis. Sin incidentes comunicados. Fecha de la CPSC; el aviso británico (gov.uk) es del 26/04/2023 y la UIAA lo fecha el 17/02/2023.",
+   "url": "https://www.cpsc.gov/Recalls/2023/Mammut-Sports-Group-Recalls-Alugator-Ride-3-0-Hoe-and-Alugator-Ride-SE-Avalanche-Shovels-Due-to-Risk-of-Injury-or-Death",
+   "url_comprobar": "",
+   "fuente": "cpsc",
+   "estado": "activo",
+   "id": "mammut-alugator-ride-3-0-hoe-y-alugat-2023",
+   "fotos": [
+    {
+     "src": "img/material/avisos/mammut-alugator-ride-1.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "Alugator Ride 3.0 Hoe",
+     "pie": "Alugator Ride 3.0 Hoe",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2023/Mammut-Sports-Group-Recalls-Alugator-Ride-3-0-Hoe-and-Alugator-Ride-SE-Avalanche-Shovels-Due-to-Risk-of-Injury-or-Death",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/AlugatorRide3_0HoeReplacementImage.jpg",
+     "ancho": 514,
+     "alto": 836,
+     "bytes": 10188
+    },
+    {
+     "src": "img/material/avisos/mammut-alugator-ride-2.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "Alugator Ride SE",
+     "pie": "Alugator Ride SE",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2023/Mammut-Sports-Group-Recalls-Alugator-Ride-3-0-Hoe-and-Alugator-Ride-SE-Avalanche-Shovels-Due-to-Risk-of-Injury-or-Death",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/AlugatorRideSEReplacementimage.jpg",
+     "ancho": 704,
+     "alto": 900,
+     "bytes": 17650
+    },
+    {
+     "src": "img/material/avisos/mammut-alugator-ride-3.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "Barryvox Package, donde se vendía la Alugator Ride SE",
+     "pie": "Barryvox Package, donde se vendía la Alugator Ride SE",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2023/Mammut-Sports-Group-Recalls-Alugator-Ride-3-0-Hoe-and-Alugator-Ride-SE-Avalanche-Shovels-Due-to-Risk-of-Injury-or-Death",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/Alugator-shovel-box.png",
+     "ancho": 900,
+     "alto": 534,
+     "bytes": 26534
+    },
+    {
+     "src": "img/material/avisos/mammut-alugator-ride-4.webp",
+     "modo": "guardada",
+     "rol": "lote",
+     "alt": "Dónde va el lote de producción",
+     "pie": "Dónde va el lote de producción",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2023/Mammut-Sports-Group-Recalls-Alugator-Ride-3-0-Hoe-and-Alugator-Ride-SE-Avalanche-Shovels-Due-to-Risk-of-Injury-or-Death",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/production-lot-number.png",
+     "ancho": 746,
+     "alto": 654,
+     "bytes": 14346
+    }
+   ]
+  },
+  {
    "marca": "Wild Country",
    "modelo": "Superlight Rocks nº 1 a 6 (y set 40-RSLSET)",
    "tipo": "proteccion",
@@ -1575,6 +2035,80 @@
      "bytes": 10920
     }
    ]
+  },
+  {
+   "marca": "Blue Ice",
+   "modelo": "Harfang Alpine (crampones, ref. 100349)",
+   "tipo": "crampon",
+   "afectados": "Pares vendidos en Europa y Japón de diciembre de 2022 a principios de enero de 2023; llevan un «3» grabado en el raíl trasero (el PDF enseña cómo desmontarlo para verlo)",
+   "fecha": "2023-01-16",
+   "accion": "devolver",
+   "resumen": "Tras un cambio en una serie de fabricación, el ajuste de largo de la cinta central no queda bien sujeto: puede ir aflojándose y el crampón acabar perdiéndose en uso normal. Dejar de usarlos y escribir a la garantía de Blue Ice, que manda etiqueta de devolución y un par nuevo.",
+   "url": "https://cdn.shopify.com/s/files/1/0564/7381/3103/files/harfang-alpine-100349-recall-dtc-eng-2.pdf?v=1710495841",
+   "url_comprobar": "",
+   "fuente": "fabricante",
+   "estado": "activo",
+   "id": "blue-ice-harfang-alpine-crampones-ref-1-2023",
+   "foto_boton": {
+    "url": "https://www.blueice.com/pages/safety-alerts",
+    "motivo": "El comunicado de Blue Ice es un PDF con las fotos dentro, sin imagen suelta; no está en CPSC ni Safety Gate."
+   }
+  },
+  {
+   "marca": "Ortovox",
+   "modelo": "AVABAG LiTRIC TOUR, FREERIDE y ZERO (mochilas airbag eléctricas, también los Zip-On) – invierno 22/23",
+   "tipo": "arva",
+   "afectados": "Todos los AVABAG LiTRIC entregados en el invierno 22/23. No afecta a los de 23/24 en adelante (se distinguen por los tornillos del Airshield, la tapa naranja del ventilador, y por las cintas del compartimento del airbag) ni a los AVABAG mecánicos de cartucho",
+   "fecha": "2022-12",
+   "accion": "devolver",
+   "resumen": "Un fallo técnico puede afectar, en casos raros, al inflado del airbag y reducir su protección. Ortovox pide no usarlos en terreno con riesgo de aludes y devolverlos: en la tienda donde se compró, con el tique, o esperando el contacto de Ortovox si fue en su tienda en línea. La página no indica el día del aviso (diciembre de 2022 según sus propios archivos; la UIAA lo anota como 12/11/2022).",
+   "url": "https://www.ortovox.com/uk-en/litric-recall",
+   "url_comprobar": "",
+   "fuente": "fabricante",
+   "estado": "activo",
+   "id": "ortovox-avabag-litric-tour-freeride-y-2022",
+   "fotos": [
+    {
+     "src": "https://www.ortovox.com/media/d4/67/9c/1757599051/230927-landingpage-litric-lrz-vergleich-1400x1000-01-en.webp",
+     "modo": "incrustada",
+     "rol": "revisar",
+     "alt": "Cómo distinguirlos: los de 23/24 (no afectados) llevan cintas nuevas en el compartimento del airbag",
+     "pie": "Cómo distinguirlos: los de 23/24 (no afectados) llevan cintas nuevas en el compartimento del airbag",
+     "base": "fabricante",
+     "credito": "Foto: Ortovox, comunicado oficial",
+     "licencia": "Imagen publicada por Ortovox en su comunicado; se muestra desde su web, sin copiarla.",
+     "url_origen": "https://www.ortovox.com/uk-en/litric-recall"
+    },
+    {
+     "src": "https://www.ortovox.com/media/2e/b2/e0/1757599050/230927-landingpage-litric-lrz-vergleich-1400x1000-02-en.webp",
+     "modo": "incrustada",
+     "rol": "revisar",
+     "alt": "Cómo distinguirlos: los de 23/24 (no afectados) llevan tornillos en el Airshield",
+     "pie": "Cómo distinguirlos: los de 23/24 (no afectados) llevan tornillos en el Airshield",
+     "base": "fabricante",
+     "credito": "Foto: Ortovox, comunicado oficial",
+     "licencia": "Imagen publicada por Ortovox en su comunicado; se muestra desde su web, sin copiarla.",
+     "url_origen": "https://www.ortovox.com/uk-en/litric-recall"
+    }
+   ]
+  },
+  {
+   "marca": "Rock Exotica",
+   "modelo": "Omni-Block 1.1\" (poleas giratorias P54, P54-B, P54 D, P54 D-B, P54 SB-B, P54 D SB-B)",
+   "tipo": "otro",
+   "afectados": "Retirada: Omni 1.1\" con nº de serie de 20050xxx a 22304xxx (fabricadas de febrero de 2020 a octubre de 2022). Además, aviso de inspección para todas las Omni-Block (1.1\", 1.5\", 2.0\", 2.6\" y de aparejo) hechas desde 2018",
+   "fecha": "2022-12",
+   "accion": "devolver",
+   "resumen": "En algunas, el botón que cierra la placa lateral no quedó bien fijado (faltaba fijador de roscas o sellante y el tornillo prisionero puede salirse): la placa se abre y la cuerda se sale. Las 1.1\" de ese rango hay que retirarlas del servicio y enviarlas a Rock Exotica o a su distribuidor para revisión o reparación; el resto se inspecciona siguiendo el PDF, que está también en español. La página no da fecha: el PDF es de finales de diciembre de 2022 y la UIAA lo recogió el 09/01/2023.",
+   "url": "https://www.rockexotica.com/pages/omni-recall",
+   "url_comprobar": "",
+   "fuente": "fabricante",
+   "estado": "activo",
+   "id": "rock-exotica-omni-block-1-1-poleas-giratori-2022",
+   "foto_boton": {
+    "url": "https://cdn.shopify.com/s/files/1/0749/9723/6013/files/P54_Recall_and_inspection_notice_Spanish_2f9a6480-4ea8-4144-9e66-64e7232a49e3.pdf?v=1699054766",
+    "motivo": "El aviso de Rock Exotica es un PDF con las fotos dentro, sin imagen suelta; no está en CPSC ni Safety Gate."
+   }
   },
   {
    "marca": "DMM",
@@ -1749,6 +2283,44 @@
   },
   {
    "marca": "Petzl",
+   "modelo": "TRAC CLUB (polea de tirolina para parques de aventura; P023AB00 suelta y P023AB01 pack de 5)",
+   "tipo": "trabajo",
+   "afectados": "Nº de serie de 20Lxxxxx a 22Axxxxx, ambos incluidos (vendidas desde el 25/01/2021); el número está en el cuerpo de la polea. Las TRAC GUIDE no están afectadas",
+   "fecha": "2022-03-22",
+   "accion": "devolver",
+   "resumen": "Material de parques de aventura. La placa trasera negra puede romperse y provocar una caída mortal. Dejar de usarlas, apartarlas y pedir al servicio posventa de Petzl el cambio por una TRAC GUIDE LT o el reembolso; el envío lo paga Petzl. A 22/03/2022 se conocían dos roturas, sin heridos porque había un segundo cabo. Petzl tiene el aviso archivado.",
+   "url": "https://www.petzl.com/us/en/operators/safety-alerts/product-recall--trac-club-trolley/Product-recall--TRAC-CLUB-trolley_OPE_a7C680000008PD1EAM.html",
+   "url_comprobar": "",
+   "fuente": "fabricante",
+   "estado": "activo",
+   "id": "petzl-trac-club-polea-de-tirolina-pa-2022",
+   "fotos": [
+    {
+     "src": "https://media.petzl.com/sfc/servlet.shepherd/version/download/06868000009Ss30AAC",
+     "modo": "incrustada",
+     "rol": "modelo",
+     "alt": "TRAC CLUB afectada",
+     "pie": "TRAC CLUB afectada",
+     "base": "fabricante",
+     "credito": "Foto: Petzl, comunicado oficial",
+     "licencia": "Imagen publicada por Petzl en su comunicado; se muestra desde su web, sin copiarla.",
+     "url_origen": "https://www.petzl.com/us/en/operators/safety-alerts/product-recall--trac-club-trolley/Product-recall--TRAC-CLUB-trolley_OPE_a7C680000008PD1EAM.html"
+    },
+    {
+     "src": "https://media.petzl.com/sfc/servlet.shepherd/version/download/06868000009Ss8jAAC",
+     "modo": "incrustada",
+     "rol": "lote",
+     "alt": "El número de serie está en el cuerpo de la polea",
+     "pie": "El número de serie está en el cuerpo de la polea",
+     "base": "fabricante",
+     "credito": "Foto: Petzl, comunicado oficial",
+     "licencia": "Imagen publicada por Petzl en su comunicado; se muestra desde su web, sin copiarla.",
+     "url_origen": "https://www.petzl.com/us/en/operators/safety-alerts/product-recall--trac-club-trolley/Product-recall--TRAC-CLUB-trolley_OPE_a7C680000008PD1EAM.html"
+    }
+   ]
+  },
+  {
+   "marca": "Petzl",
    "modelo": "SCORPIO EASHOOK (bagas de vía ferrata, también en KIT VIA FERRATA EASHOOK)",
    "tipo": "ferrata",
    "afectados": "Nº de serie 21A 0000000 000 a 21I 9999999 999 (vendidos ene-2021 a feb-2022)",
@@ -1810,6 +2382,24 @@
    ]
   },
   {
+   "marca": "Petzl",
+   "modelo": "ZIGZAG y ZIGZAG PLUS (prusik mecánico de poda) y ZILLON (elemento de amarre regulable de poda)",
+   "tipo": "trabajo",
+   "afectados": "Vendidos de diciembre de 2018 a julio de 2021 (dato de Canadá y EE. UU.)",
+   "fecha": "2021-11-25",
+   "accion": "revisar",
+   "resumen": "Material de arboricultura. Si no se prueba e inspecciona como indica la alerta de Petzl, el aparato puede deslizar por la cuerda y bajar muy deprisa hasta el suelo. Health Canada pide dejar de usarlo, seguir el procedimiento de inspección de la alerta de seguridad de Petzl y pedir a Petzl el cambio o el reembolso. A 23/11/2021: dos casos de deslizamiento en EE. UU., sin heridos. La página propia de Petzl sobre esta alerta ya no está en su listado.",
+   "url": "https://recalls-rappels.canada.ca/en/alert-recall/zigzag-zigzag-plus-and-zillon-recalled-due-possible-slippage-and-fall-hazard",
+   "url_comprobar": "",
+   "fuente": "health-canada",
+   "estado": "activo",
+   "id": "petzl-zigzag-y-zigzag-plus-prusik-me-2021",
+   "foto_boton": {
+    "url": "https://recalls-rappels.canada.ca/en/alert-recall/zigzag-zigzag-plus-and-zillon-recalled-due-possible-slippage-and-fall-hazard",
+    "motivo": "Las fotos son las de la ficha de Health Canada (no es una de las bases cuyas fotos se guardan) y la alerta de Petzl ya no está en su listado; no está en CPSC ni Safety Gate."
+   }
+  },
+  {
    "marca": "Climbing Technology",
    "modelo": "ROLLNLOCK (polea-bloqueador, ref. 2D652)",
    "tipo": "otro",
@@ -1844,6 +2434,44 @@
      "credito": "Foto: Climbing Technology, comunicado oficial",
      "licencia": "Imagen publicada por Climbing Technology en su comunicado; se muestra desde su web, sin copiarla.",
      "url_origen": "https://www.climbingtechnology.com/en/alerts/02-november-2021-rollnlock"
+    }
+   ]
+  },
+  {
+   "marca": "Edelrid",
+   "modelo": "TREEREX (arnés de poda) – hebillas Triple Lock de 28 mm",
+   "tipo": "trabajo",
+   "afectados": "Todos los arneses TREEREX con hebillas Triple Lock (3 manguitos por arnés)",
+   "fecha": "2021-09",
+   "accion": "revisar",
+   "resumen": "Material de arboricultura. Desde mediados de 2020 hubo arneses en los que la carcasa de plástico de la hebilla Triple Lock se aflojó o se soltó (32 casos a 18/06/2021, según el comunicado del 23/06/2021). Edelrid descarta riesgo porque la hebilla no se puede abrir con el arnés puesto y tenso, pero pide a todos los propietarios que monten un manguito de refuerzo que se encaja sobre la hebilla; lo manda gratis si se pide a su servicio técnico. Hasta montarlo, mirar las hebillas antes de cada uso. La página no indica el día: el PDF del aviso es de finales de septiembre de 2021.",
+   "url": "https://edelrid.com/ch-en/service/recalls/precautionary-call-for-retrofit-tree-care-harnesses",
+   "url_comprobar": "",
+   "fuente": "fabricante",
+   "estado": "activo",
+   "id": "edelrid-treerex-arnes-de-poda-hebillas-2021",
+   "fotos": [
+    {
+     "src": "https://edelrid.com/020-footer/Service/Recalls/triple-lock-schnalle/785/image-thumb__785__blog-image--full/ED_Schnalle_Bild-green.0f1a33d6.jpg",
+     "modo": "incrustada",
+     "rol": "modelo",
+     "alt": "TREEREX y su hebilla Triple Lock",
+     "pie": "TREEREX y su hebilla Triple Lock",
+     "base": "fabricante",
+     "credito": "Foto: Edelrid, comunicado oficial",
+     "licencia": "Imagen publicada por Edelrid en su comunicado; se muestra desde su web, sin copiarla.",
+     "url_origen": "https://edelrid.com/ch-en/service/recalls/precautionary-call-for-retrofit-tree-care-harnesses"
+    },
+    {
+     "src": "https://edelrid.com/020-footer/Service/Recalls/triple-lock-schnalle/784/image-thumb__784__blog-image--full/ED_Schnalle_bild_sleeve.2586fee3.jpg",
+     "modo": "incrustada",
+     "rol": "revisar",
+     "alt": "Manguito de refuerzo de 28 mm, suelto y montado en la hebilla",
+     "pie": "Manguito de refuerzo de 28 mm, suelto y montado en la hebilla",
+     "base": "fabricante",
+     "credito": "Foto: Edelrid, comunicado oficial",
+     "licencia": "Imagen publicada por Edelrid en su comunicado; se muestra desde su web, sin copiarla.",
+     "url_origen": "https://edelrid.com/ch-en/service/recalls/precautionary-call-for-retrofit-tree-care-harnesses"
     }
    ]
   },
@@ -2213,6 +2841,24 @@
    ]
   },
   {
+   "marca": "Skylotec",
+   "modelo": "SAM 2.0 (arnés de escalada)",
+   "tipo": "arnes",
+   "afectados": "Fabricados entre enero y abril de 2020 (la fecha de fabricación va impresa en el interior del arnés)",
+   "fecha": "2020-09-23",
+   "accion": "revisar",
+   "resumen": "En un control rutinario Skylotec encontró un arnés al que le faltaba una costura estructural; al revisar todo su almacén no apareció ninguno más, así que es una comprobación por precaución. Si el arnés es de esas fechas, comparar las costuras principales con la foto del comunicado; si falta alguna, enviarlo a Skylotec (directamente o por la tienda) para revisión y cambio.",
+   "url": "https://www.skylotec.com/eu_en/2020/09/precautionary-inspection-check-skylotec-climbing-harness-sam-2-0/",
+   "url_comprobar": "",
+   "fuente": "fabricante",
+   "estado": "activo",
+   "id": "skylotec-sam-2-0-arnes-de-escalada-2020",
+   "foto_boton": {
+    "url": "https://www.skylotec.com/eu_en/2020/09/precautionary-inspection-check-skylotec-climbing-harness-sam-2-0/",
+    "motivo": "La web de Skylotec no deja leer la página de forma automática (protección anti-robots), así que no se ha podido tomar la imagen; no está en CPSC ni Safety Gate."
+   }
+  },
+  {
    "marca": "Edelrid",
    "modelo": "Fijaciones blandas (soft bindings) de crampones",
    "tipo": "crampon",
@@ -2377,52 +3023,6 @@
    ]
   },
   {
-   "marca": "Edelrid",
-   "modelo": "TURN (polea)",
-   "tipo": "barranco",
-   "afectados": "Lote XXXX 18-150",
-   "fecha": "2019-03-22",
-   "accion": "revisar",
-   "resumen": "Comprobar el remachado de las poleas del lote afectado.",
-   "url": "https://edelrid.com/ch-en/service/recalls/precautionary-call-for-safety-check-user-inspection-turn",
-   "url_comprobar": "",
-   "fuente": "fabricante",
-   "estado": "activo",
-   "id": "edelrid-turn-polea-2019",
-   "fotos": [
-    {
-     "src": "img/material/avisos/edelrid-turn-1.webp",
-     "modo": "guardada",
-     "rol": "modelo",
-     "alt": "Polea TURN",
-     "pie": "Polea TURN",
-     "base": "safety-gate",
-     "credito": "Foto: Safety Gate (UE), alerta A12/0643/19",
-     "licencia": "Alerts from the Rapid Alert System for dangerous non-food products, published free of charge on the Safety Gate website (https://ec.europa.eu/safety-gate-alerts) © European Union, 2005 – 2026. Pie traducido al español.",
-     "url_origen": "https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/362045",
-     "url_imagen": "https://ec.europa.eu/safety-gate-alerts/public/api/notification/image/46557",
-     "ancho": 379,
-     "alto": 600,
-     "bytes": 33764
-    },
-    {
-     "src": "img/material/avisos/edelrid-turn-2.webp",
-     "modo": "guardada",
-     "rol": "lote",
-     "alt": "Dónde está el número de lote",
-     "pie": "Dónde está el número de lote",
-     "base": "safety-gate",
-     "credito": "Foto: Safety Gate (UE), alerta A12/0643/19",
-     "licencia": "Alerts from the Rapid Alert System for dangerous non-food products, published free of charge on the Safety Gate website (https://ec.europa.eu/safety-gate-alerts) © European Union, 2005 – 2026. Pie traducido al español.",
-     "url_origen": "https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/362045",
-     "url_imagen": "https://ec.europa.eu/safety-gate-alerts/public/api/notification/image/46556",
-     "ancho": 600,
-     "alto": 389,
-     "bytes": 40324
-    }
-   ]
-  },
-  {
    "marca": "Ocun",
    "modelo": "Set de vía ferrata TORQ 2 (03983)",
    "tipo": "ferrata",
@@ -2482,6 +3082,70 @@
      "bytes": 24162
     }
    ]
+  },
+  {
+   "marca": "Edelrid",
+   "modelo": "TURN (polea)",
+   "tipo": "barranco",
+   "afectados": "Lote XXXX 18-150",
+   "fecha": "2019-03-22",
+   "accion": "revisar",
+   "resumen": "Comprobar el remachado de las poleas del lote afectado.",
+   "url": "https://edelrid.com/ch-en/service/recalls/precautionary-call-for-safety-check-user-inspection-turn",
+   "url_comprobar": "",
+   "fuente": "fabricante",
+   "estado": "activo",
+   "id": "edelrid-turn-polea-2019",
+   "fotos": [
+    {
+     "src": "img/material/avisos/edelrid-turn-1.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "Polea TURN",
+     "pie": "Polea TURN",
+     "base": "safety-gate",
+     "credito": "Foto: Safety Gate (UE), alerta A12/0643/19",
+     "licencia": "Alerts from the Rapid Alert System for dangerous non-food products, published free of charge on the Safety Gate website (https://ec.europa.eu/safety-gate-alerts) © European Union, 2005 – 2026. Pie traducido al español.",
+     "url_origen": "https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/362045",
+     "url_imagen": "https://ec.europa.eu/safety-gate-alerts/public/api/notification/image/46557",
+     "ancho": 379,
+     "alto": 600,
+     "bytes": 33764
+    },
+    {
+     "src": "img/material/avisos/edelrid-turn-2.webp",
+     "modo": "guardada",
+     "rol": "lote",
+     "alt": "Dónde está el número de lote",
+     "pie": "Dónde está el número de lote",
+     "base": "safety-gate",
+     "credito": "Foto: Safety Gate (UE), alerta A12/0643/19",
+     "licencia": "Alerts from the Rapid Alert System for dangerous non-food products, published free of charge on the Safety Gate website (https://ec.europa.eu/safety-gate-alerts) © European Union, 2005 – 2026. Pie traducido al español.",
+     "url_origen": "https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/362045",
+     "url_imagen": "https://ec.europa.eu/safety-gate-alerts/public/api/notification/image/46556",
+     "ancho": 600,
+     "alto": 389,
+     "bytes": 40324
+    }
+   ]
+  },
+  {
+   "marca": "Rock Empire",
+   "modelo": "Dynamax (set de vía ferrata)",
+   "tipo": "ferrata",
+   "afectados": "Lote de producción 170292",
+   "fecha": "2019-01-10",
+   "accion": "devolver",
+   "resumen": "Retirada voluntaria de ese lote tras un ensayo de conformidad con resultado negativo hecho en Croacia; Rock Empire suspendió además la venta de todos los Dynamax mientras verificaba producción y materiales. Fuente: nota de la UIAA con la declaración del fabricante; la página de Rock Empire con los detalles ya no existe, así que para la devolución hay que escribir al fabricante o a la tienda.",
+   "url": "https://www.theuiaa.org/voluntary-recall-of-rock-empires-dynamax/",
+   "url_comprobar": "",
+   "fuente": "uiaa",
+   "estado": "activo",
+   "id": "rock-empire-dynamax-set-de-via-ferrata-2019",
+   "foto_boton": {
+    "url": "https://www.theuiaa.org/voluntary-recall-of-rock-empires-dynamax/",
+    "motivo": "La página de Rock Empire con el comunicado ya no existe; la nota de la UIAA no trae foto del modelo. No está en CPSC ni Safety Gate."
+   }
   },
   {
    "marca": "Edelrid",
@@ -2583,6 +3247,51 @@
    ]
   },
   {
+   "marca": "Skylotec",
+   "modelo": "Mosquetones SKYSAFE y sets de vía ferrata que los llevan",
+   "tipo": "ferrata",
+   "afectados": "Todos los mosquetones SKYSAFE, de cualquier lote; la lista de sets afectados estaba en el comunicado de Skylotec",
+   "fecha": "2018-05-25",
+   "accion": "devolver",
+   "resumen": "En el control de calidad del último lote, la resistencia a rotura del SKYSAFE salía muy dispersa y en algún caso por debajo de la norma; la causa está en el templado del cuerpo de acero. Como no podía descartar lotes anteriores, Skylotec decidió recoger todos los SKYSAFE del mercado para inspeccionarlos. Fuente: nota de la UIAA del 11/06/2018 con el texto de Skylotec (su tabla lo fecha el 25/05/2018); el comunicado original de Skylotec ya no está en la dirección que enlaza la UIAA.",
+   "url": "https://www.theuiaa.org/skylotec-precautionary-call-for-inspection-check-of-via-ferrata-sets/",
+   "url_comprobar": "",
+   "fuente": "uiaa",
+   "estado": "activo",
+   "id": "skylotec-mosquetones-skysafe-y-sets-de-2018",
+   "foto_boton": {
+    "url": "https://www.theuiaa.org/skylotec-precautionary-call-for-inspection-check-of-via-ferrata-sets/",
+    "motivo": "El comunicado original de Skylotec ya no está en línea; la foto de la nota de la UIAA es solo ilustrativa. No está en CPSC ni Safety Gate."
+   }
+  },
+  {
+   "marca": "Edelrid",
+   "modelo": "TALON (espuelas de poda para trepar a árboles)",
+   "tipo": "trabajo",
+   "afectados": "Todas las vendidas entre julio de 2017 y febrero de 2018, con año de fabricación 2017",
+   "fecha": "2018-02-21",
+   "accion": "revisar",
+   "resumen": "Material de arboricultura. En algunas unidades se despega el velcro que sujeta el acolchado y la fijación y, en cuatro casos en todo el mundo, se dañó la carcasa de plástico de la pierna. Mirarlas antes de cada uso y no usarlas si la carcasa está dañada; Edelrid las revisa gratis y les cambia velcros y carcasa por la versión reforzada, y recomienda enviarlas aunque no se vea daño. Sin accidentes comunicados.",
+   "url": "https://edelrid.com/ch-en/service/recalls/call-for-exchange-action-of-the-talon-tree-climbing",
+   "url_comprobar": "",
+   "fuente": "fabricante",
+   "estado": "activo",
+   "id": "edelrid-talon-espuelas-de-poda-para-tr-2018",
+   "fotos": [
+    {
+     "src": "https://edelrid.com/020-footer/Service/Recalls/talon/835/image-thumb__835__blog-image--full/Service_Recalls-Warnhinweis_Austausch_Talon.894cecda.jpg",
+     "modo": "incrustada",
+     "rol": "modelo",
+     "alt": "TALON y la zona de la carcasa que hay que mirar",
+     "pie": "TALON y la zona de la carcasa que hay que mirar",
+     "base": "fabricante",
+     "credito": "Foto: Edelrid, comunicado oficial",
+     "licencia": "Imagen publicada por Edelrid en su comunicado; se muestra desde su web, sin copiarla.",
+     "url_origen": "https://edelrid.com/ch-en/service/recalls/call-for-exchange-action-of-the-talon-tree-climbing"
+    }
+   ]
+  },
+  {
    "marca": "Omega Pacific",
    "modelo": "Mosquetones de aluminio serie G-FIRST (seis modelos)",
    "tipo": "mosqueton",
@@ -2660,6 +3369,67 @@
     "url": "https://www.fixeclimbing.com/public/RECALL-FIXE%2024-10-2017_EN.pdf",
     "motivo": "El comunicado de Fixe es un PDF y su web no permite la lectura automática (robots.txt); no está en CPSC ni Safety Gate."
    }
+  },
+  {
+   "marca": "Arc'teryx",
+   "modelo": "Procline (botas de esquí de montaña): Carbon Support, Carbon Lite, Support y Lite, de hombre y de mujer",
+   "tipo": "otro",
+   "afectados": "Fabricadas entre el 01/11/2015 y el 31/03/2017 y SIN punto de color en el interior del spoiler (parte alta trasera de la bota); las que llevan el punto no entran",
+   "fecha": "2017-08-24",
+   "accion": "devolver",
+   "resumen": "El eje (pasador) de la parte trasera de la bota puede salirse, dañarla y hacer perder el control o caer. Dejar de usarlas y enviarlas a Arc'teryx, que cambia el eje gratis por uno rediseñado; el trámite se inicia desde su página de la retirada. 18 casos comunicados, sin heridos. Fecha de la CPSC (retirada conjunta con Canadá); la UIAA lo anota el 04/12/2017.",
+   "url": "https://www.cpsc.gov/Recalls/2017/Arcteryx-Recalls-Ski-Mountaineering-Boots",
+   "url_comprobar": "https://arcteryx.com/us/en/help/recalls/procline-boot",
+   "fuente": "cpsc",
+   "estado": "activo",
+   "id": "arc-teryx-procline-botas-de-esqui-de-mon-2017",
+   "fotos": [
+    {
+     "src": "img/material/avisos/arcteryx-procline-1.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "Procline Carbon Support",
+     "pie": "Procline Carbon Support",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2017/Arcteryx-Recalls-Ski-Mountaineering-Boots",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/20379-Procline-Carbon-Support-Boot-M-Cayenne-F16.jpg",
+     "ancho": 641,
+     "alto": 900,
+     "bytes": 40344
+    },
+    {
+     "src": "img/material/avisos/arcteryx-procline-2.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "Procline Lite de hombre",
+     "pie": "Procline Lite de hombre",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2017/Arcteryx-Recalls-Ski-Mountaineering-Boots",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/20380-Procline-Lite-Boot-M-Graphite-F16.jpg",
+     "ancho": 648,
+     "alto": 900,
+     "bytes": 36142
+    },
+    {
+     "src": "img/material/avisos/arcteryx-procline-3.webp",
+     "modo": "guardada",
+     "rol": "modelo",
+     "alt": "Procline Lite de mujer",
+     "pie": "Procline Lite de mujer",
+     "base": "cpsc",
+     "credito": "Foto: CPSC (EE. UU.), aviso de retirada",
+     "licencia": "Las retiradas de la CPSC, fotos incluidas, se pueden copiar y difundir libremente citando a la CPSC (cpsc.gov, aviso de copyright); no implica respaldo de la CPSC.",
+     "url_origen": "https://www.cpsc.gov/Recalls/2017/Arcteryx-Recalls-Ski-Mountaineering-Boots",
+     "url_imagen": "https://www.cpsc.gov/s3fs-public/20382-Procline-Lite-Boot-W-Euphoria-F16.jpg",
+     "ancho": 645,
+     "alto": 900,
+     "bytes": 37528
+    }
+   ]
   },
   {
    "marca": "Trango",
