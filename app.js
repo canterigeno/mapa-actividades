@@ -2266,7 +2266,8 @@ window.marcaParking = (id, k, otro) => {
   // v4.02 (Rafael voz 2026-12-13 10:58): ya NO salta solo a tu GPS (te mandaba a 400 km): el marcador empieza en el parking actual o en el
   // punto, y el botón «📍 Mi ubicación» lo lleva a tu posición solo si lo pides.
   $('marcaX').textContent = 'Cancelar';
-  const BTN_YO = ' <button type="button" data-on="pkMiUbic">📍 Mi ubicación</button>';
+  // v4.04 (Rafael voz 2026-12-13 11:04): también se pueden ESCRIBIR coordenadas (mismos formatos que el buscador).
+  const BTN_YO = ' <button type="button" data-on="pkMiUbic">📍 Mi ubicación</button><br><span class="pkCoord"><input id="pkCoordIn" type="text" autocomplete="off" placeholder="Coordenadas: 42.5307, 0.3963" style="width:62%;padding:5px"> <button type="button" data-on="pkCoordIr">Ir</button></span>';
   MARCANDO.txt = txt; MARCANDO.btn = BTN_YO;
   avisoMarca(txt((x ? 'Empieza en el parking actual.' : 'Empieza en el punto de la actividad.')) + BTN_YO);
   MKPK.on('dragstart', () => { MKPK.movido = true; });
@@ -2276,6 +2277,12 @@ window.marcaParking = (id, k, otro) => {
 // (inicios de track del Espeleoclub Viana), refugios 7,1 km, ferratas 1,5 km (aproximaciones cortas). Margen por encima de lo razonable.
 const PK_MAX_KM = {b: 15, c: 15, r: 15, f: 6, z: 3, n: 10, u: 10, tr: 15, rq: 15, al: 15};   // v3.77: escalada 3 km; nórdico y alpino 10 km; travesía, raquetas y alpinismo 15 km
 const pkMax = p => PK_MAX_KM[p.t] || 15;
+window.pkCoordIr = () => { const M = MARCANDO; if (!M || !MKPK) return; const p = pkP(M.id); const e = $('pkCoordIn'), q = e ? e.value : '', ll = leeCoord(q);
+  if (!ll) { aviso('No entiendo esas coordenadas. Ejemplos: 42.5307, 0.3963 · 42,5307 0,3963 · 42°31\'50"N 0°23\'47"E', 5000); return; }
+  MKPK.setLatLng(ll); MKPK.movido = true; map.setView(ll, Math.max(map.getZoom(), 16)); const d = p ? Math.round(map.distance(ll, [p.la, p.lo])) : 0;
+  avisoMarca(M.txt(`⌨️ Puesto en las coordenadas escritas (a ${d >= 1000 ? (d / 1000).toFixed(1) + ' km' : d + ' m'} del punto${p && d > pkMax(p) * 1000 ? ` — ⛔ más de ${pkMax(p)} km: así no se podrá guardar` : ''}).`) + M.btn);
+  const e2 = $('pkCoordIn'); if (e2) e2.value = q; };
+document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target && ev.target.id === 'pkCoordIn') { ev.preventDefault(); window.pkCoordIr(); } });
 window.pkMiUbic = () => { const M = MARCANDO; if (!M || !MKPK) return; const p = pkP(M.id); if (!p) return;
   if (!navigator.geolocation) { avisoMarca(M.txt('Sin GPS en este móvil.')); return; }
   avisoMarca(M.txt('📡 Buscando tu GPS…'));
@@ -2574,7 +2581,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v4.03';
+const APP_V = 'v4.04';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
@@ -3965,7 +3972,7 @@ if ($('cafeD')) {
 // CanterMaps v2.20 (E-114 seguridad): manejador delegado para los enlaces/botones con data-on (antes onclick en línea, que la CSP bloquea).
 // Fase de captura: Leaflet para la propagación de clics dentro de sus paneles. Solo funciones de la lista blanca.
 window.verEn = (la, lo) => map.setView([la, lo], 16);
-{ const ACC = new Set(['corrigePernocta', 'alrededor', 'marcaParking', 'proponParking', 'quitaParking', 'verFicha', 'confirmaPk', 'deshacerPk', 'sigPernocta', 'verEn', 'verPk', 'otroParking', 'otroPk', 'asignaPk', 'otroPkSi', 'otroPkNs', 'otroPkMal', 'otroPkAlt', 'proponWikiloc', 'fueraFilVer', 'pkMiUbic']);
+{ const ACC = new Set(['corrigePernocta', 'alrededor', 'marcaParking', 'proponParking', 'quitaParking', 'verFicha', 'confirmaPk', 'deshacerPk', 'sigPernocta', 'verEn', 'verPk', 'otroParking', 'otroPk', 'asignaPk', 'otroPkSi', 'otroPkNs', 'otroPkMal', 'otroPkAlt', 'proponWikiloc', 'fueraFilVer', 'pkMiUbic', 'pkCoordIr']);
   document.addEventListener('click', e => { const el = e.target && e.target.closest ? e.target.closest('[data-on]') : null; if (!el) return;
     const f = el.dataset.on; if (!ACC.has(f) || typeof window[f] !== 'function') return; e.preventDefault();
     let args = []; try { args = JSON.parse(el.dataset.a || '[]'); } catch (er) { return; }
