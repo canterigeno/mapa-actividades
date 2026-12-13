@@ -501,6 +501,9 @@ ol.almfu{padding-left:20px}ol.almfu li.almrecf{background:#fffde7;border-radius:
   }
   function nbVer() {
     if (!nbC) return; const on = NIEVE(); nbC.style.display = on ? '' : 'none';
+    // v3.91 (Rafael 2026-12-13 01:45): con cualquier actividad de nieve en los filtros, la capa de peligro de aludes se pone SOLA mientras
+    // el usuario no la haya tocado nunca (sin valor guardado); si la quita, se respeta su elección.
+    if (on && ls.get(LS_C) === null) ponCapa(true);
     if (on) nbColor(); else if (nbP && !nbP.hidden) nbP.hidden = true;
   }
   const lis = (t, ks) => `<b>${t}</b>` + (ks.length ? `<ul class="alml">${ks.map(k => enl(k)).join('')}</ul>` : '<p><small>Sin fuente comprobada para esta zona.</small></p>');
