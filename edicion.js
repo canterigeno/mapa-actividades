@@ -36,7 +36,8 @@ function actuales(capa, p, x) {
   const o = {};
   if (p) { o.nombre = p.n || '';
     if (p.t === 'f' && /^K[1-6]$/.test(p.K || '')) o.grado = p.K;
-    if (p.t === 'b') { if (p.V != null) o.v = 'v' + p.V; if (p.A != null) o.a = 'a' + p.A; if (/^(I|II|III|IV|V|VI)$/.test(p.C || '')) o.compromiso = p.C; if (p.ta) o.aproximacion_min = p.ta; if (p.td) o.descenso_min = p.td; if (p.tr) o.retorno_min = p.tr; }
+    if (p.t === 'b') { if (p.V != null) o.v = 'v' + p.V; if (p.A != null) o.a = 'a' + p.A; if (/^(I|II|III|IV|V|VI)$/.test(p.C || '')) o.compromiso = p.C; if (p.ta) o.aproximacion_min = p.ta; if (p.td) o.descenso_min = p.td; if (p.tr) o.retorno_min = p.tr; if (p.rm != null) o.rapel_max_m = p.rm; if (p._coches) o.coches = p._coches; }
+    if (p.tap) o.tipo_aprox = p.tap;   // v4.16
     if (p.t === 'f' || p.t === 'c' || p.t === 'r') { if (p.ta) o.aproximacion_min = p.ta; if (p.td) o.duracion_min = p.td; if (p.tr) o.retorno_min = p.tr; }   // v4.15 (Rafael 22:08): tiempos de aproximación / actividad / retorno
     if (p.t === 'p') { const tp = {ac: 'area_ac', cam: 'camping', nat: 'naturaleza'}[p.pt]; if (tp) o.tipo_sitio = tp; if (p.pg === 'g') o.pago = 'gratis'; if (p.pg === 'p') o.pago = 'pago'; }
   } else if (x) { o.nombre = x.n || ''; if (x._campos) Object.assign(o, x._campos); }   // v2.51: sitio nuevo aprobado: lo último que se sabe
@@ -58,8 +59,9 @@ function html(capa, v, titulo, conUbic) {
     if (d.largo) return `<label class="edc">${esc(d.l)}<textarea id="${id}" maxlength="${d.max}" rows="3">${esc(val || '')}</textarea></label>`;
     return `<label class="edc">${esc(d.l)}<input id="${id}" type="${d.t === 'url' ? 'url' : 'text'}" maxlength="${d.max || 300}" value="${esc(val || '')}"></label>`;
   };
-  return `<div class="edf"><h3>${esc(titulo)}</h3>${conUbic ? `<div class="edc"><span>Ubicación</span><div class="edb edu"><button type="button" id="edAqui">📍 Estoy aquí</button><button type="button" id="edMapa">✋ Elegir en el mapa</button></div><small id="edUbi" class="actu"></small><div id="edMini" hidden></div></div>` : ''}
-    ${camposDe(capa).map(campo).join('')}
+  const pts = conUbic && ESQ.puntos && ESQ.puntos[capa] ? `<div class="edc" id="edPts"><span>Puntos en el mapa (opcionales)</span><small class="actu">Toca un botón y después el mapa pequeño (o sobre tu track GPX). Puedes arrastrar cada punto.</small>${ESQ.puntos[capa].map(q => `<div class="edpt" data-pt="${q[0]}"><button type="button" data-pta="pon">${q[2]} ${esc(q[1])}</button><small class="ptv"></small><button type="button" data-pta="quita" hidden aria-label="Quitar este punto">✖</button></div>`).join('')}<small id="edPtH" class="actu" hidden></small></div>` : '';
+  return `<div class="edf"><h3>${esc(titulo)}</h3>${conUbic ? '<div class="edmapbtn"><button type="button" id="edVerMapa">🗺️ Ver el mapa grande (pliega el formulario)</button></div>' : ''}${conUbic ? `<div class="edc"><span>Ubicación</span><div class="edb edu"><button type="button" id="edAqui">📍 Estoy aquí</button><button type="button" id="edMapa">✋ Elegir en el mapa</button></div><small id="edUbi" class="actu"></small><div id="edMini" hidden></div></div>` : ''}
+    ${camposDe(capa).map(campo).join('')}${pts}
     <div class="edc"><span>Foto (opcional)</span><div class="edb"><button type="button" id="edCam">📷 Hacer foto</button></div><input id="ed_cam" type="file" accept="image/*" capture="environment" hidden><small id="edCamT" class="actu"></small><label class="actu">o elige una de la galería: <input id="ed_foto" type="file" accept="image/*"></label></div>
     <input id="ed_web" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-5000px">
     <p class="actu">Lo verás ya en tu móvil como «pendiente de revisión». Lo revisa una persona antes de que lo vean los demás. No se guarda ningún dato tuyo.</p>
@@ -76,6 +78,7 @@ function lee(capa) {
     else if (d.t === 'url' && (!/^https:\/\/\S+$/.test(v) || (d.dominio && !new RegExp('(^|\\.)' + d.dominio.replace('.', '\\.') + '$').test((v.split('/')[2] || '').toLowerCase())))) malos.push(d.l);
     else out[d.k] = v;
   }
+  if (typeof ED !== 'undefined' && ED && ESQ && ESQ.puntos) for (const q of (ESQ.puntos[capa] || [])) { const v = PT[q[0]]; if (v) { out[q[0] + '_la'] = v.la; out[q[0] + '_lo'] = v.lo; } }   // v4.16
   return {out, malos};
 }
 async function foto() {
@@ -87,6 +90,7 @@ async function foto() {
 
 // ---------- abrir el editor ----------
 let UB = null, UBMK = null, GPS_W = null, GPS_T = null;
+let PT = {}, PTMK = {}, PTSEL = null;   // v4.16: puntos opcionales {ps, pi, ini, fin}: {la, lo}
 function ponUbic(la, lo, prec, desdeMini) {
   UB = {la: Math.round(la * 1e6) / 1e6, lo: Math.round(lo * 1e6) / 1e6};
   if (!UBMK) { UBMK = L.marker([la, lo], {draggable: true, zIndexOffset: 2000, icon: ICO_ED}).addTo(map); UBMK.on('dragstart', () => { window.ED_MOVIDO = Date.now(); }); UBMK.on('dragend', () => { const ll = UBMK.getLatLng(); UB = {la: +ll.lat.toFixed(6), lo: +ll.lng.toFixed(6)}; pinta(); }); }
@@ -114,14 +118,40 @@ function miniUbic(prec) { const d = $('edMini'); if (!d || !UB) return; d.hidden
     let MF = capaBase(19).addTo(EDMINI); satBtn(EDMINI, () => { EDMINI.removeLayer(MF); MF = capaBase(19).addTo(EDMINI); });   // v3.07
     EDMK = L.marker([UB.la, UB.lo], {draggable: true, icon: ICO_ED}).addTo(EDMINI);
     EDMK.on('dragstart', () => { window.ED_MOVIDO = Date.now(); }); EDMK.on('dragend', () => { const ll = EDMK.getLatLng(); ponUbic(ll.lat, ll.lng, null, true); });
-    EDMINI.on('click', ev => { EDMK.setLatLng(ev.latlng); ponUbic(ev.latlng.lat, ev.latlng.lng, null, true); });
-    EDMINI._ya = L.layerGroup().addTo(EDMINI); EDMINI.on('moveend', miniYa); setTimeout(miniYa, 120);
+    EDMINI.on('click', ev => { if (ptColoca(ev.latlng.lat, ev.latlng.lng)) return; EDMK.setLatLng(ev.latlng); ponUbic(ev.latlng.lat, ev.latlng.lng, null, true); });
+    EDMINI._ya = L.layerGroup().addTo(EDMINI); EDMINI.on('moveend', miniYa); setTimeout(miniYa, 120); miniGpx(); ptRepinta();
     setTimeout(() => { try { EDMINI.invalidateSize(); EDMINI.setView([UB.la, UB.lo], 17); } catch (e) {} }, 80); }
   else { EDMK.setLatLng([UB.la, UB.lo]); EDMINI.panTo([UB.la, UB.lo]); }
   if (EDMINI._circ) { EDMINI.removeLayer(EDMINI._circ); EDMINI._circ = null; }
   if (prec) EDMINI._circ = L.circle([UB.la, UB.lo], {radius: prec, color: '#1e88e5', weight: 1, fillOpacity: .12, interactive: false}).addTo(EDMINI); }
 function quitaMini() { if (EDMINI) { try { EDMINI.remove(); } catch (e) {} EDMINI = null; EDMK = null; } }
-function quitaUbic() { if (UBMK) { map.removeLayer(UBMK); UBMK = null; } UB = null; quitaMini(); }
+function quitaUbic() { if (UBMK) { map.removeLayer(UBMK); UBMK = null; } UB = null; quitaMini(); PT = {}; PTMK = {}; PTSEL = null; }
+// ---------- v4.16 (Rafael 22:18/22:28): PUNTOS OPCIONALES al proponer/editar (parking superior o único, parking inferior, inicio, final) ----------
+const PT_COL = {ps: '#1565c0', pi: '#6a1b9a', ini: '#2e7d32', fin: '#c62828'}, PT_L = {ps: 'P↑', pi: 'P↓', ini: 'I', fin: 'F'};
+const ptIco = k => L.divIcon({className: 'icoPt', html: `<div style="background:${PT_COL[k]};color:#fff;border:2px solid #fff;border-radius:50%;width:30px;height:30px;line-height:26px;text-align:center;font-weight:700;font-size:12px;box-shadow:0 1px 4px #0009">${PT_L[k]}</div>`, iconSize: [30, 30], iconAnchor: [15, 15]});
+const r6 = x => Math.round(x * 1e6) / 1e6;
+const ptNom = k => { const q = ED && ESQ.puntos && (ESQ.puntos[ED.capa] || []).find(z => z[0] === k); return q ? q[1] : k; };
+function ptTexto(k) { const el = document.querySelector(`.edpt[data-pt="${k}"]`); if (!el) return; const v = PT[k];
+  el.querySelector('.ptv').textContent = v ? ` ✔ ${v.la.toFixed(5)}, ${v.lo.toFixed(5)}` : ''; el.querySelector('[data-pta="quita"]').hidden = !v; el.classList.toggle('on', !!v);
+  el.querySelector('[data-pta="pon"]').classList.toggle('sel', PTSEL === k); }
+function ptAviso(t) { const h = $('edPtH'); if (h) { h.hidden = !t; h.textContent = t || ''; } }
+function bProg() { if (BT) clearTimeout(BT); BT = setTimeout(bGuarda, 400); }
+function ptPon(k, la, lo) { PT[k] = {la: r6(la), lo: r6(lo)};
+  if (EDMINI) { if (!PTMK[k]) { const m = L.marker([la, lo], {draggable: true, icon: ptIco(k), zIndexOffset: 1500, title: ptNom(k)}).addTo(EDMINI); m.bindTooltip(esc(ptNom(k)), {direction: 'top', offset: [0, -12]});
+      m.on('dragstart', () => { window.ED_MOVIDO = Date.now(); }); m.on('dragend', () => { const ll = m.getLatLng(); PT[k] = {la: r6(ll.lat), lo: r6(ll.lng)}; ptTexto(k); bProg(); }); PTMK[k] = m; }
+    else PTMK[k].setLatLng([la, lo]); }
+  ptTexto(k); bProg(); }
+function ptQuita(k) { delete PT[k]; if (PTMK[k]) { try { PTMK[k].remove(); } catch (e) {} delete PTMK[k]; } if (PTSEL === k) { PTSEL = null; ptAviso(''); } ptTexto(k); bProg(); }
+function ptRepinta() { if (!EDMINI) return; for (const k in PT) { const v = PT[k]; if (!PTMK[k]) ptPon(k, v.la, v.lo); } }
+function ptElige(k) { if (!UB) { ptAviso('Primero pon la ubicación aproximada del sitio («📍 Estoy aquí» o «✋ Elegir en el mapa»); luego colocas este punto.'); return; }
+  PTSEL = k; for (const q of ((ESQ.puntos || {})[ED.capa] || [])) ptTexto(q[0]); ptAviso('👆 Toca el mapa pequeño (o sobre tu track GPX) para colocar: ' + ptNom(k) + '. También vale el mapa grande (botón «Ver el mapa grande»).');
+  try { $('edMini').scrollIntoView({block: 'nearest', behavior: 'smooth'}); } catch (e) {} }
+function ptColoca(la, lo) { const k = PTSEL; if (!k) return false; PTSEL = null; ptPon(k, la, lo); ptAviso('✔ ' + ptNom(k) + ' colocado. Arrástralo si no está exacto.'); for (const q of ((ESQ.puntos || {})[ED.capa] || [])) ptTexto(q[0]); return true; }
+// el track GPX que la persona ha subido (mis-gpx.js) se ve también en el mapa pequeño del formulario y se puede tocar para colocar puntos
+function miniGpx() { if (!EDMINI || !window.cmGpxLineas) return; try { const g = L.layerGroup().addTo(EDMINI); let n = 0;
+  window.cmGpxLineas().forEach(t => t.lin.forEach(a => { n++; L.polyline(a, {color: '#fff', weight: 8, opacity: .85, interactive: false}).addTo(g); L.polyline(a, {color: t.col, weight: 5, opacity: .95}).addTo(g); }));
+  EDMINI._gpx = g; if (n && ED && ED.nuevo && !ED._gpxAviso) { ED._gpxAviso = 1; const u = $('edUbi'); if (u && !u.textContent) u.textContent = '🥾 Tu track GPX se ve en el mapa pequeño: tócalo para colocar los puntos.'; } } catch (e) {} }
+const ptCss = document.createElement('style'); ptCss.textContent = '.edpt{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:6px 0}.edpt button{min-height:38px}.edpt.on>button[data-pta="pon"]{border-color:#2e7d32}.edpt button.sel{outline:3px solid #fb8c00}.edmapbtn{margin:0 0 8px}#edVuelve{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:1460;padding:12px 18px;font-size:16px;font-weight:700;border-radius:24px;background:#1e88e5;color:#fff;border:2px solid #fff;box-shadow:0 2px 8px #0008}#edVuelve[hidden]{display:none}.edfecha{color:#555}'; document.head.appendChild(ptCss);
 
 // ---------- v4.15 (Rafael 22:03): BORRADOR — lo escrito se guarda en el dispositivo mientras se escribe y se recupera al volver ----------
 const KEYB = 'cm-borradores-v1', CAD_B = 14 * 864e5;
@@ -140,20 +170,21 @@ function bAplica(b) { const capa = ED.capa;
     const el = $('ed_' + d.k); if (!el) continue;
     if (d.t === 'varios') { el.querySelectorAll('input').forEach(i => { i.checked = v.indexOf(i.value) >= 0; }); continue; }
     el.value = v; }
-  if (b.ub && !UB) ponUbic(b.ub.la, b.ub.lo); else if (b.ub && UB && ED.nuevo) ponUbic(b.ub.la, b.ub.lo); }
+  if (b.ub && !UB) ponUbic(b.ub.la, b.ub.lo); else if (b.ub && UB && ED.nuevo) ponUbic(b.ub.la, b.ub.lo);
+  for (const q of ((ESQ.puntos || {})[capa] || [])) { const la = b.campos[q[0] + '_la'], lo = b.campos[q[0] + '_lo']; if (la != null && lo != null && UB) ptPon(q[0], la, lo); } }   // v4.16: puntos del borrador
 function bIniciar() { const b = bLee()[bClave()]; const c = $('edC');
   if (b) { bAplica(b); const f = c.querySelector('.edf'), a = document.createElement('div'); a.className = 'actu'; a.id = 'edBorr';
     a.innerHTML = '📝 Recuperado lo que estabas escribiendo (' + esc(new Date(b.t).toLocaleString()) + '). La foto no se guarda. <button type="button" id="edBorrNo">Descartar borrador</button>';
     f.insertBefore(a, f.children[1] || null);
     $('edBorrNo').onclick = () => { bBorra(); const t = ED.capa, p = ED.p, x = ED.x, n = ED.nuevo; cierra(); abre(t, p, x, n); }; }
-  const prog = () => { if (BT) clearTimeout(BT); BT = setTimeout(bGuarda, 400); };
+  const prog = bProg;
   ['input', 'change', 'click'].forEach(e => c.addEventListener(e, ev2 => { if (ev2.target && ev2.target.id === 'edBorrNo') return; prog(); }));
   if (!window._bGancho) { window._bGancho = 1;
     document.addEventListener('visibilitychange', () => { if (document.hidden) bGuarda(); });
     window.addEventListener('pagehide', bGuarda); } }
 
 async function abre(capa, p, x, nuevo) {
-  await esquema(); ED = {capa, p, x, nuevo, t0: Date.now()};
+  await esquema(); PT = {}; PTMK = {}; PTSEL = null; ED = {capa, p, x, nuevo, t0: Date.now()};
   const v = nuevo ? {} : actuales(capa, p, x), tit = (nuevo ? '➕ Añadir: ' : '✏️ Editar: ') + ESQ.capas[capa].l;
   $('edD').hidden = false; $('edC').innerHTML = html(capa, v, tit, true); ED.antes = v;
   if (!nuevo) { const la = p ? p.la : x.la, lo = p ? p.lo : x.lo; ponUbic(la, lo); ED.orig = {la, lo}; }
@@ -181,10 +212,14 @@ async function abre(capa, p, x, nuevo) {
     $('ed_nombre').placeholder = 'Si lo dejas vacío: «' + ESQ.capas[capa].l + '»'; }
   $('edMapa').onclick = () => { $('edD').hidden = true; estado('Toca en el mapa dónde está (luego puedes arrastrar el punto).');
     map.once('click', e => { ponUbic(e.latlng.lat, e.latlng.lng); $('edD').hidden = false; estado(''); }); };
-  $('edNo').onclick = () => { bBorra(); cierra(); }; $('edOk').onclick = enviar;   // Cancelar = descartar el borrador
+  $('edNo').onclick = () => { bBorra(); cierra(); }; $('edOk').onclick = enviar;
+  const pts = $('edPts'); if (pts) pts.addEventListener('click', e => { const b = e.target.closest('button[data-pta]'); if (!b) return; const k = b.closest('.edpt').dataset.pt; if (b.dataset.pta === 'pon') ptElige(k); else ptQuita(k); });
+  if ($('edVerMapa')) $('edVerMapa').onclick = () => { $('edD').hidden = true; let v = $('edVuelve'); if (!v) { v = document.createElement('button'); v.id = 'edVuelve'; v.type = 'button'; document.body.appendChild(v); }
+    v.textContent = PTSEL ? '📝 Cancelar y volver al formulario' : '📝 Volver al formulario'; v.hidden = false; v.onclick = () => { v.hidden = true; $('edD').hidden = false; };
+    estado(PTSEL ? 'Toca el mapa (o sobre tu track) para colocar: ' + ptNom(PTSEL) : 'Mapa grande: tu track GPX se ve aquí. Pulsa «Volver al formulario» cuando quieras.'); };   // Cancelar = descartar el borrador
   bIniciar();
 }
-function cierra() { quitaPrevia(); if (GPS_W != null) { navigator.geolocation.clearWatch(GPS_W); GPS_W = null; } $('edD').hidden = true; $('edC').innerHTML = ''; quitaUbic(); ED = null; }
+function cierra() { const v = $('edVuelve'); if (v) v.hidden = true; quitaPrevia(); if (GPS_W != null) { navigator.geolocation.clearWatch(GPS_W); GPS_W = null; } $('edD').hidden = true; $('edC').innerHTML = ''; quitaUbic(); ED = null; }
 
 // ---------- duplicados (16:59): al AÑADIR, ¿hay otro del mismo tipo muy cerca? ----------
 function cercanos(capa, la, lo) {
@@ -292,7 +327,30 @@ function icoCapa(c) { try { const cs = c.campos || {};
 const NUEVOS = L.layerGroup();   // v2.48g: ya no va suelto en el mapa; sus marcadores entran en el agrupador de app.js (window.NUEVOS_MK)
 window.NUEVOS_MK = [];
 const MISMO_M = 40;   // v2.49: metros por debajo de los cuales dos sitios del mismo tipo son el mismo
+// v4.16 (Rafael 22:26/22:28): un sitio AÑADIDO por usuarios y aprobado es un punto NORMAL de P (mismo formato que datos.json) y se abre con la ficha normal
+// (fichaDe): parking superior/inferior, «Añadir otro parking», tiempos, Wikiloc, ¿Fuiste?, nota, hecho/favorito… Las visitas quedan debajo (p._ed).
+const COMB_T = {uno: 'no (un solo coche)', dos: 'sí (dos coches: uno arriba y otro abajo)', otro: 'sí (bus, taxi o autoestop)'}, REF_T = {libre: 'Libre', guardado: 'Guardado', cerrado: 'Cerrado'};
+const num0 = v => v == null || v === '' || !isFinite(+v) ? null : +v;
+function aNormal(m) {
+  const ok = m._hist.filter(v => !v.mio), c0 = ok.length ? ok[0].c : m._c, K = Object.assign({}, ...ok.map(v => v.c.campos)), capa = c0.capa, ult = ok.length ? ok[ok.length - 1].c : c0;
+  const pos = ok.map(v => v.c).filter(c => c.la != null).pop() || c0, fu = 'Añadido por usuarios y revisado' + (fechaC(ult) ? ' (' + fechaC(ult) + ')' : '');
+  const o = {id: m._x._nid, t: capa, nombre: K.nombre || NOMCAPA[capa] || '', lat: pos.la, lon: pos.lo, zona: 'Añadido por usuarios', fuente: fu, desc: K.comentario || '', url: K.enlace || '',
+    ta: num0(K.aproximacion_min), tr: num0(K.retorno_min)};
+  if (capa === 'barranco') { Object.assign(o, {V: K.v ? +String(K.v).slice(1) : null, A: K.a ? +String(K.a).slice(1) : null, C: K.compromiso || '', lv: K.compromiso || '', rm: num0(K.rapel_max_m), td: num0(K.descenso_min), comb: COMB_T[K.coches] || '', epoca: (K.epoca || []).map(e => ({primavera: 'Primavera', verano: 'Verano', otono: 'Otoño', invierno: 'Invierno', todo_el_ano: 'Todo el año'}[e] || e)).join(', ')}); }
+  else if (capa === 'ferrata') Object.assign(o, {K: K.grado || '', td: num0(K.duracion_min)});
+  else if (capa === 'cueva' || capa === 'refugio') Object.assign(o, {td: num0(K.duracion_min), pt: capa === 'refugio' ? REF_T[K.tipo_refugio] || '' : ''});
+  else if (capa === 'pernocta') Object.assign(o, {pt: K.tipo_sitio || 'natural', pg: K.pago === 'pago' ? 'p' : K.pago === 'gratis' ? 'g' : '?'});
+  for (const k of ['ps', 'pi']) if (K[k + '_la'] != null && K[k + '_lo'] != null) { o[k + '_lat'] = +K[k + '_la']; o[k + '_lon'] = +K[k + '_lo']; o[k + '_fu'] = 'Añadido por usuarios y revisado'; }
+  const p = normal(o); p.tap = K.tipo_aprox || ''; p._coches = K.coches || ''; p._nuevo = true; p._nid = o.id;
+  const up = {}; for (const k of ['ini', 'fin']) if (K[k + '_la'] != null && K[k + '_lo'] != null) up[k] = {la: +K[k + '_la'], lo: +K[k + '_lo']};
+  if (Object.keys(up).length) p.upt = up;
+  p.ps0 = p.ps; p.pi0 = p.pi;
+  p._ed = m._hist.filter((v, i) => v.mio || (ok.length && v !== ok[0])).map(v => ({c: Object.assign({}, v.c, {visita: true}), mio: v.mio}));   // las visitas, debajo
+  return p;
+}
+let NP_SIG = '';
 function aplicaTodo() {
+  for (let i = P.length - 1; i >= 0; i--) if (P[i]._nuevo) { P.splice(i, 1); try { MK.splice(i, 1); } catch (e) {} }   // v4.16: se recalculan cada vez
   NUEVOS.clearLayers(); window.NUEVOS_MK = []; const POSN = [];
   const lista = APROB.map(c => ({c, mio: false})).concat(MIAS.filter(r => r.estado === 'cola' || r.estado === 'enviada').map(r => ({c: Object.assign({}, r.prop, {campos: r.prop.campos}), mio: r})));
   for (const {c, mio} of lista) {
@@ -313,24 +371,30 @@ function aplicaTodo() {
       if (c.campos.nombre) p.n = c.campos.nombre; if (c.la != null) { p.la = c.la; p.lo = c.lo; }
       if (c.campos.grado) p.K = c.campos.grado; if (c.campos.v) p.V = +c.campos.v.slice(1); if (c.campos.a) p.A = +c.campos.a.slice(1); if (c.campos.compromiso) p.C = c.campos.compromiso; if (c.campos.rapel_max_m != null && c.campos.rapel_max_m !== '') p.rm = +c.campos.rapel_max_m;   // v2.26
       if (c.pla != null && c.pla !== '') {   // v2.31: parking aprobado (s = superior/inicio, i = inferior/salida); lo que marcó este usuario a mano sigue mandando en su móvil
-        const k = c.campos.parking === 'i' ? 'pi' : 'ps', v = {la: +c.pla, lo: +c.plo, fu: mio ? 'Tu cambio — pendiente de revisión' : 'Corregido por usuarios y revisado' + (c.f ? ' (' + c.f + ')' : '')};
+        const k = c.campos.parking === 'i' ? 'pi' : 'ps', v = {la: +c.pla, lo: +c.plo, fu: mio ? 'Tu cambio — pendiente de revisión' : 'Corregido por usuarios y revisado' + (c.f ? ' (' + fechaEs(c.f) + ')' : '')};
         try { if (typeof ORIG !== 'undefined') { if (!ORIG[p.id]) ORIG[p.id] = {ps: p.ps, pi: p.pi}; ORIG[p.id][k] = v; } } catch (er) {}
         const mm = (typeof MIOS !== 'undefined' && MIOS[p.id]) || {}; if (!mm[k === 'pi' ? 'i' : 's']) p[k] = v; }
       p._ed = (p._ed || []).concat([{c, mio}]); }
   }
   for (const {c, mio} of POSN) { const m = window.NUEVOS_MK.find(q => q._x && q._x._nid === c.punto_id); if (!m) continue;
     m._hist.push({c, mio}); if (!mio) { Object.assign(m._x._campos, c.campos); if (c.campos.nombre) m._x.n = c.campos.nombre; } }
+  const CP = new Set(Object.values(CAPA_P)), conv = window.NUEVOS_MK.filter(m => !m._mio && m._x && CP.has(m._capa));   // v4.16: lo aprobado de actividades y pernocta pasa a P
+  for (const m of conv) { try { const p = aNormal(m); P.push(p); MK.push(marcador(p)); NUEVOS.removeLayer(m); window.NUEVOS_MK.splice(window.NUEVOS_MK.indexOf(m), 1); } catch (e) { try { console.warn('aNormal', e); } catch (e2) {} } }
+  const sig = conv.map(m => m._x._nid + m._hist.length).join('|'); if (sig !== NP_SIG) { NP_SIG = sig; try { if (typeof aplicaMios === 'function') aplicaMios(); if (typeof indiceBusca === 'function') indiceBusca(); } catch (e) {} }
   try { if (typeof aplicar === 'function' && typeof P !== 'undefined' && P.length) aplicar(); } catch (e) {}   // v2.48g: repinta el agrupador con los nuevos
 }
 function filasCampos(capa, campos) {
   if (!ESQ) return '';
   return camposDe(capa).filter(d => campos[d.k] != null && d.k !== 'comentario').map(d => {
     const v = campos[d.k], et = x => ((d.v || []).find(o => o[0] === x) || [])[1] || x;
-    return `<tr><td>${esc(d.l)}</td><td>${esc(Array.isArray(v) ? v.map(et).join(', ') : d.v ? et(v) : v + (d.u ? ' ' + d.u : ''))}</td></tr>`; }).join('');
+    return `<tr><td>${esc(d.l)}</td><td>${esc(Array.isArray(v) ? v.map(et).join(', ') : d.v ? et(v) : v + (d.u ? ' ' + d.u : ''))}</td></tr>`; }).join('')
+    + ((ESQ.puntos || {})[capa] || []).filter(q => campos[q[0] + '_la'] != null && campos[q[0] + '_lo'] != null).map(q => `<tr><td>${esc(q[1])}</td><td>${(+campos[q[0] + '_la']).toFixed(5)}, ${(+campos[q[0] + '_lo']).toFixed(5)}</td></tr>`).join('');   // v4.16: puntos
 }
 // v2.51 (Rafael 2026-12-08 00:06): un sitio = una ficha. Arriba, lo último que se sabe (cada visita revisada pisa lo anterior); debajo,
 // las VISITAS con su fecha (la del alta, las repetidas a < 40 m y las actualizaciones); las fotos de todas, juntas.
-const fechaC = c => c.f ? String(c.f).slice(0, 10) : '';
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const fechaEs = f => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(String(f || '')); return m && +m[2] >= 1 && +m[2] <= 12 ? (+m[3]) + ' de ' + MESES[+m[2] - 1] + ' de ' + m[1] : String(f || ''); };   // v4.16: «13 de diciembre de 2026»; lo que no sea ISO (el servidor viejo manda «Sun Dec 13») se deja tal cual
+const fechaC = c => c.f ? fechaEs(c.f) : '';
 function fichaNuevo(m) {
   const c = m._c, mio = m._mio, h = m._hist.slice(), ok = h.filter(v => !v.mio), ult = ok.length ? ok[ok.length - 1].c : c;
   const campos = Object.assign({}, ...ok.map(v => v.c.campos)), fotos = h.map(v => v.c.foto).filter(Boolean);
@@ -343,7 +407,7 @@ function fichaNuevo(m) {
 // Bloque que se añade a la ficha de un punto con cambios (lo llama abreFicha a través del observador de abajo)
 function bloqueFicha(p) {
   if (!p || !p._ed || !p._ed.length) return '';
-  return p._ed.map(({c, mio}) => `<div class="${mio ? 'edpend' : 'edapr'}">${mio ? '✏️ Tu cambio — pendiente de revisión' : '✏️ Corregido por usuarios' + (c.f ? ' (' + esc(c.f) + ')' : '')}<table>${filasCampos(c.capa, c.campos)}</table>${mio ? `<button type="button" data-edx="${esc(mio.loc)}">↩ Deshacer mi cambio</button>` : ''}</div>`).join('');
+  return p._ed.map(({c, mio}) => `<div class="${mio ? 'edpend' : 'edapr'}">${mio ? '✏️ Tu cambio — pendiente de revisión' : (c.visita ? '📅 Visita' : '✏️ Corregido por usuarios') + (c.f ? ' (' + esc(fechaEs(c.f)) + ')' : '')}<table>${filasCampos(c.capa, c.campos)}</table>${mio ? `<button type="button" data-edx="${esc(mio.loc)}">↩ Deshacer mi cambio</button>` : ''}</div>`).join('');
 }
 function deshaz(loc) {
   const r = MIAS.find(x => x.loc === loc); if (!r) return; r.estado = 'deshecha-por-mi'; guarda();
@@ -368,6 +432,7 @@ document.addEventListener('click', e => {
     Object.keys(ESQ.capas).filter(k => k !== 'otro').map(k => `<button type="button" data-anadir="${k}">${esc(ESQ.capas[k].l)}</button>`).join('') + '</div><div class="edacc"><button type="button" id="edNo">Cancelar</button></div></div>'; $('edNo').onclick = cierra; }); }
   else if (b.dataset.anadir) abre(b.dataset.anadir, null, null, true);
 });
-window.CM_EDICION = {srv: SRV_URL, sincroniza, aplicaTodo, cercanos, manda, MIAS: () => MIAS, APROB: () => APROB};
+map.on('click', e => { if (ED && PTSEL && $('edD').hidden && $('edVuelve') && !$('edVuelve').hidden) { ptColoca(e.latlng.lat, e.latlng.lng); $('edVuelve').hidden = true; $('edD').hidden = false; estado(''); } });   // v4.16: colocar un punto tocando el mapa grande (se ve el GPX)
+window.CM_EDICION = {srv: SRV_URL, PT: () => PT, sincroniza, aplicaTodo, cercanos, manda, MIAS: () => MIAS, APROB: () => APROB};
 if (document.readyState === 'complete') setTimeout(sincroniza, 1500); else addEventListener('load', () => setTimeout(sincroniza, 1500));
 })();

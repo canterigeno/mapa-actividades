@@ -733,7 +733,7 @@ function ficha(p) {
     p.t === 'f' && p.lonm != null ? ['Longitud equipada', p.lonm.toLocaleString('es-ES') + ' m'] : null,
     p.t === 'f' && p.alt0 != null ? ['Altitud del inicio', p.alt0.toLocaleString('es-ES') + ' m'] : null,
     p.t === 'f' && p.ori ? ['Orientación', p.ori] : null,
-    min(p.ta) ? ['Aproximación', min(p.ta)] : null, min(p.td) ? [p.t === 'b' ? 'Descenso' : 'Actividad', min(p.td)] : null, min(p.tr) ? ['Retorno', min(p.tr)] : null,
+    min(p.ta) ? ['Aproximación', min(p.ta)] : null, p.tap ? ['Tipo de aproximación', {sencilla: 'Sencilla', empinada: 'Empinada', dificil: 'Difícil', machete: 'Con machete'}[p.tap] || p.tap] : null, min(p.td) ? [p.t === 'b' ? 'Descenso' : 'Actividad', min(p.td)] : null, min(p.tr) ? ['Retorno', min(p.tr)] : null,
     p.comb ? ['Combinación de coches', p.comb] : null, p.restr ? ['Restricciones', p.restr] : null, p.t === 'f' && p.prc ? ['Precio', p.prc] : null,
     p.t === 'r' ? ['Estado', p.est || 'sin dato'] : null,
     p.t === 'n' ? ['Circuitos de fondo', p.V != null ? p.V.toLocaleString('es-ES') + ' km' : 'sin dato de km'] : null,   // v3.42: esquí nórdico (V = km de pistas, A = altitud, C = servicios)
@@ -868,14 +868,18 @@ function ofcDe(v) { if (!v) return null; const o = {};
 const ofcPks = p => p && p.ofc ? ['pa', 'pb', 'pu', 'p', 'o1', 'o2'].filter(k => p.ofc[k]).map(k => p.ofc[k]) : [];
 // el parking de la tabla que coincide (< 150 m) con uno oficial no se repite (Rafael: «si coinciden, no duplicar»)
 const pkCoincide = (p, x) => x && ofcPks(p).some(q => distKm(x.la, x.lo, q.la, q.lo) < 0.15);
-function fichaOfc(p) { const o = p && p.t === 'b' ? p.ofc : null; if (!o) return '';
+// v4.16 (Rafael 22:18): inicio y final puestos por quien propuso el sitio (aprobados): «📍 Puntos añadidos por usuarios»
+function fichaUsr(p) { const u = p && p.upt; if (!u || !(u.ini || u.fin)) return '';
+  const N = {ini: p.t === 'b' ? ['Inicio del barranco', 'al inicio'] : ['Inicio', 'al inicio'], fin: p.t === 'b' ? ['Final del barranco', 'al final'] : ['Final', 'al final']};
+  return `<div class="pkr pkofc"><b>📍 Puntos añadidos por usuarios</b> <small>(revisados)</small></div>` + ['ini', 'fin'].filter(k => u[k]).map(k => `<div class="pkr"><b>${N[k][0]}</b><br><a class="navb" href="${ir(u[k].la, u[k].lo)}" target="_blank" rel="noopener" title="Cómo llegar: ${N[k][1]} (GPS)" aria-label="Cómo llegar: ${N[k][1]} (GPS)">${GPSI} GPS ${N[k][1]}</a></div>`).join(''); }
+function fichaOfc(p) { const o = p && p.t === 'b' ? p.ofc : null; if (!o) return fichaUsr(p);
   const bt = (x, txt) => `<a class="navb" href="${ir(x.la, x.lo)}" target="_blank" rel="noopener" title="Cómo llegar: ${txt} (GPS)" aria-label="Cómo llegar: ${txt} (GPS)">${GPSI} GPS ${txt}</a>`;
   const filas = OFC_K.filter(k => o[k]).map(k => { const x = o[k], n = OFC_N[k];
     const nota = (k === 'pa' || k === 'pb') && o.alt ? `<br><small>La fuente da dos aparcamientos sin decir cuál es cuál: ${k === 'pa' ? 'el más alto' : 'el más bajo'} (${x.z} m; altitud de Copernicus GLO-90).</small>`
       : (k === 'o1' || k === 'o2') ? `<br><small>La fuente da dos aparcamientos sin decir cuál es cuál y su desnivel es de 100 m o menos (${x.z} m).</small>`
       : k === 'p' ? '<br><small>La fuente no dice si es el de arriba o el de abajo.</small>' : '';
     return `<div class="pkr"><b>${n[0]}</b>${nota}<br>${bt(x, n[1])} <button type="button" class="pkmap" data-on="verPk" data-a="${encA(p.id, 'o:' + k)}">🗺 Mapa</button></div>`; });
-  return `<div class="pkr pkofc"><b>📍 Puntos de la fuente (OpenCanyon)</b> <small>(CC BY-NC-SA 4.0${o.u ? ` · <a href="https://www.opencanyon.org/es/canyon/${esc(o.u)}" target="_blank" rel="noopener">ver ficha</a>` : ''})</small></div>${filas.join('')}`; }
+  return fichaUsr(p) + `<div class="pkr pkofc"><b>📍 Puntos de la fuente (OpenCanyon)</b> <small>(CC BY-NC-SA 4.0${o.u ? ` · <a href="https://www.opencanyon.org/es/canyon/${esc(o.u)}" target="_blank" rel="noopener">ver ficha</a>` : ''})</small></div>${filas.join('')}`; }
 function gpsPuntos(p) {
   const bt = (la, lo, txt) => `<a class="navb" href="${ir(la, lo)}" target="_blank" rel="noopener" title="Cómo llegar: ${txt} (GPS)" aria-label="Cómo llegar: ${txt} (GPS)">${GPSI} GPS ${txt}</a>`;
   if (p.t === 'b') { if (p.ofc && (p.ofc.i || p.ofc.f)) return '';   // v4.02: ya están en «Puntos de la fuente»

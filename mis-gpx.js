@@ -93,6 +93,7 @@
 <div class="gxb"><button type="button" data-g="ir" data-id="${t.id}">🗺 Ver en el mapa</button><button type="button" data-g="ver" data-id="${t.id}">${t.vis ? '🙈 Ocultar' : '👁 Mostrar'}</button><button type="button" data-g="borra" data-id="${t.id}">🗑 Borrar</button></div></div>`).join('')
       : '<p><small>Todavía no has subido ningún track.</small></p>';
   }
+  window.cmGpxLineas = () => L0.filter(t => t.vis).map(t => ({col: t.col, nom: t.nom, lin: t.lin}));   // v4.16: el formulario de proponer/editar los pinta en su mapa pequeño
   window.cmMisGpx = () => { const D = dialogo(); lista(); D.hidden = false; };
   // al arrancar: pinta los que estaban visibles
   const arranca = () => { if (typeof map === 'undefined' || !window.L) return setTimeout(arranca, 500);
