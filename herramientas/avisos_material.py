@@ -9,6 +9,8 @@ Rafael o un chat leen el comunicado oficial y, si procede, lo pasan a avisos-mat
 Fuentes:
   - las páginas índice de avisos de cada marca (avisos-material.json → «fuentes», las accesibles),
   - la API pública de retiradas de la CPSC (EE. UU.), filtrada por palabras de material de montaña.
+Filtro de ruido (2026-12-13): solo enlaces cuyo título o dirección dicen que son un aviso (parece_aviso) y que no sean
+un aviso ya publicado con otro enlace (ya_publicado). Probado con la lista del 10-12: de 34 de ruido pasa 1.
 Respeta robots.txt; no usa logins. Safety Gate (UE) solo funciona con JavaScript: se revisa a mano.
 
 Uso:  python3 herramientas/avisos_material.py [--comprobar]   (--comprobar: no escribe nada)
@@ -22,6 +24,38 @@ PROP = os.path.join(RAIZ, 'propuestas', 'avisos-material-nuevos.json')
 DESC = os.path.join(RAIZ, 'propuestas', 'avisos-material-descartados.json')   # lo quitado a mano al revisar (2026-12-13): no se vuelve a proponer
 UA = 'CanterMapsAvisosMaterial/1.0 (+https://cantermaps.com; revisión semanal de avisos de seguridad)'
 CLAVE_ENLACE = re.compile(r'recall|safety|security|alert|notice|rappel|richiamo|r%C3%BCckruf|rueckruf|ruckruf|retirada|aviso|warn|inspection|inspec', re.I)
+# 2026-12-13 12:36 (Rafael: «quitar el ruido» de la revisión automática): un enlace solo se propone si su TÍTULO o su dirección dicen
+# claramente que es un aviso (retirada, llamada a inspección, aviso de seguridad…) y no es una página genérica (tienda, cuenta, idioma, legal…).
+FUERTE = re.compile(r'recall|r[üu]ckruf|rueckruf|r%C3%BCckruf|rappel|richiamo|retirada|retiro|call[- ]for|inspection|inspecci|inspektion|'
+                    r'safety[- ](?:notice|alert|warning|information|check|bulletin)|product[- ](?:warning|notice|review|alert)|'
+                    r'sicherheits(?:hinweis|warnung|info)|avis de s[ée]curit|avviso di sicurezza|aviso de seguridad|stop using|do not use', re.I)
+RUIDO_T = re.compile(r'^(?:view|read|see|learn|more|here|click|aqu[ií]|ver|leer|m[áa]s|download|descargar|pdf|en|es|fr|de|it|english|español|'
+                     r'français|deutsch|italiano|login|log in|sign in|account|cart|shop|store|eu shop|us store|contact|newsletter|faq|help|'
+                     r'legal notice|privacy|cookies?|terms.*|imprint|impressum)\b', re.I)
+RUIDO_U = re.compile(r'/(?:collections?|shop|store|cart|account|login|signin|register|checkout|legal|privacy|cookies?|terms|impressum|'
+                     r'imprint|contact|newsletter|careers?|jobs|blog|news-?letter|academy|courses?|training|search)(?:/|$|\?)', re.I)
+
+
+INDICE_T = re.compile(r'^(?:product |climbing equipment |safety )?(?:recalls?|alerts?|notices?)$|^ppe inspection$|^safety$', re.I)
+
+
+def parece_aviso(u, t):
+    t = (t or '').strip()
+    if RUIDO_U.search(urllib.parse.urlsplit(u).path) or INDICE_T.match(t): return False   # páginas genéricas o listados (no un aviso concreto)
+    if re.search(r'/(?:safety|recalls?|alerts?)/[^/]+\.pdf$', u, re.I): return True   # PDF dentro de una carpeta de avisos (p. ej. UIAA documents/safety)
+    if len(t) < 6 or RUIDO_T.match(t):   # título vacío o genérico («View now», «Login», «Français»…): solo si la DIRECCIÓN es claramente un aviso
+        return bool(FUERTE.search(urllib.parse.unquote(u)))
+    return bool(FUERTE.search(t) or FUERTE.search(urllib.parse.unquote(u)))
+
+
+def ya_publicado(marca, titulo, D):
+    # mismo aviso con otro enlace: misma marca y algún modelo publicado (palabra de ≥4 letras o código) aparece en el título
+    t = (titulo or '').lower(); m = (marca or '').lower()
+    for a in D.get('avisos', []):
+        if m and m not in (a.get('marca') or '').lower(): continue
+        for w in re.findall(r'[a-z0-9][a-z0-9.+-]{3,}', (a.get('modelo') or '').lower()):
+            if w not in ('para', 'with', 'and', 'del', 'los', 'las', 'serie', 'series', 'model', 'modelo', 'generación', 'generation') and w in t: return True
+    return False
 CPSC_PAL = ['carabiner', 'harness', 'climbing', 'belay', 'avalanche', 'transceiver', 'crampon', 'ice axe', 'via ferrata',
             'lanyard', 'climbing rope', 'helmet climbing', 'descender', 'ascender', 'quickdraw', 'climbing protection']
 CPSC_MARCAS = ['petzl', 'black diamond', 'edelrid', 'dmm', 'mammut', 'beal', 'camp', 'climbing technology', 'grivel', 'salewa',
@@ -85,6 +119,8 @@ def main():
     def propone(marca, url, titulo, origen):
         k = norm_u(url)
         if k in conocidos: return
+        if origen != 'CPSC' and not parece_aviso(url, titulo): return   # 2026-12-13: sin ruido
+        if ya_publicado(marca, titulo, D): return
         conocidos.add(k); nuevos.append({'detectado': hoy, 'marca': marca, 'url': url, 'titulo': titulo, 'origen': origen, 'estado': 'por revisar'})
 
     for f in D.get('fuentes', []):
