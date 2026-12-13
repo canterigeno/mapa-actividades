@@ -2586,7 +2586,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v4.08';
+const APP_V = 'v4.09';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
@@ -2813,7 +2813,10 @@ function confirma(x, otro) {
       MINI.fitBounds(L.latLngBounds([otro, [x.la, x.lo]]).pad(.4), {maxZoom: 17}); } }, 60);
   $('pCor').onclick = () => { if (x.tipo === 'wikiloc') proponWikiloc(x.id_actividad, x); else if (x.tipo === 'parking') { cierraProp(); marcaParking(x.id_actividad, x.k); }
     else { const c = x.correccion_de ? P.find(p => p.id === x.correccion_de) : null; formPernocta({lat: x.la, lng: x.lo}, c, x.dist_al_existente_m || 0, x); } };
-  $('pEnv').onclick = () => envia(x);
+  // v4.09 (Rafael 2026-12-13 11:51): si hay cosas en la lista, «Enviar» manda este cambio Y todo lo de la lista (antes lo de la lista se quedaba colgando)
+  const enLista = LOTE_OK(x) ? LOTE.length + pkSinEnviar().filter(y => loteClave(y) !== loteClave(x)).length : 0;
+  if (enLista) $('pEnv').textContent = (enLista === 1 ? `📤 Enviar este y el de la lista` : `📤 Enviar este y los ${enLista} de la lista`);
+  $('pEnv').onclick = () => { if (enLista) { const c = loteClave(x), k = LOTE.findIndex(y => loteClave(y) === c); if (k >= 0) LOTE[k] = x; else LOTE.push(x); const se = pkSinEnviar(); if (se.length) LOTE.push(...se); loteGuarda(); loteEnvia(); } else envia(x); };
   if ($('pLote')) $('pLote').onclick = () => { loteMete(x); cierraProp(); };
   if (x.tipo === 'punto') $('pCor').onclick = () => { cierraProp(); marcaPunto(x.id_actividad, x.k); };
 }
@@ -2844,7 +2847,10 @@ window.loteRevisa = () => { const se = pkSinEnviar(); if (se.length) { LOTE.push
     if (pts.length > 1) MINI.fitBounds(L.latLngBounds(pts).pad(.3), {maxZoom: 17}); }, 60);
   $('propC').querySelectorAll('[data-lq]').forEach(b => { b.onclick = () => { LOTE.splice(+b.dataset.lq, 1); loteGuarda(); cierraProp(); if (LOTE.length) loteRevisa(); }; });
   $('lSeg').onclick = () => cierraProp();
-  $('lEnv').onclick = async () => {
+  $('lEnv').onclick = () => loteEnvia();
+};
+// v4.09: envía TODA la lista (también desde el «📤 Enviar» de un cambio suelto si la lista tiene algo)
+async function loteEnvia() {
     { const w = PROP_MIN_MS - (Date.now() - PROP_ABIERTA); if (w > 0) { estado('Enviando…'); await new Promise(r => setTimeout(r, w)); } }
     let n = 0, rep = 0; const ahora = new Date().toISOString(), resto = [];
     for (const x of LOTE) { const r = Object.assign({v: 1, app: APP_V, fecha: ahora, disp: dispositivo(), lote: LOTE.length}, x);
@@ -2855,8 +2861,8 @@ window.loteRevisa = () => { const se = pkSinEnviar(); if (se.length) { LOTE.push
     await mandaPendientes(); try { gcEv('propuesta/lote', 'Propuestas en lote'); } catch (e) {}
     const ok = n && PROPS.slice(-n).every(y => y.enviada);
     avisoMarca(`${n ? (ok ? `✅ ${n} propuesta${n > 1 ? 's' : ''} enviada${n > 1 ? 's' : ''}` : `📴 Sin conexión: ${n} propuesta${n > 1 ? 's' : ''} guardada${n > 1 ? 's' : ''}; se enviarán solas al volver la cobertura`) : 'Nada nuevo que enviar'}${rep ? ` (${rep} ya estaba${rep > 1 ? 'n' : ''} enviada${rep > 1 ? 's' : ''})` : ''}${resto.length ? ` · ${resto.length} se quedan en la lista: máximo ${PROP_LIM_DIA} al día` : ''}. Quedan pendientes de revisión.`);
-    $('marcaX').textContent = 'Cerrar'; try { pintaMisProps(); } catch (e) {} };
-};
+    $('marcaX').textContent = 'Cerrar'; try { pintaMisProps(); } catch (e) {} }
+
 setTimeout(lotePinta, 0);
 // INICIO / FINAL DEL BARRANCO: se marcan igual que un parking (arrastrar, tocar el mapa, «Mi ubicación» o coordenadas) y van como propuesta «punto».
 const PTN = {e: 'Inicio del barranco', f: 'Final del barranco'};
