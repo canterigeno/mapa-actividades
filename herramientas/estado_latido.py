@@ -25,6 +25,19 @@ try:
 except Exception:
     a = {}
 mes = ahora.month
+def _hastas(o, out):   # v3.95 (Rafael 2026-12-13): fin de vigencia de los boletines del paquete
+    if isinstance(o, dict):
+        for k, v in o.items():
+            if k == 'hasta' and isinstance(v, str): out.append(v)
+            else: _hastas(v, out)
+    elif isinstance(o, list):
+        for v in o: _hastas(v, out)
+    return out
+_hs = []
+for _h in _hastas(a, []):
+    try: _hs.append(dt.datetime.fromisoformat(_h.replace('Z', '+00:00')).astimezone(dt.timezone.utc))
+    except Exception: pass
+vigente_hasta = max(_hs).replace(microsecond=0) if _hs else None
 trozos = None
 tok, rep = os.environ.get('GITHUB_TOKEN'), os.environ.get('GITHUB_REPOSITORY', 'canterigeno/mapa-actividades')
 if tok:
@@ -58,9 +71,11 @@ e = {
         'activos': a.get('activos') or [],
         'errores': a.get('errores') or [],
         'max_horas': 24,
+        'vigente_hasta': iso(vigente_hasta),   # el boletín que más dura: si ya pasó, NO hay ningún boletín vigente
+        'caducado': bool(vigente_hasta and vigente_hasta < ahora),
     },
     'datos_mapa': {'fecha': trozos, 'ultimo_cambio': cambio, 'max_horas': 72},
-    'reglas': 'Avisar solo si se para: aludes.generado con más de 24 h cuando aludes.vigilar es true (diciembre–mayo o con boletines activos); datos_mapa.fecha con más de 3 días.',
+    'reglas': 'Avisar si aludes.caducado es true con aludes.vigilar true (todos los boletines han caducado). Avisar también si se para: aludes.generado con más de 24 h cuando aludes.vigilar es true (diciembre–mayo o con boletines activos); datos_mapa.fecha con más de 3 días.',
 }
 json.dump(e, open('estado.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(json.dumps(e, ensure_ascii=False))
