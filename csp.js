@@ -1,3 +1,12 @@
+// v3.90 (Rafael 2026-12-13 01:38): SOLO en la web de pruebas, ?nuevo en la dirección = entrar «como la primera vez» sin modo incógnito:
+// borra lo guardado por la web en este navegador (bienvenida, listas, sesión, avisos…) y quita ?nuevo de la dirección.
+(function () { try {
+  if (location.hostname !== 'canterigeno.github.io' && location.hostname !== '127.0.0.1') return;
+  var q = new URLSearchParams(location.search); if (!q.has('nuevo')) return;
+  try { localStorage.clear(); } catch (e) {} try { sessionStorage.clear(); } catch (e) {}
+  q.delete('nuevo'); if (!q.has('pruebas')) q.set('pruebas', '');
+  history.replaceState(null, '', location.pathname + '?' + q.toString().replace(/=(&|$)/g, '$1') + location.hash);
+} catch (e) {} })();
 // v3.86 (2026-12-13, tarea Google sin salir): script-src/style-src/connect-src/frame-src + accounts.google.com/gsi (botón oficial «Iniciar sesión con Google», ventana emergente/FedCM, sin salir del mapa)
 // v3.66 (2026-12-11, chat mapa sin cobertura): connect-src + https://www.ign.es https://data.geopf.fr (descarga del mapa guardado, fondo-offline.js)
 // v3.55 (2026-12-11 00:08, chat CanterMaps aludes y meteo): connect-src + https://static.avalanche.report (nivel de peligro de aludes del día, datos abiertos de EAWS; sin cookies ni referer)
