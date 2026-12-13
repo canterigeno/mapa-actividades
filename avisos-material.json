@@ -2027,18 +2027,18 @@
    "marca": "Tendon (Lanex)",
    "modelo": "Master Pro 9.2 mm CS (cuerda dinámica)",
    "tipo": "cuerda",
-   "afectados": "18 cuerdas de un lote concreto. El número de lote estaba en la página de Tendon, que ya no existe, y la copia de la ICAR no lo reproduce: hay que preguntarlo a Tendon",
-   "fecha": "2023-03-23",
+   "afectados": "Cuerdas de 50, 60 y 80 m con uno de estos números de «Zakázka» en la etiqueta de la cartela (abajo a la derecha): 1602596, 1602608, 1612563, 1612569, 1613635, 1622593, 1622915, 1622916, 1623257, 1626971, 1623192 (18 cuerdas en total).",
+   "fecha": "2023-03-14",
    "accion": "devolver",
-   "resumen": "Un laboratorio independiente francés midió en esta cuerda menos caídas aguantadas que las que declara el fabricante, y Lanex retiró por precaución la parte de la producción afectada (18 cuerdas en total). Quien tenga una Master Pro 9.2 de esa época debe escribir a Tendon para saber si es del lote; si lo es, la cambian por una nueva. Fuente: copia del comunicado en la web de la Comisión Internacional de Socorro Alpino (ICAR, 25/04/2023), porque la página original de Tendon ya no existe; la tabla de la UIAA lo fecha el 23/03/2023.",
-   "url": "https://www.alpine-rescue.org/articles/1024--product-recall-tendon-master-pro-9-2",
-   "url_comprobar": "",
-   "fuente": "ICAR (copia del comunicado de Tendon)",
+   "resumen": "Un laboratorio independiente francés midió en esta cuerda menos caídas aguantadas que las que declara el fabricante, y Lanex retiró por precaución la parte de la producción afectada (18 cuerdas). Si tu Master Pro 9.2 lleva uno de los números de la lista, escribe a Tendon: la cambian por una nueva. Fuente: comunicado de Tendon (en checo, 14/03/2023, con la tabla de números y la foto de la etiqueta); la copia en inglés de la ICAR sirve para comprobarlo.",
+   "url": "https://mytendon.com/blogs/news/preventivni-stazeni-z-trhu-tendon-master-pro-9-2",
+   "url_comprobar": "https://www.alpine-rescue.org/articles/1024--product-recall-tendon-master-pro-9-2",
+   "fuente": "fabricante",
    "estado": "activo",
    "id": "tendon-lanex-master-pro-9-2-mm-cs-cuerda-di-2023",
    "foto_boton": {
-    "url": "https://www.alpine-rescue.org/articles/1024--product-recall-tendon-master-pro-9-2",
-    "motivo": "La página original de Tendon ya no existe y la copia de la ICAR no trae foto del modelo; no se ha localizado en CPSC ni Safety Gate."
+    "url": "https://mytendon.com/blogs/news/preventivni-stazeni-z-trhu-tendon-master-pro-9-2",
+    "motivo": "El comunicado de Tendon trae la foto de la etiqueta y la tabla de números; se enlaza en vez de copiar la imagen."
    }
   },
   {
@@ -3780,7 +3780,7 @@
    "afectados": "Todos los CONECTO, Conecto Small y Conecto Swivel con tornillos plateados, y los sistemas Scope (88116/88117), Belay Kit (76014/76015), Tree Core (88050), Core Plus CL (88058), Core Plus (88057), Core Top (88041) y Core Sliding D-Kit (88052), también los que estén sin estrenar. Según el suplemento del 20/09/2018, no entran los fabricados desde 2014 que sigan como salieron de fábrica (esos ya llevan tornillos negros)",
    "fecha": "2013-11",
    "accion": "dejar",
-   "resumen": "Material de parques de aventura, arboricultura y trabajos. Al revisar tornillos de estos conectores, Edelrid encontró que muchos no pasaban la revisión anual, que algunos estaban dañados (solo se nota comprobando el par de apriete) y que otros se habían cambiado por tornillos de menor resistencia, lo que debilita todo el conjunto. Hay que dejar de usarlos hasta sustituir los tornillos plateados por los negros que Edelrid envía gratis con su manual de cambio; se piden con el formulario de la página. La página no lleva fecha: el formulario de pedido es un PDF creado el 18/11/2013 (fecha aproximada del aviso original) y el suplemento que excluye los fabricados desde 2014 es del 20/09/2018.",
+   "resumen": "Material de parques de aventura, arboricultura y trabajos. Al revisar tornillos de estos conectores, Edelrid encontró que muchos no se revisaban cada año, que algunos estaban dañados (solo se nota comprobando el par de apriete) y que otros se habían cambiado por tornillos de menor resistencia, lo que debilita todo el conjunto. Hay que dejar de usarlos hasta sustituir los tornillos plateados por los negros que Edelrid envía gratis con su manual de cambio; se piden con el formulario de la página. La página no lleva fecha: el formulario de pedido es un PDF creado el 18/11/2013 (fecha aproximada del aviso original) y el suplemento que excluye los fabricados desde 2014 es del 20/09/2018.",
    "url": "https://edelrid.com/ch-en/service/recalls/warning-conecto",
    "url_comprobar": "",
    "fuente": "fabricante",
