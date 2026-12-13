@@ -13,14 +13,14 @@
    {"k": "a", "l": "Acuático", "t": "uno", "v": [["a1", "a1"], ["a2", "a2"], ["a3", "a3"], ["a4", "a4"], ["a5", "a5"], ["a6", "a6"], ["a7", "a7"]]},
    {"k": "compromiso", "l": "Compromiso", "t": "uno", "v": [["I", "I"], ["II", "II"], ["III", "III"], ["IV", "IV"], ["V", "V"], ["VI", "VI"]]},
    {"k": "rapel_max_m", "l": "Rápel más largo", "t": "num", "min": 0, "max": 300, "u": "m"},
-   {"k": "aproximacion_min", "l": "Aproximación", "t": "num", "min": 0, "max": 600, "u": "min"},
+   {"k": "aproximacion_min", "l": "Aproximación (andando hasta el inicio)", "t": "num", "min": 0, "max": 1440, "u": "min"}, {"k": "descenso_min", "l": "Descenso (tiempo en el barranco)", "t": "num", "min": 0, "max": 1440, "u": "min"}, {"k": "retorno_min", "l": "Retorno (vuelta al coche)", "t": "num", "min": 0, "max": 1440, "u": "min"}, {"k": "coches", "l": "Combinación de coches", "t": "uno", "v": [["uno", "Un solo coche"], ["dos", "Dos coches (arriba y abajo)"], ["otro", "Bus, taxi o autoestop"]]},
    {"k": "epoca", "l": "Época buena", "t": "varios", "v": [["primavera", "Primavera"], ["verano", "Verano"], ["otono", "Otoño"], ["invierno", "Invierno"], ["todo_el_ano", "Todo el año"]]},
    {"k": "caudal", "l": "Caudal que encontraste", "t": "uno", "v": [["seco", "Seco"], ["bajo", "Bajo"], ["medio", "Medio"], ["alto", "Alto"]]}]},
   "ferrata": {"l": "Vía ferrata", "c": [
    {"k": "grado", "l": "Grado", "t": "uno", "v": [["K1", "K1"], ["K2", "K2"], ["K3", "K3"], ["K4", "K4"], ["K5", "K5"], ["K6", "K6"]]},
-   {"k": "duracion_min", "l": "Duración total", "t": "num", "min": 0, "max": 1440, "u": "min"},
+   {"k": "aproximacion_min", "l": "Aproximación (andando hasta el inicio)", "t": "num", "min": 0, "max": 1440, "u": "min"}, {"k": "duracion_min", "l": "Actividad (tiempo en la actividad)", "t": "num", "min": 0, "max": 1440, "u": "min"}, {"k": "retorno_min", "l": "Retorno (vuelta al coche)", "t": "num", "min": 0, "max": 1440, "u": "min"},
    {"k": "material", "l": "Material", "t": "varios", "v": [["arnes", "Arnés"], ["disipador", "Disipador"], ["casco", "Casco"], ["cuerda", "Cuerda"], ["guantes", "Guantes"]]}]},
-  "cueva": {"l": "Cueva", "c": [
+  "cueva": {"l": "Cueva", "c": [{"k": "aproximacion_min", "l": "Aproximación (andando hasta el inicio)", "t": "num", "min": 0, "max": 1440, "u": "min"}, {"k": "duracion_min", "l": "Actividad (tiempo en la actividad)", "t": "num", "min": 0, "max": 1440, "u": "min"}, {"k": "retorno_min", "l": "Retorno (vuelta al coche)", "t": "num", "min": 0, "max": 1440, "u": "min"}, 
    {"k": "dificultad", "l": "Dificultad", "t": "uno", "v": [["facil", "Fácil"], ["media", "Media"], ["dificil", "Difícil"], ["vertical", "Técnica / vertical"]]},
    {"k": "acceso", "l": "Acceso", "t": "uno", "v": [["libre", "Libre"], ["con_permiso", "Con permiso"], ["cerrada", "Cerrada"]]},
    {"k": "material", "l": "Material", "t": "varios", "v": [["frontal", "Frontal"], ["casco", "Casco"], ["neopreno", "Neopreno"], ["cuerda", "Cuerda"], ["equipo_vertical", "Equipo de vertical"]]}]},
@@ -53,7 +53,7 @@
    {"k": "mesas", "l": "Mesas", "t": "uno", "v": [["si", "Sí"], ["no", "No"]]},
    {"k": "servicios", "l": "Servicios", "t": "varios", "v": [["grises", "Vaciado de grises"], ["negras", "Vaciado de negras"], ["electricidad", "Electricidad"], ["wc", "WC"], ["ducha", "Ducha"]]},
    {"k": "park4night", "l": "Enlace de Park4Night (opcional)", "t": "url", "dominio": "park4night.com"}]},
-  "refugio": {"l": "Refugio", "c": [
+  "refugio": {"l": "Refugio", "c": [{"k": "aproximacion_min", "l": "Aproximación (andando hasta el inicio)", "t": "num", "min": 0, "max": 1440, "u": "min"}, {"k": "duracion_min", "l": "Actividad (tiempo en la actividad)", "t": "num", "min": 0, "max": 1440, "u": "min"}, {"k": "retorno_min", "l": "Retorno (vuelta al coche)", "t": "num", "min": 0, "max": 1440, "u": "min"}, 
    {"k": "tipo_refugio", "l": "Tipo", "t": "uno", "v": [["libre", "Libre"], ["guardado", "Guardado"], ["cerrado", "Cerrado"]]},
    {"k": "plazas", "l": "Plazas", "t": "num", "min": 0, "max": 300}]},
   "otro": {"l": "Otro", "c": []}

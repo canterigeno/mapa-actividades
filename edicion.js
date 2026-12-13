@@ -36,7 +36,8 @@ function actuales(capa, p, x) {
   const o = {};
   if (p) { o.nombre = p.n || '';
     if (p.t === 'f' && /^K[1-6]$/.test(p.K || '')) o.grado = p.K;
-    if (p.t === 'b') { if (p.V != null) o.v = 'v' + p.V; if (p.A != null) o.a = 'a' + p.A; if (/^(I|II|III|IV|V|VI)$/.test(p.C || '')) o.compromiso = p.C; if (p.ta) o.aproximacion_min = p.ta; }
+    if (p.t === 'b') { if (p.V != null) o.v = 'v' + p.V; if (p.A != null) o.a = 'a' + p.A; if (/^(I|II|III|IV|V|VI)$/.test(p.C || '')) o.compromiso = p.C; if (p.ta) o.aproximacion_min = p.ta; if (p.td) o.descenso_min = p.td; if (p.tr) o.retorno_min = p.tr; }
+    if (p.t === 'f' || p.t === 'c' || p.t === 'r') { if (p.ta) o.aproximacion_min = p.ta; if (p.td) o.duracion_min = p.td; if (p.tr) o.retorno_min = p.tr; }   // v4.15 (Rafael 22:08): tiempos de aproximación / actividad / retorno
     if (p.t === 'p') { const tp = {ac: 'area_ac', cam: 'camping', nat: 'naturaleza'}[p.pt]; if (tp) o.tipo_sitio = tp; if (p.pg === 'g') o.pago = 'gratis'; if (p.pg === 'p') o.pago = 'pago'; }
   } else if (x) { o.nombre = x.n || ''; if (x._campos) Object.assign(o, x._campos); }   // v2.51: sitio nuevo aprobado: lo último que se sabe
   const a = APROB.filter(c => c.punto_id === idDe(p, x)).pop(); if (a) Object.assign(o, a.campos);   // lo ya aprobado manda
@@ -121,6 +122,36 @@ function miniUbic(prec) { const d = $('edMini'); if (!d || !UB) return; d.hidden
   if (prec) EDMINI._circ = L.circle([UB.la, UB.lo], {radius: prec, color: '#1e88e5', weight: 1, fillOpacity: .12, interactive: false}).addTo(EDMINI); }
 function quitaMini() { if (EDMINI) { try { EDMINI.remove(); } catch (e) {} EDMINI = null; EDMK = null; } }
 function quitaUbic() { if (UBMK) { map.removeLayer(UBMK); UBMK = null; } UB = null; quitaMini(); }
+
+// ---------- v4.15 (Rafael 22:03): BORRADOR — lo escrito se guarda en el dispositivo mientras se escribe y se recupera al volver ----------
+const KEYB = 'cm-borradores-v1', CAD_B = 14 * 864e5;
+const bLee = () => { try { const o = JSON.parse(localStorage.getItem(KEYB) || '{}') || {}, ya = Date.now(); for (const k in o) if (!o[k] || ya - o[k].t > CAD_B) delete o[k]; return o; } catch (e) { return {}; } };
+const bEsc = o => { try { localStorage.setItem(KEYB, JSON.stringify(o)); } catch (e) {} };
+const bClave = () => ED ? ED.capa + '|' + (ED.nuevo ? 'nuevo' : idDe(ED.p, ED.x)) : '';
+let BT = null;
+function bGuarda() { if (!ED || !$('edC') || !$('ed_web')) return; clearTimeout(BT); BT = null;
+  const {out} = lee(ED.capa), k = bClave(), o = bLee();
+  if (!Object.keys(out).length && !(UB && ED.nuevo)) { delete o[k]; bEsc(o); return; }
+  o[k] = {t: Date.now(), campos: out, ub: UB && (ED.nuevo || !ED.orig || dist(UB.la, UB.lo, ED.orig.la, ED.orig.lo) > 3) ? {la: UB.la, lo: UB.lo} : null}; bEsc(o); }
+function bBorra() { const k = bClave(), o = bLee(); if (k in o) { delete o[k]; bEsc(o); } }
+function bAplica(b) { const capa = ED.capa;
+  for (const d of camposDe(capa)) { const v = b.campos[d.k]; if (v == null) continue;
+    if (d.t === 'uno' && d.v.length <= 3) { const g = document.querySelector(`.edb[data-k="${d.k}"]`); if (g) g.querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.v === v)); continue; }
+    const el = $('ed_' + d.k); if (!el) continue;
+    if (d.t === 'varios') { el.querySelectorAll('input').forEach(i => { i.checked = v.indexOf(i.value) >= 0; }); continue; }
+    el.value = v; }
+  if (b.ub && !UB) ponUbic(b.ub.la, b.ub.lo); else if (b.ub && UB && ED.nuevo) ponUbic(b.ub.la, b.ub.lo); }
+function bIniciar() { const b = bLee()[bClave()]; const c = $('edC');
+  if (b) { bAplica(b); const f = c.querySelector('.edf'), a = document.createElement('div'); a.className = 'actu'; a.id = 'edBorr';
+    a.innerHTML = '📝 Recuperado lo que estabas escribiendo (' + esc(new Date(b.t).toLocaleString()) + '). La foto no se guarda. <button type="button" id="edBorrNo">Descartar borrador</button>';
+    f.insertBefore(a, f.children[1] || null);
+    $('edBorrNo').onclick = () => { bBorra(); const t = ED.capa, p = ED.p, x = ED.x, n = ED.nuevo; cierra(); abre(t, p, x, n); }; }
+  const prog = () => { if (BT) clearTimeout(BT); BT = setTimeout(bGuarda, 400); };
+  ['input', 'change', 'click'].forEach(e => c.addEventListener(e, ev2 => { if (ev2.target && ev2.target.id === 'edBorrNo') return; prog(); }));
+  if (!window._bGancho) { window._bGancho = 1;
+    document.addEventListener('visibilitychange', () => { if (document.hidden) bGuarda(); });
+    window.addEventListener('pagehide', bGuarda); } }
+
 async function abre(capa, p, x, nuevo) {
   await esquema(); ED = {capa, p, x, nuevo, t0: Date.now()};
   const v = nuevo ? {} : actuales(capa, p, x), tit = (nuevo ? '➕ Añadir: ' : '✏️ Editar: ') + ESQ.capas[capa].l;
@@ -150,7 +181,8 @@ async function abre(capa, p, x, nuevo) {
     $('ed_nombre').placeholder = 'Si lo dejas vacío: «' + ESQ.capas[capa].l + '»'; }
   $('edMapa').onclick = () => { $('edD').hidden = true; estado('Toca en el mapa dónde está (luego puedes arrastrar el punto).');
     map.once('click', e => { ponUbic(e.latlng.lat, e.latlng.lng); $('edD').hidden = false; estado(''); }); };
-  $('edNo').onclick = cierra; $('edOk').onclick = enviar;
+  $('edNo').onclick = () => { bBorra(); cierra(); }; $('edOk').onclick = enviar;   // Cancelar = descartar el borrador
+  bIniciar();
 }
 function cierra() { quitaPrevia(); if (GPS_W != null) { navigator.geolocation.clearWatch(GPS_W); GPS_W = null; } $('edD').hidden = true; $('edC').innerHTML = ''; quitaUbic(); ED = null; }
 
@@ -184,7 +216,7 @@ async function enviar() {
   if (fo) prop.foto = fo;
   if (!ED.previa) { muestraPrevia(prop, fo); return; }   // v2.48i (Rafael 23:02): vista previa antes de enviar, con opción de cambiar
   const r = {loc: Date.now().toString(36), f: new Date().toISOString(), estado: 'cola', prop, web: $('ed_web').value, ms: Date.now() - ED.t0};
-  MIAS.push(r); guarda(); cierra(); aplicaTodo();
+  MIAS.push(r); guarda(); bBorra(); cierra(); aplicaTodo();
   if (nuevo && prop.la != null) { try { ponModo('mapa', true); } catch (e) {}   // v2.48h: ver dónde ha quedado
     setTimeout(() => { try { map.setView([prop.la, prop.lo], Math.max(map.getZoom(), 16)); L.popup({autoPan: true}).setLatLng([prop.la, prop.lo]).setContent('✅ <b>Tu propuesta</b><br>pendiente de revisión').openOn(map); } catch (e) {} }, 250); }
   await manda(); ev('edicion/' + prop.tipo + '-' + capa, 'Edición'); try { window.cafeTrasAporte && window.cafeTrasAporte(); } catch (e) {}   // v3.00
