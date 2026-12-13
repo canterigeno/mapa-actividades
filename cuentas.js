@@ -84,7 +84,9 @@
   async function post(o, reintentos) { const f = reintentos ? (window.CM_FETCH || fetch) : fetch;
     const r = await f(srv(), {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(o)}); return r.json(); }
   const sesion = () => { try { const s = JSON.parse(localStorage.getItem(TK) || 'null'); return s && /^[0-9a-f]{64}$/.test(s.t) && +s.cad > Date.now() ? s : null; } catch (e) { return null; } };
-  const ponSesion = (j) => { try { localStorage.setItem(TK, JSON.stringify({t: j.token, id: j.cuenta.id, prov: j.cuenta.proveedor, cad: j.caduca})); } catch (e) {} };
+  let ULT_EM = '';   // v3.89: correo de la cuenta de Google con la que se entra, sacado del id_token; SOLO en este navegador (no va al servidor)
+  const correoDe = tok => { try { const p = JSON.parse(decodeURIComponent(escape(atob(tok.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))))); return typeof p.email === 'string' ? p.email.slice(0, 120) : ''; } catch (e) { return ''; } };
+  const ponSesion = (j) => { try { localStorage.setItem(TK, JSON.stringify({t: j.token, id: j.cuenta.id, prov: j.cuenta.proveedor, cad: j.caduca, em: ULT_EM || ''})); } catch (e) {} ULT_EM = ''; };
   const quitaSesion = () => { try { localStorage.removeItem(TK); localStorage.removeItem(SK); } catch (e) {} };
   const azar = n => { const a = new Uint8Array(n); crypto.getRandomValues(a); return Array.from(a, x => ('0' + x.toString(16)).slice(-2)).join(''); };
 
@@ -130,7 +132,7 @@
   async function trasEntrar(j, como, abrir) {
     if (!j || !j.ok || !j.token) { const e = j && j.error; avisa(e === 'caducado' ? 'Ese enlace ya no vale (caduca a los 30 min y solo sirve una vez). Pide otro.' : e === 'desactivado' ? 'Las cuentas no están disponibles ahora.' : 'No se ha podido entrar. Prueba otra vez.', 5000); if (abrir === true) abrePanel(); return false; }
     ponSesion(j); eligeEntrada('cuenta'); cierraEntrada(); const n = Object.keys(L).length; await sinc();
-    avisa(`✅ Has entrado con ${como}.` + (n ? ' Tus listas de este navegador se han unido a las de tu cuenta.' : ''), 4500);
+    const em = (sesion() || {}).em; avisa(`✅ Has entrado con ${como}` + (em ? ` como ${em}` : '') + '.' + (n ? ' Tus listas de este navegador se han unido a las de tu cuenta.' : ''), 5500);
     if (abrir === true) abrePanel(); else pintaPanel();
     try { dispatchEvent(new Event('cm-sesion')); } catch (e) {}
     return true;
@@ -147,7 +149,7 @@
       const reabre = () => { if (!g || g.desde !== 'bien') abrePanel(); };
       if (q.get('error')) { avisa('Has cancelado la entrada con Google.', 3000); reabre(); return; }
       if (!g || !q.get('state') || q.get('state') !== g.st || Date.now() - g.t > 10 * 60e3) { avisa('La entrada con Google no es válida o ha tardado demasiado. Prueba otra vez.', 4500); reabre(); return; }
-      try { await trasEntrar(await post({a: 'cuenta_google', id_token: q.get('id_token') || '', nonce: g.n}), 'Google', g.desde !== 'bien'); } catch (e) { avisa('No se ha podido entrar con Google. Prueba otra vez.', 4000); reabre(); }
+      ULT_EM = correoDe(q.get('id_token') || ''); try { await trasEntrar(await post({a: 'cuenta_google', id_token: q.get('id_token') || '', nonce: g.n}), 'Google', g.desde !== 'bien'); } catch (e) { avisa('No se ha podido entrar con Google. Prueba otra vez.', 4000); reabre(); }
     }
   }
   const idOk = c => !!(c && c.google && /^[0-9]+-[a-z0-9]+\.apps\.googleusercontent\.com$/.test(c.google_id || ''));
@@ -155,7 +157,7 @@
   async function entraGoogle(desde) {
     const c = await config(); if (!idOk(c)) { avisa('La entrada con Google aún no está preparada.'); return; }
     const g = {n: azar(24), st: azar(16), t: Date.now(), desde: desde || 'panel'}; try { sessionStorage.setItem(GK, JSON.stringify(g)); } catch (e) { avisa('Este navegador no deja guardar la entrada. Prueba con el correo.'); return; }
-    location.assign('https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({client_id: c.google_id, response_type: 'id_token', scope: 'openid',
+    location.assign('https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({client_id: c.google_id, response_type: 'id_token', scope: 'openid email',
       redirect_uri: redirGoogle(), nonce: g.n, state: g.st, prompt: 'select_account'}));
   }
   let ABIERTO = 0;
@@ -197,7 +199,7 @@
     const tok = r && typeof r.credential === 'string' ? r.credential : '', n = GSI_N, desde = GSI_DESDE;
     GSI_N = '';   // el siguiente intento lleva nonce nuevo
     if (!/^[\w-]+\.[\w-]+\.[\w-]+$/.test(tok)) { avisa('No se ha podido entrar con Google. Prueba otra vez.', 4000); repinta(); return; }
-    avisa('Entrando con Google…', 2500);
+    ULT_EM = correoDe(tok); avisa('Entrando con Google…', 2500);
     let j = null; try { j = await post({a: 'cuenta_google', id_token: tok, nonce: n}); } catch (e) { j = null; }
     if (!j) { avisa('No se ha podido entrar con Google (sin conexión con el servidor). Prueba otra vez.', 4500); repinta(); return; }
     const ok = await trasEntrar(j, 'Google', false);
@@ -337,7 +339,7 @@
     const cu = $$('misCu'), s = sesion(), c = await config();
     if (!c.activas) { cu.innerHTML = '<p class="mpeq">Se guardan en este navegador. Si borras los datos del navegador, se pierden.</p>'; return; }
     if (s) { const u = +localStorage.getItem(SK) || 0;
-      cu.innerHTML = `<p>✅ Sesión iniciada (${s.prov === 'google' ? 'con Google' : 'con tu correo'}). Tus listas se sincronizan entre tus dispositivos.<br><span class="mpeq">${u ? 'Última sincronización: ' + new Date(u).toLocaleString('es-ES', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}) : 'Aún sin sincronizar.'}</span></p>` +
+      cu.innerHTML = `<p>✅ Sesión iniciada (${s.prov === 'google' ? 'con Google' : 'con tu correo'}${s.em ? ': <b>' + escH(s.em) + '</b>' : ''}). Tus listas se sincronizan entre tus dispositivos.<br><span class="mpeq">${u ? 'Última sincronización: ' + new Date(u).toLocaleString('es-ES', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}) : 'Aún sin sincronizar.'}</span></p>` +
         '<button type="button" class="mb" data-cu="sinc">🔄 Sincronizar ahora</button><button type="button" class="mb" data-cu="salir">Cerrar sesión en este dispositivo</button>' +
         '<details><summary class="mpeq">Más opciones de la cuenta</summary><button type="button" class="mb" data-cu="todas">Cerrar sesión en todos mis dispositivos</button><button type="button" class="mb" data-cu="exportar">⬇ Descargar todos mis datos</button><button type="button" class="mb mrojo" data-cu="borrar">Borrar mi cuenta</button>' +
         '<p class="mpeq">No guardamos tu nombre, tu correo ni ninguna contraseña: solo una huella del identificador con el que entras y tus listas.</p></details>';
@@ -375,7 +377,10 @@
   async function salir() {   // v3.84: «Cerrar sesión» al final del menú ☰ (Rafael 2026-12-13 00:45)
     const s = sesion(); if (!s) return; try { await sinc(); } catch (e) {}
     try { await post({a: 'cuenta_salir', token: s.t}); } catch (e) {}
-    quitaSesion(); avisa('Sesión cerrada. Tus listas se quedan en este navegador.', 3500); try { pintaPanel(); } catch (e) {}
+    try { localStorage.setItem('e140-listas-salida', JSON.stringify({v: 1, m: L, t: Date.now()})); } catch (e) {}   // copia por si no se llegó a sincronizar
+    quitaSesion(); L = Object.create(null); guardaLocal(); try { pintaFicha(); } catch (e) {}   // v3.89: al salir se vacían las listas de este navegador (ya están en la cuenta): si entra otra cuenta, no hereda las de la anterior
+    try { google.accounts.id.disableAutoSelect(); } catch (e) {}
+    avisa('Sesión cerrada. Tus listas siguen guardadas en tu cuenta.', 3500); try { pintaPanel(); } catch (e) {}
   }
   window.CM_LISTAS = {fichaHtml, abrePanel, sinc, fusiona, salir, conSesion: () => !!sesion(), _L: () => L, _credencial: credencial};   // _credencial: solo para pruebas automáticas
   const arranca = () => { montaPanel(); alVolver(); if (sesion()) sincLuego(2500);
