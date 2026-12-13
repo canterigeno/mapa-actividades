@@ -74,7 +74,13 @@
   let CFG = null;
   async function config() { if (CFG) return CFG; const u = srv(); if (!u) return (CFG = {});
     try { const j = await (await fetch(u + '?a=config', {cache: 'no-cache'})).json(); CFG = (j && j.ok && j.cuentas) || {}; } catch (e) { return {}; }
+    try { localStorage.setItem('e140-cfg', JSON.stringify(CFG)); } catch (e) {}
     return CFG; }
+  // v3.88 (Rafael 2026-12-13 01:25: «tarda 4 o 5 segundos, debería salir al momento»): para la bienvenida se usa al momento la
+  // última config guardada o, la primera vez, la de por defecto (Google sí, correo no; el ID de cliente es público). La del
+  // servidor llega después: si dice que las cuentas están apagadas, se quita el recuadro.
+  const CFG0 = {activas: true, google: true, correo: false, google_id: '184215009852-lft54p2rbdb7lct8dc44trtg6bats6k1.apps.googleusercontent.com'};
+  const configYa = () => { if (CFG) return CFG; try { const x = JSON.parse(localStorage.getItem('e140-cfg') || 'null'); if (x && x.google_id) return x; } catch (e) {} return CFG0; };
   async function post(o, reintentos) { const f = reintentos ? (window.CM_FETCH || fetch) : fetch;
     const r = await f(srv(), {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(o)}); return r.json(); }
   const sesion = () => { try { const s = JSON.parse(localStorage.getItem(TK) || 'null'); return s && /^[0-9a-f]{64}$/.test(s.t) && +s.cad > Date.now() ? s : null; } catch (e) { return null; } };
@@ -179,7 +185,7 @@
     return GSI_P;
   }
   async function iniciaGsi() {
-    const c = await config(); if (!idOk(c) || !await cargaGsi()) return false;
+    const c = CFG || configYa(); if (!idOk(c) || !await cargaGsi()) return false;   // v3.88: no espera al servidor
     if (GSI_ID !== c.google_id || !GSI_N) {   // un nonce nuevo para cada entrada
       GSI_N = azar(24); GSI_ID = c.google_id;
       try { google.accounts.id.initialize({client_id: c.google_id, callback: credencial, nonce: GSI_N, auto_select: false, cancel_on_tap_outside: true,
@@ -247,8 +253,20 @@
   const otroDialogo = () => Array.from(document.querySelectorAll('[role=dialog]')).some(x => x.id !== 'entD' && !x.hidden && getComputedStyle(x).display !== 'none');
   async function bienvenidaCuentas(bienAlEmpezar) {
     if (navigator.webdriver || elegida() || sesion()) return;
-    const c = await config(); if (!c.activas || !(c.google || c.correo) || elegida() || sesion()) return;
     const bd = $$('bienD');
+    if (bd && !bd.hidden && !$$('bienCu')) {   // v3.88: al momento, con la config guardada o la de por defecto
+      const c0 = configYa();
+      if (c0.activas && (c0.google || c0.correo)) {
+        const box = document.createElement('div'); box.id = 'bienCu'; box.className = 'entBien'; box.innerHTML = ENT_HTML(c0);
+        const cj = bd.querySelector('.bcj'), ref = bd.querySelector('.bcj > .actu'); if (ref) ref.after(box); else cj.prepend(box);
+        try { cj.scrollTop = 0; } catch (e) {}
+        enganchaEntrada(box); const g = $$('entG'); if (g && !g.firstChild && c0.google_id) botonGoogle(g, 'bien', 'continue_with');
+        new MutationObserver((m, o) => { if (bd.hidden) { o.disconnect(); if (!elegida() && !sesion()) eligeEntrada('invitado'); const x = $$('bienCu'); if (x) x.remove(); try { google.accounts.id.cancel(); } catch (e) {} } }).observe(bd, {attributes: true, attributeFilter: ['hidden']});
+        config().then(c => { if (!c.activas || !(c.google || c.correo)) { const x = $$('bienCu'); if (x) x.remove(); } else { unToque(); } });
+        return;
+      }
+    }
+    const c = await config(); if (!c.activas || !(c.google || c.correo) || elegida() || sesion()) return;
     if (bd && !bd.hidden) {   // primera visita: dentro de la bienvenida general, arriba (bajo el título); la ventana se sube al principio para que se vea
       if ($$('bienCu')) return;
       const box = document.createElement('div'); box.id = 'bienCu'; box.className = 'entBien'; box.innerHTML = ENT_HTML(c);
@@ -282,6 +300,7 @@
     '#entD{position:fixed;inset:0;z-index:1446;background:#000a;display:flex;align-items:center;justify-content:center;padding:16px}#entD[hidden]{display:none}' +
     '#entD .bcj{position:relative;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:14px;width:min(420px,100%);max-height:calc(100% - 32px);overflow:auto;padding:18px 20px;box-shadow:0 8px 28px #0009;font-size:16px;line-height:1.4;text-align:center}' +
     '#entD h2{margin:4px 0 8px;font-size:20px}.entLogo{display:block;margin:0 auto}#entD .mpeq,.entBien .mpeq{font-size:.85em;opacity:.8}' +
+    '#entD button.entInv,.entBien button.entInv{background:#2e7d32!important;border-color:#2e7d32!important;color:#fff!important}' +
     '#entD button.mb,.entBien button.mb{display:block;width:100%;min-height:48px;margin:8px 0;padding:11px;border:1px solid var(--line);border-radius:24px;background:var(--bg);color:var(--fg);font-size:16px;font-weight:600}' +
     '.entBien{margin:8px 0 12px;padding:10px 12px;border:1px solid #1565c0;border-radius:12px;background:var(--bg);text-align:center}.entBien .entTx{margin:0 0 6px}';
   function montaPanel() {
@@ -360,7 +379,9 @@
   }
   window.CM_LISTAS = {fichaHtml, abrePanel, sinc, fusiona, salir, conSesion: () => !!sesion(), _L: () => L, _credencial: credencial};   // _credencial: solo para pruebas automáticas
   const arranca = () => { montaPanel(); alVolver(); if (sesion()) sincLuego(2500);
-    const bd = $$('bienD'), bienAlEmpezar = !!(bd && !bd.hidden); setTimeout(() => bienvenidaCuentas(bienAlEmpezar), 600); };
+    const bd = $$('bienD'), bienAlEmpezar = !!(bd && !bd.hidden); bienvenidaCuentas(bienAlEmpezar); setTimeout(() => bienvenidaCuentas(bienAlEmpezar || !!(bd && !bd.hidden)), 150);
+    if (!sesion() && !elegida()) { cargaGsi(); }
+    if (bd) new MutationObserver((m, o) => { if (!bd.hidden) { o.disconnect(); bienvenidaCuentas(true); } }).observe(bd, {attributes: true, attributeFilter: ['hidden']}); };
   addEventListener('hashchange', alVolver);   // enlace abierto en una pestaña donde el mapa ya estaba abierto
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arranca); else arranca();
 })();
