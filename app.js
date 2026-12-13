@@ -1,3 +1,4 @@
+// CanterMaps v3.95 (2026-12-13 02:20, tarea icono barrancos al inicio — Rafael por voz 01:59 «Sí» a mover el icono al inicio que da la fuente; 02:00 «ubicación aproximada en AMARILLO; en cuanto tenga parking se quita todo»): icono del barranco en el inicio de la fuente (datos, herramientas/inicio_barrancos.py); barrancos apx en amarillo (icoTipo/apxDe), línea «📍 Ubicación aproximada…» con botón GPS en la ficha; al marcar parking en el navegador, rehaz() quita el amarillo.
 // CanterMaps v3.79: ampliación parcial de Wikiloc desde Infobarrancos; tabla v172. Solo PRUEBAS.
 // CanterMaps v3.78 (2026-12-12 14:01, tarea en la nube Wikiloc — petición de Rafael 10:46–10:55): apartado «🥾 Ruta en Wikiloc» en la ficha de barranco con el enlace OFICIAL (el que pone la ficha del barranco en su fuente: OpenCanyon, Descente-Canyon, mapa de Infobarrancos; columna wl, origen en propuestas/wikiloc-enlaces.json); si no hay, «➕ Añadir enlace a la ruta de Wikiloc» → propuesta tipo 'wikiloc' (solo https://*.wikiloc.com, nunca la descarga). Datos tabla v171. Solo PRUEBAS.
 // CanterMaps v3.77 (2026-12-12 13:30, tarea en la nube «parking en todas las actividades» — Rafael 12:40–12:42): PARKING en TODAS las actividades: además de barrancos, ferratas, cuevas y refugios, también esquí nórdico y alpino y las capas aparte (escalada de todas las fuentes, Camptocamp —travesía, raquetas, alpinismo, escalada—, invierno OSM / Data ES, barrancos de OpenCanyon y refugios de Refuges.info) con «📍 Marcar parking» y propuesta (pseudo-puntos YP; límites: escalada 3 km, nórdico y alpino 10 km, travesía, raquetas y alpinismo 15 km). En el «¿Fuiste?», pregunta del parking: con parking «¿Está bien el parking?» Sí / No, está mal / Hay otro; sin parking «¿Dónde aparcaste?» con «📍 Marcarlo en el mapa» (lo marcado va como propuesta; la respuesta va en el item como pkq). El «¿Fuiste?» se arma también en refugios, nórdico, alpino y montaña/invierno/refugios de las capas aparte. Ningún parking deducido ni dato nuevo.
@@ -406,7 +407,7 @@ function normal(o) {
     comb:String(o.comb || '').toLowerCase(), restr:o.restr || '', ep:o.epoca || '', pt, pg, de:o.desc || '', url:o.url || '', cau:o.caudal || '', fu:o.fuente || '', pr:o.prov || '', cc:o.ccaa || '', pn:o.pnota || '', pf:o.pfu || '', est, ek,
     ps: num(o.ps_lat) != null ? {la: num(o.ps_lat), lo: num(o.ps_lon), fu: o.ps_fu || '', d: !!(o.ps_d & 1) || pkDedRe.test(o.ps_fu || ''), a: !!(o.ps_d & 2) || pkSARe.test(o.ps_fu || '')} : null,   // v3.47: d = POSIBLE parking (deducido)
     pi: num(o.pi_lat) != null ? {la: num(o.pi_lat), lo: num(o.pi_lon), fu: o.pi_fu || '', d: !!(o.pi_d & 1) || pkDedRe.test(o.pi_fu || ''), a: !!(o.pi_d & 2) || pkSARe.test(o.pi_fu || '')} : null,
-    topo: enl(o.topo), acc: enl(o.acceso), si: o._si != null ? !!o._si : sinInfo(o, t), nt: o._nt != null ? +o._nt : enl(o.topo).length, det: o._si == null, g: o._g, nd: t === 'c' ? String(o.nd || '') : '', rm: t === 'b' ? num(o.rm) : null, wl: t === 'b' ? enl(o.wl).filter(x => wlOk(x.u)) : [],   // v3.77: wl = rutas de Wikiloc enlazadas por la fuente
+    topo: enl(o.topo), acc: enl(o.acceso), si: o._si != null ? !!o._si : sinInfo(o, t), nt: o._nt != null ? +o._nt : enl(o.topo).length, det: o._si == null, g: o._g, nd: t === 'c' ? String(o.nd || '') : '', rm: t === 'b' ? num(o.rm) : null, apx: t === 'b' && !!+o.apx, wl: t === 'b' ? enl(o.wl).filter(x => wlOk(x.u)) : [],   // v3.77: wl = rutas de Wikiloc enlazadas por la fuente
     ...(t === 'f' ? {kf: o.kf || '', desn: num(o.desn), lonm: num(o.lonm), ori: o.ori || '', alt0: num(o.alt0), prc: o.precio || '', web: /^https?:\/\//.test(o.web || '') ? o.web : ''} : {})};   // v3.73: ficha de ferrata completa (kf grado de la fuente, desnivel, longitud, orientación, altitud de inicio, precio, web oficial)   // v2.26: rm = rápel máximo (m)   // v1.97: nd = motivo de «sin interés deportivo»
 }
 // E-063: enlaces «fuente|texto|url ‖ …» (topografías y accesos; solo enlaces a la web de origen, en el orden de la tabla: Espeleoclub Viana primero)
@@ -837,7 +838,7 @@ function fichaParkings(p) {
       : `<div class="pkr"><span class="pkb" style="background:${PK[k].col}">${PK[k].ic}</span> <b>${nom}</b> <small>(${PK[k].sub})</small>: sin verificar — mira la reseña o Wikiloc · ${marca}</div>`;
     if (x.d) return `<div class="pkr pkdedr"><span class="pkb pkdedb" style="background:${PKDED_COL}">${uno ? 'P' : PK[k].ic}?</span> <b class="pkdedt">${pkDedTxt(x)}</b>${uno ? '' : ` <small>(${PK[k].sub})</small>`}<br><small>No es un parking marcado para este barranco por la fuente: compruébalo antes de ir.</small><br><a class="navb" href="${ir(x.la, x.lo)}" target="_blank" rel="noopener" title="Cómo llegar a este posible parking (GPS)" aria-label="Cómo llegar a este posible parking (GPS)">${GPSI} GPS al posible parking</a> <button type="button" class="pkmap" data-on="verPk" data-a="${encA(p.id, k)}">🗺 Mapa</button> · ${marca}${otro}<br><small>Origen: ${origen(x.fu)}</small></div>`;   // v3.47
     return `<div class="pkr"><span class="pkb" style="background:${PK[k].col}">${uno ? 'P' : PK[k].ic}</span> <b>${nom}</b>${uno ? '' : ` <small>(${PK[k].sub})</small>`}<br><a class="navb" href="${ir(x.la, x.lo)}" target="_blank" rel="noopener" title="Cómo llegar a este parking (GPS)" aria-label="Cómo llegar a este parking (GPS)">${GPSI} GPS ${uno ? 'al parking' : k === 's' ? 'al parking de arriba' : 'al parking de abajo'}</a> <button type="button" class="pkmap" data-on="verPk" data-a="${encA(p.id, k)}">🗺 Mapa</button> · ${marca}${otro}<br><small>Origen: ${origen(x.fu)}</small></div>`; };
-  return `<div class="pks">${kinds.map(fila).join('')}${gpsPuntos(p)}</div>`;
+  return `<div class="pks">${apxLinea(p)}${kinds.map(fila).join('')}${gpsPuntos(p)}</div>`;
 }
 // v3.93 (Rafael 2026-12-13 01:57): NUNCA «GPS al punto del mapa» (no dice qué es). Solo botones con nombre: inicio / final del barranco
 // (coordenadas que da la fuente, p. ej. OpenCanyon «Inicio del Cañón» / «Final del Cañón»), boca de la cueva, refugio, etc.
@@ -845,6 +846,8 @@ function fichaParkings(p) {
 function gpsQue(t) { return {c: 'a la boca de la cueva', r: 'al refugio', f: 'al inicio de la ferrata', p: 'al sitio de pernocta', a: 'al punto de agua', v: 'al punto de vaciado', n: 'a la estación de esquí nórdico', u: 'a la estación de esquí', d: 'a las duchas', w: 'al área', l: 'al pueblo'}[t] || ('a: ' + String(BNOM[t] || 'este sitio').toLowerCase()); }
 function gpsQueY(y) { return {z: 'a la zona de escalada', k: 'a la escuela de escalada', r: 'al refugio', b: 'al barranco (punto de OpenCanyon)', m: 'al punto de la ruta (Camptocamp)', n: 'al punto de la ruta (OpenStreetMap)'}[y.y] || 'a este sitio'; }
 function gpsDeEnlace(x) { const m = /[?&]q=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/.exec(x.u || '') || /(-?\d{1,2}\.\d{3,}),\s*(-?\d{1,3}\.\d{3,})/.exec(x.t || ''); return m ? [+m[1], +m[2]] : null; }
+// v3.95: línea de UBICACIÓN APROXIMADA, la primera del bloque de parkings (bien visible); desaparece sola en cuanto hay parking (apxDe)
+function apxLinea(p) { return apxDe(p) ? `<div class="pkr pkapx"><b>📍 Ubicación aproximada del barranco: compruébala en la reseña</b><br><small>No es un inicio dado por la fuente y no hay parking conocido. Si lo conoces, márcalo abajo.</small><br><a class="navb" href="${ir(p.la, p.lo)}" target="_blank" rel="noopener" title="Cómo llegar a la ubicación aproximada del barranco (GPS)" aria-label="Cómo llegar a la ubicación aproximada del barranco (GPS)">${GPSI} GPS a la ubicación aproximada del barranco</a></div>` : ''; }
 function gpsPuntos(p) {
   const bt = (la, lo, txt) => `<a class="navb" href="${ir(la, lo)}" target="_blank" rel="noopener" title="Cómo llegar: ${txt} (GPS)" aria-label="Cómo llegar: ${txt} (GPS)">${GPSI} GPS ${txt}</a>`;
   if (p.t === 'b') { const acc = p.acc || []; let ini = null, fin = null;
@@ -1146,6 +1149,8 @@ Object.assign(ACT_SVG, {
   N: c => `<circle cx='10' cy='10' r='8.8' fill='${c}' stroke='#fff' stroke-width='1.3'/><g stroke='#fff' stroke-width='1.6' stroke-linecap='round' fill='none'><path d='M3.6 14.6h12.8M4.4 16.6h12.8M12 6.4 9.8 9.6l2.4 1.8-1.4 3.2M8.2 8.2l1.6 1.4M13.6 8 14.4 14'/></g><circle cx='12.6' cy='4.4' r='1.6' fill='#fff'/>`,   // v3.42: esquí nórdico = fondista con sus dos esquís
   G: c => `<path d='M2.4 7.4H9V5.9H7V3.6h6v2.3h-2v1.5h3.4a3.2 3.2 0 0 1 3.2 3.2v1.8h-3.2v-1.6H2.4z' fill='${c}' stroke='#fff' stroke-width='1.3' stroke-linejoin='round'/>`
     + `<path d='M16 13.4c0 0-1.8 2.3-1.8 3.4a1.8 1.8 0 0 0 3.6 0c0-1.1-1.8-3.4-1.8-3.4z' fill='${c}' stroke='#fff' stroke-width='1.1'/>`,
+  BA: c => `<g fill='none' stroke='#5d4a00' stroke-width='5.4'><circle cx='10' cy='12.4' r='4.6'/><circle cx='10' cy='4.3' r='2.3'/></g>`   // v3.95: barranco de ubicación aproximada (amarillo con halo oscuro)
+    + `<g fill='none' stroke='${c}' stroke-width='2.8'><circle cx='10' cy='12.4' r='4.6'/><circle cx='10' cy='4.3' r='2.3'/></g>`,
   B: c => `<g fill='none' stroke='#fff' stroke-width='5'><circle cx='10' cy='12.4' r='4.6'/><circle cx='10' cy='4.3' r='2.3'/></g>`
     + `<g fill='none' stroke='${c}' stroke-width='2.6'><circle cx='10' cy='12.4' r='4.6'/><circle cx='10' cy='4.3' r='2.3'/></g>`
     + `<path d='M1.6 18.6C5 16 6.2 9.8 10 9.6s4.8 4 8.4.4' fill='none' stroke='#000a' stroke-width='3.4' stroke-linecap='round'/>`
@@ -1161,7 +1166,12 @@ Object.assign(ACT_SVG, {
   D: c => `<circle cx='10' cy='10' r='8.6' fill='${c}' stroke='#fff' stroke-width='1.3'/><path d='M5 5.2h4.4A2.6 2.6 0 0 1 12 7.8v.6' fill='none' stroke='#fff' stroke-width='1.7' stroke-linecap='round'/>`
     + `<path d='M8.6 8.4h6.8l-1.2 2H9.8z' fill='#fff'/><path d='M10 12.6V14M12 12.6V15M14 12.6V14' stroke='#fff' stroke-width='1.3' stroke-linecap='round'/>`});
 function icoX(k) { return icoAct(k === 'v' ? 'V' : k === 'h' ? 'D' : 'G', XK[k].c); }   // agua, vaciado y duchas (capas aparte)
-function icoTipo(p) { return p.t === 'c' ? icoAct('K', CUEVA) : p.t === 'r' ? icoAct('Q', REFU) : p.t === 'n' ? icoAct('N', NORD) : p.t === 'u' ? icoAct('U', ALP) : icoAct('B', color(p)); }   // v3.42: N esquí nórdico   // barrancos, cuevas y refugios
+// v3.95 (Rafael por voz 2026-12-13 02:00): UBICACIÓN APROXIMADA de un barranco = su icono NO está en un inicio dado por una fuente y NO
+// tiene parking (la tabla trae apx = 1, lo calcula herramientas/inicio_barrancos.py). Se pinta en AMARILLO con halo oscuro. Regla automática:
+// en cuanto tenga parking (de la fuente o marcado en este navegador) deja de ser aproximado: sin amarillo, sin la línea y con su parking.
+const APX_COL = '#ffd600';
+const apxDe = p => !!(p && p.t === 'b' && p.apx && !p.ps && !p.pi);
+function icoTipo(p) { if (apxDe(p)) return icoAct('BA', APX_COL); return p.t === 'c' ? icoAct('K', CUEVA) : p.t === 'r' ? icoAct('Q', REFU) : p.t === 'n' ? icoAct('N', NORD) : p.t === 'u' ? icoAct('U', ALP) : icoAct('B', color(p)); }   // v3.42: N esquí nórdico   // barrancos, cuevas y refugios
 // TOQUE FÁCIL (v1.90): en pantallas táctiles cada icono tiene ~44 px de zona de toque (CSS ::before) y, si caen varios puntos bajo el
 // dedo, se abre el MÁS CERCANO al toque (tq). Si el toque cae en el mapa pero a menos de TQ_R px de un punto, se abre ese punto.
 const TQ_R = (() => { try { return matchMedia('(pointer: coarse)').matches ? 28 : 12; } catch (e) { return 12; } })();
@@ -2198,7 +2208,8 @@ function aplicaMios() {
     ['s', 'i'].forEach(k => { const c = k === 's' ? 'ps' : 'pi';
       p[c] = m[k] && m[k].x ? null : m[k] ? {la: m[k].la, lo: m[k].lo, a: !!m[k].sa, fu: `Marcado a mano en la web el ${m[k].f.slice(0, 10)}${m[k].sa ? ' [sin asignar]' : ''} (manda sobre la fuente)`} : ORIG[p.id][c]; }); });
 }
-function rehaz() { aplicaMios(); for (const i in YP) pkAplica(YP[i]); aplicar(); }   // v3.77: también los pseudo-puntos de las capas aparte
+function rehaz() { aplicaMios(); P.forEach((p, i) => { if (p.t === 'b' && p.apx && MK[i]) { const ic = icoTipo(p); if (MK[i].options.icon !== ic) MK[i].setIcon(ic); } });   // v3.95: amarillo fuera en cuanto hay parking
+  for (const i in YP) pkAplica(YP[i]); aplicar(); }   // v3.77: también los pseudo-puntos de las capas aparte
 let MARCANDO = null;
 function avisoMarca(t) { $('marca').hidden = !t; $('marcaTxt').innerHTML = t || ''; }
 // v1.25 (E-067, corrección de Rafael 2026-11-25 10:38): UN solo flujo. «📍 Marcar parking» pone un marcador POR DEFECTO en la posición
@@ -2494,7 +2505,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.94';
+const APP_V = 'v3.95';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
@@ -3080,7 +3091,7 @@ function actSync() {
   [['z', A.has('s')], ['m', A.size > 0]].forEach(([v, on]) => { const e = document.querySelector('#yInt .cy[value=' + v + ']'); if (e && e.checked !== on) { e.checked = on; e.dispatchEvent(new Event('change')); } });
 }
 document.querySelectorAll('.act').forEach(e => e.addEventListener('change', actSync));
-if ($('leyIco2')) $('leyIco2').innerHTML = [['B', COL.azul, 'barranco (descensor en ocho)'], ['K', CUEVA, 'cueva (casco con frontal)'], ['Q', REFU, 'refugio'], ['N', NORD, 'esquí nórdico (estación o circuitos de fondo)'], ['U', ALP, 'esquí alpino (estación)'],
+if ($('leyIco2')) $('leyIco2').innerHTML = [['B', COL.azul, 'barranco (descensor en ocho)'], ['BA', APX_COL, 'barranco de ubicación aproximada (amarillo: sin inicio de la fuente ni parking; compruébala en la reseña)'], ['K', CUEVA, 'cueva (casco con frontal)'], ['Q', REFU, 'refugio'], ['N', NORD, 'esquí nórdico (estación o circuitos de fondo)'], ['U', ALP, 'esquí alpino (estación)'],
   ['T', COL.verde, 'camping'], ['G', XK.f.c, 'agua (grifo)'], ['V', XK.v.c, 'vaciado'], ['D', DU_AZ, 'ducha (consta que se puede usar)'], ['D', XK.h.c, 'ducha (sin constancia; lo normal es que sí)']]
   .map(([k, c, t]) => '<span style="white-space:nowrap">' + actSvg(k, c, 16) + ' ' + t + '</span>').join(' · ');   // v1.90
 if ($('leyIco')) $('leyIco').innerHTML = [['s', 'escalada (mosquetón)'], ['e', 'esquí de travesía'], ['r', 'raquetas'], ['a', 'alpinismo (crampón)'], ['c', 'crestas'], ['h', 'hielo y mixto'], ['f', 'vía ferrata (escalera)']]

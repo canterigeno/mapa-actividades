@@ -1,0 +1,306 @@
+{
+ "que": "Barrancos cuyo «Inicio del barranco» de la fuente NO se ha usado para el icono (más de 5 km del punto o de otra provincia, estimado con las 7 filas más cercanas). Lo genera herramientas/inicio_barrancos.py en cada pasada. Para aceptar uno: corrige el punto o el enlace de la fuente en datos.json, o pon el punto a mano y algo en «fija».",
+ "n": 20,
+ "barrancos": [
+  {
+   "id": "B-IB-0023",
+   "nombre": "Garganta Vadillo",
+   "prov": "Cáceres",
+   "punto": [
+    40.14911,
+    -5.59738
+   ],
+   "inicio_fuente": [
+    40.15544,
+    -5.66122
+   ],
+   "fuente": "OpenCanyon",
+   "motivo": "el inicio está a 5.5 km del punto (más de 5 km)"
+  },
+  {
+   "id": "B-IB-0161",
+   "nombre": "Barranco de Espantaperros, Barranco del Salar, Tajo del Espantaperros",
+   "prov": "Granada",
+   "punto": [
+    37.0551,
+    -4.0503
+   ],
+   "inicio_fuente": [
+    37.14891,
+    -4.06209
+   ],
+   "fuente": "OpenCanyon",
+   "motivo": "el inicio está a 10.5 km del punto (más de 5 km)"
+  },
+  {
+   "id": "B-IB-0250",
+   "nombre": "Barranco del Río Carbó",
+   "prov": "Castelló/Castellón",
+   "punto": [
+    40.243,
+    -0.388
+   ],
+   "inicio_fuente": [
+    40.20278,
+    -0.41778
+   ],
+   "fuente": "OpenCanyon",
+   "motivo": "el inicio está a 5.1 km del punto (más de 5 km)"
+  },
+  {
+   "id": "B-IB-0284",
+   "nombre": "Barranc del Racó del Patorrat",
+   "prov": "Teruel",
+   "punto": [
+    40.743,
+    0.174
+   ],
+   "inicio_fuente": [
+    40.7086,
+    0.2183
+   ],
+   "fuente": "OpenCanyon",
+   "motivo": "el inicio está a 5.3 km del punto (más de 5 km)"
+  },
+  {
+   "id": "B-IB-0368",
+   "nombre": "Torrent de Caners",
+   "prov": "Lleida",
+   "punto": [
+    42.248,
+    1.168
+   ],
+   "inicio_fuente": [
+    42.23826,
+    1.24317
+   ],
+   "fuente": "OpenCanyon",
+   "motivo": "el inicio está a 6.3 km del punto (más de 5 km)"
+  },
+  {
+   "id": "B-IB-0474",
+   "nombre": "Riega del Muro de Peñallana",
+   "prov": "Cantabria",
+   "punto": [
+    43.13,
+    -3.72
+   ],
+   "inicio_fuente": [
+    43.15778,
+    -3.78222
+   ],
+   "fuente": "OpenCanyon",
+   "motivo": "el inicio está a 5.9 km del punto (más de 5 km)"
+  },
+  {
+   "id": "B-IB-0504",
+   "nombre": "Barranc de la Font de l Atzur",
+   "prov": "Lleida",
+   "punto": [
+    42.025,
+    1.08
+   ],
+   "inicio_fuente": [
+    41.97944,
+    1.07361
+   ],
+   "fuente": "OpenCanyon",
+   "motivo": "el inicio está a 5.1 km del punto (más de 5 km)"
+  },
+  {
+   "id": "B-IB-0565",
+   "nombre": "Barranc de Sant Marti Boi",
+   "prov": "Lleida",
+   "punto": [
+    42.5214,
+    0.8337
+   ],
+   "inicio_fuente": [
+    42.503,
+    0.891
+   ],
+   "fuente": "OpenCanyon",
+   "motivo": "el inicio está a 5.1 km del punto (más de 5 km)"
+  },
+  {
+   "id": "B-IB-0696",
+   "nombre": "Barranco de Alisos",
+   "prov": "Cáceres",
+   "punto": [
+    40.251,
+    -6.721
+   ],
+   "inicio_fuente": [
+    40.20167,
+    -6.71667
+   ],
+   "fuente": "OpenCanyon",
+   "motivo": "el inicio está a 5.5 km del punto (más de 5 km)"
+  },
+  {
+   "id": "B-IB-1101",
+   "nombre": "Barranco del Bolbo Negro",
+   "prov": "Murcia",
+   "punto": [
+    38.209,
+    -1.838
+   ],
+   "inicio_fuente": [
+    38.18944,
+    -1.89167
+   ],
+   "fuente": "OpenCanyon",
+   "motivo": "el inicio está a 5.2 km del punto (más de 5 km)"
+  },
+  {
+   "id": "B-IB-1134",
+   "nombre": "Barranco del Río Barbanza",
+   "prov": "A Coruña",
+   "punto": [
+    42.656,
+    -8.947
+   ],
+   "inicio_fuente": [
+    42.60306,
+    -8.93861
+   ],
+   "fuente": "OpenCanyon",
+   "motivo": "el inicio está a 5.9 km del punto (más de 5 km)"
+  },
+  {
+   "id": "B-IB-1195",
+   "nombre": "Torrente de l Arija Sup",
+   "prov": "Barcelona",
+   "punto": [
+    42.266,
+    2.042
+   ],
+   "inicio_fuente": [
+    42.26183,
+    2.07116
+   ],
+   "fuente": "OpenCanyon",
+   "motivo": "el inicio parece de otra provincia (Girona, 6 de sus 7 vecinos; la fila dice Barcelona)"
+  },
+  {
+   "id": "B-IB-1369",
+   "nombre": "Barranco de Ferreras",
+   "prov": "Huesca",
+   "punto": [
+    42.72,
+    -0.166
+   ],
+   "inicio_fuente": [
+    42.6943,
+    -0.1064
+   ],
+   "fuente": "OpenCanyon",
+   "motivo": "el inicio está a 5.6 km del punto (más de 5 km)"
+  },
+  {
+   "id": "B-IB-1446",
+   "nombre": "Cascada del Médico",
+   "prov": "Soria",
+   "punto": [
+    41.956,
+    -2.81
+   ],
+   "inicio_fuente": [
+    41.94192,
+    -2.89178
+   ],
+   "fuente": "OpenCanyon",
+   "motivo": "el inicio está a 6.9 km del punto (más de 5 km)"
+  },
+  {
+   "id": "B-IB-1480",
+   "nombre": "Barranco Saltukun",
+   "prov": "Bizkaia/Vizcaya",
+   "punto": [
+    43.079,
+    -2.86
+   ],
+   "inicio_fuente": [
+    43.1075,
+    -2.91139
+   ],
+   "fuente": "OpenCanyon",
+   "motivo": "el inicio está a 5.2 km del punto (más de 5 km)"
+  },
+  {
+   "id": "B-IB-1500",
+   "nombre": "Caleyón de las Barbadas",
+   "prov": "Asturias",
+   "punto": [
+    43.289,
+    -4.744
+   ],
+   "inicio_fuente": [
+    43.3325,
+    -4.70417
+   ],
+   "fuente": "OpenCanyon",
+   "motivo": "el inicio está a 5.8 km del punto (más de 5 km)"
+  },
+  {
+   "id": "B-IB-1578",
+   "nombre": "Barranco de Bandujo",
+   "prov": "Asturias",
+   "punto": [
+    43.215,
+    -6.063
+   ],
+   "inicio_fuente": [
+    43.25028,
+    -6.01694
+   ],
+   "fuente": "OpenCanyon",
+   "motivo": "el inicio está a 5.4 km del punto (más de 5 km)"
+  },
+  {
+   "id": "B-IB-1731",
+   "nombre": "Barranco de La Sobaquera",
+   "prov": "Santa Cruz de Tenerife",
+   "punto": [
+    28.3554,
+    -16.894
+   ],
+   "inicio_fuente": [
+    28.3646,
+    -16.8151
+   ],
+   "fuente": "OpenCanyon",
+   "motivo": "el inicio está a 7.8 km del punto (más de 5 km)"
+  },
+  {
+   "id": "B-IB-1904",
+   "nombre": "Barranco de Berriel",
+   "prov": "Las Palmas",
+   "punto": [
+    27.83,
+    -15.541
+   ],
+   "inicio_fuente": [
+    27.78935,
+    -15.51579
+   ],
+   "fuente": "OpenCanyon",
+   "motivo": "el inicio está a 5.2 km del punto (más de 5 km)"
+  },
+  {
+   "id": "B-IB-1994",
+   "nombre": "Torrent de Cerdanyés",
+   "prov": "Lleida",
+   "punto": [
+    42.085,
+    1.16
+   ],
+   "inicio_fuente": [
+    42.01423,
+    1.17523
+   ],
+   "fuente": "OpenCanyon",
+   "motivo": "el inicio está a 8.0 km del punto (más de 5 km)"
+  }
+ ]
+}

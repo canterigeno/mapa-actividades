@@ -36,11 +36,12 @@ XDET_TROZO = 4000      # filas de cada xd-<F>-<k>
 G0 = 1000000           # desplazamiento de gi por fichero extra
 # Lo que la web necesita al arrancar (marcadores, iconos, filtros, buscador, contadores). desc solo en pernocta: calidad() la usa para el color.
 BASE = ['id', 't', 'nombre', 'zona', 'lat', 'lon', 'plat', 'plon', 'lv', 'V', 'A', 'C', 'K', 'ta', 'td', 'tr', 'comb', 'pt', 'pg',
-        'prov', 'ccaa', 'ps_lat', 'ps_lon', 'pi_lat', 'pi_lon', 'rm', 'nd', 'restr', 'pnota']
+        'prov', 'ccaa', 'ps_lat', 'ps_lon', 'pi_lat', 'pi_lon', 'rm', 'nd', 'restr', 'pnota',
+        'apx']   # v3.95: barranco con UBICACIÓN APROXIMADA (amarillo); la pone herramientas/inicio_barrancos.py
 DETALLE = ['desc', 'url', 'caudal', 'fuente', 'pfu', 'ps_fu', 'pi_fu', 'topo', 'acceso', 'epoca',
            'kf', 'desn', 'lonm', 'ori', 'alt0', 'precio', 'web',   # v3.73: ficha de ferrata (solo filas f)
            'wl']   # v3.77: rutas de Wikiloc que enlaza la ficha del barranco en su fuente («fuente|página de la fuente|enlace ‖ …»)
-NO_WEB = ['oculto', 'color', 'fija', 'posm', 'geo']   # la web no los usa (oculto: esas filas ni se publican; geo → _g)
+NO_WEB = ['oculto', 'color', 'fija', 'posm', 'geo', 'lat0', 'lon0']   # v3.95: lat0/lon0 = punto del barranco antes de moverlo al inicio (para volver atrás)   # la web no los usa (oculto: esas filas ni se publican; geo → _g)
 PERNOCTA = ('p', 'pernocta')
 js = TB.js
 
@@ -102,7 +103,8 @@ def genera():
     def por_columnas(filas):   # gi en saltos desde la anterior; la 1.ª, desde -1
         gis = [f[0] for f in filas]
         return js({'n': len(filas), 'gi': [b - a for a, b in zip([-1] + gis, gis)],
-                   'c': {k: [f[i + 1] for f in filas] for i, k in enumerate(bcols)}})
+                   'c': {k: [f[i + 1] for f in filas] for i, k in enumerate(bcols)
+                         if k != 'apx' or any(f[i + 1] for f in filas)}})   # v3.95: apx solo donde hay alguno (las cuevas ocultas no cambian)
     base_txt = por_columnas(base_rows)
     nb = f'base-{h(base_txt)}.json'; archivos[nb] = base_txt
     det_txt = lambda rs: js({'cols': ['gi'] + det_c, 'rows': rs})

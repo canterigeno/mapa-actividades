@@ -1,3 +1,4 @@
+# v3.95 (2026-12-13, tarea icono barrancos al inicio — Rafael 01:59/02:00): también herramientas/inicio_barrancos.py (icono en el inicio de la fuente y regla automática de la ubicación aproximada).
 # v3.39 (2026-12-10, Rafael 12:44): ANTES de partir, herramientas/recoloca.py mueve las cuevas ocultas por defecto (nd/sinInfo) que los
 # agentes añadan a datos.json a datos-extra/<PREF>.json (y sustituye las que ya estén allí si llega una fila con el mismo id), con
 # geo/T.json alineado. Así datos.json no crece sin límite. Ver herramientas/tabla.py y LEEME-DATOS.md.
@@ -10,7 +11,7 @@ name: Trozos de datos
 on:
   push:
     branches: [main]
-    paths: ['datos.json', 'datos-extra/**', 'geo/T.json', 'geo/lugares-admin.json', 'herramientas/partir_datos.py', 'herramientas/recoloca.py', 'herramientas/tabla.py', '.github/workflows/trozos.yml']
+    paths: ['datos.json', 'datos-extra/**', 'geo/T.json', 'geo/lugares-admin.json', 'herramientas/partir_datos.py', 'herramientas/inicio_barrancos.py', 'herramientas/recoloca.py', 'herramientas/tabla.py', '.github/workflows/trozos.yml']
   workflow_run:
     workflows: ['Verificador de fuentes', 'Espeleoíndex (coordenadas aproximadas)']
     types: [completed]
@@ -33,8 +34,9 @@ jobs:
           for i in 1 2 3 4 5; do
             git fetch -q origin "$RAMA" && git reset -q --hard "origin/$RAMA"   # siempre sobre lo último
             python3 herramientas/recoloca.py
+            python3 herramientas/inicio_barrancos.py   # v3.95: icono del barranco en el inicio de la fuente; «apx» (amarillo) solo sin inicio ni parking
             python3 herramientas/partir_datos.py
-            git add -A trozos datos.json datos-extra geo/T.json
+            git add -A trozos datos.json datos-extra geo/T.json propuestas/inicio-barrancos-dudosos.json
             if git diff --cached --quiet; then echo "trozos/ ya estaba al día"; exit 0; fi
             git commit -qm "Trozos de datos regenerados (y cuevas ocultas recolocadas en datos-extra/) ($(date -u +%F' '%H:%M) UTC, workflow)"
             if git push -q origin "HEAD:$RAMA"; then echo "subido"; exit 0; fi
