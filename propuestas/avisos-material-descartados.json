@@ -1,5 +1,5 @@
 {
- "_nota": "Elementos quitados de propuestas/avisos-material-nuevos.json al revisarlos, con el motivo de cada uno, para poder recuperarlos. clasificacion: ruido (no es un aviso) · ya_publicado (mismo aviso que uno de avisos-material.json: ver aviso_id) · fuera_de_alcance (aviso real, pero anterior a diciembre de 2016 o de material que no es de montaña: arboricultura, trabajos verticales, parques de aventura, caza) · publicado_ahora (aviso legítimo que se pasó a avisos-material.json en esta revisión). herramientas/avisos_material.py lee las «url» de este archivo para no volver a proponerlas. Para recuperar uno: copiarlo a «nuevos» o «pendientes» de avisos-material-nuevos.json y borrarlo de aquí. Desde el 2026-12-13 12:31 el material que no es de montaña SÍ se publica (decisión de Rafael): «fuera_de_alcance» queda solo para lo anterior a diciembre de 2016.",
+ "_nota": "Elementos quitados de propuestas/avisos-material-nuevos.json al revisarlos, con el motivo de cada uno, para poder recuperarlos. clasificacion: ruido (no es un aviso) · ya_publicado (mismo aviso que uno de avisos-material.json: ver aviso_id) · fuera_de_alcance (ya no se usa: desde el 2026-12-13 no se descarta nada por antiguo ni por no ser de montaña) · sin_fuente_oficial (aviso real del que solo hay fuentes no admitidas: foros, tiendas, blogs) · publicado_ahora (aviso legítimo que se pasó a avisos-material.json en esta revisión). herramientas/avisos_material.py lee las «url» de este archivo para no volver a proponerlas. Para recuperar uno: copiarlo a «nuevos» o «pendientes» de avisos-material-nuevos.json y borrarlo de aquí. Desde el 2026-12-13 12:31 el material que no es de montaña SÍ se publica y desde las 12:57 NO hay fecha mínima (decisiones de Rafael): todo lo que estaba como «fuera_de_alcance» se ha publicado, salvo lo que no tiene fuente oficial.",
  "revisiones": [
   {
    "fecha": "2026-12-13 12:20 (Madrid)",
@@ -30,6 +30,17 @@
    },
    "avisos_publicados": 9,
    "nota": "9 entradas dan 9 avisos: las dos de TREEREX/Triple Lock son un solo aviso y la de SWAN EASYFIT y NEWTON son dos."
+  },
+  {
+   "fecha": "2026-12-13 13:20 (Madrid)",
+   "por": "tarea avisos de material, tercera tanda (Fable), decisiones de Rafael por voz 2026-12-13 12:57–12:59",
+   "resumen": {
+    "fuera_de_alcance → publicado_ahora": 9,
+    "fuera_de_alcance → sin_fuente_oficial (Singing Rock, solo foro)": 1,
+    "pendientes publicados (CONECTO, Tendon Master Pro 9.2, cascos La Sportiva, Pieps JetForce 2018)": 4
+   },
+   "avisos_publicados": 21,
+   "nota": "Las 9 entradas recuperadas dan 6 avisos (CONECTO ×2 entradas, DMM gate pusher ×2 y Syncro ×2 son un aviso cada uno). Además se publicaron 3 de las dudas (Tendon, La Sportiva, JetForce 2018) y 12 avisos antiguos que nunca se habían propuesto, leídos en las páginas oficiales de DMM (arneses 2016, Dragon 2011 y 2010), Wild Country (Rocks 2013, Helium, Ropeman 3 y set de ferrata 2012), Salewa (Civetta II / Vertigo 400, sets de ferrata, Verbier 26 Pro ABS, Hot G2 Bent) y Black Diamond (JetForce 2015)."
   }
  ],
  "descartados": [
@@ -142,15 +153,17 @@
   },
   {
    "lista": "nuevos",
-   "clasificacion": "fuera_de_alcance",
-   "motivo": "Ya no se descarta por no ser de montaña (decisión de Rafael, 2026-12-13 12:31), pero el aviso original de CONECTO parece de noviembre de 2013 (anterior a diciembre de 2016) y solo el suplemento es del 20/09/2018: queda como duda para Rafael en «pendientes» de avisos-material-nuevos.json.",
+   "clasificacion": "publicado_ahora",
+   "motivo": "Recuperado: Rafael decidió (voz, 2026-12-13 12:57) que no hay fecha mínima; lo de «desde diciembre de 2016» fue un error. Leído en la fuente oficial y publicado en avisos-material.json.",
    "marca": "Edelrid",
    "url": "https://edelrid.com/ch-en/service/recalls/warning-conecto",
    "titulo": "View now",
    "origen": "índice de la marca",
    "detectado": "2026-12-10",
-   "revisado": "2026-12-13 12:45 (Madrid)",
-   "motivo_anterior": "Aviso real de Edelrid (tornillos de CONECTO / Conecto Small / Conecto Swivel y kits Scope, Belay Kit, Tree Core, Core Plus…; suplemento del 20/09/2018): material de parques de aventura, arboricultura y trabajos, no de montaña."
+   "revisado": "2026-12-13 13:20 (Madrid)",
+   "motivo_anterior": "Ya no se descarta por no ser de montaña (decisión de Rafael, 2026-12-13 12:31), pero el aviso original de CONECTO parece de noviembre de 2013 (anterior a diciembre de 2016) y solo el suplemento es del 20/09/2018: queda como duda para Rafael en «pendientes» de avisos-material-nuevos.json.",
+   "aviso_id": "edelrid-conecto-conecto-small-y-conect-2013",
+   "publicado": "2026-12-13 13:20 (Madrid)"
   },
   {
    "lista": "nuevos",
@@ -168,36 +181,45 @@
   },
   {
    "lista": "nuevos",
-   "clasificacion": "fuera_de_alcance",
-   "motivo": "Declaración de Edelrid de 11/2015 sobre cabos de anclaje en parques de aventura: anterior a diciembre de 2016 y no es material de montaña.",
+   "clasificacion": "publicado_ahora",
+   "motivo": "Recuperado: Rafael decidió (voz, 2026-12-13 12:57) que no hay fecha mínima; lo de «desde diciembre de 2016» fue un error. Leído en la fuente oficial y publicado en avisos-material.json.",
    "marca": "Edelrid",
    "url": "https://edelrid.com/ch-en/service/recalls/statement-strangulation",
    "titulo": "View now",
    "origen": "índice de la marca",
    "detectado": "2026-12-10",
-   "revisado": "2026-12-13 12:20 (Madrid)"
+   "revisado": "2026-12-13 13:20 (Madrid)",
+   "motivo_anterior": "Declaración de Edelrid de 11/2015 sobre cabos de anclaje en parques de aventura: anterior a diciembre de 2016 y no es material de montaña.",
+   "aviso_id": "edelrid-cabos-de-anclaje-en-y-de-parqu-2015",
+   "publicado": "2026-12-13 13:20 (Madrid)"
   },
   {
    "lista": "nuevos",
-   "clasificacion": "fuera_de_alcance",
-   "motivo": "Retirada de sets de ferrata con freno de cuerda de 2013: anterior a diciembre de 2016.",
+   "clasificacion": "publicado_ahora",
+   "motivo": "Recuperado: Rafael decidió (voz, 2026-12-13 12:57) que no hay fecha mínima; lo de «desde diciembre de 2016» fue un error. Leído en la fuente oficial y publicado en avisos-material.json.",
    "marca": "Edelrid",
    "url": "https://edelrid.com/ch-en/service/recalls/precautionary-recall-of-edelrid-via-ferrata-sets-with-a-rope-brake",
    "titulo": "View now",
    "origen": "índice de la marca",
    "detectado": "2026-12-10",
-   "revisado": "2026-12-13 12:20 (Madrid)"
+   "revisado": "2026-12-13 13:20 (Madrid)",
+   "motivo_anterior": "Retirada de sets de ferrata con freno de cuerda de 2013: anterior a diciembre de 2016.",
+   "aviso_id": "edelrid-sets-de-via-ferrata-con-freno-2013",
+   "publicado": "2026-12-13 13:20 (Madrid)"
   },
   {
    "lista": "nuevos",
-   "clasificacion": "fuera_de_alcance",
-   "motivo": "Retirada de sets de ferrata de 2012: anterior a diciembre de 2016.",
+   "clasificacion": "publicado_ahora",
+   "motivo": "Recuperado: Rafael decidió (voz, 2026-12-13 12:57) que no hay fecha mínima; lo de «desde diciembre de 2016» fue un error. Leído en la fuente oficial y publicado en avisos-material.json.",
    "marca": "Edelrid",
    "url": "https://edelrid.com/ch-en/service/recalls/via-ferrata-edelrid-2012",
    "titulo": "View now",
    "origen": "índice de la marca",
    "detectado": "2026-12-10",
-   "revisado": "2026-12-13 12:20 (Madrid)"
+   "revisado": "2026-12-13 13:20 (Madrid)",
+   "motivo_anterior": "Retirada de sets de ferrata de 2012: anterior a diciembre de 2016.",
+   "aviso_id": "edelrid-sets-de-via-ferrata-cable-lite-2012",
+   "publicado": "2026-12-13 13:20 (Madrid)"
   },
   {
    "lista": "nuevos",
@@ -248,25 +270,31 @@
   },
   {
    "lista": "nuevos",
-   "clasificacion": "fuera_de_alcance",
-   "motivo": "Copia en la tienda europea de la página «Gate pusher user inspection and recall» de DMM (14/09/2015): anterior a diciembre de 2016.",
+   "clasificacion": "publicado_ahora",
+   "motivo": "Recuperado: Rafael decidió (voz, 2026-12-13 12:57) que no hay fecha mínima; lo de «desde diciembre de 2016» fue un error. Leído en la fuente oficial y publicado en avisos-material.json.",
    "marca": "DMM",
    "url": "https://eu.dmmwales.com/pages/dmm-product-recall",
    "titulo": "EU Shop",
    "origen": "índice de la marca",
    "detectado": "2026-12-10",
-   "revisado": "2026-12-13 12:20 (Madrid)"
+   "revisado": "2026-12-13 13:20 (Madrid)",
+   "motivo_anterior": "Copia en la tienda europea de la página «Gate pusher user inspection and recall» de DMM (14/09/2015): anterior a diciembre de 2016.",
+   "aviso_id": "dmm-mosquetones-de-seguro-ultra-d-2015",
+   "publicado": "2026-12-13 13:20 (Madrid)"
   },
   {
    "lista": "nuevos",
-   "clasificacion": "fuera_de_alcance",
-   "motivo": "Copia en la tienda de EE. UU. de la página «Gate pusher» de DMM (14/09/2015): anterior a diciembre de 2016.",
+   "clasificacion": "publicado_ahora",
+   "motivo": "Recuperado: Rafael decidió (voz, 2026-12-13 12:57) que no hay fecha mínima; lo de «desde diciembre de 2016» fue un error. Leído en la fuente oficial y publicado en avisos-material.json.",
    "marca": "DMM",
    "url": "https://us.dmmwales.com/pages/dmm-product-recall",
    "titulo": "US Store",
    "origen": "índice de la marca",
    "detectado": "2026-12-10",
-   "revisado": "2026-12-13 12:20 (Madrid)"
+   "revisado": "2026-12-13 13:20 (Madrid)",
+   "motivo_anterior": "Copia en la tienda de EE. UU. de la página «Gate pusher» de DMM (14/09/2015): anterior a diciembre de 2016.",
+   "aviso_id": "dmm-mosquetones-de-seguro-ultra-d-2015",
+   "publicado": "2026-12-13 13:20 (Madrid)"
   },
   {
    "lista": "nuevos",
@@ -808,25 +836,31 @@
   },
   {
    "lista": "nuevos",
-   "clasificacion": "fuera_de_alcance",
-   "motivo": "Retirada del arnés Syncro de Wild Country (30/08/2016): anterior a diciembre de 2016.",
+   "clasificacion": "publicado_ahora",
+   "motivo": "Recuperado: Rafael decidió (voz, 2026-12-13 12:57) que no hay fecha mínima; lo de «desde diciembre de 2016» fue un error. Leído en la fuente oficial y publicado en avisos-material.json.",
    "marca": "UIAA",
    "url": "https://www.wildcountry.com/media/pdf/bb/85/54/Wild-Country-CPSC-Syncro-Recall-Alert-FINAL.pdf",
    "titulo": "Wild Country",
    "origen": "índice de la marca",
    "detectado": "2026-12-10",
-   "revisado": "2026-12-13 12:20 (Madrid)"
+   "revisado": "2026-12-13 13:20 (Madrid)",
+   "motivo_anterior": "Retirada del arnés Syncro de Wild Country (30/08/2016): anterior a diciembre de 2016.",
+   "aviso_id": "wild-country-syncro-arnes-2016",
+   "publicado": "2026-12-13 13:20 (Madrid)"
   },
   {
    "lista": "nuevos",
-   "clasificacion": "fuera_de_alcance",
-   "motivo": "Retirada del arnés Syncro de Wild Country (20/06/2016): anterior a diciembre de 2016.",
+   "clasificacion": "publicado_ahora",
+   "motivo": "Recuperado: Rafael decidió (voz, 2026-12-13 12:57) que no hay fecha mínima; lo de «desde diciembre de 2016» fue un error. Leído en la fuente oficial y publicado en avisos-material.json.",
    "marca": "UIAA",
    "url": "https://www.wildcountry.com/media/pdf/db/27/a0/Wild-Country-Syncro-Harness-Recall-VOLUNTARY-RECALL-NOTICE-ISSUED-20-06-2016.pdf",
    "titulo": "Wild Country",
    "origen": "índice de la marca",
    "detectado": "2026-12-10",
-   "revisado": "2026-12-13 12:20 (Madrid)"
+   "revisado": "2026-12-13 13:20 (Madrid)",
+   "motivo_anterior": "Retirada del arnés Syncro de Wild Country (20/06/2016): anterior a diciembre de 2016.",
+   "aviso_id": "wild-country-syncro-arnes-2016",
+   "publicado": "2026-12-13 13:20 (Madrid)"
   },
   {
    "lista": "nuevos",
@@ -1063,11 +1097,13 @@
   },
   {
    "lista": "pendientes",
-   "clasificacion": "fuera_de_alcance",
-   "motivo": "Ya no se descarta por no ser de montaña (decisión de Rafael, 2026-12-13 12:31), pero el aviso original de CONECTO parece de noviembre de 2013 (anterior a diciembre de 2016) y solo el suplemento es del 20/09/2018: queda como duda para Rafael en «pendientes» de avisos-material-nuevos.json.",
+   "clasificacion": "publicado_ahora",
+   "motivo": "Recuperado: Rafael decidió (voz, 2026-12-13 12:57) que no hay fecha mínima; lo de «desde diciembre de 2016» fue un error. Leído en la fuente oficial y publicado en avisos-material.json.",
    "texto": "Edelrid CONECTO – suplemento 2018-09-20 al aviso (excluye productos desde 2014), no incluido",
-   "revisado": "2026-12-13 12:45 (Madrid)",
-   "motivo_anterior": "Aviso de Edelrid sobre CONECTO (parques de aventura, arboricultura y trabajos): no es material de montaña."
+   "revisado": "2026-12-13 13:20 (Madrid)",
+   "motivo_anterior": "Ya no se descarta por no ser de montaña (decisión de Rafael, 2026-12-13 12:31), pero el aviso original de CONECTO parece de noviembre de 2013 (anterior a diciembre de 2016) y solo el suplemento es del 20/09/2018: queda como duda para Rafael en «pendientes» de avisos-material-nuevos.json.",
+   "aviso_id": "edelrid-conecto-conecto-small-y-conect-2013",
+   "publicado": "2026-12-13 13:20 (Madrid)"
   },
   {
    "lista": "pendientes",
@@ -1111,10 +1147,10 @@
   },
   {
    "lista": "pendientes",
-   "clasificacion": "fuera_de_alcance",
-   "motivo": "Sin fuente oficial (es un foro, fuente no admitida) y el propio apunte lo sitúa antes de 2016, fuera del alcance.",
+   "clasificacion": "sin_fuente_oficial",
+   "motivo": "Ya no se descarta por antiguo (desde el 2026-12-13 12:57 no hay fecha mínima), pero sigue sin publicarse porque la única fuente es un foro, que no se admite; falta localizar el comunicado oficial de Singing Rock.",
    "texto": "Singing Rock: un foro menciona una retirada de sets de vía ferrata (probablemente anterior a 2016): https://www.via-ferrata.de/forums/topic/weiterer-rueckruf-von-klettersteigsets-diesmal-singing-rock/",
-   "revisado": "2026-12-13 12:20 (Madrid)"
+   "revisado": "2026-12-13 13:20 (Madrid)"
   },
   {
    "lista": "pendientes",
