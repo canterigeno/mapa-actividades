@@ -2451,9 +2451,23 @@ function busca(qr, lim = 12) {
   return out.slice(0, lim);
 }
 const Bsel = {res: [], act: -1};
+// v4.00 (Rafael voz 2026-12-13 10:36): buscar por COORDENADAS GPS («42.5307, 0.39632», «42,5307 0,39632», «42°31'50"N 0°23'47"E»,
+// enlaces de Google Maps con @lat,lon o q=lat,lon): sale la primera fila «📍 Ir a las coordenadas» y muestra lo que hay alrededor (parkings incluidos).
+function leeCoord(q) {
+  q = String(q || '').trim(); if (!q) return null;
+  const ok = (a, b) => isFinite(a) && isFinite(b) && Math.abs(a) <= 90 && Math.abs(b) <= 180 && !(a === 0 && b === 0) ? [a, b] : null;
+  let m = q.match(/[@=](-?\d{1,2}\.\d+),\s*(-?\d{1,3}\.\d+)/); if (m) return ok(+m[1], +m[2]);
+  const dms = /(\d{1,3})\s*°\s*(?:(\d{1,2}(?:[.,]\d+)?)\s*['′’]\s*)?(?:(\d{1,2}(?:[.,]\d+)?)\s*(?:["″”]|'')\s*)?([NSEOW])/gi; const v = [];
+  while ((m = dms.exec(q)) && v.length < 2) { let x = +m[1] + (+(m[2] || '0').replace(',', '.')) / 60 + (+(m[3] || '0').replace(',', '.')) / 3600; if (/[SOW]/i.test(m[4])) x = -x; v.push({x, ns: /[NS]/i.test(m[4])}); }
+  if (v.length === 2) return v[0].ns ? ok(v[0].x, v[1].x) : ok(v[1].x, v[0].x);
+  m = q.match(/^(-?\d{1,2}(?:\.\d+)?)\s*[NS]?\s*[,;\s]\s*(-?\d{1,3}(?:\.\d+)?)\s*[EOW]?$/i); if (m && /\./.test(q)) { let a = +m[1], b = +m[2]; if (/S/i.test(q)) a = -Math.abs(a); if (/[OW]\s*$/i.test(q)) b = -Math.abs(b); return ok(a, b); }
+  m = q.match(/^(-?\d{1,2},\d+)\s*[;\s]\s*(-?\d{1,3},\d+)$/); if (m) return ok(+m[1].replace(',', '.'), +m[2].replace(',', '.'));
+  return null;
+}
 function filaBusca(r, idx) {
   let ico, col, tit, sub;
-  if (r.k === 'p') { const p = P[r.i]; ico = BICO[p.t]; col = color(p); tit = p.n || '(sin nombre)'; sub = BNOM[p.t] + ' · ' + (p.z || p.pr); }
+  if (r.k === 'll') { ico = '📍'; col = '#e53935'; tit = r.ll[0].toFixed(5) + ', ' + r.ll[1].toFixed(5); sub = 'Coordenadas GPS · ir y ver parkings y sitios alrededor'; }
+  else if (r.k === 'p') { const p = P[r.i]; ico = BICO[p.t]; col = color(p); tit = p.n || '(sin nombre)'; sub = BNOM[p.t] + ' · ' + (p.z || p.pr); }
   else if (r.k === 'l') { ico = BICO.l; col = '#e53935'; tit = r.l.m; sub = ({c: 'Ciudad', t: 'Pueblo', v: 'Pueblo'}[r.l.osm] || 'Lugar') + ' · ' + provCerca(r.l) + ' · ver lo cercano'; }
   else if (r.k === 'y' && Y[r.j].y === 'z') { const y = Y[r.j]; ico = BICO.z; col = y.oc ? '#9e9e9e' : YCOL[y.c]; tit = y.n; sub = (y.mmg ? 'Zona de escalada' : y.c2c ? 'Escuela de escalada (Camptocamp)' : 'Zona de escalada (OpenStreetMap)') + (y.zn ? ' · ' + y.zn : '') + ' · ' + y.pr + zRegLista(y); }   // v3.38: aviso de regulación en la lista   // v1.84
   else if (r.k === 'y' && Y[r.j].y === 'n') { const y = Y[r.j]; ico = BICO.m; col = YCOL[y.c]; tit = y.n; sub = y.tp[0].toUpperCase() + y.tp.slice(1) + ' (OpenStreetMap) · ' + y.pr; }   // v1.86
@@ -2469,7 +2483,7 @@ function filaBusca(r, idx) {
 function pintaBusca() {
   const q = $('bq').value, box = $('bres');
   if (q.trim() && extraFalta()) extraCarga().then(ok => { if (ok && $('bq').value) pintaBusca(); });   // v3.36: con las ocultas a la vista, el buscador las espera
-  Bsel.res = busca(q); if (Bsel.act >= Bsel.res.length) Bsel.act = -1;
+  Bsel.res = busca(q); { const ll = leeCoord(q); if (ll) Bsel.res.unshift({k: 'll', ll}); } if (Bsel.act >= Bsel.res.length) Bsel.act = -1;
   $('bx').hidden = !q;
   if (!q.trim() || fold(q).length < 2) { box.hidden = true; box.innerHTML = ''; return; }
   box.innerHTML = Bsel.res.length ? Bsel.res.map(filaBusca).join('') : '<div class="bnada"><small>Nada con ese nombre. Prueba con el pueblo, el río o la sierra.</small></div>';
@@ -2480,12 +2494,13 @@ new MutationObserver(() => { if ($('bres').hidden) map.getContainer().classList.
 var BUSCA_SIN_T = null;
 function eligeBusca(n) {
   const r = Bsel.res[n]; if (!r) return;
-  try { if (window.GC) { if (r.k === 'l') GC.busca('lugar', r.l.m); else if (r.k === 'p') GC.busca(BNOM[P[r.i].t] || P[r.i].t, P[r.i].n); else if (r.k === 'y') GC.busca('capa', Y[r.j].n); else if (r.k === 'e') GC.busca('europa', r.r[0]); else if (r.k === 'ye') GC.busca('capa', r.r[0]); else GC.busca('agua-servicios', X[r.j].n); } } catch (e) {}   // E-102: lo elegido, no lo escrito
+  try { if (window.GC && r.k !== 'll') { if (r.k === 'l') GC.busca('lugar', r.l.m); else if (r.k === 'p') GC.busca(BNOM[P[r.i].t] || P[r.i].t, P[r.i].n); else if (r.k === 'y') GC.busca('capa', Y[r.j].n); else if (r.k === 'e') GC.busca('europa', r.r[0]); else if (r.k === 'ye') GC.busca('capa', r.r[0]); else GC.busca('agua-servicios', X[r.j].n); } } catch (e) {}   // E-102: lo elegido, no lo escrito
   // v3.23 (Rafael 2026-12-08 18:07, informe Dot): el texto escrito YA NO va a las estadísticas (las condiciones dicen que solo el sitio elegido);
   // se apunta en el registro del móvil y solo sale si se envía un fallo con 🐞.
   try { const qb = String($('bq').value || '').trim().slice(0, 40); if (qb && window.cmReg) cmReg('busca', qb); } catch (e) {}
   $('bres').hidden = true; $('bq').blur();
   if ($('app').classList.contains('m-filtros')) ponModo('normal', false);
+  if (r.k === 'll') { $('bx').hidden = false; cierraFicha(); if ($('rad').value === '') $('rad').value = '5'; setTimeout(() => { map.invalidateSize(); ponCentro(r.ll, 'alrededor de ' + r.ll[0].toFixed(5) + ', ' + r.ll[1].toFixed(5)); map.setView(r.ll, Math.max(map.getZoom(), 14)); }, 60); return; }   // v4.00
   if (r.k === 'l') { $('bq').value = r.l.m; $('bx').hidden = false; cierraFicha(); setTimeout(() => { map.invalidateSize(); ponCentro([r.l.la, r.l.lo], 'alrededor de ' + r.l.m); }, 60); return; }
   if (r.k === 'al') { $('bq').value = r.a[3]; $('bx').hidden = false; cierraFicha(); setTimeout(() => { map.invalidateSize(); map.setView([r.a[1], r.a[2]], Math.max(map.getZoom(), 15)); }, 60); return; }   // v3.16
   if (r.k === 'p') { const p = P[r.i]; $('bq').value = p.n; pkFicha(p); }
@@ -2518,7 +2533,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.99';
+const APP_V = 'v4.00';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
