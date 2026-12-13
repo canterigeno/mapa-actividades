@@ -26,7 +26,7 @@
 #amD h2{margin:4px 0 6px;font-size:1.25em}#amD .amx{float:right;font-size:1.2em;padding:4px 10px}
 #amD .ambus{background:#fff8e1;border:1px solid #e0b100;border-radius:8px;padding:8px 10px;margin:6px 0}
 #amD .ambus input{width:100%;box-sizing:border-box;font-size:16px;padding:8px;margin-top:4px;border:1px solid #999;border-radius:6px}
-#amD .amres{margin-top:6px;font-size:.95em}#amD .amok{color:#1b5e20}#amD .amhay{color:#b71c1c;font-weight:bold}
+#amD .amres{margin-top:6px;font-size:.95em}#amD .amnd{color:#222;font-weight:bold}#amD .amok{color:#1b5e20}#amD .amhay{color:#b71c1c;font-weight:bold}
 #amD .amchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#amD .amchips button{font-size:.85em;padding:4px 8px;border-radius:14px;border:1px solid #999;background:#f4f4f4;color:#222}
 #amD .amchips button[aria-pressed=true]{background:#e65100;color:#fff;border-color:#e65100}
 #amD details.amm{border-top:1px solid #ddd;padding:4px 0}#amD details.amm>summary{cursor:pointer;font-weight:bold;padding:4px 0}
@@ -57,11 +57,11 @@
 #amBtn .amn,#amBien .amn{background:#c62828;color:#fff;border-radius:10px;padding:0 7px;font-size:.8em;margin-left:6px}
 #amBien{margin:6px 0}#amBien button{background:none;border:0;color:#8a2c00;text-decoration:underline;cursor:pointer;font:inherit;padding:0}
 @media(prefers-color-scheme:dark){#amD .amc{background:#1e1e1e;color:#eee}#amD .ama{background:#2a2a2a;border-color:#555}#amD .ambus{background:#3a3000;border-color:#a08000}
-#amD .amchips button{background:#333;color:#eee}#amD .amcrp,#amD .amgen{color:#bbb}#amZ figure{background:#1e1e1e;color:#eee}#amD .ampie{background:#4a1515}#amD .amsub{color:#bbb}#amD .amok{color:#81c784}#amD .amhay{color:#ef9a9a}}`;
+#amD .amchips button{background:#333;color:#eee}#amD .amcrp,#amD .amgen{color:#bbb}#amZ figure{background:#1e1e1e;color:#eee}#amD .ampie{background:#4a1515}#amD .amsub{color:#bbb}#amD .amok{color:#81c784}#amD .amnd{color:#eee}#amD .amhay{color:#ef9a9a}}`;
 
   function carga() {
     if (!cargando) cargando = fetch(URL_JSON, {cache: 'no-cache'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(j => { D = j; D.avisos = (D.avisos || []).filter(a => a && a.marca && a.modelo && httpsOk(a.url)); D.avisos.forEach(a => { a._t = norm([a.marca, a.modelo, (D.tipos || {})[a.tipo], a.afectados].join(' ')); }); return D; })
+      .then(j => { D = j; D.avisos = (D.avisos || []).filter(a => a && a.marca && a.modelo && httpsOk(a.url)); D.avisos.forEach(a => { a._t = norm([a.marca, a.modelo, (D.tipos || {})[a.tipo], a.afectados].join(' ')); a._rs = (Array.isArray(a.refs) ? a.refs : []).map(r => String(r).toLowerCase().replace(/[^a-z0-9]/g, '')).filter(Boolean); }); return D; })
       .catch(e => { cargando = null; throw e; });
     return cargando;
   }
@@ -144,18 +144,37 @@
       a.resumen ? el('p', {text: a.resumen}) : null, lk);
   }
 
+  // v4.14: la búsqueda mira SIEMPRE en todos los avisos (no solo en la categoría marcada) y también en las referencias
+  // completas expandidas (a.refs, herramientas/avisos_refs.py), sin distinguir mayúsculas, espacios ni guiones.
+  const enTipo = a => !tipoSel || a.tipo === tipoSel || (Array.isArray(a.tipos2) && a.tipos2.includes(tipoSel));
+  const coincide = (a, pal) => {
+    const junto = pal.join('');
+    if (junto.length >= 5 && a._rs.some(r => r.includes(junto))) return true;
+    return pal.every(p => a._t.includes(p) || (p.length >= 5 && a._rs.some(r => r.includes(p))));
+  };
+  function marcaConocida(nq) {
+    for (const a of D.avisos) { const m = norm(a.marca).split(' ')[0]; if (m.length >= 3 && nq.split(' ').includes(m) && httpsOk(a.url)) { try { return {marca: a.marca, url: new URL(a.url).origin}; } catch (e) {} } }
+    return null;
+  }
   function pinta() {
     const C = document.getElementById('amL'), R = document.getElementById('amR'); C.textContent = ''; R.textContent = '';
     const tipos = D.tipos || {}, nq = norm(q), pal = nq ? nq.split(' ') : [];
-    let lista = D.avisos.filter(a => (!tipoSel || a.tipo === tipoSel) && pal.every(p => a._t.includes(p)));
+    let lista = nq ? D.avisos.filter(a => coincide(a, pal)) : D.avisos.filter(enTipo);
+    const fuera = nq && tipoSel ? lista.filter(a => !enTipo(a)).length : 0;
     if (nq) {
       const n = lista.length;
-      R.append(n ? el('span', {class: 'amhay', text: '⚠️ ' + n + (n === 1 ? ' aviso' : ' avisos') + ' para «' + q.trim() + '». Míralo abajo y comprueba tu lote o número de serie.'})
-        : el('span', {class: 'amok', text: '✅ No tenemos avisos para «' + q.trim() + '» en esta lista. Aun así, comprueba la web del fabricante: la lista puede no estar completa ni al día.'}));
+      if (n) {
+        R.append(el('span', {class: 'amhay', text: '⚠️ ' + n + (n === 1 ? ' aviso' : ' avisos') + ' para «' + q.trim() + '». Míralo abajo y comprueba tu lote o número de serie.'}));
+        if (fuera) R.append(el('div', {class: 'amsub', text: 'Hay ' + fuera + (fuera === 1 ? ' aviso' : ' avisos') + ' en otras categorías, fuera del filtro «' + (tipos[tipoSel] || tipoSel) + '»: se muestran todos. La búsqueda mira siempre en toda la lista.'}));
+      } else {
+        const mc = marcaConocida(nq);
+        R.append(el('span', {class: 'amnd', text: 'No hemos encontrado avisos para «' + q.trim() + '» en nuestra lista. Eso no garantiza que sea seguro: la lista puede no estar completa ni al día. Consulta la web del fabricante.'}));
+        if (mc) R.append(' ', el('a', {href: mc.url, target: '_blank', rel: 'noopener', text: 'Web de ' + mc.marca}));
+      }
     }
     // Chips por tipo (con cuántos hay)
     const ch = document.getElementById('amT'); ch.textContent = '';
-    const cuenta = {}; D.avisos.forEach(a => { cuenta[a.tipo] = (cuenta[a.tipo] || 0) + 1; });
+    const cuenta = {}; D.avisos.forEach(a => { new Set([a.tipo].concat(Array.isArray(a.tipos2) ? a.tipos2 : [])).forEach(t => { cuenta[t] = (cuenta[t] || 0) + 1; }); });
     const chip = (k, txt) => { const b = el('button', {type: 'button', 'aria-pressed': String(tipoSel === k), text: txt}); b.onclick = () => { tipoSel = tipoSel === k && k ? '' : k; pinta(); }; ch.append(b); };
     chip('', 'Todos (' + D.avisos.length + ')');
     Object.keys(tipos).forEach(k => { if (cuenta[k]) chip(k, tipos[k] + ' (' + cuenta[k] + ')'); });

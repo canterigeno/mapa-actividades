@@ -424,6 +424,9 @@
      "alto": 445,
      "bytes": 44040
     }
+   ],
+   "refs": [
+    "0726-00530"
    ]
   },
   {
@@ -515,7 +518,14 @@
    "foto_boton": {
     "url": "https://www.theuiaa.org/namah-ropes-lynx/",
     "motivo": "El comunicado de Namah es un PDF sin imagen suelta; la foto de la nota de la UIAA es solo ilustrativa. No está en CPSC ni Safety Gate."
-   }
+   },
+   "refs": [
+    "4-5413-260511-01",
+    "4-5413-260530-01",
+    "4-5413-260603-01",
+    "4-5413-260629-01",
+    "4-5413-260705-01"
+   ]
   },
   {
    "marca": "Courant",
@@ -561,6 +571,14 @@
      "alto": 438,
      "bytes": 12732
     }
+   ],
+   "refs": [
+    "MH730JZC045",
+    "MH730JZC050",
+    "MH730JZC060",
+    "MH730MCC045",
+    "MH730MCC050",
+    "MH730MCC060"
    ]
   },
   {
@@ -714,6 +732,10 @@
      "alto": 309,
      "bytes": 10288
     }
+   ],
+   "refs": [
+    "U021AA00",
+    "U022AA00"
    ]
   },
   {
@@ -745,6 +767,29 @@
      "alto": 450,
      "bytes": 21942
     }
+   ],
+   "refs": [
+    "C083AA00",
+    "C083AA00-02",
+    "C083AA01",
+    "C083AA02",
+    "C083BA00",
+    "C083BA00-05",
+    "C083BA01",
+    "C083BA02",
+    "C083BA03",
+    "C083BA04",
+    "C083BA05",
+    "C085AA00",
+    "C085AA00-02",
+    "C085AA01",
+    "C085AA02",
+    "C086BA00",
+    "C086BA00-01",
+    "C086BA01"
+   ],
+   "tipos2": [
+    "barranco"
    ]
   },
   {
@@ -890,6 +935,10 @@
      "licencia": "Imagen publicada por Grivel en su comunicado; se muestra desde su web, sin copiarla.",
      "url_origen": "https://grivel.com/blogs/communication/preliminary-safety-recall-rambo-4-cramp-o-matic-evo"
     }
+   ],
+   "refs": [
+    "RA077A41",
+    "RA077A41A"
    ]
   },
   {
@@ -966,6 +1015,11 @@
      "alto": 675,
      "bytes": 47376
     }
+   ],
+   "refs": [
+    "2040-02840",
+    "2040-02850",
+    "2040-02870"
    ]
   },
   {
@@ -1203,6 +1257,12 @@
      "licencia": "Imagen publicada por Petzl en su comunicado; se muestra desde su web, sin copiarla.",
      "url_origen": "https://www.petzl.com/us/en/operators/safety-alerts/important-voluntary-recall-swan-easyfit-steel-and-stainless-harness/-2025--SWAN_OPE_a7CTx0000000CijMAE.html"
     }
+   ],
+   "refs": [
+    "C062AA00",
+    "C062AA01",
+    "C062BA00",
+    "C062BA01"
    ]
   },
   {
@@ -1241,6 +1301,14 @@
      "licencia": "Imagen publicada por Petzl en su comunicado; se muestra desde su web, sin copiarla.",
      "url_origen": "https://www.petzl.com/us/en/operators/safety-alerts/recall-of-newton-newton-fast-and-newton-easyfit-harnesses---european-versions/-2025--NEWTON-operateur_OPE_a7CTx0000000CsPMAU.html"
     }
+   ],
+   "refs": [
+    "C073AA01",
+    "C073AA02",
+    "C073CA01",
+    "C073CA02",
+    "C073EA01",
+    "C073EA02"
    ]
   },
   {
@@ -1394,6 +1462,12 @@
      "alto": 727,
      "bytes": 17920
     }
+   ],
+   "refs": [
+    "NB00300-1127",
+    "NB11675-0329",
+    "NBP00052-1027",
+    "NBP00287-1127"
    ]
   },
   {
@@ -1520,6 +1594,10 @@
      "licencia": "Imagen publicada por Edelrid en su comunicado; se muestra desde su web, sin copiarla.",
      "url_origen": "https://edelrid.com/ch-en/service/recalls/precautionary-call-safety-check-cable-comfort-tri"
     }
+   ],
+   "refs": [
+    "Y-2024-0364",
+    "Y-2024-0384"
    ]
   },
   {
@@ -1558,6 +1636,14 @@
      "licencia": "Imagen publicada por Mammut en su comunicado; se muestra desde su web, sin copiarla.",
      "url_origen": "https://pr.mammut.com/voluntary-recall-mammut-barryvox-2-and-barryvox-s2"
     }
+   ],
+   "refs": [
+    "2620-00260",
+    "2620-00320",
+    "2620-00350",
+    "2620-00360",
+    "2620-00370",
+    "2620-00380"
    ]
   },
   {
@@ -1634,6 +1720,12 @@
      "alto": 264,
      "bytes": 12516
     }
+   ],
+   "refs": [
+    "C028AA00",
+    "C029AA00",
+    "C029AA01",
+    "C032AA00"
    ]
   },
   {
@@ -1775,6 +1867,22 @@
      "licencia": "Imagen publicada por Petzl en su comunicado; se muestra desde su web, sin copiarla.",
      "url_origen": "https://www.petzl.com/us/en/operators/safety-alerts/grillon-safety-alert--request-for-inspection/OPERATORS---Appel-a-inspection-GRILLON_OPE_a7CTx00000001VZMAY.html"
     }
+   ],
+   "refs": [
+    "L052AA00",
+    "L052AA01",
+    "L052AA02",
+    "L052AA03",
+    "L052AA04",
+    "L052AA05",
+    "L052AA06",
+    "L052AA07",
+    "L052BA00",
+    "L052BA01",
+    "L052CA00",
+    "L052CA02",
+    "L052CA03",
+    "L052DA00"
    ]
   },
   {
@@ -1869,6 +1977,28 @@
      "licencia": "Imagen publicada por Petzl en su comunicado; se muestra desde su web, sin copiarla.",
      "url_origen": "https://www.petzl.com/us/en/operators/safety-alerts/call-for-inspection-for-the-astro-and-canyon-guide-harnesses/OPERATORS---Appel-a-inspection-des-harnais-ASTRO-e_OPE_a7C68000000bodgEAA.html"
     }
+   ],
+   "refs": [
+    "C083AA00",
+    "C083AA00-02",
+    "C083AA01",
+    "C083AA02",
+    "C083BA00",
+    "C083BA00-05",
+    "C083BA01",
+    "C083BA02",
+    "C083BA03",
+    "C083BA04",
+    "C083BA05",
+    "C085AA00",
+    "C085AA00-02",
+    "C085AA01",
+    "C085AA02",
+    "C086BA00",
+    "C086BA01"
+   ],
+   "tipos2": [
+    "barranco"
    ]
   },
   {
@@ -2070,6 +2200,9 @@
      "alto": 326,
      "bytes": 10920
     }
+   ],
+   "refs": [
+    "40-RSLSET"
    ]
   },
   {
@@ -2353,6 +2486,10 @@
      "licencia": "Imagen publicada por Petzl en su comunicado; se muestra desde su web, sin copiarla.",
      "url_origen": "https://www.petzl.com/us/en/operators/safety-alerts/product-recall--trac-club-trolley/Product-recall--TRAC-CLUB-trolley_OPE_a7C680000008PD1EAM.html"
     }
+   ],
+   "refs": [
+    "P023AB00",
+    "P023AB01"
    ]
   },
   {
@@ -2415,6 +2552,10 @@
      "alto": 636,
      "bytes": 20276
     }
+   ],
+   "refs": [
+    "D005AA00",
+    "D005AA01"
    ]
   },
   {
@@ -3440,7 +3581,15 @@
    "foto_boton": {
     "url": "https://www.fixeclimbing.com/public/RECALL-FIXE%2024-10-2017_EN.pdf",
     "motivo": "El comunicado de Fixe es un PDF y su web no permite la lectura automática (robots.txt); no está en CPSC ni Safety Gate."
-   }
+   },
+   "refs": [
+    "037D-12PLX",
+    "038D-10PLX",
+    "038D-12PLX",
+    "044D-12PLX",
+    "211D-10PLX",
+    "211D-12PLX"
+   ]
   },
   {
    "marca": "Arc'teryx",
@@ -3798,6 +3947,12 @@
      "licencia": "Imagen publicada por Edelrid en su comunicado; se muestra desde su web, sin copiarla.",
      "url_origen": "https://edelrid.com/ch-en/service/recalls/warning-conecto"
     }
+   ],
+   "refs": [
+    "76014",
+    "76015",
+    "88116",
+    "88117"
    ]
   },
   {
@@ -4186,6 +4341,9 @@
      "licencia": "Imagen publicada por Austrialpin en su comunicado; se muestra desde su web, sin copiarla.",
      "url_origen": "https://austrialpin.at/en/recall-universal-snap-gate-carabiner-kz01a-and-kz01b"
     }
+   ],
+   "refs": [
+    "EN362-B"
    ]
   },
   {
@@ -4213,6 +4371,12 @@
      "licencia": "Imagen publicada por Arva en su comunicado; se muestra desde su web, sin copiarla.",
      "url_origen": "https://us.arva-equipment.com/module/arvaextra/productrecall2026"
     }
+   ],
+   "refs": [
+    "NB00300-1127",
+    "NB11675-0329",
+    "NBP00052-1027",
+    "NBP00287-1127"
    ]
   },
   {
