@@ -1,3 +1,4 @@
+// CanterMaps v4.02 (2026-12-13, tarea puntos oficiales barrancos — Rafael por voz 10:09–10:12): bloque «📍 Puntos de la fuente (OpenCanyon)» (fichaOfc, ofcDe; verPk con «o:<papel>»); el parking de la tabla a < 150 m de uno oficial no se repite. Solo PRUEBAS.
 // CanterMaps v3.95 (2026-12-13 02:20, tarea icono barrancos al inicio — Rafael por voz 01:59 «Sí» a mover el icono al inicio que da la fuente; 02:00 «ubicación aproximada en AMARILLO; en cuanto tenga parking se quita todo»): icono del barranco en el inicio de la fuente (datos, herramientas/inicio_barrancos.py); barrancos apx en amarillo (icoTipo/apxDe), línea «📍 Ubicación aproximada…» con botón GPS en la ficha; al marcar parking en el navegador, rehaz() quita el amarillo.
 // CanterMaps v3.79: ampliación parcial de Wikiloc desde Infobarrancos; tabla v172. Solo PRUEBAS.
 // CanterMaps v3.78 (2026-12-12 14:01, tarea en la nube Wikiloc — petición de Rafael 10:46–10:55): apartado «🥾 Ruta en Wikiloc» en la ficha de barranco con el enlace OFICIAL (el que pone la ficha del barranco en su fuente: OpenCanyon, Descente-Canyon, mapa de Infobarrancos; columna wl, origen en propuestas/wikiloc-enlaces.json); si no hay, «➕ Añadir enlace a la ruta de Wikiloc» → propuesta tipo 'wikiloc' (solo https://*.wikiloc.com, nunca la descarga). Datos tabla v171. Solo PRUEBAS.
@@ -408,7 +409,7 @@ function normal(o) {
     comb:String(o.comb || '').toLowerCase(), restr:o.restr || '', ep:o.epoca || '', pt, pg, de:o.desc || '', url:o.url || '', cau:o.caudal || '', fu:o.fuente || '', pr:o.prov || '', cc:o.ccaa || '', pn:o.pnota || '', pf:o.pfu || '', est, ek,
     ps: num(o.ps_lat) != null ? {la: num(o.ps_lat), lo: num(o.ps_lon), fu: o.ps_fu || '', d: !!(o.ps_d & 1) || pkDedRe.test(o.ps_fu || ''), a: !!(o.ps_d & 2) || pkSARe.test(o.ps_fu || '')} : null,   // v3.47: d = POSIBLE parking (deducido)
     pi: num(o.pi_lat) != null ? {la: num(o.pi_lat), lo: num(o.pi_lon), fu: o.pi_fu || '', d: !!(o.pi_d & 1) || pkDedRe.test(o.pi_fu || ''), a: !!(o.pi_d & 2) || pkSARe.test(o.pi_fu || '')} : null,
-    topo: enl(o.topo), acc: enl(o.acceso), si: o._si != null ? !!o._si : sinInfo(o, t), nt: o._nt != null ? +o._nt : enl(o.topo).length, det: o._si == null, g: o._g, nd: t === 'c' ? String(o.nd || '') : '', rm: t === 'b' ? num(o.rm) : null, apx: t === 'b' && !!+o.apx, wl: t === 'b' ? enl(o.wl).filter(x => wlOk(x.u)) : [],   // v3.77: wl = rutas de Wikiloc enlazadas por la fuente
+    topo: enl(o.topo), acc: enl(o.acceso), si: o._si != null ? !!o._si : sinInfo(o, t), nt: o._nt != null ? +o._nt : enl(o.topo).length, det: o._si == null, g: o._g, nd: t === 'c' ? String(o.nd || '') : '', rm: t === 'b' ? num(o.rm) : null, apx: t === 'b' && !!+o.apx, ofc: t === 'b' ? ofcDe(o.ofc) : null, wl: t === 'b' ? enl(o.wl).filter(x => wlOk(x.u)) : [],   // v3.77: wl = rutas de Wikiloc enlazadas por la fuente
     ...(t === 'f' ? {kf: o.kf || '', desn: num(o.desn), lonm: num(o.lonm), ori: o.ori || '', alt0: num(o.alt0), prc: o.precio || '', web: /^https?:\/\//.test(o.web || '') ? o.web : ''} : {})};   // v3.73: ficha de ferrata completa (kf grado de la fuente, desnivel, longitud, orientación, altitud de inicio, precio, web oficial)   // v2.26: rm = rápel máximo (m)   // v1.97: nd = motivo de «sin interés deportivo»
 }
 // E-063: enlaces «fuente|texto|url ‖ …» (topografías y accesos; solo enlaces a la web de origen, en el orden de la tabla: Espeleoclub Viana primero)
@@ -556,7 +557,7 @@ function detalleAplica(j, x) {
   for (const r of j.rows) { const p = TROZOS.porGi.get(r[0]), b = TROZOS.base.get(r[0]); if (!p || !b) continue;
     const o = Object.assign({}, b); delete o._si; delete o._nt; for (let i = 1; i < cs.length; i++) if (r[i] != null) o[cs[i]] = r[i];
     const q = normal(o);
-    p.de = q.de; p.url = q.url; p.cau = q.cau; p.fu = q.fu; p.pf = q.pf; p.ep = q.ep; p.topo = q.topo; p.acc = q.acc; p.nt = q.nt; p.wl = q.wl;
+    p.de = q.de; p.url = q.url; p.cau = q.cau; p.fu = q.fu; p.pf = q.pf; p.ep = q.ep; p.topo = q.topo; p.acc = q.acc; p.nt = q.nt; p.wl = q.wl; if (p.t === 'b') p.ofc = q.ofc;   // v4.02: puntos oficiales de OpenCanyon
     if (p.t === 'f') { p.kf = q.kf; p.desn = q.desn; p.lonm = q.lonm; p.ori = q.ori; p.alt0 = q.alt0; p.prc = q.prc; p.web = q.web; }   // v3.73
     if (p.si !== q.si) { p.si = q.si; siCambia = true; }
     if (p.ps0 && q.ps) { p.ps0.fu = q.ps.fu; p.ps0.d = q.ps.d; } if (p.pi0 && q.pi) { p.pi0.fu = q.pi.fu; p.pi0.d = q.pi.d; }
@@ -827,7 +828,7 @@ function fichaParkings(p) {
   const sa = pkSA(p);
   if (sa) { const f2 = k => { const x = p[k === 's' ? 'ps' : 'pi'], n = k === 's' ? 1 : 2;
       return `<div class="pkr${x.d ? ' pkdedr' : ''}"><span class="pkb${x.d ? ' pkdedb' : ''}" style="background:${x.d ? PKDED_COL : '#546e7a'}">P${n}${x.d ? '?' : ''}</span> <b${x.d ? ' class="pkdedt"' : ''}>Parking (opción ${n})</b><br><a class="navb" href="${ir(x.la, x.lo)}" target="_blank" rel="noopener" title="Cómo llegar a este parking (GPS)" aria-label="Cómo llegar a este parking (GPS)">${GPSI} GPS al parking (opción ${n})</a> <button type="button" class="pkmap" data-on="verPk" data-a="${encA(p.id, k)}">🗺 Mapa</button> · ¿Cuál es? <button type="button" data-on="asignaPk" data-a="${encA(p.id, k, 's')}">⬆ El de arriba</button> <button type="button" data-on="asignaPk" data-a="${encA(p.id, k, 'i')}">⬇ El de abajo</button><br><small>Origen: ${origen(x.fu)}</small></div>`; };
-    return `<div class="pks"><div class="pkr"><small>Hay dos parkings para este barranco y no se sabe cuál es el de arriba (inicio) y cuál el de abajo (salida). ${p.ps.d || p.pi.d ? 'Son posibles parkings: compruébalo antes de ir. ' : ''}Si lo sabes, dilo con los botones.</small></div>${f2('s')}${f2('i')}${gpsPuntos(p)}</div>`; }
+    return `<div class="pks">${fichaOfc(p)}<div class="pkr"><small>Hay dos parkings para este barranco y no se sabe cuál es el de arriba (inicio) y cuál el de abajo (salida). ${p.ps.d || p.pi.d ? 'Son posibles parkings: compruébalo antes de ir. ' : ''}Si lo sabes, dilo con los botones.</small></div>${f2('s')}${f2('i')}${gpsPuntos(p)}</div>`; }
   const fila = k => { const x = p[k === 's' ? 'ps' : 'pi'], nom = uno && x ? 'Parking' : p.t === 'b' ? PK[k].t : (p.t === 'r' || p.t === 'c' || PK_PIE[p.t]) ? 'Parking / inicio a pie' : p.t === 'f' ? (k === 's' ? 'Parking de inicio' : 'Parking de fin') : 'Parking';
     const marca = `<br><span class="pkbt"><button type="button" data-on="marcaParking" data-a="${encA(p.id, k)}">📍 ${x ? 'Corregir' : 'Marcar'} ${uno && x ? 'parking' : nomPk(p, k)}</button></span>` + (MIOS[p.id] && MIOS[p.id][k] ? (yaPropuesto(p.id, k) ? ' <small>📤 propuesto</small>' : ` <button type="button" data-on="proponParking" data-a="${encA(p.id, k)}">📤 Enviar propuesta</button>`) + ` <a href="#" data-on="quitaParking" data-a="${encA(p.id, k)}">Quitar el mío</a>` : '');
     if (!x && k === 'i' && p.t === 'f') return `<div class="pkr"><span class="pkb" style="background:${PK[k].col}">${PK[k].ic}</span> <b>${nom}</b> <small>(solo si es distinto del de inicio)</small> · ${marca}</div>`;
@@ -837,9 +838,10 @@ function fichaParkings(p) {
     if (!x && k === 'i' && p.t === 'b' && comb) return `<div class="pkr pkfalta"><span class="pkb" style="background:${PK[k].col}">${PK[k].ic}</span> <b>⚠️ Combinación de coches: falta el parking de abajo, márcalo si lo conoces</b> · ${marca}</div>`;
     if (!x) return false ? ''
       : `<div class="pkr"><span class="pkb" style="background:${PK[k].col}">${PK[k].ic}</span> <b>${nom}</b> <small>(${PK[k].sub})</small>: sin verificar — mira la reseña o Wikiloc · ${marca}</div>`;
+    if (p.t === 'b' && pkCoincide(p, x)) return `<div class="pkr pkno"><small>${nom}${uno ? '' : ` (${PK[k].sub})`}: es el mismo punto que el de «Puntos de la fuente» (a menos de 150 m) · </small>${marca}</div>`;   // v4.02: no duplicar
     if (x.d) return `<div class="pkr pkdedr"><span class="pkb pkdedb" style="background:${PKDED_COL}">${uno ? 'P' : PK[k].ic}?</span> <b class="pkdedt">${pkDedTxt(x)}</b>${uno ? '' : ` <small>(${PK[k].sub})</small>`}<br><small>No es un parking marcado para este barranco por la fuente: compruébalo antes de ir.</small><br><a class="navb" href="${ir(x.la, x.lo)}" target="_blank" rel="noopener" title="Cómo llegar a este posible parking (GPS)" aria-label="Cómo llegar a este posible parking (GPS)">${GPSI} GPS al posible parking</a> <button type="button" class="pkmap" data-on="verPk" data-a="${encA(p.id, k)}">🗺 Mapa</button> · ${marca}${otro}<br><small>Origen: ${origen(x.fu)}</small></div>`;   // v3.47
     return `<div class="pkr"><span class="pkb" style="background:${PK[k].col}">${uno ? 'P' : PK[k].ic}</span> <b>${nom}</b>${uno ? '' : ` <small>(${PK[k].sub})</small>`}<br><a class="navb" href="${ir(x.la, x.lo)}" target="_blank" rel="noopener" title="Cómo llegar a este parking (GPS)" aria-label="Cómo llegar a este parking (GPS)">${GPSI} GPS ${uno ? 'al parking' : k === 's' ? 'al parking de arriba' : 'al parking de abajo'}</a> <button type="button" class="pkmap" data-on="verPk" data-a="${encA(p.id, k)}">🗺 Mapa</button> · ${marca}${otro}<br><small>Origen: ${origen(x.fu)}</small></div>`; };
-  return `<div class="pks">${apxLinea(p)}${kinds.map(fila).join('')}${gpsPuntos(p)}</div>`;
+  return `<div class="pks">${apxLinea(p)}${fichaOfc(p)}${kinds.map(fila).join('')}${gpsPuntos(p)}</div>`;
 }
 // v3.93 (Rafael 2026-12-13 01:57): NUNCA «GPS al punto del mapa» (no dice qué es). Solo botones con nombre: inicio / final del barranco
 // (coordenadas que da la fuente, p. ej. OpenCanyon «Inicio del Cañón» / «Final del Cañón»), boca de la cueva, refugio, etc.
@@ -849,9 +851,33 @@ function gpsQueY(y) { return {z: 'a la zona de escalada', k: 'a la escuela de es
 function gpsDeEnlace(x) { const m = /[?&]q=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/.exec(x.u || '') || /(-?\d{1,2}\.\d{3,}),\s*(-?\d{1,3}\.\d{3,})/.exec(x.t || ''); return m ? [+m[1], +m[2]] : null; }
 // v3.95: línea de UBICACIÓN APROXIMADA, la primera del bloque de parkings (bien visible); desaparece sola en cuanto hay parking (apxDe)
 function apxLinea(p) { return apxDe(p) ? `<div class="pkr pkapx"><b>📍 Ubicación aproximada del barranco: compruébala en la reseña</b><br><small>No es un inicio dado por la fuente y no hay parking conocido. Si lo conoces, márcalo abajo.</small><br><a class="navb" href="${ir(p.la, p.lo)}" target="_blank" rel="noopener" title="Cómo llegar a la ubicación aproximada del barranco (GPS)" aria-label="Cómo llegar a la ubicación aproximada del barranco (GPS)">${GPSI} GPS a la ubicación aproximada del barranco</a></div>` : ''; }
+// v4.02 (2026-12-13, tarea puntos oficiales barrancos — Rafael por voz 10:09–10:12): «📍 Puntos de la fuente (OpenCanyon)» con SOLO lo que da
+// la ficha de OpenCanyon (columna «ofc» de la tabla, la pone herramientas/opencanyon_puntos.py): Inicio del barranco, Final del barranco,
+// Parking arriba (Aparcamiento Entrada), Parking abajo (Aparcamiento Salida) o «Parking (arriba y abajo)» (Aparcamiento Entrada y Salida).
+// Si la fuente da dos aparcamientos sin decir cuál es cuál: por la ALTITUD (> 100 m de desnivel → arriba/abajo; si no, opción 1/2).
+const OFC_N = {i: ['Inicio del barranco', 'al inicio del barranco'], f: ['Final del barranco', 'al final del barranco'], pa: ['Parking arriba', 'al parking de arriba'],
+  pb: ['Parking abajo', 'al parking de abajo'], pu: ['Parking (arriba y abajo)', 'al parking (arriba y abajo)'], p: ['Parking', 'al parking'],
+  o1: ['Parking (opción 1)', 'al parking (opción 1)'], o2: ['Parking (opción 2)', 'al parking (opción 2)']};
+const OFC_K = ['i', 'f', 'pa', 'pb', 'pu', 'p', 'o1', 'o2'];
+function ofcDe(v) { if (!v) return null; const o = {};
+  String(v).split(';').forEach(x => { const m = /^(\w+)=(.*)$/.exec(x); if (!m) return; if (m[1] === 'u' || m[1] === 'alt') { o[m[1]] = m[2]; return; }
+    const c = m[2].split(',').map(Number); if (c.length >= 2 && isFinite(c[0]) && isFinite(c[1])) o[m[1]] = {la: c[0], lo: c[1], z: c.length > 2 && isFinite(c[2]) ? c[2] : null}; });
+  return OFC_K.some(k => o[k]) ? o : null; }
+const ofcPks = p => p && p.ofc ? ['pa', 'pb', 'pu', 'p', 'o1', 'o2'].filter(k => p.ofc[k]).map(k => p.ofc[k]) : [];
+// el parking de la tabla que coincide (< 150 m) con uno oficial no se repite (Rafael: «si coinciden, no duplicar»)
+const pkCoincide = (p, x) => x && ofcPks(p).some(q => distKm(x.la, x.lo, q.la, q.lo) < 0.15);
+function fichaOfc(p) { const o = p && p.t === 'b' ? p.ofc : null; if (!o) return '';
+  const bt = (x, txt) => `<a class="navb" href="${ir(x.la, x.lo)}" target="_blank" rel="noopener" title="Cómo llegar: ${txt} (GPS)" aria-label="Cómo llegar: ${txt} (GPS)">${GPSI} GPS ${txt}</a>`;
+  const filas = OFC_K.filter(k => o[k]).map(k => { const x = o[k], n = OFC_N[k];
+    const nota = (k === 'pa' || k === 'pb') && o.alt ? `<br><small>La fuente da dos aparcamientos sin decir cuál es cuál: ${k === 'pa' ? 'el más alto' : 'el más bajo'} (${x.z} m; altitud de Copernicus GLO-90).</small>`
+      : (k === 'o1' || k === 'o2') ? `<br><small>La fuente da dos aparcamientos sin decir cuál es cuál y su desnivel es de 100 m o menos (${x.z} m).</small>`
+      : k === 'p' ? '<br><small>La fuente no dice si es el de arriba o el de abajo.</small>' : '';
+    return `<div class="pkr"><b>${n[0]}</b>${nota}<br>${bt(x, n[1])} <button type="button" class="pkmap" data-on="verPk" data-a="${encA(p.id, 'o:' + k)}">🗺 Mapa</button></div>`; });
+  return `<div class="pkr pkofc"><b>📍 Puntos de la fuente (OpenCanyon)</b> <small>(CC BY-NC-SA 4.0${o.u ? ` · <a href="https://www.opencanyon.org/es/canyon/${esc(o.u)}" target="_blank" rel="noopener">ver ficha</a>` : ''})</small></div>${filas.join('')}`; }
 function gpsPuntos(p) {
   const bt = (la, lo, txt) => `<a class="navb" href="${ir(la, lo)}" target="_blank" rel="noopener" title="Cómo llegar: ${txt} (GPS)" aria-label="Cómo llegar: ${txt} (GPS)">${GPSI} GPS ${txt}</a>`;
-  if (p.t === 'b') { const acc = p.acc || []; let ini = null, fin = null;
+  if (p.t === 'b') { if (p.ofc && (p.ofc.i || p.ofc.f)) return '';   // v4.02: ya están en «Puntos de la fuente»
+    const acc = p.acc || []; let ini = null, fin = null;
     acc.forEach(x => { const t = String(x.t || ''); const c = gpsDeEnlace(x); if (!c) return;
       if (!ini && /inicio|cabecera|entrada al (barranco|ca[ñn][oó]n)/i.test(t)) ini = c; else if (!fin && /\bfin(al)?\b|salida del (barranco|ca[ñn][oó]n)/i.test(t)) fin = c; });
     const h = (ini ? bt(ini[0], ini[1], 'al inicio del barranco') + ' ' : '') + (fin ? bt(fin[0], fin[1], 'al final del barranco') : '');
@@ -924,8 +950,8 @@ function pintaParkings(visibles) {
 // también los demás parkings de la ficha y el punto; el elegido va resaltado. La ficha sigue abierta para elegir otro o «Cómo llegar».
 const pkSel = L.circleMarker([0, 0], {radius: 19, color: '#ff6d00', weight: 4, fill: false, interactive: false});
 window.verPk = (id, k) => { const p = pkP(id); if (!p) return;
-  const x = k === 'a' ? {la: p.la, lo: p.lo} : p[k === 's' ? 'ps' : 'pi']; if (!x) return;
-  const pts = [[p.la, p.lo]].concat(['ps', 'pi'].filter(c => p[c]).map(c => [p[c].la, p[c].lo]));
+  const x = k === 'a' ? {la: p.la, lo: p.lo} : String(k).startsWith('o:') ? (p.ofc || {})[k.slice(2)] : p[k === 's' ? 'ps' : 'pi']; if (!x) return;   // v4.02: «o:<papel>» = punto oficial de OpenCanyon
+  const pts = [[p.la, p.lo]].concat(['ps', 'pi'].filter(c => p[c]).map(c => [p[c].la, p[c].lo]), OFC_K.filter(c => p.ofc && p.ofc[c]).map(c => [p.ofc[c].la, p.ofc[c].lo]));
   const bb = L.latLngBounds([[x.la, x.lo], [x.la, x.lo]]); pts.forEach(q => { bb.extend(q); bb.extend([2 * x.la - q[0], 2 * x.lo - q[1]]); });   // simétrico: el elegido queda en medio
   const fi = $('ficha'), mov = innerWidth <= 700, fh = !fi.hidden && mov ? fi.offsetHeight : 0, fw = !fi.hidden && !mov ? fi.offsetWidth + 12 : 0;
   const zz = Math.min(17, map.getBoundsZoom(bb, false, L.point(70 + fw, 70 + fh)));
@@ -2542,7 +2568,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v4.01';
+const APP_V = 'v4.02';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
