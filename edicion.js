@@ -231,6 +231,7 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 
 // ---------- al abrir: aprobadas para todos + estado de lo mío ----------
 async function sincroniza() {
+  try { await esquema(); } catch (e) {}   // v4.15 (Rafael 2026-12-13 22:11): sin el esquema cargado, la ficha de lo aprobado salía vacía
   try { const j = await (await fetch(SRV_URL + '?a=aprobadas', {cache: 'no-cache'})).json(); if (j && j.ok) APROB = j.cambios || []; } catch (e) {}
   const ids = MIAS.filter(r => r.estado === 'enviada').map(r => r.id);
   if (ids.length && navigator.onLine !== false) try {
