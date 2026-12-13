@@ -1088,6 +1088,33 @@
    "url": "https://www.blueice.com/policies/legal-notice",
    "titulo": "Legal notice",
    "revisado": "2026-12-13 12:20 (Madrid)"
+  },
+  {
+   "lista": "pendientes",
+   "clasificacion": "decision_rafael",
+   "motivo": "Añadido como nota en el aviso del Beal Birdie (decisión de Rafael por voz 2026-12-13 12:30).",
+   "marca": "Edelweiss",
+   "titulo": "Kinetic 1ª generación (asegurador) – llamada a inspección del 16/02/2021 según la lista de la UIAA",
+   "url": "https://www.bergundsteigen.blog/wp-content/uploads/2021/03/Inspection-KINETIC.pdf",
+   "revisado": "2026-12-13 12:35 (Madrid)"
+  },
+  {
+   "lista": "pendientes",
+   "clasificacion": "decision_rafael",
+   "motivo": "No se publica: el comunicado solo está en el CDN de una tienda, sin fuente oficial de Kong (decisión de Rafael 2026-12-13 12:30).",
+   "marca": "Kong",
+   "titulo": "Mosquetón TANGO azul (71500BPX2KK) y rojo (71500RPX2KK): marcado 50 kN en vez de 33 kN; comunicado firmado por Kong el 26/08/2020",
+   "url": "https://cdn.shopify.com/s/files/1/0570/0845/5855/files/Kong_Karabiner_Ruckruf_27.08.2020.pdf",
+   "revisado": "2026-12-13 12:35 (Madrid)"
+  },
+  {
+   "lista": "pendientes",
+   "clasificacion": "decision_rafael",
+   "motivo": "Descartado: sin fuente oficial que funcione (decisión de Rafael 2026-12-13 12:30).",
+   "marca": "Omega Pacific",
+   "titulo": "Cintas exprés DuraDraw – aviso del 30/08/2018 según la lista de la UIAA",
+   "url": "https://www.theuiaa.org/safety/safety-recalls/",
+   "revisado": "2026-12-13 12:35 (Madrid)"
   }
  ]
 }

@@ -1,28 +1,6 @@
 {
  "_nota": "Avisos de material con indicios pero SIN fuente oficial confirmada. Revisado todo el 2026-12-13 12:20 (Madrid) por la tarea avisos de material (Fable): «nuevos» queda vacío y en «pendientes» solo quedan las dudas para Rafael. Lo quitado (ruido, ya publicado, fuera de alcance y lo que se publicó) está, con su motivo, en propuestas/avisos-material-descartados.json; herramientas/avisos_material.py lo lee para no volver a proponerlo.",
- "pendientes": [
-  {
-   "marca": "Edelweiss",
-   "que": "Kinetic 1ª generación (asegurador) – llamada a inspección del 16/02/2021 según la lista de la UIAA",
-   "url": "https://www.bergundsteigen.blog/wp-content/uploads/2021/03/Inspection-KINETIC.pdf",
-   "duda": "El único enlace (el que da la UIAA) devuelve 404 y no he encontrado el comunicado en la web de Edelweiss. Es el mismo aparato que el Beal BIRDIE (ya publicado desde la CPSC). Falta una fuente oficial legible para publicarlo como aviso propio.",
-   "revisado": "2026-12-13 12:20 (Madrid)"
-  },
-  {
-   "marca": "Kong",
-   "que": "Mosquetón TANGO azul (71500BPX2KK) y rojo (71500RPX2KK): marcado 50 kN en vez de 33 kN; comunicado firmado por Kong el 26/08/2020",
-   "url": "https://cdn.shopify.com/s/files/1/0570/0845/5855/files/Kong_Karabiner_Ruckruf_27.08.2020.pdf",
-   "duda": "El PDF parece el comunicado auténtico de Kong (series 200315 0220 XXXX y 200466 0520 XXXX), pero solo está en el CDN de una tienda; no lo he encontrado en kong.it ni en la UIAA. Falta confirmarlo en una fuente oficial.",
-   "revisado": "2026-12-13 12:20 (Madrid)"
-  },
-  {
-   "marca": "Omega Pacific",
-   "que": "Cintas exprés DuraDraw – aviso del 30/08/2018 según la lista de la UIAA",
-   "url": "https://www.theuiaa.org/safety/safety-recalls/",
-   "duda": "El enlace de la UIAA está roto, omegapac.com no responde (error 525) y la API de la CPSC no devolvió ninguna retirada con ese nombre. Sin comunicado legible no se puede publicar.",
-   "revisado": "2026-12-13 12:20 (Madrid)"
-  }
- ],
+ "pendientes": [],
  "nuevos": [],
  "descartados": [],
  "ultima_revision": "2026-12-10",
