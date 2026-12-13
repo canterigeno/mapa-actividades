@@ -1,5 +1,5 @@
 {
- "_nota": "Avisos de material con indicios pero SIN fuente oficial confirmada. Revisado todo el 2026-12-13 12:20 (Madrid) por la tarea avisos de material (Fable): «nuevos» queda vacío y en «pendientes» solo quedan las dudas para Rafael. Lo quitado (ruido, ya publicado, fuera de alcance y lo que se publicó) está, con su motivo, en propuestas/avisos-material-descartados.json; herramientas/avisos_material.py lo lee para no volver a proponerlo. 2026-12-13 12:45: añadidas 4 dudas a «pendientes» (objetos {marca, que, url, duda}) por la tarea avisos de material no de montaña. 2026-12-13 13:20: las 4 dudas se publicaron por decisión de Rafael (voz 12:57–12:59) y «pendientes» queda vacío; ya no hay fecha mínima (no se descarta nada por antiguo).",
+ "_nota": "Avisos de material con indicios pero SIN fuente oficial confirmada. Revisado todo el 2026-12-13 12:20 (Madrid) por la tarea avisos de material (Fable): «nuevos» queda vacío y en «pendientes» solo quedan las dudas para Rafael. Lo quitado (ruido, ya publicado, fuera de alcance y lo que se publicó) está, con su motivo, en propuestas/avisos-material-descartados.json; herramientas/avisos_material.py lo lee para no volver a proponerlo. 2026-12-13 12:45: añadidas 4 dudas a «pendientes» (objetos {marca, que, url, duda}) por la tarea avisos de material no de montaña. 2026-12-13 13:11: las 4 dudas se publicaron por decisión de Rafael (voz 12:57–12:59) y «pendientes» queda vacío; ya no hay fecha mínima (no se descarta nada por antiguo).",
  "pendientes": [],
  "nuevos": [],
  "descartados": [],
@@ -7,5 +7,5 @@
  "problemas_ultima_revision": [
   "Petzl: https://www.petzl.com/US/en/Sport/safety-alerts → HTTP Error 403: Forbidden"
  ],
- "ultima_revision_manual": "2026-12-13 13:20 (Madrid)"
+ "ultima_revision_manual": "2026-12-13 13:11 (Madrid)"
 }

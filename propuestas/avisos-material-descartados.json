@@ -32,7 +32,7 @@
    "nota": "9 entradas dan 9 avisos: las dos de TREEREX/Triple Lock son un solo aviso y la de SWAN EASYFIT y NEWTON son dos."
   },
   {
-   "fecha": "2026-12-13 13:20 (Madrid)",
+   "fecha": "2026-12-13 13:11 (Madrid)",
    "por": "tarea avisos de material, tercera tanda (Fable), decisiones de Rafael por voz 2026-12-13 12:57–12:59",
    "resumen": {
     "fuera_de_alcance → publicado_ahora": 9,
@@ -160,10 +160,10 @@
    "titulo": "View now",
    "origen": "índice de la marca",
    "detectado": "2026-12-10",
-   "revisado": "2026-12-13 13:20 (Madrid)",
+   "revisado": "2026-12-13 13:11 (Madrid)",
    "motivo_anterior": "Ya no se descarta por no ser de montaña (decisión de Rafael, 2026-12-13 12:31), pero el aviso original de CONECTO parece de noviembre de 2013 (anterior a diciembre de 2016) y solo el suplemento es del 20/09/2018: queda como duda para Rafael en «pendientes» de avisos-material-nuevos.json.",
    "aviso_id": "edelrid-conecto-conecto-small-y-conect-2013",
-   "publicado": "2026-12-13 13:20 (Madrid)"
+   "publicado": "2026-12-13 13:11 (Madrid)"
   },
   {
    "lista": "nuevos",
@@ -188,10 +188,10 @@
    "titulo": "View now",
    "origen": "índice de la marca",
    "detectado": "2026-12-10",
-   "revisado": "2026-12-13 13:20 (Madrid)",
+   "revisado": "2026-12-13 13:11 (Madrid)",
    "motivo_anterior": "Declaración de Edelrid de 11/2015 sobre cabos de anclaje en parques de aventura: anterior a diciembre de 2016 y no es material de montaña.",
    "aviso_id": "edelrid-cabos-de-anclaje-en-y-de-parqu-2015",
-   "publicado": "2026-12-13 13:20 (Madrid)"
+   "publicado": "2026-12-13 13:11 (Madrid)"
   },
   {
    "lista": "nuevos",
@@ -202,10 +202,10 @@
    "titulo": "View now",
    "origen": "índice de la marca",
    "detectado": "2026-12-10",
-   "revisado": "2026-12-13 13:20 (Madrid)",
+   "revisado": "2026-12-13 13:11 (Madrid)",
    "motivo_anterior": "Retirada de sets de ferrata con freno de cuerda de 2013: anterior a diciembre de 2016.",
    "aviso_id": "edelrid-sets-de-via-ferrata-con-freno-2013",
-   "publicado": "2026-12-13 13:20 (Madrid)"
+   "publicado": "2026-12-13 13:11 (Madrid)"
   },
   {
    "lista": "nuevos",
@@ -216,10 +216,10 @@
    "titulo": "View now",
    "origen": "índice de la marca",
    "detectado": "2026-12-10",
-   "revisado": "2026-12-13 13:20 (Madrid)",
+   "revisado": "2026-12-13 13:11 (Madrid)",
    "motivo_anterior": "Retirada de sets de ferrata de 2012: anterior a diciembre de 2016.",
    "aviso_id": "edelrid-sets-de-via-ferrata-cable-lite-2012",
-   "publicado": "2026-12-13 13:20 (Madrid)"
+   "publicado": "2026-12-13 13:11 (Madrid)"
   },
   {
    "lista": "nuevos",
@@ -277,10 +277,10 @@
    "titulo": "EU Shop",
    "origen": "índice de la marca",
    "detectado": "2026-12-10",
-   "revisado": "2026-12-13 13:20 (Madrid)",
+   "revisado": "2026-12-13 13:11 (Madrid)",
    "motivo_anterior": "Copia en la tienda europea de la página «Gate pusher user inspection and recall» de DMM (14/09/2015): anterior a diciembre de 2016.",
    "aviso_id": "dmm-mosquetones-de-seguro-ultra-d-2015",
-   "publicado": "2026-12-13 13:20 (Madrid)"
+   "publicado": "2026-12-13 13:11 (Madrid)"
   },
   {
    "lista": "nuevos",
@@ -291,10 +291,10 @@
    "titulo": "US Store",
    "origen": "índice de la marca",
    "detectado": "2026-12-10",
-   "revisado": "2026-12-13 13:20 (Madrid)",
+   "revisado": "2026-12-13 13:11 (Madrid)",
    "motivo_anterior": "Copia en la tienda de EE. UU. de la página «Gate pusher» de DMM (14/09/2015): anterior a diciembre de 2016.",
    "aviso_id": "dmm-mosquetones-de-seguro-ultra-d-2015",
-   "publicado": "2026-12-13 13:20 (Madrid)"
+   "publicado": "2026-12-13 13:11 (Madrid)"
   },
   {
    "lista": "nuevos",
@@ -843,10 +843,10 @@
    "titulo": "Wild Country",
    "origen": "índice de la marca",
    "detectado": "2026-12-10",
-   "revisado": "2026-12-13 13:20 (Madrid)",
+   "revisado": "2026-12-13 13:11 (Madrid)",
    "motivo_anterior": "Retirada del arnés Syncro de Wild Country (30/08/2016): anterior a diciembre de 2016.",
    "aviso_id": "wild-country-syncro-arnes-2016",
-   "publicado": "2026-12-13 13:20 (Madrid)"
+   "publicado": "2026-12-13 13:11 (Madrid)"
   },
   {
    "lista": "nuevos",
@@ -857,10 +857,10 @@
    "titulo": "Wild Country",
    "origen": "índice de la marca",
    "detectado": "2026-12-10",
-   "revisado": "2026-12-13 13:20 (Madrid)",
+   "revisado": "2026-12-13 13:11 (Madrid)",
    "motivo_anterior": "Retirada del arnés Syncro de Wild Country (20/06/2016): anterior a diciembre de 2016.",
    "aviso_id": "wild-country-syncro-arnes-2016",
-   "publicado": "2026-12-13 13:20 (Madrid)"
+   "publicado": "2026-12-13 13:11 (Madrid)"
   },
   {
    "lista": "nuevos",
@@ -1100,10 +1100,10 @@
    "clasificacion": "publicado_ahora",
    "motivo": "Recuperado: Rafael decidió (voz, 2026-12-13 12:57) que no hay fecha mínima; lo de «desde diciembre de 2016» fue un error. Leído en la fuente oficial y publicado en avisos-material.json.",
    "texto": "Edelrid CONECTO – suplemento 2018-09-20 al aviso (excluye productos desde 2014), no incluido",
-   "revisado": "2026-12-13 13:20 (Madrid)",
+   "revisado": "2026-12-13 13:11 (Madrid)",
    "motivo_anterior": "Ya no se descarta por no ser de montaña (decisión de Rafael, 2026-12-13 12:31), pero el aviso original de CONECTO parece de noviembre de 2013 (anterior a diciembre de 2016) y solo el suplemento es del 20/09/2018: queda como duda para Rafael en «pendientes» de avisos-material-nuevos.json.",
    "aviso_id": "edelrid-conecto-conecto-small-y-conect-2013",
-   "publicado": "2026-12-13 13:20 (Madrid)"
+   "publicado": "2026-12-13 13:11 (Madrid)"
   },
   {
    "lista": "pendientes",
@@ -1150,7 +1150,7 @@
    "clasificacion": "sin_fuente_oficial",
    "motivo": "Ya no se descarta por antiguo (desde el 2026-12-13 12:57 no hay fecha mínima), pero sigue sin publicarse porque la única fuente es un foro, que no se admite; falta localizar el comunicado oficial de Singing Rock.",
    "texto": "Singing Rock: un foro menciona una retirada de sets de vía ferrata (probablemente anterior a 2016): https://www.via-ferrata.de/forums/topic/weiterer-rueckruf-von-klettersteigsets-diesmal-singing-rock/",
-   "revisado": "2026-12-13 13:20 (Madrid)"
+   "revisado": "2026-12-13 13:11 (Madrid)"
   },
   {
    "lista": "pendientes",
