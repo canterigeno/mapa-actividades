@@ -969,6 +969,7 @@ function guiasHtml(gs) {
       + (ds.length ? `<br><a href="${esc(ds[0].u)}" target="_blank" rel="noopener">dónde conseguirla</a>${ds[0].t ? ` <small>(${esc(ds[0].t)})</small>` : ''}${ds.slice(1).map(d => ` · <a href="${esc(d.u)}" target="_blank" rel="noopener">${esc(d.t || 'otra tienda')}</a>`).join('')}` : '') + '</p>'; }).join('')}`
     + `<small>Solo los datos del libro y dónde conseguirlo: el contenido es de sus autores y editoriales. ¿Falta una guía? Cuéntanoslo desde la ficha.</small></div>`; }
 function guiasFicha(k) { const el = $('guiasF'); if (!el || !k) return;
+  try { const f = el.closest('#ficha') || document, pk = f.querySelector('.pks'); if (pk && pk !== el && !pk.contains(el)) pk.after(el); } catch (e) {}   // v3.92 (Rafael 2026-12-13 01:51): ARRIBA, justo debajo de los enlaces de información (topografía/acceso/web) de la actividad
   guiasCarga().then(ix => { if (ix && ix[k] && el.isConnected) el.innerHTML = guiasHtml(ix[k]); }); }
 function gcEv(r, t, u) { try { if (window.GC && window.GC.activo && window.GC.evento) window.GC.evento(r, t, u); } catch (e) {} }   // v2.19: estadísticas sin datos personales
 function fichaDe(p) { abreFicha(ficha(p), [p.la, p.lo], p); if (p && !p.det && TROZOS.ix) { FICHA_PEND = p; trozoDe(p.gi, p.x); } if (p && p.id && (VQ[p.t] || PKT_P.has(p.t)) && p.la != null) valCand(p.id, 'P' + p.t, p.n, VQ_T[p.t] || BNOM[p.t], p.la, p.lo);   /* v3.77: también refugios, nórdico y alpino (pregunta del parking) */ /* v2.39; v2.53: se apunta al pulsar «Cómo llegar» */ try { window.GC && GC.ficha(p.id, p.n); } catch (e) {} gcEv('tipo/' + (BNOM[p.t] || p.t), 'Ficha de ' + (BNOM[p.t] || p.t)); }   // E-102: cuenta la ficha abierta; v2.19: y su tipo
@@ -2477,7 +2478,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v3.91';
+const APP_V = 'v3.92';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
