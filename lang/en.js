@@ -939,6 +939,7 @@ CMI18N.carga("en", {
 "Abierta 24 h":"Open 24 h",
 "gratis":"free",
 "(dato en el {0} %)":"(data for {0} %)",
+"Servicios y condiciones":"Services and conditions",
 "Servicios y condiciones {0}":"Services and conditions {0}",
 "Ocultar los que no tienen el dato":"Hide those without the data",
 "Sin dato = se ve apagado y va al final de la lista («sin verificar»). Solo desaparecen los que no lo cumplen.":"No data = shown dimmed and at the end of the list (“unverified”). Only those that don’t meet it disappear.",

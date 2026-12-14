@@ -19,7 +19,7 @@
 //  · Lo que NO debe tocarse: translate="no" o class="notranslate".
 (function () {
   'use strict';
-  var V = '4.20';
+  var V = '4.21';
   var LANGS = ['es', 'en', 'fr', 'pt'];
   var NOMBRES = {es: 'Español', en: 'English', fr: 'Français', pt: 'Português'};
   var CLAVE = 'cm-lang';
