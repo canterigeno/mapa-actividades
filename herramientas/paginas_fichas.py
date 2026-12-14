@@ -196,6 +196,15 @@ def h1(f):
     return f'{pre}{nom} — {f.mun or f.prov}' + (f' ({f.prov})' if f.mun and f.prov else '')
 
 
+
+def ntp(f, tp):
+    """v2 (chat principal 2026-12-14): no repetir el tipo si el nombre ya empieza por él («Barranco Barranco de …»)."""
+    n = f.nombre
+    if n.lower().startswith((tp.lower(), 'barranc', 'vía ferrata', 'via ferrata', 'ferrata', 'cueva', 'refugi', 'sima', 'cova', 'avenc', 'grotte')):
+        return n
+    return f'{tp} {n}'
+
+
 def frase(f):
     """Frase-resumen con VARIANTES para que las fichas no sean idénticas salvo el nombre (se elige por hash del id)."""
     k = int(hashlib.md5(f.id.encode()).hexdigest(), 16)
@@ -209,8 +218,8 @@ def frase(f):
     if 'Descenso' in d: partes.append(f'descenso de unos {d["Descenso"]}')
     if 'Recorrido' in d: partes.append(f'recorrido de unos {d["Recorrido"]}')
     cola = ', '.join(partes)
-    var = [f'{tp.capitalize()} {f.nombre} en {lug}' + (f' ({f.prov})' if f.mun and f.prov else '') + (f': {cola}.' if cola else '.'),
-           f'Ficha de {tp} {f.nombre}, en {lug}' + (f' ({f.prov})' if f.mun and f.prov else '') + (f'. Datos propios: {cola}.' if cola else '.'),
+    var = [f'{ntp(f, tp.capitalize())} en {lug}' + (f' ({f.prov})' if f.mun and f.prov else '') + (f': {cola}.' if cola else '.'),
+           f'Ficha de {ntp(f, tp)}, en {lug}' + (f' ({f.prov})' if f.mun and f.prov else '') + (f'. Datos propios: {cola}.' if cola else '.'),
            f'{f.nombre} es un {tp} de {lug}' + (f', provincia de {f.prov}' if f.mun and f.prov else '') + (f' ({cola}).' if cola else '.')]
     s = var[k % 3]
     pk = [p for p in f.parkings if p[4] != 'sin asignar']
@@ -220,7 +229,7 @@ def frase(f):
 
 def desc_meta(f):
     d = dict(f.datos); tp = TIPOS[f.t][2]
-    s = f'{tp} {f.nombre} en {f.mun or f.prov}' + (f' ({f.prov})' if f.mun and f.prov else '') + '.'
+    s = f'{ntp(f, tp)} en {f.mun or f.prov}' + (f' ({f.prov})' if f.mun and f.prov else '') + '.'
     if 'Cotación' in d: s += f' Cotación {d["Cotación"].split(" (")[0]}.'
     if 'Grado de la vía ferrata' in d: s += f' Grado {d["Grado de la vía ferrata"]}.'
     if 'Rápel máximo' in d: s += f' Rápel máx. {d["Rápel máximo"]}.'
@@ -261,7 +270,7 @@ def pagina_ficha(f, base, slug, vecinas, ruta_idx, noindex=False):
     L.append('<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">')
     L.append(f'<title>{esc(titulo(f) if len(titulo(f)) <= 80 else titulo(f, True))}</title>')
     L.append(f'<meta name="description" content="{esc(desc_meta(f))}">')
-    L.append(f'<meta name="robots" content="{"noindex, follow" if noindex else "index, follow"}">')
+    L.append(f'<meta name="robots" content="{"noindex, follow" if (noindex or "github.io" in base) else "index, follow"}">')   # v2: la web de PRUEBAS (github.io) nunca se indexa: solo la estable (cantermaps.com)
     L.append(f'<link rel="canonical" href="{esc(url)}">')
     L.append(f'<meta property="og:title" content="{esc(titulo(f))}"><meta property="og:type" content="article"><meta property="og:url" content="{esc(url)}">')
     L.append(f'<link rel="icon" href="@/favicon.svg"><link rel="stylesheet" href="@/fichas.css">')
@@ -325,7 +334,7 @@ def pagina_indice(titulo_h, desc, url, migas, cuerpo, base):
     bc = {'@context': 'https://schema.org', '@type': 'BreadcrumbList',
           'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(migas)]}
     return ('<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-            f'<title>{esc(titulo_h)} | CanterMaps</title><meta name="description" content="{esc(desc)}"><meta name="robots" content="index, follow">'
+            f'<title>{esc(titulo_h)} | CanterMaps</title><meta name="description" content="{esc(desc)}"><meta name="robots" content="' + ("noindex, follow" if "github.io" in base else "index, follow") + '">'
             f'<link rel="canonical" href="{esc(url)}"><link rel="icon" href="@/favicon.svg"><link rel="stylesheet" href="@/fichas.css">'
             '<script type="application/ld+json">' + json.dumps(bc, ensure_ascii=False, separators=(',', ':')) + '</script></head><body>'
             '<header class="top"><a href="@/">CanterMaps</a> · mapa de barrancos, ferratas y cuevas</header><main>'
