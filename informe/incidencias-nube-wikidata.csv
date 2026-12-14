@@ -1,0 +1,156 @@
+nivel,nueva,fuente,referencia,id,capa,tipo,nombre,lat,lon,incidencia
+naranja,True,wikidata,Q3111604,C-DES-0032,espana,c,Gouffre de la Rasse,46.17288,5.87933,la fuente lo sitúa a 973 m
+naranja,True,wikidata,Q790408,C-DES-0138,espana,c,Aven d'Orgnac,44.32,4.412,la fuente lo sitúa a 278 m
+naranja,True,wikidata,Q3117174,C-DES-0868,espana,c,Grotte de Thaïs,45.06055,5.24326,la fuente lo sitúa a 248 m
+naranja,True,wikidata,Q66388770,C-DES-0989,espana,c,Site de Spéléologie Grotte de Lauzinas,43.48832,2.76195,la fuente lo sitúa a 1244 m
+naranja,True,wikidata,Q790407,C-DES-1198,espana,c,Aven Armand,44.222373,3.355678,la fuente lo sitúa a 203 m
+naranja,True,wikidata,Q22969041,C-GC-06834,espana,c,Grotte du Cantal n°2,44.507428,1.660306,la fuente lo sitúa a 846 m
+naranja,True,wikidata,Q134777163,C-GC-07159,espana,c,Grotte touristique des Carbonnières,44.8305,1.566734,la fuente lo sitúa a 343 m
+naranja,True,wikidata,Q108046952,C-GCF-00622,espana,c,Baume des Peyrards,43.826353,5.389937,la fuente lo sitúa a 1304 m
+naranja,True,wikidata,Q22916604,C-GCF-16567,espana,c,Grotte Chuchy,43.382934,5.91928,la fuente lo sitúa a 274 m
+naranja,True,wikidata,Q3117274,C-GCF-17755,espana,c,? Moidons,46.849146,5.831213,la fuente lo sitúa a 1308 m
+naranja,False,wikidata,Q43151508,C-WD-0196,espana,c,Barranco del Galistero,38.73503,-0.16067,la fuente lo sitúa a 11774 m
+naranja,False,wikidata,Q43151320,C-WD-0204,espana,c,"Coves Roges, abrigo 1",38.75767,-0.31856,la fuente lo sitúa a 5286 m
+naranja,False,wikidata,Q11920666,C-WD-2299,espana,c,espluga d'en Ponça,42.1771,1.06444,la fuente lo sitúa a 232 m
+naranja,False,wikidata,Q11922580,C-WD-2523,espana,c,forat de la Bóu,42.27669,0.89422,la fuente lo sitúa a 208 m
+naranja,True,wikidata,Q11910394,R-C2C-0009,espana,r,cabana des Gavachis (ou des Gavatxos),42.750345,0.966027,la fuente lo sitúa a 765 m
+naranja,True,wikidata,Q65209285,R-OSM-1589,espana,r,Refugi de Sagramorta,42.342484,1.934862,la fuente lo sitúa a 321 m
+naranja,True,wikidata,Q2691875,R-OSMC-0002,espana,r,Cabana dels caçadors de Sispony,42.515758,1.465445,la fuente lo sitúa a 2117 m
+blanco,True,wikidata,Q89573271,C-DES-0046,espana,c,Gouffre de la Morgne,45.82698,5.51838,nombre en la fuente: «gouffre de la Morne»
+blanco,True,wikidata,Q16508208,C-DES-0065,espana,c,Grotte de la Touvière,46.19407,5.49512,nombre en la fuente: «Grotte de Corveissiat»
+blanco,True,wikidata,Q48755884,C-DES-0077,espana,c,Grotte de Saint Benoit,43.95984,6.73357,nombre en la fuente: «Lare Cave»
+blanco,True,wikidata,Q48755041,C-DES-0080,espana,c,Grotte de Fontgaillarde,44.06193,6.57733,nombre en la fuente: «Grotte de Font Gaillarde»
+blanco,True,wikidata,Q93430610,C-DES-0113,espana,c,Grotte Touristique de St Cézaire,43.65895,6.81103,nombre en la fuente: «Grottes de Saint-Cézaire»
+blanco,True,wikidata,Q1837168,C-DES-0124,espana,c,Grotte Touristique de St Marcel d'Ardéche,44.33222,4.54153,nombre en la fuente: «Cave Saint-Marcel-d'Ardèche»
+blanco,True,wikidata,Q93611348,C-DES-0129,espana,c,Goule de la Tannerie,44.37023,4.64142,nombre en la fuente: «Goul du Pont»
+blanco,True,wikidata,Q17516228,C-DES-0157,espana,c,Grotte de la Madelaine,44.34,4.485,nombre en la fuente: «Grotte de la Madeleine»
+blanco,True,wikidata,Q3117155,C-DES-0168,espana,c,Grotte de Néron,44.883,4.8478,nombre en la fuente: «Néron cave»
+blanco,True,wikidata,Q3117144,C-DES-0169,espana,c,Grotte des deux avens,44.39415,4.41331,nombre en la fuente: «Grotte de Louoï»
+blanco,True,wikidata,Q2284047,C-DES-0434,espana,c,GROTTE DE FOISSAC (site touristique),44.50259,2.00666,nombre en la fuente: «Foissac cave»
+blanco,True,wikidata,Q124000307,C-DES-0633,espana,c,Grotte du Champignon,43.53562,5.63885,nombre en la fuente: «grotte des Champignons»
+blanco,True,wikidata,Q93720432,C-DES-0651,espana,c,Grotte de Saint Michel d'Eau Douce,43.21776,5.36411,nombre en la fuente: «Grotte de l'Ours»
+blanco,True,wikidata,Q93738524,C-DES-0658,espana,c,Réseau du Blagour,45.09237,1.47559,nombre en la fuente: «Blagour du Soulier spring»
+blanco,True,wikidata,Q86670021,C-DES-0812,espana,c,Source du Lison,46.96481,6.01158,nombre en la fuente: «Creux Billard»
+blanco,True,wikidata,Q3117174,C-DES-0868,espana,c,Grotte de Thaïs,45.06055,5.24326,nombre en la fuente: «Caves of Thaïs»
+blanco,True,wikidata,Q336923,C-DES-0905,espana,c,Grotte de Bramabiau,44.12018,3.47363,nombre en la fuente: «Bramabiau Abyss»
+blanco,True,wikidata,Q3117194,C-DES-0983,espana,c,Grotte de la Devèze,43.47411,2.71425,nombre en la fuente: «Grottes de la Devèze-Roquebleue»
+blanco,True,wikidata,Q3117251,C-DES-0995,espana,c,Grotte de Coufin,45.07442,5.39782,nombre en la fuente: «Choranche cave»
+blanco,True,wikidata,Q30740661,C-DES-0996,espana,c,Grotte de Goumier,45.07696,5.39511,nombre en la fuente: «Gournier Cave»
+blanco,True,wikidata,Q16638504,C-DES-1002,espana,c,Gouffre du Granpaloup,45.15074,5.56433,nombre en la fuente: «Ganpaloup»
+blanco,True,wikidata,Q16681305,C-DES-1003,espana,c,Scialet Orthovox,45.1504,5.51715,nombre en la fuente: «Trou qui souffle»
+blanco,True,wikidata,Q48757122,C-DES-1005,espana,c,Grotte Favot,45.07768,5.49343,nombre en la fuente: «Favot cave»
+blanco,True,wikidata,Q3117220,C-DES-1077,espana,c,Source de la Cuisance,46.87931,5.81606,nombre en la fuente: «Grotte des Planches»
+blanco,True,wikidata,Q94294310,C-DES-1090,espana,c,Caborne du Boeuf,46.3561,5.54386,nombre en la fuente: «Caborne du Bœuf»
+blanco,True,wikidata,Q22969326,C-DES-1099,espana,c,Cuzoul des Brasconies,44.57882,1.74468,nombre en la fuente: «Cuzoul des Brasconnies cave»
+blanco,True,wikidata,Q78658830,C-DES-1102,espana,c,Grotte fortifiée du défilé des Anglais,44.48661,1.64232,nombre en la fuente: «Château des Anglais»
+blanco,True,wikidata,Q128546007,C-DES-1128,espana,c,Grotte-émergence de Fonderbie,44.41387,1.68348,nombre en la fuente: «Font d'Erbies Cave»
+blanco,True,wikidata,Q3148349,C-DES-1135,espana,c,Igue de la Crouzat,44.72185,1.72539,nombre en la fuente: «Igue de la Crousate»
+blanco,True,wikidata,Q3117260,C-DES-1141,espana,c,Grotte de Lacave,44.84599,1.55854,nombre en la fuente: «Grottes de Lacave»
+blanco,True,wikidata,Q3117219,C-DES-1163,espana,c,Grotte des Merveilles,44.80533,1.62499,nombre en la fuente: «Des Merveilles Cave»
+blanco,True,wikidata,Q3117142,C-DES-1165,espana,c,Grotte de Linars,44.79709,1.63385,nombre en la fuente: «Linars cave»
+blanco,True,wikidata,Q22939772,C-DES-1168,espana,c,Grotte de Pergouset,44.48768,1.61316,nombre en la fuente: «grotte ornée de Saint-Géry»
+blanco,True,wikidata,Q3117265,C-DES-1173,espana,c,Grotte de Presque,44.85124,1.84078,nombre en la fuente: «Grottes de Presque»
+blanco,True,wikidata,Q22939846,C-DES-1177,espana,c,Grotte de Roucadour,44.72088,1.81565,nombre en la fuente: «Roucadour Cave»
+blanco,True,wikidata,Q140574228,C-DES-1189,espana,c,Rivière souterraine de Malaval,44.39265,3.60405,nombre en la fuente: «Malaval cave»
+blanco,True,wikidata,Q2519300,C-DES-1206,espana,c,Grotte de DARGILAN,44.19625,3.37749,nombre en la fuente: «Cave of Dargilan»
+blanco,True,wikidata,Q95111300,C-DES-1450,espana,c,Grotte du Pré Rouge,45.72426,6.09384,nombre en la fuente: «Grotte de Prérouge»
+blanco,True,wikidata,Q140578008,C-DES-1486,espana,c,Grotte du Mazuc,44.07822,1.71407,nombre en la fuente: «Cuzoul d'Armand»
+blanco,True,wikidata,Q22940108,C-DES-1491,espana,c,Grotte des Gours,43.44642,2.0885,nombre en la fuente: «Calel Cave»
+blanco,True,wikidata,Q136405452,C-DES-1524,espana,c,Grotte de Saint-Eucher,43.69881,5.71933,nombre en la fuente: «cave of Saint Eucherius of Lyon»
+blanco,True,wikidata,Q1941566,C-DES-1541,espana,c,Les Grottes de Thouzon,43.94844,4.98804,nombre en la fuente: «Caves of Thouzon»
+blanco,True,wikidata,Q93344678,C-DES-1635,espana,c,Grottes Et Cavites du Massif de Sauve,43.93823,3.93537,nombre en la fuente: «Grotte de Diou Lou Garde»
+blanco,True,wikidata,Q66388855,C-GC-02125,espana,c,Aven des Pousselières,43.472694,2.87667,nombre en la fuente: «grotte de Pousselières»
+blanco,True,wikidata,Q140428952,C-GC-02378,espana,c,Grotte de Pont de Ratz,43.484989,2.768185,nombre en la fuente: «grotte de Ponderach»
+blanco,True,wikidata,Q22969054,C-GC-02918,espana,c,Émergence du Canal,44.472713,1.649643,nombre en la fuente: «grotte du Moulin»
+blanco,True,wikidata,Q22939491,C-GC-02921,espana,c,Grotte du Quartz,44.483782,1.649388,nombre en la fuente: «grotte Christian»
+blanco,True,wikidata,Q22939494,C-GC-03318,espana,c,Goule de Marcenac Caleille (Émergence de la),44.493977,1.653545,nombre en la fuente: «grottes de Marcenac»
+blanco,True,wikidata,Q3437342,C-GC-03356,espana,c,Abris préhistoriques de Roquedeval,44.771432,1.345047,nombre en la fuente: «Roc de Combe Cave»
+blanco,True,wikidata,Q140426044,C-GC-04384,espana,c,Grotte du Mont Peyrou,43.482122,3.083593,nombre en la fuente: «baume du Mont Peyroux»
+blanco,True,wikidata,Q86669517,C-GC-04829,espana,c,Roi 5,44.257992,4.340085,nombre en la fuente: «Grotte de la Salamandre»
+blanco,True,wikidata,Q140554463,C-GC-04926,espana,c,Grotte Sylvain,44.176445,4.02079,nombre en la fuente: «Sylvain cave»
+blanco,True,wikidata,Q3117109,C-GC-05002,espana,c,Grotte Yves,44.337588,4.49347,nombre en la fuente: «Points Cave»
+blanco,True,wikidata,Q3230969,C-GC-05723,espana,c,Aven ? sin nombre (Massegros Causses Gorges),44.310635,3.242418,nombre en la fuente: «Grotte des Baumes-Chaudes»
+blanco,True,wikidata,Q134301741,C-GC-06101,espana,c,Crozo de la Bargado,44.735943,1.779764,nombre en la fuente: «Creux de la Bargade»
+blanco,True,wikidata,Q94434315,C-GC-06250,espana,c,Grotte du Mas de Bède,44.666272,1.878538,nombre en la fuente: «Grotte du Cirque»
+blanco,True,wikidata,Q105532514,C-GC-06287,espana,c,Grotte de Lagrave,44.559578,1.994549,nombre en la fuente: «abri de Lagrave»
+blanco,True,wikidata,Q3232604,C-GC-06409,espana,c,Grotte des Fieux n°2,44.876315,1.690213,nombre en la fuente: «Les Fieux Cave»
+blanco,True,wikidata,Q3111608,C-GC-06978,espana,c,Igue de Fère,44.735975,1.74984,nombre en la fuente: «Gouffre des Vitarelles»
+blanco,True,wikidata,Q134777163,C-GC-07159,espana,c,Grotte touristique des Carbonnières,44.8305,1.566734,nombre en la fuente: «Carbonnières Cave»
+blanco,True,wikidata,Q79512424,C-GC-07170,espana,c,Grotte du Château,44.799751,1.617368,nombre en la fuente: «Grotte du Saint-Sépulcre»
+blanco,True,wikidata,Q93346885,C-GC-07375,espana,c,Grotte de Décamagne,43.937245,4.371958,nombre en la fuente: «Grotte du Barrage»
+blanco,True,wikidata,Q48756067,C-GC-07588,espana,c,Grotte de Labeil,43.805343,3.268744,nombre en la fuente: «Labeil Cave»
+blanco,True,wikidata,Q93367834,C-GC-07593,espana,c,? Roubierou,43.937787,3.068014,nombre en la fuente: «Cabane de Saint-Paul des Fonts»
+blanco,True,wikidata,Q3458089,C-GC-07710,espana,c,Foux de Blandas,43.899578,3.48317,nombre en la fuente: «Vis Spring»
+blanco,True,wikidata,Q140428289,C-GC-07966,espana,c,Aven de Saint-Pierre-de-la-Fage,43.802442,3.419574,nombre en la fuente: «aven du Cochon»
+blanco,True,wikidata,Q22954198,C-GC-09000,espana,c,Aven-grotte Effondré n°2,43.918266,3.732647,nombre en la fuente: «cueva de la vaca (Hérault)»
+blanco,True,wikidata,Q93278640,C-GC-09790,espana,c,Grotte du Cayla,43.797173,3.570107,nombre en la fuente: «Grottes Jérémie»
+blanco,True,wikidata,Q140428008,C-GC-09819,espana,c,Aven de Bichounet-Lavagasse,43.818176,3.559104,nombre en la fuente: «aven de la Leicasse»
+blanco,True,wikidata,Q93276271,C-GC-09847,espana,c,Grotte des Thières n°1,43.79252,3.55112,nombre en la fuente: «Grottes des Thières»
+blanco,True,wikidata,Q22953897,C-GC-10005,espana,c,Aven des Enfants Bruns,43.737863,3.789153,nombre en la fuente: «Grotte du Suquet»
+blanco,True,wikidata,Q140428102,C-GC-11756,espana,c,Exsurgence de la Foux de Brissac,43.879585,3.70001,nombre en la fuente: «abîme de la Fous»
+blanco,True,wikidata,Q93267109,C-GC-12084,espana,c,Aven du Moule à Gaufres,43.794687,3.836763,nombre en la fuente: «Grotte de l'Hortus»
+blanco,True,wikidata,Q3117117,C-GCF-00478,espana,c,Grotte d'Osselle,47.138403,5.836363,nombre en la fuente: «Cueva de Osselle»
+blanco,True,wikidata,Q25436395,C-GCF-01272,espana,c,Grotte du Sureau,45.307807,5.855344,nombre en la fuente: «Reseau de la Dent de Crolles»
+blanco,True,wikidata,Q3117279,C-GCF-04485,espana,c,Grottes du Cornadore,45.588068,2.990902,nombre en la fuente: «Mont Cornadore cave»
+blanco,True,wikidata,Q93864626,C-GCF-04885,espana,c,Grotte de la Noirecombe n°1,47.376695,6.851762,nombre en la fuente: «Grotte de la Tante Airie»
+blanco,True,wikidata,Q95116880,C-GCF-06011,espana,c,S 004,43.673147,6.758754,nombre en la fuente: «Grotte de Combrière»
+blanco,True,wikidata,Q89570151,C-GCF-07753,espana,c,Grotte des Abrants,46.238958,5.8139,nombre en la fuente: «grotte des Abrands»
+blanco,True,wikidata,Q60846038,C-GCF-08690,espana,c,Scialet du Pot 2,44.962968,5.518969,nombre en la fuente: «Pot Deux»
+blanco,True,wikidata,Q60846446,C-GCF-08829,espana,c,Trou des Belges,44.998499,5.52967,nombre en la fuente: «Scialet de la Combe de Fer»
+blanco,True,wikidata,Q3117252,C-GCF-08873,espana,c,Grotte de Cravanche,47.650171,6.822902,nombre en la fuente: «Grottes de Cravanche»
+blanco,True,wikidata,Q98603418,C-GCF-10143,espana,c,Perte de la Fau,47.211381,6.415914,nombre en la fuente: «grotte du Haut-Fourneau»
+blanco,True,wikidata,Q93865580,C-GCF-10205,espana,c,Grotte de la Glaciaire,47.247986,6.363676,nombre en la fuente: «Glacière de la Grâce-Dieu»
+blanco,True,wikidata,Q93867381,C-GCF-10924,espana,c,Résurgence sin nombre (Cademène),47.088095,6.028729,nombre en la fuente: «Grotte du Moulin des Isles»
+blanco,True,wikidata,Q139961169,C-GCF-12294,espana,c,Aven de la Ratapignata,43.749881,7.260328,nombre en la fuente: «grotte de la Ratapignata»
+blanco,True,wikidata,Q2592438,C-GCF-13660,espana,c,B37,46.10475,6.794602,nombre en la fuente: «Gouffre Jean-Bernard»
+blanco,True,wikidata,Q3117239,C-GCF-14793,espana,c,Résurgence n° 2 du Soulier,45.097067,1.471411,nombre en la fuente: «Moulin de Laguenay cave»
+blanco,True,wikidata,Q3117187,C-GCF-15015,espana,c,Boyau de la RN 84,46.08461,5.39839,nombre en la fuente: «Grotte de la Colombière»
+blanco,True,wikidata,Q21009490,C-GCF-15925,espana,c,Grotte marine de la Trémie,43.200735,5.512119,nombre en la fuente: «grotte des Trémies»
+blanco,True,wikidata,Q135920476,C-GCF-16283,espana,c,Grotte de la Demi-Lune,43.162396,5.785272,nombre en la fuente: «grotte du Garou»
+blanco,True,wikidata,Q94243337,C-GCF-17009,espana,c,Gouffre du Pied du Mulet,44.195536,5.691178,nombre en la fuente: «Gouffre du Pé de Muéou»
+blanco,True,wikidata,Q16507083,C-GCF-17572,espana,c,Grotte du Cocu,46.869782,5.807078,nombre en la fuente: «Baume du Coudrier»
+blanco,True,wikidata,Q59582276,C-GCF-19709,espana,c,Grotte sin nombre (Saint-Martin-d'Ardèche),44.322197,4.546577,nombre en la fuente: «Grotte Huchard»
+blanco,True,wikidata,Q140573115,C-GCF-20218,espana,c,Grotte Renault,44.376609,4.436491,nombre en la fuente: «Renault cave»
+blanco,True,wikidata,Q59584354,C-GCF-20290,espana,c,Aven du Champ,44.364351,4.440097,nombre en la fuente: «grotte de la Cabre»
+blanco,True,wikidata,Q22952972,C-IGNF-00057,espana,c,Trou du Seri,47.463058,6.383204,nombre en la fuente: «grotte de Gondenans-les-Moulins»
+blanco,True,wikidata,Q123173330,C-IGNF-00128,espana,c,Grotte de Gardanne,43.50521,6.95436,nombre en la fuente: «Gardanne's cave beach»
+blanco,True,wikidata,Q133584063,C-IGNF-00234,espana,c,Grotte de Glace,44.997403,6.223666,nombre en la fuente: «Deux Alpes ice cave»
+blanco,True,wikidata,Q22953579,C-IGNF-00256,espana,c,Grotte des Colonnes,43.939777,4.488433,nombre en la fuente: «grotte Bayol»
+blanco,False,wikidata,Q21789801,C-WD-0859,espana,c,jaciment arqueològic de Sant Gregori,41.13958,0.83557,nombre en la fuente: «Sant Gregori Archeological site»
+blanco,False,wikidata,Q111601534,C-WD-2368,espana,c,Baumes de Caixurma,42.2113,2.55887,nombre en la fuente: «Caixurma caves»
+blanco,False,wikidata,Q25511436,C-WD-2758,espana,c,Covas de Valdavara,42.85292,-7.13576,nombre en la fuente: «Valdavara Caves»
+blanco,False,wikidata,Q109331821,C-WD-2789,espana,c,Berrogei zaldunen haitzuloa,42.9321,-2.7683,nombre en la fuente: «Cave of the Forty Knights»
+blanco,False,wikidata,Q12263435,C-WD-2848,espana,c,cova de Mendukilo,42.97555,-1.92037,nombre en la fuente: «Mendukilo cave»
+blanco,False,wikidata,Q87438923,C-WD-2850,espana,c,Uxar kobazuloa,42.9902,-2.5441,nombre en la fuente: «Uxar cave»
+blanco,False,wikidata,Q105092611,C-WD-2860,espana,c,Mainea,43.03228,-1.92003,nombre en la fuente: «Maine»
+blanco,False,wikidata,Q136523598,C-WD-2903,espana,c,Santakutze kobazuloa,43.25516,-2.38349,nombre en la fuente: «Santakutz Cave»
+blanco,False,wikidata,Q12253005,C-WD-2908,espana,c,Aizpitarteko leizeak,43.265,-1.89,nombre en la fuente: «Aizpitarte»
+blanco,True,wikidata,Q3117171,C-WDF-0002,espana,c,Grotte de Sireyjol,44.985839,1.473641,nombre en la fuente: «Grotte de Siréjol»
+blanco,True,wikidata,Q16010363,C-WDF-0015,espana,c,Grotte Amélineau,44.2064,3.3113,nombre en la fuente: «Amélineau grotto»
+blanco,True,wikidata,Q110992078,C-WDF-0020,espana,c,Grotte Crispine,43.366396,5.297915,nombre en la fuente: «Crispine Cave»
+blanco,True,wikidata,Q136658032,C-WDF-0021,espana,c,Grotte du Merle,43.784689,7.276272,nombre en la fuente: «Merle cave»
+blanco,True,wikidata,Q140573481,C-WDF-0024,espana,c,Baume Trauchade,44.39448,4.41112,nombre en la fuente: «Trauchade cave»
+blanco,True,wikidata,Q3560959,N-WD-0002,espana,n,Estació d'esquí nòrdic de Virós-Vallferrera,42.496909,1.211929,nombre en la fuente: «Bosc de Virós»
+blanco,True,wikidata,Q11910394,R-C2C-0009,espana,r,cabana des Gavachis (ou des Gavatxos),42.750345,0.966027,nombre en la fuente: «Cabana Parros»
+blanco,True,wikidata,Q120249965,R-DES-0029,espana,r,Refuge des Corones,42.37688,2.02535,nombre en la fuente: «refugi del Bosc de Corones»
+blanco,True,wikidata,Q2569829,R-ICGC-0034,espana,r,Refugi de les Fonts,42.5901,1.4789,nombre en la fuente: «Refuge de les Fonts»
+blanco,True,wikidata,Q18008902,R-OSM-0807,espana,r,Refugi CEC de la Molina,42.340524,1.950339,nombre en la fuente: «Villa de la Molina»
+blanco,True,wikidata,Q17619074,R-OSM-0863,espana,r,Refugi de les Salines,42.420923,2.748885,nombre en la fuente: «Mare de Déu de les Salines»
+blanco,True,wikidata,Q19368207,R-OSM-0873,espana,r,Refugi Caro UEC Pepito Anguera,40.810219,0.337758,nombre en la fuente: «Refugio Caro UEC»
+blanco,True,wikidata,Q116504517,R-OSM-0897,espana,r,Refugi de Puigcercós,42.143701,2.053271,nombre en la fuente: «Refugio de Puigcercós»
+blanco,True,wikidata,Q28322860,R-OSM-1044,espana,r,Refugi Espitau de Vielha - Sant Nicolau,42.627051,0.763801,nombre en la fuente: «Hospital de Sant Nicolau dels Pontells»
+blanco,True,wikidata,Q11945081,R-OSM-1383,espana,r,Refugi Colomina,42.51948,1.00129,nombre en la fuente: «Refugio de Colomina»
+blanco,True,wikidata,Q11945056,R-OSM-1387,espana,r,Casa-refugi Ardericó,42.207919,1.96606,nombre en la fuente: «Ardericó (masia)»
+blanco,True,wikidata,Q95175663,R-OSM-1393,espana,r,Refugi de Rebost,42.287248,1.885142,nombre en la fuente: «Refugio de Rebost»
+blanco,True,wikidata,Q98713239,R-OSM-1400,espana,r,Refugi de Conangles,42.615257,0.768196,nombre en la fuente: «Conangles hut»
+blanco,True,wikidata,Q18006175,R-OSM-1515,espana,r,Refugi de Colomèrs,42.624253,0.920647,nombre en la fuente: «Refugio de Colomers»
+blanco,True,wikidata,Q9739896,R-OSM-1613,espana,r,Refugi lliure del Catllaràs,42.224635,1.971468,nombre en la fuente: «Chalet de Catllaràs»
+blanco,True,wikidata,Q95149061,R-OSM-1675,espana,r,Refugi Gresolet (Ajuntament),42.258029,1.724307,nombre en la fuente: «Refugio de Gresolet»
+blanco,True,wikidata,Q11945099,R-OSM-1697,espana,r,Refugi de la Restanca,42.634714,0.85465,nombre en la fuente: «Refugio de la Restanca»
+blanco,True,wikidata,Q11945070,R-OSM-1698,espana,r,Refugi d'Amitges,42.596668,0.984614,nombre en la fuente: «Refugio de Amitges»
+blanco,True,wikidata,Q11945089,R-OSM-1699,espana,r,Refugi de Saboredo,42.621071,0.963377,nombre en la fuente: «Refugio de Saboredo»
+blanco,True,wikidata,Q120247083,R-OSM-2065,espana,r,Cabane de Campcardos,42.508938,1.783736,nombre en la fuente: «Refugi de pastors del Campcardós»
+blanco,True,wikidata,Q11945065,R-OSM-2225,espana,r,Cabana de Pedrisses,42.382771,2.1724,nombre en la fuente: «Refugi Les Pedrisses»
+blanco,True,wikidata,Q3649144,R-OSMC-0001,espana,r,Cabana de la Pleta del Castellar,42.633441,1.511451,nombre en la fuente: «cabanes del Castellar»
+blanco,True,wikidata,Q2691875,R-OSMC-0002,espana,r,Cabana dels caçadors de Sispony,42.515758,1.465445,nombre en la fuente: «refugi dels Cortals de Sispony»
+blanco,True,wikidata,Q3931657,R-OSMC-0005,espana,r,Cabana de Besalí,42.629081,1.537538,nombre en la fuente: «refuge de Besali»
