@@ -1,0 +1,44 @@
+{
+ "fecha": "2026-12-14",
+ "umbral_datos_tecnicos": 3,
+ "niveles_por_tipo_en_datos_json": {
+  "b": {
+   "A": 854,
+   "B": 1265,
+   "C": 665
+  },
+  "f": {
+   "B": 353,
+   "A": 7,
+   "C": 1
+  },
+  "p": {
+   "C": 4466
+  },
+  "c": {
+   "C": 18129
+  },
+  "r": {
+   "C": 2057
+  },
+  "n": {
+   "C": 183
+  },
+  "u": {
+   "C": 63
+  }
+ },
+ "paginas_generadas": {
+  "b": 300
+ },
+ "paginas_indice": 224,
+ "cambios": {
+  "nuevas": 0,
+  "cambiadas": 0,
+  "sin_cambios": 300,
+  "a_noindex": 0,
+  "vuelven_a_index": 0
+ },
+ "a_noindex": [],
+ "nota": "datos-extra/ (cuevas ocultas) = nivel C, sin página."
+}
