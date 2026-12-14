@@ -19,6 +19,7 @@
 // CanterMaps v3.64 (2026-12-11 13:30, chat paso a estable v3.64; decisión de Rafael 13:12): la encuesta de escalada ya NO pide «Enlace a un croquis» y se borra la cola local de croquis cm-enc-pend-v1 sin enviarla (CanterMaps no guarda croquis; a futuro, que los guarden las webs externas). El resto de la encuesta sigue igual.
 // CanterMaps v3.63 (2026-12-11 12:22, chat arreglos revisión Codex (autorizado por Rafael 12:14)): trozos de datos — índice y trozos en una caché fija compartida con sw.js (cm-trozos-v1); el índice solo se guarda con todos sus trozos de base y detalle; trozosFin no borra trozos del índice guardado. Además: aludes-meteo.js no deja fallos cacheados y fallo.js permite «Enviar de todas formas».
 // CanterMaps v3.62 (2026-12-11 11:40, chat CanterMaps menú; encargo de Rafael 11:09): MENÚ ☰ — la barra de arriba queda en buscador + ☰; el menú (panel lateral, botones grandes con descripción) tiene Actualizar, Proponer, Compartir, Guardar sin cobertura, Información, Idioma, Boletín de nieve (sección «Aludes y meteo») y Material a retirar (sección «Avisos de material», con nº y punto rojo en ☰ si hay avisos de los últimos 6 meses). Se cierra con ✕, tocando fuera, Esc o atrás. Los botones de antes quedan ocultos y el menú los pulsa (mismos manejadores).
+// CanterMaps v4.18 (2026-12-14, PRUEBAS; tarea ?id= marcador que no se dibuja): al abrir con ?id= un punto de un tipo con el filtro apagado (pernocta, refugios, nieve) se enciende el filtro de SU tipo. Arreglo del selector: antes `#side input.t[value="X"], #side input.act[value="X"]` cogía el primero del DOM, y para refugios (input.act[value="r"]=raquetas va antes que input.t[value="r"]=Refugios) y cuevas marcaba el tipo equivocado; ahora input.t primero. Mismo arreglo en fueraFilVer(). Si aun así otro subfiltro lo deja fuera, el marcador temporal (fueraFil, v3.99) lo dibuja igual. Cambia APP_V; SHELL cm-app-v337 → v338 e index.html app.js?v=4.17 → v4.18 (el ?v= no cambió al añadir v4.17 y la CDN servía app.js stale).
 // CanterMaps v4.14 (2026-12-13 20:05, piloto 1 Claude Code; encargo 19:38 de seguridad): «Comprueba tu material»: la búsqueda mira siempre en todos los avisos y en las referencias completas expandidas (campo refs), avisa de coincidencias fuera del filtro y el cero resultados ya no dice ✅; en app.js solo cambia APP_V.
 // CanterMaps v4.13 (2026-12-13 18:05, piloto 1 Claude Code; encargo 17:15): avisos de material: textos más amplios (deporte, montaña y trabajos en altura) y RappelConso (datos abiertos) en la revisión semanal; en app.js solo cambia APP_V.
 // CanterMaps v3.61 (2026-12-11 11:05, chat CanterMaps fotos reales avisos): FOTOS REALES en «⚠️ Avisos de material» (avisos-material.js/.json, img/material/avisos/); en app.js solo cambia APP_V.
@@ -1039,7 +1040,7 @@ function gcEv(r, t, u) { try { if (window.GC && window.GC.activo && window.GC.ev
 function fichaDe(p) { abreFicha(ficha(p), [p.la, p.lo], p); if (p && !p.det && TROZOS.ix) { FICHA_PEND = p; trozoDe(p.gi, p.x); } if (p && p.id && (VQ[p.t] || PKT_P.has(p.t)) && p.la != null) valCand(p.id, 'P' + p.t, p.n, VQ_T[p.t] || BNOM[p.t], p.la, p.lo);   /* v3.77: también refugios, nórdico y alpino (pregunta del parking) */ /* v2.39; v2.53: se apunta al pulsar «Cómo llegar» */ try { window.GC && GC.ficha(p.id, p.n); } catch (e) {} gcEv('tipo/' + (BNOM[p.t] || p.t), 'Ficha de ' + (BNOM[p.t] || p.t)); }   // E-102: cuenta la ficha abierta; v2.19: y su tipo
 window.verFicha = id => { const p = pkP(id); if (p) pkFicha(p); };   // v3.77: también actividades de las capas aparte
 const fueraFil = L.layerGroup();   // v3.99: icono temporal de lo abierto que no entra en los filtros
-window.fueraFilVer = function () { const p = fueraFil._p; if (!p) return; const e = document.querySelector('#side input.t[value="' + p.t + '"], #side input.act[value="' + p.t + '"]');
+window.fueraFilVer = function () { const p = fueraFil._p; if (!p) return; const e = document.querySelector('#side input.t[value="' + p.t + '"]') || document.querySelector('#side input.act[value="' + p.t + '"]');   // v4.18: input.t primero (Refugios ≠ raquetas, Cuevas ≠ crestas)
   if (e && !e.checked) { e.checked = true; e.dispatchEvent(new Event('change', {bubbles: true})); }
   setTimeout(() => { if (!VIS.includes(p)) aviso('Ya está marcado su tipo, pero otro filtro (dificultad, zona…) lo deja fuera: revisa los filtros.', 5000); else { const x = document.querySelector('#fichaC0 .fueraFil'); if (x) x.remove(); fueraFil.clearLayers(); } }, 900); };
 function cierraFicha() { fueraFil.clearLayers(); pkSel.remove(); $('ficha').hidden = true; $('fichaC0').innerHTML = ''; FICHA = null; FICHA_LL = null; selMk.remove(); pintaParkings(VIS); }
@@ -2592,7 +2593,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v4.17';
+const APP_V = 'v4.18';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
@@ -3213,7 +3214,7 @@ function abreDesdeEnlace() {
   if ($('app').classList.contains('m-filtros')) ponModo('normal', false);
   if (id) {
     const abre = p => { if (!p) { estado('El enlace apunta a un punto que ya no está en el mapa.'); return; }
-      try { const chk = document.querySelector('#side input.t[value="' + p.t + '"], #side input.act[value="' + p.t + '"]');   // v4.17: al abrir con ?id= enciende el filtro de su tipo
+      try { const chk = document.querySelector('#side input.t[value="' + p.t + '"]') || document.querySelector('#side input.act[value="' + p.t + '"]');   // v4.18: el filtro de su tipo es input.t (input.t[value="r"]=Refugios, NO input.act[value="r"]=raquetas; input.t[value="c"]=Cuevas, NO crestas): con la lista unida querySelector cogía el primero del DOM y marcaba el tipo equivocado
         if (chk && !chk.checked) { chk.checked = true; chk.dispatchEvent(new Event('change', {bubbles: true})); } } catch (e) {}   // así el punto se dibuja, no solo la ficha
       fichaDe(p); setTimeout(() => { map.invalidateSize(); map.setView([p.la, p.lo], Math.max(map.getZoom(), 14)); }, 120); };
     const p = P.find(x => x.id === id);
