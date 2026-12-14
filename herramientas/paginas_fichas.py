@@ -138,7 +138,11 @@ class Ficha:
         if self.t not in ('b', 'f') or self.oculto or self.apx or self.lat is None: return 'C'
         tec = sum(1 for k, _ in self.datos if k != 'Combinación de coches')
         buenos = [p for p in self.parkings if p[4] != 'sin asignar']
-        if tec >= UMBRAL_DATOS and buenos: return 'A'
+        # 2026-12-14: el parking solo es requisito en BARRANCOS (ahí el coche-enlace y la aproximación son parte esencial de la ficha).
+        # En VÍAS FERRATAS no hay coche-enlace y rara vez tenemos parking en la fuente (solo 10 de 361); una ferrata con datos técnicos
+        # propios suficientes (grado K, desnivel, longitud, aproximación/recorrido/retorno) ya es una página completa y útil. Antes el
+        # «and buenos» dejaba en B 217 ferratas con tec>=UMBRAL pero sin parking. NO se baja UMBRAL_DATOS: el listón de datos propios se mantiene.
+        if tec >= UMBRAL_DATOS and (buenos or self.t == 'f'): return 'A'
         return 'B'
 
 

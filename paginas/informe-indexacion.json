@@ -8,8 +8,8 @@
    "C": 665
   },
   "f": {
-   "B": 353,
-   "A": 7,
+   "A": 224,
+   "B": 136,
    "C": 1
   },
   "p": {
@@ -29,13 +29,14 @@
   }
  },
  "paginas_generadas": {
-  "b": 300
+  "b": 854,
+  "f": 224
  },
- "paginas_indice": 224,
+ "paginas_indice": 685,
  "cambios": {
   "nuevas": 0,
-  "cambiadas": 300,
-  "sin_cambios": 0,
+  "cambiadas": 0,
+  "sin_cambios": 1078,
   "a_noindex": 0,
   "vuelven_a_index": 0
  },
