@@ -1,0 +1,14 @@
+{
+ "generado": "2026-12-14 (tarea Dot «Muestreo de fuentes» — QA WIKILOC Frades)",
+ "motivo": "La ficha de B-IB-0722 «Río Frades Superior» presentaba como ruta propia el track del Inferior (id Wikiloc 263732561, titulado «ECDC Frades Inferior»), que es el que enlaza la propia ficha de OpenCanyon del Superior. Se ha QUITADO ese enlace del Superior (ya no se presenta como ruta propia). El Inferior (B-IB-0723) conserva 263732561, que sí es suyo.",
+ "candidato_superior": {
+  "id_actividad": "B-IB-0722",
+  "nombre_actividad": "Río Frades Superior",
+  "wikiloc_id": "263732659",
+  "url": "https://es.wikiloc.com/rutas-descenso-de-barrancos/ecdc-frades-superior-263732659",
+  "mismo_autor_que_inferior": true,
+  "estado": "título y autor comprobados (ECDC, Frades Superior); trazado NO validado sobre terreno",
+  "accion_pendiente": "Rafael: validar el trazado sobre terreno antes de ponerlo como ruta del Superior en estable. No sustituir automáticamente."
+ },
+ "fuente": "Cola activa CanterMaps, nota QA WIKILOC de 2026-12-12 19:23 (chat Dot «Auditoría CanterMaps»)."
+}

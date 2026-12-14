@@ -1,3 +1,4 @@
+// CanterMaps v4.22 (2026-12-14, tarea Dot «Muestreo de fuentes» — QA): «🥾 Ruta en Wikiloc» agrupa por el ID de la ruta (fichaWikiloc, wlId) y conserva todas las atribuciones, para no repetir botones del mismo track con slugs o fuentes distintos (p. ej. Cautiecho: 5 botones → 3). Solo PRUEBAS.
 // CanterMaps v4.02 (2026-12-13, tarea puntos oficiales barrancos — Rafael por voz 10:09–10:12): bloque «📍 Puntos de la fuente (OpenCanyon)» (fichaOfc, ofcDe; verPk con «o:<papel>»); el parking de la tabla a < 150 m de uno oficial no se repite. Solo PRUEBAS.
 // CanterMaps v3.95 (2026-12-13 02:20, tarea icono barrancos al inicio — Rafael por voz 01:59 «Sí» a mover el icono al inicio que da la fuente; 02:00 «ubicación aproximada en AMARILLO; en cuanto tenga parking se quita todo»): icono del barranco en el inicio de la fuente (datos, herramientas/inicio_barrancos.py); barrancos apx en amarillo (icoTipo/apxDe), línea «📍 Ubicación aproximada…» con botón GPS en la ficha; al marcar parking en el navegador, rehaz() quita el amarillo.
 // CanterMaps v3.79: ampliación parcial de Wikiloc desde Infobarrancos; tabla v172. Solo PRUEBAS.
@@ -796,13 +797,21 @@ function wikilocs(p) { return String(p.url).split(/\s*;\s*/).filter(u => /wikilo
 // en su fuente (columna wl: «fuente|página de la fuente|enlace de Wikiloc ‖ …»; de dónde sale cada uno en propuestas/wikiloc-enlaces.json) o el
 // mapa de origen de Infobarrancos (columna url). Solo la página de la ruta, nunca la descarga. Si no hay, botón para proponerlo (tipo 'wikiloc').
 const wlOk = u => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) && /(^|\.)wikiloc\.com$/i.test(x.hostname) && !/download/i.test(x.pathname + x.search); } catch (e) { return false; } };
+// v4.22: la misma ruta de Wikiloc puede venir con varias URLs (slug de idioma, view.do?id=…) y desde varias fuentes; se agrupan por el
+// ID de la ruta (el último número largo de la URL) para no repetir botones, conservando TODAS las atribuciones (p. ej. OpenCanyon e Infobarrancos).
+const wlId = u => { const m = String(u).match(/\d{4,}/g); return m && m.length ? m[m.length - 1] : String(u).toLowerCase(); };
 function fichaWikiloc(p) {
   if (p.t !== 'b' || p.det === false) return '';
-  const L0 = [], vis = new Set(), pon = (u, fu, pag) => { const k = u.replace(/^https?:\/\/(www\.|[a-z]{2}\.)?/i, ''); if (vis.has(k)) return; vis.add(k); L0.push({u, fu, pag}); };
+  const L0 = [], byId = new Map(), pon = (u, fu, pag) => {
+    const id = wlId(u), ex = byId.get(id);
+    if (ex) { if (fu && !ex.ats.some(a => a.fu === fu && a.pag === pag)) ex.ats.push({fu, pag}); return; }
+    const e = {u, ats: [{fu, pag}]}; byId.set(id, e); L0.push(e);
+  };
   wikilocs(p).filter(wlOk).forEach(u => pon(u, /^B-IB-/.test(p.id) ? 'mapa de Infobarrancos' : 'mapa de origen', ''));
   (p.wl || []).forEach(x => pon(x.u, x.fu, /^https?:\/\//.test(x.t) ? x.t : ''));
   if (!L0.length) return `<div class="pks"><b>🥾 Ruta en Wikiloc</b><br><small>Ninguna fuente enlaza todavía su ruta de Wikiloc.</small><br><button type="button" data-on="proponWikiloc" data-a="${encA(p.id)}">➕ Añadir enlace a la ruta de Wikiloc</button></div>`;
-  return `<div class="pks"><b>🥾 Ruta en Wikiloc</b><br>${L0.map((x, i) => `<a href="${esc(x.u)}" target="_blank" rel="noopener">Ruta en Wikiloc${L0.length > 1 ? ' ' + (i + 1) : ''}</a> <small>(enlazada en ${x.pag ? `<a href="${esc(x.pag)}" target="_blank" rel="noopener">${esc(x.fu)}</a>` : esc(x.fu)})</small>`).join('<br>')}</div>`;
+  const att = e => e.ats.filter(a => a.fu).map(a => a.pag ? `<a href="${esc(a.pag)}" target="_blank" rel="noopener">${esc(a.fu)}</a>` : esc(a.fu)).join(', ');
+  return `<div class="pks"><b>🥾 Ruta en Wikiloc</b><br>${L0.map((x, i) => `<a href="${esc(x.u)}" target="_blank" rel="noopener">Ruta en Wikiloc${L0.length > 1 ? ' ' + (i + 1) : ''}</a> <small>(enlazada en ${att(x) || '—'})</small>`).join('<br>')}</div>`;
 }
 // ---------- dos parkings: superior (inicio) e inferior (salida / coche de la combinación) — E-065 ----------
 const PK = {s: {t: 'Parking superior', sub: 'inicio, aproximación', col: '#1565c0', ic: 'P↑'}, i: {t: 'Parking inferior', sub: 'salida, coche de la combinación', col: '#2e7d32', ic: 'P↓'}};
@@ -2595,7 +2604,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v4.20';
+const APP_V = 'v4.22';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
