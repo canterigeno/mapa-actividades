@@ -1,0 +1,108 @@
+{
+ "_nota": "Verificación de los 12 avisos NUEVOS de la revisión semanal 2026-12-15 (commit 19d6b8376), solo PRUEBAS, sin publicar. Piloto 1 Claude Code (E-119). Método: descarga de cada url, lectura del texto, comparación por marca/modelo/fecha con avisos-material.json y avisos-material-descartados.json; RappelConso por la API data.economie.gouv.fr.",
+ "fecha": "2026-12-15",
+ "hora": "08:59",
+ "verificados": 12,
+ "resumen": {
+  "DESCARTAR": 11,
+  "DUDOSO": 1
+ },
+ "avisos": [
+  {
+   "url": "https://www.alpine-rescue.org/menus/filters?path=%2Ftopics%2F33--warnings-and-recalls&target=.filterable-list--filter-menu-button%2C+.filterable-list--list",
+   "marca": "ICAR (Comisión Internacional de Socorro Alpino)",
+   "veredicto": "DESCARTAR",
+   "enlace": "abre (200)",
+   "explicacion": "El enlace es el menú de filtros de la ICAR (página 'Filter'), no un aviso. Ruido del rastreador.",
+   "duplicado_de": "—"
+  },
+  {
+   "url": "https://www.alpine-rescue.org/articles/1910--recall-namah-ropes",
+   "marca": "ICAR (Comisión Internacional de Socorro Alpino)",
+   "veredicto": "DESCARTAR",
+   "enlace": "abre (200)",
+   "explicacion": "Duplicado: ICAR reproduce el recall Namah Lynx/Genius 8.4 mm (12-11-2026, lotes NL-8.4-5413-…), ya publicado como namah-ropes-lynx-8-4-mm-y-genius-8-4-mm-cu-2026 (fuente UIAA, 15-09-2026). Podría añadirse esta URL como url_comprobar secundaria.",
+   "duplicado_de": "namah-ropes-lynx-8-4-mm-y-genius-8-4-mm-cu-2026"
+  },
+  {
+   "url": "https://www.alpine-rescue.org/articles/1893--recall-technical-ice-axes-from-c-a-m-p",
+   "marca": "ICAR (Comisión Internacional de Socorro Alpino)",
+   "veredicto": "DESCARTAR",
+   "enlace": "abre (200)",
+   "explicacion": "Duplicado: ICAR (29-09-2026) reproduce el aviso CAMP X-Dream / X-Dream Total Dry / X-All Mountain, ya publicado como camp-x-dream-3570-x-dream-total-dry-2026 (CPSC).",
+   "duplicado_de": "camp-x-dream-3570-x-dream-total-dry-2026"
+  },
+  {
+   "url": "https://www.alpine-rescue.org/articles/1873--recall-simond-recalls-alpinism-vertika-quickdraws",
+   "marca": "ICAR (Comisión Internacional de Socorro Alpino)",
+   "veredicto": "DESCARTAR",
+   "enlace": "abre (200)",
+   "explicacion": "Duplicado: ICAR (09-08-2026) reproduce el recall Simond Alpinism/Vertika (gatillo de alambre), ya publicado como simond-decathl-cintas-expres-alpinism-11-cm-4-2026. Comprobar solo que Vertika (5499689, 5500194) esté cubierto en 'afectados'.",
+   "duplicado_de": "simond-decathl-cintas-expres-alpinism-11-cm-4-2026"
+  },
+  {
+   "url": "https://www.alpine-rescue.org/articles/1788--product-recall-for-safety-reasons-recall-of-nomic-u021aa00-and-ergonomic-u022aa00-ice-axes",
+   "marca": "ICAR (Comisión Internacional de Socorro Alpino)",
+   "veredicto": "DESCARTAR",
+   "enlace": "abre (200)",
+   "explicacion": "Duplicado: ICAR (04-03-2026) enlaza el aviso de Petzl NOMIC/ERGONOMIC 23-02-2026, ya publicado como petzl-nomic-u021aa00-y-ergonomic-u02-2026.",
+   "duplicado_de": "petzl-nomic-u021aa00-y-ergonomic-u02-2026"
+  },
+  {
+   "url": "https://www.alpine-rescue.org/articles/1787--product-recall-for-safety-reasons-astro-and-canyon-guide-harness-safety-alert-replacement-of-the-ventral-d-ring",
+   "marca": "ICAR (Comisión Internacional de Socorro Alpino)",
+   "veredicto": "DESCARTAR",
+   "enlace": "abre (200)",
+   "explicacion": "Duplicado: ICAR (04-03-2026) enlaza el aviso Petzl ASTRO/CANYON GUIDE (D-ring ventral) 23-02-2026, ya publicado como petzl-astro-bod-fast-astro-sit-fast--2026.",
+   "duplicado_de": "petzl-astro-bod-fast-astro-sit-fast--2026"
+  },
+  {
+   "url": "https://www.alpine-rescue.org/articles/1750--product-recall-for-safety-reasons-simond-probe-ski-touring-240cm-and-probe-ski-touring-280cm",
+   "marca": "ICAR (Comisión Internacional de Socorro Alpino)",
+   "veredicto": "DESCARTAR",
+   "enlace": "abre (200)",
+   "explicacion": "Duplicado: ICAR (04-02-2026) reproduce el recall Simond Probe Ski Touring 240/280 cm, ya publicado como simond-decathl-sonda-de-avalanchas-probe-ski--2026.",
+   "duplicado_de": "simond-decathl-sonda-de-avalanchas-probe-ski--2026"
+  },
+  {
+   "url": "https://www.alpine-rescue.org/articles/1695--product-recall-for-safety-reasons-sunrise-9-2mm-50m-dynamic-rope",
+   "marca": "ICAR (Comisión Internacional de Socorro Alpino)",
+   "veredicto": "DESCARTAR",
+   "enlace": "abre (200)",
+   "explicacion": "Duplicado: ICAR (29-10-2025) reproduce el recall Béal Sunrise 9.2 mm 50 m (lote A01235824, 7 cuerdas), ya publicado como beal-sunrise-9-2-mm-50-m-cuerda-din-2025.",
+   "duplicado_de": "beal-sunrise-9-2-mm-50-m-cuerda-din-2025"
+  },
+  {
+   "url": "https://www.alpine-rescue.org/articles/1689--recall-for-inspection-nimbus-lock-carabiner",
+   "marca": "ICAR (Comisión Internacional de Socorro Alpino)",
+   "veredicto": "DESCARTAR",
+   "enlace": "abre (200)",
+   "explicacion": "Duplicado: ICAR (18-10-2025) reproduce el aviso CAMP Nimbus Lock (muelle de la puerta), ya publicado como camp-nimbus-lock-suelto-o-en-packs--2025.",
+   "duplicado_de": "camp-nimbus-lock-suelto-o-en-packs--2025"
+  },
+  {
+   "url": "https://www.alpine-rescue.org/articles/1688--safety-warning-rings-with-welded-joints-fa-lappas",
+   "marca": "ICAR (Comisión Internacional de Socorro Alpino)",
+   "veredicto": "DESCARTAR",
+   "enlace": "abre (200)",
+   "explicacion": "Duplicado: ICAR (18-10-2025) reproduce el aviso Lappas anillas soldadas (zona afectada por calor, lotes ago-2021/dic-2022), ya publicado como lappas-anillas-soldadas-de-inox-316l-2025.",
+   "duplicado_de": "lappas-anillas-soldadas-de-inox-316l-2025"
+  },
+  {
+   "url": "https://rappel.conso.gouv.fr/fiche-rappel/20960/interne",
+   "marca": "Sidas",
+   "veredicto": "DESCARTAR",
+   "enlace": "web en mantenimiento; datos por la API oficial",
+   "explicacion": "Fuera de alcance: ficha real de RappelConso (API oficial data.economie.gouv.fr: Sidas Walk Traction S-XL, 12-01-2026, rotura/desprendimiento de los crampones) pero es un antideslizante de calzado para caminar en nieve/hielo, no material de escalada o montaña técnica. La web rappel.conso.gouv.fr estaba 'en maintenance'; se verificó por la API.",
+   "duplicado_de": "—"
+  },
+  {
+   "url": "https://rappel.conso.gouv.fr/fiche-rappel/20970/interne",
+   "marca": "Honeywell Miller",
+   "veredicto": "DUDOSO",
+   "enlace": "web en mantenimiento; datos por la API oficial",
+   "explicacion": "Ficha real (API oficial RappelConso, 28-01-2026): arneses Honeywell Miller serie H500 con posible paso incorrecto de cintas en anilla esternal/perneras (riesgo grave de caída). Es un arnés de trabajos en altura (EPI industrial), no de escalada/barrancos: Rafael decide si el mapa cubre EPI de trabajo. Sin lotes concretos en la ficha; la web estaba en mantenimiento (reintentar enlace antes de publicar).",
+   "duplicado_de": "—"
+  }
+ ]
+}
