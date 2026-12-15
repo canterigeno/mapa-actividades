@@ -280,11 +280,13 @@ function rapOk() { const [d, h] = rapRango(), s = $('rSin').checked; return v =>
 // de desnivel», «hace falta: cuerdas», «Sifones: 1», «Topografía: …», campo de topografía, restricciones…). Lo que no dice el texto = sin dato.
 // La cuerda se ESTIMA si no lo dice: sima de ≥ 10 m de desnivel → sí; cueva (no sima) de ≤ 5 m de desnivel → no (y la ficha lo avisa).
 const CVN = '(\\d{1,3}(?:\\.\\d{3})+(?!\\d)|\\d+(?:,\\d+)?)';
-const CV_DE = [new RegExp('[Dd]esarrollo\\s*:?\\s*' + CVN + '\\s*m\\b'), new RegExp(CVN + '\\s*m de recorrido')];
-const CV_PR = [new RegExp('(?:[Pp]rofundidad|[Dd]esnivel)\\s*:?\\s*' + CVN + '\\s*m\\b'), new RegExp(CVN + '\\s*m de desnivel')];
+const CV_DE = [new RegExp('(?:[Dd]esarrollo|[Dd]esenvolvimento|[Dd][ée]veloppement|[Cc]omprimento|[Ll]ongueur)\\s*:?\\s*' + CVN + '\\s*m\\b'), new RegExp(CVN + '\\s*m de recorrido')];
+const CV_PR = [new RegExp('(?:[Pp]rofundidad|[Pp]rofundidade|[Pp]rofondeur|[Dd]esnivel|[Dd]esn[íi]vel|[Dd][ée]nivel[ée]?)\\s*:?\\s*' + CVN + '\\s*m\\b'), new RegExp(CVN + '\\s*m de desnivel')];
 const CV_MIX = /Desnivel:\s*\+(\d+)\s*\/\s*[−-]\s*(\d+)\s*m/, CV_PZ = /\b(?:pozos?|puits|shaft|pitch|pozzo)\s(?:de\s|of\s|di\s)?(\d{1,3})\s?m\b/gi;
 const CV_CU = /hace falta: [^.]*cuerda|técnica vertical|\bSRT\b|con cuerda|\bcuerdas?\b/i, CV_AG = /sif[oó]n|sifones|\blagos?\b|\bsump|siphon|inundable|se inunda|neopreno|río subterráneo/i;
 const CV_PE = /permiso|autorizaci|cerrad[ao]|\breja\b|cancela|prohibid|restringid|CUEVA CATALOGADA|espacio protegido/i, CV_TV = /traves[ií]a|travers[eé]e|through[- ]trip|travessa|traversata/i;
+// Cierre CONFIRMADO (no practicable): más fuerte que CV_PE; suprime la navegación a la boca y muestra aviso.
+const CV_CC = /\bcerrad[ao]s?\b|\bferm[ée]e?s?\b|\bclosed\b|\bfechad[ao]s?\b|\bencerrad[ao]s?\b|clausurad\w*|n[ao] abiert[ao]s? al p[úu]blico|cerrad[ao]s? al p[úu]blico|no practicable/i;
 const CV_TO = /Topografía: (?:sí|[A-ZÁÉÍÓÚ])|con topografía/, CV_TON = /[Ss]in topografía/, CV_BOIL = /comprobar acceso y si está protegida(?: o cerrada)?/gi;
 const CV_SIMA = /^(?:Sima|Avenc|Torca|Gouffre|Aven|Abisso|Pozzo|Pozo|Jaskinia|Propast|Schacht)\b/i;
 function cvNum(s) { return s == null ? null : +String(s).replace(/\.(?=\d{3}(?!\d))/g, '').replace(',', '.'); }
@@ -300,6 +302,7 @@ function cvSaca(txt, nom, topo, restr, de0, pr0) {
   else if (o.pr != null && o.pr <= 5 && !sima) { o.cu = 0; o.ce = 1; }
   if (CV_AG.test(txt)) o.ag = 1;
   if (restr || CV_PE.test(txt)) o.pe = 1;
+  if (CV_CC.test(txt) || CV_CC.test(String(restr || ''))) { o.cc = 1; o.pe = 1; }
   if (topo || CV_TO.test(txt)) o.to = 1; else if (CV_TON.test(txt)) o.to = 0;
   if (CV_TV.test(txt + ' ' + (nom || ''))) o.tv = 1;
   return o;
@@ -323,7 +326,7 @@ function cvTexto(c, conMedidas) {
   if (conMedidas && c.de != null) t.push('desarrollo ' + m(c.de)); if (conMedidas && c.pr != null) t.push('desnivel ' + m(c.pr));
   if (c.pz != null) t.push('pozo más largo ' + m(c.pz));
   if (c.cu != null) t.push((c.cu ? 'necesita cuerda' : 'sin cuerda (horizontal)') + (c.ce ? ' (estimado por el desnivel)' : ''));
-  if (c.ag) t.push('agua o sifones'); if (c.pe) t.push('permiso o restricciones de acceso: mira la ficha de la fuente');
+  if (c.ag) t.push('agua o sifones'); if (c.cc) t.push('⚠️ cerrada al público (no practicable): mira la ficha y la fuente'); else if (c.pe) t.push('permiso o restricciones de acceso: mira la ficha de la fuente');
   if (c.to === 1) t.push('con topografía'); else if (c.to === 0) t.push('sin topografía en la fuente'); if (c.tv) t.push('travesía');
   return t.length ? t.join(' · ') : '';
 }
@@ -402,7 +405,7 @@ map.addLayer(cl);
 let P = [];  // puntos normalizados
 // E-114a (v1.60, criterio de Rafael 2026-11-29): cueva «sin información» = sin topografía y sin desarrollo, profundidad, desnivel, recorrido
 // ni longitud en la ficha (solo «cueva del catálogo, cota X»). Siguen en la tabla, pero ocultas por defecto: casilla #sinInfo para verlas.
-const SI_RE = /desarrollo|profundidad|desnivel|recorrido|longitud/i; let NSI = 0, NND = 0;
+const SI_RE = /(?:(?:desarrollo|desenvolvimento|d[eé]veloppement|recorrido|recorregut|longitud|longueur|comprimento|extensi[oó]n|extens[aã]o|profundidad|profundidade|profondeur|desnivel|desnivell|desn[ií]vel|d[eé]nivel[ée]?)[^0-9]{0,14}\d|\d[^a-z0-9]{0,8}m?[^a-z0-9]{0,4}(?:de\s+)?(?:desarrollo|desenvolvimento|recorrido|recorregut|longitud|longueur|comprimento|profundidad|profundidade|profondeur|desnivel|desnivell|desn[ií]vel))/i; let NSI = 0, NND = 0;
 function sinInfo(o, t) { return t === 'c' && !String(o.topo || '').trim() && !SI_RE.test([o.desc, o.acceso, o.restr, o.nombre].map(x => x || '').join(' ')); }
 function normal(o) {
   const t = ({barranco:'b',ferrata:'f',pernocta:'p',cueva:'c',refugio:'r'})[o.t] || o.t;
@@ -755,7 +758,7 @@ function ficha(p) {
   return `<div class="pop"><b>${esc(p.n || '(sin nombre)')}</b>${p.nd ? `<div class="ndav">⚠️ <b>Sin interés deportivo</b>: ${esc(p.nd)}. Sale porque has desmarcado «Solo interés deportivo» (para investigación o exploración).</div>` : ''}${fichaFuentes(p)}<table>${R.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>${fichaEnlaces(p)}${fichaWikiloc(p)}${p.t === 'n' || p.t === 'u' ? almFicha(p) : ''}${fichaMZ(p)}${PKT_P.has(p.t) ? fichaParkings(p) : ''}${urls}
   
   ${p.t === 'b' || p.t === 'f' ? ` · <a href="https://www.google.com/search?q=${encodeURIComponent('site:wikiloc.com ' + (p.n || '') + ' ' + (p.pr || ''))}" target="_blank" rel="noopener">${wikilocs(p).length || (p.wl || []).length ? 'Otras rutas en Wikiloc' : 'Buscar en Wikiloc'}</a>` : ''}
-  ${p.t === 'b' || p.t === 'f' || p.t === 'r' ? '' : ` · <a href="https://www.google.com/maps/dir/?api=1&destination=${p.la},${p.lo}" target="_blank" rel="noopener" class="gps" title="Cómo llegar (GPS)" aria-label="Cómo llegar (GPS)">${GPSI} GPS ${gpsQue(p.t)}</a>`}
+  ${(p.t === 'b' || p.t === 'f' || p.t === 'r') ? '' : (p.t === 'c' && cvP(p).cc) ? ` · <span class="cerrada">🚫 Cueva cerrada al público: no practicable. No se da navegación a la boca; respeta la restricción y la fuente.</span>` : ` · <a href="https://www.google.com/maps/dir/?api=1&destination=${p.la},${p.lo}" target="_blank" rel="noopener" class="gps" title="Cómo llegar (GPS)" aria-label="Cómo llegar (GPS)">${GPSI} GPS ${gpsQue(p.t)}</a>`}
   ${p.t === 'p' ? ` · <a href="#" data-on="corrigePernocta" data-a="${encA(p.id)}">✏ Proponer corrección de este sitio</a>` : ''}
   · <a href="#" data-on="alrededor" data-a="${encA(p.la, p.lo, String(p.n || 'este punto').replace(/'/g, ''))}">Buscar alrededor</a></div>`;
 }
