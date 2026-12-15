@@ -43,8 +43,9 @@ def tipo(t):
 
 
 def sin_info(g, SI):
-    """sinInfo() de app.js: cueva sin topo y sin desarrollo/profundidad… en descripción, acceso, restricciones ni nombre. g(k) → valor."""
-    return tipo(g('t')) == 'c' and not str(g('topo') or '').strip() and \
+    """sinInfo() de app.js: cueva sin topo y sin desarrollo/profundidad… en descripción, acceso, restricciones ni nombre. g(k) → valor.
+    C-DES (censo oficial francés Data ES, Ministère des Sports) = instalación deportiva registrada → interés deportivo seguro, NUNCA «sin información» (criterio de Rafael 2026-12-15)."""
+    return tipo(g('t')) == 'c' and not str(g('id') or '').startswith('C-DES-') and not str(g('topo') or '').strip() and \
         not SI.search(' '.join(str(g(k) or '') for k in ('desc', 'acceso', 'restr', 'nombre')))
 
 

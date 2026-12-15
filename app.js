@@ -406,7 +406,8 @@ let P = [];  // puntos normalizados
 // E-114a (v1.60, criterio de Rafael 2026-11-29): cueva «sin información» = sin topografía y sin desarrollo, profundidad, desnivel, recorrido
 // ni longitud en la ficha (solo «cueva del catálogo, cota X»). Siguen en la tabla, pero ocultas por defecto: casilla #sinInfo para verlas.
 const SI_RE = /(?:(?:desarrollo|desenvolvimento|d[eé]veloppement|recorrido|recorregut|longitud|longueur|comprimento|extensi[oó]n|extens[aã]o|profundidad|profundidade|profondeur|desnivel|desnivell|desn[ií]vel|d[eé]nivel[ée]?)[^0-9]{0,14}\d|\d[^a-z0-9]{0,8}m?[^a-z0-9]{0,4}(?:de\s+)?(?:desarrollo|desenvolvimento|recorrido|recorregut|longitud|longueur|comprimento|profundidad|profundidade|profondeur|desnivel|desnivell|desn[ií]vel))/i; let NSI = 0, NND = 0;
-function sinInfo(o, t) { return t === 'c' && !String(o.topo || '').trim() && !SI_RE.test([o.desc, o.acceso, o.restr, o.nombre].map(x => x || '').join(' ')); }
+// C-DES (censo oficial francés Data ES, Ministère des Sports): instalación deportiva registrada → interés deportivo seguro; NUNCA «sin información» aunque falten desarrollo/profundidad en la fuente (criterio de Rafael 2026-12-15).
+function sinInfo(o, t) { return t === 'c' && !/^C-DES-/.test(String(o.id || '')) && !String(o.topo || '').trim() && !SI_RE.test([o.desc, o.acceso, o.restr, o.nombre].map(x => x || '').join(' ')); }
 function normal(o) {
   const t = ({barranco:'b',ferrata:'f',pernocta:'p',cueva:'c',refugio:'r'})[o.t] || o.t;
   const est = t === 'r' ? String(o.pt || '') : '', ek = !est ? '?' : /cerrad|privad/i.test(est) ? 'x' : /guardad/i.test(est) ? 'g' : /^libre/i.test(est) ? 'l' : '?';
