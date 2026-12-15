@@ -26,6 +26,12 @@ UA = 'CanterMaps-verificador/1.0 (+https://cantermaps.com; mapa libre sin public
 # Webs que bloquean IPs de servidores: solo se comprueban desde el PC agente (conexión de casa).
 SOLO_PC = {'deandar.com', 'park4night.com', 'es.wikiloc.com', 'wikiloc.com'}
 MOVIDO_M = 200
+# Enlaces web: tope de cuerpo leído (evita quedarse colgado leyendo respuestas enormes o que llegan goteando)
+TOPE_WEB_BYTES = 10_000_000
+# Enlaces web: red de seguridad de tiempo total (el job de Actions corta a 285 min; paramos antes con margen)
+TOPE_WEB_MIN = 255
+# Enlaces web: si una web da este nº de fallos de red/servidor seguidos, se da por caída y se salta el resto esta pasada
+WEB_HOST_MUERTO = 5
 
 # ---------------------------------------------------------------- utilidades
 def host(u):
@@ -42,11 +48,11 @@ def parecido(a, b):
 def metros(la1, lo1, la2, lo2):
     r = math.pi / 180; x = (lo2 - lo1) * r * math.cos((la1 + la2) / 2 * r); y = (la2 - la1) * r
     return 6371000 * math.hypot(x, y)
-def pide(url, datos=None, timeout=40, intentos=2):
+def pide(url, datos=None, timeout=40, intentos=2, tope=None):
     for i in range(intentos):
         try:
             rq = urllib.request.Request(url, data=datos, headers={'User-Agent': UA, 'Accept-Language': 'es,en;q=0.8'})
-            with urllib.request.urlopen(rq, timeout=timeout) as r: return r.status, r.read(), r.geturl()
+            with urllib.request.urlopen(rq, timeout=timeout) as r: return r.status, r.read(tope), r.geturl()
         except urllib.error.HTTPError as e:
             if e.code < 500 or i == intentos - 1: return e.code, b'', url
         except Exception:
@@ -192,16 +198,27 @@ def ad_web(claves, log, modo):
         h = host(u)
         if (h in SOLO_PC) != (modo == 'pc') and modo != 'todo': continue
         por_host.setdefault(h, []).append(u)
+    tope_t = time.time() + TOPE_WEB_MIN * 60   # red de seguridad: nunca pasar del tope de tiempo del job
     def de_un_host(lista):
-        out = {}
+        out = {}; seguidos_mal = 0; muerto = False
         for u in lista:
-            cod, b, fin = pide(u, timeout=25)
-            if cod is None or cod >= 500 or cod in (403, 429): out[u] = {'ok': None, 'cod': cod}
-            elif cod in (404, 410): out[u] = {'ok': False, 'cod': cod, 'estado': f'enlace muerto (HTTP {cod})'}
+            # un host caído o el tope de tiempo: el resto de esta web queda «sin revisar» (ok=None), no se borra nada
+            if muerto or time.time() > tope_t:
+                out[u] = {'ok': None, 'cod': None}; continue
+            cod, b, fin = pide(u, timeout=30, tope=TOPE_WEB_BYTES)   # 30 s de socket (connect y lectura); holgado, no agresivo
+            if cod in (404, 410):
+                out[u] = {'ok': False, 'cod': cod, 'estado': f'enlace muerto (HTTP {cod})'}; seguidos_mal = 0
+            elif cod in (403, 429):   # la web responde pero bloquea: no cuenta como caída
+                out[u] = {'ok': None, 'cod': cod}; seguidos_mal = 0
+            elif cod is None or cod >= 500:   # red/servidor sin respuesta útil: puede ser la web caída
+                out[u] = {'ok': None, 'cod': cod}; seguidos_mal += 1
+                if seguidos_mal >= WEB_HOST_MUERTO:
+                    muerto = True; log(f'  web: {host(u) or "?"} no responde ({seguidos_mal} seguidas); salto el resto de esa web esta pasada')
+                continue   # sin espera: no tiene sentido ser educado con una web caída
             else:
                 o = {'ok': True, 'cod': cod, 'final': fin}
                 if host(u) == 'deandar.com': o['estado'] = estado_deandar(b)
-                out[u] = o
+                out[u] = o; seguidos_mal = 0
             time.sleep(1.0)
         return out
     with cf.ThreadPoolExecutor(12) as ex:
