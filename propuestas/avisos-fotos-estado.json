@@ -1,6 +1,6 @@
 {
  "_nota": "Informe de herramientas/comprueba_fotos_avisos.py. Si una foto incrustada del fabricante deja de responder, la web muestra el botón «Ver foto oficial»; hay que buscar la nueva URL en el comunicado oficial.",
- "comprobado": "2026-12-13 12:10 UTC",
+ "comprobado": "2026-12-15 01:32 UTC",
  "rotas": 0,
  "filas": [
   {
@@ -1282,8 +1282,8 @@
    "id": "arva-arva-neo-bt-pro-dva-comprobaci-sf",
    "modo": "incrustada",
    "src": "https://us.arva-equipment.com/modules/arvaextra/views/img/NEO-BT-PRO-SERIAL-NUMBER.jpg",
-   "ok": true,
-   "detalle": "200 image/jpeg"
+   "ok": null,
+   "detalle": "robots.txt no deja comprobarla (no se pide)"
   },
   {
    "id": "salewa-civetta-ii-arnes-integral-y-ve-sf",

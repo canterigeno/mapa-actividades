@@ -1,11 +1,109 @@
 {
  "_nota": "Avisos de material con indicios pero SIN fuente oficial confirmada. Revisado todo el 2026-12-13 12:20 (Madrid) por la tarea avisos de material (Fable): «nuevos» queda vacío y en «pendientes» solo quedan las dudas para Rafael. Lo quitado (ruido, ya publicado, fuera de alcance y lo que se publicó) está, con su motivo, en propuestas/avisos-material-descartados.json; herramientas/avisos_material.py lo lee para no volver a proponerlo. 2026-12-13 12:45: añadidas 4 dudas a «pendientes» (objetos {marca, que, url, duda}) por la tarea avisos de material no de montaña. 2026-12-13 13:11: las 4 dudas se publicaron por decisión de Rafael (voz 12:57–12:59) y «pendientes» queda vacío; ya no hay fecha mínima (no se descarta nada por antiguo).",
  "pendientes": [],
- "nuevos": [],
+ "nuevos": [
+  {
+   "detectado": "2026-12-15",
+   "marca": "ICAR (Comisión Internacional de Socorro Alpino)",
+   "url": "https://www.alpine-rescue.org/menus/filters?path=%2Ftopics%2F33--warnings-and-recalls&target=.filterable-list--filter-menu-button%2C+.filterable-list--list",
+   "titulo": "Filter",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-15",
+   "marca": "ICAR (Comisión Internacional de Socorro Alpino)",
+   "url": "https://www.alpine-rescue.org/articles/1910--recall-namah-ropes",
+   "titulo": "",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-15",
+   "marca": "ICAR (Comisión Internacional de Socorro Alpino)",
+   "url": "https://www.alpine-rescue.org/articles/1893--recall-technical-ice-axes-from-c-a-m-p",
+   "titulo": "",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-15",
+   "marca": "ICAR (Comisión Internacional de Socorro Alpino)",
+   "url": "https://www.alpine-rescue.org/articles/1873--recall-simond-recalls-alpinism-vertika-quickdraws",
+   "titulo": "",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-15",
+   "marca": "ICAR (Comisión Internacional de Socorro Alpino)",
+   "url": "https://www.alpine-rescue.org/articles/1788--product-recall-for-safety-reasons-recall-of-nomic-u021aa00-and-ergonomic-u022aa00-ice-axes",
+   "titulo": "",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-15",
+   "marca": "ICAR (Comisión Internacional de Socorro Alpino)",
+   "url": "https://www.alpine-rescue.org/articles/1787--product-recall-for-safety-reasons-astro-and-canyon-guide-harness-safety-alert-replacement-of-the-ventral-d-ring",
+   "titulo": "",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-15",
+   "marca": "ICAR (Comisión Internacional de Socorro Alpino)",
+   "url": "https://www.alpine-rescue.org/articles/1750--product-recall-for-safety-reasons-simond-probe-ski-touring-240cm-and-probe-ski-touring-280cm",
+   "titulo": "",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-15",
+   "marca": "ICAR (Comisión Internacional de Socorro Alpino)",
+   "url": "https://www.alpine-rescue.org/articles/1695--product-recall-for-safety-reasons-sunrise-9-2mm-50m-dynamic-rope",
+   "titulo": "",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-15",
+   "marca": "ICAR (Comisión Internacional de Socorro Alpino)",
+   "url": "https://www.alpine-rescue.org/articles/1689--recall-for-inspection-nimbus-lock-carabiner",
+   "titulo": "",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-15",
+   "marca": "ICAR (Comisión Internacional de Socorro Alpino)",
+   "url": "https://www.alpine-rescue.org/articles/1688--safety-warning-rings-with-welded-joints-fa-lappas",
+   "titulo": "",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-15",
+   "marca": "Sidas",
+   "url": "https://rappel.conso.gouv.fr/fiche-rappel/20960/interne",
+   "titulo": "ctrwalk16_02 : walk traction  s - 3661267085734¤ctrwalk16_03 : walk traction  m - 3661267085741¤ctrwalk16_04 : walk trac — casse / detachement des crampons (2026-01-12)",
+   "origen": "RappelConso",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-15",
+   "marca": "Honeywell Miller",
+   "url": "https://rappel.conso.gouv.fr/fiche-rappel/20970/interne",
+   "titulo": "serie h500 — un nombre limité de harnais de la série h500 pourraient avoir été assemblés avec (2026-01-28)",
+   "origen": "RappelConso",
+   "estado": "por revisar"
+  }
+ ],
  "descartados": [],
- "ultima_revision": "2026-12-10",
+ "ultima_revision": "2026-12-15",
  "problemas_ultima_revision": [
-  "Petzl: https://www.petzl.com/US/en/Sport/safety-alerts → HTTP Error 403: Forbidden"
+  "Petzl: https://www.petzl.com/US/en/Sport/safety-alerts → HTTP Error 403: Forbidden",
+  "DAV (club alpino alemán): robots.txt no permite https://www.alpenverein.de/thema/rueckrufe-warnhinweise"
  ],
  "ultima_revision_manual": "2026-12-13 13:11 (Madrid)"
 }
