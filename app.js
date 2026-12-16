@@ -1,3 +1,4 @@
+// CanterMaps v4.24 (2026-12-16, PRUEBAS rama dedup-barrancos-pirineo-v2 — corrige la auditoría de Dot de las 18:12): ALIAS anterior→canónico para fichas ocultadas por duplicadas (?id=, volver del GPS, Mis sitios), con trozos (indice.json «alias») y con datos.json entero; San Julián separado en datos (Gorgas ≠ lateral).
 // CanterMaps v4.22 (2026-12-14, tarea Dot «Muestreo de fuentes» — QA): «🥾 Ruta en Wikiloc» agrupa por el ID de la ruta (fichaWikiloc, wlId) y conserva todas las atribuciones, para no repetir botones del mismo track con slugs o fuentes distintos (p. ej. Cautiecho: 5 botones → 3). Solo PRUEBAS.
 // CanterMaps v4.02 (2026-12-13, tarea puntos oficiales barrancos — Rafael por voz 10:09–10:12): bloque «📍 Puntos de la fuente (OpenCanyon)» (fichaOfc, ofcDe; verPk con «o:<papel>»); el parking de la tabla a < 150 m de uno oficial no se repite. Solo PRUEBAS.
 // CanterMaps v3.95 (2026-12-13 02:20, tarea icono barrancos al inicio — Rafael por voz 01:59 «Sí» a mover el icono al inicio que da la fuente; 02:00 «ubicación aproximada en AMARILLO; en cuanto tenga parking se quita todo»): icono del barranco en el inicio de la fuente (datos, herramientas/inicio_barrancos.py); barrancos apx en amarillo (icoTipo/apxDe), línea «📍 Ubicación aproximada…» con botón GPS en la ficha; al marcar parking en el navegador, rehaz() quita el amarillo.
@@ -450,7 +451,20 @@ async function cargar() {
   else filas = parseCSV(txt);
   arranca(filas, info, desdeCache);
 }
+// v4.24 (2026-12-16, dedup barrancos v2 — auditoría Dot 18:12): ALIAS anterior→canónico. Una ficha ocultada por DUPLICADA (columna
+// «oculto» con «… su enlace pasa a <ID>» o «Duplicado de «…» (<ID>)…») sigue abriéndose desde enlaces viejos (?id=, Mis sitios, volver del
+// GPS): se abre la ficha canónica. Con trozos el mapa llega en trozos/indice.json («alias», lo genera herramientas/partir_datos.py con la
+// MISMA regla); con datos.json entero (?datos= o sin trozos) se calcula aquí de las filas ocultas. Cadenas A→B→C se siguen (máx. 8 saltos).
+let ALIAS = {};
+const ALIAS_RE1 = /enlace pasa a ([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+)/, ALIAS_RE2 = /\(([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-\d+)\)/;
+function aliasDeFilas(filas) { const a = {};
+  for (const o of filas) { if (!o || !o.oculto || !o.id) continue; const s = String(o.oculto);
+    const m = ALIAS_RE1.exec(s) || (/^\s*Duplicad/i.test(s) ? ALIAS_RE2.exec(s) : null); if (m && m[1] !== o.id) a[o.id] = m[1]; }
+  return a; }
+function idCanonico(id) { let x = id; for (let i = 0; i < 8 && x && ALIAS[x] && ALIAS[x] !== x; i++) x = ALIAS[x]; return x; }
+function puntoPorId(id) { if (!id) return null; const p = P.find(x => x.id === id); if (p) return p; const c = idCanonico(id); return c !== id ? P.find(x => x.id === c) || null : null; }
 function arranca(filas, info, desdeCache) {
+  ALIAS = Object.assign(aliasDeFilas(filas), (info && info.alias) || {});   // v4.24: alias de duplicados ocultos
   P = filas.filter(o => !o.oculto).map(normal).filter(p => p.la != null && p.lo != null);   // E-064: los ocultados por la actualización mensual (con motivo) no se pintan
   const n = {b:0,f:0,c:0,p:0,r:0,n:0,u:0}; P.forEach(p => n[p.t] = (n[p.t] || 0) + 1); NSI = P.filter(p => p.si).length; NND = P.filter(p => p.nd && !p.si).length;   // E-114a; v1.97 NND
   const nx = (!EXTRA.hecho && info.nx) || {si: 0, nd: 0}; NSI += nx.si; NND += nx.nd; n.c += nx.si + nx.nd;   // v3.36: cuevas ocultas aún sin bajar (recuento de indice.json)
@@ -3228,7 +3242,7 @@ document.addEventListener('click', e => { const a = e.target.closest && e.target
   try { localStorage.setItem(VUELTA_K, JSON.stringify({t: Date.now(), id: FICHA && FICHA.id || null, ll: FICHA_LL || null, la: c.lat, lo: c.lng, z: map.getZoom()})); } catch (er) {} }, true);
 function vuelveDeGps() { let v = null; try { v = JSON.parse(localStorage.getItem(VUELTA_K) || 'null'); localStorage.removeItem(VUELTA_K); } catch (e) {}
   if (!v || !(Date.now() - v.t < 3 * 3600e3)) return;
-  const p = v.id ? P.find(x => x.id === v.id) : null;
+  const p = v.id ? puntoPorId(v.id) : null;   // v4.24: también si la ficha se unió a otra (alias)
   if (p) { fichaDe(p); setTimeout(() => { map.invalidateSize(); map.setView([p.la, p.lo], Math.max(v.z || 0, 13)); }, 120); }
   else if (v.ll) { try { abreLL(v.ll, ''); } catch (e) {} map.setView(v.ll, Math.max(v.z || 0, 13)); }
   else if (isFinite(v.la)) map.setView([v.la, v.lo], v.z || 13); }
@@ -3244,9 +3258,11 @@ function abreDesdeEnlace() {
       try { const chk = document.querySelector('#side input.t[value="' + p.t + '"]') || document.querySelector('#side input.act[value="' + p.t + '"]');   // v4.18: el filtro de su tipo es input.t (input.t[value="r"]=Refugios, NO input.act[value="r"]=raquetas; input.t[value="c"]=Cuevas, NO crestas): con la lista unida querySelector cogía el primero del DOM y marcaba el tipo equivocado
         if (chk && !chk.checked) { chk.checked = true; chk.dispatchEvent(new Event('change', {bubbles: true})); } } catch (e) {}   // así el punto se dibuja, no solo la ficha
       fichaDe(p); setTimeout(() => { map.invalidateSize(); map.setView([p.la, p.lo], Math.max(map.getZoom(), 14)); }, 120); };
-    const p = P.find(x => x.id === id);
-    if (!p && extraHay()) { extraCarga().then(() => abre(P.find(x => x.id === id))); return; }   // v3.36: puede ser una cueva oculta aún sin bajar
-    abre(p); return;
+    const idc = idCanonico(id);   // v4.24: ficha ocultada por duplicada → se abre la canónica (alias anterior→canónico)
+    const ab = p => { abre(p); if (p && p.id !== id) estado('Ese enlace era de una ficha repetida que se unió a «' + p.n + '»: se abre la ficha actual.'); };
+    const p = puntoPorId(id);
+    if (!p && extraHay()) { extraCarga().then(() => ab(puntoPorId(id))); return; }   // v3.36: puede ser una cueva oculta aún sin bajar (o su canónica)
+    ab(p); return;
   }
   const m = /^(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)$/.exec(ll.trim());
   if (!m) return;
