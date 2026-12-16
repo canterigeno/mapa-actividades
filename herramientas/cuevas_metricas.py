@@ -40,7 +40,15 @@ import re
 # ---- Regla 1: MEDIDA ----------------------------------------------------------------------------
 
 # Cifra con separador de miles (1.713, 1 713) y decimal con coma; se captura el bloque numérico entero.
-_NUM = r'(\d{1,3}(?:[.   ]\d{3})+|\d+(?:,\d+)?)'
+# cuevas-reglas-v3c: cifra ENTERA anclada por los dos lados («10.5 m» = 10,5, nunca el sufijo «5»); decimal con coma o punto
+# (punto + 3 cifras = miles). MISMA expresión que app.js (CVN).
+_NUM = r'(?<![\d.,])(\d{1,3}(?:[.   ]\d{3})+(?!\d)|\d+(?:[.,]\d+)?)(?![\d.,]\d)'
+# Calificadores entre término y cifra («Longitud total ~5.150 m») y signo opcional («Desnivel: -120 m»). = app.js CVQ.
+_Q = r'(?:(?:total|totale|aprox(?:imad[oa]s?)?\.?|approx\.?|environ|cerca\s+de|unos|unas|ca\.|~|≈)\s*)*'
+_SG = {'de': '', 'pr': r'[+−-]?', 'pz': ''}   # signo solo en desnivel/profundidad (= app.js CVSG)
+_UNIB = r'(?:m|metros?|m[eè]tr[eo]s?|metri)'   # orden número→término: unidad sin punto final (= app.js CVUNIB)
+# Desnivel MIXTO «Desnivel: +30/-50 m» = 80 (rango total). = app.js CV_MIX.
+_MIX = re.compile(r'(?<!\w)(?:desnivel|desnivell|desn[íi]vel|d[eé]nivel[ée]?e?|dislivello)\s*:?\s*\+\s*(\d+(?:[.,]\d+)?)\s*/\s*[−-]\s*(\d+(?:[.,]\d+)?)\s*m\b', re.I)
 # Unidad de longitud (metros) en ES/FR/PT/IT; obliga a que la cifra sea una MEDIDA (descarta años «2000» sin unidad).
 _UNI = r'(?:m|metros?|m[eè]tr[eo]s?|metri)\.?'
 # Términos por métrica (ES/FR/PT, + catalán/italiano frecuentes). RESPALDO TEMPORAL; no ampliar a más idiomas.
@@ -49,16 +57,16 @@ _T_PR = r'(?:profundidad|profundidade|profondeur|desnivel|desnivell|desn[íi]vel
 _T_PZ = r'(?:pozos?|puits|pozzo|sima|shaft|pitch)'
 _NEG = r'(?:sin|sem|sans|senza|no|non|não|nao)\s+'   # negación justo antes del término (opcional)
 
-def _re_term(term):
+def _re_term(term, k):
     # Orden A (término → número):  «Desarrollo 513 m», «comprimento: 5 150 m».  grupos: 1=negación(opcional), 2=número
-    a = re.compile(r'(?<!\w)(%s)?(?:%s)\s*:?\s*(?:de\s+|of\s+|d[eo]\s+)?%s\s*%s\b' % (_NEG, term, _NUM, _UNI), re.I)
+    a = re.compile(r'(?<!\w)(%s)?(?:%s)\s*:?\s*(?:de\s+|of\s+|d[eo]\s+)?%s%s%s\s*%s\b' % (_NEG, term, _Q, _SG[k], _NUM, _UNI), re.I)
     # Orden B (número → término):  «513 m de recorrido», «70 m of development».  grupos: 1=número, 2=negación(opcional)
-    b = re.compile(r'%s\s*%s\s+(?:de\s+|of\s+|d[eo]\s+)?(%s)?(?:%s)(?!\w)' % (_NUM, _UNI, _NEG, term), re.I)
+    b = re.compile(r'%s\s*%s\s+(?:de\s+|of\s+|d[eo]\s+)?(%s)?(?:%s)(?!\w)' % (_NUM, _UNIB, _NEG, term), re.I)
     return a, b
 
-_DE = _re_term(_T_DE)
-_PR = _re_term(_T_PR)
-_PZ = _re_term(_T_PZ)
+_DE = _re_term(_T_DE, 'de')
+_PR = _re_term(_T_PR, 'pr')
+_PZ = _re_term(_T_PZ, 'pz')
 # Tope de valores plausibles (m) para descartar ruido de parseo.
 _TOPE = {'de': 1_000_000, 'pr': 3000, 'pz': 1000}
 
@@ -67,7 +75,9 @@ def _num(s):
     """'1.713' / '1 713' / '12,5' -> 1713 / 1713 / 12.5; None si no es número."""
     if s is None:
         return None
-    s = re.sub(r'[.   ](?=\d{3}(?!\d))', '', str(s)).replace(',', '.')
+    s = re.sub(r'[.\u00a0\u202f ](?=\d{3}(?!\d))', '', str(s).strip()).replace(',', '.')
+    if s == '':
+        return None
     try:
         v = float(s)
     except ValueError:
@@ -94,20 +104,37 @@ def extrae_texto(txt):
     de miles. NO cuenta «sin datos», «no indicado», «desconocido», métricas negadas ni fechas. Agnóstico de idioma
     NO es: solo rellena fichas que aún no tengan campo numérico estructurado."""
     txt = ' ' + str(txt or '') + ' '
-    return {'de': _busca(txt, _DE, 'de'), 'pr': _busca(txt, _PR, 'pr'), 'pz': _busca(txt, _PZ, 'pz')}
+    pr = None
+    mx = _MIX.search(txt)
+    if mx:
+        v = _num(mx.group(1)) + _num(mx.group(2))
+        if 0 < v <= _TOPE['pr']:
+            pr = v
+    if pr is None:
+        pr = _busca(txt, _PR, 'pr')
+    return {'de': _busca(txt, _DE, 'de'), 'pr': pr, 'pz': _busca(txt, _PZ, 'pz')}
 
 
 def _campo_num(g, k):
     v = g(k) if callable(g) else g.get(k)
     v = _num(v) if not isinstance(v, (int, float)) else v
-    if v is None or v <= 0 or v > _TOPE.get(k.split('_')[-1], 1_000_000):
+    if v is None or v <= 0 or v > _TOPE.get(k[-2:], 1_000_000):   # m_de/_cde → 'de', etc. (v3c: antes _c* caía en el tope genérico)
         return None
     return int(v) if isinstance(v, float) and v == int(v) else v
 
 
+def _campo_k(g, k):
+    """v3c: AMBAS familias con la misma regla que app.js cvEst: primero _c<k> (normalizado) y, si falta o no vale, m_<k>."""
+    try:
+        a = _campo_num(g, '_c' + k)
+    except (KeyError, IndexError):
+        a = None
+    return a if a is not None else _campo_num(g, 'm_' + k)
+
+
 def metrica_estructurada(g):
-    """Campos numéricos estructurados por ficha (preferente, agnóstico al idioma). g(k) o dict."""
-    return {'de': _campo_num(g, 'm_de'), 'pr': _campo_num(g, 'm_pr'), 'pz': _campo_num(g, 'm_pz')}
+    """Campos numéricos estructurados por ficha (preferente, agnóstico al idioma). g(k) o dict. Lee m_* y _c* (v3c)."""
+    return {k: _campo_k(g, k) for k in ('de', 'pr', 'pz')}
 
 
 def _texto_ficha(g):

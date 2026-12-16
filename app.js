@@ -284,18 +284,31 @@ function rapOk() { const [d, h] = rapRango(), s = $('rSin').checked; return v =>
 // con separador de miles (punto o espacio/nbsp) y decimal con coma. Exige unidad «m», así que NO cuentan años/fechas; tampoco
 // cifras negadas («sin desarrollo…»), «no consta», «desconocido» ni el cero. Es el RESPALDO de texto para fichas sin campo
 // numérico estructurado; el paquete servido usa _cde/_cpr/_cpz (agnóstico al idioma). Respaldo ES/FR/PT a extinguir (ver importador).
-const CVN = '(\\d{1,3}(?:[.\\u00a0\\u202f ]\\d{3})+|\\d+(?:,\\d+)?)';
+// cuevas-reglas-v3c: la cifra ENTERA va anclada por los dos lados (no detrás de dígito/punto/coma ni seguida de dígito), así «10.5 m de
+// desarrollo» = 10,5 (antes cogía el sufijo «5»); decimal con coma O punto (punto seguido de 3 cifras = miles, convención ES/FR/PT).
+const CVN = '(?<![\\d.,])(\\d{1,3}(?:[.\\u00a0\\u202f ]\\d{3})+(?!\\d)|\\d+(?:[.,]\\d+)?)(?![\\d.,]\\d)';
+// Calificadores permitidos entre término y cifra («Longitud total ~5.150 m», «desarrollo aprox. 300 m»); signo opcional («Desnivel: -120 m»).
+const CVQ = '(?:(?:total|totale|aprox(?:imad[oa]s?)?\\.?|approx\\.?|environ|cerca\\s+de|unos|unas|ca\\.|~|≈)\\s*)*';
+const CVSG = {de: '', pr: '[+\\u2212-]?', pz: ''};   // signo solo en desnivel/profundidad («Desnivel -14 m»); en pozo/desarrollo no se amplía
+// Orden número→término: unidad SIN punto final, para que «Desarrollo 134 m. Desnivel …» no dé desnivel=134 (la cifra de otra frase).
+const CVUNIB = '(?:m|metros?|m[eè]tr[eo]s?|metri)';
 const CVUNI = '(?:m|metros?|m[eè]tr[eo]s?|metri)\\.?';
 const CVNEG = '(?:sin|sem|sans|senza|no|non|n[ãa]o)\\s+';
 const CVT = {de: '(?:desarrollo|desenvolvimento|d[eé]veloppement|recorrido|recorregut|percurso|longitud|longitude|longueur|comprimento|extens[ai][oó]n|extens[ãa]o|lunghezza)',
              pr: '(?:profundidad|profundidade|profondeur|desnivel|desnivell|desn[íi]vel|d[eé]nivel[ée]?e?|dislivello|profondit[àa])',
              pz: '(?:pozos?|puits|pozzo|sima|shaft|pitch)'};
 const CVTOPE = {de: 1e6, pr: 3000, pz: 1000}, CVRE = {};
-for (const k in CVT) CVRE[k] = [new RegExp('\\b(' + CVNEG + ')?(?:' + CVT[k] + ')\\s*:?\\s*(?:de\\s+|of\\s+|d[eo]\\s+)?' + CVN + '\\s*' + CVUNI + '\\b', 'gi'),
-                                new RegExp(CVN + '\\s*' + CVUNI + '\\s+(?:de\\s+|of\\s+|d[eo]\\s+)?(' + CVNEG + ')?(?:' + CVT[k] + ')\\b', 'gi')];
-const CV_MIX = /Desnivel:\s*\+(\d+)\s*\/\s*[−-]\s*(\d+)\s*m/;
+for (const k in CVT) CVRE[k] = [new RegExp('\\b(' + CVNEG + ')?(?:' + CVT[k] + ')\\s*:?\\s*(?:de\\s+|of\\s+|d[eo]\\s+)?' + CVQ + CVSG[k] + CVN + '\\s*' + CVUNI + '\\b', 'gi'),
+                                new RegExp(CVN + '\\s*' + CVUNIB + '\\s+(?:de\\s+|of\\s+|d[eo]\\s+)?(' + CVNEG + ')?(?:' + CVT[k] + ')\\b', 'gi')];
+// cuevas-reglas-v3c: desnivel MIXTO «Desnivel: +30/-50 m» = 80 (rango total) en cvMide, cvSaca Y el generador (antes 80 solo en cvSaca).
+const CV_MIX = /(?<!\w)(?:desnivel|desnivell|desn[íi]vel|d[eé]nivel[ée]?e?|dislivello)\s*:?\s*\+\s*(\d+(?:[.,]\d+)?)\s*\/\s*[\u2212-]\s*(\d+(?:[.,]\d+)?)\s*m\b/i;
+// cuevas-reglas-v3c: CAMPO estructurado validado con la MISMA regla en todos los caminos (bloques _cde/_cpr/_cpz o datos.json completo
+// m_de/m_pr/m_pz): número > 0 y ≤ tope; si no, null (desconocido ≠ 0). Prioridad _c* (normalizado por el generador) y, si falta, m_*.
+function cvCampo(v, k) { const n = typeof v === 'number' ? v : cvNum(v); return n != null && n > 0 && n <= CVTOPE[k] ? n : null; }
+function cvEst(o, k) { const a = cvCampo(o['_c' + k], k); return a != null ? a : cvCampo(o['m_' + k], k); }
 function cvMide(txt) { txt = ' ' + String(txt || '') + ' '; const o = {};
   for (const k in CVRE) { let v = null;
+    if (k === 'pr') { const mx = CV_MIX.exec(txt); if (mx) { const n = cvNum(mx[1]) + cvNum(mx[2]); if (n > 0 && n <= CVTOPE.pr) { o.pr = n; continue; } } }
     for (const [rgx, gneg, gnum] of [[CVRE[k][0], 1, 2], [CVRE[k][1], 2, 1]]) { rgx.lastIndex = 0; let m;
       while ((m = rgx.exec(txt))) { if (m[gneg]) continue; const n = cvNum(m[gnum]); if (n == null || !(n > 0) || n > CVTOPE[k]) continue; v = n; break; }
       if (v != null) break; }
@@ -313,15 +326,17 @@ function cvAcc(s) { s = String(s || '').trim(); if (!s) return null; const p = s
   return CV_ACC.has(e) ? {estado: e, fecha: (p[1] || '').trim(), fuente: (p[2] || '').trim(), url: (p[3] || '').trim()} : null; }
 const CV_TO = /Topografía: (?:sí|[A-ZÁÉÍÓÚ])|con topografía/, CV_TON = /[Ss]in topografía/, CV_BOIL = /comprobar acceso y si está protegida(?: o cerrada)?/gi;
 const CV_SIMA = /^(?:Sima|Avenc|Torca|Gouffre|Aven|Abisso|Pozzo|Pozo|Jaskinia|Propast|Schacht)\b/i;
-function cvNum(s) { if (s == null) return null; const n = +String(s).replace(/[.   ](?=\d{3}(?!\d))/g, '').replace(',', '.'); return isNaN(n) ? null : n; }
+function cvNum(s) { if (s == null || s === '') return null; const n = +String(s).trim().replace(/[.   ](?=\d{3}(?!\d))/g, '').replace(',', '.'); return isNaN(n) ? null : n; }
 // cuevas-reglas-v3: de0/pr0/pz0 = MEDIDA por CAMPO NUMÉRICO ESTRUCTURADO (preferente, agnóstico al idioma); el parseo de texto
 // (cvMide, ES/FR/PT, unificado con el generador) queda SOLO de respaldo para fichas sin campo (p. ej. carga de datos.json completa, sin trozos).
 // acc = estado de acceso explícito ("estado|fecha|fuente"); decide el cierre (nunca el texto). MEDIDA y CIERRE son independientes.
-function cvSaca(txt, nom, topo, restr, de0, pr0, pz0, acc) {
+// v3c: mtxt = texto de MEDIDA, el MISMO que usa el generador (desc + acceso + restr + nombre; cuevas_metricas._texto_ficha). El motivo nd
+// («no llega a 100 m de desarrollo ni a 50 m de desnivel») ya NO cuenta como medida; el nombre sí («Puits 6 m …»), como en Python.
+function cvSaca(txt, nom, topo, restr, de0, pr0, pz0, acc, mtxt) {
   txt = String(txt || '').replace(CV_BOIL, ''); const o = {}; let m;
-  const mt = cvMide(txt);   // respaldo de texto UNIFICADO con el generador (solo si falta el campo estructurado)
+  const mt = cvMide(mtxt != null ? mtxt : txt);   // respaldo de texto UNIFICADO con el generador (solo si falta el campo estructurado)
   o.de = de0 > 0 ? +de0 : mt.de;
-  if (pr0 > 0) o.pr = +pr0; else if ((m = CV_MIX.exec(txt))) o.pr = +m[1] + +m[2]; else o.pr = mt.pr;
+  o.pr = pr0 > 0 ? +pr0 : mt.pr;   // v3c: el desnivel mixto (+a/−b) ya lo resuelve cvMide (misma regla que el generador)
   o.pz = pz0 > 0 ? +pz0 : mt.pz;
   const sima = CV_SIMA.test(nom || '') || /^Sima\b/.test(txt);
   if (CV_CU.test(txt) || (o.pz || 0) >= 4) o.cu = 1;
@@ -335,7 +350,8 @@ function cvSaca(txt, nom, topo, restr, de0, pr0, pz0, acc) {
   if (CV_TV.test(txt + ' ' + (nom || ''))) o.tv = 1;
   return o;
 }
-function cvP(p) { return p.cv || (p.cv = cvSaca([p.de, p.nd, ...p.acc.map(x => x.t)].join(' '), p.n, p.nt, p.restr, p.mde, p.mpr, p.mpz, p.cae)); }   // partir-datos: sin detalle aún, se recalcula al llegar (detalleAplica borra p.cv)
+function cvP(p) { return p.cv || (p.cv = cvSaca([p.de, p.nd, ...p.acc.map(x => x.t)].join(' '), p.n, p.nt, p.restr, p.mde, p.mpr, p.mpz, p.cae,
+  [p.de, p.acr != null ? p.acr : p.acc.map(x => x.fu + '|' + x.t + '|' + x.u).join(' ‖ '), p.restr, p.n].map(x => x || '').join(' '))); }   // partir-datos: sin detalle aún, se recalcula al llegar (detalleAplica borra p.cv)
 const CVW = new WeakMap();
 function cvF(f) { let c = CVW.get(f); if (!c) { c = cvSaca(f[13], f[3], 0, '', f[11], f[12], null, ''); CVW.set(f, c); } return c; }   // cuevas fuera de España: medida estructurada f[11]/f[12]; sin estado de acceso curado (nunca cierre falso)
 function cvRango(a, b) { let d = num($(a).value), h = num($(b).value); if (d != null && d < 0) d = null; if (h != null && h < 0) h = null; return d != null && h != null && d > h ? null : [d, h]; }
@@ -442,7 +458,8 @@ const SI_RE = /(?:(?:desarrollo|desenvolvimento|d[eé]veloppement|recorrido|reco
 // C-DES (censo oficial francés Data ES, Ministère des Sports): instalación deportiva registrada → interés deportivo seguro; NUNCA «sin información» aunque falten desarrollo/profundidad en la fuente (criterio de Rafael 2026-12-15).
 // cuevas-reglas-v3: «con información» si hay MEDIDA en el campo numérico estructurado (_cde/_cpr/_cpz, agnóstico al idioma); SI_RE queda
 // SOLO de respaldo ES/FR/PT para la carga de datos.json completa (sin trozos), donde aún no viene el campo. C-DES = siempre con interés.
-function sinInfo(o, t) { if (t !== 'c' || /^C-DES-/.test(String(o.id || '')) || String(o.topo || '').trim() || o._cde || o._cpr || o._cpz) return false;
+// v3c: la medida estructurada se lee de AMBAS familias (_cde/_cpr/_cpz de los bloques y m_de/m_pr/m_pz de datos.json completo) con cvEst.
+function sinInfo(o, t) { if (t !== 'c' || /^C-DES-/.test(String(o.id || '')) || String(o.topo || '').trim() || cvEst(o, 'de') != null || cvEst(o, 'pr') != null || cvEst(o, 'pz') != null) return false;
   const mt = cvMide([o.desc, o.acceso, o.restr, o.nombre].map(x => x || '').join(' '));   // mismo extractor que el generador: cifra real anclada (no SI_RE)
   return mt.de == null && mt.pr == null && mt.pz == null; }
 function normal(o) {
@@ -457,7 +474,7 @@ function normal(o) {
     comb:String(o.comb || '').toLowerCase(), restr:o.restr || '', ep:o.epoca || '', pt, pg, de:o.desc || '', url:o.url || '', cau:o.caudal || '', fu:o.fuente || '', pr:o.prov || '', cc:o.ccaa || '', pn:o.pnota || '', pf:o.pfu || '', est, ek,
     ps: num(o.ps_lat) != null ? {la: num(o.ps_lat), lo: num(o.ps_lon), fu: o.ps_fu || '', d: !!(o.ps_d & 1) || pkDedRe.test(o.ps_fu || ''), a: !!(o.ps_d & 2) || pkSARe.test(o.ps_fu || '')} : null,   // v3.47: d = POSIBLE parking (deducido)
     pi: num(o.pi_lat) != null ? {la: num(o.pi_lat), lo: num(o.pi_lon), fu: o.pi_fu || '', d: !!(o.pi_d & 1) || pkDedRe.test(o.pi_fu || ''), a: !!(o.pi_d & 2) || pkSARe.test(o.pi_fu || '')} : null,
-    topo: enl(o.topo), acc: enl(o.acceso), si: o._si != null ? !!o._si : sinInfo(o, t), nt: o._nt != null ? +o._nt : enl(o.topo).length, det: o._si == null, g: o._g, nd: t === 'c' ? String(o.nd || '') : '', cae: t === 'c' ? String(o.cvac || '') : '', mde: t === 'c' ? num(o._cde) : null, mpr: t === 'c' ? num(o._cpr) : null, mpz: t === 'c' ? num(o._cpz) : null, rm: t === 'b' ? num(o.rm) : null, apx: t === 'b' && !!+o.apx, ofc: t === 'b' ? ofcDe(o.ofc) : null, wl: t === 'b' ? enl(o.wl).filter(x => wlOk(x.u)) : [],   // v3.77: wl = rutas de Wikiloc enlazadas por la fuente
+    topo: enl(o.topo), acc: enl(o.acceso), si: o._si != null ? !!o._si : sinInfo(o, t), nt: o._nt != null ? +o._nt : enl(o.topo).length, det: o._si == null, g: o._g, nd: t === 'c' ? String(o.nd || '') : '', cae: t === 'c' ? String(o.cvac || '') : '', acr: t === 'c' ? String(o.acceso || '') : '', mde: t === 'c' ? cvEst(o, 'de') : null, mpr: t === 'c' ? cvEst(o, 'pr') : null, mpz: t === 'c' ? cvEst(o, 'pz') : null,   /* v3c: bloques o respaldo */ rm: t === 'b' ? num(o.rm) : null, apx: t === 'b' && !!+o.apx, ofc: t === 'b' ? ofcDe(o.ofc) : null, wl: t === 'b' ? enl(o.wl).filter(x => wlOk(x.u)) : [],   // v3.77: wl = rutas de Wikiloc enlazadas por la fuente
     ...(t === 'f' ? {kf: o.kf || '', desn: num(o.desn), lonm: num(o.lonm), ori: o.ori || '', alt0: num(o.alt0), prc: o.precio || '', web: /^https?:\/\//.test(o.web || '') ? o.web : ''} : {})};   // v3.73: ficha de ferrata completa (kf grado de la fuente, desnivel, longitud, orientación, altitud de inicio, precio, web oficial)   // v2.26: rm = rápel máximo (m)   // v1.97: nd = motivo de «sin interés deportivo»
 }
 // E-063: enlaces «fuente|texto|url ‖ …» (topografías y accesos; solo enlaces a la web de origen, en el orden de la tabla: Espeleoclub Viana primero)
@@ -613,7 +630,7 @@ function detalleAplica(j, x) {
     if (p.t === 'f') { p.kf = q.kf; p.desn = q.desn; p.lonm = q.lonm; p.ori = q.ori; p.alt0 = q.alt0; p.prc = q.prc; p.web = q.web; }   // v3.73
     if (p.si !== q.si) { p.si = q.si; siCambia = true; }
     if (p.ps0 && q.ps) { p.ps0.fu = q.ps.fu; p.ps0.d = q.ps.d; } if (p.pi0 && q.pi) { p.pi0.fu = q.pi.fu; p.pi0.d = q.pi.d; }
-    if (p.t === 'c') { delete p.cv; cuevas = true; } p.det = true; }
+    if (p.t === 'c') { p.acr = q.acr; delete p.cv; cuevas = true; } p.det = true; }   // v3c: acceso crudo para el texto de medida
   for (const p of TROZOS.porGi.values()) if (!p.det && !p.x === !x && j.rows.length && p.gi >= j.rows[0][0] && p.gi <= j.rows[j.rows.length - 1][0]) p.det = true;   // sin nada de detalle en el tramo
   if (siCambia || (cuevas && cvFiltro().activo)) aplicar();
   if (FICHA_PEND && FICHA_PEND.det && FICHA === FICHA_PEND) { const p = FICHA_PEND, ll = FICHA_LL; abreFicha(ficha(p), ll, p); setTimeout(() => { try { comPinta(); } catch (e) {} try { valFichaBotones(); } catch (e) {} try { estPinta(); } catch (e) {} }, 0); }   // v3.50: al llegar el detalle del trozo la ficha se repintaba sin «Estuve aquí», comentarios ni estado
