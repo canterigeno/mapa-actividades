@@ -17,7 +17,9 @@ oculta: copia su fila completa a datos.json con los cambios). Para buscar duplic
     import sys; sys.path.insert(0, 'herramientas'); import tabla
     for fuente, cols, fila in tabla.todas():   # datos.json y datos-extra/*.json
 """
-import glob, json, os, re
+import glob, json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cuevas_metricas as CM   # rediseño auditoría 2026-12-15: medida por campo numérico (agnóstico al idioma) + acceso explícito
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATOS = os.path.join(RAIZ, 'datos.json')
@@ -42,11 +44,14 @@ def tipo(t):
     return {'cueva': 'c', 'barranco': 'b', 'ferrata': 'f', 'pernocta': 'p', 'refugio': 'r'}.get(t, t)
 
 
-def sin_info(g, SI):
-    """sinInfo() de app.js: cueva sin topo y sin desarrollo/profundidad… en descripción, acceso, restricciones ni nombre. g(k) → valor.
-    C-DES (censo oficial francés Data ES, Ministère des Sports) = instalación deportiva registrada → interés deportivo seguro, NUNCA «sin información» (criterio de Rafael 2026-12-15)."""
+def sin_info(g, SI=None, met=None):
+    """Regla de INFORMACIÓN (rediseñada 2026-12-15): cueva «sin información» = sin topografía y SIN MEDIDA.
+    La MEDIDA se decide por el CAMPO NUMÉRICO ESTRUCTURADO (m_de/m_pr/m_pz), agnóstico al idioma; si la ficha aún no
+    lo tiene, cuevas_metricas usa como RESPALDO TEMPORAL un extractor de cifra en texto ES/FR/PT (ver cuevas_metricas.py).
+    El parámetro SI queda por compatibilidad de firma y no se usa.
+    C-DES (censo oficial francés Data ES) = instalación deportiva registrada → interés deportivo seguro, NUNCA «sin información»."""
     return tipo(g('t')) == 'c' and not str(g('id') or '').startswith('C-DES-') and not str(g('topo') or '').strip() and \
-        not SI.search(' '.join(str(g(k) or '') for k in ('desc', 'acceso', 'restr', 'nombre')))
+        not CM.con_medida(met if met is not None else CM.normaliza(g))
 
 
 def oculta_web(g, SI):
