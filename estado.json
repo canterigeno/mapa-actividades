@@ -1,11 +1,11 @@
 {
  "v": 1,
- "generado": "2026-12-15T16:54:45Z",
+ "generado": "2026-12-16T08:07:46Z",
  "aludes": {
-  "generado": "2026-12-15T16:52:40Z",
+  "generado": "2026-12-16T08:06:14Z",
   "temporada": true,
   "vigilar": true,
-  "ultimo_boletin": "2026-12-15T16:00:00+01:00",
+  "ultimo_boletin": "2026-12-16T00:00:00+01:00",
   "activos": [
    "andorra",
    "aragon",
@@ -15,12 +15,12 @@
   ],
   "errores": [],
   "max_horas": 24,
-  "vigente_hasta": "2026-12-16T23:00:00Z",
+  "vigente_hasta": "2026-12-17T14:59:59Z",
   "caducado": false
  },
  "datos_mapa": {
-  "fecha": "2026-12-15T16:53:56Z",
-  "ultimo_cambio": "2026-12-15T16:53:49Z",
+  "fecha": "2026-12-16T02:29:23Z",
+  "ultimo_cambio": "2026-12-15T19:41:38Z",
   "max_horas": 72
  },
  "reglas": "Avisar si aludes.caducado es true con aludes.vigilar true (todos los boletines han caducado). Avisar también si se para: aludes.generado con más de 24 h cuando aludes.vigilar es true (diciembre–mayo o con boletines activos); datos_mapa.fecha con más de 3 días."
