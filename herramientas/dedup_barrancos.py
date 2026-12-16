@@ -1,0 +1,469 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Detecta, clasifica y (solo en los casos seguros) combina barrancos DUPLICADOS en datos.json.
+
+Problema (detectado por Rafael, 2026-12-16): al importar la misma zona desde varias fuentes
+(Infobarrancos/OpenCanyon B-IB, Descente-Canyon B-DC, OpenCanyon B-OC, Descente B-DES, FCME B-FC…)
+aparece el MISMO barranco repetido con el nombre cambiado un poco y la descripción algo distinta.
+Hay que AGRUPAR y COMBINAR los duplicados COMPROBANDO que de verdad son el mismo, sin fusionar
+barrancos distintos (afluentes, tramos superior/inferior con interés propio NO se fusionan).
+
+Es un cambio DELICADO → MÁXIMA CAUTELA. Ante cualquier duda, NO se fusiona: se deja como «dudoso»
+para revisión humana. Por defecto NO se borra ninguna fila: el duplicado se marca «oculto» con una nota
+y su ficha se combina en el superviviente (convención que fijó Rafael por voz el 2026-12-13 para
+B-IB-1640 «su enlace pasa a B-IB-1320»): así es REVERSIBLE y no se rompen enlaces/fichas por id.
+Con --borrar se eliminan físicamente las filas (y se realinea geo/T.json).
+
+MÉTODO (combina VARIAS señales, nunca una sola):
+  1) Proximidad de coordenadas: distancia mínima entre los puntos conocidos de cada barranco
+     (lat/lon y, si existe, lat0/lon0). Umbrales documentados abajo.
+  2) Similitud de nombre: se normalizan acentos, mayúsculas, artículos y las palabras genéricas de
+     barranco (barranco/barranc/ravin/gorges/clue/torrent/canyon/salt/cascade/foz/garganta…), en
+     ES/CA/FR. Se comparan los NÚCLEOS (tokens significativos). Los cualificadores de TRAMO
+     (superior/inferior/alto/bajo/haut/bas/amont/aval/integral/medio… y cardinales este/oeste…) NO
+     se borran: se usan para DETECTAR tramos distintos y NO fusionarlos.
+  3) Métricas de la ficha: rápel máximo (rm), desnivel (desn) y longitud (lonm). Se comparan donde
+     ambos las tengan; si se contradicen, es señal fuerte de que NO son el mismo.
+  4) Identificador canónico de la fuente compartido: misma página de Infobarrancos (doku id), mismo
+     uuid de OpenCanyon o mismo id de Descente-Canyon citados por los dos registros. Señal fuerte,
+     pero en estos datos a veces está cruzada por error, así que SOLO cuenta junto con nombre y coords.
+
+CLASIFICACIÓN de cada grupo candidato:
+  (a) MISMO barranco casi seguro  → SE COMBINA (solo estos).
+  (b) DUDOSO                      → para revisión humana (no se toca).
+  (c) DISTINTOS (no tocar)        → tramos superior/inferior, nombres que coinciden pero son otro
+                                     barranco, métricas contradictorias, etc.
+
+(a) exige, además de nombre NÚCLEO IGUAL (salvo acentos/ortografía) y sin conflicto de tramo ni
+contradicción de métricas, UNA de estas dos pruebas fuertes:
+  · coords ≤ 120 m  Y  métricas consistentes (alguna coincide y ninguna se contradice);  o
+  · id canónico de la fuente compartido  Y  coords ≤ 150 m.
+
+Uso:
+  python3 herramientas/dedup_barrancos.py [--zona pirineo|todo] [--informe RUTA.json] [--md RUTA.md]
+  python3 herramientas/dedup_barrancos.py --zona pirineo --fusiona            # aplica SOLO los (a): marca «oculto» + combina
+  python3 herramientas/dedup_barrancos.py --zona pirineo --fusiona --borrar   # igual, pero BORRANDO la fila (realinea geo/T.json)
+  python3 herramientas/dedup_barrancos.py --comprobar                         # no escribe nada (dry-run)
+
+NO fusiona a main ni toca el repo estable. Después de --fusiona hay que ejecutar
+herramientas/recoloca.py y herramientas/partir_datos.py para regenerar el paquete.
+"""
+import os, sys, json, re, math, unicodedata, difflib, collections, itertools
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import tabla as TB
+
+# ---- Zona Pirineo: provincias + caja envolvente (unión; el método multiseñal evita falsos positivos) ----
+PIR_PROV = {'Huesca', 'Lleida', 'Girona', 'Navarra', 'Andorra',
+            'Pyrénées-Atlantiques', 'Hautes-Pyrénées', 'Haute-Garonne', 'Ariège',
+            'Pyrénées-Orientales', 'Aude'}
+PIR_BBOX = (42.0, 43.35, -2.0, 3.25)   # lat_min, lat_max, lon_min, lon_max
+
+# ---- Umbrales (documentados) ----
+TOL = {'rm': (6, 0.30), 'desn': (20, 0.30), 'lonm': (200, 0.40)}   # (abs_m, relativo)
+D_A_METRICAS = 120   # m: ruta (a) por coords+métricas
+D_A_ID       = 150   # m: ruta (a) por id canónico compartido
+FUZZY = 0.88         # ratio para considerar que dos tokens son el mismo (acentos/ortografía)
+
+GEN = set('''barranco barrancos barranc barrancs barranquismo ravin ravine ravins rau rec gorges gorge gorg gorga gorgas
+gorgues gorgs clue clues clot clots torrent torrente torrents rio riu riera canyon canyoning canon canal canales salt
+salts saut sauts cascade cascades cascada cascadas cascata cascate estret estrets congost congostos congosto foz foces
+fou hoz hoces garganta gargantas desfiladero gours gour riuet rieres barrancu ruisseau cascada'''.split())
+ART = set("de del dels les le la el els los las lo du des the of y i e et a al als en d l des d'".split())
+SECT = set('''superior inferior superieur inferieur alto alta bajo baja medio media intermedio intermedia haut haute bas
+basse amont aval integral integrale entier entiere upper lower middle primera segunda primer segon part parte tramo tram
+sector superieure inferieure sup inf baix bajos altos este oeste est ouest norte sur nord sud oest n s o'''.split())
+ROMAN = {'i', 'ii', 'iii', 'iv', 'v', 'vi'}
+
+I = {}   # índice de columnas de datos.json (se rellena en cargar)
+
+
+def _strip(s):
+    return ''.join(c for c in unicodedata.normalize('NFKD', str(s or '')) if not unicodedata.combining(c))
+
+
+def tokens(name):
+    s = _strip(name).lower().replace("'", ' ')
+    s = re.sub(r'[^a-z0-9]+', ' ', s)
+    return [t for t in s.split() if t]
+
+
+def analiza_nombre(name):
+    """-> (nucleo:set, tramo:set). nucleo = tokens significativos; tramo = cualificadores sup/inf/cardinal/número."""
+    core, sect = [], set()
+    for t in tokens(name):
+        if t in SECT or t in ROMAN or re.fullmatch(r'\d{1,2}', t):
+            sect.add(t)
+        elif t in GEN or t in ART:
+            pass
+        else:
+            core.append(t)
+    return set(core), sect
+
+
+def casa_nombre(cA, cB):
+    """Compara núcleos. -> dict(equal, compatible, jac). equal=mismos núcleos (salvo ortografía);
+    compatible=hay token en común y un lado no aporta tokens significativos propios sin casar."""
+    if not cA or not cB:
+        return dict(equal=False, compatible=False, jac=0.0)
+    mA, mB = set(), set()
+    for ta in cA:
+        for tb in cB:
+            if ta == tb or difflib.SequenceMatcher(None, ta, tb).ratio() >= FUZZY:
+                mA.add(ta); mB.add(tb)
+    unA, unB = cA - mA, cB - mB
+    jac = len(cA & cB) / len(cA | cB)
+    return dict(equal=(not unA and not unB and bool(mA)),
+                compatible=(bool(mA) and (not unA or not unB)), jac=jac)
+
+
+def nombre_sim(a, b):
+    ca = ' '.join(t for t in tokens(a) if t not in ART)
+    cb = ' '.join(t for t in tokens(b) if t not in ART)
+    return difflib.SequenceMatcher(None, ca, cb).ratio()
+
+
+def hav(a, b):
+    (la1, lo1), (la2, lo2) = a, b
+    R = 6371000.0
+    p1, p2 = math.radians(la1), math.radians(la2)
+    dp, dl = math.radians(la2 - la1), math.radians(lo2 - lo1)
+    x = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 2 * R * math.asin(min(1, math.sqrt(x)))
+
+
+def g(r, k):
+    return r[I[k]] if k in I else None
+
+
+def coords(r):
+    out = []
+    la, lo = g(r, 'lat'), g(r, 'lon')
+    if isinstance(la, (int, float)) and isinstance(lo, (int, float)):
+        out.append((la, lo))
+    la0, lo0 = g(r, 'lat0'), g(r, 'lon0')
+    if isinstance(la0, (int, float)) and isinstance(lo0, (int, float)):
+        out.append((la0, lo0))
+    return out
+
+
+def campos(r):
+    return ' '.join(str(g(r, k) or '') for k in ('url', 'wl', 'desc', 'fuente', 'ofc', 'acceso', 'caudal', 'web', 'nombre'))
+
+
+def ext_ids(r):
+    t = campos(r); s = set()
+    for m in re.findall(r'opencanyon\.org/\w+/canyon/([0-9a-fA-F-]{36})', t): s.add(('oc', m.lower()))
+    for m in re.findall(r'(?:[;\|]|\bu=)u?=?([0-9a-fA-F]{8}-[0-9a-fA-F-]{27,})', t): s.add(('oc', m.lower()))
+    for m in re.findall(r'descente-canyon\.com/canyoning/canyon/(\d+)/', t): s.add(('dc', m))
+    for m in re.findall(r'infobarrancos\.es/doku\.php\?id=([\w:]+)', t): s.add(('ib', m.lower()))
+    return s
+
+
+def metricas(r):
+    out = {}
+    for k in ('rm', 'desn', 'lonm'):
+        v = g(r, k)
+        if isinstance(v, (int, float)) and v > 0:
+            out[k] = v
+    return out
+
+
+def rel_metricas(mA, mB):
+    comunes = [k for k in mA if k in mB]
+    if not comunes:
+        return 'desconocida', {}
+    det = {}; mal = bien = False
+    for k in comunes:
+        a, b = mA[k], mB[k]; tabs, trel = TOL[k]
+        ok = abs(a - b) <= max(tabs, trel * max(a, b))
+        det[k] = [a, b, ok]
+        bien = bien or ok; mal = mal or (not ok)
+    if mal and not bien: return 'contradiccion', det
+    if mal and bien: return 'mixta', det
+    return 'consistente', det
+
+
+def cargar(path=None):
+    global I
+    d = json.load(open(path or TB.DATOS, encoding='utf-8'))
+    I = {k: i for i, k in enumerate(d['cols'])}
+    return d
+
+
+def seleccion(rows, zona):
+    bar = [r for r in rows if g(r, 't') == 'b']
+    if zona == 'todo':
+        return bar
+    la0, la1, lo0, lo1 = PIR_BBOX
+    def inbox(r):
+        la, lo = g(r, 'lat'), g(r, 'lon')
+        return isinstance(la, (int, float)) and isinstance(lo, (int, float)) and la0 <= la <= la1 and lo0 <= lo <= lo1
+    return [r for r in bar if str(g(r, 'prov')) in PIR_PROV or inbox(r)]
+
+
+def construir(rows):
+    """-> info[] con los datos derivados de cada barranco."""
+    info = []
+    for r in rows:
+        core, sect = analiza_nombre(g(r, 'nombre'))
+        info.append(dict(r=r, id=g(r, 'id'), nombre=g(r, 'nombre'), prov=g(r, 'prov'), ccaa=g(r, 'ccaa'),
+                         core=core, sect=sect, cs=coords(r), ext=ext_ids(r), m=metricas(r)))
+    return info
+
+
+def grupos_candidatos(info):
+    CELL = 0.03
+    grid = collections.defaultdict(set)
+    for idx, it in enumerate(info):
+        for (la, lo) in it['cs']:
+            grid[(int(round(la / CELL)), int(round(lo / CELL)))].add(idx)
+
+    def dmin(i, j):
+        return min((hav(a, b) for a in info[i]['cs'] for b in info[j]['cs']), default=None)
+
+    edges = {}; vistos = set()
+    for i, it in enumerate(info):
+        vecinos = set()
+        for (la, lo) in it['cs']:
+            ca, co = int(round(la / CELL)), int(round(lo / CELL))
+            for da in (-1, 0, 1):
+                for do in (-1, 0, 1):
+                    vecinos |= grid.get((ca + da, co + do), set())
+        vecinos.discard(i)
+        for j in vecinos:
+            key = (min(i, j), max(i, j))
+            if key in vistos: continue
+            vistos.add(key)
+            dd = dmin(i, j)
+            if dd is None: continue
+            ns = nombre_sim(info[i]['nombre'], info[j]['nombre'])
+            sh = info[i]['ext'] & info[j]['ext']
+            nm = casa_nombre(info[i]['core'], info[j]['core'])
+            cand = bool(sh) or (dd <= 300 and nm['compatible']) or (dd <= 150 and ns >= 0.5) \
+                or (nm['compatible'] and dd <= 1500 and ns >= 0.62)
+            if cand:
+                edges[key] = dict(d=dd, ns=ns, sh=sh, nm=nm)
+
+    par = list(range(len(info)))
+    def find(x):
+        while par[x] != x: par[x] = par[par[x]]; x = par[x]
+        return x
+    for (i, j) in edges:
+        a, b = find(i), find(j)
+        if a != b: par[a] = b
+    comp = collections.defaultdict(list)
+    for idx in range(len(info)): comp[find(idx)].append(idx)
+    return [sorted(v) for v in comp.values() if len(v) > 1], edges
+
+
+def clasifica(info, members):
+    """-> (clase 'a'|'b'|'c', razones[], pares[])."""
+    pares = []
+    for a, b in itertools.combinations(members, 2):
+        dd = min((hav(x, y) for x in info[a]['cs'] for y in info[b]['cs']), default=None)
+        rel, det = rel_metricas(info[a]['m'], info[b]['m'])
+        nm = casa_nombre(info[a]['core'], info[b]['core'])
+        sh = info[a]['ext'] & info[b]['ext']
+        pares.append(dict(i=a, j=b, d=dd, rel=rel, det=det, nm=nm, sh=sh,
+                          ns=nombre_sim(info[a]['nombre'], info[b]['nombre'])))
+    sects = [info[m]['sect'] for m in members]
+    cores = [info[m]['core'] for m in members]
+    etiqueta = [s for s in sects if s]
+    tramos_opuestos = any(sa != sb for x, sa in enumerate(etiqueta) for sb in etiqueta[x + 1:])
+    uno_sin_tramo = bool(etiqueta) and any(not s for s in sects)
+    any_contra = any(p['rel'] == 'contradiccion' for p in pares)
+    id_incompat = any(p['sh'] and not p['nm']['compatible'] for p in pares)
+    all_equal = all(p['nm']['equal'] for p in pares)
+    all_compat = all(p['nm']['compatible'] for p in pares)
+    all_120 = all(p['d'] is not None and p['d'] <= D_A_METRICAS for p in pares)
+    all_150 = all(p['d'] is not None and p['d'] <= D_A_ID for p in pares)
+    all_consis = all(p['rel'] == 'consistente' for p in pares)
+    all_shared_compat = all(p['sh'] and p['nm']['compatible'] and p['rel'] != 'contradiccion' for p in pares)
+    vacio = any(len(c) == 0 for c in cores)
+
+    if id_incompat:   return 'b', ['comparten_id_externo_pero_nombres_distintos'], pares
+    if any_contra:    return ('c', ['tramos_opuestos_metricas_distintas'], pares) if tramos_opuestos else ('b', ['metricas_contradictorias'], pares)
+    if tramos_opuestos: return 'c', ['tramos_superior_inferior_del_mismo_sistema' if all_compat else 'tramos_opuestos'], pares
+    if uno_sin_tramo: return 'b', ['un_miembro_sin_tramo_otro_con_tramo'], pares
+    if vacio or not all_compat: return 'b', ['nombres_no_claramente_compatibles'], pares
+    if len(members) > 3: return 'b', ['grupo_grande'], pares
+    if all_equal and all_120 and all_consis:
+        return 'a', ['coords<=%dm_+_metricas_consistentes_+_nucleo_igual' % D_A_METRICAS], pares
+    if all_equal and all_shared_compat and all_150:
+        return 'a', ['id_externo_compartido_+_nucleo_igual_+_coords<=%dm' % D_A_ID], pares
+    if all_shared_compat: return 'b', ['id_externo_compartido_sin_coords/metricas_suficientes'], pares
+    return 'b', ['proximidad_y_nombre_sin_corroboracion_de_metricas'], pares
+
+
+# ---------- combinación (solo (a)) ----------
+TEXTO_UNION = ('fuente', 'url', 'wl', 'web', 'caudal')
+
+
+def _links(s):
+    return re.findall(r'https?://[^\s;‖|]+', str(s or ''))
+
+
+def superviviente(info, members):
+    """El más completo (más columnas no vacías); empate → id menor."""
+    def completitud(m):
+        r = info[m]['r']
+        return sum(1 for v in r if v not in (None, '', [], 0))
+    return max(members, key=lambda m: (completitud(m), -_num_id(info[m]['id'])))
+
+
+def _num_id(idv):
+    nums = re.findall(r'\d+', str(idv))
+    return int(nums[-1]) if nums else 0
+
+
+def combina_grupo(info, members):
+    """Enriquece la fila superviviente IN PLACE con los datos de las demás (sin perder nada real).
+    Devuelve (idx_superviviente, [idx_donantes])."""
+    s = superviviente(info, members)
+    donantes = [m for m in members if m != s]
+    rs = info[s]['r']
+    notas = []
+    for m in donantes:
+        rd = info[m]['r']
+        for k, idx in I.items():
+            if k == 'geo': continue
+            vs, vd = rs[idx], rd[idx]
+            if vd in (None, '', [], 0):
+                continue
+            if vs in (None, '', [], 0):
+                rs[idx] = vd                      # rellena huecos del superviviente
+            elif vs == vd:
+                continue
+            elif k in TEXTO_UNION:
+                if k == 'fuente':
+                    partes = [p.strip() for p in str(vs).split(' + ')]
+                    for p in str(vd).split(' + '):
+                        if p.strip() and p.strip() not in partes:
+                            partes.append(p.strip())
+                    rs[idx] = ' + '.join(partes)
+                else:                              # url/wl/web/caudal: añade enlaces que falten
+                    base = str(vs); faltan = [u for u in _links(vd) if u not in base]
+                    if faltan:
+                        rs[idx] = base + ' ; ' + ' ; '.join(faltan)
+            # resto de columnas (métricas/grado/etc.): se respeta el superviviente; lo del donante
+            # se conserva como nota para no perder información real
+        notas.append("%s «%s»" % (info[m]['id'], info[m]['nombre']))
+        dd = g(rd, 'desc')
+        if dd and dd not in (g(rs, 'desc') or ''):
+            notas.append("[desc %s: %s]" % (info[m]['id'], str(dd)))
+    nota = "Ficha combinada (dedup barrancos 2026-12-16): incluye " + '; '.join(notas) + '.'
+    rs[I['desc']] = ((g(rs, 'desc') or '').rstrip() + ' · ' + nota).strip(' ·')
+    return s, donantes
+
+
+def main():
+    args = sys.argv[1:]
+    zona = 'pirineo'
+    if '--zona' in args: zona = args[args.index('--zona') + 1]
+    comprobar = '--comprobar' in args
+    fusiona = '--fusiona' in args and not comprobar
+    informe = args[args.index('--informe') + 1] if '--informe' in args else None
+    md = args[args.index('--md') + 1] if '--md' in args else None
+
+    d = cargar()
+    rows = d['rows']
+    sel = seleccion(rows, zona)
+    info = construir(sel)
+    grupos, edges = grupos_candidatos(info)
+    buckets = {'a': [], 'b': [], 'c': []}
+    for members in grupos:
+        cls, raz, pares = clasifica(info, members)
+        buckets[cls].append((members, raz, pares))
+
+    def ev(members, pares):
+        out = []
+        for m in members:
+            it = info[m]
+            out.append(dict(id=it['id'], nombre=it['nombre'], prov=it['prov'], ccaa=it['ccaa'],
+                            lat=(it['cs'][0][0] if it['cs'] else None), lon=(it['cs'][0][1] if it['cs'] else None),
+                            metricas=it['m'], tramo=sorted(it['sect']),
+                            ext_ids=['%s:%s' % (k, v) for k, v in sorted(it['ext'])]))
+        return dict(miembros=out, d_min_m=round(min([p['d'] for p in pares if p['d'] is not None] or [0]), 1),
+                    pares=[dict(a=info[p['i']]['id'], b=info[p['j']]['id'], d_m=round(p['d'], 1) if p['d'] is not None else None,
+                                metricas=p['rel'], det=p['det'], nombre_sim=round(p['ns'], 2)) for p in pares])
+
+    rep = {'generado': '2026-12-16', 'zona': zona, 'metodo': {
+        'umbral_coords_a_metricas_m': D_A_METRICAS, 'umbral_coords_a_id_m': D_A_ID,
+        'tolerancias_metricas': TOL, 'provincias_pirineo': sorted(PIR_PROV), 'bbox_pirineo': PIR_BBOX},
+        'total_barrancos_zona': len(sel),
+        'resumen': {'grupos': len(grupos), 'a_fusionar': len(buckets['a']),
+                    'b_dudosos': len(buckets['b']), 'c_distintos': len(buckets['c']),
+                    'filas_eliminadas_si_a': sum(len(m) - 1 for m, _, _ in buckets['a'])},
+        'a_mismo_casi_seguro': [dict(razones=r, **ev(m, p)) for m, r, p in buckets['a']],
+        'b_dudosos': [dict(razones=r, **ev(m, p)) for m, r, p in buckets['b']],
+        'c_distintos_no_tocar': [dict(razones=r, **ev(m, p)) for m, r, p in buckets['c']]}
+
+    print("Zona=%s  barrancos=%d  grupos=%d  →  a=%d  b=%d  c=%d  (filas que se eliminarían: %d)" % (
+        zona, len(sel), len(grupos), len(buckets['a']), len(buckets['b']), len(buckets['c']),
+        rep['resumen']['filas_eliminadas_si_a']))
+
+    if informe:
+        json.dump(rep, open(informe, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        print('informe JSON →', informe)
+    if md:
+        open(md, 'w', encoding='utf-8').write(markdown(rep))
+        print('informe MD →', md)
+
+    if fusiona:
+        if not buckets['a']:
+            print('fusiona: no hay grupos (a); no se toca nada'); return
+        borrar = '--borrar' in args    # por defecto NO se borra: se marca «oculto» (convención de Rafael, B-IB-1640 2026-12-13)
+        donante_ids = []
+        for members, _, _ in buckets['a']:
+            s, donantes = combina_grupo(info, members)
+            sid = info[s]['id']
+            for m in donantes:
+                rd = info[m]['r']
+                donante_ids.append(info[m]['id'])
+                if not borrar:
+                    rd[I['oculto']] = ('Duplicado de «%s» (%s): mismo barranco importado desde otra fuente; '
+                                       'ficha combinada en %s; su enlace pasa a %s. '
+                                       '(dedup barrancos 2026-12-16; ver propuestas/dedup-barrancos-pirineo-2026-12-16.md)'
+                                       % (info[s]['nombre'], sid, sid, sid))
+        if borrar:
+            T = json.load(open(TB.T_JSON, encoding='utf-8'))
+            quitar = set(k for k, r in enumerate(rows) if g(r, 'id') in set(donante_ids))
+            d['rows'] = [r for k, r in enumerate(rows) if k not in quitar]
+            T['i'] = [v for k, v in enumerate(T['i']) if k not in quitar]
+            assert len(d['rows']) == len(T['i']), 'desalineación datos/T'
+            open(TB.T_JSON, 'w', encoding='utf-8').write(TB.js(T))
+            open(TB.DATOS, 'w', encoding='utf-8').write(TB.js(d))
+            print('fusiona (--borrar): %d filas eliminadas; datos.json %d → %d; geo/T.json alineado'
+                  % (len(quitar), len(rows), len(d['rows'])))
+        else:
+            open(TB.DATOS, 'w', encoding='utf-8').write(TB.js(d))
+            print('fusiona: %d barranco(s) duplicado(s) marcados «oculto» y combinados en su superviviente '
+                  '(filas conservadas, reversible): %s' % (len(donante_ids), ', '.join(donante_ids)))
+        print('  AHORA: python3 herramientas/recoloca.py && python3 herramientas/partir_datos.py')
+
+
+def markdown(rep):
+    L = []
+    L.append('# Deduplicación de barrancos — %s (zona: %s)\n' % (rep['generado'], rep['zona']))
+    r = rep['resumen']
+    L.append('Barrancos en la zona: **%d**. Grupos candidatos: **%d** → (a) fusionar **%d**, '
+             '(b) dudosos **%d**, (c) distintos **%d**. Filas eliminadas al aplicar (a): **%d**.\n'
+             % (rep['total_barrancos_zona'], r['grupos'], r['a_fusionar'], r['b_dudosos'], r['c_distintos'], r['filas_eliminadas_si_a']))
+    L.append('Umbrales: coords≤%dm+métricas (a); id canónico+coords≤%dm (a). Tolerancias %s.\n'
+             % (rep['metodo']['umbral_coords_a_metricas_m'], rep['metodo']['umbral_coords_a_id_m'], rep['metodo']['tolerancias_metricas']))
+    for clave, titulo in (('a_mismo_casi_seguro', '(a) MISMO barranco casi seguro — SE COMBINA'),
+                          ('b_dudosos', '(b) DUDOSOS — revisión humana'),
+                          ('c_distintos_no_tocar', '(c) DISTINTOS — NO tocar')):
+        L.append('\n## %s (%d)\n' % (titulo, len(rep[clave])))
+        for grp in rep[clave]:
+            ids = ' + '.join('%s «%s»' % (m['id'], m['nombre']) for m in grp['miembros'])
+            L.append('- **%s** — d_min=%sm — %s' % (ids, grp['d_min_m'], ', '.join(grp['razones'])))
+            for m in grp['miembros']:
+                L.append('    - %s · %s (%s) · rm/desn/lonm=%s · tramo=%s · ids=%s'
+                         % (m['id'], m['prov'], m['ccaa'], m['metricas'], m['tramo'] or '—', m['ext_ids'] or '—'))
+    return '\n'.join(L) + '\n'
+
+
+if __name__ == '__main__':
+    main()

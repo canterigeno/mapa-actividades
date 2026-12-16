@@ -1,0 +1,41 @@
+{
+ "generado": "2026-12-16",
+ "base": "datos.json main 30702f0e9",
+ "total_barrancos": 2820,
+ "resumen_global": {
+  "grupos": 114,
+  "a_fusionar": 1,
+  "b_dudosos": 87,
+  "c_distintos": 26,
+  "filas_eliminadas_si_a": 1
+ },
+ "estimacion_grupos_a_b_por_ccaa": {
+  "Aragón": 16,
+  "Castilla-La Mancha": 2,
+  "Illes Balears": 2,
+  "C. Valenciana": 11,
+  "Francia": 16,
+  "Galicia": 2,
+  "País Vasco": 4,
+  "Andalucía": 2,
+  "Cataluña": 12,
+  "Portugal": 3,
+  "Asturias": 2,
+  "La Rioja": 1,
+  "Cantabria": 2,
+  "Navarra": 1,
+  "Canarias": 11,
+  "": 1
+ },
+ "c_por_ccaa": {
+  "Aragón": 6,
+  "Asturias": 1,
+  "Francia": 6,
+  "Portugal": 4,
+  "Cataluña": 4,
+  "Cantabria": 2,
+  "País Vasco": 1,
+  "C. Valenciana": 1,
+  "Canarias": 1
+ }
+}
