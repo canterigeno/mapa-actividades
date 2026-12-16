@@ -68,8 +68,9 @@ PIR_BBOX = (42.0, 43.35, -2.0, 3.25)   # lat_min, lat_max, lon_min, lon_max
 
 # ---- Umbrales (documentados) ----
 TOL = {'rm': (6, 0.30), 'desn': (20, 0.30), 'lonm': (200, 0.40)}   # (abs_m, relativo)
-D_A_METRICAS = 120   # m: ruta (a) por coords+métricas
-D_A_ID       = 150   # m: ruta (a) por id canónico compartido
+D_MAX = 25000        # v3 (Rafael 2026-12-16 23:00-23:08): la distancia solo DESCARTA si algún punto de un barranco está a más de 25 km del otro
+D_A_METRICAS = D_MAX  # (compatibilidad con el informe; ya NO es umbral de fusión)
+D_A_ID       = D_MAX
 FUZZY = 0.88         # ratio para considerar que dos tokens son el mismo (acentos/ortografía)
 
 GEN = set('''barranco barrancos barranc barrancs barranquismo ravin ravine ravins rau rec gorges gorge gorg gorga gorgas
@@ -221,7 +222,8 @@ def cargar(path=None):
 
 
 def seleccion(rows, zona):
-    bar = [r for r in rows if g(r, 't') == 'b']
+    # v3: las filas ya ocultas (duplicadas ya combinadas u ocultas por otra razón) no vuelven a entrar
+    bar = [r for r in rows if g(r, 't') == 'b' and not str(g(r, 'oculto') or '').strip()]
     if zona == 'todo':
         return bar
     la0, la1, lo0, lo1 = PIR_BBOX
@@ -242,49 +244,81 @@ def construir(rows):
     return info
 
 
-def grupos_candidatos(info):
-    CELL = 0.03
-    grid = collections.defaultdict(set)
-    for idx, it in enumerate(info):
-        for (la, lo) in it['cs']:
-            grid[(int(round(la / CELL)), int(round(lo / CELL)))].add(idx)
+def par_a(info, a, b):
+    """v3: ¿el par (a,b) cumple los criterios de Rafael para SER EL MISMO barranco?
+    (1) núcleo de nombre igual (sin acentos); (2) sin tramos distintos; (3) métricas dentro de tolerancia (solo las comunes);
+    (4) ningún punto a >25 km; (5) misma ficha de origen = mismo barranco (con nombres compatibles). Tipo Barranco≠Gorgas se mantiene."""
+    dd = min((hav(x, y) for x in info[a]['cs'] for y in info[b]['cs']), default=None)
+    if dd is None or dd > D_MAX:
+        return False
+    sa, sb = info[a]['sect'], info[b]['sect']
+    if sa != sb:                       # tramo distinto, o uno con tramo y otro sin él
+        return False
+    ta, tb = info[a]['tipo'], info[b]['tipo']
+    if ta and tb and ta != tb:
+        return False
+    nm = casa_nombre(info[a]['core'], info[b]['core'])
+    if info[a]['ext'] & info[b]['ext']:
+        return nm['compatible']        # misma ficha de origen: 100 % (si los nombres no casan → error a revisar, va a (b))
+    rel, _ = rel_metricas(info[a]['m'], info[b]['m'])
+    return nm['equal'] and rel in ('consistente', 'desconocida')
 
+
+def grupos_candidatos(info):
+    # v3: candidatos por NOMBRE (índice por prefijo de token de núcleo) o por ficha de origen compartida, sin
+    # límite de cercanía salvo el descarte de >25 km (que se aplica al calcular d).
     def dmin(i, j):
         return min((hav(a, b) for a in info[i]['cs'] for b in info[j]['cs']), default=None)
 
-    edges = {}; vistos = set()
-    for i, it in enumerate(info):
-        vecinos = set()
-        for (la, lo) in it['cs']:
-            ca, co = int(round(la / CELL)), int(round(lo / CELL))
-            for da in (-1, 0, 1):
-                for do in (-1, 0, 1):
-                    vecinos |= grid.get((ca + da, co + do), set())
-        vecinos.discard(i)
-        for j in vecinos:
-            key = (min(i, j), max(i, j))
-            if key in vistos: continue
-            vistos.add(key)
-            dd = dmin(i, j)
-            if dd is None: continue
-            ns = nombre_sim(info[i]['nombre'], info[j]['nombre'])
-            sh = info[i]['ext'] & info[j]['ext']
-            nm = casa_nombre(info[i]['core'], info[j]['core'])
-            cand = bool(sh) or (dd <= 300 and nm['compatible']) or (dd <= 150 and ns >= 0.5) \
-                or (nm['compatible'] and dd <= 1500 and ns >= 0.62)
-            if cand:
-                edges[key] = dict(d=dd, ns=ns, sh=sh, nm=nm)
+    por_pref = collections.defaultdict(set)
+    por_ext = collections.defaultdict(set)
+    for idx, it in enumerate(info):
+        for t in it['core']:
+            por_pref[t[:4]].add(idx)
+        for e in it['ext']:
+            por_ext[e].add(idx)
+    pares_cand = set()
+    for ms in list(por_pref.values()) + list(por_ext.values()):
+        ms = sorted(ms)
+        if len(ms) > 400: continue   # prefijos absurdamente comunes: no se emparejan por nombre
+        for a, b in itertools.combinations(ms, 2):
+            pares_cand.add((a, b))
 
+    edges = {}
+    for key in pares_cand:
+        i, j = key
+        dd = dmin(i, j)
+        if dd is None: continue
+        sh = info[i]['ext'] & info[j]['ext']
+        nm = casa_nombre(info[i]['core'], info[j]['core'])
+        if dd > D_MAX and not sh: continue
+        ns = nombre_sim(info[i]['nombre'], info[j]['nombre'])
+        cand = bool(sh) or (nm['equal']) or (dd <= 300 and nm['compatible']) or (dd <= 150 and ns >= 0.5) \
+            or (nm['compatible'] and dd <= 1500 and ns >= 0.62)
+        if cand:
+            edges[key] = dict(d=dd, ns=ns, sh=sh, nm=nm)
+
+    # v3: los grupos salen de los pares que cumplen (a) (no de todo el grafo: con 25 km, los nombres comunes
+    # encadenarían medio mapa); los pares no (a) pero candidatos forman grupos de 2 para (b)/(c).
     par = list(range(len(info)))
     def find(x):
         while par[x] != x: par[x] = par[par[x]]; x = par[x]
         return x
+    en_a = set()
     for (i, j) in edges:
-        a, b = find(i), find(j)
-        if a != b: par[a] = b
+        if par_a(info, i, j):
+            en_a.add((i, j))
+            a, b = find(i), find(j)
+            if a != b: par[a] = b
     comp = collections.defaultdict(list)
     for idx in range(len(info)): comp[find(idx)].append(idx)
-    return [sorted(v) for v in comp.values() if len(v) > 1], edges
+    grupos = [sorted(v) for v in comp.values() if len(v) > 1]
+    for (i, j), e in edges.items():
+        if (i, j) in en_a: continue
+        if not (e['sh'] or e['nm']['compatible']): continue    # solo parecidos de verdad llegan a (b)/(c)
+        if e['d'] is not None and e['d'] > D_MAX: grupos.append([i, j]); continue
+        grupos.append([i, j])
+    return grupos, edges
 
 
 def referencias_compartidas(info):
@@ -334,7 +368,26 @@ def clasifica(info, members):
     all_shared_compat = all(p['sh'] and p['nm']['compatible'] and p['rel'] != 'contradiccion' for p in pares)
     vacio = any(len(c) == 0 for c in cores)
 
-    if id_incompat:   return 'b', ['comparten_id_externo_pero_nombres_distintos'], pares
+    # ---- v3 (criterios de Rafael 2026-12-16 23:00-23:08) ----
+    if any(p['d'] is not None and p['d'] > D_MAX for p in pares):
+        return 'c', ['mas_de_25_km_entre_ellos_(descartado)'] + (['MISMA_FICHA_DE_ORIGEN_A_MAS_DE_25_km_(posible_error_de_fuente)'] if any(p['sh'] for p in pares) else []), pares
+    if tramos_opuestos or uno_sin_tramo:
+        return 'c', ['tramos_distintos_(superior/inferior…)_=_barrancos_distintos'], pares
+    tipos3 = {info[m]['tipo'] for m in members if info[m]['tipo']}
+    if len(tipos3) > 1:
+        return 'b', ['tipo_de_nombre_distinto_(Barranco≠Gorgas)'] + (['referencia_compartida_no_acredita_mismo_descenso'] if any(p['sh'] for p in pares) else []), pares
+    if id_incompat:
+        return 'b', ['POSIBLE_ERROR_DE_FUENTE:_misma_ficha_de_origen_con_nombres_no_compatibles'], pares
+    todos_a = all(par_a(info, p['i'], p['j']) for p in pares)
+    if todos_a and len(members) <= 4:
+        sh = any(p['sh'] for p in pares)
+        return 'a', ['misma_ficha_de_origen_(100_%)' if sh and all(p['sh'] for p in pares) else
+                     'nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)'], pares
+    if todos_a:
+        return 'b', ['grupo_grande_(>4)'], pares
+    if any_contra:    return 'b', ['metricas_contradictorias'], pares
+    return 'b', ['parecidos_pero_sin_cumplir_todos_los_criterios_v3'], pares
+    # (código v2 inalcanzable, conservado como referencia)
     if any_contra:    return ('c', ['tramos_opuestos_metricas_distintas'], pares) if tramos_opuestos else ('b', ['metricas_contradictorias'], pares)
     if tramos_opuestos: return 'c', ['tramos_superior_inferior_del_mismo_sistema' if all_compat else 'tramos_opuestos'], pares
     if uno_sin_tramo: return 'b', ['un_miembro_sin_tramo_otro_con_tramo'], pares
@@ -415,14 +468,16 @@ def combina_grupo(info, members):
         dd = g(rd, 'desc')
         if dd and dd not in (g(rs, 'desc') or ''):
             notas.append("[desc %s: %s]" % (info[m]['id'], str(dd)))
-    nota = "Ficha combinada (dedup barrancos 2026-12-16): incluye " + '; '.join(notas) + '.'
+    nota = "Ficha combinada (dedup barrancos v3 2026-12-16): incluye " + '; '.join(notas) + '.'
     rs[I['desc']] = ((g(rs, 'desc') or '').rstrip() + ' · ' + nota).strip(' ·')
     return s, donantes
 
 
 def main():
+    try: sys.stdout.reconfigure(encoding='utf-8')
+    except Exception: pass
     args = sys.argv[1:]
-    zona = 'pirineo'
+    zona = 'todo'
     if '--zona' in args: zona = args[args.index('--zona') + 1]
     comprobar = '--comprobar' in args
     fusiona = '--fusiona' in args and not comprobar
@@ -453,7 +508,7 @@ def main():
                                 metricas=p['rel'], det=p['det'], nombre_sim=round(p['ns'], 2),
                                 referencia_compartida=['%s:%s' % x for x in sorted(p['sh'])] or None) for p in pares])
 
-    rep = {'generado': '2026-12-16 (v2)', 'zona': zona, 'metodo': {
+    rep = {'generado': '2026-12-16 (v3, criterios Rafael)', 'zona': zona, 'metodo': {
         'umbral_coords_a_metricas_m': D_A_METRICAS, 'umbral_coords_a_id_m': D_A_ID,
         'tolerancias_metricas': TOL, 'provincias_pirineo': sorted(PIR_PROV), 'bbox_pirineo': PIR_BBOX},
         'total_barrancos_zona': len(sel),
@@ -490,7 +545,7 @@ def main():
                 if not borrar:
                     rd[I['oculto']] = ('Duplicado de «%s» (%s): mismo barranco importado desde otra fuente; '
                                        'ficha combinada en %s; su enlace pasa a %s. '
-                                       '(dedup barrancos v2 2026-12-16; ver propuestas/dedup-barrancos-pirineo-v2-2026-12-16.md)'
+                                       '(dedup barrancos v3 2026-12-16; ver propuestas/dedup-barrancos-v3-2026-12-16.md)'
                                        % (info[s]['nombre'], sid, sid, sid))
         if borrar:
             T = json.load(open(TB.T_JSON, encoding='utf-8'))

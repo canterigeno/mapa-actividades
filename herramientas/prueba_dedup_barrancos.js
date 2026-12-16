@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Pruebas (Node, sin desplegar) de la DEDUPLICACIÓN DE BARRANCOS v2 (2026-12-16, corrige la auditoría de Dot de las 18:12).
+/* Pruebas (Node, sin desplegar) de la DEDUPLICACIÓN DE BARRANCOS v3 (sobre la base v2: argumento 1 = datos.json de la rama dedup-barrancos-pirineo-v2) (2026-12-16, corrige la auditoría de Dot de las 18:12).
  * Código REAL (funciones de app.js extraídas tal cual y ejecutadas en un vm con DOM simulado) + datos REALES del repo.
  *  A) Datos: datos.json alineado con geo/T.json; frente a main NINGÚN barranco perdido ni nuevo ni ocultado; solo cambian
  *     B-IB-0859 y B-IB-0860; San Julián separado (Gorgas visible con sus fuentes; lateral sin referencias de las Gorgas);
@@ -33,15 +33,17 @@ if (antes && fs.existsSync(antes)) {
   const perd = [...bA].filter(x => !bD.has(x)), nuev = [...bD].filter(x => !bA.has(x));
   ok(perd.length === 0 && nuev.length === 0, 'ningún barranco perdido ni nuevo: ' + JSON.stringify({perd, nuev}));
   const ocA = new Set(b.rows.filter(r => r[Cb.t] === 'b' && oc(r, Cb)).map(r => r[Cb.id])), ocD = new Set(d.rows.filter(r => r[C.t] === 'b' && oc(r)).map(r => r[C.id]));
-  ok([...ocD].every(x => ocA.has(x)) && ocD.size === ocA.size, 'ningún barranco nuevo oculto (v2 no oculta nada)');
+  // v3 (2026-12-16 23:09, criterios de Rafael): frente a la BASE (v2) solo cambian los grupos (a) del informe v3
+  const inf = lee(path.join(RAIZ, 'propuestas', 'dedup-barrancos-v3-2026-12-16.json'));
+  const miembros = new Set([].concat(...inf.a_mismo_casi_seguro.map(g => g.miembros.map(m => m.id))));
+  const nuevosOc = [...ocD].filter(x => !ocA.has(x)), quitadosOc = [...ocA].filter(x => !ocD.has(x));
+  ok(quitadosOc.length === 0, 'ningún barranco oculto en la base ha dejado de estarlo: ' + quitadosOc.slice(0, 5));
+  ok(nuevosOc.length === inf.a_mismo_casi_seguro.length && nuevosOc.every(x => miembros.has(x)), `ocultos nuevos (${nuevosOc.length}) = grupos (a) (${inf.a_mismo_casi_seguro.length}) y todos son miembros de un grupo (a)`);
   const cambian = d.rows.filter((r, k) => JSON.stringify(r) !== JSON.stringify(b.rows[k])).map(r => r[C.id]);
-  console.log('filas que cambian frente a main:', cambian.join(', '));
-  ok(cambian.length === 2 && cambian.includes('B-IB-0859') && cambian.includes('B-IB-0860'), 'solo cambian B-IB-0859 y B-IB-0860');
-  const bm = b.rows.find(r => r[Cb.id] === 'B-IB-0860'), gm = b.rows.find(r => r[Cb.id] === 'B-IB-0859');
-  for (const [r, rm] of [[fila('B-IB-0859'), gm], [fila('B-IB-0860'), bm]]) {
-    ok(r[C.restr] === rm[Cb.restr], r[C.id] + ': restricciones (Guara) conservadas');
-    ok(r[C.ps_lat] === rm[Cb.ps_lat] && r[C.ps_lon] === rm[Cb.ps_lon] && r[C.pi_lat] === rm[Cb.pi_lat], r[C.id] + ': parkings conservados');
-  }
+  ok(cambian.every(x => miembros.has(x)) && cambian.length >= nuevosOc.length, `solo cambian miembros de grupos (a): ${cambian.length} filas`);
+  ok(!cambian.includes('B-IB-0859') && !cambian.includes('B-IB-0860'), 'San Julián (B-IB-0859/0860) NO se vuelve a fusionar');
+  for (const id of nuevosOc) { const r = fila(id), rb = b.rows.find(x => x[Cb.id] === id);
+    ok(r[C.restr] === rb[Cb.restr] && r[C.lat] === rb[Cb.lat], id + ': fila conservada (restricciones/coords)'); }
 } else { fallos++; console.log('  ✗ FALLO: falta datos de main para comparar (argumento 1)'); }
 const g = fila('B-IB-0859'), l = fila('B-IB-0860');
 ok(g && !oc(g), 'B-IB-0859 «Gorgas de San Julián» VISIBLE (fusión v1 deshecha)');
@@ -55,7 +57,7 @@ ok(g && /i=42\.28210,-0\.45632;f=42\.27790,-0\.45830/.test(g[C.ofc] || ''), 'Gor
 // ---------- B) paquete ----------
 const ix = lee(path.join(RAIZ, 'trozos', 'indice.json'));
 const sha = crypto.createHash('sha1'); sha.update(datosRaw);
-const tabla = cp.execFileSync('python3', ['-c', 'import sys,json;sys.path.insert(0,"herramientas");import tabla as TB;print(json.dumps([p for p,n in TB.extras()]))'], {cwd: RAIZ}).toString();
+const tabla = cp.execFileSync(process.env.PYTHON || 'python3', ['-c', 'import sys,json;sys.path.insert(0,"herramientas");import tabla as TB;print(json.dumps([p for p,n in TB.extras()]))'], {cwd: RAIZ}).toString();
 for (const f of JSON.parse(tabla)) sha.update(fs.readFileSync(f));
 ok(ix.fuente_sha1 === sha.digest('hex'), 'trozos/indice.json regenerado desde el datos.json actual (fuente_sha1)');
 const base = lee(path.join(RAIZ, 'trozos', ix.base)), servidos = new Set(base.c.id);
@@ -124,6 +126,13 @@ async function prueba(nombre, ctx, casos) {
     const fin = k => vm.runInContext(`idCanonico(${JSON.stringify(k)})`, ctx);
     const esperado = Object.fromEntries(Object.keys(js).sort().map(k => [k, fin(k)]).filter(([, v]) => pub.has(v)));
     ok(JSON.stringify(esperado) === JSON.stringify(ix.alias), `alias Python (${Object.keys(ix.alias).length}) = regla JS (${Object.keys(esperado).length})`); }
+  // v3: TODOS los barrancos ocultados por la v3 abren su canónico (alias) en ambos modos y nunca «ya no está»
+  const donV3 = d.rows.filter(r => r[C.t] === 'b' && /dedup barrancos v3/.test(String(r[C.oculto] || ''))).map(r => r[C.id]);
+  ok(donV3.length > 0, `hay barrancos ocultados por la v3 (${donV3.length})`);
+  ok(donV3.every(x => ix.alias[x] && ix.alias[x] !== x), 'indice.alias contiene los ' + donV3.length + ' ocultados por la v3: faltan ' + donV3.filter(x => !ix.alias[x]).slice(0, 5));
+  const CV3 = donV3.map(x => [x, ix.alias[x], 'v3: duplicado ocultado → canónico']);
+  await prueba('v3 con trozos', modoTrozos(ix, path.join(RAIZ, 'trozos')), CV3);
+  await prueba('v3 datos.json entero', modoEntero(d), CV3);
   await prueba('v2 con trozos', modoTrozos(ix, path.join(RAIZ, 'trozos')), CASOS);
   // sin trozos solo se lee datos.json (las cuevas de datos-extra/ no están en ese modo, ya antes de v2): el caso de cueva no aplica
   await prueba('v2 datos.json entero', modoEntero(d), CASOS.filter(c => !c[0].startsWith('C-WD')));
@@ -138,7 +147,7 @@ async function prueba(nombre, ctx, casos) {
     const py = `import sys,json,os;sys.path.insert(0,"herramientas");import tabla as TB;TB.DATOS=${JSON.stringify(path.resolve(v1))};import partir_datos as PD;PD.TB.DATOS=TB.DATOS
 a=PD.genera()
 for n,t in a.items(): open(os.path.join(${JSON.stringify(tmp)},n),'w',encoding='utf-8').write(t)`;
-    cp.execFileSync('python3', ['-c', py], {cwd: RAIZ, stdio: ['ignore', 'ignore', 'inherit']});
+    cp.execFileSync(process.env.PYTHON || 'python3', ['-c', py], {cwd: RAIZ, stdio: ['ignore', 'ignore', 'inherit']});
     const ix1 = lee(path.join(tmp, 'indice.json'));
     ok(ix1.alias['B-IB-0859'] === 'B-IB-0860', 'escenario v1: indice.alias B-IB-0859 → B-IB-0860');
     const C1 = [['B-IB-0859', 'B-IB-0860', 'escenario v1: enlace previo a la ficha ocultada'], ['B-IB-0860', 'B-IB-0860', 'escenario v1: enlace actual']];
