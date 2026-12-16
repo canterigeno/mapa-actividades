@@ -25,9 +25,8 @@ FICHAS_PT = os.path.join(TB.RAIZ, 'propuestas', 'ferratas-fichas', 'portugal.jso
 # Departamentos del Pirineo francés (los del lado francés de la cordillera):
 PYR_FR = {'Pyrénées-Orientales', 'Hautes-Pyrénées', 'Ariège', 'Pyrénées-Atlantiques', 'Haute-Garonne', 'Aude'}
 COLOR = {'K1': 'verde', 'K2': 'verde', 'K3': 'azul', 'K4': 'rojo', 'K5': 'morado', 'K6': 'negro'}
-FUENTE_PT = ('via-ferrata.de — Klettersteig-Datenbank (ficha enlazada; fuente de cada campo en '
-             'propuestas/ferratas-fichas/portugal.json). Cotación KS/Schall, coordenadas de inicio y medidas del tramo '
-             'equipado según la ficha. SIN verificación sobre el terreno.')
+FUENTE_PT = ('Barrido por ficha (v2 2026-12-16): via-ferrata.de, Deandar, alpinverse/ferrataguide y operadores/municipios/turismo '
+             'regional; fuente de cada campo y discrepancias en propuestas/ferratas-fichas/portugal.json. SIN verificación sobre el terreno.')
 # Etiqueta legible de la fuente para el enlace 'acceso', por dominio:
 ETIQUETA = {'equipements.sports.gouv.fr': 'Data ES (Ministère des Sports)',
             'camptocamp.org': 'Camptocamp', 'www.camptocamp.org': 'Camptocamp'}
@@ -55,39 +54,39 @@ def main():
     I = {k: i for i, k in enumerate(cols)}
     por_id = {r[I['id']]: r for r in rows}
     T = json.load(open(TB.T_JSON, encoding='utf-8'))
-    nuevas = 0
+    nuevas = actualizadas = 0
     fichas = json.load(open(FICHAS_PT, encoding='utf-8'))['ferratas']
+    # v2 (2026-12-16, corrige auditoría Dot 19:21): UPSERT. Las filas F-PT-* se reescriben desde la ficha (columnas propias),
+    # así una corrección de la ficha llega a datos.json; lo que la ficha deja vacío se VACÍA en la fila.
+    PROPIAS = ['nombre', 'zona', 'lat', 'lon', 'K', 'kf', 'desn', 'lonm', 'web', 'restr', 'ps_lat', 'ps_lon', 'ps_fu',
+               'desc', 'url', 'fuente', 'color', 'prov', 'ccaa', 'acceso']
     for f in fichas:
-        if f['id'] in por_id:
-            continue
         c = f['campos']
         K = c.get('K') or ''
-        kf = c.get('kf')
-        desc = f"Vía ferrata {kf}." if kf else 'Vía ferrata.'
-        mt = medidas_txt(c)
-        if mt:
-            desc += f' {mt}.'
-        if f.get('notas'):
-            desc += f" {f['notas']}"
-        desc += (' Datos de via-ferrata.de (base de datos de vías ferratas); cotación, coordenadas de inicio y '
-                 'medidas del tramo equipado según su ficha, sin verificación sobre el terreno.')
-        r = [None] * len(cols)
-        def set(k, v):
+        disc = ' '.join('⚠ DISCREPANCIA: ' + x for x in f.get('discrepancias', []))
+        fu_n = '; '.join(x[0] for x in f['fuentes'])
+        desc = (f"Vía ferrata. Inicio: {f['inicio']}. Medidas: {f['medidas']} " + (disc + ' ' if disc else '') +
+                f"{f['estado']} Fuentes contrastadas (enlaces en «Acceso / ficha de la fuente»): {fu_n}. " +
+                ''.join(x + ' ' for x in f.get('no_consultado', [])) + 'Sin verificación sobre el terreno.')
+        v = {'nombre': f['nombre'], 'zona': f['zona'], 'lat': f['lat'], 'lon': f['lon'], 'K': K, 'kf': c.get('kf'),
+             'desn': c.get('desn'), 'lonm': c.get('lonm'), 'web': c.get('web'), 'restr': c.get('restr'),
+             'ps_lat': c.get('ps_lat'), 'ps_lon': c.get('ps_lon'), 'ps_fu': c.get('ps_fu'), 'desc': desc,
+             'url': f['fuentes'][0][1], 'fuente': FUENTE_PT, 'color': COLOR.get(K, 'gris (sin K)'),
+             'prov': f['prov'], 'ccaa': f['ccaa'],
+             'acceso': ' ‖ '.join(f"{n}|{'Documento del operador (PDF)' if u.lower().endswith('.pdf') else 'Ficha de la vía'}|{u}" for n, u, d in f['fuentes'] if u.startswith('http'))}
+        r = por_id.get(f['id'])
+        if r is None:
+            r = [None] * len(cols)
+            r[I['id']] = f['id']; r[I['t']] = 'f'
+            rows.append(r)
+            T['i'].append(None)   # Portugal no está en geo/lugares-admin.json: lugar por zona/prov/ccaa
+            por_id[f['id']] = r
+            nuevas += 1
+        else:
+            actualizadas += 1
+        for k in PROPIAS:
             if k in I:
-                r[I[k]] = v
-        set('id', f['id']); set('t', 'f'); set('nombre', f['nombre']); set('zona', f['zona'])
-        set('lat', f['lat']); set('lon', f['lon'])
-        set('K', K); set('kf', kf)
-        set('desn', c.get('desn')); set('lonm', c.get('lonm'))
-        set('web', c.get('web'))
-        set('desc', desc); set('url', f['url']); set('fuente', FUENTE_PT)
-        set('color', COLOR.get(K, 'gris (sin K)'))
-        set('prov', f['prov']); set('ccaa', f['ccaa'])
-        set('acceso', f"via-ferrata.de|Reseña y coordenadas de inicio|{f['url']}")
-        rows.append(r)
-        T['i'].append(None)   # Portugal no está en geo/lugares-admin.json: lugar por zona/prov/ccaa
-        por_id[f['id']] = r
-        nuevas += 1
+                r[I[k]] = None if vacio(v.get(k)) else v[k]
     # 2) Pirineo francés: surface de la url oficial al enlace 'acceso' vacío
     tocadas = []
     for r in rows:
@@ -104,7 +103,7 @@ def main():
         etiqueta = ETIQUETA.get(dom(u), dom(u).removeprefix('www.'))
         r[I['acceso']] = f'{etiqueta}|Ficha oficial del equipamiento|{u.strip()}'
         tocadas.append(r[I['id']])
-    print(f'Portugal: {nuevas} ferratas nuevas (F-PT-*).')
+    print(f'Portugal: {nuevas} ferratas nuevas y {actualizadas} reescritas desde la ficha (F-PT-*).')
     print(f'Pirineo francés: {len(tocadas)} ferratas con enlace de fuente surfaced a acceso: {tocadas}')
     if comprobar:
         return

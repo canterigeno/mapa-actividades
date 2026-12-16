@@ -23,13 +23,13 @@ const srv = http.createServer((q, r) => {
 });
 const res = []; let mal = 0;
 const ok = (c, txt) => { res.push((c ? '  ✔ ' : '  ✘ ') + txt); if (!c) mal++; };
-const PT = ['F-PT-0001', 'F-PT-0002', 'F-PT-0003', 'F-PT-0004', 'F-PT-0005', 'F-PT-0006', 'F-PT-0007'];
+const PT = ['F-PT-0001', 'F-PT-0002', 'F-PT-0003', 'F-PT-0004', 'F-PT-0005', 'F-PT-0006', 'F-PT-0007', 'F-PT-0008'];
 const FR = ['F-DES-0006', 'F-DES-0007', 'F-DES-0017', 'F-DES-0030', 'F-DES-0031', 'F-DES-0032', 'F-DES-0033', 'F-DES-0034'];
 
 (async () => {
   await new Promise(r => srv.listen(0, '127.0.0.1', r));
   const base = 'http://127.0.0.1:' + srv.address().port;
-  const b = await chromium.launch(); const ctx = await b.newContext(); const pg = await ctx.newPage();
+  const b = await chromium.launch(); const ctx = await b.newContext({locale: 'es-ES'}); const pg = await ctx.newPage();
   const err = [];
   pg.on('pageerror', e => err.push('pageerror: ' + e.message));
   pg.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|net::ERR|ERR_INTERNET|tile|tesela|pmtiles|favicon/i.test(m.text())) err.push('console: ' + m.text()); });
@@ -57,7 +57,7 @@ const FR = ['F-DES-0006', 'F-DES-0007', 'F-DES-0017', 'F-DES-0030', 'F-DES-0031'
     ok(!!p && p.tK === 'string' && /^K[1-6]$/.test(p.K || ''), `${id}: dificultad en campo estructurado K = ${p && p.K}`);
     if (p && p.desn != null) ok(p.tDesn === 'number', `${id}: desnivel numérico (${p.desn})`);
     if (p && p.lonm != null) ok(p.tLonm === 'number', `${id}: longitud numérica (${p.lonm})`);
-    ok(!!p && p.acc.some(u => /via-ferrata\.de/.test(u)), `${id}: enlace de fuente (via-ferrata.de) en acceso`);
+    ok(!!p && p.acc.length >= 2, `${id}: ${p && p.acc.length} enlaces de fuente en acceso (v2: barrido por ficha)`);
   }
 
   // --- 3) Pirineo francés: enlace a la fuente oficial pulsable ---
@@ -75,7 +75,7 @@ const FR = ['F-DES-0006', 'F-DES-0007', 'F-DES-0017', 'F-DES-0030', 'F-DES-0031'
     return {txt, enlaces};
   });
   ok(/Raba/i.test(ficha.txt), 'ficha F-PT-0006: muestra el nombre (Rabaçal)');
-  ok(/K2/.test(ficha.txt), 'ficha F-PT-0006: muestra la dificultad K2');
+  ok(/K3/.test(ficha.txt), 'ficha F-PT-0006: muestra la dificultad K3 (v2: KS2+ vs K3 del operador → la más alta)');
   ok(ficha.enlaces.some(u => /via-ferrata\.de/.test(u)), 'ficha F-PT-0006: enlace a la fuente PULSABLE (<a href>)');
 
   // --- 4) FILTRO DE DIFICULTAD real: solo K4 ---
