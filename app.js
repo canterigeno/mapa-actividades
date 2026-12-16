@@ -279,30 +279,50 @@ function rapOk() { const [d, h] = rapRango(), s = $('rSin').checked; return v =>
 // Los datos se sacan de los textos que ya publica cada fuente (catálogos con «Desarrollo 513 m. Profundidad 203 m.», «28 m de recorrido y 3 m
 // de desnivel», «hace falta: cuerdas», «Sifones: 1», «Topografía: …», campo de topografía, restricciones…). Lo que no dice el texto = sin dato.
 // La cuerda se ESTIMA si no lo dice: sima de ≥ 10 m de desnivel → sí; cueva (no sima) de ≤ 5 m de desnivel → no (y la ficha lo avisa).
-const CVN = '(\\d{1,3}(?:\\.\\d{3})+(?!\\d)|\\d+(?:,\\d+)?)';
-const CV_DE = [new RegExp('(?:[Dd]esarrollo|[Dd]esenvolvimento|[Dd][ée]veloppement|[Cc]omprimento|[Ll]ongueur)\\s*:?\\s*' + CVN + '\\s*m\\b'), new RegExp(CVN + '\\s*m de recorrido')];
-const CV_PR = [new RegExp('(?:[Pp]rofundidad|[Pp]rofundidade|[Pp]rofondeur|[Dd]esnivel|[Dd]esn[íi]vel|[Dd][ée]nivel[ée]?)\\s*:?\\s*' + CVN + '\\s*m\\b'), new RegExp(CVN + '\\s*m de desnivel')];
-const CV_MIX = /Desnivel:\s*\+(\d+)\s*\/\s*[−-]\s*(\d+)\s*m/, CV_PZ = /\b(?:pozos?|puits|shaft|pitch|pozzo)\s(?:de\s|of\s|di\s)?(\d{1,3})\s?m\b/gi;
+// cuevas-reglas-v3b: extractor de MEDIDA UNIFICADO cliente↔generador (MISMO algoritmo que herramientas/cuevas_metricas.py):
+// cifra REAL anclada a término (desarrollo/profundidad/pozo), ES/FR/PT, EN AMBOS ÓRDENES (término→número y número→término),
+// con separador de miles (punto o espacio/nbsp) y decimal con coma. Exige unidad «m», así que NO cuentan años/fechas; tampoco
+// cifras negadas («sin desarrollo…»), «no consta», «desconocido» ni el cero. Es el RESPALDO de texto para fichas sin campo
+// numérico estructurado; el paquete servido usa _cde/_cpr/_cpz (agnóstico al idioma). Respaldo ES/FR/PT a extinguir (ver importador).
+const CVN = '(\\d{1,3}(?:[.\\u00a0\\u202f ]\\d{3})+|\\d+(?:,\\d+)?)';
+const CVUNI = '(?:m|metros?|m[eè]tr[eo]s?|metri)\\.?';
+const CVNEG = '(?:sin|sem|sans|senza|no|non|n[ãa]o)\\s+';
+const CVT = {de: '(?:desarrollo|desenvolvimento|d[eé]veloppement|recorrido|recorregut|percurso|longitud|longitude|longueur|comprimento|extens[ai][oó]n|extens[ãa]o|lunghezza)',
+             pr: '(?:profundidad|profundidade|profondeur|desnivel|desnivell|desn[íi]vel|d[eé]nivel[ée]?e?|dislivello|profondit[àa])',
+             pz: '(?:pozos?|puits|pozzo|sima|shaft|pitch)'};
+const CVTOPE = {de: 1e6, pr: 3000, pz: 1000}, CVRE = {};
+for (const k in CVT) CVRE[k] = [new RegExp('\\b(' + CVNEG + ')?(?:' + CVT[k] + ')\\s*:?\\s*(?:de\\s+|of\\s+|d[eo]\\s+)?' + CVN + '\\s*' + CVUNI + '\\b', 'gi'),
+                                new RegExp(CVN + '\\s*' + CVUNI + '\\s+(?:de\\s+|of\\s+|d[eo]\\s+)?(' + CVNEG + ')?(?:' + CVT[k] + ')\\b', 'gi')];
+const CV_MIX = /Desnivel:\s*\+(\d+)\s*\/\s*[−-]\s*(\d+)\s*m/;
+function cvMide(txt) { txt = ' ' + String(txt || '') + ' '; const o = {};
+  for (const k in CVRE) { let v = null;
+    for (const [rgx, gneg, gnum] of [[CVRE[k][0], 1, 2], [CVRE[k][1], 2, 1]]) { rgx.lastIndex = 0; let m;
+      while ((m = rgx.exec(txt))) { if (m[gneg]) continue; const n = cvNum(m[gnum]); if (n == null || !(n > 0) || n > CVTOPE[k]) continue; v = n; break; }
+      if (v != null) break; }
+    o[k] = v; }
+  return o; }
 const CV_CU = /hace falta: [^.]*cuerda|técnica vertical|\bSRT\b|con cuerda|\bcuerdas?\b/i, CV_AG = /sif[oó]n|sifones|\blagos?\b|\bsump|siphon|inundable|se inunda|neopreno|río subterráneo/i;
 const CV_PE = /permiso|autorizaci|\breja\b|cancela|prohibid|restringid|CUEVA CATALOGADA|espacio protegido/i, CV_TV = /traves[ií]a|travers[eé]e|through[- ]trip|travessa|traversata/i;
 // cuevas-reglas-v3 (auditoría 2026-12-15): el CIERRE ya NO se pesca del texto con un regex (CV_CC, retirado). Es un ESTADO DE ACCESO
-// EXPLÍCITO Y VERIFICADO por cueva (columna cvac → _cae en la base): "estado|fecha|fuente", estado ∈ cerrado/guiada/condiciones/abierto.
+// EXPLÍCITO Y VERIFICADO por cueva (columna cvac → base cvac): "estado|fecha|fuente|url", estado ∈ cerrado/estacional/guiada/condiciones/abierto.
 // Así «Cerrada los lunes» (horario), «No está cerrada al público» (negación) y «Cerrada hasta 2022, actualmente abierta» (reapertura)
-// NO producen cierre. El cierre (estado «cerrado») suprime el GPS a la boca y avisa; «guiada» NO es cierre (visita guiada ≠ espeleología libre).
-const CV_ACC = new Set(['cerrado', 'guiada', 'condiciones', 'abierto']);
+// NO producen cierre. Solo «cerrado» (cierre confirmado permanente) suprime el GPS a la boca; «estacional» = cierre de temporada (no
+// permanente); «guiada»/«condiciones» NO son cierre (visita guiada ≠ espeleología libre). url = enlace a la fuente oficial del estado.
+const CV_ACC = new Set(['cerrado', 'estacional', 'guiada', 'condiciones', 'abierto']);
 function cvAcc(s) { s = String(s || '').trim(); if (!s) return null; const p = s.split('|'), e = p[0].trim().toLowerCase();
-  return CV_ACC.has(e) ? {estado: e, fecha: (p[1] || '').trim(), fuente: (p[2] || '').trim()} : null; }
+  return CV_ACC.has(e) ? {estado: e, fecha: (p[1] || '').trim(), fuente: (p[2] || '').trim(), url: (p[3] || '').trim()} : null; }
 const CV_TO = /Topografía: (?:sí|[A-ZÁÉÍÓÚ])|con topografía/, CV_TON = /[Ss]in topografía/, CV_BOIL = /comprobar acceso y si está protegida(?: o cerrada)?/gi;
 const CV_SIMA = /^(?:Sima|Avenc|Torca|Gouffre|Aven|Abisso|Pozzo|Pozo|Jaskinia|Propast|Schacht)\b/i;
-function cvNum(s) { return s == null ? null : +String(s).replace(/\.(?=\d{3}(?!\d))/g, '').replace(',', '.'); }
+function cvNum(s) { if (s == null) return null; const n = +String(s).replace(/[.   ](?=\d{3}(?!\d))/g, '').replace(',', '.'); return isNaN(n) ? null : n; }
 // cuevas-reglas-v3: de0/pr0/pz0 = MEDIDA por CAMPO NUMÉRICO ESTRUCTURADO (preferente, agnóstico al idioma); el parseo de texto
-// (CV_DE/CV_PR/CV_PZ, ES/FR/PT) queda SOLO de respaldo para fichas sin campo (p. ej. carga de datos.json completa, sin trozos).
+// (cvMide, ES/FR/PT, unificado con el generador) queda SOLO de respaldo para fichas sin campo (p. ej. carga de datos.json completa, sin trozos).
 // acc = estado de acceso explícito ("estado|fecha|fuente"); decide el cierre (nunca el texto). MEDIDA y CIERRE son independientes.
 function cvSaca(txt, nom, topo, restr, de0, pr0, pz0, acc) {
   txt = String(txt || '').replace(CV_BOIL, ''); const o = {}; let m;
-  if (de0 > 0) o.de = +de0; else for (const r of CV_DE) if ((m = r.exec(txt))) { o.de = cvNum(m[1]); break; }
-  if (pr0 > 0) o.pr = +pr0; else if ((m = CV_MIX.exec(txt))) o.pr = +m[1] + +m[2]; else for (const r of CV_PR) if ((m = r.exec(txt))) { o.pr = cvNum(m[1]); break; }
-  if (pz0 > 0) o.pz = +pz0; else { const pz = [...txt.matchAll(CV_PZ)].map(x => +x[1]).filter(x => x >= 3 && x <= 700); if (pz.length) o.pz = Math.max(...pz); }
+  const mt = cvMide(txt);   // respaldo de texto UNIFICADO con el generador (solo si falta el campo estructurado)
+  o.de = de0 > 0 ? +de0 : mt.de;
+  if (pr0 > 0) o.pr = +pr0; else if ((m = CV_MIX.exec(txt))) o.pr = +m[1] + +m[2]; else o.pr = mt.pr;
+  o.pz = pz0 > 0 ? +pz0 : mt.pz;
   const sima = CV_SIMA.test(nom || '') || /^Sima\b/.test(txt);
   if (CV_CU.test(txt) || (o.pz || 0) >= 4) o.cu = 1;
   else if (sima && (o.pr || 0) >= 10) { o.cu = 1; o.ce = 1; }
@@ -336,6 +356,7 @@ function cvTexto(c, conMedidas) {
   if (c.cu != null) t.push((c.cu ? 'necesita cuerda' : 'sin cuerda (horizontal)') + (c.ce ? ' (estimado por el desnivel)' : ''));
   if (c.ag) t.push('agua o sifones');
   if (c.cc) t.push('⚠️ cerrada al público (no practicable)' + (c.ac && (c.ac.fecha || c.ac.fuente) ? ': ' + [c.ac.fecha, c.ac.fuente].filter(Boolean).join(' · ') : ': mira la ficha y la fuente'));
+  else if (c.ac && c.ac.estado === 'estacional') t.push('⚠️ cierre estacional (temporada; no es cierre permanente)' + (c.ac.fecha ? ': ' + c.ac.fecha : '') + (c.ac.fuente ? ' · ' + c.ac.fuente : ''));
   else if (c.ac && c.ac.estado === 'guiada') t.push('solo visita guiada (no acceso libre de espeleología)' + (c.ac.fuente ? ' · ' + c.ac.fuente : ''));
   else if (c.ac && c.ac.estado === 'condiciones') t.push('acceso con condiciones' + (c.ac.fecha ? ': ' + c.ac.fecha : '') + (c.ac.fuente ? ' · ' + c.ac.fuente : ''));
   else if (c.pe) t.push('permiso o restricciones de acceso: mira la ficha de la fuente');
@@ -421,7 +442,9 @@ const SI_RE = /(?:(?:desarrollo|desenvolvimento|d[eé]veloppement|recorrido|reco
 // C-DES (censo oficial francés Data ES, Ministère des Sports): instalación deportiva registrada → interés deportivo seguro; NUNCA «sin información» aunque falten desarrollo/profundidad en la fuente (criterio de Rafael 2026-12-15).
 // cuevas-reglas-v3: «con información» si hay MEDIDA en el campo numérico estructurado (_cde/_cpr/_cpz, agnóstico al idioma); SI_RE queda
 // SOLO de respaldo ES/FR/PT para la carga de datos.json completa (sin trozos), donde aún no viene el campo. C-DES = siempre con interés.
-function sinInfo(o, t) { return t === 'c' && !/^C-DES-/.test(String(o.id || '')) && !String(o.topo || '').trim() && !(o._cde || o._cpr || o._cpz) && !SI_RE.test([o.desc, o.acceso, o.restr, o.nombre].map(x => x || '').join(' ')); }
+function sinInfo(o, t) { if (t !== 'c' || /^C-DES-/.test(String(o.id || '')) || String(o.topo || '').trim() || o._cde || o._cpr || o._cpz) return false;
+  const mt = cvMide([o.desc, o.acceso, o.restr, o.nombre].map(x => x || '').join(' '));   // mismo extractor que el generador: cifra real anclada (no SI_RE)
+  return mt.de == null && mt.pr == null && mt.pz == null; }
 function normal(o) {
   const t = ({barranco:'b',ferrata:'f',pernocta:'p',cueva:'c',refugio:'r'})[o.t] || o.t;
   const est = t === 'r' ? String(o.pt || '') : '', ek = !est ? '?' : /cerrad|privad/i.test(est) ? 'x' : /guardad/i.test(est) ? 'g' : /^libre/i.test(est) ? 'l' : '?';
@@ -439,13 +462,17 @@ function normal(o) {
 }
 // E-063: enlaces «fuente|texto|url ‖ …» (topografías y accesos; solo enlaces a la web de origen, en el orden de la tabla: Espeleoclub Viana primero)
 function enl(v) { return String(v || '').split(' ‖ ').map(x => x.split('|')).filter(x => x.length >= 3 && /^https?:/.test(x[2])).map(x => ({fu: x[0], t: x[1], u: x.slice(2).join('|')})); }
-function fichaEnlaces(p) {
-  if (p.det === false) return '<div class="pks"><small>⏳ Cargando descripción, topografías y enlaces…</small></div>';   // partir-datos: el detalle de este punto aún no ha llegado
-  if (p.si) return '<div class="pks"><small>ℹ️ Sin topografía ni datos espeleológicos en las fuentes (solo catálogo). Sale porque está marcada «Cuevas sin información».</small></div>' + (p.acc.length ? fichaEnlaces({...p, si: false, topo: []}) : '');   // E-114a
+function fichaEnlaces(p, sinAcc) {
+  // cuevas-reglas-v3b: enlace PULSABLE a la fuente oficial del ESTADO DE ACCESO (cierre/guiada/estacional/restricción) en las cuevas;
+  // antes solo se renderizaba el campo «web» en ferratas, así que en cuevas el origen del cierre no era clicable (solo salía Wikipedia).
+  const ac = !sinAcc && p.t === 'c' ? cvP(p).ac : null;
+  const accFu = ac && ac.url ? `<div><b>${ac.estado === 'cerrado' ? '🚫' : ac.estado === 'estacional' ? '🗓️' : 'ℹ️'} Estado de acceso (fuente oficial)</b><br><a href="${esc(ac.url)}" target="_blank" rel="noopener">${esc(ac.fuente || ac.url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0])}</a>${ac.fecha ? ' <small>· ' + esc(ac.fecha) + '</small>' : ''}</div>` : '';
+  if (p.det === false) return `<div class="pks">${accFu}<small>⏳ Cargando descripción, topografías y enlaces…</small></div>`;   // partir-datos: el detalle de este punto aún no ha llegado
+  if (p.si) return `<div class="pks">${accFu}<small>ℹ️ Sin topografía ni datos espeleológicos en las fuentes (solo catálogo). Sale porque está marcada «Cuevas sin información».</small></div>` + (p.acc.length ? fichaEnlaces({...p, si: false, topo: []}, true) : '');   // E-114a
   const web = p.t === 'f' && p.web ? `<div><b>🌐 Web oficial</b><br><a href="${esc(p.web)}" target="_blank" rel="noopener">${esc(p.web.replace(/^https?:\/\/(www\.)?/, '').split('/')[0])}</a></div>` : '';   // v3.73
-  if (!p.topo.length && !p.acc.length) return p.t === 'c' ? '<div class="pks"><small>Topografía: sin enlace todavía.</small></div>' : web ? `<div class="pks">${web}</div>` : '';
+  if (!p.topo.length && !p.acc.length) return (accFu || p.t === 'c') ? `<div class="pks">${accFu}${p.t === 'c' ? '<small>Topografía: sin enlace todavía.</small>' : ''}</div>` : web ? `<div class="pks">${web}</div>` : '';
   const li = (l, cab) => l.length ? `<div><b>${cab}</b><br>${l.map(x => `<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a> <small>(${esc(x.fu)})</small>`).join('<br>')}</div>` : '';
-  return `<div class="pks">${web}${li(p.topo, p.topo.length > 1 ? `📐 Topografías (${p.topo.length}, por fuente; Viana primero)` : '📐 Topografía (fuente)')}${li(p.acc, '🥾 Acceso / ficha de la fuente')}</div>`;
+  return `<div class="pks">${accFu}${web}${li(p.topo, p.topo.length > 1 ? `📐 Topografías (${p.topo.length}, por fuente; Viana primero)` : '📐 Topografía (fuente)')}${li(p.acc, '🥾 Acceso / ficha de la fuente')}</div>`;
 }
 function parseCSV(txt) {
   const out = []; let row = [], cur = '', q = false;

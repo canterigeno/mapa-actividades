@@ -140,11 +140,12 @@ def con_medida(m):
 
 # ---- Regla 2: ACCESO / CIERRE -------------------------------------------------------------------
 
-ESTADOS = ('cerrado', 'guiada', 'condiciones', 'abierto')
+ESTADOS = ('cerrado', 'estacional', 'guiada', 'condiciones', 'abierto')
 
 
 def parse_acceso(v):
-    """Columna cvac «estado|fecha|fuente» -> {estado, fecha, fuente} | None. Estado desconocido -> None."""
+    """Columna cvac «estado|fecha|fuente|url» -> {estado, fecha, fuente, url} | None. Estado desconocido -> None.
+    'cerrado' = cierre confirmado permanente; 'estacional' = cierre de temporada (no permanente); 'guiada'/'condiciones' = acceso regulado."""
     s = str(v or '').strip()
     if not s:
         return None
@@ -152,7 +153,8 @@ def parse_acceso(v):
     estado = p[0].strip().lower()
     if estado not in ESTADOS:
         return None
-    return {'estado': estado, 'fecha': (p[1].strip() if len(p) > 1 else ''), 'fuente': (p[2].strip() if len(p) > 2 else '')}
+    return {'estado': estado, 'fecha': (p[1].strip() if len(p) > 1 else ''), 'fuente': (p[2].strip() if len(p) > 2 else ''),
+            'url': (p[3].strip() if len(p) > 3 else '')}
 
 
 def cerrada(v):
