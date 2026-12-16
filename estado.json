@@ -1,11 +1,11 @@
 {
  "v": 1,
- "generado": "2026-12-16T08:07:46Z",
+ "generado": "2026-12-16T19:09:29Z",
  "aludes": {
-  "generado": "2026-12-16T08:06:14Z",
+  "generado": "2026-12-16T18:59:28Z",
   "temporada": true,
   "vigilar": true,
-  "ultimo_boletin": "2026-12-16T00:00:00+01:00",
+  "ultimo_boletin": "2026-12-16T16:00:00+01:00",
   "activos": [
    "andorra",
    "aragon",
@@ -15,11 +15,11 @@
   ],
   "errores": [],
   "max_horas": 24,
-  "vigente_hasta": "2026-12-17T14:59:59Z",
+  "vigente_hasta": "2026-12-17T23:00:00Z",
   "caducado": false
  },
  "datos_mapa": {
-  "fecha": "2026-12-16T02:29:23Z",
+  "fecha": "2026-12-16T17:25:41Z",
   "ultimo_cambio": "2026-12-15T19:41:38Z",
   "max_horas": 72
  },
