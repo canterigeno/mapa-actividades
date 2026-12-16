@@ -1,0 +1,143 @@
+{
+  "_nota": "Vías ferratas de Portugal continental para la ampliación del mapa (E-056, fase ferratas, 2026-12-16). Fuente de los datos: via-ferrata.de (base de datos reconocida de vías ferratas), ficha a ficha. La COTACIÓN se guarda tal cual la da la fuente en 'kf' (letra Schall A-F + nivel KS + cotación portuguesa) y 'K' se toma del nivel KS EXPLÍCITO de la ficha (KS = Klettersteig-Schwierigkeit = escala Schall K1-K6; no es una conversión deducida: la ficha da el número KS). Las MEDIDAS solo se guardan cuando la ficha da el valor del TRAMO EQUIPADO (longitud de cable 'lonm', desnivel equipado 'desn'); las cifras de 'tour total' (incluida aproximación) NO se usan como medida de la ferrata. Coordenadas = punto de inicio que publica la ficha. Lo que la fuente no da, se deja vacío. SIN verificación sobre el terreno: pendiente de auditoría. Madeira/Azores: no se han encontrado vías ferratas clásicas publicadas (gap documentado, no se inventa nada).",
+  "_fuente_general": "via-ferrata.de — Klettersteig-Datenbank (región Portugal). Cada ficha enlazada en 'url'. Datos de hechos (coordenadas de inicio, cotación KS/Schall, longitud de cable y desnivel equipado) citados por ficha; no se copia texto descriptivo.",
+  "ferratas": [
+    {
+      "id": "F-PT-0001",
+      "nombre": "Via Ferrata da Barragem de Santa Luzia",
+      "prov": "Coimbra",
+      "ccaa": "Portugal",
+      "zona": "Coimbra, Portugal",
+      "lat": 40.088917,
+      "lon": -7.857805,
+      "campos": {"K": "K4", "kf": "C/D · KS4+ (Schall) · port. MD−", "lonm": 200, "desn": 120},
+      "fuentes_por_campo": {
+        "lat": "via-ferrata.de — «GPS Koordinaten Startpunkt» de la ficha",
+        "lon": "via-ferrata.de — «GPS Koordinaten Startpunkt» de la ficha",
+        "K": "via-ferrata.de — nivel KS 4+ de la ficha",
+        "kf": "via-ferrata.de — cotación C/D, KS 4+, port. MD−",
+        "lonm": "via-ferrata.de — «der 200 m lange Klettersteig» (longitud de cable)",
+        "desn": "via-ferrata.de — ~120 m de desnivel cubiertos por el cable"
+      },
+      "url": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-da-barragem-de-santa-luzia-1",
+      "notas": "Casal da Lapa, Pampilhosa da Serra. Presa operada por EDP. La ficha da 205 m / 3,4 km / 2,5 h como TOUR TOTAL (no se usa como medida de la ferrata)."
+    },
+    {
+      "id": "F-PT-0002",
+      "nombre": "Via Ferrata das Talhadas",
+      "prov": "Castelo Branco",
+      "ccaa": "Portugal",
+      "zona": "Castelo Branco, Portugal",
+      "lat": 39.772426,
+      "lon": -7.774491,
+      "campos": {"K": "K3", "kf": "B/C · KS3 (Schall) · port. AD", "lonm": 800},
+      "fuentes_por_campo": {
+        "lat": "via-ferrata.de — coordenadas de inicio de la ficha",
+        "lon": "via-ferrata.de — coordenadas de inicio de la ficha",
+        "K": "via-ferrata.de — nivel KS 3 de la ficha",
+        "kf": "via-ferrata.de — cotación B/C, KS 3, port. AD",
+        "lonm": "via-ferrata.de — «800 m lange Klettersteig» (longitud de cable, construida en 2021)"
+      },
+      "url": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-das-talhas",
+      "notas": "Chão do Galego, Montes da Senhora (Proença-a-Nova), Serra das Talhadas. Tour total 2,2 km / 150 m: no usado como medida."
+    },
+    {
+      "id": "F-PT-0003",
+      "nombre": "Via Ferrata Caminho Sobre o Oceano Ordovícico (Serra do Muradal)",
+      "prov": "Castelo Branco",
+      "ccaa": "Portugal",
+      "zona": "Castelo Branco, Portugal",
+      "lat": 39.94642,
+      "lon": -7.764337,
+      "campos": {"K": "K2", "kf": "A/B · KS2 (Schall) · port. F", "lonm": 211},
+      "fuentes_por_campo": {
+        "lat": "via-ferrata.de — «GPS Koordinaten Startpunkt» de la ficha",
+        "lon": "via-ferrata.de — «GPS Koordinaten Startpunkt» de la ficha",
+        "K": "via-ferrata.de — nivel KS 2 de la ficha",
+        "kf": "via-ferrata.de — cotación A/B, KS 2, port. F",
+        "lonm": "via-ferrata.de — «der 211 m lange Klettersteig» (longitud de cable)"
+      },
+      "url": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-caminho-sobre-o-oceano-ordovicico-v-f-da-serra-do-muradal",
+      "notas": "Sarnadas de São Simão, Oleiros, Serra do Muradal. Tour total 191 m: no usado como medida."
+    },
+    {
+      "id": "F-PT-0004",
+      "nombre": "Via Ferrata Pinheirinhos",
+      "prov": "Setúbal",
+      "ccaa": "Portugal",
+      "zona": "Setúbal, Portugal",
+      "lat": 38.430033,
+      "lon": -9.135316,
+      "campos": {"K": "K4", "kf": "C/D · KS4 (Schall) · port. D"},
+      "fuentes_por_campo": {
+        "lat": "via-ferrata.de — coordenadas de inicio de la ficha",
+        "lon": "via-ferrata.de — coordenadas de inicio de la ficha",
+        "K": "via-ferrata.de — nivel KS 4 de la ficha",
+        "kf": "via-ferrata.de — cotación C/D, KS 4, port. D"
+      },
+      "url": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-pinheirinhos",
+      "notas": "Sesimbra (península de Setúbal). La ficha advierte que no es una ferrata señalizada; se construyó como acceso/retorno de las vías de escalada MSL. Sin longitud de cable ni desnivel equipado publicados (el 7,7 km / 110 m es tour total): se dejan vacíos."
+    },
+    {
+      "id": "F-PT-0005",
+      "nombre": "Via Ferrata Senhora da Penha (Castelo de Vide)",
+      "prov": "Portalegre",
+      "ccaa": "Portugal",
+      "zona": "Portalegre, Portugal",
+      "lat": 39.410505,
+      "lon": -7.464897,
+      "campos": {"K": "K2", "kf": "B · KS2 (Schall) · port. AD", "lonm": 200, "desn": 54},
+      "fuentes_por_campo": {
+        "lat": "via-ferrata.de — «GPS Koordinaten Startpunkt» de la ficha",
+        "lon": "via-ferrata.de — «GPS Koordinaten Startpunkt» de la ficha",
+        "K": "via-ferrata.de — nivel KS 2 de la ficha",
+        "kf": "via-ferrata.de — cotación B, KS 2, port. AD",
+        "lonm": "via-ferrata.de — «der 200 m lange Klettersteig» (longitud de cable)",
+        "desn": "via-ferrata.de — «über 54 Hm» (desnivel equipado)"
+      },
+      "url": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-senhora-da-penha-castelo-de-vide",
+      "notas": "Castelo de Vide, Serra de São Mamede. Impulsada por el municipio de Castelo de Vide y el proyecto «Alentejo Feel Nature» (sin URL oficial publicada en la ficha)."
+    },
+    {
+      "id": "F-PT-0006",
+      "nombre": "Via Ferrata do Rabaçal",
+      "prov": "Vila Real",
+      "ccaa": "Portugal",
+      "zona": "Vila Real, Portugal",
+      "lat": 41.683306,
+      "lon": -7.218224,
+      "campos": {"K": "K2", "kf": "B+ · KS2+ (Schall) · port. AD", "lonm": 120, "desn": 95},
+      "fuentes_por_campo": {
+        "lat": "via-ferrata.de — coordenadas de inicio de la ficha",
+        "lon": "via-ferrata.de — coordenadas de inicio de la ficha",
+        "K": "via-ferrata.de — nivel KS 2+ de la ficha",
+        "kf": "via-ferrata.de — cotación B+, KS 2+, port. AD",
+        "lonm": "via-ferrata.de — «120 m lange Klettersteig» (longitud de cable, construida en 2019)",
+        "desn": "via-ferrata.de — «über 95 Hm» (desnivel equipado)"
+      },
+      "url": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-do-rabacal",
+      "notas": "Sonim/Barreiros, Valpaços, junto al Rio Rabaçal (Trás-os-Montes)."
+    },
+    {
+      "id": "F-PT-0007",
+      "nombre": "Via Ferrata de Póvoa de Lanhoso",
+      "prov": "Braga",
+      "ccaa": "Portugal",
+      "zona": "Braga, Portugal",
+      "lat": 41.586708,
+      "lon": -8.280547,
+      "campos": {"K": "K1", "kf": "A/B · KS1 (Schall) · port. F", "lonm": 150, "desn": 60, "web": "https://diverlanhoso.pt"},
+      "fuentes_por_campo": {
+        "lat": "via-ferrata.de — coordenadas de inicio de la ficha",
+        "lon": "via-ferrata.de — coordenadas de inicio de la ficha",
+        "K": "via-ferrata.de — nivel KS 1 de la ficha",
+        "kf": "via-ferrata.de — cotación A/B, KS 1, port. F",
+        "lonm": "via-ferrata.de — «den 150 m langen Klettersteig» (longitud de cable, construida en 2012)",
+        "desn": "via-ferrata.de — «über die 60 Hm» (desnivel equipado)",
+        "web": "via-ferrata.de — operador Diver Lanhoso (diverlanhoso.pt)"
+      },
+      "url": "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-de-povoa-de-lanhoso",
+      "notas": "Póvoa de Lanhoso, cerca de Braga. Construida y operada por Diver Lanhoso (2012)."
+    }
+  ]
+}
