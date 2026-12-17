@@ -416,7 +416,8 @@ function normal(o) {
     comb:String(o.comb || '').toLowerCase(), restr:o.restr || '', ep:o.epoca || '', pt, pg, de:o.desc || '', url:o.url || '', cau:o.caudal || '', fu:o.fuente || '', pr:o.prov || '', cc:o.ccaa || '', pn:o.pnota || '', pf:o.pfu || '', est, ek,
     ps: num(o.ps_lat) != null ? {la: num(o.ps_lat), lo: num(o.ps_lon), fu: o.ps_fu || '', d: !!(o.ps_d & 1) || pkDedRe.test(o.ps_fu || ''), a: !!(o.ps_d & 2) || pkSARe.test(o.ps_fu || '')} : null,   // v3.47: d = POSIBLE parking (deducido)
     pi: num(o.pi_lat) != null ? {la: num(o.pi_lat), lo: num(o.pi_lon), fu: o.pi_fu || '', d: !!(o.pi_d & 1) || pkDedRe.test(o.pi_fu || ''), a: !!(o.pi_d & 2) || pkSARe.test(o.pi_fu || '')} : null,
-    topo: enl(o.topo), acc: enl(o.acceso), si: o._si != null ? !!o._si : sinInfo(o, t), nt: o._nt != null ? +o._nt : enl(o.topo).length, det: o._si == null, g: o._g, nd: t === 'c' ? String(o.nd || '') : '', rm: t === 'b' ? num(o.rm) : null, apx: t === 'b' && !!+o.apx, ofc: t === 'b' ? ofcDe(o.ofc) : null, wl: t === 'b' ? enl(o.wl).filter(x => wlOk(x.u)) : [],   // v3.77: wl = rutas de Wikiloc enlazadas por la fuente
+    topo: enl(o.topo), acc: enl(o.acceso), si: o._si != null ? !!o._si : sinInfo(o, t), nt: o._nt != null ? +o._nt : enl(o.topo).length, det: o._si == null, g: o._g, nd: t === 'c' ? String(o.nd || '') : '', rm: t === 'b' ? num(o.rm) : null, apx: t === 'b' && !!+o.apx, fa: t === 'f' ? (+o.apx || 0) : 0,   // v4.24: fa = estado del GPS de la ferrata (1 aprox., 2 lat/lon = parking, 3 cerrada)
+    ofc: t === 'b' ? ofcDe(o.ofc) : null, wl: t === 'b' ? enl(o.wl).filter(x => wlOk(x.u)) : [],   // v3.77: wl = rutas de Wikiloc enlazadas por la fuente
     ...(t === 'f' ? {kf: o.kf || '', desn: num(o.desn), lonm: num(o.lonm), ori: o.ori || '', alt0: num(o.alt0), prc: o.precio || '', web: /^https?:\/\//.test(o.web || '') ? o.web : ''} : {})};   // v3.73: ficha de ferrata completa (kf grado de la fuente, desnivel, longitud, orientación, altitud de inicio, precio, web oficial)   // v2.26: rm = rápel máximo (m)   // v1.97: nd = motivo de «sin interés deportivo»
 }
 // E-063: enlaces «fuente|texto|url ‖ …» (topografías y accesos; solo enlaces a la web de origen, en el orden de la tabla: Espeleoclub Viana primero)
@@ -893,6 +894,8 @@ function fichaOfc(p) { const o = p && p.t === 'b' ? p.ofc : null; if (!o) return
       : k === 'p' ? '<br><small>La fuente no dice si es el de arriba o el de abajo.</small>' : '';
     return `<div class="pkr"><b>${n[0]}</b>${nota}<br>${bt(x, n[1])} <button type="button" class="pkmap" data-on="verPk" data-a="${encA(p.id, 'o:' + k)}">🗺 Mapa</button></div>`; });
   return fichaUsr(p) + `<div class="pkr pkofc"><b>📍 Puntos de la fuente (OpenCanyon)</b> <small>(CC BY-NC-SA 4.0${o.u ? ` · <a href="https://www.opencanyon.org/es/canyon/${esc(o.u)}" target="_blank" rel="noopener">ver ficha</a>` : ''})</small></div>${filas.join('')}`; }
+const FE_CIERRE = /^\s*(cerrada|clausurad[ao]|fuera de servicio|cierre definitiv)/i;
+function ferrataGps(p) { return p.fa === 3 || FE_CIERRE.test(p.restr || '') ? 3 : p.fa === 2 ? 2 : p.fa === 1 ? 1 : 0; }   // 0 = inicio fiable
 function gpsPuntos(p) {
   const bt = (la, lo, txt) => `<a class="navb" href="${ir(la, lo)}" target="_blank" rel="noopener" title="Cómo llegar: ${txt} (GPS)" aria-label="Cómo llegar: ${txt} (GPS)">${GPSI} GPS ${txt}</a>`;
   if (p.t === 'b') { if (p.ofc && (p.ofc.i || p.ofc.f)) return '';   // v4.02: ya están en «Puntos de la fuente»
@@ -901,7 +904,12 @@ function gpsPuntos(p) {
       if (!ini && /inicio|cabecera|entrada al (barranco|ca[ñn][oó]n)/i.test(t)) ini = c; else if (!fin && /\bfin(al)?\b|salida del (barranco|ca[ñn][oó]n)/i.test(t)) fin = c; });
     const h = (ini ? bt(ini[0], ini[1], 'al inicio del barranco') + ' ' : '') + (fin ? bt(fin[0], fin[1], 'al final del barranco') : '');
     return h ? `<div class="pkr">${h} <small>(según la fuente)</small></div>` : ''; }
-  const que = p.t === 'f' || p.t === 'r' ? gpsQue(p.t) : '';
+  if (p.t === 'f') {   // v4.24 (auditoría Dot 2026-12-16): el GPS al «inicio» solo si el inicio es fiable; cerrada = sin GPS; parking/encuentro = se dice; aproximado = se dice
+    const fe = ferrataGps(p);
+    if (fe === 3) return `<div class="pkr"><b>⛔ Ferrata cerrada o fuera de servicio</b> <small>No se ofrece GPS al inicio. Lee la restricción y la ficha de la fuente.</small></div>`;
+    const txt = fe === 2 ? 'al parking / punto de encuentro (el pie del cable no consta)' : fe === 1 ? 'a un punto APROXIMADO del inicio (las fuentes no coinciden)' : gpsQue('f');
+    return `<div class="pkr">${bt(p.la, p.lo, txt)} <button type="button" class="pkmap" data-on="verPk" data-a="${encA(p.id, 'a')}">🗺 Mapa</button></div>`; }
+  const que = p.t === 'r' ? gpsQue(p.t) : '';
   return que ? `<div class="pkr">${bt(p.la, p.lo, que)} <button type="button" class="pkmap" data-on="verPk" data-a="${encA(p.id, 'a')}">🗺 Mapa</button></div>` : '';
 }
 // v3.77 (Rafael 2026-12-12 12:40): PARKING EN TODAS LAS ACTIVIDADES. Además de barrancos, ferratas, cuevas y refugios, ahora también esquí nórdico (n)
