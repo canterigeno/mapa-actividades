@@ -50,12 +50,14 @@ def sin_info(g, SI=None, met=None):
     lo tiene, cuevas_metricas usa como RESPALDO TEMPORAL un extractor de cifra en texto ES/FR/PT (ver cuevas_metricas.py).
     El parámetro SI queda por compatibilidad de firma y no se usa.
     C-DES (censo oficial francés Data ES) = instalación deportiva registrada → interés deportivo seguro, NUNCA «sin información»."""
-    return tipo(g('t')) == 'c' and not str(g('id') or '').startswith('C-DES-') and not str(g('topo') or '').strip() and \
+    return tipo(g('t')) == 'c' and not CM.cerrada(g('cvac')) and not str(g('id') or '').startswith('C-DES-') and not str(g('topo') or '').strip() and \
         not CM.con_medida(met if met is not None else CM.normaliza(g))
 
 
 def oculta_web(g, SI):
     """Oculta por defecto en la web: cueva «sin información» o con motivo nd («sin interés deportivo»)."""
+    if tipo(g('t')) == 'c' and CM.cerrada(g('cvac')):
+        return False   # v3e: un cierre confirmado NUNCA oculta un sitio (decisión de Rafael 2026-12-17 12:47): va a la base, visible por defecto
     return tipo(g('t')) == 'c' and (sin_info(g, SI) or bool(str(g('nd') or '')))
 
 

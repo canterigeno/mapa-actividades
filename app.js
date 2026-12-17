@@ -459,7 +459,7 @@ const SI_RE = /(?:(?:desarrollo|desenvolvimento|d[eé]veloppement|recorrido|reco
 // cuevas-reglas-v3: «con información» si hay MEDIDA en el campo numérico estructurado (_cde/_cpr/_cpz, agnóstico al idioma); SI_RE queda
 // SOLO de respaldo ES/FR/PT para la carga de datos.json completa (sin trozos), donde aún no viene el campo. C-DES = siempre con interés.
 // v3c: la medida estructurada se lee de AMBAS familias (_cde/_cpr/_cpz de los bloques y m_de/m_pr/m_pz de datos.json completo) con cvEst.
-function sinInfo(o, t) { if (t !== 'c' || /^C-DES-/.test(String(o.id || '')) || String(o.topo || '').trim() || cvEst(o, 'de') != null || cvEst(o, 'pr') != null || cvEst(o, 'pz') != null) return false;
+function sinInfo(o, t) { if (t !== 'c' || (cvAcc(o.cvac) || {}).estado === 'cerrado' || /^C-DES-/.test(String(o.id || '')) || String(o.topo || '').trim() || cvEst(o, 'de') != null || cvEst(o, 'pr') != null || cvEst(o, 'pz') != null) return false;
   const mt = cvMide([o.desc, o.acceso, o.restr, o.nombre].map(x => x || '').join(' '));   // mismo extractor que el generador: cifra real anclada (no SI_RE)
   return mt.de == null && mt.pr == null && mt.pz == null; }
 function normal(o) {
@@ -814,7 +814,7 @@ function ficha(p) {
     p.t === 'p' ? ['Calidad', ['0/5 negro', '1/5 morado', '2/5 rojo', '3/5 azul', '4/5 verde', '5/5 verde'][calidad(p)] + ' — servicios + gratis'] : null,
     p.t === 'p' && p.pn ? ['Parking', p.pn.replace(/\s*https?:\/\/\S+$/, '')] : null, p.ep ? ['Época', p.ep] : null, p.de ? ['Nota', p.de] : null, VQ[p.t] ? valFilaQ(p.id, p.t) : null].filter(Boolean);   // v2.39
   const urls = '<small>Enlaces de las fuentes: arriba</small>';
-  return `<div class="pop"><b>${esc(p.n || '(sin nombre)')}</b>${p.nd ? `<div class="ndav">⚠️ <b>Sin interés deportivo</b>: ${esc(p.nd)}. Sale porque has desmarcado «Solo interés deportivo» (para investigación o exploración).</div>` : ''}${fichaFuentes(p)}<table>${R.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>${fichaEnlaces(p)}${fichaWikiloc(p)}${p.t === 'n' || p.t === 'u' ? almFicha(p) : ''}${fichaMZ(p)}${PKT_P.has(p.t) ? fichaParkings(p) : ''}${urls}
+  return `<div class="pop"><b>${esc(p.n || '(sin nombre)')}</b>${p.nd && !(p.t === 'c' && cvP(p).cc) ? `<div class="ndav">⚠️ <b>Sin interés deportivo</b>: ${esc(p.nd)}. Sale porque has desmarcado «Solo interés deportivo» (para investigación o exploración).</div>` : ''}${fichaFuentes(p)}<table>${R.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>${fichaEnlaces(p)}${fichaWikiloc(p)}${p.t === 'n' || p.t === 'u' ? almFicha(p) : ''}${fichaMZ(p)}${PKT_P.has(p.t) ? fichaParkings(p) : ''}${urls}
   
   ${p.t === 'b' || p.t === 'f' ? ` · <a href="https://www.google.com/search?q=${encodeURIComponent('site:wikiloc.com ' + (p.n || '') + ' ' + (p.pr || ''))}" target="_blank" rel="noopener">${wikilocs(p).length || (p.wl || []).length ? 'Otras rutas en Wikiloc' : 'Buscar en Wikiloc'}</a>` : ''}
   ${(p.t === 'b' || p.t === 'f' || p.t === 'r') ? '' : ((p.t === 'c' && cvP(p).cc) ? ` · <span class="cerrada">🚫 Cueva cerrada al público: no practicable; respeta la restricción y la fuente.${(() => { const a = cvP(p).ac; return a && (a.fecha || a.fuente) ? ' <small>(' + esc([a.fecha, a.fuente].filter(Boolean).join(' · ')) + ')</small>' : ''; })()}</span>` : '') + ` · <a href="https://www.google.com/maps/dir/?api=1&destination=${p.la},${p.lo}" target="_blank" rel="noopener" class="gps" title="Cómo llegar (GPS)" aria-label="Cómo llegar (GPS)">${GPSI} GPS ${gpsQue(p.t)}</a>`}
@@ -2048,8 +2048,9 @@ function aplicar() {
     if (p.t === 'r' && !soloRL && !vals('re').has(p.ek)) return;
     if (p.t === 'c' && $('soloTopo').checked && !p.nt) return;   // partir-datos: p.nt = nº de topos (ya en la base)
     if (p.t === 'c' && CVF.activo && !CVF.ok(cvP(p))) return;   // v2.34: filtros de cuevas
-    if (p.si && !$('sinInfo').checked) return;
-    if (p.nd && $('soloDep').checked) return;   // v1.97: «Solo interés deportivo»   // E-114a: cuevas sin información, ocultas por defecto
+    const cer = p.t === 'c' && cvP(p).cc;   // v3e: un cierre confirmado nunca oculta el sitio
+    if (p.si && !cer && !$('sinInfo').checked) return;
+    if (p.nd && !cer && $('soloDep').checked) return;   // v1.97: «Solo interés deportivo»   // E-114a: cuevas sin información, ocultas por defecto
     if (q && !(p.n + ' ' + p.z + ' ' + p.pr + ' ' + p.cc).toLowerCase().includes(q)) return;
     const atS = ATF[p.t] ? atEstado(p, p.t) : 1; if (!atS) return;   // v2.99
     if (CEN) { const d = distKm(CEN.lat, CEN.lng, p.la, p.lo); if (R != null && d > R) return; cerca.push([d, i, atS === 2]); }
@@ -2543,7 +2544,7 @@ function busca(qr, lim = 12) {
   const tip = ts.filter(t => BTIPO[t]), nom = ts.filter(t => !BTIPO[t]).length ? ts.filter(t => !BTIPO[t]) : ts;   // solo «sima»: busca por nombre
   const sinTipo = !tip.length || tip.length === ts.length;   // sin palabras de tipo, o solo de tipo («sima»): todo por nombre
   const out = [];
-  for (const e of BI) { if (P[e.i].si && !$('sinInfo').checked) continue; if (P[e.i].nd && $('soloDep').checked) continue;   // v1.97   // E-114a
+  for (const e of BI) { const cer = P[e.i].t === 'c' && cvP(P[e.i]).cc; if (P[e.i].si && !cer && !$('sinInfo').checked) continue; if (P[e.i].nd && !cer && $('soloDep').checked) continue;   // v1.97   // E-114a
     const pt = P[e.i].t; let s = 0, ok = true;
     if (!sinTipo) { if (tip.some(t => BTIPO[t] !== pt)) continue; s += 2 * tip.length; }
     for (const t of nom) { const v = puntoPal(t, e.w); if (!v) { ok = false; break; } s += v; }

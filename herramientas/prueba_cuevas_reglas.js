@@ -32,7 +32,7 @@ const { cvMide, cvSaca, cvP, cvTexto, sinInfo, normal, fichaEnlaces, num } = API
 
 const dir = path.join(RAIZ, 'trozos');
 const cargaC = re => JSON.parse(fs.readFileSync(path.join(dir, fs.readdirSync(dir).find(n => re.test(n))), 'utf8')).c;
-const base = cargaC(/^base-.*\.json$/), wp = cargaC(/^x-C-WP-/), pt = cargaC(/^x-C-PT-/);
+const base = cargaC(/^base-.*\.json$/), wp = base, pt = cargaC(/^x-C-PT-/);
 const col = (c, k, i) => (c[k] || [])[i];
 function punto(c, i) {
   return { t: 'c', id: col(c, 'id', i), n: col(c, 'nombre', i), nombre: col(c, 'nombre', i),
@@ -173,7 +173,7 @@ const casos = [['10.5 m de desarrollo', {de: 10.5}], ['Desnivel: +30/-50 m', {pr
   ['Longitud total ~5.150 m', {de: 5150}], ['Desarrollo 134 m. Desnivel -14 m.', {de: 134, pr: 14}], ['Desarrollo 300 m. Profundidad 0 m.', {de: 300}],
   ['desarrollo 86 m y desnivel 46 m.   Sima El Paúl', {de: 86, pr: 46}], ['Desarrollo: 2,5 km', {}], ['Profundidad 12,5 m', {pr: 12.5}],
   ['Sima de -27 m', {}], ['Desarrollo: no consta (2026)', {}], ['Desarrollo: 0 m (desconocido)', {}], ['1 200 m de développement', {de: 1200}]];
-const py = JSON.parse(require('child_process').execFileSync('python3', ['-c',
+const py = JSON.parse(require('child_process').execFileSync(process.env.PYTHON || 'python3', ['-c',
   'import sys,json;sys.path.insert(0,sys.argv[1]);import cuevas_metricas as C;print(json.dumps([C.extrae_texto(x) for x in json.loads(sys.argv[2])]))',
   path.join(RAIZ, 'herramientas'), JSON.stringify(casos.map(c => c[0]))]).toString());
 casos.forEach(([txt, esp], i) => { const m = cvMide(txt), e = {de: esp.de ?? null, pr: esp.pr ?? null, pz: esp.pz ?? null};
