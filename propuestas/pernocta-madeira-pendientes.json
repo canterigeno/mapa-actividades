@@ -1,0 +1,26 @@
+{
+  "que": "M9 Madeira IFCN (2026-12-17): sitios de pernocta de Madeira que NO se han importado a datos.json porque no tienen coordenada de la fuente. Pendientes de decisión de Rafael.",
+  "fecha": "2026-12-17",
+  "pendientes": [
+    {
+      "nombre": "Parque Ecológico do Funchal — acampada (licencia municipal)",
+      "motivo": "Sin coordenada oficial: la Câmara Municipal do Funchal habla de «áreas de campismo» del parque (cita Chão da Lagoa y la Casa do Burro como punto de apoyo a campistas) pero no publica la posición de las zonas. OpenStreetMap no tiene ninguna zona de acampada del parque; solo el edificio «Casa do Burro».",
+      "hechos": "Licencia obligatoria, que se pide por internet en la web de la Câmara Municipal do Funchal (CMF online, apartado Parque Ecológico/Licenças). En 2022 la CMF decía que no se pagaba tasa: precio actual no verificado.",
+      "fuentes": [
+        "https://funchal.pt/funchal-sensibilizou-campistas-para-o-usufruto-consciente-do-parque-ecologico-durante-o-rali (CMF, 2023-08-07)",
+        "https://www.funchal.pt/cmf-reforca-meios-de-prevencao-aos-incendios-no-parque-ecologico/ (CMF, 2022-08-04)",
+        "https://www.funchal.pt/cmfonline/"
+      ],
+      "candidato_deducido": {
+        "lat": 32.714054, "lon": -16.907915,
+        "de": "edificio «Casa do Burro» en OpenStreetMap (way 170166934), Chão da Lagoa: NO es la zona de acampada, es el punto de apoyo que cita la CMF. Solo valdría como «[deducido]» si Rafael lo aprueba.",
+        "url": "https://www.openstreetmap.org/way/170166934"
+      }
+    },
+    {
+      "nombre": "Pernocta del área protegida de la Ponta de São Lourenço (punto propio)",
+      "motivo": "La página del IFCN de esa pernocta no da coordenadas (solo «junto al muelle del Sardinha»). No se crea un segundo punto: va dentro de la ficha P-IFCN-0005 «Casa do Sardinha (Ponta de São Lourenço)», que sí tiene coordenada oficial en su PDF, con enlace a la página de la pernocta.",
+      "fuentes": ["https://ifcn.madeira.gov.pt/pt/atividades-de-natureza/acampamentos/pernoita.html"]
+    }
+  ]
+}
