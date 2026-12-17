@@ -417,7 +417,8 @@ function normal(o) {
     ps: num(o.ps_lat) != null ? {la: num(o.ps_lat), lo: num(o.ps_lon), fu: o.ps_fu || '', d: !!(o.ps_d & 1) || pkDedRe.test(o.ps_fu || ''), a: !!(o.ps_d & 2) || pkSARe.test(o.ps_fu || '')} : null,   // v3.47: d = POSIBLE parking (deducido)
     pi: num(o.pi_lat) != null ? {la: num(o.pi_lat), lo: num(o.pi_lon), fu: o.pi_fu || '', d: !!(o.pi_d & 1) || pkDedRe.test(o.pi_fu || ''), a: !!(o.pi_d & 2) || pkSARe.test(o.pi_fu || '')} : null,
     topo: enl(o.topo), acc: enl(o.acceso), si: o._si != null ? !!o._si : sinInfo(o, t), nt: o._nt != null ? +o._nt : enl(o.topo).length, det: o._si == null, g: o._g, nd: t === 'c' ? String(o.nd || '') : '', rm: t === 'b' ? num(o.rm) : null, apx: t === 'b' && !!+o.apx, fa: t === 'f' ? (+o.apx || 0) : 0,   // v4.24: fa = estado del GPS de la ferrata (1 aprox., 2 lat/lon = parking, 3 cerrada)
-    ofc: t === 'b' ? ofcDe(o.ofc) : null, wl: t === 'b' ? enl(o.wl).filter(x => wlOk(x.u)) : [],   // v3.77: wl = rutas de Wikiloc enlazadas por la fuente
+    ofc: t === 'b' ? ofcDe(o.ofc) : null, cie: t === 'f' ? cieDe(o.cie) : null,   // v4.26: fuente/fecha/periodo/tramo del cierre de una ferrata
+    wl: t === 'b' ? enl(o.wl).filter(x => wlOk(x.u)) : [],   // v3.77: wl = rutas de Wikiloc enlazadas por la fuente
     ...(t === 'f' ? {kf: o.kf || '', desn: num(o.desn), lonm: num(o.lonm), ori: o.ori || '', alt0: num(o.alt0), prc: o.precio || '', web: /^https?:\/\//.test(o.web || '') ? o.web : ''} : {})};   // v3.73: ficha de ferrata completa (kf grado de la fuente, desnivel, longitud, orientación, altitud de inicio, precio, web oficial)   // v2.26: rm = rápel máximo (m)   // v1.97: nd = motivo de «sin interés deportivo»
 }
 // E-063: enlaces «fuente|texto|url ‖ …» (topografías y accesos; solo enlaces a la web de origen, en el orden de la tabla: Espeleoclub Viana primero)
@@ -566,7 +567,7 @@ function detalleAplica(j, x) {
     const o = Object.assign({}, b); delete o._si; delete o._nt; for (let i = 1; i < cs.length; i++) if (r[i] != null) o[cs[i]] = r[i];
     const q = normal(o);
     p.de = q.de; p.url = q.url; p.cau = q.cau; p.fu = q.fu; p.pf = q.pf; p.ep = q.ep; p.topo = q.topo; p.acc = q.acc; p.nt = q.nt; p.wl = q.wl; if (p.t === 'b') p.ofc = q.ofc;   // v4.02: puntos oficiales de OpenCanyon
-    if (p.t === 'f') { p.kf = q.kf; p.desn = q.desn; p.lonm = q.lonm; p.ori = q.ori; p.alt0 = q.alt0; p.prc = q.prc; p.web = q.web; }   // v3.73
+    if (p.t === 'f') { p.cie = q.cie; p.kf = q.kf; p.desn = q.desn; p.lonm = q.lonm; p.ori = q.ori; p.alt0 = q.alt0; p.prc = q.prc; p.web = q.web; }   // v3.73
     if (p.si !== q.si) { p.si = q.si; siCambia = true; }
     if (p.ps0 && q.ps) { p.ps0.fu = q.ps.fu; p.ps0.d = q.ps.d; } if (p.pi0 && q.pi) { p.pi0.fu = q.pi.fu; p.pi0.d = q.pi.d; }
     if (p.t === 'c') { delete p.cv; cuevas = true; } p.det = true; }
@@ -898,6 +899,30 @@ const FE_CIERRE = /^\s*(cerrada|clausurad[ao]|fuera de servicio|cierre definitiv
 // v4.25 (decisión de Rafael 2026-12-17 12:19): una ferrata CERRADA CONSERVA SU GPS y lleva un aviso de cierre visible. fa: 3 definitivo, 4 temporal, 5 estacional (con fechas), 6 parcial, 7 no verificado
 const FE_CIE = {3: ['⛔ CERRADA (cierre definitivo o desequipada)', 'Cierre definitivo según la fuente'], 4: ['⛔ CERRADA TEMPORALMENTE', 'Cierre temporal según la fuente'], 5: ['⚠ CIERRE ESTACIONAL', 'Cerrada en ciertas fechas'], 6: ['⚠ CIERRE PARCIAL', 'Un tramo cerrado'], 7: ['⚠ CIERRE SIN VERIFICAR', 'Una fuente la da por cerrada; no está confirmado']};
 function ferrataCierre(p) { const k = +p.fa >= 3 ? +p.fa : FE_CIERRE.test(p.restr || '') ? (/temporal/i.test(p.restr) ? 4 : 3) : 0; return k ? {k, t: FE_CIE[k]} : null; }
+// v4.26 (auditoría Dot 2026-12-17 18:17): el aviso de cierre enlaza a la FUENTE DEL CIERRE (p.cie.u, enlace propio sin cortar), no al primer enlace general; separa
+// fecha del AVISO, fecha de CONSULTA (nunca es reapertura), PERIODO que rige (estacional: se evalúa con la fecha de hoy) y TRAMO.
+function cieDe(v) { if (!v) return null; try { const o = typeof v === 'string' ? JSON.parse(v) : v; return o && typeof o === 'object' ? o : null; } catch (e) { return null; } }
+const CIE_MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const cieFecha = f => { const m = /^(\d{4})(?:-(\d\d)-(\d\d))?$/.exec(String(f || '')); return m ? (m[2] ? m[3] + '-' + m[2] + '-' + m[1] : m[1]) : ''; };
+const cieHoy = () => window.__HOY_CIE ? new Date(window.__HOY_CIE) : new Date();   // __HOY_CIE solo lo usan las pruebas
+function ciePeriodo(c) { const q = c && c.p; return Array.isArray(q) && q.length === 4 ? q.map(Number) : null; }
+function cieDentro(c, hoy) { const q = ciePeriodo(c); if (!q) return null; const h = (hoy || cieHoy()), a = (h.getMonth() + 1) * 100 + h.getDate(), i = q[0] * 100 + q[1], f = q[2] * 100 + q[3];
+  return i <= f ? a >= i && a <= f : a >= i || a <= f; }
+function cieAviso(p, ci) {
+  const c = p.cie || {}, q = ciePeriodo(c), dentro = cieDentro(c), k = ci.k;
+  let tit = ci.t[0];
+  if (k === 5 && q) tit = dentro ? '⛔ CERRADA AHORA (cierre estacional)' : '⚠ CIERRE ESTACIONAL (hoy fuera del periodo de cierre)';
+  const txt = String(p.restr || '').replace(/\s*(Fuente: )?https?:\/\/\S+(\s*\([^)]*\))?\s*$/i, '').slice(0, 700);
+  const f = []; const nom = c.s ? esc(c.s) : '';
+  if (c.u && /^https:\/\//.test(c.u)) f.push('Fuente del cierre: <a class="cieu" href="' + esc(c.u) + '" target="_blank" rel="noopener">' + (nom || esc(c.u.replace(/^https?:\/\/(www\.)?/, '').slice(0, 60))) + '</a>');
+  else f.push('Fuente del cierre: ' + (nom || 'no consta') + ' (sin enlace propio)');
+  if (c.f) f.push('Aviso del ' + cieFecha(c.f) + (k === 5 ? '' : ' (la fuente no dice si se ha reabierto)'));
+  else if (!q && !c.c) f.push('La fuente no da fecha del aviso');
+  if (c.c) f.push('Consultado el ' + cieFecha(c.c) + ' (fecha de consulta, no de reapertura)');
+  if (q) f.push('Cierre del ' + q[1] + ' ' + CIE_MES[q[0] - 1] + ' al ' + q[3] + ' ' + CIE_MES[q[2] - 1]);
+  if (c.tr) f.push('Tramo: ' + esc(c.tr));
+  if (c.n) f.push(esc(c.n));
+  return '<div class="pkr pkapx"><b>' + tit + '</b><br><small>' + esc(txt) + '<br>' + f.join(' · ') + ' · El GPS se conserva: comprueba el estado antes de ir.</small></div>'; }
 function ferrataGps(p) { return p.fa === 2 ? 2 : p.fa === 1 ? 1 : 0; }   // 0 = inicio fiable; el cierre va aparte (ferrataCierre) y ya NO quita el GPS
 function gpsPuntos(p) {
   const bt = (la, lo, txt) => `<a class="navb" href="${ir(la, lo)}" target="_blank" rel="noopener" title="Cómo llegar: ${txt} (GPS)" aria-label="Cómo llegar: ${txt} (GPS)">${GPSI} GPS ${txt}</a>`;
@@ -909,8 +934,9 @@ function gpsPuntos(p) {
     return h ? `<div class="pkr">${h} <small>(según la fuente)</small></div>` : ''; }
   if (p.t === 'f') {   // v4.24 (auditoría Dot 2026-12-16): el GPS al «inicio» solo si el inicio es fiable; cerrada = sin GPS; parking/encuentro = se dice; aproximado = se dice
     const fe = ferrataGps(p), ci = ferrataCierre(p);
-    const aviso = ci ? `<div class="pkr pkapx"><b>${ci.t[0]}</b><br><small>${esc(String(p.restr || '').slice(0, 400))}${/\b(19|20)\d\d\b/.test(p.restr || '') ? '' : ' (la fuente no da fecha)'}${p.url ? ' · Fuente: ' + String(p.url).split(' ; ').filter(x => /^https?:/.test(x) && !/openstreetmap\.org/.test(x)).slice(0, 1).map(x => `<a href="${esc(x)}" target="_blank" rel="noopener">${esc(x.replace(/^https?:\/\/(www\.)?/, '').slice(0, 50))}</a>`).join('') : ''} · El GPS se conserva: comprueba el estado antes de ir.</small></div>` : '';
-    const txt = fe === 2 ? 'al parking / punto de encuentro (el pie del cable no consta)' : fe === 1 ? 'a un punto APROXIMADO del inicio (las fuentes no coinciden)' : gpsQue('f');
+    const aviso = ci ? cieAviso(p, ci) : '';
+    const da = p.cie && p.cie.da;
+    const txt = fe === 2 ? 'al parking / punto de encuentro (el pie del cable no consta)' : fe === 1 || da ? (da ? 'a un punto APROXIMADO del inicio (comparte coordenada con otro tramo de la misma vía; no consta el pie de este)' : 'a un punto APROXIMADO del inicio (las fuentes no coinciden)') : fe === 1 ? 'a un punto APROXIMADO del inicio (las fuentes no coinciden)' : gpsQue('f');
     return aviso + `<div class="pkr">${bt(p.la, p.lo, txt)} <button type="button" class="pkmap" data-on="verPk" data-a="${encA(p.id, 'a')}">🗺 Mapa</button></div>`; }
   const que = p.t === 'r' ? gpsQue(p.t) : '';
   return que ? `<div class="pkr">${bt(p.la, p.lo, que)} <button type="button" class="pkmap" data-on="verPk" data-a="${encA(p.id, 'a')}">🗺 Mapa</button></div>` : '';
