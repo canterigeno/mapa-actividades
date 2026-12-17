@@ -42,7 +42,8 @@ function punto(c, i) {
     _cde: col(c, '_cde', i), _cpr: col(c, '_cpr', i), _cpz: col(c, '_cpz', i), det: true };
 }
 const buscar = (c, id) => { const i = (c.id || []).indexOf(id); return i < 0 ? null : punto(c, i); };
-const conGPS = p => !(p.t === 'c' && cvP(p).cc);
+// v3d (decisión de Rafael 2026-12-17 12:19): un cierre NUNCA oculta un sitio: la cueva cerrada conserva GPS (con aviso de cerrada, fuente y fecha).
+const conGPS = p => p.la != null && p.lo != null && isFinite(p.la) && isFinite(p.lo);
 const conInfo = p => !sinInfo(p, 'c');
 const mkTxt = s => ({ t: 'c', id: 'X', nombre: 'X', desc: s, acceso: '', restr: '', topo: '' });
 
@@ -51,10 +52,10 @@ const t = (nombre, cond) => { if (cond) { ok++; console.log('  OK  ' + nombre); 
 
 console.log('== CIERRES REALES: aviso + SIN GPS a la boca ==');
 const marsoulas = buscar(base, 'C-WP-0003'), trois = buscar(wp, 'C-WP-0004'), algar = buscar(base, 'C-PT-0001'), sv = buscar(base, 'C-PT-0004');
-t('Marsoulas (C-WP-0003) cerrado y sin GPS', cvP(marsoulas).cc === 1 && !conGPS(marsoulas));
-t('Trois-Frères (C-WP-0004) cerrado y sin GPS', cvP(trois).cc === 1 && !conGPS(trois));
-t('Algar do Carvão (C-PT-0001) cerrado + fecha/fuente + sin GPS', cvP(algar).cc === 1 && !conGPS(algar) && /2026-11-01/.test(cvP(algar).ac.fecha) && /Montanheiros/.test(cvP(algar).ac.fuente));
-t('São Vicente (C-PT-0004) cerrado (VisitMadeira) + sin GPS', cvP(sv).cc === 1 && !conGPS(sv) && /VisitMadeira/.test(cvP(sv).ac.fuente));
+t('Marsoulas (C-WP-0003) cerrado, CON GPS y aviso', cvP(marsoulas).cc === 1 && conGPS(marsoulas));
+t('Trois-Frères (C-WP-0004) cerrado, CON GPS y aviso', cvP(trois).cc === 1 && conGPS(trois));
+t('Algar do Carvão (C-PT-0001) cerrado + fecha/fuente + CON GPS', cvP(algar).cc === 1 && conGPS(algar) && /2026-11-01/.test(cvP(algar).ac.fecha) && /Montanheiros/.test(cvP(algar).ac.fuente));
+t('São Vicente (C-PT-0004) cerrado (VisitMadeira) + CON GPS', cvP(sv).cc === 1 && conGPS(sv) && /VisitMadeira/.test(cvP(sv).ac.fuente));
 
 console.log('== P1.2 Bédeilhac: cierre ESTACIONAL, NO permanente ni entrada libre ==');
 const bedeilhac = buscar(base, 'C-WP-0002');
@@ -99,7 +100,7 @@ t('«Catálogo de 2000» (fecha) → sin medida', cvSaca('Catálogo de 2000, n.�
 
 console.log('== SEPARACIÓN cierre / medida (independientes) ==');
 t('Algar: cerrado PERO con medida (_cpr=90) → ejes independientes', cvP(algar).cc === 1 && algar._cpr === 90 && conInfo(algar));
-t('Marsoulas: nd vacío + con medida, pero cerrado → fuera de «Solo interés deportivo»', !marsoulas.nd && cvP(marsoulas).cc === 1);
+t('Marsoulas: nd vacío + con medida, cerrado → SIGUE en «Solo interés deportivo» (v3d: el cierre no oculta)', !marsoulas.nd && cvP(marsoulas).cc === 1);
 
 // ======================= v3c (reauditoría 2026-12-16 13:43) =======================
 // MODO RESPALDO = carga completa (sin índice de bloques o con ?datos=): filas de datos.json / datos-extra tal cual (m_de/m_pr/m_pz,
@@ -158,7 +159,7 @@ if (ej.length) console.log('     ejemplos: ' + ej.join(' · '));
 
 console.log('== v3c: SIN REGRESIÓN en respaldo — 4 cierres, Bédeilhac estacional, 1.713 C-DES ==');
 const cierres = ['C-WP-0003', 'C-WP-0004', 'C-PT-0001', 'C-PT-0004'].map(id => normal(Object.assign({}, RESP.get(id))));
-t('Respaldo: los 4 cierres con estado explícito y sin GPS', cierres.every(q => cvP(q).cc === 1 && !conGPS(q)));
+t('Respaldo: los 4 cierres con estado explícito y CON GPS', cierres.every(q => cvP(q).cc === 1 && conGPS(q)));
 t('Bloques: exactamente 4 cuevas con cierre confirmado (cvac=cerrado)', [...BLQ.values()].filter(o => /^cerrado\|/.test(o.cvac || '')).length === 4);
 const bedR = normal(Object.assign({}, RESP.get('C-WP-0002')));
 t('Respaldo: Bédeilhac estacional (no cierre permanente) y con GPS', cvP(bedR).ac.estado === 'estacional' && !cvP(bedR).cc && conGPS(bedR));
@@ -195,4 +196,11 @@ const carv = cvP(normal(Object.assign({}, BLQ.get('C-PT-0003'))));
 t('Carvão: condiciones con reserva y aforo documentados (sin cifra inventada)', carv.ac.estado === 'guiada' && /reserva/.test(carv.ac.fecha) && /aforo limitado por horario/.test(carv.ac.fecha) && /no publicado/.test(carv.ac.fecha));
 
 console.log('\nRESULTADO: ' + ok + '/' + (ok + ko) + (ko ? '  (' + ko + ' FALLOS)' : '  OK'));
+// ======================= v3d (decisión de Rafael 2026-12-17 12:19: un cierre nunca oculta un sitio) =======================
+console.log('== v3d: el cierre no oculta (código REAL de app.js) ==');
+const APP = src.join('\n');
+t('app.js: ningún filtro de «Solo interés deportivo» excluye cuevas por cierre (mapa)', !/cvP\(p\)\.cc && \$\('soloDep'\)\.checked/.test(APP));
+t('app.js: ningún filtro de «Solo interés deportivo» excluye cuevas por cierre (buscador)', !/\$\('soloDep'\)\.checked && cvP\(P\[e\.i\]\)\.cc/.test(APP));
+t('app.js: la ficha de cueva cerrada lleva aviso Y enlace GPS', /\(p\.t === 'c' && cvP\(p\)\.cc\) \? ` · <span class="cerrada">[^`]*<\/span>` : ''\) \+ ` · <a href="https:\/\/www\.google\.com\/maps\/dir\//.test(APP) && !/No se da navegación a la boca/.test(APP));
+
 process.exit(ko ? 1 : 0);
