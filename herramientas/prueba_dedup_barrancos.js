@@ -34,17 +34,52 @@ if (antes && fs.existsSync(antes)) {
   ok(perd.length === 0 && nuev.length === 0, 'ningún barranco perdido ni nuevo: ' + JSON.stringify({perd, nuev}));
   const ocA = new Set(b.rows.filter(r => r[Cb.t] === 'b' && oc(r, Cb)).map(r => r[Cb.id])), ocD = new Set(d.rows.filter(r => r[C.t] === 'b' && oc(r)).map(r => r[C.id]));
   // v3 (2026-12-16 23:09, criterios de Rafael): frente a la BASE (v2) solo cambian los grupos (a) del informe v4
-  const inf = lee(path.join(RAIZ, 'propuestas', 'dedup-barrancos-v4-2026-12-17.json'));
+  const inf = lee(path.join(RAIZ, 'propuestas', 'dedup-barrancos-v5-2026-12-17.json'));
   const miembros = new Set([].concat(...inf.a_mismo_casi_seguro.map(g => g.miembros.map(m => m.id))));
   const nuevosOc = [...ocD].filter(x => !ocA.has(x)), quitadosOc = [...ocA].filter(x => !ocD.has(x));
   ok(quitadosOc.length === 0, 'ningún barranco oculto en la base ha dejado de estarlo: ' + quitadosOc.slice(0, 5));
   ok(nuevosOc.length === inf.a_mismo_casi_seguro.length && nuevosOc.every(x => miembros.has(x)), `ocultos nuevos (${nuevosOc.length}) = grupos (a) (${inf.a_mismo_casi_seguro.length}) y todos son miembros de un grupo (a)`);
   const cambian = d.rows.filter((r, k) => JSON.stringify(r) !== JSON.stringify(b.rows[k])).map(r => r[C.id]);
-  ok(cambian.every(x => miembros.has(x)) && cambian.length >= nuevosOc.length, `solo cambian miembros de grupos (a): ${cambian.length} filas`);
+  // v5 (2026-12-17): además de los grupos (a), solo las filas tocadas por herramientas/dedup_v5_correcciones.py (Chorreones Inferior, Zalama y supervivientes con segundo punto)
+  const V5 = new Set(['B-IB-1635', 'B-IB-1466', 'B-IB-1468']);
+  ok(cambian.every(x => miembros.has(x) || V5.has(x)) && cambian.length >= nuevosOc.length, `solo cambian miembros de grupos (a) y las filas de la v5: ${cambian.length} filas`);
   ok(!cambian.includes('B-IB-0859') && !cambian.includes('B-IB-0860'), 'San Julián (B-IB-0859/0860) NO se vuelve a fusionar');
   for (const id of nuevosOc) { const r = fila(id), rb = b.rows.find(x => x[Cb.id] === id);
     ok(r[C.restr] === rb[Cb.restr] && r[C.lat] === rb[Cb.lat], id + ': fila conservada (restricciones/coords)'); }
 } else { fallos++; console.log('  ✗ FALLO: falta datos de main para comparar (argumento 1)'); }
+// ---------- A2) v5 (2026-12-17): regresión (a)–(i) del cotejo M11 ----------
+{ const vis = id => { const r = fila(id); return !!r && !oc(r); }, txt = (id, k) => String(fila(id)[C[k]] || '');
+  const f = id => fila(id);
+  // (a) Loma de Güerga: oculto, canónico visible con TODOS los enlaces y el pin de la fila oculta como segundo punto con aviso
+  ok(f('B-IB-0878') && oc(f('B-IB-0878')) && vis('B-OC-0030'), '(a) B-IB-0878 oculto y B-OC-0030 visible');
+  ok(/90d05a43/.test(txt('B-OC-0030', 'url')) && /f5cc0b84/.test(txt('B-OC-0030', 'url')) && /21041/.test(txt('B-OC-0030', 'url') + txt('B-OC-0030', 'desc')), '(a) B-OC-0030 conserva los enlaces históricos');
+  // (b) Chorreones
+  ok(vis('B-IB-1030') && vis('B-IB-1635'), '(b) Chorreones y Chorreones Inferior visibles');
+  ok(!/446cf0cd/.test(txt('B-IB-1635', 'url') + txt('B-IB-1635', 'ofc')) && /320c23bf/.test(txt('B-IB-1635', 'url')), '(b) B-IB-1635 sin 446cf0cd en url ni ofc y con 320c23bf');
+  ok(/446cf0cd/.test(txt('B-IB-1030', 'url')) && /446cf0cd/.test(txt('B-IB-1030', 'ofc')), '(b) B-IB-1030 conserva su 446cf0cd');
+  ok(/⚠ Aviso.*446cf0cd/.test(txt('B-IB-1635', 'desc')) && /sin contrastar/.test(txt('B-IB-1635', 'acceso')), '(b) B-IB-1635 avisa de que el inicio/fin viene de la ficha del otro tramo');
+  // (d) Zalama: visibles, pin sin tocar y aviso de coordenada compartida
+  ok(vis('B-IB-1466') && vis('B-IB-1468'), '(d) Zalama 1 e Ilsos del Zalama visibles');
+  ok(f('B-IB-1466')[C.lat] === 43.15667 && f('B-IB-1468')[C.lat] === 43.15667 && /misma coordenada/.test(txt('B-IB-1466', 'desc')) && /misma coordenada/.test(txt('B-IB-1468', 'desc')), '(d) Zalama: coordenada intacta + aviso en las dos fichas');
+  // (e) fusiones con pin lejano: siguen fusionadas, el pin del ocultado va como segundo punto con aviso
+  for (const [oc_, sup, km_] of [['B-FC-0012', 'B-IB-0146', '4,0 km'], ['B-IB-1766', 'B-IB-1777', '5,3 km'], ['B-IB-1802', 'B-OC-0102', '12,2 km'], ['B-IB-0878', 'B-OC-0030', '374 m']]) {
+    const ro = f(oc_), la = ro[C.lat].toFixed(5), lo = ro[C.lon].toFixed(5);
+    ok(oc(ro) && vis(sup), `(e) ${oc_} sigue oculto y ${sup} visible`);
+    ok(txt(sup, 'acceso').includes('Coordenada de otra fuente, sin contrastar') && txt(sup, 'acceso').includes(`(${la}, ${lo})`) && txt(sup, 'acceso').includes(`q=${ro[C.lat].toFixed(6)},${ro[C.lon].toFixed(6)}`), `(e) ${sup}: el pin de ${oc_} (${la}, ${lo}) está como segundo punto «sin contrastar»`);
+    ok(txt(sup, 'desc').includes('⚠ Aviso') && txt(sup, 'desc').includes(km_), `(e) ${sup}: aviso en la descripción con la distancia (${km_})`); }
+  // (f) Teixeira
+  ok(oc(f('B-IB-0724')) && vis('B-OC-0002') && Math.abs(f('B-OC-0002')[C.ps_lat] - 40.8071) < 0.001 && Math.abs(f('B-OC-0002')[C.ps_lon] + 8.2384) < 0.001 && /pa=/.test(txt('B-OC-0002', 'ofc')) && /pb=/.test(txt('B-OC-0002', 'ofc')), '(f) Teixeira: B-IB-0724 oculto; B-OC-0002 con ps cerca de 40,8071/-8,2384 y pa/pb oficiales');
+  // (g) no fusionados
+  ok(['B-IB-0029', 'B-DC-0017', 'B-OC-0292', 'B-IB-0064', 'B-DC-0031', 'B-IB-0859', 'B-IB-0860'].every(vis), '(g) Formiga (3 fichas), Mirabal/Miraval y San Julián visibles y NO fusionados');
+  // (h)+(i) ningún id de OpenCanyon compartido por dos fichas visibles salvo los pares revisados (Formiga, Galamus/Coumo Daniel, Montagnette/Oô)
+  const por = {}; for (const r of d.rows) { if (r[C.t] !== 'b' || oc(r)) continue;
+    for (const m of String(r[C.url] || '').toLowerCase().matchAll(/opencanyon\.org\/\w+\/canyon\/([0-9a-f-]{36})/g)) (por[m[1]] = por[m[1]] || new Set()).add(r[C.id]); }
+  const compart = Object.entries(por).filter(([, v]) => v.size > 1).map(([k, v]) => k.slice(0, 8) + ':' + [...v].sort().join('+')).sort();
+  ok(JSON.stringify(compart) === JSON.stringify(['b2c27b09:B-IB-0676+B-OC-0427', 'ba5450fd:B-DC-0017+B-IB-0029', 'fed1ac9b:B-IB-0749+B-OC-0428']), '(h)(i) OpenCanyon compartido por fichas visibles = solo los 3 pares revisados: ' + compart.join(' | '));
+  // informe v5: B-DC-0017 una sola vez por clase
+  const inf5 = lee(path.join(RAIZ, 'propuestas', 'dedup-barrancos-v5-2026-12-17.json'));
+  for (const k of ['a_mismo_casi_seguro', 'b_dudosos', 'c_distintos_no_tocar']) ok(inf5[k].filter(gr => gr.miembros.some(m => m.id === 'B-DC-0017')).length <= 1, `informe v5: B-DC-0017 sale una sola vez en ${k}`);
+}
 const g = fila('B-IB-0859'), l = fila('B-IB-0860');
 ok(g && !oc(g), 'B-IB-0859 «Gorgas de San Julián» VISIBLE (fusión v1 deshecha)');
 ok(l && !oc(l), 'B-IB-0860 visible');
