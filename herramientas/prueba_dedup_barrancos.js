@@ -33,8 +33,8 @@ if (antes && fs.existsSync(antes)) {
   const perd = [...bA].filter(x => !bD.has(x)), nuev = [...bD].filter(x => !bA.has(x));
   ok(perd.length === 0 && nuev.length === 0, 'ningún barranco perdido ni nuevo: ' + JSON.stringify({perd, nuev}));
   const ocA = new Set(b.rows.filter(r => r[Cb.t] === 'b' && oc(r, Cb)).map(r => r[Cb.id])), ocD = new Set(d.rows.filter(r => r[C.t] === 'b' && oc(r)).map(r => r[C.id]));
-  // v3 (2026-12-16 23:09, criterios de Rafael): frente a la BASE (v2) solo cambian los grupos (a) del informe v3
-  const inf = lee(path.join(RAIZ, 'propuestas', 'dedup-barrancos-v3-2026-12-16.json'));
+  // v3 (2026-12-16 23:09, criterios de Rafael): frente a la BASE (v2) solo cambian los grupos (a) del informe v4
+  const inf = lee(path.join(RAIZ, 'propuestas', 'dedup-barrancos-v4-2026-12-17.json'));
   const miembros = new Set([].concat(...inf.a_mismo_casi_seguro.map(g => g.miembros.map(m => m.id))));
   const nuevosOc = [...ocD].filter(x => !ocA.has(x)), quitadosOc = [...ocA].filter(x => !ocD.has(x));
   ok(quitadosOc.length === 0, 'ningún barranco oculto en la base ha dejado de estarlo: ' + quitadosOc.slice(0, 5));

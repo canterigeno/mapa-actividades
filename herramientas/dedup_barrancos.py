@@ -244,10 +244,16 @@ def construir(rows):
     return info
 
 
+# v4: pares que NO se fusionan nunca aunque compartan referencia (itinerarios distintos; no heredar el inicio de Cascadas): van a «dudosos».
+NO_FUSIONAR_V4 = [frozenset({'B-IB-0029', 'B-OC-0292'})]   # Formiga (Barranco de Formiga) ≠ Formiga (Cascadas)
+
+
 def par_a(info, a, b):
     """v3: ¿el par (a,b) cumple los criterios de Rafael para SER EL MISMO barranco?
     (1) núcleo de nombre igual (sin acentos); (2) sin tramos distintos; (3) métricas dentro de tolerancia (solo las comunes);
     (4) ningún punto a >25 km; (5) misma ficha de origen = mismo barranco (con nombres compatibles). Tipo Barranco≠Gorgas se mantiene."""
+    if frozenset({info[a]['id'], info[b]['id']}) in NO_FUSIONAR_V4:
+        return False
     dd = min((hav(x, y) for x in info[a]['cs'] for y in info[b]['cs']), default=None)
     if dd is None or dd > D_MAX:
         return False
@@ -261,7 +267,9 @@ def par_a(info, a, b):
     if info[a]['ext'] & info[b]['ext']:
         return nm['compatible']        # misma ficha de origen: 100 % (si los nombres no casan → error a revisar, va a (b))
     rel, _ = rel_metricas(info[a]['m'], info[b]['m'])
-    return nm['equal'] and rel in ('consistente', 'desconocida')
+    # v4 (decisión en escalera del Director 2026-12-17, peldaño 2): mismo nombre SIN ninguna métrica común NI ficha compartida → NO se fusiona
+    # (fusionar oculta un barranco y los nombres comunes se repiten dentro de 25 km): va a «dudosos». Hace falta ≥1 métrica común dentro de tolerancia.
+    return nm['equal'] and rel == 'consistente'
 
 
 def grupos_candidatos(info):
@@ -386,7 +394,11 @@ def clasifica(info, members):
     if todos_a:
         return 'b', ['grupo_grande_(>4)'], pares
     if any_contra:    return 'b', ['metricas_contradictorias'], pares
-    return 'b', ['parecidos_pero_sin_cumplir_todos_los_criterios_v3'], pares
+    if any(frozenset({info[p['i']]['id'], info[p['j']]['id']}) in NO_FUSIONAR_V4 for p in pares):
+        return 'b', ['v4:_itinerarios_distintos_(Formiga_Barranco_vs_Cascadas):_no_se_fusiona_ni_hereda_el_inicio'], pares
+    if any(p['rel'] == 'desconocida' and not p['sh'] and p['nm']['equal'] for p in pares):
+        return 'b', ['v4:_mismo_nombre_sin_ninguna_metrica_comun_ni_ficha_compartida_(no_se_fusiona;_dudoso)'], pares
+    return 'b', ['parecidos_pero_sin_cumplir_todos_los_criterios_v4'], pares
     # (código v2 inalcanzable, conservado como referencia)
     if any_contra:    return ('c', ['tramos_opuestos_metricas_distintas'], pares) if tramos_opuestos else ('b', ['metricas_contradictorias'], pares)
     if tramos_opuestos: return 'c', ['tramos_superior_inferior_del_mismo_sistema' if all_compat else 'tramos_opuestos'], pares
