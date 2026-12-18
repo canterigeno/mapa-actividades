@@ -1,0 +1,39 @@
+{
+ "pasada": 8,
+ "de": 20,
+ "inicio_madrid": "2026-12-18 14:11:18",
+ "fin_madrid": "2026-12-18 14:12:23",
+ "inicio_iso": "2026-12-18T13:11:18.710Z",
+ "duracion_s": 64.7,
+ "codigo_salida": 0,
+ "resultado": "OK",
+ "modos": {
+  "CARGA NORMAL (trozos/) · escritorio": {
+   "resultado": "OK",
+   "comprobaciones": 16,
+   "ok": 16,
+   "fallos": []
+  },
+  "CARGA NORMAL (trozos/) · móvil": {
+   "resultado": "OK",
+   "comprobaciones": 16,
+   "ok": 16,
+   "fallos": []
+  },
+  "MODO RESPALDO (?datos=datos.json) · escritorio": {
+   "resultado": "OK",
+   "comprobaciones": 16,
+   "ok": 16,
+   "fallos": []
+  },
+  "MODO RESPALDO (trozos/ da 404 → datos.json entero) · móvil": {
+   "resultado": "OK",
+   "comprobaciones": 16,
+   "ok": 16,
+   "fallos": []
+  }
+ },
+ "evidencias": [],
+ "salida_final": "RESULTADO: todo bien",
+ "stderr": ""
+}
