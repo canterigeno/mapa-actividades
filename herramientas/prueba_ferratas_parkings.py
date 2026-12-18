@@ -49,7 +49,7 @@ def modo(b, base, nombre):
     bad = [x[0] for x in r if not (x[1] and x[2])]
     ok(len(r) >= 132 and not bad, f'las {len(r)} ferratas con nota la enseñan con la marca' + (' MAL: ' + str(bad[:8]) if bad else ''))
     conp = [x for x in r if x[3]]
-    ok(len(conp) == 4 and all(x[4] for x in conp), f'las {len(conp)} ferratas con plat/plon tienen botón GPS de parking')
+    ok(len(conp) == 5 and all(x[4] for x in conp), f'las {len(conp)} ferratas con plat/plon tienen botón GPS de parking')
     sin = pg.evaluate("""() => P.filter(p => p.t === 'f' && !p.pn && !p.ps && p.pla == null).slice(0, 400).map(p => { const t = document.createElement('div'); t.innerHTML = fichaParkings(p);
         return [p.id, !!t.querySelector('.pknota'), [...t.querySelectorAll('a.navb')].some(a => /parking/i.test(a.textContent)), [...t.querySelectorAll('a.navb')].some(a => a.getAttribute('href').replace('%2C', ',').includes(p.la + ',' + p.lo))]; })""")
     bad2 = [x[0] for x in sin if not ((not x[1]) and (not x[2]) and x[3])]
