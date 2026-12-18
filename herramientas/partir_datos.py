@@ -79,6 +79,7 @@ def genera():
     base_rows = []                 # filas con gi absoluto (de todas las fuentes)
     det, extra, xdet = {}, {}, {}  # (fuente, k) → filas con posición relativa a su fuente
     nx = {'si': 0, 'nd': 0}; n_total = 0
+    resp = []                      # J4-4 (a): filas VISIBLES de datos-extra/ para el RESPALDO (sin trozos): dict de la fila + _gi + _g
     for nombre, g0, cols, rows in fuentes:
         I = {k: i for i, k in enumerate(cols)}
         for pos, r in enumerate(rows):
@@ -103,6 +104,7 @@ def genera():
                 if len(dr) > 1: xdet.setdefault((nombre, None), []).append(dr)
             else:
                 base_rows.append([g0 + pos] + vals)
+                if nombre != 'datos': resp.append(dict(zip(cols, r), _gi=g0 + pos, _g=geo))   # misma decisión (oculta_web) que arriba; mismo gi y municipio que la carga normal
                 if len(dr) > 1: det.setdefault((nombre, pos // FILAS_TROZO if nombre == 'datos' else None), []).append(dr)
     # v4.24 (2026-12-16, dedup barrancos v2): ALIAS anterior→canónico de las filas ocultadas por DUPLICADAS, con la MISMA regla que
     # app.js aliasDeFilas(): «… enlace pasa a <ID>» o, si «oculto» empieza por «Duplicad…», el primer «(<ID>)». Solo se publica si la
@@ -155,18 +157,30 @@ def genera():
               'version': d.get('version', ''), 'generado': d.get('generado', ''), 'licencias': d.get('licencias', ''),
               'filas_trozo': FILAS_TROZO, 'geo': 1, 'alias': alias, 'base': nb, 'detalle': detalle, 'extra': extra_l, 'xdetalle': xdetalle, 'nx': nx}
     archivos['indice.json'] = json.dumps(indice, ensure_ascii=False, separators=(',', ':'))
+    rc = []
+    for o in resp: rc += [k for k in o if k not in rc]
+    global RESPALDO_TXT   # va en la RAÍZ (no en trozos/ ni en datos-extra/): lo lee app.js solo cuando no hay trozos
+    RESPALDO_TXT = js({'v': 1, 'n': len(resp), 'cols': rc, 'rows': [[o.get(k) for k in rc] for o in resp]})
     return archivos
+
+
+RESPALDO_TXT = ''
+RESPALDO = os.path.join(RAIZ, 'respaldo-extra.json')
 
 
 def main():
     archivos = genera()
     comprobar = '--comprobar' in sys.argv
+    r_cambia = not os.path.exists(RESPALDO) or open(RESPALDO, encoding='utf-8').read() != RESPALDO_TXT
     ya = {os.path.basename(p) for p in glob.glob(os.path.join(SALIDA, '*.json'))}
     cambia = [n for n, t in archivos.items() if n not in ya or open(os.path.join(SALIDA, n), encoding='utf-8').read() != t]
     sobra = sorted(ya - set(archivos))
     if comprobar:
         if cambia or sobra: sys.exit(f'trozos/ NO está al día con la tabla: {len(cambia)} por escribir, {len(sobra)} por borrar')
-        print('trozos/ al día'); return
+        if r_cambia: sys.exit('respaldo-extra.json NO está al día con la tabla')
+        print('trozos/ y respaldo-extra.json al día'); return
+    if r_cambia:
+        with open(RESPALDO, 'w', encoding='utf-8') as f: f.write(RESPALDO_TXT)
     os.makedirs(SALIDA, exist_ok=True)
     for n in cambia:
         with open(os.path.join(SALIDA, n), 'w', encoding='utf-8') as f: f.write(archivos[n])

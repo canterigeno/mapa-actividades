@@ -1,4 +1,4 @@
-// CanterMaps v4.24 (2026-12-16, PRUEBAS rama dedup-barrancos-pirineo-v2 — corrige la auditoría de Dot de las 18:12): ALIAS anterior→canónico para fichas ocultadas por duplicadas (?id=, volver del GPS, Mis sitios), con trozos (indice.json «alias») y con datos.json entero; San Julián separado en datos (Gorgas ≠ lateral).
+// CanterMaps v4.25 (2026-12-19, PRUEBAS rama junta-final-v4, J4-4 a): RESPALDO COMPLETO — sin trozos, el respaldo lee además respaldo-extra.json (70 filas visibles de datos-extra, regla oculta_web del generador). Antes v4.24 (2026-12-16, PRUEBAS rama dedup-barrancos-pirineo-v2 — corrige la auditoría de Dot de las 18:12): ALIAS anterior→canónico para fichas ocultadas por duplicadas (?id=, volver del GPS, Mis sitios), con trozos (indice.json «alias») y con datos.json entero; San Julián separado en datos (Gorgas ≠ lateral).
 // CanterMaps v4.22 (2026-12-14, tarea Dot «Muestreo de fuentes» — QA): «🥾 Ruta en Wikiloc» agrupa por el ID de la ruta (fichaWikiloc, wlId) y conserva todas las atribuciones, para no repetir botones del mismo track con slugs o fuentes distintos (p. ej. Cautiecho: 5 botones → 3). Solo PRUEBAS.
 // CanterMaps v4.02 (2026-12-13, tarea puntos oficiales barrancos — Rafael por voz 10:09–10:12): bloque «📍 Puntos de la fuente (OpenCanyon)» (fichaOfc, ofcDe; verPk con «o:<papel>»); el parking de la tabla a < 150 m de uno oficial no se repite. Solo PRUEBAS.
 // CanterMaps v3.95 (2026-12-13 02:20, tarea icono barrancos al inicio — Rafael por voz 01:59 «Sí» a mover el icono al inicio que da la fuente; 02:00 «ubicación aproximada en AMARILLO; en cuanto tenga parking se quita todo»): icono del barranco en el inicio de la fuente (datos, herramientas/inicio_barrancos.py); barrancos apx en amarillo (icoTipo/apxDe), línea «📍 Ubicación aproximada…» con botón GPS en la ficha; al marcar parking en el navegador, rehaz() quita el amarillo.
@@ -514,7 +514,20 @@ async function cargar() {
   let filas, info = {};
   if (txt.trim().startsWith('{')) { const j = JSON.parse(txt); info = j; filas = j.rows.map((r, gi) => Object.assign(Object.fromEntries(j.cols.map((k, i) => [k, r[i]])), {_gi: gi})); }
   else filas = parseCSV(txt);
+  if (!DATOS_PARAM && info.rows) filas.push(...await respaldoExtra());   // v4.25 (J4-4 a): el respaldo también lee las filas VISIBLES de datos-extra (hoy 70 cerradas)
   arranca(filas, info, desdeCache);
+}
+// v4.25: respaldo-extra.json (raíz; lo genera partir_datos.py con la MISMA regla oculta_web que los trozos visibles): filas con _gi (= g0 + posición) y _g (municipio) como en la
+// carga normal. Solo corre sin trozos. Si falta o falla, el respaldo queda como antes, sin error a la vista.
+async function respaldoExtra() {
+  try {
+    let r = null; try { r = await fetch('respaldo-extra.json', {cache: 'no-cache'}); if (!r.ok) r = null; } catch (e) { r = null; }
+    if (r) { if ('caches' in window) caches.open('datos-v1').then(c => c.put('respaldo-extra.json', r.clone())).catch(() => {}); }
+    else r = await caches.match('respaldo-extra.json').catch(() => null);
+    if (!r) return [];
+    const j = await r.json(); if (!j || !Array.isArray(j.cols) || !Array.isArray(j.rows)) return [];
+    return j.rows.map(f => Object.fromEntries(j.cols.map((k, i) => [k, f[i]])));
+  } catch (e) { return []; }
 }
 // v4.24 (2026-12-16, dedup barrancos v2 — auditoría Dot 18:12): ALIAS anterior→canónico. Una ficha ocultada por DUPLICADA (columna
 // «oculto» con «… su enlace pasa a <ID>» o «Duplicado de «…» (<ID>)…») sigue abriéndose desde enlaces viejos (?id=, Mis sitios, volver del
@@ -692,7 +705,7 @@ function geoCeldas() {   // celdas de 1° de lo elegido (para bajar solo eso fue
   GEO.L.regiones.forEach((r, i) => { if (RS ? RS.has(i) : GS.p.has(r[0])) r[3].forEach(k => c.add(k)); });
   GEO.csig = s; GEO.celdas = c; return c; }
 const geoPorFila = () => !!(TROZOS.ix && TROZOS.ix.geo);   // v3.36: los trozos ya traen el municipio de cada fila (_g): sin geo/T.json
-function geoP() { if (geoPorFila()) return; const T = GEO.idx.T; if (T) P.forEach(p => { if (p.gi != null) p.g = T[p.gi]; }); }
+function geoP() { if (geoPorFila()) return; const T = GEO.idx.T; if (T) P.forEach(p => { if (p.gi != null && p.gi < 1000000) p.g = T[p.gi]; }); }   // v4.25: las filas de datos-extra (gi ≥ 1e6) traen su municipio (_g)
 const geoN = n => n.toLocaleString('es-ES');
 function geoRellena() {
   const L0 = GEO.L, ip = $('cc').value, ir = $('pr').value, im = $('mu').value, qm = fold($('muq').value.trim());
