@@ -40,7 +40,7 @@ BASE = ['id', 't', 'nombre', 'zona', 'lat', 'lon', 'plat', 'plon', 'lv', 'V', 'A
         'apx']   # v3.95: barranco con UBICACIÓN APROXIMADA (amarillo); la pone herramientas/inicio_barrancos.py
 DETALLE = ['desc', 'url', 'caudal', 'fuente', 'pfu', 'ps_fu', 'pi_fu', 'topo', 'acceso', 'epoca',
            'kf', 'desn', 'lonm', 'ori', 'alt0', 'precio', 'web',   # v3.73: ficha de ferrata (solo filas f)
-           'wl', 'ofc', 'ps_z', 'pi_z']   # v4.02: ofc = puntos oficiales de OpenCanyon (opencanyon_puntos.py); ps_z/pi_z = altitud del parking (m)   # v3.77: rutas de Wikiloc que enlaza la ficha del barranco en su fuente («fuente|página de la fuente|enlace ‖ …»)
+           'wl', 'ofc', 'ps_z', 'pi_z', 'cie']   # v4.02: ofc = puntos oficiales de OpenCanyon (opencanyon_puntos.py); ps_z/pi_z = altitud del parking (m)   # v3.77: rutas de Wikiloc que enlaza la ficha del barranco en su fuente («fuente|página de la fuente|enlace ‖ …»)
 NO_WEB = ['oculto', 'color', 'fija', 'posm', 'geo', 'lat0', 'lon0']   # v3.95: lat0/lon0 = punto del barranco antes de moverlo al inicio (para volver atrás)   # la web no los usa (oculto: esas filas ni se publican; geo → _g)
 PERNOCTA = ('p', 'pernocta')
 js = TB.js
