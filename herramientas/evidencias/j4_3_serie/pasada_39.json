@@ -1,0 +1,321 @@
+{
+ "pasada": 39,
+ "inicio_madrid": "2026-12-18 21:52:56",
+ "duracion_s": 35.4,
+ "codigo_salida": 0,
+ "resultado": "OK",
+ "espera": [
+  {
+   "modo": "CARGA NORMAL (trozos/) · móvil",
+   "plazo_ms": 15000,
+   "plazo_cumplido": true,
+   "muestreador_terminado": true,
+   "control_negativo": false,
+   "desde": "justo antes de map.setView (performance.now() de la pagina)",
+   "ms_primera_capa23": 19,
+   "ms_estable_capa23": 4919,
+   "ms_primer_icono23": null,
+   "ms_estable_icono23": null,
+   "ms_primer_icono_visible23": null,
+   "control_muestreo_2500": {
+    "t": 4919,
+    "capa": 23,
+    "icono": 8,
+    "vis": 8
+   },
+   "control_viejo": {
+    "t_ini_ms": 4919,
+    "t_fin_ms": 4935,
+    "n": 23,
+    "bien": true
+   },
+   "control_resultado": "bien",
+   "control_viejo_nota": "DIAGNOSTICO: no decide el resultado",
+   "primera_mayor_2500": false,
+   "lecturas": 3,
+   "cierre_ms": 4919,
+   "max_hueco_entre_lecturas_ms": 2519,
+   "huecos_mayores_200ms": [
+    {
+     "de": 19,
+     "a": 2400
+    },
+    {
+     "de": 2400,
+     "a": 4919
+    }
+   ],
+   "tareas_largas": [
+    {
+     "ini": 25,
+     "dur": 2363
+    },
+    {
+     "ini": 2463,
+     "dur": 2448
+    }
+   ],
+   "transiciones": [
+    {
+     "t": 19,
+     "capa": 23,
+     "icono": 8,
+     "vis": 8
+    }
+   ],
+   "en_capa": 23,
+   "faltan": [],
+   "zoom": 12,
+   "pantalla": "393x727",
+   "pedidos_trozos": 4,
+   "pedidos_datos": 0
+  },
+  {
+   "modo": "MODO RESPALDO (trozos/ da 404 → datos.json entero) · móvil",
+   "plazo_ms": 15000,
+   "plazo_cumplido": true,
+   "muestreador_terminado": true,
+   "control_negativo": false,
+   "desde": "justo antes de map.setView (performance.now() de la pagina)",
+   "ms_primera_capa23": 19,
+   "ms_estable_capa23": 2649,
+   "ms_primer_icono23": null,
+   "ms_estable_icono23": null,
+   "ms_primer_icono_visible23": null,
+   "control_muestreo_2500": {
+    "t": 2584,
+    "capa": 23,
+    "icono": 8,
+    "vis": 8
+   },
+   "control_viejo": {
+    "t_ini_ms": 2550,
+    "t_fin_ms": 2584,
+    "n": 23,
+    "bien": true
+   },
+   "control_resultado": "bien",
+   "control_viejo_nota": "DIAGNOSTICO: no decide el resultado",
+   "primera_mayor_2500": false,
+   "lecturas": 3,
+   "cierre_ms": 2649,
+   "max_hueco_entre_lecturas_ms": 2565,
+   "huecos_mayores_200ms": [
+    {
+     "de": 19,
+     "a": 2584
+    }
+   ],
+   "tareas_largas": [
+    {
+     "ini": -33,
+     "dur": 57
+    },
+    {
+     "ini": 65,
+     "dur": 2477
+    }
+   ],
+   "transiciones": [
+    {
+     "t": 19,
+     "capa": 23,
+     "icono": 8,
+     "vis": 8
+    }
+   ],
+   "en_capa": 23,
+   "faltan": [],
+   "zoom": 12,
+   "pantalla": "393x727",
+   "pedidos_trozos": 1,
+   "pedidos_datos": 1
+  }
+ ],
+ "plazo_incumplido": [],
+ "comprobaciones": [
+  {
+   "modo": "CARGA NORMAL (trozos/) · móvil",
+   "ok": true,
+   "txt": "los 23 puntos nuevos están en la tabla cargada (P)"
+  },
+  {
+   "modo": "CARGA NORMAL (trozos/) · móvil",
+   "ok": true,
+   "txt": "carga normal: se bajaron trozos/ (2 peticiones) y no datos.json entero"
+  },
+  {
+   "modo": "CARGA NORMAL (trozos/) · móvil",
+   "ok": true,
+   "txt": "las 21 zonas llevan el nombre y la coordenada exacta de su ficha del IFCN"
+  },
+  {
+   "modo": "CARGA NORMAL (trozos/) · móvil",
+   "ok": true,
+   "txt": "camping y casa de abrigo: coordenada de OpenStreetMap"
+  },
+  {
+   "modo": "CARGA NORMAL (trozos/) · móvil",
+   "ok": true,
+   "txt": "todos caen dentro de la isla de Madeira (32,6–32,9 N; 17,3–16,65 O)"
+  },
+  {
+   "modo": "CARGA NORMAL (trozos/) · móvil",
+   "ok": true,
+   "txt": "las 21 zonas: tipo pernocta «natural / acampada» y de pago (ninguna «área de autocaravanas»)"
+  },
+  {
+   "modo": "CARGA NORMAL (trozos/) · móvil",
+   "ok": true,
+   "txt": "Ribeira da Janela es «camping» y la Casa de Abrigo es «refugio»"
+  },
+  {
+   "modo": "CARGA NORMAL (trozos/) · móvil",
+   "ok": true,
+   "txt": "calidad (color): cuenta solo agua y WC cuando la ficha los da como disponibles"
+  },
+  {
+   "modo": "CARGA NORMAL (trozos/) · móvil",
+   "ok": true,
+   "txt": "al marcar «Pernocta» y «Refugios», los 23 pasan los filtros de serie (VIS)"
+  },
+  {
+   "modo": "CARGA NORMAL (trozos/) · móvil",
+   "ok": true,
+   "txt": "el muestreador terminó dentro de su espera (40 s); si vence, la prueba falla (antes se ignoraba el timeout)"
+  },
+  {
+   "modo": "CARGA NORMAL (trozos/) · móvil",
+   "ok": true,
+   "txt": "PLAZO: lectura estable (3 seguidas) con los 23 marcadores en la capa a 4919 ms desde map.setView (plazo 15000 ms)"
+  },
+  {
+   "modo": "CARGA NORMAL (trozos/) · móvil",
+   "ok": true,
+   "txt": "los 23 marcadores están en la capa del mapa"
+  },
+  {
+   "modo": "CARGA NORMAL (trozos/) · móvil",
+   "ok": true,
+   "txt": "centrando el mapa en cada punto (zoom 13), su icono está pintado en pantalla: 23 de 23"
+  },
+  {
+   "modo": "CARGA NORMAL (trozos/) · móvil",
+   "ok": true,
+   "txt": "ficha de las 21 zonas: frase «…licencia obligatoria en Simplifica; 5 €/tienda/noche… no apta para pernocta en furgoneta», tipo, pago, fecha y enlaces al PDF del IFCN y a Simplifica"
+  },
+  {
+   "modo": "CARGA NORMAL (trozos/) · móvil",
+   "ok": true,
+   "txt": "Casa do Sardinha: enlaza también la página del IFCN de la pernocta de Ponta de São Lourenço"
+  },
+  {
+   "modo": "CARGA NORMAL (trozos/) · móvil",
+   "ok": true,
+   "txt": "ficha de P-OSMM-0001: enlace a la fuente (https://www.openstreetmap.org/way/205491326), fecha y avisos (Camping · NO apto para caravanas)"
+  },
+  {
+   "modo": "CARGA NORMAL (trozos/) · móvil",
+   "ok": true,
+   "txt": "ficha de R-OSMM-0001: enlace a la fuente (https://www.openstreetmap.org/way/214474307), fecha y avisos (NO verificados)"
+  },
+  {
+   "modo": "CARGA NORMAL (trozos/) · móvil",
+   "ok": true,
+   "txt": "sin errores de JS"
+  },
+  {
+   "modo": "MODO RESPALDO (trozos/ da 404 → datos.json entero) · móvil",
+   "ok": true,
+   "txt": "los 23 puntos nuevos están en la tabla cargada (P)"
+  },
+  {
+   "modo": "MODO RESPALDO (trozos/ da 404 → datos.json entero) · móvil",
+   "ok": true,
+   "txt": "modo respaldo: se bajó datos.json entero (1 petición/es; trozos pedidos: 1, todos 404)"
+  },
+  {
+   "modo": "MODO RESPALDO (trozos/ da 404 → datos.json entero) · móvil",
+   "ok": true,
+   "txt": "las 21 zonas llevan el nombre y la coordenada exacta de su ficha del IFCN"
+  },
+  {
+   "modo": "MODO RESPALDO (trozos/ da 404 → datos.json entero) · móvil",
+   "ok": true,
+   "txt": "camping y casa de abrigo: coordenada de OpenStreetMap"
+  },
+  {
+   "modo": "MODO RESPALDO (trozos/ da 404 → datos.json entero) · móvil",
+   "ok": true,
+   "txt": "todos caen dentro de la isla de Madeira (32,6–32,9 N; 17,3–16,65 O)"
+  },
+  {
+   "modo": "MODO RESPALDO (trozos/ da 404 → datos.json entero) · móvil",
+   "ok": true,
+   "txt": "las 21 zonas: tipo pernocta «natural / acampada» y de pago (ninguna «área de autocaravanas»)"
+  },
+  {
+   "modo": "MODO RESPALDO (trozos/ da 404 → datos.json entero) · móvil",
+   "ok": true,
+   "txt": "Ribeira da Janela es «camping» y la Casa de Abrigo es «refugio»"
+  },
+  {
+   "modo": "MODO RESPALDO (trozos/ da 404 → datos.json entero) · móvil",
+   "ok": true,
+   "txt": "calidad (color): cuenta solo agua y WC cuando la ficha los da como disponibles"
+  },
+  {
+   "modo": "MODO RESPALDO (trozos/ da 404 → datos.json entero) · móvil",
+   "ok": true,
+   "txt": "al marcar «Pernocta» y «Refugios», los 23 pasan los filtros de serie (VIS)"
+  },
+  {
+   "modo": "MODO RESPALDO (trozos/ da 404 → datos.json entero) · móvil",
+   "ok": true,
+   "txt": "el muestreador terminó dentro de su espera (40 s); si vence, la prueba falla (antes se ignoraba el timeout)"
+  },
+  {
+   "modo": "MODO RESPALDO (trozos/ da 404 → datos.json entero) · móvil",
+   "ok": true,
+   "txt": "PLAZO: lectura estable (3 seguidas) con los 23 marcadores en la capa a 2649 ms desde map.setView (plazo 15000 ms)"
+  },
+  {
+   "modo": "MODO RESPALDO (trozos/ da 404 → datos.json entero) · móvil",
+   "ok": true,
+   "txt": "los 23 marcadores están en la capa del mapa"
+  },
+  {
+   "modo": "MODO RESPALDO (trozos/ da 404 → datos.json entero) · móvil",
+   "ok": true,
+   "txt": "centrando el mapa en cada punto (zoom 13), su icono está pintado en pantalla: 23 de 23"
+  },
+  {
+   "modo": "MODO RESPALDO (trozos/ da 404 → datos.json entero) · móvil",
+   "ok": true,
+   "txt": "ficha de las 21 zonas: frase «…licencia obligatoria en Simplifica; 5 €/tienda/noche… no apta para pernocta en furgoneta», tipo, pago, fecha y enlaces al PDF del IFCN y a Simplifica"
+  },
+  {
+   "modo": "MODO RESPALDO (trozos/ da 404 → datos.json entero) · móvil",
+   "ok": true,
+   "txt": "Casa do Sardinha: enlaza también la página del IFCN de la pernocta de Ponta de São Lourenço"
+  },
+  {
+   "modo": "MODO RESPALDO (trozos/ da 404 → datos.json entero) · móvil",
+   "ok": true,
+   "txt": "ficha de P-OSMM-0001: enlace a la fuente (https://www.openstreetmap.org/way/205491326), fecha y avisos (Camping · NO apto para caravanas)"
+  },
+  {
+   "modo": "MODO RESPALDO (trozos/ da 404 → datos.json entero) · móvil",
+   "ok": true,
+   "txt": "ficha de R-OSMM-0001: enlace a la fuente (https://www.openstreetmap.org/way/214474307), fecha y avisos (NO verificados)"
+  },
+  {
+   "modo": "MODO RESPALDO (trozos/ da 404 → datos.json entero) · móvil",
+   "ok": true,
+   "txt": "sin errores de JS"
+  }
+ ],
+ "fallos": [],
+ "evidencias": [],
+ "stderr": ""
+}

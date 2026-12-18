@@ -4,7 +4,7 @@
  "modos": [
   {
    "modo": "CARGA NORMAL (trozos/) · móvil",
-   "ms_primera_capa23": 15518,
+   "ms_primera_capa23": 15519,
    "ms_estable_capa23": null,
    "plazo_cumplido": false,
    "en_capa": 23,
@@ -12,7 +12,7 @@
   },
   {
    "modo": "MODO RESPALDO (trozos/ da 404 → datos.json entero) · móvil",
-   "ms_primera_capa23": 15517,
+   "ms_primera_capa23": 15520,
    "ms_estable_capa23": null,
    "plazo_cumplido": false,
    "en_capa": 23,

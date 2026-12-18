@@ -1,0 +1,194 @@
+{
+ "modo": "normal",
+ "comprobaciones": [
+  {
+   "ok": true,
+   "t": "hay exactamente 42 barrancos B-DC de Azores (v4) (hay 42)"
+  },
+  {
+   "ok": true,
+   "t": "B-DC-0138 «Alem inferior» (39.45821, -31.16355): ficha con nombre true, sin undefined true, enlaces GPS 3, GPS = coordenadas del punto true, dentro de Azores true"
+  },
+  {
+   "ok": true,
+   "t": "B-DC-0139 «Algares» (39.44411, -31.17401): ficha con nombre true, sin undefined true, enlaces GPS 3, GPS = coordenadas del punto true, dentro de Azores true"
+  },
+  {
+   "ok": true,
+   "t": "B-DC-0140 «Alquevins inferior» (39.49777, -31.18792): ficha con nombre true, sin undefined true, enlaces GPS 3, GPS = coordenadas del punto true, dentro de Azores true"
+  },
+  {
+   "ok": true,
+   "t": "B-DC-0141 «Badanela inferior» (39.46625, -31.17228): ficha con nombre true, sin undefined true, enlaces GPS 3, GPS = coordenadas del punto true, dentro de Azores true"
+  },
+  {
+   "ok": true,
+   "t": "B-DC-0142 «Badanela Superior» (39.47136, -31.20726): ficha con nombre true, sin undefined true, enlaces GPS 3, GPS = coordenadas del punto true, dentro de Azores true"
+  },
+  {
+   "ok": true,
+   "t": "B-DC-0143 «Barrosas» (39.49339, -31.17883): ficha con nombre true, sin undefined true, enlaces GPS 3, GPS = coordenadas del punto true, dentro de Azores true"
+  },
+  {
+   "ok": true,
+   "t": "B-DC-0144 «Cabo» (39.43487, -31.17758): ficha con nombre true, sin undefined true, enlaces GPS 3, GPS = coordenadas del punto true, dentro de Azores true"
+  },
+  {
+   "ok": true,
+   "t": "B-DC-0145 «Caimbro» (38.5872, -27.91716): ficha con nombre true, sin undefined true, enlaces GPS 3, GPS = coordenadas del punto true, dentro de Azores true"
+  },
+  {
+   "ok": true,
+   "t": "B-DC-0146 «Caldeira inferior esquerdo» (38.61338, -27.92134): ficha con nombre true, sin undefined true, enlaces GPS 3, GPS = coordenadas del punto true, dentro de Azores true"
+  },
+  {
+   "ok": true,
+   "t": "B-DC-0147 «Caldeiroes Inferior» (37.84161, -25.26705): ficha con nombre true, sin undefined true, enlaces GPS 3, GPS = coordenadas del punto true, dentro de Azores true"
+  },
+  {
+   "ok": true,
+   "t": "B-DC-0148 «Cao Superior» (39.4643, -31.24206): ficha con nombre true, sin undefined true, enlaces GPS 3, GPS = coordenadas del punto true, dentro de Azores true"
+  },
+  {
+   "ok": true,
+   "t": "B-DC-0149 «Casas Inferior» (39.45576, -31.24812): ficha con nombre true, sin undefined true, enlaces GPS 3, GPS = coordenadas del punto true, dentro de Azores true"
+  },
+  {
+   "ok": true,
+   "t": "B-DC-0150 «Casas Superior» (39.45387, -31.24137): ficha con nombre true, sin undefined true, enlaces GPS 3, GPS = coordenadas del punto true, dentro de Azores true"
+  },
+  {
+   "ok": true,
+   "t": "B-DC-0151 «Cavaletes» (38.58002, -27.90995): ficha con nombre true, sin undefined true, enlaces GPS 3, GPS = coordenadas del punto true, dentro de Azores true"
+  },
+  {
+   "ok": true,
+   "t": "B-DC-0152 «Cedros Inferior» (38.57108, -27.90386): ficha con nombre true, sin undefined true, enlaces GPS 3, GPS = coordenadas del punto true, dentro de Azores true"
+  },
+  {
+   "ok": true,
+   "t": "B-DC-0153 «Cedros Medio» (38.57559, -27.90205): ficha con nombre true, sin undefined true, enlaces GPS 3, GPS = coordenadas del punto true, dentro de Azores true"
+  },
+  {
+   "ok": true,
+   "t": "B-DC-0154 «Esguilhao» (39.4841, -31.17062): ficha con nombre true, sin undefined true, enlaces GPS 3, GPS = coordenadas del punto true, dentro de Azores true"
+  },
+  {
+   "ok": true,
+   "t": "B-DC-0155 «Fazenda» (39.46787, -31.14959): ficha con nombre true, sin undefined true, enlaces GPS 3, GPS = coordenadas del punto true, dentro de Azores true"
+  },
+  {
+   "ok": true,
+   "t": "B-DC-0156 «Ferreiro» (39.43944, -31.23499): ficha con nombre true, sin undefined true, enlaces GPS 3, GPS = coordenadas del punto true, dentro de Azores true"
+  },
+  {
+   "ok": true,
+   "t": "B-DC-0157 «Fonte» (38.68697, -28.11406): ficha con nombre true, sin undefined true, enlaces GPS 3, GPS = coordenadas del punto true, dentro de Azores true"
+  },
+  {
+   "ok": true,
+   "t": "B-DC-0158 «Funda Fazenda Lajes» (39.4007, -31.16605): ficha con nombre true, sin undefined true, enlaces GPS 3, GPS = coordenadas del punto true, dentro de Azores true"
+  },
+  {
+   "ok": true,
+   "t": "B-DC-0159 «Grande inferior» (37.79331, -25.48598): ficha con nombre true, sin undefined true, enlaces GPS 3, GPS = coordenadas del punto true, dentro de Azores true"
+  },
+  {
+   "ok": true,
+   "t": "B-DC-0160 «Grande Superior – Lombadas» (37.77647, -25.46023): ficha con nombre true, sin undefined true, enlaces GPS 3, GPS = coordenadas del punto true, dentro de Azores true"
+  },
+  {
+   "ok": true,
+   "t": "B-DC-0161 «Ilheus inferior» (39.50285, -31.20104): ficha con nombre true, sin undefined true, enlaces GPS 3, GPS = coordenadas del punto true, dentro de Azores true"
+  },
+  {
+   "ok": true,
+   "t": "B-DC-0162 «Ilheus medio» (39.4987, -31.20174): ficha con nombre true, sin undefined true, enlaces GPS 3, GPS = coordenadas del punto true, dentro de Azores true"
+  },
+  {
+   "ok": true,
+   "t": "B-DC-0163 «Ilheus superieur» (39.49125, -31.19906): ficha con nombre true, sin undefined true, enlaces GPS 3, GPS = coordenadas del punto true, dentro de Azores true"
+  },
+  {
+   "ok": true,
+   "t": "B-DC-0164 «Jose de Fraga Inferior» (39.47016, -31.25049): ficha con nombre true, sin undefined true, enlaces GPS 3, GPS = coordenadas del punto true, dentro de Azores true"
+  },
+  {
+   "ok": true,
+   "t": "B-DC-0165 «Jose de Fraga Superior» (39.46997, -31.24609): ficha con nombre true, sin undefined true, enlaces GPS 3, GPS = coordenadas del punto true, dentro de Azores true"
+  },
+  {
+   "ok": true,
+   "t": "B-DC-0166 «Meio» (38.53577, -27.819): ficha con nombre true, sin undefined true, enlaces GPS 3, GPS = coordenadas del punto true, dentro de Azores true"
+  },
+  {
+   "ok": true,
+   "t": "B-DC-0167 «Moinhos» (39.48714, -31.22368): ficha con nombre true, sin undefined true, enlaces GPS 3, GPS = coordenadas del punto true, dentro de Azores true"
+  },
+  {
+   "ok": true,
+   "t": "B-DC-0168 «Mouco» (39.49672, -31.23898): ficha con nombre true, sin undefined true, enlaces GPS 3, GPS = coordenadas del punto true, dentro de Azores true"
+  },
+  {
+   "ok": true,
+   "t": "B-DC-0169 «Ponta Ruiva» (39.48957, -31.16489): ficha con nombre true, sin undefined true, enlaces GPS 3, GPS = coordenadas del punto true, dentro de Azores true"
+  },
+  {
+   "ok": true,
+   "t": "B-DC-0170 «Praia Superior – Pico da Vela» (37.75651, -25.45931): ficha con nombre true, sin undefined true, enlaces GPS 3, GPS = coordenadas del punto true, dentro de Azores true"
+  },
+  {
+   "ok": true,
+   "t": "B-DC-0171 «Privada» (39.48418, -31.15486): ficha con nombre true, sin undefined true, enlaces GPS 3, GPS = coordenadas del punto true, dentro de Azores true"
+  },
+  {
+   "ok": true,
+   "t": "B-DC-0172 «Rocha Alta» (39.3774, -31.22376): ficha con nombre true, sin undefined true, enlaces GPS 3, GPS = coordenadas del punto true, dentro de Azores true"
+  },
+  {
+   "ok": true,
+   "t": "B-DC-0173 «Rumanias» (38.58317, -27.91257): ficha con nombre true, sin undefined true, enlaces GPS 3, GPS = coordenadas del punto true, dentro de Azores true"
+  },
+  {
+   "ok": true,
+   "t": "B-DC-0174 «Salto inferior» (38.57108, -27.90386): ficha con nombre true, sin undefined true, enlaces GPS 3, GPS = coordenadas del punto true, dentro de Azores true"
+  },
+  {
+   "ok": true,
+   "t": "B-DC-0175 «Salto medio» (38.56858, -27.88304): ficha con nombre true, sin undefined true, enlaces GPS 3, GPS = coordenadas del punto true, dentro de Azores true"
+  },
+  {
+   "ok": true,
+   "t": "B-DC-0176 «Salto Superior» (38.57089, -27.88094): ficha con nombre true, sin undefined true, enlaces GPS 3, GPS = coordenadas del punto true, dentro de Azores true"
+  },
+  {
+   "ok": true,
+   "t": "B-DC-0177 «Silva» (39.42622, -31.16437): ficha con nombre true, sin undefined true, enlaces GPS 3, GPS = coordenadas del punto true, dentro de Azores true"
+  },
+  {
+   "ok": true,
+   "t": "B-DC-0178 «Urzela» (39.42029, -31.15614): ficha con nombre true, sin undefined true, enlaces GPS 3, GPS = coordenadas del punto true, dentro de Azores true"
+  },
+  {
+   "ok": true,
+   "t": "B-DC-0179 «Vimes» (38.591, -27.9242): ficha con nombre true, sin undefined true, enlaces GPS 3, GPS = coordenadas del punto true, dentro de Azores true"
+  },
+  {
+   "ok": true,
+   "t": "F-PT-0008 «Via Ferrata Teto do Mundo (Serra do Barroso)» (41.7128, -7.8277): ficha con nombre true, sin undefined true, enlaces GPS 3, GPS = coordenadas del punto true"
+  },
+  {
+   "ok": true,
+   "t": "C-WP-0004 «Grotte des Trois-Frères» (43.032222, 1.211667): ficha con nombre true, sin undefined true, enlaces GPS 1, GPS = coordenadas del punto true"
+  },
+  {
+   "ok": true,
+   "t": "P-IFCN-0008 «Chão dos Louros» (32.760023, -17.016503): ficha con nombre true, sin undefined true, enlaces GPS 1, GPS = coordenadas del punto true"
+  },
+  {
+   "ok": true,
+   "t": "sin errores de JS"
+  }
+ ],
+ "fallos": 0
+}
