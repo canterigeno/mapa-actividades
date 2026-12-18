@@ -1,3 +1,4 @@
+// CanterMaps v4.24 (2026-12-16, PRUEBAS rama dedup-barrancos-pirineo-v2 — corrige la auditoría de Dot de las 18:12): ALIAS anterior→canónico para fichas ocultadas por duplicadas (?id=, volver del GPS, Mis sitios), con trozos (indice.json «alias») y con datos.json entero; San Julián separado en datos (Gorgas ≠ lateral).
 // CanterMaps v4.22 (2026-12-14, tarea Dot «Muestreo de fuentes» — QA): «🥾 Ruta en Wikiloc» agrupa por el ID de la ruta (fichaWikiloc, wlId) y conserva todas las atribuciones, para no repetir botones del mismo track con slugs o fuentes distintos (p. ej. Cautiecho: 5 botones → 3). Solo PRUEBAS.
 // CanterMaps v4.02 (2026-12-13, tarea puntos oficiales barrancos — Rafael por voz 10:09–10:12): bloque «📍 Puntos de la fuente (OpenCanyon)» (fichaOfc, ofcDe; verPk con «o:<papel>»); el parking de la tabla a < 150 m de uno oficial no se repite. Solo PRUEBAS.
 // CanterMaps v3.95 (2026-12-13 02:20, tarea icono barrancos al inicio — Rafael por voz 01:59 «Sí» a mover el icono al inicio que da la fuente; 02:00 «ubicación aproximada en AMARILLO; en cuanto tenga parking se quita todo»): icono del barranco en el inicio de la fuente (datos, herramientas/inicio_barrancos.py); barrancos apx en amarillo (icoTipo/apxDe), línea «📍 Ubicación aproximada…» con botón GPS en la ficha; al marcar parking en el navegador, rehaz() quita el amarillo.
@@ -515,7 +516,20 @@ async function cargar() {
   else filas = parseCSV(txt);
   arranca(filas, info, desdeCache);
 }
+// v4.24 (2026-12-16, dedup barrancos v2 — auditoría Dot 18:12): ALIAS anterior→canónico. Una ficha ocultada por DUPLICADA (columna
+// «oculto» con «… su enlace pasa a <ID>» o «Duplicado de «…» (<ID>)…») sigue abriéndose desde enlaces viejos (?id=, Mis sitios, volver del
+// GPS): se abre la ficha canónica. Con trozos el mapa llega en trozos/indice.json («alias», lo genera herramientas/partir_datos.py con la
+// MISMA regla); con datos.json entero (?datos= o sin trozos) se calcula aquí de las filas ocultas. Cadenas A→B→C se siguen (máx. 8 saltos).
+let ALIAS = {};
+const ALIAS_RE1 = /enlace pasa a ([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+)/, ALIAS_RE2 = /\(([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-\d+)\)/;
+function aliasDeFilas(filas) { const a = {};
+  for (const o of filas) { if (!o || !o.oculto || !o.id) continue; const s = String(o.oculto);
+    const m = ALIAS_RE1.exec(s) || (/^\s*Duplicad/i.test(s) ? ALIAS_RE2.exec(s) : null); if (m && m[1] !== o.id) a[o.id] = m[1]; }
+  return a; }
+function idCanonico(id) { let x = id; for (let i = 0; i < 8 && x && ALIAS[x] && ALIAS[x] !== x; i++) x = ALIAS[x]; return x; }
+function puntoPorId(id) { if (!id) return null; const p = P.find(x => x.id === id); if (p) return p; const c = idCanonico(id); return c !== id ? P.find(x => x.id === c) || null : null; }
 function arranca(filas, info, desdeCache) {
+  ALIAS = Object.assign(aliasDeFilas(filas), (info && info.alias) || {});   // v4.24: alias de duplicados ocultos
   P = filas.filter(o => !o.oculto).map(normal).filter(p => p.la != null && p.lo != null);   // E-064: los ocultados por la actualización mensual (con motivo) no se pintan
   const n = {b:0,f:0,c:0,p:0,r:0,n:0,u:0}; P.forEach(p => n[p.t] = (n[p.t] || 0) + 1); NSI = P.filter(p => p.si).length; NND = P.filter(p => p.nd && !p.si).length;   // E-114a; v1.97 NND
   const nx = (!EXTRA.hecho && info.nx) || {si: 0, nd: 0}; NSI += nx.si; NND += nx.nd; n.c += nx.si + nx.nd;   // v3.36: cuevas ocultas aún sin bajar (recuento de indice.json)
@@ -920,7 +934,9 @@ function fichaParkings(p) {
       : `<div class="pkr"><span class="pkb" style="background:${PK[k].col}">${PK[k].ic}</span> <b>${nom}</b> <small>(${PK[k].sub})</small>: sin verificar — mira la reseña o Wikiloc · ${marca}</div>`;
     if (p.t === 'b' && pkCoincide(p, x)) return `<div class="pkr pkno"><small>${nom}${uno ? '' : ` (${PK[k].sub})`}: es el mismo punto que el de «Puntos de la fuente» (a menos de 150 m) · </small>${marca}</div>`;   // v4.02: no duplicar
     if (x.d) return `<div class="pkr pkdedr"><span class="pkb pkdedb" style="background:${PKDED_COL}">${uno ? 'P' : PK[k].ic}?</span> <b class="pkdedt">${pkDedTxt(x)}</b>${uno ? '' : ` <small>(${PK[k].sub})</small>`}<br><small>No es un parking marcado para este barranco por la fuente: compruébalo antes de ir.</small><br><a class="navb" href="${ir(x.la, x.lo)}" target="_blank" rel="noopener" title="Cómo llegar a este posible parking (GPS)" aria-label="Cómo llegar a este posible parking (GPS)">${GPSI} GPS al posible parking</a> <button type="button" class="pkmap" data-on="verPk" data-a="${encA(p.id, k)}">🗺 Mapa</button> · ${marca}${otro}<br><small>Origen: ${origen(x.fu)}</small></div>`;   // v3.47
-    return `<div class="pkr"><span class="pkb" style="background:${PK[k].col}">${uno ? 'P' : PK[k].ic}</span> <b>${nom}</b>${uno ? '' : ` <small>(${PK[k].sub})</small>`}<br><a class="navb" href="${ir(x.la, x.lo)}" target="_blank" rel="noopener" title="Cómo llegar a este parking (GPS)" aria-label="Cómo llegar a este parking (GPS)">${GPSI} GPS ${uno ? 'al parking' : k === 's' ? 'al parking de arriba' : 'al parking de abajo'}</a> <button type="button" class="pkmap" data-on="verPk" data-a="${encA(p.id, k)}">🗺 Mapa</button> · ${marca}${otro}<br><small>Origen: ${origen(x.fu)}</small></div>`; };
+    // v9 (Dot 2026-12-18 15:16): si la fuente dice que este parking es el de la ficha del AFLUENTE y SIN COMPROBAR para este tramo, el propio rótulo del botón lo dice (el destino no cambia)
+    const pkAf = /afluente/i.test(String(x.fu || '')) && /sin comprobar para este tramo/i.test(String(x.fu || '')), pkTx = pkAf ? 'al parking del afluente · sin comprobar para este tramo' : uno ? 'al parking' : k === 's' ? 'al parking de arriba' : 'al parking de abajo';
+    return `<div class="pkr"><span class="pkb" style="background:${PK[k].col}">${uno ? 'P' : PK[k].ic}</span> <b>${nom}</b>${uno ? '' : ` <small>(${PK[k].sub})</small>`}<br><a class="navb" href="${ir(x.la, x.lo)}" target="_blank" rel="noopener" title="Cómo llegar ${pkAf ? 'al parking del afluente (sin comprobar para este tramo)' : 'a este parking'} (GPS)" aria-label="Cómo llegar ${pkAf ? 'al parking del afluente (sin comprobar para este tramo)' : 'a este parking'} (GPS)">${GPSI} GPS ${pkTx}</a> <button type="button" class="pkmap" data-on="verPk" data-a="${encA(p.id, k)}">🗺 Mapa</button> · ${marca}${otro}<br><small>Origen: ${origen(x.fu)}</small></div>`; };
   return `<div class="pks">${apxLinea(p)}${fichaOfc(p)}${pkNotaF(p)}${kinds.map(fila).join('')}${gpsPuntos(p)}${marcaIF(p)}</div>`;
 }
 // v4.27 (M12-ver, aviso de Dot 2026-12-18 03:17): la nota de parking de una ferrata (pnota, parafraseada de la fuente) con su fuente (pfu) y la marca «sin verificar en el terreno»
@@ -999,9 +1015,22 @@ function gpsPuntos(p) {
   const bt = (la, lo, txt) => `<a class="navb" href="${ir(la, lo)}" target="_blank" rel="noopener" title="Cómo llegar: ${txt} (GPS)" aria-label="Cómo llegar: ${txt} (GPS)">${GPSI} GPS ${txt}</a>`;
   if (p.t === 'b') { if (p.ofc && (p.ofc.i || p.ofc.f)) return '';   // v4.02: ya están en «Puntos de la fuente»
     const acc = p.acc || []; let ini = null, fin = null;
+    // v6 (Director 2026-12-18 08:40, Dot 08:15): el rótulo sale de la PROCEDENCIA del enlace (x.fu), no solo del texto: si la fuente avisa de que la
+    // coordenada es de otro tramo o «sin contrastar», el botón no se llama «inicio/final» de este barranco y lleva la nota al lado.
+    // v4 (Director 2026-12-18 15:50): TRES casos por procedencia (x.fu), siempre con pin y GPS: (ii) la fuente demuestra que la coordenada es de OTRO tramo o ficha
+    // («sin contrastar», «otro tramo», «tramo superior/inferior/medio»); (iii) «zona alternativa»; (i) coordenada propia sin confirmar («inicio/final sin comprobar»,
+    // también un punto compartido que no se ha probado que sea de la otra ficha): «GPS orientativo · inicio sin comprobar».
+    const dud = x => /sin contrastar|otro tramo|tramo (superior|inferior|medio)/i.test(String(x.fu || ''));
+    const alt = x => !dud(x) && /zona alternativa/i.test(String(x.fu || ''));
+    const sinc = x => !dud(x) && !alt(x) && /(inicio|final) sin comprobar/i.test(String(x.fu || ''));
+    const tr = x => { const m = /tramo (superior|inferior|medio)/i.exec(String(x.fu || '')); return m ? m[1].toLowerCase() : ''; };
     acc.forEach(x => { const t = String(x.t || ''); const c = gpsDeEnlace(x); if (!c) return;
-      if (!ini && /inicio|cabecera|entrada al (barranco|ca[ñn][oó]n)/i.test(t)) ini = c; else if (!fin && /\bfin(al)?\b|salida del (barranco|ca[ñn][oó]n)/i.test(t)) fin = c; });
-    const h = (ini ? bt(ini[0], ini[1], 'al inicio del barranco') + ' ' : '') + (fin ? bt(fin[0], fin[1], 'al final del barranco') : '');
+      if (!ini && /inicio|cabecera|entrada al (barranco|ca[ñn][oó]n)/i.test(t)) ini = {c, x}; else if (!fin && /\bfin(al)?\b|salida del (barranco|ca[ñn][oó]n)/i.test(t)) fin = {c, x}; });
+    const bz = (o, txt, txtD, cual) => !o ? '' : dud(o.x) ? bt(o.c[0], o.c[1], txtD + (tr(o.x) ? ' del tramo ' + tr(o.x) : ' de otra ficha')) + ' <small>(coordenada ' + (tr(o.x) ? 'del tramo ' + tr(o.x) : 'de otra ficha') + ', sin verificar para este tramo)</small> '
+      : alt(o.x) ? bt(o.c[0], o.c[1], 'alternativo ' + txtD) + ' <small>(zona alternativa, sin verificar)</small> '
+      : sinc(o.x) ? bt(o.c[0], o.c[1], 'orientativo · ' + cual + ' sin comprobar') + ' <small>(coordenada de esta ficha, sin comprobar sobre el terreno)</small> '
+      : bt(o.c[0], o.c[1], txt) + ' ';
+    const h = bz(ini, 'al inicio del barranco', 'al inicio', 'inicio') + bz(fin, 'al final del barranco', 'al final', 'final');
     return h ? `<div class="pkr">${h} <small>(según la fuente)</small></div>` : ''; }
   if (p.t === 'f') {   // v4.24 (auditoría Dot 2026-12-16): el GPS al «inicio» solo si el inicio es fiable; cerrada = sin GPS; parking/encuentro = se dice; aproximado = se dice
     const fe = ferrataGps(p), ci = ferrataCierre(p);
@@ -3339,7 +3368,7 @@ document.addEventListener('click', e => { const a = e.target.closest && e.target
   try { localStorage.setItem(VUELTA_K, JSON.stringify({t: Date.now(), id: FICHA && FICHA.id || null, ll: FICHA_LL || null, la: c.lat, lo: c.lng, z: map.getZoom()})); } catch (er) {} }, true);
 function vuelveDeGps() { let v = null; try { v = JSON.parse(localStorage.getItem(VUELTA_K) || 'null'); localStorage.removeItem(VUELTA_K); } catch (e) {}
   if (!v || !(Date.now() - v.t < 3 * 3600e3)) return;
-  const p = v.id ? P.find(x => x.id === v.id) : null;
+  const p = v.id ? puntoPorId(v.id) : null;   // v4.24: también si la ficha se unió a otra (alias)
   if (p) { fichaDe(p); setTimeout(() => { map.invalidateSize(); map.setView([p.la, p.lo], Math.max(v.z || 0, 13)); }, 120); }
   else if (v.ll) { try { abreLL(v.ll, ''); } catch (e) {} map.setView(v.ll, Math.max(v.z || 0, 13)); }
   else if (isFinite(v.la)) map.setView([v.la, v.lo], v.z || 13); }
@@ -3355,9 +3384,11 @@ function abreDesdeEnlace() {
       try { const chk = document.querySelector('#side input.t[value="' + p.t + '"]') || document.querySelector('#side input.act[value="' + p.t + '"]');   // v4.18: el filtro de su tipo es input.t (input.t[value="r"]=Refugios, NO input.act[value="r"]=raquetas; input.t[value="c"]=Cuevas, NO crestas): con la lista unida querySelector cogía el primero del DOM y marcaba el tipo equivocado
         if (chk && !chk.checked) { chk.checked = true; chk.dispatchEvent(new Event('change', {bubbles: true})); } } catch (e) {}   // así el punto se dibuja, no solo la ficha
       fichaDe(p); setTimeout(() => { map.invalidateSize(); map.setView([p.la, p.lo], Math.max(map.getZoom(), 14)); }, 120); };
-    const p = P.find(x => x.id === id);
-    if (!p && extraHay()) { extraCarga().then(() => abre(P.find(x => x.id === id))); return; }   // v3.36: puede ser una cueva oculta aún sin bajar
-    abre(p); return;
+    const idc = idCanonico(id);   // v4.24: ficha ocultada por duplicada → se abre la canónica (alias anterior→canónico)
+    const ab = p => { abre(p); if (p && p.id !== id) estado('Ese enlace era de una ficha repetida que se unió a «' + p.n + '»: se abre la ficha actual.'); };
+    const p = puntoPorId(id);
+    if (!p && extraHay()) { extraCarga().then(() => ab(puntoPorId(id))); return; }   // v3.36: puede ser una cueva oculta aún sin bajar (o su canónica)
+    ab(p); return;
   }
   const m = /^(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)$/.exec(ll.trim());
   if (!m) return;

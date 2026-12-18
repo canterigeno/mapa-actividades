@@ -1,0 +1,533 @@
+# Deduplicación de barrancos — 2026-12-16 (v3, criterios Rafael) (zona: todo)
+
+Barrancos en la zona: **2819**. Grupos candidatos: **163** → (a) fusionar **60**, (b) dudosos **24**, (c) distintos **79**. Filas eliminadas al aplicar (a): **60**.
+
+Umbrales: coords≤25000m+métricas (a); id canónico+coords≤25000m (a). Tolerancias {'rm': (6, 0.3), 'desn': (20, 0.3), 'lonm': (200, 0.4)}.
+
+
+## (a) MISMO barranco casi seguro — SE COMBINA (60)
+
+- **B-IB-0029 «Barranco de Formiga» + B-OC-0292 «Formiga (Cascadas)»** — d_min=4014.0m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-IB-0029 · Huesca (Aragón) · rm/desn/lonm={'rm': 8} · tramo=— · ids=['dc:2798', 'ib:barrancos:huesca:formiga', 'oc:ba5450fd-4056-407b-9fa0-dc3c291fdc17']
+    - B-OC-0292 · Huesca (Aragón) · rm/desn/lonm={} · tramo=— · ids=['oc:1b9bcfbf-2eaf-4c03-9324-2ecf8d1e9d4f']
+- **B-IB-0080 «Barranco de las Meñas» + B-OC-0354 «Meñas»** — d_min=6811.0m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-IB-0080 · Cáceres (Extremadura) · rm/desn/lonm={} · tramo=— · ids=['ib:barrancos:caceres:menas']
+    - B-OC-0354 · Cáceres (Extremadura) · rm/desn/lonm={'rm': 65} · tramo=— · ids=['oc:5532c608-9a9a-4d06-8139-7e6fcba00fb1']
+- **B-IB-0084 «Chorrito de los Angeles» + B-OC-0347 «Chorrito Angeles»** — d_min=11994.8m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-IB-0084 · Cáceres (Extremadura) · rm/desn/lonm={} · tramo=— · ids=['ib:barrancos:caceres:chorrito_angeles']
+    - B-OC-0347 · Cáceres (Extremadura) · rm/desn/lonm={'rm': 35} · tramo=— · ids=['oc:04bf58ab-22a9-4693-9e3d-4473b68912ca']
+- **B-IB-0146 «Cañada del Royo» + B-FC-0012 «Cañada del Royo»** — d_min=3986.9m — misma_ficha_de_origen_(100_%)
+    - B-IB-0146 · Cuenca (Castilla-La Mancha) · rm/desn/lonm={'rm': 41} · tramo=— · ids=['ib:barrancos:cuenca:canada_royo', 'oc:1d8493bc-00d0-4460-b7e5-8ac419b1a5f3', 'oc:dff65959-7f6b-4732-ae95-0c5c715582ec']
+    - B-FC-0012 · Cuenca (Castilla-La Mancha) · rm/desn/lonm={'rm': 36} · tramo=— · ids=['oc:dff65959-7f6b-4732-ae95-0c5c715582ec']
+- **B-IB-0258 «Barranco de la Font Blanca» + B-OC-0220 «Font Blanca»** — d_min=7598.6m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-IB-0258 · Castelló/Castellón (C. Valenciana) · rm/desn/lonm={} · tramo=— · ids=['ib:barrancos:castellon:font_blanca']
+    - B-OC-0220 · Castelló/Castellón (C. Valenciana) · rm/desn/lonm={'rm': 40} · tramo=— · ids=['oc:155ab174-54f4-406d-9b32-ce6cadb735f4']
+- **B-IB-0273 «Gorges du Nyer» + B-OC-0003 «Nyer»** — d_min=1434.1m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-IB-0273 · Pyrénées-Orientales (Francia) · rm/desn/lonm={} · tramo=— · ids=['dc:236', 'ib:barrancosfra:pyreneesorientales:nyer']
+    - B-OC-0003 · Pyrénées-Orientales (Francia) · rm/desn/lonm={'rm': 17, 'desn': 230, 'lonm': 3200} · tramo=— · ids=['oc:5cd77331-da97-4f2c-8681-d455aaa4bd73']
+- **B-IB-0340 «Barranco del río Xallas» + B-IB-1130 «Barranco Olimpo Vertical del Xallas»** — d_min=297.3m — misma_ficha_de_origen_(100_%)
+    - B-IB-0340 · A Coruña (Galicia) · rm/desn/lonm={'rm': 40} · tramo=— · ids=['dc:21645', 'ib:barrancos:acoruna:xallas', 'oc:1657869e-5ef1-4d27-adde-0e950660380c']
+    - B-IB-1130 · A Coruña (Galicia) · rm/desn/lonm={'rm': 40} · tramo=— · ids=['dc:21645', 'ib:barrancos:acoruna:vertical_xallas', 'oc:efab9a1a-15fb-46f3-b5bb-f40672b2fc10']
+- **B-IB-0392 «Canyon de La HIllete» + B-DC-0082 «Hillette»** — d_min=753.2m — misma_ficha_de_origen_(100_%)
+    - B-IB-0392 · Ariège (Francia) · rm/desn/lonm={'rm': 115, 'desn': 230, 'lonm': 415} · tramo=— · ids=['dc:22208', 'ib:barrancosfra:ariege:la_hillette', 'oc:27ee4ee3-05d9-4c34-8c9e-cc4a3838f380']
+    - B-DC-0082 · Ariège (Francia) · rm/desn/lonm={} · tramo=— · ids=['dc:22208']
+- **B-IB-0439 «Ruisseau du Cérétou» + B-OC-0046 «Cérétou»** — d_min=450.9m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-IB-0439 · Hautes-Pyrénées (Francia) · rm/desn/lonm={} · tramo=— · ids=['dc:21427', 'ib:barrancosfra:hautespyrenees:ceretou']
+    - B-OC-0046 · Hautes-Pyrénées (Francia) · rm/desn/lonm={'rm': 42, 'desn': 350, 'lonm': 1500} · tramo=— · ids=['oc:0ec18243-b12d-47f0-97d6-9f332215c23c']
+- **B-IB-0472 «Torrent de Montcalb» + B-OC-0340 «Montcalb»** — d_min=9581.5m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-IB-0472 · Lleida (Cataluña) · rm/desn/lonm={} · tramo=— · ids=['ib:barrancos:lleida:torrent_de_montcalb']
+    - B-OC-0340 · Lleida (Cataluña) · rm/desn/lonm={'rm': 18} · tramo=— · ids=['oc:cf1ea845-74d9-4870-8136-13ecaf3cf50f']
+- **B-IB-0512 «Barranco del Río Ferreiriño» + B-OC-0367 «Ferreiriño»** — d_min=6718.0m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-IB-0512 · Lugo (Galicia) · rm/desn/lonm={} · tramo=— · ids=['ib:barrancos:lugo:ferreirino']
+    - B-OC-0367 · Lugo (Galicia) · rm/desn/lonm={'rm': 14} · tramo=— · ids=['oc:2eac3429-055d-42ce-9208-6f1cf96f60e9']
+- **B-IB-0650 «Canyon de Araing» + B-DC-0084 «Araing»** — d_min=3851.1m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-IB-0650 · Ariège (Francia) · rm/desn/lonm={'rm': 26, 'desn': 100, 'lonm': 420} · tramo=— · ids=['ib:barrancosfra:ariege:araing', 'oc:002b9bd5-8bc1-4b3b-bd44-5530f7571c94']
+    - B-DC-0084 · Ariège (Francia) · rm/desn/lonm={} · tramo=— · ids=['dc:22467']
+- **B-IB-0692 «Ruisseau du Cot» + B-OC-0048 «Cot»** — d_min=440.1m — misma_ficha_de_origen_(100_%)
+    - B-IB-0692 · Hautes-Pyrénées (Francia) · rm/desn/lonm={} · tramo=— · ids=['dc:21195', 'ib:barrancosfra:hautespyrenees:cot']
+    - B-OC-0048 · Hautes-Pyrénées (Francia) · rm/desn/lonm={'rm': 60, 'desn': 200, 'lonm': 500} · tramo=— · ids=['dc:21195', 'oc:ec4b3a7f-7574-400c-ac06-48b427c76357']
+- **B-IB-0693 «Ruisseau du Plaa» + B-OC-0071 «Plaa»** — d_min=563.1m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-IB-0693 · Hautes-Pyrénées (Francia) · rm/desn/lonm={} · tramo=— · ids=['dc:21013', 'ib:barrancosfra:hautespyrenees:plaa']
+    - B-OC-0071 · Hautes-Pyrénées (Francia) · rm/desn/lonm={'rm': 18, 'desn': 227, 'lonm': 1200} · tramo=— · ids=['oc:a2455c5a-79a6-459b-a7b6-4a9818785c08']
+- **B-IB-0724 «Barranco del Rio Teixeira» + B-OC-0002 «Texeira»** — d_min=658.2m — misma_ficha_de_origen_(100_%)
+    - B-IB-0724 · Viseu (Portugal) · rm/desn/lonm={'rm': 35} · tramo=— · ids=['dc:21603', 'ib:portugal:viseu:texeira', 'oc:2c6bdcb1-92ee-4cc7-8738-740e73f18b31']
+    - B-OC-0002 · Aveiro (Portugal) · rm/desn/lonm={'rm': 35} · tramo=— · ids=['oc:2c6bdcb1-92ee-4cc7-8738-740e73f18b31']
+- **B-IB-0730 «Ruisseau de Labach» + B-DES-0047 «Ruisseau de Labatch»** — d_min=82.2m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-IB-0730 · Haute-Garonne (Francia) · rm/desn/lonm={'rm': 6, 'desn': 50, 'lonm': 300} · tramo=— · ids=['dc:21926', 'ib:barrancosfra:hautegaronne:labach', 'oc:2b35e8f6-a1d1-4063-b089-6915e3b1dc37']
+    - B-DES-0047 · Haute-Garonne (Francia) · rm/desn/lonm={} · tramo=— · ids=—
+- **B-IB-0760 «Gorge D Arraouges» + B-DC-0077 «Arrouges»** — d_min=790.5m — misma_ficha_de_origen_(100_%)
+    - B-IB-0760 · Pyrénées-Atlantiques (Francia) · rm/desn/lonm={'rm': 41, 'lonm': 400} · tramo=— · ids=['dc:21089', 'ib:barrancosfra:pyreneesatlantiques:arraouges', 'oc:339bf8b3-178b-4693-a1d8-9331d184b9c8']
+    - B-DC-0077 · Pyrénées-Atlantiques (Francia) · rm/desn/lonm={} · tramo=— · ids=['dc:21089']
+- **B-IB-0774 «Gorga de los Galantes» + B-OC-0190 «Galantes»** — d_min=4788.7m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-IB-0774 · Huesca (Aragón) · rm/desn/lonm={} · tramo=— · ids=['ib:barrancos:huesca:galantes']
+    - B-OC-0190 · Huesca (Aragón) · rm/desn/lonm={'rm': 18} · tramo=— · ids=['oc:c2567a14-8be8-418a-9048-9c98cb36482e']
+- **B-IB-0853 «Barranco del Peiró» + B-OC-0399 «Peiro»** — d_min=6445.7m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-IB-0853 · Huesca (Aragón) · rm/desn/lonm={} · tramo=— · ids=['ib:barrancos:huesca:peiro']
+    - B-OC-0399 · Huesca (Aragón) · rm/desn/lonm={'rm': 29} · tramo=— · ids=['oc:4029be42-df6f-4952-92b0-b703285c8350']
+- **B-IB-0878 «Barranco Loma de Güerga» + B-OC-0030 «Loma de Guega»** — d_min=374.0m — misma_ficha_de_origen_(100_%)
+    - B-IB-0878 · Huesca (Aragón) · rm/desn/lonm={'rm': 15} · tramo=— · ids=['dc:21041', 'ib:barrancos:huesca:loma_guega', 'oc:90d05a43-7f17-46d2-b6c0-94a1dc7a34a7']
+    - B-OC-0030 · Huesca (Aragón) · rm/desn/lonm={'rm': 15} · tramo=— · ids=['dc:21041', 'oc:f5cc0b84-c9c7-403e-96b3-4d3ab14c9ddb']
+- **B-IB-0885 «Barranco Raisen» + B-ARC-0008 «Barranco Raisen»** — d_min=18117.4m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-IB-0885 · Huesca (Aragón) · rm/desn/lonm={'rm': 30} · tramo=— · ids=['dc:2802', 'ib:barrancos:huesca:raisen', 'oc:c3ed49a4-6c25-42a9-b7c0-ada0ebac4a5c']
+    - B-ARC-0008 · Huesca (Aragón) · rm/desn/lonm={} · tramo=— · ids=—
+- **B-IB-0893 «Barranco de Pallas» + B-ARC-0002 «Barranco Pallás»** — d_min=10164.8m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-IB-0893 · Huesca (Aragón) · rm/desn/lonm={'rm': 8} · tramo=— · ids=['dc:21704', 'ib:barrancos:huesca:pallas', 'oc:72d257e5-e0ef-434d-8ba2-7db7d36cb1be']
+    - B-ARC-0002 · Huesca (Aragón) · rm/desn/lonm={} · tramo=— · ids=—
+- **B-IB-0937 «Barranco de la Geganta» + B-IB-2002 «Barranco de la Geganta»** — d_min=14451.0m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-IB-0937 · Tarragona (Cataluña) · rm/desn/lonm={} · tramo=— · ids=['ib:barrancos:tarragona:geganta', 'oc:f6474204-b1ff-4276-86e9-32c449a48b6b']
+    - B-IB-2002 · Castelló/Castellón (C. Valenciana) · rm/desn/lonm={'rm': 40} · tramo=— · ids=['ib:barrancos:castellon:barranco_de_la_geganta', 'oc:cadeb860-b8ad-4551-b1c1-f3f723448b56']
+- **B-IB-0958 «Barranc de la Bonyiga» + B-OC-0201 «Bonyga»** — d_min=583.2m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-IB-0958 · Teruel (Aragón) · rm/desn/lonm={} · tramo=— · ids=['ib:barrancos:teruel:bonyiga']
+    - B-OC-0201 · Teruel (Aragón) · rm/desn/lonm={'rm': 46} · tramo=— · ids=['oc:b581e63d-e0b8-4b3e-b49b-1dc47645d5b2']
+- **B-IB-0969 «Barranco de las Cañadas» + B-OC-0208 «Cañadas»** — d_min=7022.0m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-IB-0969 · València/Valencia (C. Valenciana) · rm/desn/lonm={} · tramo=— · ids=['ib:barrancos:valencia:canadas']
+    - B-OC-0208 · València/Valencia (C. Valenciana) · rm/desn/lonm={'rm': 18} · tramo=— · ids=['oc:1092c045-2859-4a29-a95c-494b5af63852']
+- **B-IB-0982 «Barranco de las Palomarejas» + B-OC-0164 «Palomarejas»** — d_min=17203.1m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-IB-0982 · València/Valencia (C. Valenciana) · rm/desn/lonm={} · tramo=— · ids=['ib:barrancos:valencia:palomarejas']
+    - B-OC-0164 · València/Valencia (C. Valenciana) · rm/desn/lonm={} · tramo=— · ids=['oc:6ee0771f-752a-43ec-bee2-32a9382e8b9f']
+- **B-IB-0987 «Barranco de Bercuta» + B-OC-0182 «Bercuta»** — d_min=7562.2m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-IB-0987 · València/Valencia (C. Valenciana) · rm/desn/lonm={} · tramo=— · ids=['ib:barrancos:valencia:bercuta']
+    - B-OC-0182 · València/Valencia (C. Valenciana) · rm/desn/lonm={'rm': 36} · tramo=— · ids=['oc:7a34fd69-6593-4f6c-9ae5-bf3246f4c712']
+- **B-IB-0999 «Barranco de Hueñas» + B-OC-0266 «Hueñas»** — d_min=6238.9m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-IB-0999 · València/Valencia (C. Valenciana) · rm/desn/lonm={} · tramo=— · ids=['ib:barrancos:valencia:huenas']
+    - B-OC-0266 · València/Valencia (C. Valenciana) · rm/desn/lonm={'rm': 22} · tramo=— · ids=['oc:56e0832b-c484-4066-b700-03a1c5cc1cb6']
+- **B-IB-1020 «Barranco de Pertecates» + B-OC-0162 «Pertecates»** — d_min=8852.8m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-IB-1020 · València/Valencia (C. Valenciana) · rm/desn/lonm={} · tramo=— · ids=['ib:barrancos:valencia:pertecates']
+    - B-OC-0162 · València/Valencia (C. Valenciana) · rm/desn/lonm={'rm': 31} · tramo=— · ids=['oc:e2d849bc-0890-4532-8652-3e03811dde64']
+- **B-IB-1047 «Barranc del Bessó» + B-IB-1048 «Barranc del Bessó (afluente)»** — d_min=522.5m — misma_ficha_de_origen_(100_%)
+    - B-IB-1047 · Alacant/Alicante (C. Valenciana) · rm/desn/lonm={'rm': 20} · tramo=— · ids=['ib:barrancos:alicante:besso', 'oc:568a7e9f-6745-4b42-9a89-931f22abfeca', 'oc:c6fabbcb-18ed-4f08-aa3f-7ac90b96966e']
+    - B-IB-1048 · Alacant/Alicante (C. Valenciana) · rm/desn/lonm={} · tramo=— · ids=['ib:barrancos:alicante:besso']
+- **B-IB-1049 «Salt de la Solana» + B-OC-0283 «Salt de la Solana»** — d_min=6183.1m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-IB-1049 · Alacant/Alicante (C. Valenciana) · rm/desn/lonm={} · tramo=— · ids=['ib:barrancos:alicante:salt_solana']
+    - B-OC-0283 · Alacant/Alicante (C. Valenciana) · rm/desn/lonm={'rm': 71} · tramo=— · ids=['oc:8778a445-26a7-4922-9ec1-9ef71eabefdb']
+- **B-IB-1124 «Barranco de Santa Leocadia» + B-OC-0369 «Santa Leocadia»** — d_min=6159.8m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-IB-1124 · A Coruña (Galicia) · rm/desn/lonm={} · tramo=— · ids=['ib:barrancos:acoruna:santa_leocadia']
+    - B-OC-0369 · A Coruña (Galicia) · rm/desn/lonm={'rm': 18} · tramo=— · ids=['oc:3bc2c31a-b43f-44cc-9760-1e2b6d133593']
+- **B-IB-1125 «Barranco Rio San Paio» + B-OC-0361 «San Paio»** — d_min=6023.3m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-IB-1125 · A Coruña (Galicia) · rm/desn/lonm={} · tramo=— · ids=['ib:barrancos:acoruna:san_paio']
+    - B-OC-0361 · A Coruña (Galicia) · rm/desn/lonm={'rm': 25} · tramo=— · ids=['oc:37910b90-1c44-4f2a-affd-5fafbb76b15b']
+- **B-IB-1154 «Barranco de Valcabrero» + B-OC-0189 «Valcabreru»** — d_min=10322.6m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-IB-1154 · Asturias (Asturias) · rm/desn/lonm={} · tramo=— · ids=['ib:barrancos:asturias:valcabrero']
+    - B-OC-0189 · Asturias (Asturias) · rm/desn/lonm={'rm': 28} · tramo=— · ids=['oc:739cbbd7-fa3c-4f63-8ea9-3b43ddb1b327']
+- **B-IB-1211 «Canal dels Arrossegats» + B-OC-0272 «Arrosegats»** — d_min=8.0m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-IB-1211 · Barcelona (Cataluña) · rm/desn/lonm={'rm': 26} · tramo=— · ids=['ib:barrancos:barcelona:arrosegats', 'oc:5ec8b3c0-48df-4367-ba64-661e138f0f57']
+    - B-OC-0272 · Barcelona (Cataluña) · rm/desn/lonm={} · tramo=— · ids=['oc:a765a130-7a8f-43d2-9961-6f6549100ce2']
+- **B-IB-1248 «Torrent de la Jou» + B-IB-1701 «Barranc del Torrent de Jou»** — d_min=5145.7m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-IB-1248 · Barcelona (Cataluña) · rm/desn/lonm={} · tramo=— · ids=['ib:barrancos:barcelona:jou']
+    - B-IB-1701 · Barcelona (Cataluña) · rm/desn/lonm={} · tramo=— · ids=['ib:barrancos:barcelona:jou_cercs']
+- **B-IB-1290 «Barranc de Broate» + B-OC-0315 «Broate»** — d_min=5782.0m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-IB-1290 · Lleida (Cataluña) · rm/desn/lonm={'rm': 40} · tramo=— · ids=['ib:barrancos:lleida:broate', 'oc:09ab9f68-5e79-4eb7-b333-00de614e0ed7']
+    - B-OC-0315 · Lleida (Cataluña) · rm/desn/lonm={} · tramo=— · ids=['oc:2e46fbdf-cccb-472e-89e0-4ea2beeb3936']
+- **B-IB-1337 «Torrent del Cortal de Ribó» + B-OC-0422 «Torrent del Cortal de Ribó»** — d_min=24339.7m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-IB-1337 · Lleida (Cataluña) · rm/desn/lonm={} · tramo=— · ids=['ib:barrancos:lleida:fondo_vansa']
+    - B-OC-0422 · Lleida (Cataluña) · rm/desn/lonm={'rm': 14} · tramo=— · ids=['oc:5975b225-2a2f-4d6d-a0ad-956338da68df']
+- **B-IB-1357 «Barranc del Llord» + B-OC-0338 «Llord»** — d_min=10393.8m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-IB-1357 · Tarragona (Cataluña) · rm/desn/lonm={} · tramo=— · ids=['ib:barrancos:tarragona:llord']
+    - B-OC-0338 · Tarragona (Cataluña) · rm/desn/lonm={'rm': 30} · tramo=— · ids=['oc:426a13d8-f784-4eb4-b864-a154a894a3ec']
+- **B-IB-1363 «Barranc de la Maxina» + B-OC-0388 «Maxina»** — d_min=7828.9m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-IB-1363 · Teruel (Aragón) · rm/desn/lonm={} · tramo=— · ids=['ib:barrancos:teruel:maxina']
+    - B-OC-0388 · Teruel (Aragón) · rm/desn/lonm={'rm': 8} · tramo=— · ids=['oc:8b8fce10-4a1a-4aae-b1f3-16b7c9a3e0e1']
+- **B-IB-1404 «Barranco de Gargalluso» + B-OC-0342 «Gargalluso»** — d_min=6142.7m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-IB-1404 · Huesca (Aragón) · rm/desn/lonm={} · tramo=— · ids=['ib:barrancos:huesca:gargalluso']
+    - B-OC-0342 · Huesca (Aragón) · rm/desn/lonm={'rm': 70} · tramo=— · ids=['oc:9c9cbaf6-caa7-4f80-97ed-e0c5f09bbb1a']
+- **B-IB-1407 «Gargantas de Montillo» + B-OC-0335 «Montillo»** — d_min=8261.5m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-IB-1407 · Huesca (Aragón) · rm/desn/lonm={} · tramo=— · ids=['ib:barrancos:huesca:montillo']
+    - B-OC-0335 · Huesca (Aragón) · rm/desn/lonm={'rm': 18} · tramo=— · ids=['oc:025ed5a8-2d48-46bd-aa6d-aa09ea3d1546']
+- **B-IB-1447 «Barranco de las Calderas» + B-OC-0241 «Calderas»** — d_min=4665.3m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-IB-1447 · Burgos (Castilla y León) · rm/desn/lonm={'rm': 12} · tramo=— · ids=['ib:barrancos:burgos:calderas', 'oc:e20399ea-8c6d-487e-b83c-0bf20c36f903']
+    - B-OC-0241 · Burgos (Castilla y León) · rm/desn/lonm={} · tramo=— · ids=['oc:c3d5bf06-b6a0-4c3c-b397-de44be114fa8']
+- **B-IB-1491 «Saltu el Caleyu y la Hoz de Miñances» + B-OC-0108 «Caleyu»** — d_min=457.4m — misma_ficha_de_origen_(100_%)
+    - B-IB-1491 · Asturias (Asturias) · rm/desn/lonm={'rm': 39} · tramo=— · ids=['dc:22239', 'ib:barrancos:asturias:caleyu', 'oc:d506d942-148e-4dcb-abd7-0b98c1f04095']
+    - B-OC-0108 · Asturias (Asturias) · rm/desn/lonm={'rm': 46} · tramo=— · ids=['dc:22239', 'oc:12b83f64-f48e-4647-83a2-adcf5efe6519']
+- **B-IB-1496 «Foz del Farandón» + B-OC-0357 «Farandon»** — d_min=6005.3m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-IB-1496 · Asturias (Asturias) · rm/desn/lonm={} · tramo=— · ids=['ib:barrancos:asturias:farandon']
+    - B-OC-0357 · Asturias (Asturias) · rm/desn/lonm={'rm': 15} · tramo=— · ids=['oc:cc6586e4-075f-408c-8416-b1f0b47f822e']
+- **B-IB-1506 «Cascada de Mazobre» + B-OC-0363 «Mazobres»** — d_min=18403.3m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-IB-1506 · Palencia (Castilla y León) · rm/desn/lonm={} · tramo=— · ids=['ib:barrancos:palencia:mazobre']
+    - B-OC-0363 · Palencia (Castilla y León) · rm/desn/lonm={'rm': 25} · tramo=— · ids=['oc:ffdb1280-9fa2-4911-8e33-a0be1b9a9dab']
+- **B-IB-1534 «Cascada de Uredariona» + B-OC-0370 «Uredariona»** — d_min=5086.3m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-IB-1534 · Bizkaia/Vizcaya (País Vasco) · rm/desn/lonm={} · tramo=— · ids=['ib:barrancos:vizcaya:uredariona']
+    - B-OC-0370 · Bizkaia/Vizcaya (País Vasco) · rm/desn/lonm={'rm': 40} · tramo=— · ids=['oc:07c3e3ac-f73e-4ba4-adc0-8271dce869c5']
+- **B-IB-1546 «Barranco de Riofrío» + B-OC-0368 «Riofrio»** — d_min=8058.8m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-IB-1546 · Asturias (Asturias) · rm/desn/lonm={} · tramo=— · ids=['ib:barrancos:asturias:riofrio']
+    - B-OC-0368 · Asturias (Asturias) · rm/desn/lonm={} · tramo=— · ids=['oc:6391999d-a04b-4f89-806e-ff97bf63a833']
+- **B-IB-1692 «Barranco de Capitán y Fagundo» + B-OC-0311 «Capitan y Fagundo»** — d_min=9198.6m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-IB-1692 · Santa Cruz de Tenerife (Canarias) · rm/desn/lonm={'rm': 100} · tramo=— · ids=['ib:barrancos:canarias:capitan', 'oc:edda1a55-6fa1-421b-8228-0ca468e1e64f']
+    - B-OC-0311 · Santa Cruz de Tenerife (Canarias) · rm/desn/lonm={} · tramo=— · ids=['oc:7e47278b-997d-4adb-bcfe-b3189fb0feaa']
+- **B-IB-1693 «Barranco de Penya Blanca» + B-OC-0383 «Peña Blanca»** — d_min=783.2m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-IB-1693 · Alacant/Alicante (C. Valenciana) · rm/desn/lonm={} · tramo=— · ids=['ib:barrancos:alicante:penya_blanca']
+    - B-OC-0383 · Alacant/Alicante (C. Valenciana) · rm/desn/lonm={'rm': 30} · tramo=— · ids=['oc:59164356-0129-468f-8d95-3414909d85ae']
+- **B-IB-1704 «Barranco de los Poleos» + B-OC-0114 «Poleo»** — d_min=1033.9m — misma_ficha_de_origen_(100_%)
+    - B-IB-1704 · Santa Cruz de Tenerife (Canarias) · rm/desn/lonm={} · tramo=— · ids=['dc:22192', 'ib:barrancos:canarias:poleos']
+    - B-OC-0114 · Santa Cruz de Tenerife (Canarias) · rm/desn/lonm={'rm': 81} · tramo=— · ids=['dc:22192', 'oc:24406993-b8b8-415d-9c02-70fc236e67cf']
+- **B-IB-1707 «Barranc de les Bassotes» + B-OC-0104 «Bassotes»** — d_min=5236.2m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-IB-1707 · Barcelona (Cataluña) · rm/desn/lonm={} · tramo=— · ids=['ib:barrancos:barcelona:bassotes']
+    - B-OC-0104 · Barcelona (Cataluña) · rm/desn/lonm={'rm': 30} · tramo=— · ids=['oc:27ec7fce-c6c5-4f8f-a407-ae5f0e093695']
+- **B-IB-1755 «Barranco de las Gambuesas» + B-OC-0010 «Gambuezas»** — d_min=602.2m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-IB-1755 · Santa Cruz de Tenerife (Canarias) · rm/desn/lonm={} · tramo=— · ids=['dc:21763', 'ib:barrancos:canarias:gambuesas']
+    - B-OC-0010 · Santa Cruz de Tenerife (Canarias) · rm/desn/lonm={'rm': 55} · tramo=— · ids=['oc:eb463269-81d7-40a2-8c3d-dbcd22d7551d']
+- **B-IB-1766 «Barranco de las Goteras» + B-IB-1777 «Barranco de la Gotera»** — d_min=5302.7m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-IB-1766 · Santa Cruz de Tenerife (Canarias) · rm/desn/lonm={'rm': 30} · tramo=— · ids=['ib:barrancos:canarias:goteras', 'oc:57df4c78-aad0-4c64-8854-91996c9f3c25']
+    - B-IB-1777 · Santa Cruz de Tenerife (Canarias) · rm/desn/lonm={'rm': 35} · tramo=— · ids=['ib:barrancos:canarias:gotera', 'oc:2780566b-217e-44fa-8f47-b9e9b29c6a97']
+- **B-IB-1802 «Barranco de la Angostura» + B-OC-0102 «Angostura»** — d_min=12159.1m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-IB-1802 · Santa Cruz de Tenerife (Canarias) · rm/desn/lonm={'rm': 35} · tramo=— · ids=['ib:barrancos:canarias:angostura', 'oc:d0aee02d-deaa-4049-ad1a-8f8a75013f40']
+    - B-OC-0102 · Santa Cruz de Tenerife (Canarias) · rm/desn/lonm={'rm': 41} · tramo=— · ids=['oc:01f29f5c-8061-4149-b143-373b2d3f4827']
+- **B-IB-1832 «Barranco de la Rosa» + B-OC-0334 «Rosas»** — d_min=938.1m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-IB-1832 · Santa Cruz de Tenerife (Canarias) · rm/desn/lonm={} · tramo=— · ids=['ib:barrancos:canarias:rosa']
+    - B-OC-0334 · Santa Cruz de Tenerife (Canarias) · rm/desn/lonm={'rm': 30} · tramo=— · ids=['oc:49e620f3-0355-4f82-9eb5-fc47c8623526']
+- **B-IB-1952 «Barranco de Palos Blancos» + B-OC-0157 «Palo Blanco»** — d_min=458.6m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-IB-1952 · Las Palmas (Canarias) · rm/desn/lonm={'rm': 50} · tramo=— · ids=['ib:barrancos:canarias:paloblanco', 'oc:693eeef3-cd02-4e14-9a03-dc6bb7bff658']
+    - B-OC-0157 · Las Palmas (Canarias) · rm/desn/lonm={'rm': 51} · tramo=— · ids=['oc:93df6916-5590-4443-b82f-6e003e594a59']
+- **B-OC-0034 «Los Pueyos» + B-OSMR-006 «Barranco Pueyo»** — d_min=17018.8m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-OC-0034 · Huesca (Aragón) · rm/desn/lonm={'rm': 15} · tramo=— · ids=['oc:c2f051d3-eb7f-40b3-b46e-07e2da0afabf']
+    - B-OSMR-006 · Huesca (Aragón) · rm/desn/lonm={} · tramo=— · ids=—
+- **B-OC-0325 «Otito» + B-ARC-0001 «Barranco Otito»** — d_min=3562.2m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-OC-0325 · Huesca (Aragón) · rm/desn/lonm={} · tramo=— · ids=['oc:e8eedad0-4369-4d9c-8f20-5ca6c25484c9']
+    - B-ARC-0001 · Huesca (Aragón) · rm/desn/lonm={} · tramo=— · ids=—
+- **B-DES-0050 «Canyon du Guiers Vif» + B-DES-0110 «Canyon du "Guiers vif"»** — d_min=1443.1m — nucleo_de_nombre_igual_+_metricas_dentro_de_tolerancia_+_<=25_km_(criterio_Rafael_v3)
+    - B-DES-0050 · Isère (Francia) · rm/desn/lonm={} · tramo=— · ids=—
+    - B-DES-0110 · Savoie (Francia) · rm/desn/lonm={} · tramo=— · ids=—
+
+## (b) DUDOSOS — revisión humana (24)
+
+- **B-IB-2019 «Torrent des Racò» + B-IB-2037 «Torrent des Racó»** — d_min=10373.4m — metricas_contradictorias
+    - B-IB-2019 · Illes Balears (Illes Balears) · rm/desn/lonm={'rm': 25} · tramo=— · ids=['ib:barrancos:mallorca:raco', 'oc:e9c98c3d-79a1-46ae-bbda-5da53e3dc634']
+    - B-IB-2037 · Illes Balears (Illes Balears) · rm/desn/lonm={'rm': 60} · tramo=— · ids=['ib:barrancos:mallorca:raco_deia', 'oc:1dac266d-fbcf-4bbd-be75-49948df2b972']
+- **B-IB-0609 «Pas de l Escalell» + B-IB-1703 «Barranc de l Escalelló»** — d_min=94.7m — parecidos_pero_sin_cumplir_todos_los_criterios_v3
+    - B-IB-0609 · Barcelona (Cataluña) · rm/desn/lonm={'rm': 27} · tramo=— · ids=['dc:2633', 'ib:barrancos:barcelona:pas_escalell', 'oc:10ea734b-f310-4a81-b9a6-22cd0e542466']
+    - B-IB-1703 · Barcelona (Cataluña) · rm/desn/lonm={'rm': 25} · tramo=— · ids=['ib:barrancos:barcelona:escalello', 'oc:35e5576d-7d85-4b9b-beba-28218970741c']
+- **B-IB-0419 «Barranco de Sintxita» + B-IB-0639 «Barranco de Sintxita Goikoa»** — d_min=1258.2m — metricas_contradictorias
+    - B-IB-0419 · Bizkaia/Vizcaya (País Vasco) · rm/desn/lonm={'rm': 36} · tramo=— · ids=['ib:barrancos:vizcaya:sintxita', 'oc:a57e246a-d062-4bc7-9475-fbab3cc48cea']
+    - B-IB-0639 · Bizkaia/Vizcaya (País Vasco) · rm/desn/lonm={'rm': 21} · tramo=— · ids=['ib:barrancos:vizcaya:sintxita_goikoa', 'oc:86a9d25b-7ad1-4647-a09a-58fa095b7214']
+- **B-IB-0637 «Barranco de la Fou» + B-IB-0638 «Barranco Cirerers»** — d_min=457.2m — POSIBLE_ERROR_DE_FUENTE:_misma_ficha_de_origen_con_nombres_no_compatibles
+    - B-IB-0637 · Tarragona (Cataluña) · rm/desn/lonm={'rm': 30} · tramo=— · ids=['dc:21589', 'ib:barrancos:castellon:fou', 'oc:2070f832-a924-4531-9bbd-d77ccead4c20']
+    - B-IB-0638 · Tarragona (Cataluña) · rm/desn/lonm={'rm': 18} · tramo=— · ids=['ib:barrancos:castellon:fou', 'oc:b8c42a99-c5d3-4aee-ad6b-5a40a6959036']
+- **B-IB-0064 «Garganta de Mirabal» + B-DC-0031 «Miraval»** — d_min=3390.6m — POSIBLE_ERROR_DE_FUENTE:_misma_ficha_de_origen_con_nombres_no_compatibles
+    - B-IB-0064 · Huesca (Aragón) · rm/desn/lonm={'rm': 26} · tramo=— · ids=['dc:2961', 'ib:barrancos:huesca:mirabal', 'oc:a96ee32e-4949-40d5-8db0-73e7a3b17bf4']
+    - B-DC-0031 · Huesca (Aragón) · rm/desn/lonm={'rm': 8} · tramo=— · ids=['dc:2961', 'oc:8a302c9d-b3f1-4ed6-aae7-0f568b6d903a']
+- **B-OC-0068 «Néré» + B-OC-0197 «Neres»** — d_min=23707.5m — metricas_contradictorias
+    - B-OC-0068 · Haute-Garonne (Francia) · rm/desn/lonm={'rm': 45, 'desn': 200, 'lonm': 500} · tramo=— · ids=['dc:23556', 'oc:79b41af4-bde3-4485-8231-eae1a8a7774e']
+    - B-OC-0197 · Lleida (Cataluña) · rm/desn/lonm={'rm': 86} · tramo=— · ids=['oc:6f7d825e-b48a-4837-b1d3-44a01af23d60']
+- **B-IB-0751 «Ruisseau de la Pez» + B-IB-0799 «Gorgas de la Pez»** — d_min=5755.8m — tipo_de_nombre_distinto_(Barranco≠Gorgas)
+    - B-IB-0751 · Hautes-Pyrénées (Francia) · rm/desn/lonm={'rm': 11, 'desn': 90, 'lonm': 200} · tramo=— · ids=['dc:21022', 'ib:barrancosfra:hautespyrenees:la_pez', 'oc:8422e0a8-4383-447e-8c49-997d0b587fd4']
+    - B-IB-0799 · Huesca (Aragón) · rm/desn/lonm={} · tramo=— · ids=['ib:barrancos:huesca:pez']
+- **B-IB-0060 «Barranco Palomeras del Fornocal» + B-IB-0905 «Gargantas del Fornocal»** — d_min=479.8m — tipo_de_nombre_distinto_(Barranco≠Gorgas)
+    - B-IB-0060 · Huesca (Aragón) · rm/desn/lonm={'rm': 7} · tramo=— · ids=['dc:2803', 'ib:barrancos:huesca:palomeras_fornocal', 'oc:72748743-bd1f-4207-a68e-bf27983763c6']
+    - B-IB-0905 · Huesca (Aragón) · rm/desn/lonm={} · tramo=— · ids=['dc:22587', 'ib:barrancos:huesca:garganta_fornocal', 'oc:72f5985f-48c1-4943-afe2-99874faff8db']
+- **B-IB-0867 «Barranco de Lazas» + B-IB-0870 «Barranco del Rincón de Lazas»** — d_min=571.6m — metricas_contradictorias
+    - B-IB-0867 · Huesca (Aragón) · rm/desn/lonm={'rm': 215} · tramo=— · ids=['dc:2783', 'ib:barrancos:huesca:lazas', 'oc:e82ad0a5-a088-4f7d-baee-ed3350d04ef6']
+    - B-IB-0870 · Huesca (Aragón) · rm/desn/lonm={'rm': 40} · tramo=— · ids=['dc:2813', 'ib:barrancos:huesca:rincon_lazas', 'oc:f6549752-1491-4f76-bd3b-fec917ec0cd2']
+- **B-IB-1250 «Torrent de l Ullà» + B-IB-1264 «Torrent de la Solella de l Ulla»** — d_min=419.7m — parecidos_pero_sin_cumplir_todos_los_criterios_v3
+    - B-IB-1250 · Barcelona (Cataluña) · rm/desn/lonm={'rm': 15} · tramo=— · ids=['ib:barrancos:barcelona:ulla', 'oc:2e246cfc-c0df-4fa5-a413-e523c29a93bb']
+    - B-IB-1264 · Barcelona (Cataluña) · rm/desn/lonm={'rm': 9} · tramo=— · ids=['ib:barrancos:barcelona:solella', 'oc:c84f15b4-8046-4608-a94e-c1be82ac80cb']
+- **B-IB-0357 «Barranco de Althagneta» + B-IB-0706 «Canyon d Errekaltia»** — d_min=847.6m — POSIBLE_ERROR_DE_FUENTE:_misma_ficha_de_origen_con_nombres_no_compatibles
+    - B-IB-0357 · Pyrénées-Atlantiques (Francia) · rm/desn/lonm={'rm': 33, 'desn': 325} · tramo=— · ids=['dc:2957', 'ib:barrancosfra:pyreneesatlantiques:althagneta', 'oc:c95c4a5c-8c53-446d-baa2-20106fa2c96c']
+    - B-IB-0706 · Pyrénées-Atlantiques (Francia) · rm/desn/lonm={'rm': 24, 'desn': 250, 'lonm': 500} · tramo=— · ids=['dc:2957', 'dc:2993', 'ib:barrancosfra:pyreneesatlantiques:errekaltia', 'oc:d3e08d60-f87e-403e-8407-b82c875a4bcc']
+- **B-DC-0107 «Delgado parte B» + B-DC-0123 «Delgado parte A»** — d_min=425.9m — metricas_contradictorias
+    - B-DC-0107 · Madeira (Portugal) · rm/desn/lonm={'desn': 865, 'lonm': 1600} · tramo=['parte'] · ids=['dc:22107']
+    - B-DC-0123 · Madeira (Portugal) · rm/desn/lonm={'desn': 370, 'lonm': 400} · tramo=['parte'] · ids=['dc:22662']
+- **B-IB-0676 «Gorges de Galamus» + B-OC-0427 «Coumo Daniel»** — d_min=168.0m — POSIBLE_ERROR_DE_FUENTE:_misma_ficha_de_origen_con_nombres_no_compatibles
+    - B-IB-0676 · Pyrénées-Orientales (Francia) · rm/desn/lonm={'rm': 5, 'desn': 65, 'lonm': 1700} · tramo=— · ids=['dc:21161', 'dc:231', 'ib:barrancosfra:pyreneesorientales:galamus', 'oc:4845f100-f882-45e5-bea7-e566f4b32f1b', 'oc:b2c27b09-e7ae-4e8f-bdb1-086e14316d64']
+    - B-OC-0427 · Pyrénées-Orientales (Francia) · rm/desn/lonm={'rm': 20, 'desn': 100, 'lonm': 400} · tramo=— · ids=['oc:b2c27b09-e7ae-4e8f-bdb1-086e14316d64']
+- **B-OC-0255 «Tambor» + B-OC-0264 «Roce del Tambor»** — d_min=160.9m — parecidos_pero_sin_cumplir_todos_los_criterios_v3
+    - B-OC-0255 · Barcelona (Cataluña) · rm/desn/lonm={} · tramo=— · ids=['oc:70d0a1d8-0ad9-4eaa-8e78-6899c57d49df']
+    - B-OC-0264 · Barcelona (Cataluña) · rm/desn/lonm={} · tramo=— · ids=['oc:4f2bb6b5-813d-442b-98b9-c06d2d740b89']
+- **B-IB-0275 «Barranco de Parretes» + B-IB-0277 «Barranco de Parretes (Afluente)»** — d_min=278.1m — parecidos_pero_sin_cumplir_todos_los_criterios_v3
+    - B-IB-0275 · Castelló/Castellón (C. Valenciana) · rm/desn/lonm={'rm': 28} · tramo=— · ids=['ib:barrancos:castellon:parretes', 'oc:dac23725-31ab-460b-bacf-f67792c82c70', 'oc:fcc5c244-1944-4225-8925-d2c1ac005419']
+    - B-IB-0277 · Castelló/Castellón (C. Valenciana) · rm/desn/lonm={} · tramo=— · ids=['ib:barrancos:castellon:parretes_afl']
+- **B-IB-0059 «Barranco Fornocal» + B-IB-0905 «Gargantas del Fornocal»** — d_min=2540.5m — tipo_de_nombre_distinto_(Barranco≠Gorgas)
+    - B-IB-0059 · Huesca (Aragón) · rm/desn/lonm={'rm': 12} · tramo=— · ids=['dc:2825', 'ib:barrancos:huesca:fornocal', 'oc:005846bb-855d-4ea8-acb7-9e31feb70c09']
+    - B-IB-0905 · Huesca (Aragón) · rm/desn/lonm={} · tramo=— · ids=['dc:22587', 'ib:barrancos:huesca:garganta_fornocal', 'oc:72f5985f-48c1-4943-afe2-99874faff8db']
+- **B-IB-0435 «Barranco del Puerto de Ramos» + B-IB-1956 «Vertical del Puerto de Ramos»** — d_min=146.7m — metricas_contradictorias
+    - B-IB-0435 · Málaga (Andalucía) · rm/desn/lonm={'rm': 26} · tramo=— · ids=['dc:23514', 'ib:barrancos:malaga:puerto_de_ramos', 'oc:cf368f21-2296-4545-bc11-292520e9aaf3']
+    - B-IB-1956 · Málaga (Andalucía) · rm/desn/lonm={'rm': 90} · tramo=— · ids=['ib:barrancos:malaga:vertical_puerto_ramos', 'oc:881e650a-3128-4d79-9b9b-50ef410827e4']
+- **B-IB-0326 «Ravin de Lekime» + B-IB-1237 «Barranco de Haraska»** — d_min=703.9m — POSIBLE_ERROR_DE_FUENTE:_misma_ficha_de_origen_con_nombres_no_compatibles
+    - B-IB-0326 · Pyrénées-Atlantiques (Francia) · rm/desn/lonm={'rm': 45, 'lonm': 1200} · tramo=— · ids=['dc:2992', 'ib:barrancosfra:pyreneesatlantiques:lekime', 'oc:54fafd19-78e2-4817-b690-2e84b1b37276']
+    - B-IB-1237 · Pyrénées-Atlantiques (Francia) · rm/desn/lonm={'rm': 15, 'desn': 450, 'lonm': 1300} · tramo=— · ids=['dc:2895', 'dc:2992', 'ib:barrancosfra:pyreneesatlantiques:haraska', 'oc:214717d0-5609-4909-9527-7f0dc35205a4']
+- **B-OC-0054 «Escarran» + B-OC-0140 «Gorges d'Escarran»** — d_min=351.7m — metricas_contradictorias
+    - B-OC-0054 · Haute-Garonne (Francia) · rm/desn/lonm={'rm': 30, 'desn': 300} · tramo=— · ids=['oc:20c71165-8311-4265-a6a4-f3eb1335692b']
+    - B-OC-0140 · Haute-Garonne (Francia) · rm/desn/lonm={'rm': 61} · tramo=— · ids=['dc:21990', 'oc:caac36d0-94a8-4fa5-9ebe-6c0f7dcb524c']
+- **B-IB-0531 «Pou de la Portella» + B-OC-0253 «Portella (Montserrat)»** — d_min=1104.5m — POSIBLE_ERROR_DE_FUENTE:_misma_ficha_de_origen_con_nombres_no_compatibles
+    - B-IB-0531 · Barcelona (Cataluña) · rm/desn/lonm={'rm': 30} · tramo=— · ids=['dc:24005', 'ib:barrancos:barcelona:portella_montserrat', 'oc:72d575ec-b561-474a-a61e-73c1674e93d8']
+    - B-OC-0253 · Barcelona (Cataluña) · rm/desn/lonm={'rm': 35} · tramo=— · ids=['dc:24005', 'oc:87a5c62e-d040-4885-8e1f-779cae05577a']
+- **B-IB-0943 «Barranc de Barretes» + B-IB-0944 «Canal lateral de Barretes»** — d_min=87.1m — metricas_contradictorias
+    - B-IB-0943 · Tarragona (Cataluña) · rm/desn/lonm={'rm': 21} · tramo=— · ids=['ib:barrancos:tarragona:barretes', 'oc:d93bc59b-4a86-4461-ba30-9dc0553b1a2d']
+    - B-IB-0944 · Tarragona (Cataluña) · rm/desn/lonm={'rm': 41} · tramo=— · ids=['ib:barrancos:tarragona:canal_barretes', 'oc:8e190989-6676-48b6-9ac3-f9c01edee723']
+- **B-IB-0889 «Barranco Estrecho» + B-OC-0009 «Estrechos de Balces»** — d_min=996.6m — tipo_de_nombre_distinto_(Barranco≠Gorgas), referencia_compartida_no_acredita_mismo_descenso
+    - B-IB-0889 · Huesca (Aragón) · rm/desn/lonm={'rm': 14} · tramo=— · ids=['dc:2807', 'ib:barrancos:huesca:estrecho', 'oc:60e77fc4-7cf5-4a69-9ad9-5a7dac518f2a']
+    - B-OC-0009 · Huesca (Aragón) · rm/desn/lonm={} · tramo=— · ids=['dc:2807', 'oc:a59c35d4-e96b-4f0b-9a06-31054a59e546']
+- **B-IB-1354 «Canal d Orió» + B-IB-1355 «Barranc d Orió»** — d_min=778.6m — metricas_contradictorias
+    - B-IB-1354 · Tarragona (Cataluña) · rm/desn/lonm={'rm': 50} · tramo=— · ids=['ib:barrancos:tarragona:canal_orio', 'oc:9ada7d0e-e00a-437c-9f96-7902e59fe086']
+    - B-IB-1355 · Tarragona (Cataluña) · rm/desn/lonm={'rm': 17} · tramo=— · ids=['ib:barrancos:tarragona:orio', 'oc:f84371c8-9605-4b9e-bb08-4c36cc0f3048']
+- **B-IB-0880 «Cañón del Pequeño Mascún» + B-OC-0019 «Mascun Ultimos Estrechos»** — d_min=538.8m — POSIBLE_ERROR_DE_FUENTE:_misma_ficha_de_origen_con_nombres_no_compatibles
+    - B-IB-0880 · Huesca (Aragón) · rm/desn/lonm={} · tramo=— · ids=['dc:2812', 'ib:barrancos:huesca:pequeno_mascun']
+    - B-OC-0019 · Huesca (Aragón) · rm/desn/lonm={'rm': 10} · tramo=— · ids=['dc:2812', 'oc:32ca1918-5fdc-442e-9c3f-25a4c7ea0c19']
+
+## (c) DISTINTOS — NO tocar (79)
+
+- **B-IB-0796 «Barranco Gallinés Inf» + B-OC-0029 «Gallines (inférieur)»** — d_min=540.9m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0796 · Huesca (Aragón) · rm/desn/lonm={'rm': 60} · tramo=['inf'] · ids=['dc:21535', 'ib:barrancos:huesca:gallines_inf', 'oc:e92f0e0a-0f83-4366-a9da-a394eeed3315']
+    - B-OC-0029 · Huesca (Aragón) · rm/desn/lonm={'rm': 60} · tramo=['inferieur'] · ids=['oc:cd1cdf61-eceb-4e6e-af26-bb552086894d']
+- **B-IB-0590 «Barranc de Riqüerna» + B-IB-1271 «Barranc de Riqüerna Superior»** — d_min=2280.9m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0590 · Lleida (Cataluña) · rm/desn/lonm={'rm': 25} · tramo=— · ids=['dc:23694', 'ib:barrancos:lleida:riquerna', 'oc:d9e3fadf-abd1-4fb9-b991-2639647f0c41']
+    - B-IB-1271 · Lleida (Cataluña) · rm/desn/lonm={} · tramo=['superior'] · ids=['dc:23998', 'ib:barrancos:lleida:riquerna_sup']
+- **B-IB-1428 «Barranco del Baulalastras Inferior» + B-IB-1429 «Barranco del Baulalastras Superior»** — d_min=1013.4m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-1428 · Cantabria (Cantabria) · rm/desn/lonm={'rm': 38} · tramo=['inferior'] · ids=['ib:barrancos:cantabria:baulalastras_inf', 'oc:6fb7c4b0-690a-455b-9867-a16d2b87ae7d']
+    - B-IB-1429 · Cantabria (Cantabria) · rm/desn/lonm={'rm': 24} · tramo=['superior'] · ids=['ib:barrancos:cantabria:baulalastras_sup', 'oc:5285868f-76a7-4c85-bc1a-c814cc0d7018']
+- **B-IB-0402 «Canyon de Ossèse Supérieur» + B-OC-0024 «Ossèse (sup)»** — d_min=349.6m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0402 · Ariège (Francia) · rm/desn/lonm={} · tramo=['superieur'] · ids=['dc:22445', 'ib:barrancosfra:ariege:ossese_sup']
+    - B-OC-0024 · Ariège (Francia) · rm/desn/lonm={'rm': 92, 'desn': 240} · tramo=['sup'] · ids=['oc:a5a1f17d-c9e5-4326-b2b3-09e3f3154713']
+- **B-IB-1517 «Barranco Baulaya Este» + B-IB-1518 «Barranco Baulaya Oeste»** — d_min=0.0m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-1517 · Bizkaia/Vizcaya (País Vasco) · rm/desn/lonm={'rm': 20} · tramo=['este'] · ids=['ib:barrancos:vizcaya:baulaya_este', 'oc:3dc1879a-e655-42fa-bb64-2d55fd98d9e2']
+    - B-IB-1518 · Bizkaia/Vizcaya (País Vasco) · rm/desn/lonm={'rm': 20} · tramo=['oeste'] · ids=['ib:barrancos:vizcaya:baulaya_oeste', 'oc:bf2da54f-d093-4c1f-b7de-9717da2c5952']
+- **B-IB-0796 «Barranco Gallinés Inf» + B-IB-0797 «Barranco Gallinés Sup»** — d_min=1602.9m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0796 · Huesca (Aragón) · rm/desn/lonm={'rm': 60} · tramo=['inf'] · ids=['dc:21535', 'ib:barrancos:huesca:gallines_inf', 'oc:e92f0e0a-0f83-4366-a9da-a394eeed3315']
+    - B-IB-0797 · Huesca (Aragón) · rm/desn/lonm={'rm': 40} · tramo=['sup'] · ids=['ib:barrancos:huesca:gallines_sup', 'oc:e729c143-c8ed-4912-bc5b-5a0f57f4a6a1']
+- **B-IB-0231 «Barranco de Saugué Superior» + B-IB-0233 «Barranco de Saugué Inferior»** — d_min=943.6m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0231 · Hautes-Pyrénées (Francia) · rm/desn/lonm={'rm': 25, 'desn': 240, 'lonm': 1000} · tramo=['superior'] · ids=['dc:21191', 'ib:barrancosfra:hautespyrenees:saugue_sup', 'oc:171f6087-7b15-4264-94a6-81b1684dcf8f']
+    - B-IB-0233 · Hautes-Pyrénées (Francia) · rm/desn/lonm={'rm': 52, 'desn': 165, 'lonm': 700} · tramo=['inferior'] · ids=['dc:2719', 'ib:barrancosfra:hautespyrenees:saugue_inf', 'oc:1b2dbad9-ac3b-4e30-a94d-1c1abf03ff7b']
+- **B-IB-0580 «Barranco de Fenollet Este» + B-IB-0605 «Barranco de Fenollet Oeste»** — d_min=384.0m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0580 · Lleida (Cataluña) · rm/desn/lonm={'rm': 40} · tramo=['este'] · ids=['dc:2722', 'ib:barrancos:lleida:fenollet_este', 'oc:470e7b2c-7025-4cf1-911a-3d9bf52e17b7']
+    - B-IB-0605 · Lleida (Cataluña) · rm/desn/lonm={'rm': 36} · tramo=['oeste'] · ids=['ib:barrancos:lleida:fenollet_oeste', 'oc:968d3a92-d815-497e-b5d0-357867be43c8']
+- **B-IB-0779 «Barranco de Trigás» + B-IB-1409 «Barranco de Trigás Superior»** — d_min=1307.2m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0779 · Huesca (Aragón) · rm/desn/lonm={'rm': 27} · tramo=— · ids=['dc:22589', 'ib:barrancos:huesca:trigas', 'oc:32d134ce-8477-4aec-9691-22e24ce579ef', 'oc:9a578c7c-3d5d-4d5b-b2f1-096053980246']
+    - B-IB-1409 · Huesca (Aragón) · rm/desn/lonm={} · tramo=['superior'] · ids=['ib:barrancos:huesca:trigas_sup']
+- **B-IB-0400 «Canyon de Ossèse Inférieur» + B-OC-0024 «Ossèse (sup)»** — d_min=1575.2m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0400 · Ariège (Francia) · rm/desn/lonm={'rm': 12, 'desn': 60, 'lonm': 300} · tramo=['inferieur'] · ids=['dc:21353', 'ib:barrancosfra:ariege:ossese_inf', 'oc:8ab5dc93-8eed-4894-8cf8-458c52a09b94']
+    - B-OC-0024 · Ariège (Francia) · rm/desn/lonm={'rm': 92, 'desn': 240} · tramo=['sup'] · ids=['oc:a5a1f17d-c9e5-4326-b2b3-09e3f3154713']
+- **B-IB-0793 «Barranco Omprio Sup» + B-IB-0794 «Barranco Sante u Omprio inf»** — d_min=1138.6m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0793 · Huesca (Aragón) · rm/desn/lonm={} · tramo=['sup'] · ids=['dc:22907', 'ib:barrancos:huesca:omprio_sup']
+    - B-IB-0794 · Huesca (Aragón) · rm/desn/lonm={'rm': 30} · tramo=['inf'] · ids=['dc:22930', 'ib:barrancos:huesca:sante', 'oc:015d25ff-c8f7-4a27-902d-a6922223dc0b', 'oc:28d785d9-33f4-46b0-9a61-cce445250612']
+- **B-IB-0290 «Ribeira de Vessadas inf» + B-IB-1570 «Ribeira de Vessadas Sup»** — d_min=1961.8m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0290 · Viseu (Portugal) · rm/desn/lonm={'rm': 12} · tramo=['inf'] · ids=['dc:21831', 'ib:portugal:viseu:vessadas_inf', 'oc:97a85411-4122-4979-b2a7-f0ca8dea38ec']
+    - B-IB-1570 · Viseu (Portugal) · rm/desn/lonm={} · tramo=['sup'] · ids=['ib:portugal:viseu:vessadas_sup']
+- **B-IB-0925 «Barranc de la Monrala Inf» + B-IB-0926 «Barranc de la Monrala Sup»** — d_min=969.2m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0925 · Tarragona (Cataluña) · rm/desn/lonm={'rm': 21} · tramo=['inf'] · ids=['dc:22644', 'ib:barrancos:tarragona:monrala_inf', 'oc:75c21630-5f88-47b3-90bb-a32b78003ff1']
+    - B-IB-0926 · Tarragona (Cataluña) · rm/desn/lonm={} · tramo=['sup'] · ids=['dc:23999', 'ib:barrancos:tarragona:monrala_sup']
+- **B-IB-1030 «Barranco de Chorreones» + B-IB-1635 «Barranco de Chorreones Inferior»** — d_min=613.3m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-1030 · Albacete (Castilla-La Mancha) · rm/desn/lonm={'rm': 28} · tramo=— · ids=['ib:barrancos:albacete:chorreones', 'oc:446cf0cd-71c5-402d-951d-a129999ee498']
+    - B-IB-1635 · Albacete (Castilla-La Mancha) · rm/desn/lonm={'rm': 28} · tramo=['inferior'] · ids=['ib:barrancos:albacete:chorretones_inf', 'oc:320c23bf-fbf0-4eab-a24a-81677fe28e29', 'oc:446cf0cd-71c5-402d-951d-a129999ee498']
+- **B-IB-0896 «Barranco Argatín Inferior» + B-IB-0898 «Barranco Argatín Sup»** — d_min=632.2m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0896 · Huesca (Aragón) · rm/desn/lonm={'rm': 7} · tramo=['inferior'] · ids=['ib:barrancos:huesca:argatin_inf', 'oc:40994f05-9a2d-4083-8623-61ac36fcef18']
+    - B-IB-0898 · Huesca (Aragón) · rm/desn/lonm={'rm': 25} · tramo=['sup'] · ids=['dc:22694', 'ib:barrancos:huesca:argatin_sup', 'oc:d891615c-7c0a-47a6-b790-4475e403a259']
+- **B-IB-0445 «Canyon du Tech» + B-OC-0079 «Tech (supérieur)»** — d_min=455.1m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0445 · Hautes-Pyrénées (Francia) · rm/desn/lonm={} · tramo=— · ids=['dc:21002', 'ib:barrancosfra:hautespyrenees:tech']
+    - B-OC-0079 · Hautes-Pyrénées (Francia) · rm/desn/lonm={'rm': 9, 'desn': 20, 'lonm': 300} · tramo=['superieur'] · ids=['dc:21002', 'oc:15375fda-d091-43c6-a085-d5730c686d80']
+- **B-OC-0410 «IP Barranco Medio Solana» + B-OC-0411 «IP Barranco Inferior»** — d_min=1145.0m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-OC-0410 · Huesca (Aragón) · rm/desn/lonm={'rm': 12} · tramo=['medio'] · ids=['oc:074588ff-3053-4a0f-9daa-1249f1f4932e']
+    - B-OC-0411 · Huesca (Aragón) · rm/desn/lonm={'rm': 13} · tramo=['inferior'] · ids=['oc:a697e356-655f-4834-807c-ff30c596c45f']
+- **B-IB-0431 «Barrancou des Tourettes Sup» + B-IB-0690 «Barrancou des Tourettes Inf»** — d_min=215.6m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0431 · Hautes-Pyrénées (Francia) · rm/desn/lonm={} · tramo=['sup'] · ids=['dc:2733', 'ib:barrancosfra:hautespyrenees:tourettes_sup']
+    - B-IB-0690 · Hautes-Pyrénées (Francia) · rm/desn/lonm={'rm': 21, 'lonm': 1000} · tramo=['inf'] · ids=['dc:2734', 'ib:barrancosfra:hautespyrenees:tourettes_inf', 'oc:88d49174-6627-4813-8b68-51ec142e4b18', 'oc:c7b8e2c9-b1d4-4e5b-837e-ce78bcd60dd8']
+- **B-IB-0737 «Barranco Ribeira do Côto de Boi» + B-IB-1567 «Ribeira do Côto de Boi Inferior»** — d_min=1344.9m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0737 · Aveiro (Portugal) · rm/desn/lonm={'rm': 30} · tramo=— · ids=['ib:portugal:aveiro:coto_boi', 'oc:b4afbf43-91fb-4db1-bb73-6e83c5db0e6c']
+    - B-IB-1567 · Aveiro (Portugal) · rm/desn/lonm={} · tramo=['inferior'] · ids=['ib:portugal:aveiro:coto_boi_inf']
+- **B-DC-0109 «Hortela parte 2» + B-DC-0110 «Hortela parte 3»** — d_min=421.7m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-DC-0109 · Madeira (Portugal) · rm/desn/lonm={'desn': 195, 'lonm': 550} · tramo=['2', 'parte'] · ids=['dc:22141']
+    - B-DC-0110 · Madeira (Portugal) · rm/desn/lonm={'desn': 300, 'lonm': 900} · tramo=['3', 'parte'] · ids=['dc:22142']
+- **B-IB-1265 «Barranc de Forques Inferior» + B-IB-1281 «Barranc de Forques Superior»** — d_min=1404.3m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-1265 · Lleida (Cataluña) · rm/desn/lonm={'rm': 30} · tramo=['inferior'] · ids=['ib:barrancos:lleida:forques_inf', 'oc:5c3a90b7-a9d5-4d82-be48-f2b4a521ab8f', 'oc:723379fc-98fd-4c9f-9506-7a6a856587c0']
+    - B-IB-1281 · Lleida (Cataluña) · rm/desn/lonm={} · tramo=['superior'] · ids=['ib:barrancos:lleida:forques_sup']
+- **B-IB-0797 «Barranco Gallinés Sup» + B-OC-0029 «Gallines (inférieur)»** — d_min=1100.3m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0797 · Huesca (Aragón) · rm/desn/lonm={'rm': 40} · tramo=['sup'] · ids=['ib:barrancos:huesca:gallines_sup', 'oc:e729c143-c8ed-4912-bc5b-5a0f57f4a6a1']
+    - B-OC-0029 · Huesca (Aragón) · rm/desn/lonm={'rm': 60} · tramo=['inferieur'] · ids=['oc:cd1cdf61-eceb-4e6e-af26-bb552086894d']
+- **B-IB-0868 «Canal d O Ciego» + B-IB-0869 «Canal d O Ciego Sur»** — d_min=16.0m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0868 · Huesca (Aragón) · rm/desn/lonm={'rm': 41} · tramo=['o'] · ids=['ib:barrancos:huesca:o_ciego', 'oc:387a37a0-924f-4683-b0e9-e8d81ea470fd']
+    - B-IB-0869 · Huesca (Aragón) · rm/desn/lonm={} · tramo=['o', 'sur'] · ids=['dc:22693', 'ib:barrancos:huesca:o_ciego_sur']
+- **B-IB-1866 «Barranco del Rey Superior» + B-IB-1867 «Barranco del Rey Inferior»** — d_min=2301.9m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-1866 · Santa Cruz de Tenerife (Canarias) · rm/desn/lonm={'rm': 60} · tramo=['superior'] · ids=['dc:24084', 'ib:barrancos:canarias:rey_superior', 'oc:54c4ecc2-87ee-4cc8-988f-a3a35f41ef1f']
+    - B-IB-1867 · Santa Cruz de Tenerife (Canarias) · rm/desn/lonm={'rm': 55} · tramo=['inferior'] · ids=['dc:23628', 'ib:barrancos:canarias:rey_inferior', 'oc:506d3e90-85f2-43e3-af7a-35ef46cb294f']
+- **B-IB-0468 «Barranco de Corvera III» + B-IB-0695 «Barranco de Corvera II»** — d_min=1581.7m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0468 · Cantabria (Cantabria) · rm/desn/lonm={} · tramo=['iii'] · ids=['ib:barrancos:cantabria:corvera']
+    - B-IB-0695 · Cantabria (Cantabria) · rm/desn/lonm={'rm': 7} · tramo=['ii'] · ids=['ib:barrancos:cantabria:corvera', 'oc:b71be2e1-012a-4581-b296-5c07b027c252']
+- **B-IB-1147 «Barranco de Carangas» + B-DC-0007 «Carangas (supérieur)»** — d_min=283.0m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-1147 · Asturias (Asturias) · rm/desn/lonm={'rm': 45} · tramo=— · ids=['dc:23726', 'ib:barrancos:asturias:carangas', 'oc:1180c2ce-d20a-43a6-be4e-6977e4fea1c4']
+    - B-DC-0007 · Asturias (Asturias) · rm/desn/lonm={} · tramo=['superieur'] · ids=['dc:23725']
+- **B-IB-0033 «Cañón de la Peonera Inferior» + B-DC-0036 «Peonera (supérieur)»** — d_min=1348.5m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0033 · Huesca (Aragón) · rm/desn/lonm={'rm': 4} · tramo=['inferior'] · ids=['dc:2788', 'ib:barrancos:huesca:peonera_inferior', 'oc:0bd48a7e-67b5-4775-99d9-9f82c2b053a0', 'oc:c86844e5-286d-42bf-b168-446fd30576d1']
+    - B-DC-0036 · Huesca (Aragón) · rm/desn/lonm={'rm': 6} · tramo=['superieur'] · ids=['dc:2787', 'oc:bd1c6f5e-8dc2-42c7-a1b3-cb94264f7d70']
+- **B-IB-0745 «Ruisseau de Coume Sup e Inf» + B-OC-0021 «Calahoure (inferiore)»** — d_min=858.4m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0745 · Haute-Garonne (Francia) · rm/desn/lonm={} · tramo=['inf', 'sup'] · ids=['dc:21571', 'ib:barrancosfra:hautegaronne:coume']
+    - B-OC-0021 · Haute-Garonne (Francia) · rm/desn/lonm={'rm': 46} · tramo=— · ids=['dc:21571', 'dc:21572', 'oc:8c0dd696-f786-4bce-9eba-95578940a3cf']
+- **B-IB-0068 «Barranco de Trigoniero» + B-IB-1399 «Barranco de Trigoniero Superior»** — d_min=2186.2m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0068 · Huesca (Aragón) · rm/desn/lonm={'rm': 22} · tramo=— · ids=['dc:2768', 'ib:barrancos:huesca:trigoniero', 'oc:a602606b-3918-4fd4-ae9e-09a0b439b9ec']
+    - B-IB-1399 · Huesca (Aragón) · rm/desn/lonm={} · tramo=['superior'] · ids=['ib:barrancos:huesca:trigoniero_sup']
+- **B-IB-1598 «Barranco de la Múga Superior» + B-DC-0085 «Cingle de Migdia»** — d_min=793.0m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-1598 · Pyrénées-Orientales (Francia) · rm/desn/lonm={'rm': 10} · tramo=['superior'] · ids=['dc:22542', 'ib:barrancosfra:pyreneesorientales:barranco_de_la_muga_superior', 'oc:8cd9ee2f-3718-4c7c-9e0b-5859d4c72fa6']
+    - B-DC-0085 · Pyrénées-Orientales (Francia) · rm/desn/lonm={} · tramo=— · ids=['dc:22542']
+- **B-IB-1874 «Barranco de Erques Superior» + B-IB-1875 «Barranco de Erques Medio»** — d_min=976.8m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-1874 · Santa Cruz de Tenerife (Canarias) · rm/desn/lonm={'rm': 80} · tramo=['superior'] · ids=['ib:barrancos:canarias:erques_sup', 'oc:691d60df-58ee-4aed-9907-ce1197538cd1']
+    - B-IB-1875 · Santa Cruz de Tenerife (Canarias) · rm/desn/lonm={'rm': 80} · tramo=['medio'] · ids=['ib:barrancos:canarias:erques_med', 'oc:ed7d408a-1992-467a-98c2-52d36d968ff4']
+- **B-DC-0105 «Agua Negra inferior» + B-DC-0136 «Agua Negra superior»** — d_min=1652.2m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-DC-0105 · Madeira (Portugal) · rm/desn/lonm={'desn': 235, 'lonm': 800} · tramo=['inferior'] · ids=['dc:22105']
+    - B-DC-0136 · Madeira (Portugal) · rm/desn/lonm={'desn': 350, 'lonm': 1600} · tramo=['superior'] · ids=['dc:23912']
+- **B-IB-0063 «Barranco del Trasito Inf» + B-IB-0804 «Barranco de Trásito Sup»** — d_min=985.4m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0063 · Huesca (Aragón) · rm/desn/lonm={'rm': 30} · tramo=['inf'] · ids=['dc:2964', 'ib:barrancos:huesca:trasito_inferior', 'oc:391d97e4-557c-4e6b-ad6c-0ccdce174463']
+    - B-IB-0804 · Huesca (Aragón) · rm/desn/lonm={'rm': 30} · tramo=['sup'] · ids=['dc:21905', 'ib:barrancos:huesca:trasito_sup', 'oc:06167836-9582-41e7-af2f-1750ff5a46cf']
+- **B-IB-1522 «Barranco De La Primera Boquera» + B-IB-1688 «Barranco De La Segunda Boquera»** — d_min=285.0m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-1522 · Alacant/Alicante (C. Valenciana) · rm/desn/lonm={'rm': 46} · tramo=['primera'] · ids=['ib:barrancos:alicante:barranco_de_la_primera_boquera', 'oc:c3f188d0-e846-43fe-ade3-9d22a4b24ecc']
+    - B-IB-1688 · Alacant/Alicante (C. Valenciana) · rm/desn/lonm={'rm': 22} · tramo=['segunda'] · ids=['ib:barrancos:alicante:boquera2', 'oc:c6ac013f-de62-4188-bf4b-00c6f7eafcb3']
+- **B-IB-0502 «Santa Caterina Inf o Font Seca» + B-OC-0227 «Santa Caterina»** — d_min=1350.4m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0502 · Barcelona (Cataluña) · rm/desn/lonm={} · tramo=['inf', 'o'] · ids=['ib:barrancos:barcelona:santa_caterina']
+    - B-OC-0227 · Barcelona (Cataluña) · rm/desn/lonm={'rm': 26} · tramo=— · ids=['oc:ea8d025e-7d10-43ce-9e01-6012b23c6b5b']
+- **B-IB-0416 «Gorges del Freser» + B-OC-0028 «Freser (sup)»** — d_min=1905.0m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0416 · Girona (Cataluña) · rm/desn/lonm={'rm': 28} · tramo=— · ids=['dc:21077', 'ib:barrancos:girona:freser', 'oc:a0d301b0-69af-42cc-a4c9-75fa2eea171f']
+    - B-OC-0028 · Girona (Cataluña) · rm/desn/lonm={'rm': 25} · tramo=['sup'] · ids=['oc:fe34509a-df73-4b92-9448-bc87a1a67f0a']
+- **B-IB-0400 «Canyon de Ossèse Inférieur» + B-IB-0402 «Canyon de Ossèse Supérieur»** — d_min=1250.2m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0400 · Ariège (Francia) · rm/desn/lonm={'rm': 12, 'desn': 60, 'lonm': 300} · tramo=['inferieur'] · ids=['dc:21353', 'ib:barrancosfra:ariege:ossese_inf', 'oc:8ab5dc93-8eed-4894-8cf8-458c52a09b94']
+    - B-IB-0402 · Ariège (Francia) · rm/desn/lonm={} · tramo=['superieur'] · ids=['dc:22445', 'ib:barrancosfra:ariege:ossese_sup']
+- **B-FC-0009 «Barranco del Ombliguillo 1» + B-FC-0010 «Barranco del Ombliguillo 2»** — d_min=1795.7m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-FC-0009 · Cuenca (Castilla-La Mancha) · rm/desn/lonm={} · tramo=['1'] · ids=—
+    - B-FC-0010 · Cuenca (Castilla-La Mancha) · rm/desn/lonm={} · tramo=['2'] · ids=—
+- **B-IB-0482 «Barranco de Malmarrui Sup e Inf» + B-OC-0171 «Malmarrui (Upper)»** — d_min=1622.5m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0482 · Huesca (Aragón) · rm/desn/lonm={'rm': 18} · tramo=['inf', 'sup'] · ids=['ib:barrancos:huesca:malmarrui', 'oc:2160f2a1-4eb5-47be-8dfb-5acf38017156', 'oc:aa0ec1fb-12fb-4eac-ae55-c0ddac5da3cc']
+    - B-OC-0171 · Huesca (Aragón) · rm/desn/lonm={'rm': 41} · tramo=['upper'] · ids=['oc:a816e355-4d26-4db1-9487-2cfd0e3af2ab']
+- **B-OC-0226 «Coma Alta» + B-OC-0246 «Coma d'en Pastor»** — d_min=1200.9m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-OC-0226 · Barcelona (Cataluña) · rm/desn/lonm={'rm': 43} · tramo=['alta'] · ids=['oc:2d8defc8-cea8-45ba-a501-17990e8342c0']
+    - B-OC-0246 · Barcelona (Cataluña) · rm/desn/lonm={} · tramo=— · ids=['oc:bc136af5-4d77-4e9e-b5e9-1e75a0758829']
+- **B-IB-0005 «Barranco de Consusa Inferior» + B-IB-0805 «Barranco de Consusa sup»** — d_min=1699.6m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0005 · Huesca (Aragón) · rm/desn/lonm={'rm': 30} · tramo=['inferior'] · ids=['dc:2963', 'ib:barrancos:huesca:consusa_inferior', 'oc:6fc8e788-a475-4837-bed8-66565de85fe9']
+    - B-IB-0805 · Huesca (Aragón) · rm/desn/lonm={'rm': 30} · tramo=['sup'] · ids=['dc:2962', 'ib:barrancos:huesca:consusa_sup', 'oc:b56c6a0b-447d-403a-83cc-d47159c24265']
+- **B-IB-0396 «Garganta Verde» + B-DC-0052 «Verde (superior)»** — d_min=948.5m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0396 · Cádiz (Andalucía) · rm/desn/lonm={'rm': 15} · tramo=— · ids=['dc:21651', 'ib:barrancos:cadiz:garganta_verde', 'oc:8812b989-f754-4bf0-be0b-7d44b74bcc2c']
+    - B-DC-0052 · Cádiz (Andalucía) · rm/desn/lonm={} · tramo=['superior'] · ids=['dc:24086']
+- **B-IB-0188 «Barranco Bitet Superior» + B-IB-0189 «Barranco del Bitet Inferior»** — d_min=1042.5m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0188 · Pyrénées-Atlantiques (Francia) · rm/desn/lonm={'rm': 32} · tramo=['superior'] · ids=['dc:2987', 'ib:barrancosfra:pyreneesatlantiques:bitet_superior', 'oc:26b797bd-5ad9-4080-bfcb-7f80cb224a94', 'oc:fc0c205a-b257-49ac-b7a2-d83a0640fa94']
+    - B-IB-0189 · Pyrénées-Atlantiques (Francia) · rm/desn/lonm={} · tramo=['inferior'] · ids=['dc:2725', 'ib:barrancosfra:pyreneesatlantiques:bitet_inferior']
+- **B-OC-0409 «IP BARRANCO TRAMO MEDIO BESERA» + B-OC-0411 «IP Barranco Inferior»** — d_min=1417.8m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-OC-0409 · Huesca (Aragón) · rm/desn/lonm={'rm': 16} · tramo=['medio', 'tramo'] · ids=['oc:89e6fe65-75b7-4040-b057-177a8a7e55b2']
+    - B-OC-0411 · Huesca (Aragón) · rm/desn/lonm={'rm': 13} · tramo=['inferior'] · ids=['oc:a697e356-655f-4834-807c-ff30c596c45f']
+- **B-IB-1771 «Barranco de Araca Inferior» + B-IB-1772 «Barranco de Araca»** — d_min=1472.8m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-1771 · Santa Cruz de Tenerife (Canarias) · rm/desn/lonm={'rm': 65} · tramo=['inferior'] · ids=['ib:barrancos:canarias:araca_inf', 'oc:a4e59131-71f3-4dcc-93a2-ef2f12f6b41f']
+    - B-IB-1772 · Santa Cruz de Tenerife (Canarias) · rm/desn/lonm={} · tramo=— · ids=['ib:barrancos:canarias:araca']
+- **B-IB-0898 «Barranco Argatín Sup» + B-ARC-0010 «Barranco Argantín»** — d_min=873.4m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0898 · Huesca (Aragón) · rm/desn/lonm={'rm': 25} · tramo=['sup'] · ids=['dc:22694', 'ib:barrancos:huesca:argatin_sup', 'oc:d891615c-7c0a-47a6-b790-4475e403a259']
+    - B-ARC-0010 · Huesca (Aragón) · rm/desn/lonm={} · tramo=— · ids=—
+- **B-DC-0108 «Hortela parte 1» + B-DC-0110 «Hortela parte 3»** — d_min=1117.8m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-DC-0108 · Madeira (Portugal) · rm/desn/lonm={'desn': 390, 'lonm': 1200} · tramo=['1', 'parte'] · ids=['dc:22140']
+    - B-DC-0110 · Madeira (Portugal) · rm/desn/lonm={'desn': 300, 'lonm': 900} · tramo=['3', 'parte'] · ids=['dc:22142']
+- **B-IB-1466 «Barranco del Zalama 1» + B-IB-1468 «Barranco Ilsos del Zalama»** — d_min=0.0m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-1466 · Bizkaia/Vizcaya (País Vasco) · rm/desn/lonm={'rm': 61} · tramo=['1'] · ids=['ib:barrancos:vizcaya:zalama1', 'oc:487489da-60c2-4782-b105-aea967c4ceb7']
+    - B-IB-1468 · Burgos (Castilla y León) · rm/desn/lonm={'rm': 61} · tramo=— · ids=['ib:barrancos:vizcaya:ilsos', 'oc:cb819316-87d3-4d08-997d-5928c4b5445c']
+- **B-IB-0651 «Canyon Isard Supérieur» + B-IB-1389 «Canyon Isard Inf»** — d_min=1332.5m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0651 · Ariège (Francia) · rm/desn/lonm={'rm': 20, 'lonm': 1100} · tramo=['superieur'] · ids=['ib:barrancosfra:ariege:isard_sup', 'oc:ff1e839e-8945-4c1c-81d5-6f2d6673ae03']
+    - B-IB-1389 · Ariège (Francia) · rm/desn/lonm={'rm': 28, 'lonm': 600} · tramo=['inf'] · ids=['ib:barrancosfra:ariege:isard_inf', 'oc:72373f99-3af6-47a2-9451-caee648c6fc9']
+- **B-IB-0746 «Ruisseau de Calahoure Sup e Inf» + B-OC-0021 «Calahoure (inferiore)»** — d_min=389.8m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0746 · Haute-Garonne (Francia) · rm/desn/lonm={'rm': 50, 'desn': 270} · tramo=['inf', 'sup'] · ids=['dc:21572', 'ib:barrancosfra:hautegaronne:calahoure', 'oc:889ce01a-7279-437b-94fc-e894d8eb3aaa']
+    - B-OC-0021 · Haute-Garonne (Francia) · rm/desn/lonm={'rm': 46} · tramo=— · ids=['dc:21571', 'dc:21572', 'oc:8c0dd696-f786-4bce-9eba-95578940a3cf']
+- **B-IB-0585 «Barranc de la Vinyassa o Cérvoles» + B-OSMC-0002 «Barranc de la Vinyasa»** — d_min=361.9m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0585 · Lleida (Cataluña) · rm/desn/lonm={'rm': 16} · tramo=['o'] · ids=['ib:barrancos:lleida:vinyassa', 'oc:601ea946-85f2-44de-bd89-728618bf6a89']
+    - B-OSMC-0002 · Lleida (Cataluña) · rm/desn/lonm={} · tramo=— · ids=—
+- **B-IB-0896 «Barranco Argatín Inferior» + B-ARC-0010 «Barranco Argantín»** — d_min=812.6m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0896 · Huesca (Aragón) · rm/desn/lonm={'rm': 7} · tramo=['inferior'] · ids=['ib:barrancos:huesca:argatin_inf', 'oc:40994f05-9a2d-4083-8623-61ac36fcef18']
+    - B-ARC-0010 · Huesca (Aragón) · rm/desn/lonm={} · tramo=— · ids=—
+- **B-IB-0279 «Canyon Rio Arado Inferior» + B-IB-0714 «Canyon Rio Arado Superior»** — d_min=1435.0m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0279 · Braga (Portugal) · rm/desn/lonm={'rm': 28} · tramo=['inferior'] · ids=['dc:21210', 'ib:portugal:braga:arado_inf', 'oc:6ecca0f0-8f5f-40a7-a45a-75cdedb9a958']
+    - B-IB-0714 · Braga (Portugal) · rm/desn/lonm={'rm': 47} · tramo=['superior'] · ids=['ib:portugal:braga:arado_sup', 'oc:a84dc7ff-fc09-4ef6-abd1-a3468aa1dff5']
+- **B-IB-0749 «Cascades de la Montagnette 1» + B-OC-0428 «Cascades d'Oô (supérieur)»** — d_min=765.9m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0749 · Haute-Garonne (Francia) · rm/desn/lonm={'rm': 80, 'desn': 200, 'lonm': 200} · tramo=['1'] · ids=['dc:21632', 'ib:barrancosfra:hautegaronne:montagnette_1', 'oc:b9a98523-06de-4c86-8160-4d8a1a00b762', 'oc:fed1ac9b-3d93-4941-b5b0-4238735ad29c']
+    - B-OC-0428 · Haute-Garonne (Francia) · rm/desn/lonm={'rm': 90, 'desn': 320, 'lonm': 350} · tramo=['superieur'] · ids=['oc:fed1ac9b-3d93-4941-b5b0-4238735ad29c']
+- **B-IB-0652 «Barranco de Calera» + B-IB-1484 «Barranco del Calera Inferior»** — d_min=11730.6m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0652 · Cantabria (Cantabria) · rm/desn/lonm={} · tramo=— · ids=['ib:barrancos:vizcaya:calera']
+    - B-IB-1484 · Cantabria (Cantabria) · rm/desn/lonm={'rm': 16} · tramo=['inferior'] · ids=['ib:barrancos:cantabria:calera_inf', 'oc:482136be-e428-4eca-90c2-9aafff598e4a', 'oc:7b2db4f2-7e4e-4450-adc2-026a9fc50ba3']
+- **B-IB-0722 «Río Frades Superior» + B-IB-0723 «Río Frades Inferior»** — d_min=1398.3m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0722 · Aveiro (Portugal) · rm/desn/lonm={'rm': 35} · tramo=['superior'] · ids=['ib:portugal:aveiro:frades_sup', 'oc:ce1e0c69-0a8b-4f65-90ef-ca13fa8e44fc']
+    - B-IB-0723 · Aveiro (Portugal) · rm/desn/lonm={'rm': 16} · tramo=['inferior'] · ids=['dc:21604', 'ib:portugal:aveiro:frades_inf', 'oc:aa9d1bfb-55b4-4d15-9a47-3ab29a7d0886']
+- **B-DC-0113 «Passo inferior» + B-DC-0114 «Passo Superieur»** — d_min=865.5m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-DC-0113 · Madeira (Portugal) · rm/desn/lonm={'desn': 205, 'lonm': 600} · tramo=['inferior'] · ids=['dc:22149']
+    - B-DC-0114 · Madeira (Portugal) · rm/desn/lonm={'desn': 405, 'lonm': 900} · tramo=['superieur'] · ids=['dc:22150']
+- **B-IB-1861 «Barranco de Orchilla» + B-IB-1862 «Barranco de Orchilla Superior»** — d_min=3681.3m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-1861 · Santa Cruz de Tenerife (Canarias) · rm/desn/lonm={'rm': 40} · tramo=— · ids=['ib:barrancos:canarias:orchilla', 'oc:859e0964-d394-426e-9942-0914b4710984']
+    - B-IB-1862 · Santa Cruz de Tenerife (Canarias) · rm/desn/lonm={'rm': 40} · tramo=['superior'] · ids=['ib:barrancos:canarias:orchilla_sup', 'oc:6859a0d4-4641-49e1-96fa-53704e9daa6f']
+- **B-IB-0426 «Barranco Rasa de Saltant Superior» + B-IB-0593 «Barranco Rasa de Saltant Inferior»** — d_min=442.9m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0426 · Lleida (Cataluña) · rm/desn/lonm={} · tramo=['superior'] · ids=['ib:barrancos:lleida:rasa_de_saltant_sup']
+    - B-IB-0593 · Lleida (Cataluña) · rm/desn/lonm={'rm': 28} · tramo=['inferior'] · ids=['dc:21246', 'ib:barrancos:lleida:rasa_de_saltant_inf', 'oc:9b7de0fa-725a-4997-9ae2-71051ed1b640', 'oc:a5cb7959-b617-418e-9751-cb97d2447a90', 'oc:c9a46517-be42-4aee-9819-5bca6a6d0769']
+- **B-DC-0017 «Formiga (superior)» + B-OC-0292 «Formiga (Cascadas)»** — d_min=3805.2m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-DC-0017 · Huesca (Aragón) · rm/desn/lonm={'rm': 8} · tramo=['superior'] · ids=['dc:2814', 'oc:ba5450fd-4056-407b-9fa0-dc3c291fdc17']
+    - B-OC-0292 · Huesca (Aragón) · rm/desn/lonm={} · tramo=— · ids=['oc:1b9bcfbf-2eaf-4c03-9324-2ecf8d1e9d4f']
+- **B-IB-0462 «Yera 2» + B-IB-0480 «Barranco Yera 1»** — d_min=1860.0m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0462 · Cantabria (Cantabria) · rm/desn/lonm={'rm': 36} · tramo=['2'] · ids=['ib:barrancos:cantabria:yera_2', 'oc:3de7e009-f4b4-4986-9fac-5060d47b5417', 'oc:c9404e57-a24c-4d02-908c-4227aecb32f9']
+    - B-IB-0480 · Cantabria (Cantabria) · rm/desn/lonm={} · tramo=['1'] · ids=['ib:barrancos:cantabria:yera_sup']
+- **B-OC-0408 «IP CANYON SUPERIOR» + B-OC-0411 «IP Barranco Inferior»** — d_min=2345.4m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-OC-0408 · Huesca (Aragón) · rm/desn/lonm={'rm': 13} · tramo=['superior'] · ids=['oc:942361c8-7efb-4d7b-867c-03f6de52dea6']
+    - B-OC-0411 · Huesca (Aragón) · rm/desn/lonm={'rm': 13} · tramo=['inferior'] · ids=['oc:a697e356-655f-4834-807c-ff30c596c45f']
+- **B-DC-0111 «Seixal superior» + B-DC-0112 «Seixal inferior»** — d_min=1762.1m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-DC-0111 · Madeira (Portugal) · rm/desn/lonm={'desn': 575, 'lonm': 2000} · tramo=['superior'] · ids=['dc:22144']
+    - B-DC-0112 · Madeira (Portugal) · rm/desn/lonm={'desn': 300, 'lonm': 1200} · tramo=['inferior'] · ids=['dc:22145']
+- **B-DC-0108 «Hortela parte 1» + B-DC-0109 «Hortela parte 2»** — d_min=698.4m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-DC-0108 · Madeira (Portugal) · rm/desn/lonm={'desn': 390, 'lonm': 1200} · tramo=['1', 'parte'] · ids=['dc:22140']
+    - B-DC-0109 · Madeira (Portugal) · rm/desn/lonm={'desn': 195, 'lonm': 550} · tramo=['2', 'parte'] · ids=['dc:22141']
+- **B-FC-0031 «Hoz Seca II» + B-FC-0034 «Hoz Seca I»** — d_min=5224.0m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-FC-0031 · Guadalajara (Castilla-La Mancha) · rm/desn/lonm={} · tramo=['ii'] · ids=—
+    - B-FC-0034 · Guadalajara (Castilla-La Mancha) · rm/desn/lonm={} · tramo=['i'] · ids=—
+- **B-IB-0194 «Barranc dels Cubars (superior)» + B-IB-0199 «Barranc dels Cubars (inferior)»** — d_min=2551.9m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0194 · Tarragona (Cataluña) · rm/desn/lonm={} · tramo=['superior'] · ids=['dc:2577', 'ib:barrancos:tarragona:cubars_superior']
+    - B-IB-0199 · Tarragona (Cataluña) · rm/desn/lonm={'rm': 45} · tramo=['inferior'] · ids=['dc:22485', 'ib:barrancos:tarragona:cubars_inferior', 'oc:a866ff8b-ab8b-40ea-b4c8-efa2de900e48']
+- **B-IB-0142 «Cañón del Dobra, Tramo I» + B-IB-0143 «Cañón del Dobra, Tramo II»** — d_min=6207.9m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0142 · Asturias (Asturias) · rm/desn/lonm={} · tramo=['i', 'tramo'] · ids=['ib:barrancos:asturias:dobrai']
+    - B-IB-0143 · Asturias (Asturias) · rm/desn/lonm={'rm': 10} · tramo=['ii', 'tramo'] · ids=['ib:barrancos:asturias:dobraii', 'oc:d39dca43-aac6-4d9a-924c-66fb5ff70a57']
+- **B-OC-0214 «Cao Medio (Bielsa)» + B-OC-0230 «Cao (Bielsa)»** — d_min=1988.7m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-OC-0214 · Huesca (Aragón) · rm/desn/lonm={'rm': 16} · tramo=['medio'] · ids=['oc:efd4d543-6484-4209-9e0b-c2c7e8c992d1']
+    - B-OC-0230 · Huesca (Aragón) · rm/desn/lonm={'rm': 26} · tramo=— · ids=['oc:407bdf7d-2b9d-4f70-8970-8c9269b86737']
+- **B-IB-0029 «Barranco de Formiga» + B-DC-0017 «Formiga (superior)»** — d_min=785.6m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0029 · Huesca (Aragón) · rm/desn/lonm={'rm': 8} · tramo=— · ids=['dc:2798', 'ib:barrancos:huesca:formiga', 'oc:ba5450fd-4056-407b-9fa0-dc3c291fdc17']
+    - B-DC-0017 · Huesca (Aragón) · rm/desn/lonm={'rm': 8} · tramo=['superior'] · ids=['dc:2814', 'oc:ba5450fd-4056-407b-9fa0-dc3c291fdc17']
+- **B-IB-0173 «Barranco de Vallegón - Superior» + B-IB-1649 «Barranco del Vallegón Inferior»** — d_min=959.9m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0173 · Asturias (Asturias) · rm/desn/lonm={'rm': 24} · tramo=['superior'] · ids=['dc:21648', 'ib:barrancos:asturias:vallegon_superior', 'oc:8faec28b-dc90-4f4a-894c-0935cb94cd5b']
+    - B-IB-1649 · Asturias (Asturias) · rm/desn/lonm={'rm': 33} · tramo=['inferior'] · ids=['ib:barrancos:asturias:vallegon_inf', 'oc:00bdb6e8-7a17-49ae-ad5a-ccbb88d82de1']
+- **B-IB-0036 «Cañon del Vero» + B-OC-0280 «Vero (Upper)»** — d_min=6583.0m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0036 · Huesca (Aragón) · rm/desn/lonm={} · tramo=— · ids=['dc:2789', 'ib:barrancos:huesca:vero', 'oc:7916130a-42c4-4b3b-be46-32aa836494ef']
+    - B-OC-0280 · Huesca (Aragón) · rm/desn/lonm={} · tramo=['upper'] · ids=['oc:06961f5d-02e7-47fd-a748-97687e45bdcc']
+- **B-IB-0328 «Garganta d Ossoue Sup» + B-IB-0715 «Garganta d Ossoue Inf»** — d_min=6147.8m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0328 · Hautes-Pyrénées (Francia) · rm/desn/lonm={'rm': 16, 'desn': 90} · tramo=['sup'] · ids=['dc:2720', 'ib:barrancosfra:hautespyrenees:ossoue_sup', 'oc:d97ba08a-30a8-41ab-87a6-80fda8133780']
+    - B-IB-0715 · Hautes-Pyrénées (Francia) · rm/desn/lonm={'rm': 12, 'desn': 70, 'lonm': 1200} · tramo=['inf'] · ids=['dc:2724', 'ib:barrancosfra:hautespyrenees:ossoue_inf', 'oc:54e5b9b2-0bc6-46d4-af31-9dd2d565cfca']
+- **B-IB-1424 «Barranco del Baden 2» + B-IB-1425 «Barranco del Baden»** — d_min=440.5m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-1424 · La Rioja (La Rioja) · rm/desn/lonm={'rm': 28} · tramo=['2'] · ids=['ib:barrancos:rioja:baden2', 'oc:873b14ab-d49c-40d2-ba32-6eb6ed70744a']
+    - B-IB-1425 · La Rioja (La Rioja) · rm/desn/lonm={'rm': 25} · tramo=— · ids=['ib:barrancos:rioja:baden', 'oc:c5d7aa07-cd38-4bf5-a61a-22de2d6adb54']
+- **B-OC-0043 «Belcaire (amont)» + B-OC-0044 «Belcaire (Aval)»** — d_min=604.8m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-OC-0043 · Ariège (Francia) · rm/desn/lonm={'rm': 25, 'desn': 150, 'lonm': 400} · tramo=['amont'] · ids=['oc:b0565de2-5b75-40a9-b8c4-9f6994560b56']
+    - B-OC-0044 · Ariège (Francia) · rm/desn/lonm={'rm': 35, 'desn': 250, 'lonm': 600} · tramo=['aval'] · ids=['dc:2438', 'dc:2487', 'oc:47fe7987-bdc3-45d2-8545-e0fb8656ff56']
+- **B-IB-1949 «Barranco de la Acedera» + B-IB-1950 «Barranco de la Acedera Inferior»** — d_min=593.3m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-1949 · Las Palmas (Canarias) · rm/desn/lonm={'rm': 65} · tramo=— · ids=['ib:barrancos:canarias:acedera', 'oc:ad29ae66-0b9f-435f-bcf9-688b3c27cfc6']
+    - B-IB-1950 · Las Palmas (Canarias) · rm/desn/lonm={'rm': 40} · tramo=['inferior'] · ids=['ib:barrancos:canarias:acedera_inf', 'oc:7d9dbd3d-9327-4176-8463-c4c9bbdd0f11']
+- **B-DES-0036 «Canyon de Roquelude» + B-DES-0038 «Canyon de Roquelude II»** — d_min=1199.1m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-DES-0036 · Aveyron (Francia) · rm/desn/lonm={} · tramo=— · ids=—
+    - B-DES-0038 · Aveyron (Francia) · rm/desn/lonm={} · tramo=['ii'] · ids=—
+- **B-IB-0352 «Barranco del Cerves» + B-IB-1142 «Barranco del Cerves Inferior»** — d_min=3055.6m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0352 · Ourense (Galicia) · rm/desn/lonm={'rm': 35} · tramo=— · ids=['dc:23618', 'ib:barrancos:ourense:cerves', 'oc:1adf5ad9-626a-4338-916a-f3463437e0d3']
+    - B-IB-1142 · Ourense (Galicia) · rm/desn/lonm={} · tramo=['inferior'] · ids=['ib:barrancos:ourense:cerves_inferior']
+- **B-IB-0369 «Barranco de Literola Inf» + B-IB-0370 «Barranco del Literola Superior»** — d_min=545.3m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0369 · Huesca (Aragón) · rm/desn/lonm={'rm': 20} · tramo=['inf'] · ids=['dc:22119', 'ib:barrancos:huesca:literola_inf', 'oc:e60dbddf-8430-43dc-9319-2894f596303e']
+    - B-IB-0370 · Huesca (Aragón) · rm/desn/lonm={'rm': 25} · tramo=['superior'] · ids=['ib:barrancos:huesca:literola_sup', 'oc:11ed506a-428e-48d1-bfad-d177ed02f72e']
+- **B-IB-0745 «Ruisseau de Coume Sup e Inf» + B-OC-0049 «Coume (supérieur)»** — d_min=398.3m — tramos_distintos_(superior/inferior…)_=_barrancos_distintos
+    - B-IB-0745 · Haute-Garonne (Francia) · rm/desn/lonm={} · tramo=['inf', 'sup'] · ids=['dc:21571', 'ib:barrancosfra:hautegaronne:coume']
+    - B-OC-0049 · Haute-Garonne (Francia) · rm/desn/lonm={'rm': 35, 'desn': 270, 'lonm': 1000} · tramo=['superieur'] · ids=['oc:7b43ab80-d55d-474b-b0cd-1522c9bb4d7a']
+
+## Pares con REFERENCIA DE FUENTE COMPARTIDA (26) — misma referencia ≠ mismo descenso; nunca se fusiona por esto
+
+- B-IB-0029 «Barranco de Formiga» + B-DC-0017 «Formiga (superior)» — d=785.6m — refs=oc:ba5450fd-4056-407b-9fa0-dc3c291fdc17 — núcleo igual: sí — tipo: ['barranco', None]
+- B-IB-0064 «Garganta de Mirabal» + B-DC-0031 «Miraval» — d=3390.6m — refs=dc:2961 — núcleo igual: no — tipo: ['gorga', None]
+- B-IB-0146 «Cañada del Royo» + B-FC-0012 «Cañada del Royo» — d=3986.9m — refs=oc:dff65959-7f6b-4732-ae95-0c5c715582ec — núcleo igual: sí — tipo: [None, None]
+- B-IB-0326 «Ravin de Lekime» + B-IB-1237 «Barranco de Haraska» — d=703.9m — refs=dc:2992 — núcleo igual: no — tipo: ['barranco', 'barranco']
+- B-IB-0340 «Barranco del río Xallas» + B-IB-1130 «Barranco Olimpo Vertical del Xallas» — d=297.3m — refs=dc:21645 — núcleo igual: no — tipo: ['barranco', 'barranco']
+- B-IB-0357 «Barranco de Althagneta» + B-IB-0706 «Canyon d Errekaltia» — d=847.6m — refs=dc:2957 — núcleo igual: no — tipo: ['barranco', None]
+- B-IB-0392 «Canyon de La HIllete» + B-DC-0082 «Hillette» — d=753.2m — refs=dc:22208 — núcleo igual: sí — tipo: [None, None]
+- B-IB-0445 «Canyon du Tech» + B-OC-0079 «Tech (supérieur)» — d=455.1m — refs=dc:21002 — núcleo igual: sí — tipo: [None, None]
+- B-IB-0468 «Barranco de Corvera III» + B-IB-0695 «Barranco de Corvera II» — d=1581.7m — refs=ib:barrancos:cantabria:corvera — núcleo igual: sí — tipo: ['barranco', 'barranco']
+- B-IB-0531 «Pou de la Portella» + B-OC-0253 «Portella (Montserrat)» — d=1104.5m — refs=dc:24005 — núcleo igual: no — tipo: [None, None]
+- B-IB-0637 «Barranco de la Fou» + B-IB-0638 «Barranco Cirerers» — d=457.2m — refs=ib:barrancos:castellon:fou — núcleo igual: no — tipo: ['barranco', 'barranco']
+- B-IB-0676 «Gorges de Galamus» + B-OC-0427 «Coumo Daniel» — d=168.0m — refs=oc:b2c27b09-e7ae-4e8f-bdb1-086e14316d64 — núcleo igual: no — tipo: ['gorga', None]
+- B-IB-0692 «Ruisseau du Cot» + B-OC-0048 «Cot» — d=440.1m — refs=dc:21195 — núcleo igual: sí — tipo: ['barranco', None]
+- B-IB-0724 «Barranco del Rio Teixeira» + B-OC-0002 «Texeira» — d=658.2m — refs=oc:2c6bdcb1-92ee-4cc7-8738-740e73f18b31 — núcleo igual: sí — tipo: ['barranco', None]
+- B-IB-0745 «Ruisseau de Coume Sup e Inf» + B-OC-0021 «Calahoure (inferiore)» — d=858.4m — refs=dc:21571 — núcleo igual: no — tipo: ['barranco', None]
+- B-IB-0746 «Ruisseau de Calahoure Sup e Inf» + B-OC-0021 «Calahoure (inferiore)» — d=389.8m — refs=dc:21572 — núcleo igual: no — tipo: ['barranco', None]
+- B-IB-0749 «Cascades de la Montagnette 1» + B-OC-0428 «Cascades d'Oô (supérieur)» — d=765.9m — refs=oc:fed1ac9b-3d93-4941-b5b0-4238735ad29c — núcleo igual: no — tipo: [None, None]
+- B-IB-0760 «Gorge D Arraouges» + B-DC-0077 «Arrouges» — d=790.5m — refs=dc:21089 — núcleo igual: sí — tipo: ['gorga', None]
+- B-IB-0878 «Barranco Loma de Güerga» + B-OC-0030 «Loma de Guega» — d=374.0m — refs=dc:21041 — núcleo igual: sí — tipo: ['barranco', None]
+- B-IB-0880 «Cañón del Pequeño Mascún» + B-OC-0019 «Mascun Ultimos Estrechos» — d=538.8m — refs=dc:2812 — núcleo igual: no — tipo: [None, 'gorga']
+- B-IB-0889 «Barranco Estrecho» + B-OC-0009 «Estrechos de Balces» — d=996.6m — refs=dc:2807 — núcleo igual: no — tipo: ['gorgabarranco', 'gorga']
+- B-IB-1030 «Barranco de Chorreones» + B-IB-1635 «Barranco de Chorreones Inferior» — d=613.3m — refs=oc:446cf0cd-71c5-402d-951d-a129999ee498 — núcleo igual: sí — tipo: ['barranco', 'barranco']
+- B-IB-1047 «Barranc del Bessó» + B-IB-1048 «Barranc del Bessó (afluente)» — d=522.5m — refs=ib:barrancos:alicante:besso — núcleo igual: no — tipo: ['barranco', 'barranco']
+- B-IB-1491 «Saltu el Caleyu y la Hoz de Miñances» + B-OC-0108 «Caleyu» — d=457.4m — refs=dc:22239 — núcleo igual: no — tipo: ['gorga', None]
+- B-IB-1598 «Barranco de la Múga Superior» + B-DC-0085 «Cingle de Migdia» — d=793.0m — refs=dc:22542 — núcleo igual: no — tipo: ['barranco', None]
+- B-IB-1704 «Barranco de los Poleos» + B-OC-0114 «Poleo» — d=1033.9m — refs=dc:22192 — núcleo igual: sí — tipo: ['barranco', None]
