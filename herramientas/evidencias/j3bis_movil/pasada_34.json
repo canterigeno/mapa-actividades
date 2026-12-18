@@ -1,0 +1,120 @@
+{
+ "pasada": 34,
+ "inicio_madrid": "2026-12-18 18:20:17",
+ "duracion_s": 38.2,
+ "codigo_salida": 0,
+ "resultado": "OK",
+ "espera": [
+  {
+   "modo": "CARGA NORMAL (trozos/) · móvil",
+   "desde": "justo antes de map.setView (performance.now() de la pagina)",
+   "ms_primera_capa23": 21,
+   "ms_estable_capa23": 2316,
+   "ms_primer_icono23": null,
+   "ms_estable_icono23": null,
+   "ms_primer_icono_visible23": null,
+   "control_muestreo_2500": {
+    "t": 2529,
+    "capa": 23,
+    "icono": 8,
+    "vis": 8
+   },
+   "control_viejo": {
+    "t_ini_ms": 2551,
+    "t_fin_ms": 2565,
+    "n": 23,
+    "bien": true
+   },
+   "control_resultado": "bien",
+   "primera_mayor_2500": false,
+   "lecturas": 9,
+   "cierre_ms": 2660,
+   "max_hueco_entre_lecturas_ms": 2213,
+   "huecos_mayores_200ms": [
+    {
+     "de": 103,
+     "a": 2316
+    }
+   ],
+   "tareas_largas": [
+    {
+     "ini": 104,
+     "dur": 2205
+    }
+   ],
+   "transiciones": [
+    {
+     "t": 21,
+     "capa": 23,
+     "icono": 8,
+     "vis": 8
+    }
+   ],
+   "en_capa": 23,
+   "faltan": [],
+   "zoom": 12,
+   "pantalla": "393x727",
+   "pedidos_trozos": 15,
+   "pedidos_datos": 0
+  },
+  {
+   "modo": "MODO RESPALDO (trozos/ da 404 → datos.json entero) · móvil",
+   "desde": "justo antes de map.setView (performance.now() de la pagina)",
+   "ms_primera_capa23": 21,
+   "ms_estable_capa23": 2678,
+   "ms_primer_icono23": null,
+   "ms_estable_icono23": null,
+   "ms_primer_icono_visible23": null,
+   "control_muestreo_2500": {
+    "t": 2618,
+    "capa": 23,
+    "icono": 8,
+    "vis": 8
+   },
+   "control_viejo": {
+    "t_ini_ms": 2577,
+    "t_fin_ms": 2618,
+    "n": 23,
+    "bien": true
+   },
+   "control_resultado": "bien",
+   "primera_mayor_2500": false,
+   "lecturas": 3,
+   "cierre_ms": 2678,
+   "max_hueco_entre_lecturas_ms": 2597,
+   "huecos_mayores_200ms": [
+    {
+     "de": 21,
+     "a": 2618
+    }
+   ],
+   "tareas_largas": [
+    {
+     "ini": -42,
+     "dur": 68
+    },
+    {
+     "ini": 63,
+     "dur": 2506
+    }
+   ],
+   "transiciones": [
+    {
+     "t": 21,
+     "capa": 23,
+     "icono": 8,
+     "vis": 8
+    }
+   ],
+   "en_capa": 23,
+   "faltan": [],
+   "zoom": 12,
+   "pantalla": "393x727",
+   "pedidos_trozos": 1,
+   "pedidos_datos": 1
+  }
+ ],
+ "fallos": [],
+ "evidencias": [],
+ "stderr": ""
+}
