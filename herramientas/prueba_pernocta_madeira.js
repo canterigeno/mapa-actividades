@@ -41,11 +41,19 @@ const srv = http.createServer((q, r) => {
   fs.readFile(f, (e, b) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, {'Content-Type': TIPOS[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-cache'}); r.end(b); });
 });
 const res = []; let mal = 0;
-const T0 = Date.now(); const ok = (c, txt) => { res.push((c ? '  ✔ ' : '  ✘ ') + txt); if (!c) mal++; if (process.env.TRAZA) console.error(((Date.now() - T0) / 1000).toFixed(1) + ' s', c ? 'ok' : 'MAL', txt.slice(0, 70)); };
+const EVID = process.env.EVID || '';              // J2-bis: si hay carpeta, al fallar una comprobación se guarda captura + consola + red de ese modo
+let PGA = null, EV = null, NFALLO = 0; const pend = [];
+const pasos = [];                                 // J2-bis: resultado de cada comprobación, por modo (para el registro numerado)
+let MODO_ACT = '';
+const T0 = Date.now(); const ok = (c, txt) => { res.push((c ? '  ✔ ' : '  ✘ ') + txt); pasos.push({modo: MODO_ACT, ok: !!c, txt: txt.slice(0, 300)}); if (!c) { mal++; if (EVID && PGA) { const n = ++NFALLO; try { fs.mkdirSync(EVID, {recursive: true}); } catch (e) {} pend.push(PGA.screenshot({path: path.join(EVID, `fallo_${n}.png`)}).catch(() => {})); if (EV) fs.writeFileSync(path.join(EVID, `fallo_${n}.json`), JSON.stringify({modo: MODO_ACT, comprobacion: txt, consola: EV.consola, red: EV.red}, null, 1)); } } if (process.env.TRAZA) console.error(((Date.now() - T0) / 1000).toFixed(1) + ' s', c ? 'ok' : 'MAL', txt.slice(0, 70)); };
 
 async function prueba(nombre, ctxOpc, url, modo) {
-  res.push(`\n== ${nombre} ==`); pedidos.trozos = 0; pedidos.datos = 0;
+  res.push(`\n== ${nombre} ==`); MODO_ACT = nombre; pedidos.trozos = 0; pedidos.datos = 0;
   const b = await chromium.launch(); const ctx = await b.newContext(Object.assign({serviceWorkers: 'block', locale: 'es-ES', timezoneId: 'Europe/Madrid'}, ctxOpc)); const pg = await ctx.newPage(); const err = [];
+  PGA = pg; EV = {consola: [], red: []};
+  pg.on('console', m => EV.consola.push(m.type() + ': ' + m.text().slice(0, 300)));
+  pg.on('response', r => { if (r.status() >= 400) EV.red.push(r.status() + ' ' + r.url()); });
+  pg.on('requestfailed', r => EV.red.push('FALLO ' + r.url()));
   await ctx.route(u => !/^http:\/\/127\.0\.0\.1[:/]/.test(u.href), r => r.abort());   // sin red exterior (teselas del fondo, etc.)
   let navs = 0; pg.on('framenavigated', f => { if (f === pg.mainFrame() && ++navs > 1) err.push('la página navegó sola a ' + f.url()); });
   pg.on('pageerror', e => err.push('pageerror: ' + e.message));
@@ -125,6 +133,8 @@ async function prueba(nombre, ctxOpc, url, modo) {
     SIN_TROZOS = true;
     await prueba('MODO RESPALDO (trozos/ da 404 → datos.json entero) · móvil', devices['Pixel 5'], base + '/index.html', 'respaldo');
   } catch (e) { ok(false, 'la prueba se rompió: ' + (e && e.stack || e)); }
+  await Promise.all(pend);
+  if (process.env.PASOS_JSON) fs.writeFileSync(process.env.PASOS_JSON, JSON.stringify(pasos));
   srv.close();
   console.log(res.join('\n'));
   console.log(mal ? `\nRESULTADO: ${mal} comprobación/es FALLAN` : '\nRESULTADO: todo bien');

@@ -1,0 +1,21 @@
+### MUTA=pin
+  ✘ las 30 ferratas con cierre pasan los filtros de la interfaz (VIS) — FUERA: F-OSM-0002, F-OSM-0031, F-OSM-0044, F-OSM-0049, F-OSM-0065, F-OSM-0072, F-C2C-1370001, F-MM-0002, F-MM-0010, F-MM-0013, F-MM-0016, F-MM-0019, F-MM-0048, F-DEA-0004, F-DEA-0006, 
+  ✘ los 30 marcadores están en la capa del mapa — FALTAN: F-OSM-0002, F-OSM-0031, F-OSM-0044, F-OSM-0049, F-OSM-0065, F-OSM-0072, F-C2C-1370001, F-MM-0002, F-MM-0010, F-MM-0013, F-MM-0016, F-MM-0019, F-MM-0048, F-DEA-0004, F-DEA-0006, F-DEA-0016, F-DEA-00
+  ✘ centrando el mapa en cada una (zoom 15), el PIN de la ferrata cerrada está pintado en pantalla: 0 de 30 — SIN PIN: F-OSM-0002, F-OSM-0031, F-OSM-0044, F-OSM-0049, F-OSM-0065, F-OSM-0072, F-C2C-1370001, F-MM-0002, F-MM-0010, F-MM-0013, F-MM-0016, F-MM-
+  ✘ las 30 ferratas con cierre pasan los filtros de la interfaz (VIS) — FUERA: F-OSM-0002, F-OSM-0031, F-OSM-0044, F-OSM-0049, F-OSM-0065, F-OSM-0072, F-C2C-1370001, F-MM-0002, F-MM-0010, F-MM-0013, F-MM-0016, F-MM-0019, F-MM-0048, F-DEA-0004, F-DEA-0006, 
+  ✘ los 30 marcadores están en la capa del mapa — FALTAN: F-OSM-0002, F-OSM-0031, F-OSM-0044, F-OSM-0049, F-OSM-0065, F-OSM-0072, F-C2C-1370001, F-MM-0002, F-MM-0010, F-MM-0013, F-MM-0016, F-MM-0019, F-MM-0048, F-DEA-0004, F-DEA-0006, F-DEA-0016, F-DEA-00
+  ✘ centrando el mapa en cada una (zoom 15), el PIN de la ferrata cerrada está pintado en pantalla: 0 de 30 — SIN PIN: F-OSM-0002, F-OSM-0031, F-OSM-0044, F-OSM-0049, F-OSM-0065, F-OSM-0072, F-C2C-1370001, F-MM-0002, F-MM-0010, F-MM-0013, F-MM-0016, F-MM-
+  ✘ las 30 ferratas con cierre pasan los filtros de la interfaz (VIS) — FUERA: F-OSM-0002, F-OSM-0031, F-OSM-0044, F-OSM-0049, F-OSM-0065, F-OSM-0072, F-C2C-1370001, F-MM-0002, F-MM-0010, F-MM-0013, F-MM-0016, F-MM-0019, F-MM-0048, F-DEA-0004, F-DEA-0006, 
+  ✘ los 30 marcadores están en la capa del mapa — FALTAN: F-OSM-0002, F-OSM-0031, F-OSM-0044, F-OSM-0049, F-OSM-0065, F-OSM-0072, F-C2C-1370001, F-MM-0002, F-MM-0010, F-MM-0013, F-MM-0016, F-MM-0019, F-MM-0048, F-DEA-0004, F-DEA-0006, F-DEA-0016, F-DEA-00
+  ✘ centrando el mapa en cada una (zoom 15), el PIN de la ferrata cerrada está pintado en pantalla: 0 de 30 — SIN PIN: F-OSM-0002, F-OSM-0031, F-OSM-0044, F-OSM-0049, F-OSM-0065, F-OSM-0072, F-C2C-1370001, F-MM-0002, F-MM-0010, F-MM-0013, F-MM-0016, F-MM-
+RESULTADO: 9 comprobación/es FALLAN
+### MUTA=destino
+  ✘ destino del botón de PARKING = (plat, plon) de la ficha: [41.7128,-7.8277] esperado [41.712,-7.8249]
+  ✘ los dos destinos de la ficha NO son el mismo par latitud-longitud
+  ✘ destino del botón de PARKING = (plat, plon) de la ficha: [41.7128,-7.8277] esperado [41.712,-7.8249]
+  ✘ los dos destinos de la ficha NO son el mismo par latitud-longitud
+  ✘ destino del botón de PARKING = (plat, plon) de la ficha: [41.7128,-7.8277] esperado [41.712,-7.8249]
+  ✘ los dos destinos de la ficha NO son el mismo par latitud-longitud
+RESULTADO: 6 comprobación/es FALLAN
+
+[exited with code 0]
