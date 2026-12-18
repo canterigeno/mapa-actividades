@@ -1,0 +1,32 @@
+# Azores barrancos v3 (M13-quater) — corrige el «sin OK» de Dot (12:17)
+
+Fecha: 2026-12-18 13:03 (Madrid). Rama `ampliacion-barrancos-azores-v3` sobre `ampliacion-barrancos-azores-v2` f07e608c. Solo PRUEBAS; main intacto (7369a498).
+
+## Qué cambia
+
+1. **app.js**: único cambio = `gpsPuntos()` idéntica línea a línea a la de dedup-barrancos-v6 08e62c3b (comprobado por comparación de texto: IDÉNTICA). No se tocó nada más.
+2. **Duda en el botón y en el enlace de Acceso** (Cedros Inferior B-DC-0152, Salto inferior B-DC-0174): la procedencia del enlace (`x.fu`) pasa a «Descente-Canyon · sin contrastar: mismo punto que <otra ficha>». Resultado real (código real de app.js): el botón ya no dice «GPS al inicio del barranco» sino «GPS al inicio de otra ficha (coordenada de otra ficha, sin verificar para este tramo)», y el enlace «Inicio del barranco» de Acceso lleva la procedencia con «sin contrastar». Pin y GPS se conservan; no se funden.
+3. **Misma regla en las 42**: 8 fichas con el inicio en duda (punto compartido, o OpenCanyon a más de 150 m). Tabla abajo. LÍMITE: `gpsPuntos()` de v6 solo avisa junto al botón cuando la procedencia dice «sin contrastar / otro tramo / zona alternativa», y su rótulo diría «de otra ficha», que en las 6 de OpenCanyon-lejos sería falso (el punto es el propio de Descente-Canyon). En esas 6 la duda va en el enlace de Acceso («inicio sin comprobar: OpenCanyon lo sitúa a unos N m») y en el aviso largo, no junto al botón. Si Dot lo quiere también junto al botón, hace falta ampliar `gpsPuntos()` (cambio común con M4, no lo hago por mi cuenta).
+4. **Salidas al mar**: en Alquevins inferior (B-DC-0140) y Barrosas (B-DC-0143) se enlaza la Resolução do Conselho de Ministros n.º 136/2024, de 16 de outubro (PSOEM-Açores), URL del BUZÓN de Dot. Se dice qué acredita (que el barranco desemboca en la costa/mar) y qué no (que el acceso esté abierto o permitido hoy). Honestidad: la página de DRE exige JavaScript y mi lector devolvió 0 caracteres; la copia tretas dio 403; solo una búsqueda web confirma que el plan trata el canyoning de las ribeiras de Alquevins y Barrosas (Flores). No he leído el texto íntegro y la nota lo dice. Permiso y apertura siguen «sin comprobar». Las otras 9 fichas marcadas «mar» conservan solo «sin comprobar» (no se nombran en esa resolución que yo sepa).
+5. **«Diário da República no localizado»** quitado de las 42 notas (ahora «guía por barranco no localizada»); cada nota dice solo lo comprobado en esa ficha.
+6. **Algares B-DC-0139** (rápel máximo vacío, discrepancia anotada): tres referencias con sus medidas — Descente-Canyon v4a4IV, cascada 81 m (altura de cascada, no rápel), cuerda 68 m; OpenCanyon v5a4IV, rápel 35 m, cuerda 1x45+1x40, edición 01-11-2026; topo de canyonauten (datos de 2014), un tramo rotulado de 37 m (dato de la auditoría de Dot; yo no lo he leído: el hook bloquea ese dominio). 35 y 37 m no coinciden y pueden ser versiones o tramos distintos del recorrido: no se elige.
+
+## Pruebas (datos y código reales)
+
+- Ids únicos; 42 filas B-DC-0138..0179; `partir_datos.py --comprobar` = trozos al día.
+- `gpsPuntos`, `enl`, `gpsDeEnlace` del app.js real sobre las 42 filas: todas generan botones sin «undefined»; B-DC-0152 y B-DC-0174 con la duda junto al botón y sin «inicio del barranco»; 0 notas con «Diário da República no localizado».
+
+## Tabla de las 42: rótulo del botón antes/después y destino
+
+| id | nombre | procedencia del enlace antes → después | botón GPS antes → después | destino (lat, lon) |
+|---|---|---|---|---|
+| B-DC-0139 | Algares | Descente-Canyon → Descente-Canyon · inicio sin comprobar: OpenCanyon lo sitúa a unos 348 m | GPS al inicio del barranco (según la fuente) → GPS al inicio del barranco (según la fuente); la duda va en el enlace de Acceso (gpsPuntos de v6 solo avisa junto al botón con «sin contrastar» y su rótulo diría «de otra ficha», falso aquí) | 39.444115, -31.174006 |
+| B-DC-0147 | Caldeiroes Inferior | Descente-Canyon → Descente-Canyon · inicio sin comprobar: OpenCanyon lo sitúa a unos 452 m | GPS al inicio del barranco (según la fuente) → GPS al inicio del barranco (según la fuente); la duda va en el enlace de Acceso (gpsPuntos de v6 solo avisa junto al botón con «sin contrastar» y su rótulo diría «de otra ficha», falso aquí) | 37.841614, -25.26705 |
+| B-DC-0148 | Cao Superior | Descente-Canyon → Descente-Canyon · inicio sin comprobar: OpenCanyon lo sitúa a unos 349 m | GPS al inicio del barranco (según la fuente) → GPS al inicio del barranco (según la fuente); la duda va en el enlace de Acceso (gpsPuntos de v6 solo avisa junto al botón con «sin contrastar» y su rótulo diría «de otra ficha», falso aquí) | 39.464302, -31.242064 |
+| B-DC-0152 | Cedros Inferior | Descente-Canyon → Descente-Canyon · sin contrastar: mismo punto que Salto inferior (B-DC-0174) | GPS al inicio del barranco (según la fuente) → GPS al inicio de otra ficha (coordenada de otra ficha, sin verificar para este tramo) | 38.571079, -27.903864 |
+| B-DC-0153 | Cedros Medio | Descente-Canyon → Descente-Canyon · inicio sin comprobar: OpenCanyon lo sitúa a unos 165 m | GPS al inicio del barranco (según la fuente) → GPS al inicio del barranco (según la fuente); la duda va en el enlace de Acceso (gpsPuntos de v6 solo avisa junto al botón con «sin contrastar» y su rótulo diría «de otra ficha», falso aquí) | 38.575588, -27.902054 |
+| B-DC-0160 | Grande Superior – Lombadas | Descente-Canyon → Descente-Canyon · inicio sin comprobar: OpenCanyon lo sitúa a unos 173 m | GPS al inicio del barranco (según la fuente) → GPS al inicio del barranco (según la fuente); la duda va en el enlace de Acceso (gpsPuntos de v6 solo avisa junto al botón con «sin contrastar» y su rótulo diría «de otra ficha», falso aquí) | 37.77647, -25.46023 |
+| B-DC-0174 | Salto inferior | Descente-Canyon → Descente-Canyon · sin contrastar: mismo punto que Cedros Inferior (B-DC-0152) | GPS al inicio del barranco (según la fuente) → GPS al inicio de otra ficha (coordenada de otra ficha, sin verificar para este tramo) | 38.571079, -27.903864 |
+| B-DC-0176 | Salto Superior | Descente-Canyon → Descente-Canyon · inicio sin comprobar: OpenCanyon lo sitúa a unos 191 m | GPS al inicio del barranco (según la fuente) → GPS al inicio del barranco (según la fuente); la duda va en el enlace de Acceso (gpsPuntos de v6 solo avisa junto al botón con «sin contrastar» y su rótulo diría «de otra ficha», falso aquí) | 38.570892, -27.880939 |
+
+Las otras 34 fichas no cambian de botón ni de procedencia.
