@@ -241,6 +241,27 @@ for n,t in a.items(): open(os.path.join(${JSON.stringify(tmp)},n),'w',encoding='
     { const e = cx.enl(txt('B-IB-1047', 'acceso')); const ini = e.filter(x => /Inicio del barranco/.test(x.t));
       ok(ini.length === 1, '(q) Bessó (v8): un solo enlace de inicio, el de su propia ficha (c6fabbcb): ' + ini.map(x => x.fu).join(' / '));
       const h = cx.gpsPuntos({t: 'b', id: 'B-IB-1047', ofc: null, acc: e}); ok(h.length > 0 && !/undefined/.test(h), '(q) Bessó: gpsPuntos genera los botones de GPS'); }
+    // (u) v9: gpsPuntos IDÉNTICA a la de Compartida\gpsPuntos-azores-v4.js (piloto 1) y rótulo propio en el parking del afluente de Bessó
+    { const fnC = fs.readFileSync('G:/Mi unidad/Compartida/gpsPuntos-azores-v4.js', 'utf8').replace(/\s+$/, '');
+      ok(crypto.createHash('sha256').update(fs.readFileSync('G:/Mi unidad/Compartida/gpsPuntos-azores-v4.js')).digest('hex') === '28a3db4d2bdef122f7592cce8a31663cddae1ce8ccde8f6e0aa7f36215ca6158', '(u) Compartida\\gpsPuntos-azores-v4.js con el SHA-256 declarado');
+      ok(fuente('gpsPuntos').trim() === fnC.trim(), '(u) gpsPuntos de app.js idéntica, por texto, a la de Azores v4');
+      const e4 = (fu, t) => cx.enl('OpenCanyon' + (fu ? ' (' + fu + ')' : '') + '|' + (t || 'Inicio del barranco') + ' (42.1, -0.1)|https://www.google.com/maps?q=42.1,-0.1');
+      const g4 = fu => cx.gpsPuntos({t: 'b', id: 'X', ofc: null, acc: e4(fu)});
+      ok(/GPS al inicio del barranco/.test(g4('')) && !/sin /.test(g4('')), '(u) sin marca: rótulo normal');
+      ok(/GPS orientativo · inicio sin comprobar/.test(g4('inicio sin comprobar: OpenCanyon lo situa a unos 80 m')) && !/otra ficha/.test(g4('inicio sin comprobar: OpenCanyon lo situa a unos 80 m')), '(u) «inicio sin comprobar» -> GPS orientativo, sin «otra ficha»');
+      ok(/GPS alternativo al inicio/.test(g4('zona alternativa')) && !/de otra ficha/.test(g4('zona alternativa')), '(u) «zona alternativa» -> GPS alternativo, ya no «de otra ficha»');
+      ok(/GPS al inicio de otra ficha/.test(g4('sin contrastar: mismo punto')) && /GPS al inicio del tramo inferior/.test(g4('tramo inferior')), '(u) «sin contrastar» y «tramo inferior» conservan su rótulo de otra ficha/tramo');
+      // fichaParkings REAL con los datos reales de Bessó (B-IB-1047) y del afluente (B-IB-1048)
+      const cp2 = {}; vm.createContext(cp2); Object.assign(cp2, {ir: (la, lo) => `https://g/?q=${la},${lo}`, GPSI: '', MIOS: {}, PK: {s: {t: 'Parking de arriba', ic: 'P↑', col: '#000', sub: 'inicio'}, i: {t: 'Parking de abajo', ic: 'P↓', col: '#000', sub: 'salida'}}, PK_PIE: {}, PKDED_COL: '#e', pkDedRe: /^\s*\[deducido[^\]]*\]/i, pkSARe: /^$/, esc: x => String(x),
+        encA: (...a) => a.join('|'), pkSA: () => false, fichaOfc: () => '', apxLinea: () => '', gpsPuntos: () => '', marcaIF: () => '', nomPk: () => 'parking', yaPropuesto: () => false, pkCoincide: () => false, pkDedTxt: () => ''});
+      vm.runInContext(/const pkUno = [^\n]*/.exec(fs.readFileSync(path.join(RAIZ, 'app.js'), 'utf8'))[0], cp2);
+      for (const n of ['origen', 'fichaParkings']) vm.runInContext(fuente(n), cp2);
+      const fp = id => { const r = fila(id); return cp2.fichaParkings({t: 'b', id, comb: '', ps: {la: r[C.ps_lat], lo: r[C.ps_lon], fu: r[C.ps_fu]}, pi: null}); };
+      const f1 = fp('B-IB-1047'), f2 = fp('B-IB-1048');
+      ok(/GPS al parking del afluente · sin comprobar para este tramo<\/a>/.test(f1) && /q=38\.428382,-0\.715908/.test(f1), '(u) Bessó: el botón «GPS al parking» dice en su propio rótulo «del afluente · sin comprobar para este tramo» y conserva el destino 38.428382,-0.715908');
+      ok(/GPS al parking<\/a>/.test(f2) && !/afluente · sin comprobar/.test(f2) && /q=38\.428382,-0\.715909/.test(f2), '(u) afluente B-IB-1048: botón «GPS al parking» normal (es su propio parking), mismo destino');
+      const otros = d.rows.filter(r => r[C.t] === 'b' && !oc(r) && /afluente/i.test(String(r[C.ps_fu])) && /sin comprobar para este tramo/i.test(String(r[C.ps_fu]))).map(r => r[C.id]);
+      ok(JSON.stringify(otros) === JSON.stringify(['B-IB-1047']), '(u) el rótulo nuevo solo afecta a B-IB-1047: ' + otros.join(',')); }
     // (r) identificación y ficha completa de las 8 con trozos y con datos.json entero (cada id abre su propia ficha)
     const C7 = PARES7.flat().map(x => [x, x, 'v7: ' + x + ' abre su propia ficha']);
     await prueba('v7 con trozos', modoTrozos(ix, path.join(RAIZ, 'trozos')), C7);
