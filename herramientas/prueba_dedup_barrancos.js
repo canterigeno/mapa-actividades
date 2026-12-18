@@ -219,7 +219,7 @@ for n,t in a.items(): open(os.path.join(${JSON.stringify(tmp)},n),'w',encoding='
     ok(/GPS al inicio del barranco/.test(h2) && /GPS al final del barranco/.test(h2) && !/sin verificar/.test(h2), '(m) ficha normal: botones «inicio/final del barranco» sin nota (no cambia)');
     // (n) otras fichas con el mismo patrón (procedencia dudosa en un enlace «Inicio/Fin»): solo B-IB-1635
     const raros = d.rows.filter(r => r[C.t] === 'b' && !oc(r) && cx.enl(r[C.acceso]).some(x => /sin contrastar|otro tramo|tramo (superior|inferior|medio)|zona alternativa/i.test(x.fu) && /inicio|\bfin(al)?\b/i.test(x.t))).map(r => r[C.id]).sort();
-    ok(JSON.stringify(raros) === JSON.stringify(['B-IB-0146', 'B-IB-1047', 'B-IB-1635']), '(n) fichas con enlace Inicio/Fin de procedencia dudosa = B-IB-0146 (zona alternativa, con ofc), B-IB-1047 (Bessó, otra ficha OpenCanyon, v7) y B-IB-1635: ' + raros.join(','));
+    ok(JSON.stringify(raros) === JSON.stringify(['B-IB-0146', 'B-IB-1635']), '(n) fichas con enlace Inicio/Fin de procedencia dudosa = B-IB-0146 (zona alternativa, con ofc) y B-IB-1635 (desde v8 ya no B-IB-1047: su enlace es el de su propia ficha): ' + raros.join(','));
     // (o) contador del informe v6: grupos = a + b + c
     const inf5 = lee(path.join(RAIZ, 'propuestas', 'dedup-barrancos-v6-2026-12-18.json')); const r6 = inf5.resumen; ok(r6.grupos === r6.a_fusionar + r6.b_dudosos + r6.c_distintos && r6.a_fusionar === inf5.a_mismo_casi_seguro.length && r6.b_dudosos === inf5.b_dudosos.length && r6.c_distintos === inf5.c_distintos_no_tocar.length, '(o) informe v6: contador de grupos regenerado (' + JSON.stringify(r6) + ')'); }
   // ---------- v7 (2026-12-18, Director 09:45 tras Dot 09:16): regresión ----------
@@ -239,7 +239,7 @@ for n,t in a.items(): open(os.path.join(${JSON.stringify(tmp)},n),'w',encoding='
     const cx = {}; vm.createContext(cx); cx.ir = (la, lo) => `https://g/?q=${la},${lo}`; cx.GPSI = '';
     for (const n of ['enl', 'gpsDeEnlace', 'gpsPuntos']) vm.runInContext(fuente(n), cx);
     { const e = cx.enl(txt('B-IB-1047', 'acceso')); const ini = e.filter(x => /Inicio del barranco/.test(x.t));
-      ok(ini.length === 2 && new Set(ini.map(x => x.t + '|' + x.fu)).size === 2, '(q) Bessó: los dos enlaces de inicio tienen etiqueta distinta: ' + ini.map(x => x.fu).join(' / '));
+      ok(ini.length === 1, '(q) Bessó (v8): un solo enlace de inicio, el de su propia ficha (c6fabbcb): ' + ini.map(x => x.fu).join(' / '));
       const h = cx.gpsPuntos({t: 'b', id: 'B-IB-1047', ofc: null, acc: e}); ok(h.length > 0 && !/undefined/.test(h), '(q) Bessó: gpsPuntos genera los botones de GPS'); }
     // (r) identificación y ficha completa de las 8 con trozos y con datos.json entero (cada id abre su propia ficha)
     const C7 = PARES7.flat().map(x => [x, x, 'v7: ' + x + ' abre su propia ficha']);
@@ -251,6 +251,32 @@ for n,t in a.items(): open(os.path.join(${JSON.stringify(tmp)},n),'w',encoding='
     ok(r7.grupos === r7.a_fusionar + r7.b_dudosos + r7.c_distintos, '(s) informe v7: grupos = a + b + c = ' + r7.grupos);
     const sep = new Set([...inf7.b_dudosos, ...inf7.c_distintos_no_tocar].map(g => g.miembros.map(m => m.id).sort().join('+')));
     ok(PARES7.every(pr => sep.has(pr.slice().sort().join('+'))), '(s) las 4 parejas figuran como dudosos/distintos, no como fusiones'); }
+
+  // ---------- v8 (2026-12-18, Director 11:45 tras Dot 11:17): Bessó y su afluente, cada ficha de OpenCanyon con su fila ----------
+  { const row = id => d.rows.find(r => r[C.id] === id), of = id => Object.fromEntries(String(row(id)[C.ofc] || '').split(';').filter(Boolean).map(t => t.split('=')));
+    const U1 = 'c6fabbcb-18ed-4f08-aa3f-7ac90b96966e', U2 = '568a7e9f-6745-4b42-9a89-931f22abfeca', ll = s => (s || '').split(',').map(Number);
+    const o1 = of('B-IB-1047'), o2 = of('B-IB-1048');
+    ok(o1.u === U1 && o2.u === U2, '(t) ficha de origen principal: Bessó B-IB-1047 = c6fabbcb «Bessó»; afluente B-IB-1048 = 568a7e9f «Bessos (Tributary) / Afluente»');
+    ok(o1.i === '38.44690,-0.72050' && !o1.pu && !o1.pa && !o1.pb, '(t) Bessó: inicio oficial 38.4469,-0.7205 (el de SU ficha) y ningún parking oficial atribuido: ' + row('B-IB-1047')[C.ofc]);
+    ok(o2.i === '38.44398,-0.71836' && o2.pu === '38.42838,-0.71591', '(t) afluente: inicio 38.44398,-0.71836 y parking de SU ficha: ' + row('B-IB-1048')[C.ofc]);
+    ok(!String(row('B-IB-1047')[C.url]).includes(U2) && String(row('B-IB-1048')[C.url]).includes(U2) && !String(row('B-IB-1048')[C.url]).includes(U1), '(t) los enlaces de OpenCanyon van cada uno en su fila');
+    ok(Math.abs(row('B-IB-1047')[C.lat] - 38.4469) < 1e-6 && Math.abs(row('B-IB-1047')[C.lon] + 0.7205) < 1e-6, '(t) el pin de Bessó ya no es el punto del afluente');
+    ok(row('B-IB-1048')[C.lat] === 38.4394 && row('B-IB-1048')[C.lon] === -0.7197, '(t) el pin del afluente (Infobarrancos) se conserva: nada se quita');
+    ok(/AFLUENTE/.test(String(row('B-IB-1047')[C.ps_fu])) && /SIN COMPROBAR/.test(String(row('B-IB-1047')[C.ps_fu])) && row('B-IB-1047')[C.ps_lat] != null, '(t) Bessó conserva el parking del afluente rotulado «sin comprobar» con su fuente');
+    // botones GPS reales (código de app.js) con el acceso de cada fila: la coordenada de destino es la de SU ficha
+    const cx = {}; vm.createContext(cx); cx.ir = (la, lo) => `https://g/?q=${la},${lo}`; cx.GPSI = '';
+    for (const n of ['enl', 'gpsDeEnlace', 'gpsPuntos']) vm.runInContext(fuente(n), cx);
+    const gps = id => cx.gpsPuntos({t: 'b', id, ofc: null, acc: cx.enl(String(row(id)[C.acceso] || ''))});
+    const h1 = gps('B-IB-1047'), h2 = gps('B-IB-1048');
+    ok(/q=38\.4469,-0\.7205/.test(h1) && !/38\.44398/.test(h1) && !/undefined/.test(h1), '(t) botón GPS de Bessó -> 38.4469,-0.7205 (no el punto del afluente)');
+    ok(/q=38\.44397\d*,-0\.71836/.test(h2) && !/38\.4469/.test(h2) && !/undefined/.test(h2), '(t) botón GPS del afluente -> 38.44398,-0.71836 (no el de Bessó)');
+    ok(!/de otra ficha/.test(h1) && !/de otra ficha/.test(h2), '(t) ninguno de los dos botones dice «de otra ficha» (cada uno lleva lo de su fuente)');
+    // controles: Xallas/Olimpo, Chorreones, Cañada del Royo y Loma/Caleyu no cambian respecto a v7
+    const v7 = id => JSON.parse(require('child_process').execFileSync('git', ['-C', RAIZ, 'show', 'a7288175e:datos.json'], {maxBuffer: 1 << 30}).toString()).rows.find(r => r[C.id] === id);
+    const base7 = JSON.parse(require('child_process').execFileSync('git', ['-C', RAIZ, 'show', 'a7288175e:datos.json'], {maxBuffer: 1 << 30}).toString());
+    const cambiaron = d.rows.filter(r => { const q = base7.rows.find(x => x[C.id] === r[C.id]); return !q || JSON.stringify(q) !== JSON.stringify(r); }).map(r => r[C.id]).sort();
+    ok(JSON.stringify(cambiaron) === JSON.stringify(['B-IB-1047', 'B-IB-1048']), '(t) respecto a v7 solo cambian 2 filas: ' + cambiaron.join(','));
+    ok(['B-IB-0340', 'B-IB-1130', 'B-IB-0878', 'B-OC-0030', 'B-IB-1491', 'B-OC-0108', 'B-IB-1030', 'B-IB-1635', 'B-IB-0146'].every(id => JSON.stringify(v7(id)) === JSON.stringify(row(id))), '(t) controles Xallas/Olimpo, Loma, Caleyu, Chorreones y Cañada del Royo idénticos a v7'); }
 
   console.log(`\nRESULTADO: ${oks} OK, ${fallos} FALLOS`);
   process.exit(fallos ? 1 : 0);
