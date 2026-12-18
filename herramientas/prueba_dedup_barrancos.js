@@ -34,14 +34,14 @@ if (antes && fs.existsSync(antes)) {
   ok(perd.length === 0 && nuev.length === 0, 'ningún barranco perdido ni nuevo: ' + JSON.stringify({perd, nuev}));
   const ocA = new Set(b.rows.filter(r => r[Cb.t] === 'b' && oc(r, Cb)).map(r => r[Cb.id])), ocD = new Set(d.rows.filter(r => r[C.t] === 'b' && oc(r)).map(r => r[C.id]));
   // v3 (2026-12-16 23:09, criterios de Rafael): frente a la BASE (v2) solo cambian los grupos (a) del informe v4
-  const inf = lee(path.join(RAIZ, 'propuestas', 'dedup-barrancos-v6-2026-12-18.json'));
+  const inf = lee(path.join(RAIZ, 'propuestas', 'dedup-barrancos-v7-2026-12-18.json'));   // v7: 6 fusiones
   const miembros = new Set([].concat(...inf.a_mismo_casi_seguro.map(g => g.miembros.map(m => m.id))));
   const nuevosOc = [...ocD].filter(x => !ocA.has(x)), quitadosOc = [...ocA].filter(x => !ocD.has(x));
   ok(quitadosOc.length === 0, 'ningún barranco oculto en la base ha dejado de estarlo: ' + quitadosOc.slice(0, 5));
   ok(nuevosOc.length === inf.a_mismo_casi_seguro.length && nuevosOc.every(x => miembros.has(x)), `ocultos nuevos (${nuevosOc.length}) = grupos (a) (${inf.a_mismo_casi_seguro.length}) y todos son miembros de un grupo (a)`);
   const cambian = d.rows.filter((r, k) => JSON.stringify(r) !== JSON.stringify(b.rows[k])).map(r => r[C.id]);
   // v5 (2026-12-17): además de los grupos (a), solo las filas tocadas por herramientas/dedup_v5_correcciones.py (Chorreones Inferior, Zalama y supervivientes con segundo punto)
-  const V5 = new Set(['B-IB-1635', 'B-IB-1466', 'B-IB-1468', 'B-IB-1766', 'B-IB-1777', 'B-IB-1802', 'B-OC-0102', 'B-IB-1952', 'B-OC-0157']);   // v5 + v6 (las 3 fusiones deshechas llevan aviso recíproco)
+  const V5 = new Set(['B-IB-1635', 'B-IB-1466', 'B-IB-1468', 'B-IB-1766', 'B-IB-1777', 'B-IB-1802', 'B-OC-0102', 'B-IB-1952', 'B-OC-0157', 'B-IB-1047', 'B-IB-1048', 'B-IB-0340', 'B-IB-1130', 'B-IB-0878', 'B-OC-0030', 'B-IB-1491', 'B-OC-0108']);   // v5 + v6 + v7 (las 4 fusiones rechazadas por la regla nueva llevan aviso recíproco) (las 3 fusiones deshechas llevan aviso recíproco)
   ok(cambian.every(x => miembros.has(x) || V5.has(x)) && cambian.length >= nuevosOc.length, `solo cambian miembros de grupos (a) y las filas de la v5: ${cambian.length} filas`);
   ok(!cambian.includes('B-IB-0859') && !cambian.includes('B-IB-0860'), 'San Julián (B-IB-0859/0860) NO se vuelve a fusionar');
   for (const id of nuevosOc) { const r = fila(id), rb = b.rows.find(x => x[Cb.id] === id);
@@ -51,8 +51,8 @@ if (antes && fs.existsSync(antes)) {
 { const vis = id => { const r = fila(id); return !!r && !oc(r); }, txt = (id, k) => String(fila(id)[C[k]] || '');
   const f = id => fila(id);
   // (a) Loma de Güerga: oculto, canónico visible con TODOS los enlaces y el pin de la fila oculta como segundo punto con aviso
-  ok(f('B-IB-0878') && oc(f('B-IB-0878')) && vis('B-OC-0030'), '(a) B-IB-0878 oculto y B-OC-0030 visible');
-  ok(/90d05a43/.test(txt('B-OC-0030', 'url')) && /f5cc0b84/.test(txt('B-OC-0030', 'url')) && /21041/.test(txt('B-OC-0030', 'url') + txt('B-OC-0030', 'desc')), '(a) B-OC-0030 conserva los enlaces históricos');
+  ok(f('B-IB-0878') && vis('B-IB-0878') && vis('B-OC-0030'), '(a) v7: B-IB-0878 y B-OC-0030 SEPARADAS y visibles (OpenCanyon da dos fichas distintas)');
+  ok(/f5cc0b84/.test(txt('B-OC-0030', 'url')) && !/90d05a43/.test(txt('B-OC-0030', 'url')) && /90d05a43/.test(txt('B-IB-0878', 'url') + txt('B-IB-0878', 'fuente') + txt('B-IB-0878', 'desc') + txt('B-IB-0878', 'acceso')) === true, '(a) v7: cada ficha conserva solo sus enlaces');
   // (b) Chorreones
   ok(vis('B-IB-1030') && vis('B-IB-1635'), '(b) Chorreones y Chorreones Inferior visibles');
   ok(!/446cf0cd/.test(txt('B-IB-1635', 'url') + txt('B-IB-1635', 'ofc')) && /320c23bf/.test(txt('B-IB-1635', 'url')), '(b) B-IB-1635 sin 446cf0cd en url ni ofc y con 320c23bf');
@@ -62,7 +62,7 @@ if (antes && fs.existsSync(antes)) {
   ok(vis('B-IB-1466') && vis('B-IB-1468'), '(d) Zalama 1 e Ilsos del Zalama visibles');
   ok(f('B-IB-1466')[C.lat] === 43.15667 && f('B-IB-1468')[C.lat] === 43.15667 && /misma coordenada/.test(txt('B-IB-1466', 'desc')) && /misma coordenada/.test(txt('B-IB-1468', 'desc')), '(d) Zalama: coordenada intacta + aviso en las dos fichas');
   // (e) fusiones con pin lejano: siguen fusionadas, el pin del ocultado va como segundo punto con aviso
-  for (const [oc_, sup, km_] of [['B-FC-0012', 'B-IB-0146', '4,0 km'], ['B-IB-0878', 'B-OC-0030', '374 m']]) {
+  for (const [oc_, sup, km_] of [['B-FC-0012', 'B-IB-0146', '4,0 km']]) {   // v7: Loma de Güerga ya no se funde
     const ro = f(oc_), la = ro[C.lat].toFixed(5), lo = ro[C.lon].toFixed(5);
     ok(oc(ro) && vis(sup), `(e) ${oc_} sigue oculto y ${sup} visible`);
     ok(txt(sup, 'acceso').includes('Coordenada de otra fuente, sin contrastar') && txt(sup, 'acceso').includes(`(${la}, ${lo})`) && txt(sup, 'acceso').includes(`q=${ro[C.lat].toFixed(6)},${ro[C.lon].toFixed(6)}`), `(e) ${sup}: el pin de ${oc_} (${la}, ${lo}) está como segundo punto «sin contrastar»`);
@@ -203,7 +203,7 @@ for n,t in a.items(): open(os.path.join(${JSON.stringify(tmp)},n),'w',encoding='
     ok(txt('B-IB-1766', 'url').includes('docuwiki.infobarrancos.es/doku.php?id=barrancos:canarias:goteras') && !/barrancos:canarias:gotera ;/.test(txt('B-IB-1766', 'url')), '(j) Goteras conserva solo su enlace');
     // (k) revisión de TODAS las fusiones: toda fila oculta por la dedup (v3) tiene referencia compartida con su canónico (misma ficha de origen) o es la orden de voz B-IB-1640
     const ocultasV3 = d.rows.filter(r => r[C.t] === 'b' && /dedup barrancos v3/.test(String(r[C.oculto] || ''))).map(r => r[C.id]);
-    ok(ocultasV3.length === 10, `(k) 10 fusiones por dedup v3 (con referencia compartida): ${ocultasV3.length}`);
+    ok(ocultasV3.length === 6, `(k) v7: 6 fusiones por dedup v3 (misma ficha de origen y sin fichas distintas en ninguna fuente): ${ocultasV3.length}`);
     // (l) Cañada del Royo: el inicio antiguo (zona alternativa) se distingue del inicio propio
     ok(/OpenCanyon \(ficha antigua dff65959, zona alternativa/.test(txt('B-IB-0146', 'acceso')) && /Inicio del barranco \(40\.40167, -2\.21694\)/.test(txt('B-IB-0146', 'acceso')), '(l) Cañada del Royo: inicio propio y «ficha antigua, zona alternativa» distinguidos');
     // (m) gpsPuntos (código REAL de app.js): Chorreones Inferior NO sale con «inicio/final del barranco» sino con la nota del tramo superior
@@ -219,9 +219,39 @@ for n,t in a.items(): open(os.path.join(${JSON.stringify(tmp)},n),'w',encoding='
     ok(/GPS al inicio del barranco/.test(h2) && /GPS al final del barranco/.test(h2) && !/sin verificar/.test(h2), '(m) ficha normal: botones «inicio/final del barranco» sin nota (no cambia)');
     // (n) otras fichas con el mismo patrón (procedencia dudosa en un enlace «Inicio/Fin»): solo B-IB-1635
     const raros = d.rows.filter(r => r[C.t] === 'b' && !oc(r) && cx.enl(r[C.acceso]).some(x => /sin contrastar|otro tramo|tramo (superior|inferior|medio)|zona alternativa/i.test(x.fu) && /inicio|\bfin(al)?\b/i.test(x.t))).map(r => r[C.id]).sort();
-    ok(JSON.stringify(raros) === JSON.stringify(['B-IB-0146', 'B-IB-1635']), '(n) fichas con enlace Inicio/Fin de procedencia dudosa = B-IB-0146 (zona alternativa, con ofc) y B-IB-1635: ' + raros.join(','));
+    ok(JSON.stringify(raros) === JSON.stringify(['B-IB-0146', 'B-IB-1047', 'B-IB-1635']), '(n) fichas con enlace Inicio/Fin de procedencia dudosa = B-IB-0146 (zona alternativa, con ofc), B-IB-1047 (Bessó, otra ficha OpenCanyon, v7) y B-IB-1635: ' + raros.join(','));
     // (o) contador del informe v6: grupos = a + b + c
     const inf5 = lee(path.join(RAIZ, 'propuestas', 'dedup-barrancos-v6-2026-12-18.json')); const r6 = inf5.resumen; ok(r6.grupos === r6.a_fusionar + r6.b_dudosos + r6.c_distintos && r6.a_fusionar === inf5.a_mismo_casi_seguro.length && r6.b_dudosos === inf5.b_dudosos.length && r6.c_distintos === inf5.c_distintos_no_tocar.length, '(o) informe v6: contador de grupos regenerado (' + JSON.stringify(r6) + ')'); }
+  // ---------- v7 (2026-12-18, Director 09:45 tras Dot 09:16): regresión ----------
+  { const vis = id => { const r = fila(id); return !!r && !oc(r); }, txt = (id, k) => String(fila(id)[C[k]] || '');
+    const PARES7 = [['B-IB-1047', 'B-IB-1048'], ['B-IB-0340', 'B-IB-1130'], ['B-IB-0878', 'B-OC-0030'], ['B-IB-1491', 'B-OC-0108']];
+    // (p) las 4 parejas que la regla nueva rechaza: fichas separadas, visibles, sin alias, aviso recíproco DUDOSO, sin restos de la fusión
+    for (const [a, b] of PARES7) {
+      ok(vis(a) && vis(b), `(p) ${a} y ${b} visibles (fichas separadas)`);
+      ok(!ix.alias[a] && !ix.alias[b], `(p) ${a} y ${b} sin alias en el índice (sin redirección)`);
+      for (const [x, y] of [[a, b], [b, a]]) {
+        ok(/Posible duplicado, tramo o variante: DUDOSO/.test(txt(x, 'desc')) && txt(x, 'desc').includes(y), `(p) ${x}: aviso recíproco «posible duplicado, tramo o variante: DUDOSO» con ${y}`);
+        ok(!/Ficha combinada/.test(txt(x, 'desc')) && !/Coordenada de otra fuente/.test(txt(x, 'acceso')) && !/^Duplicado/.test(txt(x, 'oculto')), `(p) ${x}: sin restos de la fusión`);
+        const la = fila(x)[C.lat], lo = fila(x)[C.lon];
+        ok(typeof la === 'number' && typeof lo === 'number', `(p) ${x}: pin propio (${la}, ${lo})`); }
+      ok(fila(a)[C.lat] !== fila(b)[C.lat] || fila(a)[C.lon] !== fila(b)[C.lon], `(p) ${a} y ${b}: pin propio distinto`); }
+    // (q) Bessó: ningún «Inicio del barranco» repetido en la ficha (código REAL de app.js)
+    const cx = {}; vm.createContext(cx); cx.ir = (la, lo) => `https://g/?q=${la},${lo}`; cx.GPSI = '';
+    for (const n of ['enl', 'gpsDeEnlace', 'gpsPuntos']) vm.runInContext(fuente(n), cx);
+    { const e = cx.enl(txt('B-IB-1047', 'acceso')); const ini = e.filter(x => /Inicio del barranco/.test(x.t));
+      ok(ini.length === 2 && new Set(ini.map(x => x.t + '|' + x.fu)).size === 2, '(q) Bessó: los dos enlaces de inicio tienen etiqueta distinta: ' + ini.map(x => x.fu).join(' / '));
+      const h = cx.gpsPuntos({t: 'b', id: 'B-IB-1047', ofc: null, acc: e}); ok(h.length > 0 && !/undefined/.test(h), '(q) Bessó: gpsPuntos genera los botones de GPS'); }
+    // (r) identificación y ficha completa de las 8 con trozos y con datos.json entero (cada id abre su propia ficha)
+    const C7 = PARES7.flat().map(x => [x, x, 'v7: ' + x + ' abre su propia ficha']);
+    await prueba('v7 con trozos', modoTrozos(ix, path.join(RAIZ, 'trozos')), C7);
+    await prueba('v7 datos.json entero', modoEntero(d), C7);
+    // (s) la regla: las 4 parejas tienen fichas distintas o tramo distinto en el informe; las 6 fusiones conservadas, ninguna
+    const inf7 = lee(path.join(RAIZ, 'propuestas', 'dedup-barrancos-v7-2026-12-18.json')); const r7 = inf7.resumen;
+    ok(r7.a_fusionar === 6 && inf7.a_mismo_casi_seguro.every(g => !g.fichas_distintas_en.length), '(s) informe v7: 6 fusiones, ninguna con fichas distintas en alguna fuente');
+    ok(r7.grupos === r7.a_fusionar + r7.b_dudosos + r7.c_distintos, '(s) informe v7: grupos = a + b + c = ' + r7.grupos);
+    const sep = new Set([...inf7.b_dudosos, ...inf7.c_distintos_no_tocar].map(g => g.miembros.map(m => m.id).sort().join('+')));
+    ok(PARES7.every(pr => sep.has(pr.slice().sort().join('+'))), '(s) las 4 parejas figuran como dudosos/distintos, no como fusiones'); }
+
   console.log(`\nRESULTADO: ${oks} OK, ${fallos} FALLOS`);
   process.exit(fallos ? 1 : 0);
 })();

@@ -80,7 +80,8 @@ fou hoz hoces garganta gargantas desfiladero gours gour riuet rieres barrancu ru
 ART = set("de del dels les le la el els los las lo du des the of y i e et a al als en d l des d'".split())
 SECT = set('''superior inferior superieur inferieur alto alta bajo baja medio media intermedio intermedia haut haute bas
 basse amont aval integral integrale entier entiere upper lower middle primera segunda primer segon part parte tramo tram
-sector superieure inferieure sup inf baix bajos altos este oeste est ouest norte sur nord sud oest n s o'''.split())
+sector superieure inferieure sup inf baix bajos altos este oeste est ouest norte sur nord sud oest n s o
+ afluente afluent afluents afluentes affluent affluents tributario'''.split())   # v7: «afluente» es un tramo/variante (Bessó ≠ Bessó afluente)
 ROMAN = {'i', 'ii', 'iii', 'iv', 'v', 'vi'}
 # v2: tipo de nombre (cañón principal vs. barranco lateral/afluente). Solo se compara si los DOS nombres lo tienen.
 TIPO_GORGA = set('gorgas gorga gorgs gorg gorges gorge gorgues garganta gargantas foz foces hoz hoces congost congosto congostos estret estrets estrecho estrechos clue clues desfiladero'.split())
@@ -176,6 +177,22 @@ def ext_ids(r):
     return s
 
 
+def fichas_por_fuente(r):
+    """v7: {fuente: {id…}} de las fichas de origen que cita la fila (oc = OpenCanyon, dc = Descente-Canyon, ib = Infobarrancos)."""
+    out = {}
+    for k, v in ext_ids(r):
+        out.setdefault(k, set()).add(v)
+    return out
+
+
+def fichas_distintas(fa, fb):
+    """v7 (orden del Director 2026-12-18 09:45, tras el rechazo de Dot 09:16): compartir un identificador externo NO basta para decir
+    «misma ficha de origen». Hay fichas DISTINTAS si en alguna fuente las dos filas citan fichas y cada una tiene alguna que la otra no
+    (A\\B y B\\A no vacíos): esa fuente los da por descensos distintos aunque compartan otra referencia.
+    -> lista ordenada de fuentes en que difieren (vacía = no hay fichas distintas)."""
+    return sorted(k for k in set(fa) & set(fb) if fa[k] - fb[k] and fb[k] - fa[k])
+
+
 def oficiales(r):
     """v2: inicio (i) y final (f) oficiales de la columna ofc («i=la,lo;f=la,lo;u=…»)."""
     out = {}
@@ -240,7 +257,7 @@ def construir(rows):
         core, sect = analiza_nombre(g(r, 'nombre'))
         info.append(dict(r=r, id=g(r, 'id'), nombre=g(r, 'nombre'), prov=g(r, 'prov'), ccaa=g(r, 'ccaa'),
                          core=core, sect=sect, cs=coords(r), ext=ext_ids(r), m=metricas(r),
-                         tipo=tipo_nombre(g(r, 'nombre')), ofc=oficiales(r)))
+                         tipo=tipo_nombre(g(r, 'nombre')), ofc=oficiales(r), fx=fichas_por_fuente(r)))
     return info
 
 
@@ -263,6 +280,8 @@ def par_a(info, a, b):
     ta, tb = info[a]['tipo'], info[b]['tipo']
     if ta and tb and ta != tb:
         return False
+    if fichas_distintas(info[a]['fx'], info[b]['fx']):
+        return False                   # v7: fichas distintas en alguna fuente → no son «la misma ficha de origen» (no se funden)
     nm = casa_nombre(info[a]['core'], info[b]['core'])
     if info[a]['ext'] & info[b]['ext']:
         return nm['compatible']        # misma ficha de origen: 100 % (si los nombres no casan → error a revisar, va a (b))
@@ -386,6 +405,10 @@ def clasifica(info, members):
         return 'b', ['tipo_de_nombre_distinto_(Barranco≠Gorgas)'] + (['referencia_compartida_no_acredita_mismo_descenso'] if any(p['sh'] for p in pares) else []), pares
     if id_incompat:
         return 'b', ['POSIBLE_ERROR_DE_FUENTE:_misma_ficha_de_origen_con_nombres_no_compatibles'], pares
+    fd = [(info[p['i']]['id'], info[p['j']]['id'], fichas_distintas(info[p['i']]['fx'], info[p['j']]['fx'])) for p in pares]
+    if any(x[2] for x in fd):
+        return 'b', ['v7:_FICHAS_DISTINTAS_EN_%s:_no_se_fusiona;_posible_duplicado,_tramo_o_variante:_DUDOSO'
+                     % '+'.join(sorted({f.upper() for x in fd for f in x[2]}))], pares
     todos_a = all(par_a(info, p['i'], p['j']) for p in pares)
     if todos_a and len(members) <= 4:
         sh = any(p['sh'] for p in pares)
