@@ -1,11 +1,11 @@
 {
  "v": 1,
- "generado": "2026-12-19T14:20:09Z",
+ "generado": "2026-12-19T18:47:27Z",
  "aludes": {
-  "generado": "2026-12-19T14:17:34Z",
+  "generado": "2026-12-19T18:37:47Z",
   "temporada": true,
   "vigilar": true,
-  "ultimo_boletin": "2026-12-19T00:00:00+01:00",
+  "ultimo_boletin": "2026-12-19T18:50:00+01:00",
   "activos": [
    "andorra",
    "aragon",
@@ -13,9 +13,7 @@
    "lauegi",
    "meteofrance"
   ],
-  "errores": [
-   "eaws"
-  ],
+  "errores": [],
   "max_horas": 24,
   "vigente_hasta": "2026-12-21T22:59:59Z",
   "caducado": false
