@@ -1,0 +1,11 @@
+normal 25517 respaldo 25520 sin extra 25450
+en normal y no en respaldo: 0 [] | en respaldo y no en normal: 3 ['n:E26120715071540', 'n:E26120722561438', 'n:E26121322083543']
+70 salen en respaldo: True | ausentes: []
+70 salen en normal: True
+gi, municipio, GPS iguales (comunes): 25516 de 25517
+diferencias: 1 [('B-IB-1320', [1319, 578, 36.80183, -3.18269], [1319, 578, 36.801806, -3.182523])]
+ficha (texto completo) igual en normal y respaldo, por ID: 70 de 70
+con aviso cerrada en respaldo: 65 | con PRUG: 8 | sin cerrada ni PRUG: 4
+Trois-Freres: ['C-WP-0004'] [([36000000, 4673, 43.032222, 1.211667], True)]
+derivado CORRUPTO: filas 25450 (debe ser 25450 ) iguales a sin extra: True errores JS: []
+errores JS normal/respaldo/sinextra: [] [] []
