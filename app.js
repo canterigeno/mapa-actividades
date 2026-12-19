@@ -1,3 +1,4 @@
+// CanterMaps v4.27 (2026-12-19, PRUEBAS rama ocultar-paises-v1, J5b): el filtro de países FALLA EN CERRADO: si paises.js no carga o llega roto no se pinta ningún punto, aviso visible con «Reintentar» (borra la copia de paises.js y recarga) y mensaje en la consola; los sitios nuevos aprobados (edicion.js) también pasan por paisVisible.
 // CanterMaps v4.26 (2026-12-19, PRUEBAS rama ocultar-paises-v1, J5): SOLO ESPAÑA, PORTUGAL Y FRANCIA (decisión de Rafael 12:12): paisVisible() con paises.js filtra P, X, Y, EU, búsqueda de lugares y nombres; no se borra ninguna fila.
 // CanterMaps v4.25 (2026-12-19, PRUEBAS rama junta-final-v4, J4-4 a): RESPALDO COMPLETO — sin trozos, el respaldo lee además respaldo-extra.json (70 filas visibles de datos-extra, regla oculta_web del generador). Antes v4.24 (2026-12-16, PRUEBAS rama dedup-barrancos-pirineo-v2 — corrige la auditoría de Dot de las 18:12): ALIAS anterior→canónico para fichas ocultadas por duplicadas (?id=, volver del GPS, Mis sitios), con trozos (indice.json «alias») y con datos.json entero; San Julián separado en datos (Gorgas ≠ lateral).
 // CanterMaps v4.22 (2026-12-14, tarea Dot «Muestreo de fuentes» — QA): «🥾 Ruta en Wikiloc» agrupa por el ID de la ruta (fichaWikiloc, wlId) y conserva todas las atribuciones, para no repetir botones del mismo track con slugs o fuentes distintos (p. ej. Cautiecho: 5 botones → 3). Solo PRUEBAS.
@@ -459,7 +460,21 @@ let P = [];  // puntos normalizados
 // El país sale de la POSICIÓN (rejilla 0,05° + polígonos de Natural Earth, paises.js) y de una lista de dudosos de frontera (mo = se muestra, oc = se oculta;
 // clave lat,lon a 4 decimales) sacada del índice geo/ para no decidir a ciegas. PAIS_FILTRO = false devuelve el mundo entero.
 const PAIS_FILTRO = true;
-const paisVisible = (() => { const V = window.PAISV; if (!PAIS_FILTRO || !V || !V.g || !V.p) return () => true;
+// J5b (2026-12-19 14:31, Director): FALLA EN CERRADO. Si paises.js no se carga o llega roto, NO se pinta nada que no se haya podido clasificar (0 puntos), sale un aviso visible con botón de reintentar y queda en la consola.
+let PAISV_FALLO = null;
+const paisAvisoFallo = motivo => { PAISV_FALLO = motivo; try { console.error('[CanterMaps J5b] paises.js no disponible (' + motivo + '): no se muestra ningún punto hasta poder clasificar los países'); } catch (x) {}
+  const pon = () => { if (document.getElementById('paisFalloAv')) return; const d = document.createElement('div'); d.id = 'paisFalloAv'; d.setAttribute('role', 'alert');
+    d.style.cssText = 'position:fixed;left:8px;right:8px;top:8px;z-index:100000;background:#7a1f1f;color:#fff;padding:10px 12px;border-radius:8px;font:14px/1.3 system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.4);display:flex;gap:10px;align-items:center;flex-wrap:wrap';
+    const t = document.createElement('span'); t.style.flex = '1 1 200px'; t.textContent = 'No se ha podido cargar la lista de países (paises.js). Por seguridad no se muestra ningún punto hasta que cargue.'; d.appendChild(t);
+    const b = document.createElement('button'); b.type = 'button'; b.id = 'paisFalloBtn'; b.textContent = 'Reintentar'; b.style.cssText = 'padding:6px 12px;border:0;border-radius:6px;background:#fff;color:#7a1f1f;font-weight:700;cursor:pointer';
+    b.addEventListener('click', async () => { b.disabled = true; b.textContent = 'Reintentando…'; try { if (window.caches) for (const k of await caches.keys()) { const c = await caches.open(k); for (const q of await c.keys()) if (/\/paises\.js(\?|$)/.test(q.url)) await c.delete(q); } } catch (x) {} location.reload(); });
+    d.appendChild(b); document.body.appendChild(d); };
+  if (document.body) pon(); else document.addEventListener('DOMContentLoaded', pon); };
+const paisVisible = (() => { if (!PAIS_FILTRO) return () => true; const V = window.PAISV;
+  const valido = V && typeof V === 'object' && Array.isArray(V.rej) && V.rej.length === 5 && V.rej.every(Number.isFinite) && Array.isArray(V.g) && V.g.length === V.rej[3] && Array.isArray(V.p) && V.p.length > 0;
+  if (!valido) { paisAvisoFallo(V ? 'datos incompletos o rotos' : 'no cargado'); return () => false; }
+  try { return paisVisibleCrea(V); } catch (x) { paisAvisoFallo('error al preparar: ' + (x && x.message)); return () => false; } })();
+function paisVisibleCrea(V) {
   const [la0, lo0, st, ny, nx] = V.rej, g = new Uint8Array(ny * nx); let k = 0;
   V.g.forEach(row => { for (const m of row.matchAll(/([abc])(\d+)/g)) { const n = +m[2]; g.fill(m[1].charCodeAt(0) - 97, k, k + n); k += n; } });
   const num = (la, lo) => (Math.round(+la.toFixed(4) * 1e4) + 1e6) * 1e7 + Math.round(+lo.toFixed(4) * 1e4) + 2e6, sn = a => new Set((a || []).map(s => { const q = s.split(','); return num(+q[0], +q[1]); }));   // toFixed(4) = el mismo redondeo que el generador (Python %.4f)
@@ -471,7 +486,7 @@ const paisVisible = (() => { const V = window.PAISV; if (!PAIS_FILTRO || !V || !
     const q = num(la, lo); if (mo.has(q)) return true; if (oc.has(q)) return false;
     if (c === 0) return false;
     for (const p of V.p) { const b = p.b; if (la >= b[0] && la <= b[2] && lo >= b[1] && lo <= b[3] && dentro(p.e, la, lo) && !p.h.some(h => dentro(h, la, lo))) return true; }
-    return false; }; })();
+    return false; }; }
 const paisFiltra = l => PAIS_FILTRO ? l.filter(y => paisVisible(y.la, y.lo)) : l;   // J5: lista de puntos {la, lo}
 // E-114a (v1.60, criterio de Rafael 2026-11-29): cueva «sin información» = sin topografía y sin desarrollo, profundidad, desnivel, recorrido
 // ni longitud en la ficha (solo «cueva del catálogo, cota X»). Siguen en la tabla, pero ocultas por defecto: casilla #sinInfo para verlas.

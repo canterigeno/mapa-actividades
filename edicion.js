@@ -355,6 +355,7 @@ function aplicaTodo() {
   const lista = APROB.map(c => ({c, mio: false})).concat(MIAS.filter(r => r.estado === 'cola' || r.estado === 'enviada').map(r => ({c: Object.assign({}, r.prop, {campos: r.prop.campos}), mio: r})));
   for (const {c, mio} of lista) {
     if (c.tipo === 'nuevo' && c.la != null) {
+      if (typeof paisVisible === 'function' && !paisVisible(c.la, c.lo)) continue;   // J5b: sitio nuevo fuera de ES/PT/FR (o sin poder clasificar) no se pinta; no se borra
       // v2.49 (Rafael 2026-12-07 23:37): a menos de 40 m del mismo tipo = el MISMO sitio. Se queda el primero (los aprobados van antes que los míos)
       // o el que ya está en el mapa; los demás no se pintan otra vez, solo suman un aviso más a ese sitio.
       const ya = window.NUEVOS_MK.find(q => q._capa === c.capa && dist(q.getLatLng().lat, q.getLatLng().lng, c.la, c.lo) < MISMO_M);
