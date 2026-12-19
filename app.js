@@ -1,3 +1,4 @@
+// CanterMaps v4.26 (2026-12-19, PRUEBAS rama ocultar-paises-v1, J5): SOLO ESPAÑA, PORTUGAL Y FRANCIA (decisión de Rafael 12:12): paisVisible() con paises.js filtra P, X, Y, EU, búsqueda de lugares y nombres; no se borra ninguna fila.
 // CanterMaps v4.25 (2026-12-19, PRUEBAS rama junta-final-v4, J4-4 a): RESPALDO COMPLETO — sin trozos, el respaldo lee además respaldo-extra.json (70 filas visibles de datos-extra, regla oculta_web del generador). Antes v4.24 (2026-12-16, PRUEBAS rama dedup-barrancos-pirineo-v2 — corrige la auditoría de Dot de las 18:12): ALIAS anterior→canónico para fichas ocultadas por duplicadas (?id=, volver del GPS, Mis sitios), con trozos (indice.json «alias») y con datos.json entero; San Julián separado en datos (Gorgas ≠ lateral).
 // CanterMaps v4.22 (2026-12-14, tarea Dot «Muestreo de fuentes» — QA): «🥾 Ruta en Wikiloc» agrupa por el ID de la ruta (fichaWikiloc, wlId) y conserva todas las atribuciones, para no repetir botones del mismo track con slugs o fuentes distintos (p. ej. Cautiecho: 5 botones → 3). Solo PRUEBAS.
 // CanterMaps v4.02 (2026-12-13, tarea puntos oficiales barrancos — Rafael por voz 10:09–10:12): bloque «📍 Puntos de la fuente (OpenCanyon)» (fichaOfc, ofcDe; verPk con «o:<papel>»); el parking de la tabla a < 150 m de uno oficial no se repite. Solo PRUEBAS.
@@ -453,6 +454,25 @@ const cl = L.markerClusterGroup({chunkedLoading: true, disableClusteringAtZoom: 
 map.addLayer(cl);
 
 let P = [];  // puntos normalizados
+// J5 (2026-12-19, decisión de Rafael 12:12; rama ocultar-paises-v1): SOLO se ven los países de paises.js (estable: España, Portugal y Francia europea con islas).
+// Lo demás NO se borra: ninguna fila se toca, simplemente no se pinta ni entra en búsqueda, listados, filtros, contadores ni respaldo.
+// El país sale de la POSICIÓN (rejilla 0,05° + polígonos de Natural Earth, paises.js) y de una lista de dudosos de frontera (mo = se muestra, oc = se oculta;
+// clave lat,lon a 4 decimales) sacada del índice geo/ para no decidir a ciegas. PAIS_FILTRO = false devuelve el mundo entero.
+const PAIS_FILTRO = true;
+const paisVisible = (() => { const V = window.PAISV; if (!PAIS_FILTRO || !V || !V.g || !V.p) return () => true;
+  const [la0, lo0, st, ny, nx] = V.rej, g = new Uint8Array(ny * nx); let k = 0;
+  V.g.forEach(row => { for (const m of row.matchAll(/([abc])(\d+)/g)) { const n = +m[2]; g.fill(m[1].charCodeAt(0) - 97, k, k + n); k += n; } });
+  const num = (la, lo) => (Math.round(+la.toFixed(4) * 1e4) + 1e6) * 1e7 + Math.round(+lo.toFixed(4) * 1e4) + 2e6, sn = a => new Set((a || []).map(s => { const q = s.split(','); return num(+q[0], +q[1]); }));   // toFixed(4) = el mismo redondeo que el generador (Python %.4f)
+  const mo = sn(V.mo), oc = sn(V.oc), ocC = new Set((V.oc || []).map(s => { const q = s.split(','); return Math.floor((+q[0] - la0) / st) * nx + Math.floor((+q[1] - lo0) / st); }));   // celdas con algún «ocultar» (para no formatear todos los puntos)
+  const dentro = (r, la, lo) => { let d = false; for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2) { const yi = r[i], xi = r[i + 1], yj = r[j], xj = r[j + 1]; if ((xi > lo) !== (xj > lo) && la < (yj - yi) * (lo - xi) / (xj - xi) + yi) d = !d; } return d; };
+  return (la, lo) => { if (la == null || lo == null) return true;
+    const j = Math.floor((la - la0) / st), i = Math.floor((lo - lo0) / st), c = j < 0 || i < 0 || j >= ny || i >= nx ? 0 : g[j * nx + i];
+    if (c === 1) return !(ocC.has(j * nx + i) && oc.has(num(la, lo)));
+    const q = num(la, lo); if (mo.has(q)) return true; if (oc.has(q)) return false;
+    if (c === 0) return false;
+    for (const p of V.p) { const b = p.b; if (la >= b[0] && la <= b[2] && lo >= b[1] && lo <= b[3] && dentro(p.e, la, lo) && !p.h.some(h => dentro(h, la, lo))) return true; }
+    return false; }; })();
+const paisFiltra = l => PAIS_FILTRO ? l.filter(y => paisVisible(y.la, y.lo)) : l;   // J5: lista de puntos {la, lo}
 // E-114a (v1.60, criterio de Rafael 2026-11-29): cueva «sin información» = sin topografía y sin desarrollo, profundidad, desnivel, recorrido
 // ni longitud en la ficha (solo «cueva del catálogo, cota X»). Siguen en la tabla, pero ocultas por defecto: casilla #sinInfo para verlas.
 const SI_RE = /(?:(?:desarrollo|desenvolvimento|d[eé]veloppement|recorrido|recorregut|longitud|longueur|comprimento|extensi[oó]n|extens[aã]o|profundidad|profundidade|profondeur|desnivel|desnivell|desn[ií]vel|d[eé]nivel[ée]?)[^0-9]{0,14}\d|\d[^a-z0-9]{0,8}m?[^a-z0-9]{0,4}(?:de\s+)?(?:desarrollo|desenvolvimento|recorrido|recorregut|longitud|longueur|comprimento|profundidad|profundidade|profondeur|desnivel|desnivell|desn[ií]vel))/i; let NSI = 0, NND = 0;
@@ -543,7 +563,8 @@ function idCanonico(id) { let x = id; for (let i = 0; i < 8 && x && ALIAS[x] && 
 function puntoPorId(id) { if (!id) return null; const p = P.find(x => x.id === id); if (p) return p; const c = idCanonico(id); return c !== id ? P.find(x => x.id === c) || null : null; }
 function arranca(filas, info, desdeCache) {
   ALIAS = Object.assign(aliasDeFilas(filas), (info && info.alias) || {});   // v4.24: alias de duplicados ocultos
-  P = filas.filter(o => !o.oculto).map(normal).filter(p => p.la != null && p.lo != null);   // E-064: los ocultados por la actualización mensual (con motivo) no se pintan
+  P = filas.filter(o => !o.oculto).map(normal).filter(p => p.la != null && p.lo != null && paisVisible(p.la, p.lo));   // J5: solo países visibles
+     // E-064: los ocultados por la actualización mensual (con motivo) no se pintan
   const n = {b:0,f:0,c:0,p:0,r:0,n:0,u:0}; P.forEach(p => n[p.t] = (n[p.t] || 0) + 1); NSI = P.filter(p => p.si).length; NND = P.filter(p => p.nd && !p.si).length;   // E-114a; v1.97 NND
   const nx = (!EXTRA.hecho && info.nx) || {si: 0, nd: 0}; NSI += nx.si; NND += nx.nd; n.c += nx.si + nx.nd;   // v3.36: cuevas ocultas aún sin bajar (recuento de indice.json)
   $('fuente').innerHTML = `<small><b>España:</b> ${n.b} barrancos · ${n.f} ferratas · ${n.c - NSI - NND} cuevas${NND ? ` (+${NND} sin interés deportivo)` : ''}${NSI ? ` (+${NSI} sin información, ocultas)` : ''} · ${n.p} pernocta · ${n.r} refugios${n.n ? ' · ' + n.n + ' esquí nórdico' : ''}${n.u ? ' · ' + n.u + ' esquí alpino' : ''}${info.version ? ' · datos ' + esc(String(info.version).split(' (')[0]) : ''}${desdeCache ? ' · <b>copia sin conexión</b>' : ''}</small>`;
@@ -644,7 +665,7 @@ function extraCarga() {
     const js = await Promise.all(TROZOS.ix.extra.map(t => trozoLee(t.f)));
     if (js.some(j => !j)) { EXTRA.prom = null; estado('Sin conexión: las cuevas ocultas aún no están guardadas en este móvil.'); addEventListener('online', () => { if (extraFalta()) aplicar(); }, {once: true}); return false; }
     const filas = [].concat(...js.map((j, k) => filasColumnas(j, TROZOS.ix.extra[k].g0))); filas.forEach(o => TROZOS.base.set(o._gi, o));
-    const nuevos = filas.map(normal).filter(p => p.la != null && p.lo != null), T = GEO.idx.T;
+    const nuevos = filas.map(normal).filter(p => p.la != null && p.lo != null && paisVisible(p.la, p.lo)), T = GEO.idx.T;   // J5
     nuevos.forEach(p => { p.x = true; p.ps0 = p.ps; p.pi0 = p.pi; if (!geoPorFila() && T && p.gi != null) p.g = T[p.gi]; TROZOS.porGi.set(p.gi, p); });
     P.push(...nuevos); MK.push(...nuevos.map(marcador));   // MK[i] sigue siendo el marcador de P[i]
     EXTRA.hecho = true; TROZOS.total = trozosLista().length;
@@ -1248,6 +1269,7 @@ function cargaCapas() {
       if (!c) { estado('No se han podido cargar el agua y los servicios (sin cobertura y sin copia guardada).'); XCARGA = null; return false; } txt = await c.text(); }
     const j = JSON.parse(txt), pv = j.prov.map(s => s.split('|'));
     X = j.rows.map((r, gi) => ({gi, la: r[0], lo: r[1], k: r[2], n: r[3] || '', osm: r[4], fl: r[5] || '', pg: r[6] || '', pr: pv[r[7]][0], cc: pv[r[7]][1], ex: r[8] || null}));
+    X = paisFiltra(X);   // J5
     XMK = X.map(x => { const s = XK[x.k], m = L.marker([x.la, x.lo], {icon: x.k === 'h' ? icoDu(x) : icoX(x.k), title: x.n || s.n, opacity: valMal(valIdX(x)) ? .45 : 1});
       tq(m, () => { abreFicha(fichaX(x), [x.la, x.lo], null); FICHA_X = x; }); m._x = x; return m; });
     const n = {}; X.forEach(x => n[x.k] = (n[x.k] || 0) + 1);
@@ -1445,6 +1467,7 @@ function cargaY(k) {
       pr: pv[r[9]][0], cc: pv[r[9]][1], av: r[10], fu: r[11] || '', x: r[12] || {}, gr: (r[12] || {}).gr || ''}));   // v3.50: gr para hielo/mixto   // E-114 v1.86   // v3.33: fu = fuente ('' OSM, 'd' Data ES, 'c' Camptocamp), x = datos extra
     else if (k === 'm') j.rows.forEach((r, gi) => nuevos.push({gi, y: 'm', la: r[0], lo: r[1], id: r[2], n: r[3], gg: r[4], gr: r[5], c: r[6], dn: r[7], am: r[8], or: r[9], du: r[10], rs: r[11], lg: r[12], pr: pv[r[13]][0], cc: pv[r[13]][1], av: r[14], ma: r[15], x: r[17] || {}}));   // v3.50: x = regulación
     else j.rows.forEach((r, gi) => nuevos.push({gi, y: 'r', la: r[0], lo: r[1], id: r[2], n: r[3], pl: r[4], al: r[5], fl: r[6] || '', pc: r[7], pr: pv[r[8]][0], cc: pv[r[8]][1], dup: r[9], u: r[10]}));
+    for (let i = nuevos.length; i--;) if (!paisVisible(nuevos[i].la, nuevos[i].lo)) nuevos.splice(i, 1);   // J5
     const base = Y.length; Y = Y.concat(nuevos); if (k !== 'h') geoAsigna(nuevos, k);   // E-114 v1.79   // v4.21: climbing-history no tiene índice geo/ (solo nombre + posición), no se asigna municipio
     nuevos.forEach((y, i) => { const m = y.y === 'z' ? L.marker([y.la, y.lo], {icon: zIco(y), title: (zRegK(zDat(y).reg) === 'r' ? '⛔ ' : zRegK(zDat(y).reg) === 'n' ? '⚠ ' : '') + y.n}) : y.y === 'b' ? L.marker([y.la, y.lo], {icon: icoAct('B', COL[LVC[y.lv]] || COL.gris), title: y.n})
       : L.marker([y.la, y.lo], {icon: y.y === 'm' || y.y === 'n' ? icoAct(m_k(y), YCOL[y.c]) : casaIco, title: y.n}); if (y.y === 'm' || y.y === 'n') m._k = m_k(y); tq(m, () => abreFicha(fichaY(y), [y.la, y.lo], null)); m._y = y; YMK[base + i] = m; });
@@ -1576,7 +1599,8 @@ function yeuIdx() { if (YEU.idx) return Promise.resolve(YEU.idx);
   if (!YEU.pidx) YEU.pidx = leeY(YEU_IDX).then(t => { YEU.pidx = null; if (!t) return null; YEU.idx = JSON.parse(t);
     YLIC.eu = YEU.idx.licencias || ''; return YEU.idx; }).catch(() => (YEU.pidx = null));
   return YEU.pidx; }
-function yeuMeter(nuevos) { const base = Y.length; Y = Y.concat(nuevos);
+function yeuMeter(nuevos) { for (let i = nuevos.length; i--;) if (!paisVisible(nuevos[i].la, nuevos[i].lo)) nuevos.splice(i, 1);   // J5
+  const base = Y.length; Y = Y.concat(nuevos);
   nuevos.forEach((y, i) => { const m = L.marker([y.la, y.lo], {icon: y.y === 'm' ? icoAct(m_k(y), YCOL[y.c]) : casaIco, title: y.n}); if (y.y === 'm') m._k = m_k(y); tq(m, () => abreFicha(fichaY(y), [y.la, y.lo], null)); m._y = y; YMK[base + i] = m; }); }
 function yeuZona(ix, i) { const p = (ix.prov[i] || '|').split('|'); return [p[0], p[1]]; }
 function yeuClaves(ix) { const b = map.getBounds().pad(0.25), ks = [];
@@ -1597,7 +1621,7 @@ async function yeuRefugios(ix) {   // E-115 F1b-2: baja los refugios de Europa (
 const YEU_NOM = 'cc-by-sa/eu-nombres.json'; let YEUN = null, YEUNC = null;
 function yeuNombres() { if (YEUNC) return YEUNC;
   YEUNC = (async () => { const t = await leeY(YEU_NOM); if (!t) { YEUNC = null; return false; }
-    YEUN = JSON.parse(t).rows.map(r => ({r, n: fold(r[0])})); YEUN.forEach(e => e.w = e.n.split(' ')); return true; })();
+    YEUN = JSON.parse(t).rows.filter(r => paisVisible(r[1], r[2])).map(r => ({r, n: fold(r[0])})); YEUN.forEach(e => e.w = e.n.split(' ')); return true; })();
   return YEUNC; }
 async function yeuAbre(r) {   // r = fila de eu-nombres.json: baja lo que haga falta y abre la ficha
   const ix = await yeuIdx(); if (!ix) { estado('No se ha podido cargar la capa (sin cobertura y sin copia guardada).'); return; }
@@ -1743,6 +1767,7 @@ async function zeuCelda(k) {
   if (!t) { delete ZEU.celdas[k]; return false; }
   const nv = JSON.parse(t).rows.map((r, gi) => ({gi, y: 'z', eu: 1, la: r[0], lo: r[1], osm: r[2], n: r[3], zn: r[4], nv: r[5], gmin: r[6], gmax: r[7], c: r[8], es: r[9], ro: r[10], ori: r[11],
     lm: r[12], web: r[13], wp: r[14], de: r[15], ac: r[16], pr: (ZEU.pv[r[17]] || ['', ''])[0], cc: (ZEU.pv[r[17]] || ['', ''])[1], oc: r[18], mo: r[19], vias: r[20] || []}));
+  for (let i = nv.length; i--;) if (!paisVisible(nv[i].la, nv[i].lo)) nv.splice(i, 1);   // J5
   const base = Y.length; Y = Y.concat(nv);
   nv.forEach((y, i) => { const m = L.marker([y.la, y.lo], {icon: y.oc ? icoAct('s', '#9e9e9e', 1) : icoAct('s', YCOL[y.c]), title: y.n}); tq(m, () => abreFicha(fichaY(y), [y.la, y.lo], null)); m._y = y; YMK[base + i] = m; });
   geoAsigna(nv, 'ze/' + k); c2Une(); ggUne(); return true; }
@@ -1844,10 +1869,10 @@ function euIndice() {
 function euSub() {
   if (EUSUBC) return EUSUBC;
   EUSUBC = (async () => { const t = await leeY(EU_SUB); if (!t) { EUSUBC = null; return false; }
-    EUSUB = JSON.parse(t).rows.map(r => { const n = r[3], c = r[2], t0 = c[0], a = t0 === 'w', s = t0 === 'v', h = t0 === 'h';
+    EUSUB = JSON.parse(t).rows.filter(r => paisVisible(r[0], r[1])).map(r => { const n = r[3], c = r[2], t0 = c[0], a = t0 === 'w', s = t0 === 'v', h = t0 === 'h';
       const m = L.marker([r[0], r[1]], {n, icon: icoGrupo(n, a ? 'clag' : s ? 'clsv' : h ? 'clsh' : clsN(n)), title: n + ' · ' + EUT[t0]});
       m.on('click', () => map.setView(m.getLatLng(), Math.max(EU_Z, map.getZoom() + 2))); m._c = c; return m; });
-    for (const r of JSON.parse(t).rows) if (r[2][0] === 'k') { const m = L.marker([r[0], r[1]], {n: r[3], icon: icoGrupo(r[3], 'clsh'), title: r[3] + ' · campings (ducha probable)'});   // v3.68
+    for (const r of JSON.parse(t).rows) if (r[2][0] === 'k' && paisVisible(r[0], r[1])) { const m = L.marker([r[0], r[1]], {n: r[3], icon: icoGrupo(r[3], 'clsh'), title: r[3] + ' · campings (ducha probable)'});   // v3.68
       m.on('click', () => map.setView(m.getLatLng(), Math.max(EU_Z, map.getZoom() + 2))); m._c = 'hK' + r[2].slice(1); EUSUB.push(m); }
     return true; })();
   return EUSUBC;
@@ -1881,7 +1906,8 @@ async function euCarga(k, a, geo = !!GS) {
     if (!euTiene(k, a)) { EUC[id] = []; EUGEO.add(id); return true; }
     if (!EUCP[id]) EUCP[id] = (async () => {
       const t = await leeY('eu/' + path + '.json'); if (!t) return false;
-      EUC[id] = JSON.parse(t).rows.map(f => { const e = {f, m: euMarca(f), g: null}, h = !a && duEU(f); if (h) e.d = {f: h, m: euMarca(h)}; return e; }); return true;   // v3.68: e.d = ducha probable del camping
+      EUC[id] = JSON.parse(t).rows.map(f => { if (!paisVisible(f[0], f[1])) return {f, m: null, g: null, h: 1};   // J5: país oculto (se deja el hueco: la posición vale para el índice geo y para euAbre)
+      const e = {f, m: euMarca(f), g: null}, h = !a && duEU(f); if (h) e.d = {f: h, m: euMarca(h)}; return e; }); return true;   // v3.68: e.d = ducha probable del camping
     })().catch(() => false).finally(() => { delete EUCP[id]; });
     if (!(await EUCP[id])) return false;
   }
@@ -1944,7 +1970,7 @@ async function aplicaEU(seq) {
     await Promise.all(ks.map(carga)); if (seq !== EUSEQ) return;
     const parcial = ks.some(k => !lista(k));
     const on = {'': [], a: [], s: [], h: []};
-    for (const k of ks) for (const {f, m, g, d} of (EUC[k] || [])) { if (geoOk(g) && pasaF(f)) on[grupoDe(f[2])].push(m); if (d && geoOk(g) && pasaF(d.f)) on.h.push(d.m); }   // v3.68
+    for (const k of ks) for (const {f, m, g, d, h} of (EUC[k] || [])) { if (h) continue; if (geoOk(g) && pasaF(f)) on[grupoDe(f[2])].push(m); if (d && geoOk(g) && pasaF(d.f)) on.h.push(d.m); }   // v3.68
     const sig = 'G' + geoSig() + '|' + ks.filter(lista).join(',') + '|' + F.sig + '|' + q + '|' + (CEN ? [CEN.lat, CEN.lng, R] : '');
     if (sig !== EUSIG) { EUSIG = sig; clEU.clearLayers(); clEU.addLayers(on['']); clEUa.clearLayers(); clEUa.addLayers(on.a); clEUs.clearLayers(); clEUs.addLayers(on.s); clEUh.clearLayers(); clEUh.addLayers(on.h); }
     if (EUBSIG) { bur.clearLayers(); burA.clearLayers(); burS.clearLayers(); burH.clearLayers(); EUBSIG = ''; }
@@ -1980,7 +2006,7 @@ async function aplicaEU(seq) {
   await Promise.all(ks.filter(k => vis.has(k)).map(carga));   // primero las visibles
   if (seq !== EUSEQ) return;
   const on = {'': [], a: [], s: [], h: []};
-  for (const k of ks) for (const {f, m, g, d} of (EUC[k] || [])) { if (geoOk(g) && pasaF(f)) on[grupoDe(f[2])].push(m); if (d && geoOk(g) && pasaF(d.f)) on.h.push(d.m); }   // v3.68
+  for (const k of ks) for (const {f, m, g, d, h} of (EUC[k] || [])) { if (h) continue; if (geoOk(g) && pasaF(f)) on[grupoDe(f[2])].push(m); if (d && geoOk(g) && pasaF(d.f)) on.h.push(d.m); }   // v3.68
   const sig = geoSig() + '|' + ks.filter(lista).join(',') + '|' + F.sig + '|' + q + '|' + (CEN ? [CEN.lat, CEN.lng, R] : '');
   if (sig !== EUSIG) { EUSIG = sig; clEU.clearLayers(); clEU.addLayers(on['']); clEUa.clearLayers(); clEUa.addLayers(on.a); clEUs.clearLayers(); clEUs.addLayers(on.s); clEUh.clearLayers(); clEUh.addLayers(on.h); }
   if (EUBSIG) { bur.clearLayers(); burA.clearLayers(); burS.clearLayers(); burH.clearLayers(); EUBSIG = ''; }   // las burbujas se quitan DESPUÉS de pintar los puntos
@@ -2047,7 +2073,7 @@ function fichaEU(f) {
 function euNombres() {
   if (EUNC) return EUNC;
   EUNC = (async () => { const t = await leeY(EU_NOM); if (!t) { EUNC = null; return false; }
-    EUN = JSON.parse(t).rows.map(r => ({r, n: fold(r[0])})); EUN.forEach(e => e.w = e.n.split(' ')); return true; })();
+    EUN = JSON.parse(t).rows.filter(r => paisVisible(r[1], r[2])).map(r => ({r, n: fold(r[0])})); EUN.forEach(e => e.w = e.n.split(' ')); return true; })();
   return EUNC;
 }
 async function euAbre(r) {   // r = [nombre, lat, lon, tipo, celda, fila]
@@ -2219,8 +2245,8 @@ async function cercaEU(R) {   // puntos de fuera de España dentro del radio, co
   if (!ks.length) return [];
   await Promise.all(ks.map(id => euCarga(id.slice(2), id[0] === 'a', geo)));
   const F = euFiltro(), q = $('q').value.trim().toLowerCase(), r = [];
-  for (const k of ks) for (const {f, g} of (EUC[k] || [])) {
-    if (!geoOk(g) || !F.cls(euClase(f))) continue;
+  for (const k of ks) for (const {f, g, h} of (EUC[k] || [])) {
+    if (h || !geoOk(g) || !F.cls(euClase(f))) continue;
     if (f[2] === 'c' && F.cv.activo && !F.cv.ok(cvF(f))) continue;
     if (q && !((f[3] || '') + ' ' + EUT[f[2]]).toLowerCase().includes(q)) continue;
     const d = distKm(CEN.lat, CEN.lng, f[0], f[1]); if (d <= Rk) r.push([d, f]); }
@@ -2600,7 +2626,7 @@ function cargaLugares() {
       if ('caches' in window) caches.open('datos-v1').then(c => c.put(LUG_URL, r)).catch(() => {}); }
     catch (e) { const c = await caches.match(LUG_URL).catch(() => null) || await caches.match(new URL(LUG_URL, location.href).href).catch(() => null);
       if (!c) { LUGCARGA = null; return false; } txt = await c.text(); }
-    LUG = JSON.parse(txt).rows; if (BI.length) unirLugares(); return true; })();
+    LUG = JSON.parse(txt).rows.filter(r => paisVisible(r[0], r[1])); if (BI.length) unirLugares(); return true; })();   // J5: solo países visibles
   return LUGCARGA;
 }
 function unirLugares() {   // los de OSM mandan; de los sacados de «zona» se quitan los que ya están (mismo nombre a < 60 km)
@@ -3353,7 +3379,7 @@ $('btnShare').onclick = () => { try { window.GC && GC.compartir('mapa'); } catch
 function origenLL(la, lo) {
   if (X.some(x => x.la === la && x.lo === lo)) return 'x';
   const y = Y.find(y => y.la === la && y.lo === lo); if (y && y.y) return 'y' + y.y;
-  for (const k in EUC) if ((EUC[k] || []).some(e => e.f[0] === la && e.f[1] === lo)) return 'eu';
+  for (const k in EUC) if ((EUC[k] || []).some(e => !e.h && e.f[0] === la && e.f[1] === lo)) return 'eu';
   return '';
 }
 function datosFicha() {
@@ -3425,7 +3451,7 @@ async function abreLL(c, k, o) {
   const ck = Math.floor(c[0]) + '_' + Math.floor(c[1]);
   // v3.21: se miran las DOS capas (actividades y agua) antes de elegir; con código de OSM (&o=) se abre exactamente ese punto.
   const filas = [];
-  for (const a of [false, true]) { if (!euTiene(ck, a)) continue; await euCarga(ck, a, false); filas.push(...(EUC[(a ? 'a:' : 'c:') + ck] || [])); }
+  for (const a of [false, true]) { if (!euTiene(ck, a)) continue; await euCarga(ck, a, false); filas.push(...(EUC[(a ? 'a:' : 'c:') + ck] || []).filter(e => !e.h)); }
   const exacta = o ? filas.find(e => e.f[4] === o) : null;
   const e = exacta || mejor(filas, e => [e.f[0], e.f[1]]);
   return e ? ir([e.f[0], e.f[1]], fichaEU(e.f)) : false;
