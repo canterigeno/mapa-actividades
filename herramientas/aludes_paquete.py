@@ -35,13 +35,31 @@ class Fallo(Exception):
     pass
 
 
+INICIO = time.monotonic()
+PRESUPUESTO = int(os.environ.get('ALUDES_PRESUPUESTO_S', '540'))  # v4.30: tope global (9 min); el job tiene 20 min
+MAX_DESCARGA = 60  # s de reloj por descarga (el timeout de socket no corta un servidor que manda a goteo)
+
+
 def baja(url, binario=False, intentos=3):
-    """Devuelve el contenido, None si 404/403 de «no existe», o lanza Fallo si la red o el servidor fallan."""
+    """Devuelve el contenido, None si 404/403 de «no existe», o lanza Fallo si la red o el servidor fallan.
+    v4.30 (2026-12-20): tope de reloj por descarga y tope global; si se agota, Fallo → se conserva el dato anterior
+    y el paquete se escribe igual (antes el paso se colgaba >12 min, GitHub lo cancelaba y no se subía nada)."""
     ult = None
     for i in range(intentos):
+        if time.monotonic() - INICIO > PRESUPUESTO:
+            raise Fallo('sin tiempo (tope global del paquete)')
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40) as r:
-                b = r.read()
+            t0 = time.monotonic()
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=25) as r:
+                trozos = []
+                while True:
+                    c = r.read(65536)
+                    if not c:
+                        break
+                    trozos.append(c)
+                    if time.monotonic() - t0 > MAX_DESCARGA:
+                        raise TimeoutError(f'descarga lenta (>{MAX_DESCARGA} s)')
+                b = b''.join(trozos)
                 return b if binario else b.decode('utf-8')
         except urllib.error.HTTPError as e:
             if e.code in (404, 410):
