@@ -13,7 +13,9 @@ const http = require('http'), fs = require('fs'), path = require('path');
 const {chromium, devices} = require('playwright');
 const RAIZ = path.resolve(__dirname, '..');
 const arg = k => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : null; };
-const PAQ = arg('--paquete'), CASO = arg('--caso') || 'viejo';
+const CASO = arg('--caso') || 'viejo';
+// J4-3: el caso «viejo» exige el paquete FIJO del 11/12 (referencia/); con el paquete vivo del repo el reloj simulado queda ANTES de su 'generado' y fallan 18 comprobaciones sin que haya fallo real.
+const PAQ = arg('--paquete') || path.join(__dirname, 'referencia', CASO === 'nuevo' ? 'aludes-hoy-20261212-0743.json' : 'aludes-hoy-20261211-1422.json');
 const LA = 42.6215, LO = 0.5994;   // dentro de la microzona ES-AR-18 (Centro de Aludes de Aragón)
 const MAD = s => new Date(s);       // horas con su desfase de Madrid (diciembre: +01:00)
 const T = CASO === 'nuevo'

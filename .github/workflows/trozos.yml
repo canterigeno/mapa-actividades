@@ -38,7 +38,7 @@ jobs:
             python3 herramientas/opencanyon_puntos.py   # v4.02: puntos oficiales de OpenCanyon (caché propuestas/opencanyon-puntos.json) → ofc y parkings; dos parkings sin etiqueta → por altitud (> 100 m)
             python3 herramientas/inicio_barrancos.py   # v3.95: icono del barranco en el inicio de la fuente; «apx» (amarillo) solo sin inicio ni parking
             python3 herramientas/partir_datos.py
-            git add -A trozos datos.json datos-extra geo/T.json propuestas/inicio-barrancos-dudosos.json
+            git add -A trozos respaldo-extra.json datos.json datos-extra geo/T.json propuestas/inicio-barrancos-dudosos.json
             if git diff --cached --quiet; then echo "trozos/ ya estaba al día"; exit 0; fi
             git commit -qm "Trozos de datos regenerados (y cuevas ocultas recolocadas en datos-extra/) ($(date -u +%F' '%H:%M) UTC, workflow)"
             if git push -q origin "HEAD:$RAMA"; then echo "subido"; exit 0; fi

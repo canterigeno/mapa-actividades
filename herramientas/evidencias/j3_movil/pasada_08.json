@@ -1,0 +1,32 @@
+{
+ "pasada": 8,
+ "inicio_madrid": "2026-12-18 16:59:37",
+ "duracion_s": 32.8,
+ "codigo_salida": 0,
+ "resultado": "OK",
+ "espera": [
+  {
+   "modo": "CARGA NORMAL (trozos/) · móvil",
+   "ms_hasta_condicion": 4620,
+   "en_capa": 23,
+   "faltan": [],
+   "zoom": 12,
+   "pantalla": "393x727",
+   "pedidos_trozos": 9,
+   "pedidos_datos": 0
+  },
+  {
+   "modo": "MODO RESPALDO (trozos/ da 404 → datos.json entero) · móvil",
+   "ms_hasta_condicion": 4997,
+   "en_capa": 23,
+   "faltan": [],
+   "zoom": 12,
+   "pantalla": "393x727",
+   "pedidos_trozos": 1,
+   "pedidos_datos": 1
+  }
+ ],
+ "fallos": [],
+ "evidencias": [],
+ "stderr": ""
+}

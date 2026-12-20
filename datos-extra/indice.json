@@ -32,9 +32,11 @@
   "C-OSMG.json",
   "C-PNM.json",
   "C-PNSG.json",
+  "C-PT.json",
   "C-TV.json",
   "C-VI.json",
   "C-WD.json",
-  "C-WDF.json"
+  "C-WDF.json",
+  "C-WP.json"
  ]
 }

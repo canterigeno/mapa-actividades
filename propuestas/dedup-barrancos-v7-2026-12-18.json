@@ -1,0 +1,8412 @@
+{
+ "generado": "2026-12-18 (v7: regla nueva «fichas distintas en alguna fuente → no se funde» + «afluente» = tramo/variante)",
+ "zona": "todo",
+ "regla": "Compartir un identificador externo NO basta. Hay FICHAS DISTINTAS si en alguna fuente (oc/dc/ib) las dos filas citan fichas y cada una tiene alguna que la otra no.",
+ "a_mismo_casi_seguro": [
+  {
+   "razones": [
+    "misma_ficha_de_origen_(100_%)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0146",
+     "nombre": "Cañada del Royo",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:cuenca:canada_royo"
+      ],
+      "oc": [
+       "1d8493bc-00d0-4460-b7e5-8ac419b1a5f3",
+       "dff65959-7f6b-4732-ae95-0c5c715582ec"
+      ]
+     }
+    },
+    {
+     "id": "B-FC-0012",
+     "nombre": "Cañada del Royo",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "dff65959-7f6b-4732-ae95-0c5c715582ec"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [
+    "oc:dff65959-7f6b-4732-ae95-0c5c715582ec"
+   ],
+   "fichas_distintas_en": [],
+   "decision_v6": "a",
+   "decision_v7": "a"
+  },
+  {
+   "razones": [
+    "misma_ficha_de_origen_(100_%)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0392",
+     "nombre": "Canyon de La HIllete",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "22208"
+      ],
+      "ib": [
+       "barrancosfra:ariege:la_hillette"
+      ],
+      "oc": [
+       "27ee4ee3-05d9-4c34-8c9e-cc4a3838f380"
+      ]
+     }
+    },
+    {
+     "id": "B-DC-0082",
+     "nombre": "Hillette",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "22208"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [
+    "dc:22208"
+   ],
+   "fichas_distintas_en": [],
+   "decision_v6": "a",
+   "decision_v7": "a"
+  },
+  {
+   "razones": [
+    "misma_ficha_de_origen_(100_%)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0692",
+     "nombre": "Ruisseau du Cot",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "21195"
+      ],
+      "ib": [
+       "barrancosfra:hautespyrenees:cot"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0048",
+     "nombre": "Cot",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "21195"
+      ],
+      "oc": [
+       "ec4b3a7f-7574-400c-ac06-48b427c76357"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [
+    "dc:21195"
+   ],
+   "fichas_distintas_en": [],
+   "decision_v6": "a",
+   "decision_v7": "a"
+  },
+  {
+   "razones": [
+    "misma_ficha_de_origen_(100_%)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0724",
+     "nombre": "Barranco del Rio Teixeira",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "21603"
+      ],
+      "ib": [
+       "portugal:viseu:texeira"
+      ],
+      "oc": [
+       "2c6bdcb1-92ee-4cc7-8738-740e73f18b31"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0002",
+     "nombre": "Texeira",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "2c6bdcb1-92ee-4cc7-8738-740e73f18b31"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [
+    "oc:2c6bdcb1-92ee-4cc7-8738-740e73f18b31"
+   ],
+   "fichas_distintas_en": [],
+   "decision_v6": "a",
+   "decision_v7": "a"
+  },
+  {
+   "razones": [
+    "misma_ficha_de_origen_(100_%)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0760",
+     "nombre": "Gorge D Arraouges",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "21089"
+      ],
+      "ib": [
+       "barrancosfra:pyreneesatlantiques:arraouges"
+      ],
+      "oc": [
+       "339bf8b3-178b-4693-a1d8-9331d184b9c8"
+      ]
+     }
+    },
+    {
+     "id": "B-DC-0077",
+     "nombre": "Arrouges",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "21089"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [
+    "dc:21089"
+   ],
+   "fichas_distintas_en": [],
+   "decision_v6": "a",
+   "decision_v7": "a"
+  },
+  {
+   "razones": [
+    "misma_ficha_de_origen_(100_%)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-1704",
+     "nombre": "Barranco de los Poleos",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "22192"
+      ],
+      "ib": [
+       "barrancos:canarias:poleos"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0114",
+     "nombre": "Poleo",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "22192"
+      ],
+      "oc": [
+       "24406993-b8b8-415d-9c02-70fc236e67cf"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [
+    "dc:22192"
+   ],
+   "fichas_distintas_en": [],
+   "decision_v6": "a",
+   "decision_v7": "a"
+  }
+ ],
+ "b_dudosos": [
+  {
+   "razones": [
+    "v4:_mismo_nombre_sin_ninguna_metrica_comun_ni_ficha_compartida_(no_se_fusiona;_dudoso)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0982",
+     "nombre": "Barranco de las Palomarejas",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:valencia:palomarejas"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0164",
+     "nombre": "Palomarejas",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "6ee0771f-752a-43ec-bee2-32a9382e8b9f"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v7:_FICHAS_DISTINTAS_EN_IB+OC:_no_se_fusiona;_posible_duplicado,_tramo_o_variante:_DUDOSO"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-2019",
+     "nombre": "Torrent des Racò",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:mallorca:raco"
+      ],
+      "oc": [
+       "e9c98c3d-79a1-46ae-bbda-5da53e3dc634"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-2037",
+     "nombre": "Torrent des Racó",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:mallorca:raco_deia"
+      ],
+      "oc": [
+       "1dac266d-fbcf-4bbd-be75-49948df2b972"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "ib",
+    "oc"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v7:_FICHAS_DISTINTAS_EN_IB+OC:_no_se_fusiona;_posible_duplicado,_tramo_o_variante:_DUDOSO"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0609",
+     "nombre": "Pas de l Escalell",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "2633"
+      ],
+      "ib": [
+       "barrancos:barcelona:pas_escalell"
+      ],
+      "oc": [
+       "10ea734b-f310-4a81-b9a6-22cd0e542466"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-1703",
+     "nombre": "Barranc de l Escalelló",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:barcelona:escalello"
+      ],
+      "oc": [
+       "35e5576d-7d85-4b9b-beba-28218970741c"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "ib",
+    "oc"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v7:_FICHAS_DISTINTAS_EN_OC:_no_se_fusiona;_posible_duplicado,_tramo_o_variante:_DUDOSO"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0878",
+     "nombre": "Barranco Loma de Güerga",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "21041"
+      ],
+      "ib": [
+       "barrancos:huesca:loma_guega"
+      ],
+      "oc": [
+       "90d05a43-7f17-46d2-b6c0-94a1dc7a34a7"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0030",
+     "nombre": "Loma de Guega",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "21041"
+      ],
+      "oc": [
+       "f5cc0b84-c9c7-403e-96b3-4d3ab14c9ddb"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [
+    "dc:21041"
+   ],
+   "fichas_distintas_en": [
+    "oc"
+   ],
+   "decision_v6": "a",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v4:_mismo_nombre_sin_ninguna_metrica_comun_ni_ficha_compartida_(no_se_fusiona;_dudoso)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0273",
+     "nombre": "Gorges du Nyer",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "236"
+      ],
+      "ib": [
+       "barrancosfra:pyreneesorientales:nyer"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0003",
+     "nombre": "Nyer",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "5cd77331-da97-4f2c-8681-d455aaa4bd73"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v4:_mismo_nombre_sin_ninguna_metrica_comun_ni_ficha_compartida_(no_se_fusiona;_dudoso)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0885",
+     "nombre": "Barranco Raisen",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "2802"
+      ],
+      "ib": [
+       "barrancos:huesca:raisen"
+      ],
+      "oc": [
+       "c3ed49a4-6c25-42a9-b7c0-ada0ebac4a5c"
+      ]
+     }
+    },
+    {
+     "id": "B-ARC-0008",
+     "nombre": "Barranco Raisen",
+     "tramo": [],
+     "fichas": {}
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v7:_FICHAS_DISTINTAS_EN_IB+OC:_no_se_fusiona;_posible_duplicado,_tramo_o_variante:_DUDOSO"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0419",
+     "nombre": "Barranco de Sintxita",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:vizcaya:sintxita"
+      ],
+      "oc": [
+       "a57e246a-d062-4bc7-9475-fbab3cc48cea"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-0639",
+     "nombre": "Barranco de Sintxita Goikoa",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:vizcaya:sintxita_goikoa"
+      ],
+      "oc": [
+       "86a9d25b-7ad1-4647-a09a-58fa095b7214"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "ib",
+    "oc"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v4:_mismo_nombre_sin_ninguna_metrica_comun_ni_ficha_compartida_(no_se_fusiona;_dudoso)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-1357",
+     "nombre": "Barranc del Llord",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:tarragona:llord"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0338",
+     "nombre": "Llord",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "426a13d8-f784-4eb4-b864-a154a894a3ec"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "POSIBLE_ERROR_DE_FUENTE:_misma_ficha_de_origen_con_nombres_no_compatibles"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0637",
+     "nombre": "Barranco de la Fou",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "21589"
+      ],
+      "ib": [
+       "barrancos:castellon:fou"
+      ],
+      "oc": [
+       "2070f832-a924-4531-9bbd-d77ccead4c20"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-0638",
+     "nombre": "Barranco Cirerers",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:castellon:fou"
+      ],
+      "oc": [
+       "b8c42a99-c5d3-4aee-ad6b-5a40a6959036"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [
+    "ib:barrancos:castellon:fou"
+   ],
+   "fichas_distintas_en": [
+    "oc"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "POSIBLE_ERROR_DE_FUENTE:_misma_ficha_de_origen_con_nombres_no_compatibles"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0064",
+     "nombre": "Garganta de Mirabal",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "2961"
+      ],
+      "ib": [
+       "barrancos:huesca:mirabal"
+      ],
+      "oc": [
+       "a96ee32e-4949-40d5-8db0-73e7a3b17bf4"
+      ]
+     }
+    },
+    {
+     "id": "B-DC-0031",
+     "nombre": "Miraval",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "2961"
+      ],
+      "oc": [
+       "8a302c9d-b3f1-4ed6-aae7-0f568b6d903a"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [
+    "dc:2961"
+   ],
+   "fichas_distintas_en": [
+    "oc"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v4:_mismo_nombre_sin_ninguna_metrica_comun_ni_ficha_compartida_(no_se_fusiona;_dudoso)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0472",
+     "nombre": "Torrent de Montcalb",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:lleida:torrent_de_montcalb"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0340",
+     "nombre": "Montcalb",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "cf1ea845-74d9-4870-8136-13ecaf3cf50f"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v7:_FICHAS_DISTINTAS_EN_OC:_no_se_fusiona;_posible_duplicado,_tramo_o_variante:_DUDOSO"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-1692",
+     "nombre": "Barranco de Capitán y Fagundo",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:canarias:capitan"
+      ],
+      "oc": [
+       "edda1a55-6fa1-421b-8228-0ca468e1e64f"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0311",
+     "nombre": "Capitan y Fagundo",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "7e47278b-997d-4adb-bcfe-b3189fb0feaa"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "oc"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v7:_FICHAS_DISTINTAS_EN_OC:_no_se_fusiona;_posible_duplicado,_tramo_o_variante:_DUDOSO"
+   ],
+   "miembros": [
+    {
+     "id": "B-OC-0068",
+     "nombre": "Néré",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "23556"
+      ],
+      "oc": [
+       "79b41af4-bde3-4485-8231-eae1a8a7774e"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0197",
+     "nombre": "Neres",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "6f7d825e-b48a-4837-b1d3-44a01af23d60"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "oc"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "tipo_de_nombre_distinto_(Barranco≠Gorgas)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0751",
+     "nombre": "Ruisseau de la Pez",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "21022"
+      ],
+      "ib": [
+       "barrancosfra:hautespyrenees:la_pez"
+      ],
+      "oc": [
+       "8422e0a8-4383-447e-8c49-997d0b587fd4"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-0799",
+     "nombre": "Gorgas de la Pez",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:huesca:pez"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "ib"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v7:_FICHAS_DISTINTAS_EN_OC:_no_se_fusiona;_posible_duplicado,_tramo_o_variante:_DUDOSO"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-1952",
+     "nombre": "Barranco de Palos Blancos",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:canarias:paloblanco"
+      ],
+      "oc": [
+       "693eeef3-cd02-4e14-9a03-dc6bb7bff658"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0157",
+     "nombre": "Palo Blanco",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "93df6916-5590-4443-b82f-6e003e594a59"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "oc"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v4:_mismo_nombre_sin_ninguna_metrica_comun_ni_ficha_compartida_(no_se_fusiona;_dudoso)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-1154",
+     "nombre": "Barranco de Valcabrero",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:asturias:valcabrero"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0189",
+     "nombre": "Valcabreru",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "739cbbd7-fa3c-4f63-8ea9-3b43ddb1b327"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v4:_mismo_nombre_sin_ninguna_metrica_comun_ni_ficha_compartida_(no_se_fusiona;_dudoso)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-1049",
+     "nombre": "Salt de la Solana",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:alicante:salt_solana"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0283",
+     "nombre": "Salt de la Solana",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "8778a445-26a7-4922-9ec1-9ef71eabefdb"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v4:_mismo_nombre_sin_ninguna_metrica_comun_ni_ficha_compartida_(no_se_fusiona;_dudoso)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-1125",
+     "nombre": "Barranco Rio San Paio",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:acoruna:san_paio"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0361",
+     "nombre": "San Paio",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "37910b90-1c44-4f2a-affd-5fafbb76b15b"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v4:_mismo_nombre_sin_ninguna_metrica_comun_ni_ficha_compartida_(no_se_fusiona;_dudoso)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0853",
+     "nombre": "Barranco del Peiró",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:huesca:peiro"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0399",
+     "nombre": "Peiro",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "4029be42-df6f-4952-92b0-b703285c8350"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "tipo_de_nombre_distinto_(Barranco≠Gorgas)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0060",
+     "nombre": "Barranco Palomeras del Fornocal",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "2803"
+      ],
+      "ib": [
+       "barrancos:huesca:palomeras_fornocal"
+      ],
+      "oc": [
+       "72748743-bd1f-4207-a68e-bf27983763c6"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-0905",
+     "nombre": "Gargantas del Fornocal",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "22587"
+      ],
+      "ib": [
+       "barrancos:huesca:garganta_fornocal"
+      ],
+      "oc": [
+       "72f5985f-48c1-4943-afe2-99874faff8db"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "dc",
+    "ib",
+    "oc"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v4:_mismo_nombre_sin_ninguna_metrica_comun_ni_ficha_compartida_(no_se_fusiona;_dudoso)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-1707",
+     "nombre": "Barranc de les Bassotes",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:barcelona:bassotes"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0104",
+     "nombre": "Bassotes",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "27ec7fce-c6c5-4f8f-a407-ae5f0e093695"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v7:_FICHAS_DISTINTAS_EN_DC+IB+OC:_no_se_fusiona;_posible_duplicado,_tramo_o_variante:_DUDOSO"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0867",
+     "nombre": "Barranco de Lazas",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "2783"
+      ],
+      "ib": [
+       "barrancos:huesca:lazas"
+      ],
+      "oc": [
+       "e82ad0a5-a088-4f7d-baee-ed3350d04ef6"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-0870",
+     "nombre": "Barranco del Rincón de Lazas",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "2813"
+      ],
+      "ib": [
+       "barrancos:huesca:rincon_lazas"
+      ],
+      "oc": [
+       "f6549752-1491-4f76-bd3b-fec917ec0cd2"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "dc",
+    "ib",
+    "oc"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v7:_FICHAS_DISTINTAS_EN_IB+OC:_no_se_fusiona;_posible_duplicado,_tramo_o_variante:_DUDOSO"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-1250",
+     "nombre": "Torrent de l Ullà",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:barcelona:ulla"
+      ],
+      "oc": [
+       "2e246cfc-c0df-4fa5-a413-e523c29a93bb"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-1264",
+     "nombre": "Torrent de la Solella de l Ulla",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:barcelona:solella"
+      ],
+      "oc": [
+       "c84f15b4-8046-4608-a94e-c1be82ac80cb"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "ib",
+    "oc"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v4:_mismo_nombre_sin_ninguna_metrica_comun_ni_ficha_compartida_(no_se_fusiona;_dudoso)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-1337",
+     "nombre": "Torrent del Cortal de Ribó",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:lleida:fondo_vansa"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0422",
+     "nombre": "Torrent del Cortal de Ribó",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "5975b225-2a2f-4d6d-a0ad-956338da68df"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v7:_FICHAS_DISTINTAS_EN_OC:_no_se_fusiona;_posible_duplicado,_tramo_o_variante:_DUDOSO"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-1211",
+     "nombre": "Canal dels Arrossegats",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:barcelona:arrosegats"
+      ],
+      "oc": [
+       "5ec8b3c0-48df-4367-ba64-661e138f0f57"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0272",
+     "nombre": "Arrosegats",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "a765a130-7a8f-43d2-9961-6f6549100ce2"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "oc"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v4:_mismo_nombre_sin_ninguna_metrica_comun_ni_ficha_compartida_(no_se_fusiona;_dudoso)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-1124",
+     "nombre": "Barranco de Santa Leocadia",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:acoruna:santa_leocadia"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0369",
+     "nombre": "Santa Leocadia",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "3bc2c31a-b43f-44cc-9760-1e2b6d133593"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v4:_mismo_nombre_sin_ninguna_metrica_comun_ni_ficha_compartida_(no_se_fusiona;_dudoso)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0774",
+     "nombre": "Gorga de los Galantes",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:huesca:galantes"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0190",
+     "nombre": "Galantes",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "c2567a14-8be8-418a-9048-9c98cb36482e"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v4:_mismo_nombre_sin_ninguna_metrica_comun_ni_ficha_compartida_(no_se_fusiona;_dudoso)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0258",
+     "nombre": "Barranco de la Font Blanca",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:castellon:font_blanca"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0220",
+     "nombre": "Font Blanca",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "155ab174-54f4-406d-9b32-ce6cadb735f4"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "POSIBLE_ERROR_DE_FUENTE:_misma_ficha_de_origen_con_nombres_no_compatibles"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0357",
+     "nombre": "Barranco de Althagneta",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "2957"
+      ],
+      "ib": [
+       "barrancosfra:pyreneesatlantiques:althagneta"
+      ],
+      "oc": [
+       "c95c4a5c-8c53-446d-baa2-20106fa2c96c"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-0706",
+     "nombre": "Canyon d Errekaltia",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "2957",
+       "2993"
+      ],
+      "ib": [
+       "barrancosfra:pyreneesatlantiques:errekaltia"
+      ],
+      "oc": [
+       "d3e08d60-f87e-403e-8407-b82c875a4bcc"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [
+    "dc:2957"
+   ],
+   "fichas_distintas_en": [
+    "ib",
+    "oc"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v7:_FICHAS_DISTINTAS_EN_DC:_no_se_fusiona;_posible_duplicado,_tramo_o_variante:_DUDOSO"
+   ],
+   "miembros": [
+    {
+     "id": "B-DC-0107",
+     "nombre": "Delgado parte B",
+     "tramo": [
+      "parte"
+     ],
+     "fichas": {
+      "dc": [
+       "22107"
+      ]
+     }
+    },
+    {
+     "id": "B-DC-0123",
+     "nombre": "Delgado parte A",
+     "tramo": [
+      "parte"
+     ],
+     "fichas": {
+      "dc": [
+       "22662"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "dc"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "POSIBLE_ERROR_DE_FUENTE:_misma_ficha_de_origen_con_nombres_no_compatibles"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0676",
+     "nombre": "Gorges de Galamus",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "21161",
+       "231"
+      ],
+      "ib": [
+       "barrancosfra:pyreneesorientales:galamus"
+      ],
+      "oc": [
+       "4845f100-f882-45e5-bea7-e566f4b32f1b",
+       "b2c27b09-e7ae-4e8f-bdb1-086e14316d64"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0427",
+     "nombre": "Coumo Daniel",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "b2c27b09-e7ae-4e8f-bdb1-086e14316d64"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [
+    "oc:b2c27b09-e7ae-4e8f-bdb1-086e14316d64"
+   ],
+   "fichas_distintas_en": [],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v7:_FICHAS_DISTINTAS_EN_OC:_no_se_fusiona;_posible_duplicado,_tramo_o_variante:_DUDOSO"
+   ],
+   "miembros": [
+    {
+     "id": "B-OC-0255",
+     "nombre": "Tambor",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "70d0a1d8-0ad9-4eaa-8e78-6899c57d49df"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0264",
+     "nombre": "Roce del Tambor",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "4f2bb6b5-813d-442b-98b9-c06d2d740b89"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "oc"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v4:_mismo_nombre_sin_ninguna_metrica_comun_ni_ficha_compartida_(no_se_fusiona;_dudoso)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0969",
+     "nombre": "Barranco de las Cañadas",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:valencia:canadas"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0208",
+     "nombre": "Cañadas",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "1092c045-2859-4a29-a95c-494b5af63852"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v4:_mismo_nombre_sin_ninguna_metrica_comun_ni_ficha_compartida_(no_se_fusiona;_dudoso)"
+   ],
+   "miembros": [
+    {
+     "id": "B-OC-0325",
+     "nombre": "Otito",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "e8eedad0-4369-4d9c-8f20-5ca6c25484c9"
+      ]
+     }
+    },
+    {
+     "id": "B-ARC-0001",
+     "nombre": "Barranco Otito",
+     "tramo": [],
+     "fichas": {}
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v4:_mismo_nombre_sin_ninguna_metrica_comun_ni_ficha_compartida_(no_se_fusiona;_dudoso)"
+   ],
+   "miembros": [
+    {
+     "id": "B-DES-0050",
+     "nombre": "Canyon du Guiers Vif",
+     "tramo": [],
+     "fichas": {}
+    },
+    {
+     "id": "B-DES-0110",
+     "nombre": "Canyon du \"Guiers vif\"",
+     "tramo": [],
+     "fichas": {}
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v4:_mismo_nombre_sin_ninguna_metrica_comun_ni_ficha_compartida_(no_se_fusiona;_dudoso)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-1496",
+     "nombre": "Foz del Farandón",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:asturias:farandon"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0357",
+     "nombre": "Farandon",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "cc6586e4-075f-408c-8416-b1f0b47f822e"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v4:_mismo_nombre_sin_ninguna_metrica_comun_ni_ficha_compartida_(no_se_fusiona;_dudoso)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-1506",
+     "nombre": "Cascada de Mazobre",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:palencia:mazobre"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0363",
+     "nombre": "Mazobres",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "ffdb1280-9fa2-4911-8e33-a0be1b9a9dab"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v4:_mismo_nombre_sin_ninguna_metrica_comun_ni_ficha_compartida_(no_se_fusiona;_dudoso)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-1020",
+     "nombre": "Barranco de Pertecates",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:valencia:pertecates"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0162",
+     "nombre": "Pertecates",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "e2d849bc-0890-4532-8652-3e03811dde64"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v4:_mismo_nombre_sin_ninguna_metrica_comun_ni_ficha_compartida_(no_se_fusiona;_dudoso)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0512",
+     "nombre": "Barranco del Río Ferreiriño",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:lugo:ferreirino"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0367",
+     "nombre": "Ferreiriño",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "2eac3429-055d-42ce-9208-6f1cf96f60e9"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v4:_mismo_nombre_sin_ninguna_metrica_comun_ni_ficha_compartida_(no_se_fusiona;_dudoso)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0958",
+     "nombre": "Barranc de la Bonyiga",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:teruel:bonyiga"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0201",
+     "nombre": "Bonyga",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "b581e63d-e0b8-4b3e-b49b-1dc47645d5b2"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v4:_mismo_nombre_sin_ninguna_metrica_comun_ni_ficha_compartida_(no_se_fusiona;_dudoso)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-1693",
+     "nombre": "Barranco de Penya Blanca",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:alicante:penya_blanca"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0383",
+     "nombre": "Peña Blanca",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "59164356-0129-468f-8d95-3414909d85ae"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v4:_mismo_nombre_sin_ninguna_metrica_comun_ni_ficha_compartida_(no_se_fusiona;_dudoso)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0650",
+     "nombre": "Canyon de Araing",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancosfra:ariege:araing"
+      ],
+      "oc": [
+       "002b9bd5-8bc1-4b3b-bd44-5530f7571c94"
+      ]
+     }
+    },
+    {
+     "id": "B-DC-0084",
+     "nombre": "Araing",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "22467"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v4:_mismo_nombre_sin_ninguna_metrica_comun_ni_ficha_compartida_(no_se_fusiona;_dudoso)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0084",
+     "nombre": "Chorrito de los Angeles",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:caceres:chorrito_angeles"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0347",
+     "nombre": "Chorrito Angeles",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "04bf58ab-22a9-4693-9e3d-4473b68912ca"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v4:_mismo_nombre_sin_ninguna_metrica_comun_ni_ficha_compartida_(no_se_fusiona;_dudoso)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0730",
+     "nombre": "Ruisseau de Labach",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "21926"
+      ],
+      "ib": [
+       "barrancosfra:hautegaronne:labach"
+      ],
+      "oc": [
+       "2b35e8f6-a1d1-4063-b089-6915e3b1dc37"
+      ]
+     }
+    },
+    {
+     "id": "B-DES-0047",
+     "nombre": "Ruisseau de Labatch",
+     "tramo": [],
+     "fichas": {}
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v7:_FICHAS_DISTINTAS_EN_OC:_no_se_fusiona;_posible_duplicado,_tramo_o_variante:_DUDOSO"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0029",
+     "nombre": "Barranco de Formiga",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "2798"
+      ],
+      "ib": [
+       "barrancos:huesca:formiga"
+      ],
+      "oc": [
+       "ba5450fd-4056-407b-9fa0-dc3c291fdc17"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0292",
+     "nombre": "Formiga (Cascadas)",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "1b9bcfbf-2eaf-4c03-9324-2ecf8d1e9d4f"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "oc"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v7:_FICHAS_DISTINTAS_EN_OC:_no_se_fusiona;_posible_duplicado,_tramo_o_variante:_DUDOSO"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-1290",
+     "nombre": "Barranc de Broate",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:lleida:broate"
+      ],
+      "oc": [
+       "09ab9f68-5e79-4eb7-b333-00de614e0ed7"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0315",
+     "nombre": "Broate",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "2e46fbdf-cccb-472e-89e0-4ea2beeb3936"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "oc"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v4:_mismo_nombre_sin_ninguna_metrica_comun_ni_ficha_compartida_(no_se_fusiona;_dudoso)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-1363",
+     "nombre": "Barranc de la Maxina",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:teruel:maxina"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0388",
+     "nombre": "Maxina",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "8b8fce10-4a1a-4aae-b1f3-16b7c9a3e0e1"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "tipo_de_nombre_distinto_(Barranco≠Gorgas)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0059",
+     "nombre": "Barranco Fornocal",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "2825"
+      ],
+      "ib": [
+       "barrancos:huesca:fornocal"
+      ],
+      "oc": [
+       "005846bb-855d-4ea8-acb7-9e31feb70c09"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-0905",
+     "nombre": "Gargantas del Fornocal",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "22587"
+      ],
+      "ib": [
+       "barrancos:huesca:garganta_fornocal"
+      ],
+      "oc": [
+       "72f5985f-48c1-4943-afe2-99874faff8db"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "dc",
+    "ib",
+    "oc"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v4:_mismo_nombre_sin_ninguna_metrica_comun_ni_ficha_compartida_(no_se_fusiona;_dudoso)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0987",
+     "nombre": "Barranco de Bercuta",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:valencia:bercuta"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0182",
+     "nombre": "Bercuta",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "7a34fd69-6593-4f6c-9ae5-bf3246f4c712"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v4:_mismo_nombre_sin_ninguna_metrica_comun_ni_ficha_compartida_(no_se_fusiona;_dudoso)"
+   ],
+   "miembros": [
+    {
+     "id": "B-OC-0034",
+     "nombre": "Los Pueyos",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "c2f051d3-eb7f-40b3-b46e-07e2da0afabf"
+      ]
+     }
+    },
+    {
+     "id": "B-OSMR-006",
+     "nombre": "Barranco Pueyo",
+     "tramo": [],
+     "fichas": {}
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v7:_FICHAS_DISTINTAS_EN_IB:_no_se_fusiona;_posible_duplicado,_tramo_o_variante:_DUDOSO"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-1248",
+     "nombre": "Torrent de la Jou",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:barcelona:jou"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-1701",
+     "nombre": "Barranc del Torrent de Jou",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:barcelona:jou_cercs"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "ib"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v4:_mismo_nombre_sin_ninguna_metrica_comun_ni_ficha_compartida_(no_se_fusiona;_dudoso)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-1546",
+     "nombre": "Barranco de Riofrío",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:asturias:riofrio"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0368",
+     "nombre": "Riofrio",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "6391999d-a04b-4f89-806e-ff97bf63a833"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v4:_mismo_nombre_sin_ninguna_metrica_comun_ni_ficha_compartida_(no_se_fusiona;_dudoso)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-1404",
+     "nombre": "Barranco de Gargalluso",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:huesca:gargalluso"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0342",
+     "nombre": "Gargalluso",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "9c9cbaf6-caa7-4f80-97ed-e0c5f09bbb1a"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v7:_FICHAS_DISTINTAS_EN_IB+OC:_no_se_fusiona;_posible_duplicado,_tramo_o_variante:_DUDOSO"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0937",
+     "nombre": "Barranco de la Geganta",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:tarragona:geganta"
+      ],
+      "oc": [
+       "f6474204-b1ff-4276-86e9-32c449a48b6b"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-2002",
+     "nombre": "Barranco de la Geganta",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:castellon:barranco_de_la_geganta"
+      ],
+      "oc": [
+       "cadeb860-b8ad-4551-b1c1-f3f723448b56"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "ib",
+    "oc"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v7:_FICHAS_DISTINTAS_EN_IB+OC:_no_se_fusiona;_posible_duplicado,_tramo_o_variante:_DUDOSO"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0435",
+     "nombre": "Barranco del Puerto de Ramos",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "23514"
+      ],
+      "ib": [
+       "barrancos:malaga:puerto_de_ramos"
+      ],
+      "oc": [
+       "cf368f21-2296-4545-bc11-292520e9aaf3"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-1956",
+     "nombre": "Vertical del Puerto de Ramos",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:malaga:vertical_puerto_ramos"
+      ],
+      "oc": [
+       "881e650a-3128-4d79-9b9b-50ef410827e4"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "ib",
+    "oc"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v4:_mismo_nombre_sin_ninguna_metrica_comun_ni_ficha_compartida_(no_se_fusiona;_dudoso)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-1832",
+     "nombre": "Barranco de la Rosa",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:canarias:rosa"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0334",
+     "nombre": "Rosas",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "49e620f3-0355-4f82-9eb5-fc47c8623526"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v4:_mismo_nombre_sin_ninguna_metrica_comun_ni_ficha_compartida_(no_se_fusiona;_dudoso)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0693",
+     "nombre": "Ruisseau du Plaa",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "21013"
+      ],
+      "ib": [
+       "barrancosfra:hautespyrenees:plaa"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0071",
+     "nombre": "Plaa",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "a2455c5a-79a6-459b-a7b6-4a9818785c08"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v4:_mismo_nombre_sin_ninguna_metrica_comun_ni_ficha_compartida_(no_se_fusiona;_dudoso)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0893",
+     "nombre": "Barranco de Pallas",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "21704"
+      ],
+      "ib": [
+       "barrancos:huesca:pallas"
+      ],
+      "oc": [
+       "72d257e5-e0ef-434d-8ba2-7db7d36cb1be"
+      ]
+     }
+    },
+    {
+     "id": "B-ARC-0002",
+     "nombre": "Barranco Pallás",
+     "tramo": [],
+     "fichas": {}
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v7:_FICHAS_DISTINTAS_EN_IB+OC:_no_se_fusiona;_posible_duplicado,_tramo_o_variante:_DUDOSO"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-1766",
+     "nombre": "Barranco de las Goteras",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:canarias:goteras"
+      ],
+      "oc": [
+       "57df4c78-aad0-4c64-8854-91996c9f3c25"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-1777",
+     "nombre": "Barranco de la Gotera",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:canarias:gotera"
+      ],
+      "oc": [
+       "2780566b-217e-44fa-8f47-b9e9b29c6a97"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "ib",
+    "oc"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v4:_mismo_nombre_sin_ninguna_metrica_comun_ni_ficha_compartida_(no_se_fusiona;_dudoso)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0439",
+     "nombre": "Ruisseau du Cérétou",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "21427"
+      ],
+      "ib": [
+       "barrancosfra:hautespyrenees:ceretou"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0046",
+     "nombre": "Cérétou",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "0ec18243-b12d-47f0-97d6-9f332215c23c"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "POSIBLE_ERROR_DE_FUENTE:_misma_ficha_de_origen_con_nombres_no_compatibles"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0326",
+     "nombre": "Ravin de Lekime",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "2992"
+      ],
+      "ib": [
+       "barrancosfra:pyreneesatlantiques:lekime"
+      ],
+      "oc": [
+       "54fafd19-78e2-4817-b690-2e84b1b37276"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-1237",
+     "nombre": "Barranco de Haraska",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "2895",
+       "2992"
+      ],
+      "ib": [
+       "barrancosfra:pyreneesatlantiques:haraska"
+      ],
+      "oc": [
+       "214717d0-5609-4909-9527-7f0dc35205a4"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [
+    "dc:2992"
+   ],
+   "fichas_distintas_en": [
+    "ib",
+    "oc"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v7:_FICHAS_DISTINTAS_EN_OC:_no_se_fusiona;_posible_duplicado,_tramo_o_variante:_DUDOSO"
+   ],
+   "miembros": [
+    {
+     "id": "B-OC-0054",
+     "nombre": "Escarran",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "20c71165-8311-4265-a6a4-f3eb1335692b"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0140",
+     "nombre": "Gorges d'Escarran",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "21990"
+      ],
+      "oc": [
+       "caac36d0-94a8-4fa5-9ebe-6c0f7dcb524c"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "oc"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "POSIBLE_ERROR_DE_FUENTE:_misma_ficha_de_origen_con_nombres_no_compatibles"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0531",
+     "nombre": "Pou de la Portella",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "24005"
+      ],
+      "ib": [
+       "barrancos:barcelona:portella_montserrat"
+      ],
+      "oc": [
+       "72d575ec-b561-474a-a61e-73c1674e93d8"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0253",
+     "nombre": "Portella (Montserrat)",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "24005"
+      ],
+      "oc": [
+       "87a5c62e-d040-4885-8e1f-779cae05577a"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [
+    "dc:24005"
+   ],
+   "fichas_distintas_en": [
+    "oc"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v7:_FICHAS_DISTINTAS_EN_IB+OC:_no_se_fusiona;_posible_duplicado,_tramo_o_variante:_DUDOSO"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0943",
+     "nombre": "Barranc de Barretes",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:tarragona:barretes"
+      ],
+      "oc": [
+       "d93bc59b-4a86-4461-ba30-9dc0553b1a2d"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-0944",
+     "nombre": "Canal lateral de Barretes",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:tarragona:canal_barretes"
+      ],
+      "oc": [
+       "8e190989-6676-48b6-9ac3-f9c01edee723"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "ib",
+    "oc"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v7:_FICHAS_DISTINTAS_EN_OC:_no_se_fusiona;_posible_duplicado,_tramo_o_variante:_DUDOSO"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-1491",
+     "nombre": "Saltu el Caleyu y la Hoz de Miñances",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "22239"
+      ],
+      "ib": [
+       "barrancos:asturias:caleyu"
+      ],
+      "oc": [
+       "d506d942-148e-4dcb-abd7-0b98c1f04095"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0108",
+     "nombre": "Caleyu",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "22239"
+      ],
+      "oc": [
+       "12b83f64-f48e-4647-83a2-adcf5efe6519"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [
+    "dc:22239"
+   ],
+   "fichas_distintas_en": [
+    "oc"
+   ],
+   "decision_v6": "a",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v7:_FICHAS_DISTINTAS_EN_OC:_no_se_fusiona;_posible_duplicado,_tramo_o_variante:_DUDOSO"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-1447",
+     "nombre": "Barranco de las Calderas",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:burgos:calderas"
+      ],
+      "oc": [
+       "e20399ea-8c6d-487e-b83c-0bf20c36f903"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0241",
+     "nombre": "Calderas",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "c3d5bf06-b6a0-4c3c-b397-de44be114fa8"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "oc"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v4:_mismo_nombre_sin_ninguna_metrica_comun_ni_ficha_compartida_(no_se_fusiona;_dudoso)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-1755",
+     "nombre": "Barranco de las Gambuesas",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "21763"
+      ],
+      "ib": [
+       "barrancos:canarias:gambuesas"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0010",
+     "nombre": "Gambuezas",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "eb463269-81d7-40a2-8c3d-dbcd22d7551d"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v4:_mismo_nombre_sin_ninguna_metrica_comun_ni_ficha_compartida_(no_se_fusiona;_dudoso)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-1534",
+     "nombre": "Cascada de Uredariona",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:vizcaya:uredariona"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0370",
+     "nombre": "Uredariona",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "07c3e3ac-f73e-4ba4-adc0-8271dce869c5"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v4:_mismo_nombre_sin_ninguna_metrica_comun_ni_ficha_compartida_(no_se_fusiona;_dudoso)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0999",
+     "nombre": "Barranco de Hueñas",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:valencia:huenas"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0266",
+     "nombre": "Hueñas",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "56e0832b-c484-4066-b700-03a1c5cc1cb6"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v4:_mismo_nombre_sin_ninguna_metrica_comun_ni_ficha_compartida_(no_se_fusiona;_dudoso)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-1407",
+     "nombre": "Gargantas de Montillo",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:huesca:montillo"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0335",
+     "nombre": "Montillo",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "025ed5a8-2d48-46bd-aa6d-aa09ea3d1546"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "tipo_de_nombre_distinto_(Barranco≠Gorgas)",
+    "referencia_compartida_no_acredita_mismo_descenso"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0889",
+     "nombre": "Barranco Estrecho",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "2807"
+      ],
+      "ib": [
+       "barrancos:huesca:estrecho"
+      ],
+      "oc": [
+       "60e77fc4-7cf5-4a69-9ad9-5a7dac518f2a"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0009",
+     "nombre": "Estrechos de Balces",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "2807"
+      ],
+      "oc": [
+       "a59c35d4-e96b-4f0b-9a06-31054a59e546"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [
+    "dc:2807"
+   ],
+   "fichas_distintas_en": [
+    "oc"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v7:_FICHAS_DISTINTAS_EN_IB+OC:_no_se_fusiona;_posible_duplicado,_tramo_o_variante:_DUDOSO"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0340",
+     "nombre": "Barranco del río Xallas",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "21645"
+      ],
+      "ib": [
+       "barrancos:acoruna:xallas"
+      ],
+      "oc": [
+       "1657869e-5ef1-4d27-adde-0e950660380c"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-1130",
+     "nombre": "Barranco Olimpo Vertical del Xallas",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "21645"
+      ],
+      "ib": [
+       "barrancos:acoruna:vertical_xallas"
+      ],
+      "oc": [
+       "efab9a1a-15fb-46f3-b5bb-f40672b2fc10"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [
+    "dc:21645"
+   ],
+   "fichas_distintas_en": [
+    "ib",
+    "oc"
+   ],
+   "decision_v6": "a",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v7:_FICHAS_DISTINTAS_EN_OC:_no_se_fusiona;_posible_duplicado,_tramo_o_variante:_DUDOSO"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-1802",
+     "nombre": "Barranco de la Angostura",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:canarias:angostura"
+      ],
+      "oc": [
+       "d0aee02d-deaa-4049-ad1a-8f8a75013f40"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0102",
+     "nombre": "Angostura",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "01f29f5c-8061-4149-b143-373b2d3f4827"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "oc"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v7:_FICHAS_DISTINTAS_EN_IB+OC:_no_se_fusiona;_posible_duplicado,_tramo_o_variante:_DUDOSO"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-1354",
+     "nombre": "Canal d Orió",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:tarragona:canal_orio"
+      ],
+      "oc": [
+       "9ada7d0e-e00a-437c-9f96-7902e59fe086"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-1355",
+     "nombre": "Barranc d Orió",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:tarragona:orio"
+      ],
+      "oc": [
+       "f84371c8-9605-4b9e-bb08-4c36cc0f3048"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "ib",
+    "oc"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "v4:_mismo_nombre_sin_ninguna_metrica_comun_ni_ficha_compartida_(no_se_fusiona;_dudoso)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0080",
+     "nombre": "Barranco de las Meñas",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:caceres:menas"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0354",
+     "nombre": "Meñas",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "5532c608-9a9a-4d06-8139-7e6fcba00fb1"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  },
+  {
+   "razones": [
+    "POSIBLE_ERROR_DE_FUENTE:_misma_ficha_de_origen_con_nombres_no_compatibles"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0880",
+     "nombre": "Cañón del Pequeño Mascún",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "2812"
+      ],
+      "ib": [
+       "barrancos:huesca:pequeno_mascun"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0019",
+     "nombre": "Mascun Ultimos Estrechos",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "2812"
+      ],
+      "oc": [
+       "32ca1918-5fdc-442e-9c3f-25a4c7ea0c19"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [
+    "dc:2812"
+   ],
+   "fichas_distintas_en": [],
+   "decision_v6": "b",
+   "decision_v7": "b"
+  }
+ ],
+ "c_distintos_no_tocar": [
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0796",
+     "nombre": "Barranco Gallinés Inf",
+     "tramo": [
+      "inf"
+     ],
+     "fichas": {
+      "dc": [
+       "21535"
+      ],
+      "ib": [
+       "barrancos:huesca:gallines_inf"
+      ],
+      "oc": [
+       "e92f0e0a-0f83-4366-a9da-a394eeed3315"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0029",
+     "nombre": "Gallines (inférieur)",
+     "tramo": [
+      "inferieur"
+     ],
+     "fichas": {
+      "oc": [
+       "cd1cdf61-eceb-4e6e-af26-bb552086894d"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "oc"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0590",
+     "nombre": "Barranc de Riqüerna",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "23694"
+      ],
+      "ib": [
+       "barrancos:lleida:riquerna"
+      ],
+      "oc": [
+       "d9e3fadf-abd1-4fb9-b991-2639647f0c41"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-1271",
+     "nombre": "Barranc de Riqüerna Superior",
+     "tramo": [
+      "superior"
+     ],
+     "fichas": {
+      "dc": [
+       "23998"
+      ],
+      "ib": [
+       "barrancos:lleida:riquerna_sup"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "dc",
+    "ib"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-1428",
+     "nombre": "Barranco del Baulalastras Inferior",
+     "tramo": [
+      "inferior"
+     ],
+     "fichas": {
+      "ib": [
+       "barrancos:cantabria:baulalastras_inf"
+      ],
+      "oc": [
+       "6fb7c4b0-690a-455b-9867-a16d2b87ae7d"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-1429",
+     "nombre": "Barranco del Baulalastras Superior",
+     "tramo": [
+      "superior"
+     ],
+     "fichas": {
+      "ib": [
+       "barrancos:cantabria:baulalastras_sup"
+      ],
+      "oc": [
+       "5285868f-76a7-4c85-bc1a-c814cc0d7018"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "ib",
+    "oc"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0402",
+     "nombre": "Canyon de Ossèse Supérieur",
+     "tramo": [
+      "superieur"
+     ],
+     "fichas": {
+      "dc": [
+       "22445"
+      ],
+      "ib": [
+       "barrancosfra:ariege:ossese_sup"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0024",
+     "nombre": "Ossèse (sup)",
+     "tramo": [
+      "sup"
+     ],
+     "fichas": {
+      "oc": [
+       "a5a1f17d-c9e5-4326-b2b3-09e3f3154713"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-1517",
+     "nombre": "Barranco Baulaya Este",
+     "tramo": [
+      "este"
+     ],
+     "fichas": {
+      "ib": [
+       "barrancos:vizcaya:baulaya_este"
+      ],
+      "oc": [
+       "3dc1879a-e655-42fa-bb64-2d55fd98d9e2"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-1518",
+     "nombre": "Barranco Baulaya Oeste",
+     "tramo": [
+      "oeste"
+     ],
+     "fichas": {
+      "ib": [
+       "barrancos:vizcaya:baulaya_oeste"
+      ],
+      "oc": [
+       "bf2da54f-d093-4c1f-b7de-9717da2c5952"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "ib",
+    "oc"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0796",
+     "nombre": "Barranco Gallinés Inf",
+     "tramo": [
+      "inf"
+     ],
+     "fichas": {
+      "dc": [
+       "21535"
+      ],
+      "ib": [
+       "barrancos:huesca:gallines_inf"
+      ],
+      "oc": [
+       "e92f0e0a-0f83-4366-a9da-a394eeed3315"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-0797",
+     "nombre": "Barranco Gallinés Sup",
+     "tramo": [
+      "sup"
+     ],
+     "fichas": {
+      "ib": [
+       "barrancos:huesca:gallines_sup"
+      ],
+      "oc": [
+       "e729c143-c8ed-4912-bc5b-5a0f57f4a6a1"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "ib",
+    "oc"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0231",
+     "nombre": "Barranco de Saugué Superior",
+     "tramo": [
+      "superior"
+     ],
+     "fichas": {
+      "dc": [
+       "21191"
+      ],
+      "ib": [
+       "barrancosfra:hautespyrenees:saugue_sup"
+      ],
+      "oc": [
+       "171f6087-7b15-4264-94a6-81b1684dcf8f"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-0233",
+     "nombre": "Barranco de Saugué Inferior",
+     "tramo": [
+      "inferior"
+     ],
+     "fichas": {
+      "dc": [
+       "2719"
+      ],
+      "ib": [
+       "barrancosfra:hautespyrenees:saugue_inf"
+      ],
+      "oc": [
+       "1b2dbad9-ac3b-4e30-a94d-1c1abf03ff7b"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "dc",
+    "ib",
+    "oc"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0580",
+     "nombre": "Barranco de Fenollet Este",
+     "tramo": [
+      "este"
+     ],
+     "fichas": {
+      "dc": [
+       "2722"
+      ],
+      "ib": [
+       "barrancos:lleida:fenollet_este"
+      ],
+      "oc": [
+       "470e7b2c-7025-4cf1-911a-3d9bf52e17b7"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-0605",
+     "nombre": "Barranco de Fenollet Oeste",
+     "tramo": [
+      "oeste"
+     ],
+     "fichas": {
+      "ib": [
+       "barrancos:lleida:fenollet_oeste"
+      ],
+      "oc": [
+       "968d3a92-d815-497e-b5d0-357867be43c8"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "ib",
+    "oc"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0779",
+     "nombre": "Barranco de Trigás",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "22589"
+      ],
+      "ib": [
+       "barrancos:huesca:trigas"
+      ],
+      "oc": [
+       "32d134ce-8477-4aec-9691-22e24ce579ef",
+       "9a578c7c-3d5d-4d5b-b2f1-096053980246"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-1409",
+     "nombre": "Barranco de Trigás Superior",
+     "tramo": [
+      "superior"
+     ],
+     "fichas": {
+      "ib": [
+       "barrancos:huesca:trigas_sup"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "ib"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0400",
+     "nombre": "Canyon de Ossèse Inférieur",
+     "tramo": [
+      "inferieur"
+     ],
+     "fichas": {
+      "dc": [
+       "21353"
+      ],
+      "ib": [
+       "barrancosfra:ariege:ossese_inf"
+      ],
+      "oc": [
+       "8ab5dc93-8eed-4894-8cf8-458c52a09b94"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0024",
+     "nombre": "Ossèse (sup)",
+     "tramo": [
+      "sup"
+     ],
+     "fichas": {
+      "oc": [
+       "a5a1f17d-c9e5-4326-b2b3-09e3f3154713"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "oc"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0793",
+     "nombre": "Barranco Omprio Sup",
+     "tramo": [
+      "sup"
+     ],
+     "fichas": {
+      "dc": [
+       "22907"
+      ],
+      "ib": [
+       "barrancos:huesca:omprio_sup"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-0794",
+     "nombre": "Barranco Sante u Omprio inf",
+     "tramo": [
+      "inf"
+     ],
+     "fichas": {
+      "dc": [
+       "22930"
+      ],
+      "ib": [
+       "barrancos:huesca:sante"
+      ],
+      "oc": [
+       "015d25ff-c8f7-4a27-902d-a6922223dc0b",
+       "28d785d9-33f4-46b0-9a61-cce445250612"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "dc",
+    "ib"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0290",
+     "nombre": "Ribeira de Vessadas inf",
+     "tramo": [
+      "inf"
+     ],
+     "fichas": {
+      "dc": [
+       "21831"
+      ],
+      "ib": [
+       "portugal:viseu:vessadas_inf"
+      ],
+      "oc": [
+       "97a85411-4122-4979-b2a7-f0ca8dea38ec"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-1570",
+     "nombre": "Ribeira de Vessadas Sup",
+     "tramo": [
+      "sup"
+     ],
+     "fichas": {
+      "ib": [
+       "portugal:viseu:vessadas_sup"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "ib"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0925",
+     "nombre": "Barranc de la Monrala Inf",
+     "tramo": [
+      "inf"
+     ],
+     "fichas": {
+      "dc": [
+       "22644"
+      ],
+      "ib": [
+       "barrancos:tarragona:monrala_inf"
+      ],
+      "oc": [
+       "75c21630-5f88-47b3-90bb-a32b78003ff1"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-0926",
+     "nombre": "Barranc de la Monrala Sup",
+     "tramo": [
+      "sup"
+     ],
+     "fichas": {
+      "dc": [
+       "23999"
+      ],
+      "ib": [
+       "barrancos:tarragona:monrala_sup"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "dc",
+    "ib"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-1030",
+     "nombre": "Barranco de Chorreones",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:albacete:chorreones"
+      ],
+      "oc": [
+       "446cf0cd-71c5-402d-951d-a129999ee498"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-1635",
+     "nombre": "Barranco de Chorreones Inferior",
+     "tramo": [
+      "inferior"
+     ],
+     "fichas": {
+      "ib": [
+       "barrancos:albacete:chorretones_inf"
+      ],
+      "oc": [
+       "320c23bf-fbf0-4eab-a24a-81677fe28e29",
+       "446cf0cd-71c5-402d-951d-a129999ee498"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [
+    "oc:446cf0cd-71c5-402d-951d-a129999ee498"
+   ],
+   "fichas_distintas_en": [
+    "ib"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0896",
+     "nombre": "Barranco Argatín Inferior",
+     "tramo": [
+      "inferior"
+     ],
+     "fichas": {
+      "ib": [
+       "barrancos:huesca:argatin_inf"
+      ],
+      "oc": [
+       "40994f05-9a2d-4083-8623-61ac36fcef18"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-0898",
+     "nombre": "Barranco Argatín Sup",
+     "tramo": [
+      "sup"
+     ],
+     "fichas": {
+      "dc": [
+       "22694"
+      ],
+      "ib": [
+       "barrancos:huesca:argatin_sup"
+      ],
+      "oc": [
+       "d891615c-7c0a-47a6-b790-4475e403a259"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "ib",
+    "oc"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0445",
+     "nombre": "Canyon du Tech",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "21002"
+      ],
+      "ib": [
+       "barrancosfra:hautespyrenees:tech"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0079",
+     "nombre": "Tech (supérieur)",
+     "tramo": [
+      "superieur"
+     ],
+     "fichas": {
+      "dc": [
+       "21002"
+      ],
+      "oc": [
+       "15375fda-d091-43c6-a085-d5730c686d80"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [
+    "dc:21002"
+   ],
+   "fichas_distintas_en": [],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-OC-0410",
+     "nombre": "IP Barranco Medio Solana",
+     "tramo": [
+      "medio"
+     ],
+     "fichas": {
+      "oc": [
+       "074588ff-3053-4a0f-9daa-1249f1f4932e"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0411",
+     "nombre": "IP Barranco Inferior",
+     "tramo": [
+      "inferior"
+     ],
+     "fichas": {
+      "oc": [
+       "a697e356-655f-4834-807c-ff30c596c45f"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "oc"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0431",
+     "nombre": "Barrancou des Tourettes Sup",
+     "tramo": [
+      "sup"
+     ],
+     "fichas": {
+      "dc": [
+       "2733"
+      ],
+      "ib": [
+       "barrancosfra:hautespyrenees:tourettes_sup"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-0690",
+     "nombre": "Barrancou des Tourettes Inf",
+     "tramo": [
+      "inf"
+     ],
+     "fichas": {
+      "dc": [
+       "2734"
+      ],
+      "ib": [
+       "barrancosfra:hautespyrenees:tourettes_inf"
+      ],
+      "oc": [
+       "88d49174-6627-4813-8b68-51ec142e4b18",
+       "c7b8e2c9-b1d4-4e5b-837e-ce78bcd60dd8"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "dc",
+    "ib"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0737",
+     "nombre": "Barranco Ribeira do Côto de Boi",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "portugal:aveiro:coto_boi"
+      ],
+      "oc": [
+       "b4afbf43-91fb-4db1-bb73-6e83c5db0e6c"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-1567",
+     "nombre": "Ribeira do Côto de Boi Inferior",
+     "tramo": [
+      "inferior"
+     ],
+     "fichas": {
+      "ib": [
+       "portugal:aveiro:coto_boi_inf"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "ib"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-DC-0109",
+     "nombre": "Hortela parte 2",
+     "tramo": [
+      "2",
+      "parte"
+     ],
+     "fichas": {
+      "dc": [
+       "22141"
+      ]
+     }
+    },
+    {
+     "id": "B-DC-0110",
+     "nombre": "Hortela parte 3",
+     "tramo": [
+      "3",
+      "parte"
+     ],
+     "fichas": {
+      "dc": [
+       "22142"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "dc"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-1265",
+     "nombre": "Barranc de Forques Inferior",
+     "tramo": [
+      "inferior"
+     ],
+     "fichas": {
+      "ib": [
+       "barrancos:lleida:forques_inf"
+      ],
+      "oc": [
+       "5c3a90b7-a9d5-4d82-be48-f2b4a521ab8f",
+       "723379fc-98fd-4c9f-9506-7a6a856587c0"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-1281",
+     "nombre": "Barranc de Forques Superior",
+     "tramo": [
+      "superior"
+     ],
+     "fichas": {
+      "ib": [
+       "barrancos:lleida:forques_sup"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "ib"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0797",
+     "nombre": "Barranco Gallinés Sup",
+     "tramo": [
+      "sup"
+     ],
+     "fichas": {
+      "ib": [
+       "barrancos:huesca:gallines_sup"
+      ],
+      "oc": [
+       "e729c143-c8ed-4912-bc5b-5a0f57f4a6a1"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0029",
+     "nombre": "Gallines (inférieur)",
+     "tramo": [
+      "inferieur"
+     ],
+     "fichas": {
+      "oc": [
+       "cd1cdf61-eceb-4e6e-af26-bb552086894d"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "oc"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0868",
+     "nombre": "Canal d O Ciego",
+     "tramo": [
+      "o"
+     ],
+     "fichas": {
+      "ib": [
+       "barrancos:huesca:o_ciego"
+      ],
+      "oc": [
+       "387a37a0-924f-4683-b0e9-e8d81ea470fd"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-0869",
+     "nombre": "Canal d O Ciego Sur",
+     "tramo": [
+      "o",
+      "sur"
+     ],
+     "fichas": {
+      "dc": [
+       "22693"
+      ],
+      "ib": [
+       "barrancos:huesca:o_ciego_sur"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "ib"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-1866",
+     "nombre": "Barranco del Rey Superior",
+     "tramo": [
+      "superior"
+     ],
+     "fichas": {
+      "dc": [
+       "24084"
+      ],
+      "ib": [
+       "barrancos:canarias:rey_superior"
+      ],
+      "oc": [
+       "54c4ecc2-87ee-4cc8-988f-a3a35f41ef1f"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-1867",
+     "nombre": "Barranco del Rey Inferior",
+     "tramo": [
+      "inferior"
+     ],
+     "fichas": {
+      "dc": [
+       "23628"
+      ],
+      "ib": [
+       "barrancos:canarias:rey_inferior"
+      ],
+      "oc": [
+       "506d3e90-85f2-43e3-af7a-35ef46cb294f"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "dc",
+    "ib",
+    "oc"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0468",
+     "nombre": "Barranco de Corvera III",
+     "tramo": [
+      "iii"
+     ],
+     "fichas": {
+      "ib": [
+       "barrancos:cantabria:corvera"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-0695",
+     "nombre": "Barranco de Corvera II",
+     "tramo": [
+      "ii"
+     ],
+     "fichas": {
+      "ib": [
+       "barrancos:cantabria:corvera"
+      ],
+      "oc": [
+       "b71be2e1-012a-4581-b296-5c07b027c252"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [
+    "ib:barrancos:cantabria:corvera"
+   ],
+   "fichas_distintas_en": [],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0064",
+     "nombre": "Garganta de Mirabal",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "2961"
+      ],
+      "ib": [
+       "barrancos:huesca:mirabal"
+      ],
+      "oc": [
+       "a96ee32e-4949-40d5-8db0-73e7a3b17bf4"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-0792",
+     "nombre": "Afluente Mirabal",
+     "tramo": [
+      "afluente"
+     ],
+     "fichas": {
+      "ib": [
+       "barrancos:huesca:mirabal_afl"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "ib"
+   ],
+   "decision_v6": "—(grupo nuevo)",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-1147",
+     "nombre": "Barranco de Carangas",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "23726"
+      ],
+      "ib": [
+       "barrancos:asturias:carangas"
+      ],
+      "oc": [
+       "1180c2ce-d20a-43a6-be4e-6977e4fea1c4"
+      ]
+     }
+    },
+    {
+     "id": "B-DC-0007",
+     "nombre": "Carangas (supérieur)",
+     "tramo": [
+      "superieur"
+     ],
+     "fichas": {
+      "dc": [
+       "23725"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "dc"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0033",
+     "nombre": "Cañón de la Peonera Inferior",
+     "tramo": [
+      "inferior"
+     ],
+     "fichas": {
+      "dc": [
+       "2788"
+      ],
+      "ib": [
+       "barrancos:huesca:peonera_inferior"
+      ],
+      "oc": [
+       "0bd48a7e-67b5-4775-99d9-9f82c2b053a0",
+       "c86844e5-286d-42bf-b168-446fd30576d1"
+      ]
+     }
+    },
+    {
+     "id": "B-DC-0036",
+     "nombre": "Peonera (supérieur)",
+     "tramo": [
+      "superieur"
+     ],
+     "fichas": {
+      "dc": [
+       "2787"
+      ],
+      "oc": [
+       "bd1c6f5e-8dc2-42c7-a1b3-cb94264f7d70"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "dc",
+    "oc"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0745",
+     "nombre": "Ruisseau de Coume Sup e Inf",
+     "tramo": [
+      "inf",
+      "sup"
+     ],
+     "fichas": {
+      "dc": [
+       "21571"
+      ],
+      "ib": [
+       "barrancosfra:hautegaronne:coume"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0021",
+     "nombre": "Calahoure (inferiore)",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "21571",
+       "21572"
+      ],
+      "oc": [
+       "8c0dd696-f786-4bce-9eba-95578940a3cf"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [
+    "dc:21571"
+   ],
+   "fichas_distintas_en": [],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0068",
+     "nombre": "Barranco de Trigoniero",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "2768"
+      ],
+      "ib": [
+       "barrancos:huesca:trigoniero"
+      ],
+      "oc": [
+       "a602606b-3918-4fd4-ae9e-09a0b439b9ec"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-1399",
+     "nombre": "Barranco de Trigoniero Superior",
+     "tramo": [
+      "superior"
+     ],
+     "fichas": {
+      "ib": [
+       "barrancos:huesca:trigoniero_sup"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "ib"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-1598",
+     "nombre": "Barranco de la Múga Superior",
+     "tramo": [
+      "superior"
+     ],
+     "fichas": {
+      "dc": [
+       "22542"
+      ],
+      "ib": [
+       "barrancosfra:pyreneesorientales:barranco_de_la_muga_superior"
+      ],
+      "oc": [
+       "8cd9ee2f-3718-4c7c-9e0b-5859d4c72fa6"
+      ]
+     }
+    },
+    {
+     "id": "B-DC-0085",
+     "nombre": "Cingle de Migdia",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "22542"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [
+    "dc:22542"
+   ],
+   "fichas_distintas_en": [],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-1874",
+     "nombre": "Barranco de Erques Superior",
+     "tramo": [
+      "superior"
+     ],
+     "fichas": {
+      "ib": [
+       "barrancos:canarias:erques_sup"
+      ],
+      "oc": [
+       "691d60df-58ee-4aed-9907-ce1197538cd1"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-1875",
+     "nombre": "Barranco de Erques Medio",
+     "tramo": [
+      "medio"
+     ],
+     "fichas": {
+      "ib": [
+       "barrancos:canarias:erques_med"
+      ],
+      "oc": [
+       "ed7d408a-1992-467a-98c2-52d36d968ff4"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "ib",
+    "oc"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-DC-0105",
+     "nombre": "Agua Negra inferior",
+     "tramo": [
+      "inferior"
+     ],
+     "fichas": {
+      "dc": [
+       "22105"
+      ]
+     }
+    },
+    {
+     "id": "B-DC-0136",
+     "nombre": "Agua Negra superior",
+     "tramo": [
+      "superior"
+     ],
+     "fichas": {
+      "dc": [
+       "23912"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "dc"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0063",
+     "nombre": "Barranco del Trasito Inf",
+     "tramo": [
+      "inf"
+     ],
+     "fichas": {
+      "dc": [
+       "2964"
+      ],
+      "ib": [
+       "barrancos:huesca:trasito_inferior"
+      ],
+      "oc": [
+       "391d97e4-557c-4e6b-ad6c-0ccdce174463"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-0804",
+     "nombre": "Barranco de Trásito Sup",
+     "tramo": [
+      "sup"
+     ],
+     "fichas": {
+      "dc": [
+       "21905"
+      ],
+      "ib": [
+       "barrancos:huesca:trasito_sup"
+      ],
+      "oc": [
+       "06167836-9582-41e7-af2f-1750ff5a46cf"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "dc",
+    "ib",
+    "oc"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-1522",
+     "nombre": "Barranco De La Primera Boquera",
+     "tramo": [
+      "primera"
+     ],
+     "fichas": {
+      "ib": [
+       "barrancos:alicante:barranco_de_la_primera_boquera"
+      ],
+      "oc": [
+       "c3f188d0-e846-43fe-ade3-9d22a4b24ecc"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-1688",
+     "nombre": "Barranco De La Segunda Boquera",
+     "tramo": [
+      "segunda"
+     ],
+     "fichas": {
+      "ib": [
+       "barrancos:alicante:boquera2"
+      ],
+      "oc": [
+       "c6ac013f-de62-4188-bf4b-00c6f7eafcb3"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "ib",
+    "oc"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0502",
+     "nombre": "Santa Caterina Inf o Font Seca",
+     "tramo": [
+      "inf",
+      "o"
+     ],
+     "fichas": {
+      "ib": [
+       "barrancos:barcelona:santa_caterina"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0227",
+     "nombre": "Santa Caterina",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "ea8d025e-7d10-43ce-9e01-6012b23c6b5b"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0416",
+     "nombre": "Gorges del Freser",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "21077"
+      ],
+      "ib": [
+       "barrancos:girona:freser"
+      ],
+      "oc": [
+       "a0d301b0-69af-42cc-a4c9-75fa2eea171f"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0028",
+     "nombre": "Freser (sup)",
+     "tramo": [
+      "sup"
+     ],
+     "fichas": {
+      "oc": [
+       "fe34509a-df73-4b92-9448-bc87a1a67f0a"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "oc"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0400",
+     "nombre": "Canyon de Ossèse Inférieur",
+     "tramo": [
+      "inferieur"
+     ],
+     "fichas": {
+      "dc": [
+       "21353"
+      ],
+      "ib": [
+       "barrancosfra:ariege:ossese_inf"
+      ],
+      "oc": [
+       "8ab5dc93-8eed-4894-8cf8-458c52a09b94"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-0402",
+     "nombre": "Canyon de Ossèse Supérieur",
+     "tramo": [
+      "superieur"
+     ],
+     "fichas": {
+      "dc": [
+       "22445"
+      ],
+      "ib": [
+       "barrancosfra:ariege:ossese_sup"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "dc",
+    "ib"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0275",
+     "nombre": "Barranco de Parretes",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:castellon:parretes"
+      ],
+      "oc": [
+       "dac23725-31ab-460b-bacf-f67792c82c70",
+       "fcc5c244-1944-4225-8925-d2c1ac005419"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-0277",
+     "nombre": "Barranco de Parretes (Afluente)",
+     "tramo": [
+      "afluente"
+     ],
+     "fichas": {
+      "ib": [
+       "barrancos:castellon:parretes_afl"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "ib"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-FC-0009",
+     "nombre": "Barranco del Ombliguillo 1",
+     "tramo": [
+      "1"
+     ],
+     "fichas": {}
+    },
+    {
+     "id": "B-FC-0010",
+     "nombre": "Barranco del Ombliguillo 2",
+     "tramo": [
+      "2"
+     ],
+     "fichas": {}
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0482",
+     "nombre": "Barranco de Malmarrui Sup e Inf",
+     "tramo": [
+      "inf",
+      "sup"
+     ],
+     "fichas": {
+      "ib": [
+       "barrancos:huesca:malmarrui"
+      ],
+      "oc": [
+       "2160f2a1-4eb5-47be-8dfb-5acf38017156",
+       "aa0ec1fb-12fb-4eac-ae55-c0ddac5da3cc"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0171",
+     "nombre": "Malmarrui (Upper)",
+     "tramo": [
+      "upper"
+     ],
+     "fichas": {
+      "oc": [
+       "a816e355-4d26-4db1-9487-2cfd0e3af2ab"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "oc"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-1047",
+     "nombre": "Barranc del Bessó",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:alicante:besso"
+      ],
+      "oc": [
+       "568a7e9f-6745-4b42-9a89-931f22abfeca",
+       "c6fabbcb-18ed-4f08-aa3f-7ac90b96966e"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-1048",
+     "nombre": "Barranc del Bessó (afluente)",
+     "tramo": [
+      "afluente"
+     ],
+     "fichas": {
+      "ib": [
+       "barrancos:alicante:besso"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [
+    "ib:barrancos:alicante:besso"
+   ],
+   "fichas_distintas_en": [],
+   "decision_v6": "a",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-OC-0226",
+     "nombre": "Coma Alta",
+     "tramo": [
+      "alta"
+     ],
+     "fichas": {
+      "oc": [
+       "2d8defc8-cea8-45ba-a501-17990e8342c0"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0246",
+     "nombre": "Coma d'en Pastor",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "bc136af5-4d77-4e9e-b5e9-1e75a0758829"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "oc"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0005",
+     "nombre": "Barranco de Consusa Inferior",
+     "tramo": [
+      "inferior"
+     ],
+     "fichas": {
+      "dc": [
+       "2963"
+      ],
+      "ib": [
+       "barrancos:huesca:consusa_inferior"
+      ],
+      "oc": [
+       "6fc8e788-a475-4837-bed8-66565de85fe9"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-0805",
+     "nombre": "Barranco de Consusa sup",
+     "tramo": [
+      "sup"
+     ],
+     "fichas": {
+      "dc": [
+       "2962"
+      ],
+      "ib": [
+       "barrancos:huesca:consusa_sup"
+      ],
+      "oc": [
+       "b56c6a0b-447d-403a-83cc-d47159c24265"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "dc",
+    "ib",
+    "oc"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0396",
+     "nombre": "Garganta Verde",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "21651"
+      ],
+      "ib": [
+       "barrancos:cadiz:garganta_verde"
+      ],
+      "oc": [
+       "8812b989-f754-4bf0-be0b-7d44b74bcc2c"
+      ]
+     }
+    },
+    {
+     "id": "B-DC-0052",
+     "nombre": "Verde (superior)",
+     "tramo": [
+      "superior"
+     ],
+     "fichas": {
+      "dc": [
+       "24086"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "dc"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0188",
+     "nombre": "Barranco Bitet Superior",
+     "tramo": [
+      "superior"
+     ],
+     "fichas": {
+      "dc": [
+       "2987"
+      ],
+      "ib": [
+       "barrancosfra:pyreneesatlantiques:bitet_superior"
+      ],
+      "oc": [
+       "26b797bd-5ad9-4080-bfcb-7f80cb224a94",
+       "fc0c205a-b257-49ac-b7a2-d83a0640fa94"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-0189",
+     "nombre": "Barranco del Bitet Inferior",
+     "tramo": [
+      "inferior"
+     ],
+     "fichas": {
+      "dc": [
+       "2725"
+      ],
+      "ib": [
+       "barrancosfra:pyreneesatlantiques:bitet_inferior"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "dc",
+    "ib"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-OC-0409",
+     "nombre": "IP BARRANCO TRAMO MEDIO BESERA",
+     "tramo": [
+      "medio",
+      "tramo"
+     ],
+     "fichas": {
+      "oc": [
+       "89e6fe65-75b7-4040-b057-177a8a7e55b2"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0411",
+     "nombre": "IP Barranco Inferior",
+     "tramo": [
+      "inferior"
+     ],
+     "fichas": {
+      "oc": [
+       "a697e356-655f-4834-807c-ff30c596c45f"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "oc"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-1771",
+     "nombre": "Barranco de Araca Inferior",
+     "tramo": [
+      "inferior"
+     ],
+     "fichas": {
+      "ib": [
+       "barrancos:canarias:araca_inf"
+      ],
+      "oc": [
+       "a4e59131-71f3-4dcc-93a2-ef2f12f6b41f"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-1772",
+     "nombre": "Barranco de Araca",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:canarias:araca"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "ib"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0898",
+     "nombre": "Barranco Argatín Sup",
+     "tramo": [
+      "sup"
+     ],
+     "fichas": {
+      "dc": [
+       "22694"
+      ],
+      "ib": [
+       "barrancos:huesca:argatin_sup"
+      ],
+      "oc": [
+       "d891615c-7c0a-47a6-b790-4475e403a259"
+      ]
+     }
+    },
+    {
+     "id": "B-ARC-0010",
+     "nombre": "Barranco Argantín",
+     "tramo": [],
+     "fichas": {}
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-DC-0108",
+     "nombre": "Hortela parte 1",
+     "tramo": [
+      "1",
+      "parte"
+     ],
+     "fichas": {
+      "dc": [
+       "22140"
+      ]
+     }
+    },
+    {
+     "id": "B-DC-0110",
+     "nombre": "Hortela parte 3",
+     "tramo": [
+      "3",
+      "parte"
+     ],
+     "fichas": {
+      "dc": [
+       "22142"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "dc"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-1466",
+     "nombre": "Barranco del Zalama 1",
+     "tramo": [
+      "1"
+     ],
+     "fichas": {
+      "ib": [
+       "barrancos:vizcaya:zalama1"
+      ],
+      "oc": [
+       "487489da-60c2-4782-b105-aea967c4ceb7"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-1468",
+     "nombre": "Barranco Ilsos del Zalama",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:vizcaya:ilsos"
+      ],
+      "oc": [
+       "cb819316-87d3-4d08-997d-5928c4b5445c"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "ib",
+    "oc"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0651",
+     "nombre": "Canyon Isard Supérieur",
+     "tramo": [
+      "superieur"
+     ],
+     "fichas": {
+      "ib": [
+       "barrancosfra:ariege:isard_sup"
+      ],
+      "oc": [
+       "ff1e839e-8945-4c1c-81d5-6f2d6673ae03"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-1389",
+     "nombre": "Canyon Isard Inf",
+     "tramo": [
+      "inf"
+     ],
+     "fichas": {
+      "ib": [
+       "barrancosfra:ariege:isard_inf"
+      ],
+      "oc": [
+       "72373f99-3af6-47a2-9451-caee648c6fc9"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "ib",
+    "oc"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0746",
+     "nombre": "Ruisseau de Calahoure Sup e Inf",
+     "tramo": [
+      "inf",
+      "sup"
+     ],
+     "fichas": {
+      "dc": [
+       "21572"
+      ],
+      "ib": [
+       "barrancosfra:hautegaronne:calahoure"
+      ],
+      "oc": [
+       "889ce01a-7279-437b-94fc-e894d8eb3aaa"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0021",
+     "nombre": "Calahoure (inferiore)",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "21571",
+       "21572"
+      ],
+      "oc": [
+       "8c0dd696-f786-4bce-9eba-95578940a3cf"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [
+    "dc:21572"
+   ],
+   "fichas_distintas_en": [
+    "oc"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0585",
+     "nombre": "Barranc de la Vinyassa o Cérvoles",
+     "tramo": [
+      "o"
+     ],
+     "fichas": {
+      "ib": [
+       "barrancos:lleida:vinyassa"
+      ],
+      "oc": [
+       "601ea946-85f2-44de-bd89-728618bf6a89"
+      ]
+     }
+    },
+    {
+     "id": "B-OSMC-0002",
+     "nombre": "Barranc de la Vinyasa",
+     "tramo": [],
+     "fichas": {}
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0896",
+     "nombre": "Barranco Argatín Inferior",
+     "tramo": [
+      "inferior"
+     ],
+     "fichas": {
+      "ib": [
+       "barrancos:huesca:argatin_inf"
+      ],
+      "oc": [
+       "40994f05-9a2d-4083-8623-61ac36fcef18"
+      ]
+     }
+    },
+    {
+     "id": "B-ARC-0010",
+     "nombre": "Barranco Argantín",
+     "tramo": [],
+     "fichas": {}
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0279",
+     "nombre": "Canyon Rio Arado Inferior",
+     "tramo": [
+      "inferior"
+     ],
+     "fichas": {
+      "dc": [
+       "21210"
+      ],
+      "ib": [
+       "portugal:braga:arado_inf"
+      ],
+      "oc": [
+       "6ecca0f0-8f5f-40a7-a45a-75cdedb9a958"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-0714",
+     "nombre": "Canyon Rio Arado Superior",
+     "tramo": [
+      "superior"
+     ],
+     "fichas": {
+      "ib": [
+       "portugal:braga:arado_sup"
+      ],
+      "oc": [
+       "a84dc7ff-fc09-4ef6-abd1-a3468aa1dff5"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "ib",
+    "oc"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0749",
+     "nombre": "Cascades de la Montagnette 1",
+     "tramo": [
+      "1"
+     ],
+     "fichas": {
+      "dc": [
+       "21632"
+      ],
+      "ib": [
+       "barrancosfra:hautegaronne:montagnette_1"
+      ],
+      "oc": [
+       "b9a98523-06de-4c86-8160-4d8a1a00b762",
+       "fed1ac9b-3d93-4941-b5b0-4238735ad29c"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0428",
+     "nombre": "Cascades d'Oô (supérieur)",
+     "tramo": [
+      "superieur"
+     ],
+     "fichas": {
+      "oc": [
+       "fed1ac9b-3d93-4941-b5b0-4238735ad29c"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [
+    "oc:fed1ac9b-3d93-4941-b5b0-4238735ad29c"
+   ],
+   "fichas_distintas_en": [],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0652",
+     "nombre": "Barranco de Calera",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:vizcaya:calera"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-1484",
+     "nombre": "Barranco del Calera Inferior",
+     "tramo": [
+      "inferior"
+     ],
+     "fichas": {
+      "ib": [
+       "barrancos:cantabria:calera_inf"
+      ],
+      "oc": [
+       "482136be-e428-4eca-90c2-9aafff598e4a",
+       "7b2db4f2-7e4e-4450-adc2-026a9fc50ba3"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "ib"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0722",
+     "nombre": "Río Frades Superior",
+     "tramo": [
+      "superior"
+     ],
+     "fichas": {
+      "ib": [
+       "portugal:aveiro:frades_sup"
+      ],
+      "oc": [
+       "ce1e0c69-0a8b-4f65-90ef-ca13fa8e44fc"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-0723",
+     "nombre": "Río Frades Inferior",
+     "tramo": [
+      "inferior"
+     ],
+     "fichas": {
+      "dc": [
+       "21604"
+      ],
+      "ib": [
+       "portugal:aveiro:frades_inf"
+      ],
+      "oc": [
+       "aa9d1bfb-55b4-4d15-9a47-3ab29a7d0886"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "ib",
+    "oc"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-DC-0113",
+     "nombre": "Passo inferior",
+     "tramo": [
+      "inferior"
+     ],
+     "fichas": {
+      "dc": [
+       "22149"
+      ]
+     }
+    },
+    {
+     "id": "B-DC-0114",
+     "nombre": "Passo Superieur",
+     "tramo": [
+      "superieur"
+     ],
+     "fichas": {
+      "dc": [
+       "22150"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "dc"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-1861",
+     "nombre": "Barranco de Orchilla",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:canarias:orchilla"
+      ],
+      "oc": [
+       "859e0964-d394-426e-9942-0914b4710984"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-1862",
+     "nombre": "Barranco de Orchilla Superior",
+     "tramo": [
+      "superior"
+     ],
+     "fichas": {
+      "ib": [
+       "barrancos:canarias:orchilla_sup"
+      ],
+      "oc": [
+       "6859a0d4-4641-49e1-96fa-53704e9daa6f"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "ib",
+    "oc"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0426",
+     "nombre": "Barranco Rasa de Saltant Superior",
+     "tramo": [
+      "superior"
+     ],
+     "fichas": {
+      "ib": [
+       "barrancos:lleida:rasa_de_saltant_sup"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-0593",
+     "nombre": "Barranco Rasa de Saltant Inferior",
+     "tramo": [
+      "inferior"
+     ],
+     "fichas": {
+      "dc": [
+       "21246"
+      ],
+      "ib": [
+       "barrancos:lleida:rasa_de_saltant_inf"
+      ],
+      "oc": [
+       "9b7de0fa-725a-4997-9ae2-71051ed1b640",
+       "a5cb7959-b617-418e-9751-cb97d2447a90",
+       "c9a46517-be42-4aee-9819-5bca6a6d0769"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "ib"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-DC-0017",
+     "nombre": "Formiga (superior)",
+     "tramo": [
+      "superior"
+     ],
+     "fichas": {
+      "dc": [
+       "2814"
+      ],
+      "oc": [
+       "ba5450fd-4056-407b-9fa0-dc3c291fdc17"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0292",
+     "nombre": "Formiga (Cascadas)",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "1b9bcfbf-2eaf-4c03-9324-2ecf8d1e9d4f"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "oc"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0462",
+     "nombre": "Yera 2",
+     "tramo": [
+      "2"
+     ],
+     "fichas": {
+      "ib": [
+       "barrancos:cantabria:yera_2"
+      ],
+      "oc": [
+       "3de7e009-f4b4-4986-9fac-5060d47b5417",
+       "c9404e57-a24c-4d02-908c-4227aecb32f9"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-0480",
+     "nombre": "Barranco Yera 1",
+     "tramo": [
+      "1"
+     ],
+     "fichas": {
+      "ib": [
+       "barrancos:cantabria:yera_sup"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "ib"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-OC-0408",
+     "nombre": "IP CANYON SUPERIOR",
+     "tramo": [
+      "superior"
+     ],
+     "fichas": {
+      "oc": [
+       "942361c8-7efb-4d7b-867c-03f6de52dea6"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0411",
+     "nombre": "IP Barranco Inferior",
+     "tramo": [
+      "inferior"
+     ],
+     "fichas": {
+      "oc": [
+       "a697e356-655f-4834-807c-ff30c596c45f"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "oc"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-DC-0111",
+     "nombre": "Seixal superior",
+     "tramo": [
+      "superior"
+     ],
+     "fichas": {
+      "dc": [
+       "22144"
+      ]
+     }
+    },
+    {
+     "id": "B-DC-0112",
+     "nombre": "Seixal inferior",
+     "tramo": [
+      "inferior"
+     ],
+     "fichas": {
+      "dc": [
+       "22145"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "dc"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-DC-0108",
+     "nombre": "Hortela parte 1",
+     "tramo": [
+      "1",
+      "parte"
+     ],
+     "fichas": {
+      "dc": [
+       "22140"
+      ]
+     }
+    },
+    {
+     "id": "B-DC-0109",
+     "nombre": "Hortela parte 2",
+     "tramo": [
+      "2",
+      "parte"
+     ],
+     "fichas": {
+      "dc": [
+       "22141"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "dc"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-FC-0031",
+     "nombre": "Hoz Seca II",
+     "tramo": [
+      "ii"
+     ],
+     "fichas": {}
+    },
+    {
+     "id": "B-FC-0034",
+     "nombre": "Hoz Seca I",
+     "tramo": [
+      "i"
+     ],
+     "fichas": {}
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0194",
+     "nombre": "Barranc dels Cubars (superior)",
+     "tramo": [
+      "superior"
+     ],
+     "fichas": {
+      "dc": [
+       "2577"
+      ],
+      "ib": [
+       "barrancos:tarragona:cubars_superior"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-0199",
+     "nombre": "Barranc dels Cubars (inferior)",
+     "tramo": [
+      "inferior"
+     ],
+     "fichas": {
+      "dc": [
+       "22485"
+      ],
+      "ib": [
+       "barrancos:tarragona:cubars_inferior"
+      ],
+      "oc": [
+       "a866ff8b-ab8b-40ea-b4c8-efa2de900e48"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "dc",
+    "ib"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0142",
+     "nombre": "Cañón del Dobra, Tramo I",
+     "tramo": [
+      "i",
+      "tramo"
+     ],
+     "fichas": {
+      "ib": [
+       "barrancos:asturias:dobrai"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-0143",
+     "nombre": "Cañón del Dobra, Tramo II",
+     "tramo": [
+      "ii",
+      "tramo"
+     ],
+     "fichas": {
+      "ib": [
+       "barrancos:asturias:dobraii"
+      ],
+      "oc": [
+       "d39dca43-aac6-4d9a-924c-66fb5ff70a57"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "ib"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-OC-0214",
+     "nombre": "Cao Medio (Bielsa)",
+     "tramo": [
+      "medio"
+     ],
+     "fichas": {
+      "oc": [
+       "efd4d543-6484-4209-9e0b-c2c7e8c992d1"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0230",
+     "nombre": "Cao (Bielsa)",
+     "tramo": [],
+     "fichas": {
+      "oc": [
+       "407bdf7d-2b9d-4f70-8970-8c9269b86737"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "oc"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0029",
+     "nombre": "Barranco de Formiga",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "2798"
+      ],
+      "ib": [
+       "barrancos:huesca:formiga"
+      ],
+      "oc": [
+       "ba5450fd-4056-407b-9fa0-dc3c291fdc17"
+      ]
+     }
+    },
+    {
+     "id": "B-DC-0017",
+     "nombre": "Formiga (superior)",
+     "tramo": [
+      "superior"
+     ],
+     "fichas": {
+      "dc": [
+       "2814"
+      ],
+      "oc": [
+       "ba5450fd-4056-407b-9fa0-dc3c291fdc17"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [
+    "oc:ba5450fd-4056-407b-9fa0-dc3c291fdc17"
+   ],
+   "fichas_distintas_en": [
+    "dc"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0173",
+     "nombre": "Barranco de Vallegón - Superior",
+     "tramo": [
+      "superior"
+     ],
+     "fichas": {
+      "dc": [
+       "21648"
+      ],
+      "ib": [
+       "barrancos:asturias:vallegon_superior"
+      ],
+      "oc": [
+       "8faec28b-dc90-4f4a-894c-0935cb94cd5b"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-1649",
+     "nombre": "Barranco del Vallegón Inferior",
+     "tramo": [
+      "inferior"
+     ],
+     "fichas": {
+      "ib": [
+       "barrancos:asturias:vallegon_inf"
+      ],
+      "oc": [
+       "00bdb6e8-7a17-49ae-ad5a-ccbb88d82de1"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "ib",
+    "oc"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0036",
+     "nombre": "Cañon del Vero",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "2789"
+      ],
+      "ib": [
+       "barrancos:huesca:vero"
+      ],
+      "oc": [
+       "7916130a-42c4-4b3b-be46-32aa836494ef"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0280",
+     "nombre": "Vero (Upper)",
+     "tramo": [
+      "upper"
+     ],
+     "fichas": {
+      "oc": [
+       "06961f5d-02e7-47fd-a748-97687e45bdcc"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "oc"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0328",
+     "nombre": "Garganta d Ossoue Sup",
+     "tramo": [
+      "sup"
+     ],
+     "fichas": {
+      "dc": [
+       "2720"
+      ],
+      "ib": [
+       "barrancosfra:hautespyrenees:ossoue_sup"
+      ],
+      "oc": [
+       "d97ba08a-30a8-41ab-87a6-80fda8133780"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-0715",
+     "nombre": "Garganta d Ossoue Inf",
+     "tramo": [
+      "inf"
+     ],
+     "fichas": {
+      "dc": [
+       "2724"
+      ],
+      "ib": [
+       "barrancosfra:hautespyrenees:ossoue_inf"
+      ],
+      "oc": [
+       "54e5b9b2-0bc6-46d4-af31-9dd2d565cfca"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "dc",
+    "ib",
+    "oc"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-1424",
+     "nombre": "Barranco del Baden 2",
+     "tramo": [
+      "2"
+     ],
+     "fichas": {
+      "ib": [
+       "barrancos:rioja:baden2"
+      ],
+      "oc": [
+       "873b14ab-d49c-40d2-ba32-6eb6ed70744a"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-1425",
+     "nombre": "Barranco del Baden",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:rioja:baden"
+      ],
+      "oc": [
+       "c5d7aa07-cd38-4bf5-a61a-22de2d6adb54"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "ib",
+    "oc"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-OC-0043",
+     "nombre": "Belcaire (amont)",
+     "tramo": [
+      "amont"
+     ],
+     "fichas": {
+      "oc": [
+       "b0565de2-5b75-40a9-b8c4-9f6994560b56"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0044",
+     "nombre": "Belcaire (Aval)",
+     "tramo": [
+      "aval"
+     ],
+     "fichas": {
+      "dc": [
+       "2438",
+       "2487"
+      ],
+      "oc": [
+       "47fe7987-bdc3-45d2-8545-e0fb8656ff56"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "oc"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-1949",
+     "nombre": "Barranco de la Acedera",
+     "tramo": [],
+     "fichas": {
+      "ib": [
+       "barrancos:canarias:acedera"
+      ],
+      "oc": [
+       "ad29ae66-0b9f-435f-bcf9-688b3c27cfc6"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-1950",
+     "nombre": "Barranco de la Acedera Inferior",
+     "tramo": [
+      "inferior"
+     ],
+     "fichas": {
+      "ib": [
+       "barrancos:canarias:acedera_inf"
+      ],
+      "oc": [
+       "7d9dbd3d-9327-4176-8463-c4c9bbdd0f11"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "ib",
+    "oc"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-DES-0036",
+     "nombre": "Canyon de Roquelude",
+     "tramo": [],
+     "fichas": {}
+    },
+    {
+     "id": "B-DES-0038",
+     "nombre": "Canyon de Roquelude II",
+     "tramo": [
+      "ii"
+     ],
+     "fichas": {}
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0352",
+     "nombre": "Barranco del Cerves",
+     "tramo": [],
+     "fichas": {
+      "dc": [
+       "23618"
+      ],
+      "ib": [
+       "barrancos:ourense:cerves"
+      ],
+      "oc": [
+       "1adf5ad9-626a-4338-916a-f3463437e0d3"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-1142",
+     "nombre": "Barranco del Cerves Inferior",
+     "tramo": [
+      "inferior"
+     ],
+     "fichas": {
+      "ib": [
+       "barrancos:ourense:cerves_inferior"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "ib"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0369",
+     "nombre": "Barranco de Literola Inf",
+     "tramo": [
+      "inf"
+     ],
+     "fichas": {
+      "dc": [
+       "22119"
+      ],
+      "ib": [
+       "barrancos:huesca:literola_inf"
+      ],
+      "oc": [
+       "e60dbddf-8430-43dc-9319-2894f596303e"
+      ]
+     }
+    },
+    {
+     "id": "B-IB-0370",
+     "nombre": "Barranco del Literola Superior",
+     "tramo": [
+      "superior"
+     ],
+     "fichas": {
+      "ib": [
+       "barrancos:huesca:literola_sup"
+      ],
+      "oc": [
+       "11ed506a-428e-48d1-bfad-d177ed02f72e"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [
+    "ib",
+    "oc"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  },
+  {
+   "razones": [
+    "tramos_distintos_(superior/inferior…)_=_barrancos_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0745",
+     "nombre": "Ruisseau de Coume Sup e Inf",
+     "tramo": [
+      "inf",
+      "sup"
+     ],
+     "fichas": {
+      "dc": [
+       "21571"
+      ],
+      "ib": [
+       "barrancosfra:hautegaronne:coume"
+      ]
+     }
+    },
+    {
+     "id": "B-OC-0049",
+     "nombre": "Coume (supérieur)",
+     "tramo": [
+      "superieur"
+     ],
+     "fichas": {
+      "oc": [
+       "7b43ab80-d55d-474b-b0cd-1522c9bb4d7a"
+      ]
+     }
+    }
+   ],
+   "fichas_compartidas": [],
+   "fichas_distintas_en": [],
+   "decision_v6": "c",
+   "decision_v7": "c"
+  }
+ ],
+ "tabla": [
+  {
+   "ids": [
+    "B-IB-0146",
+    "B-FC-0012"
+   ],
+   "decision_v6": "a",
+   "decision_v7": "a",
+   "compartidas": [
+    "oc:dff65959-7f6b-4732-ae95-0c5c715582ec"
+   ],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-0392",
+    "B-DC-0082"
+   ],
+   "decision_v6": "a",
+   "decision_v7": "a",
+   "compartidas": [
+    "dc:22208"
+   ],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-0692",
+    "B-OC-0048"
+   ],
+   "decision_v6": "a",
+   "decision_v7": "a",
+   "compartidas": [
+    "dc:21195"
+   ],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-0724",
+    "B-OC-0002"
+   ],
+   "decision_v6": "a",
+   "decision_v7": "a",
+   "compartidas": [
+    "oc:2c6bdcb1-92ee-4cc7-8738-740e73f18b31"
+   ],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-0760",
+    "B-DC-0077"
+   ],
+   "decision_v6": "a",
+   "decision_v7": "a",
+   "compartidas": [
+    "dc:21089"
+   ],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-1704",
+    "B-OC-0114"
+   ],
+   "decision_v6": "a",
+   "decision_v7": "a",
+   "compartidas": [
+    "dc:22192"
+   ],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-0796",
+    "B-OC-0029"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0590",
+    "B-IB-1271"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "dc",
+    "ib"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0982",
+    "B-OC-0164"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-2019",
+    "B-IB-2037"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": [
+    "ib",
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-1428",
+    "B-IB-1429"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "ib",
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0609",
+    "B-IB-1703"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": [
+    "ib",
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0878",
+    "B-OC-0030"
+   ],
+   "decision_v6": "a",
+   "decision_v7": "b",
+   "compartidas": [
+    "dc:21041"
+   ],
+   "distintas_en": [
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0273",
+    "B-OC-0003"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-0885",
+    "B-ARC-0008"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-0419",
+    "B-IB-0639"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": [
+    "ib",
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-1357",
+    "B-OC-0338"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-0637",
+    "B-IB-0638"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [
+    "ib:barrancos:castellon:fou"
+   ],
+   "distintas_en": [
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0402",
+    "B-OC-0024"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-1517",
+    "B-IB-1518"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "ib",
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0064",
+    "B-DC-0031"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [
+    "dc:2961"
+   ],
+   "distintas_en": [
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0472",
+    "B-OC-0340"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-0796",
+    "B-IB-0797"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "ib",
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-1692",
+    "B-OC-0311"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": [
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0231",
+    "B-IB-0233"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "dc",
+    "ib",
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-OC-0068",
+    "B-OC-0197"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": [
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0580",
+    "B-IB-0605"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "ib",
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0751",
+    "B-IB-0799"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": [
+    "ib"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0779",
+    "B-IB-1409"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "ib"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-1952",
+    "B-OC-0157"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": [
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0400",
+    "B-OC-0024"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0793",
+    "B-IB-0794"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "dc",
+    "ib"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0290",
+    "B-IB-1570"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "ib"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0925",
+    "B-IB-0926"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "dc",
+    "ib"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-1154",
+    "B-OC-0189"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-1030",
+    "B-IB-1635"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [
+    "oc:446cf0cd-71c5-402d-951d-a129999ee498"
+   ],
+   "distintas_en": [
+    "ib"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-1049",
+    "B-OC-0283"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-1125",
+    "B-OC-0361"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-0853",
+    "B-OC-0399"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-0896",
+    "B-IB-0898"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "ib",
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0445",
+    "B-OC-0079"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [
+    "dc:21002"
+   ],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-0060",
+    "B-IB-0905"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": [
+    "dc",
+    "ib",
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-1707",
+    "B-OC-0104"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-OC-0410",
+    "B-OC-0411"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0867",
+    "B-IB-0870"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": [
+    "dc",
+    "ib",
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0431",
+    "B-IB-0690"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "dc",
+    "ib"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-1250",
+    "B-IB-1264"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": [
+    "ib",
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-1337",
+    "B-OC-0422"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-1211",
+    "B-OC-0272"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": [
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0737",
+    "B-IB-1567"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "ib"
+   ]
+  },
+  {
+   "ids": [
+    "B-DC-0109",
+    "B-DC-0110"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "dc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-1124",
+    "B-OC-0369"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-1265",
+    "B-IB-1281"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "ib"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0774",
+    "B-OC-0190"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-0797",
+    "B-OC-0029"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0868",
+    "B-IB-0869"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "ib"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-1866",
+    "B-IB-1867"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "dc",
+    "ib",
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0258",
+    "B-OC-0220"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-0357",
+    "B-IB-0706"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [
+    "dc:2957"
+   ],
+   "distintas_en": [
+    "ib",
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0468",
+    "B-IB-0695"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [
+    "ib:barrancos:cantabria:corvera"
+   ],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-0064",
+    "B-IB-0792"
+   ],
+   "decision_v6": "—(grupo nuevo)",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "ib"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-1147",
+    "B-DC-0007"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "dc"
+   ]
+  },
+  {
+   "ids": [
+    "B-DC-0107",
+    "B-DC-0123"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": [
+    "dc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0676",
+    "B-OC-0427"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [
+    "oc:b2c27b09-e7ae-4e8f-bdb1-086e14316d64"
+   ],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-OC-0255",
+    "B-OC-0264"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": [
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0033",
+    "B-DC-0036"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "dc",
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0969",
+    "B-OC-0208"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-OC-0325",
+    "B-ARC-0001"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-0745",
+    "B-OC-0021"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [
+    "dc:21571"
+   ],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-DES-0050",
+    "B-DES-0110"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-1496",
+    "B-OC-0357"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-0068",
+    "B-IB-1399"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "ib"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-1506",
+    "B-OC-0363"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-1020",
+    "B-OC-0162"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-1598",
+    "B-DC-0085"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [
+    "dc:22542"
+   ],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-1874",
+    "B-IB-1875"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "ib",
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-DC-0105",
+    "B-DC-0136"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "dc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0512",
+    "B-OC-0367"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-0958",
+    "B-OC-0201"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-0063",
+    "B-IB-0804"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "dc",
+    "ib",
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-1522",
+    "B-IB-1688"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "ib",
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-1693",
+    "B-OC-0383"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-0650",
+    "B-DC-0084"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-0084",
+    "B-OC-0347"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-0502",
+    "B-OC-0227"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-0416",
+    "B-OC-0028"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0730",
+    "B-DES-0047"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-0400",
+    "B-IB-0402"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "dc",
+    "ib"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0029",
+    "B-OC-0292"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": [
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0275",
+    "B-IB-0277"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "ib"
+   ]
+  },
+  {
+   "ids": [
+    "B-FC-0009",
+    "B-FC-0010"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-0482",
+    "B-OC-0171"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-1047",
+    "B-IB-1048"
+   ],
+   "decision_v6": "a",
+   "decision_v7": "c",
+   "compartidas": [
+    "ib:barrancos:alicante:besso"
+   ],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-1290",
+    "B-OC-0315"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": [
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-OC-0226",
+    "B-OC-0246"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-1363",
+    "B-OC-0388"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-0005",
+    "B-IB-0805"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "dc",
+    "ib",
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0396",
+    "B-DC-0052"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "dc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0059",
+    "B-IB-0905"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": [
+    "dc",
+    "ib",
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0987",
+    "B-OC-0182"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-OC-0034",
+    "B-OSMR-006"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-0188",
+    "B-IB-0189"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "dc",
+    "ib"
+   ]
+  },
+  {
+   "ids": [
+    "B-OC-0409",
+    "B-OC-0411"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-1771",
+    "B-IB-1772"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "ib"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0898",
+    "B-ARC-0010"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-DC-0108",
+    "B-DC-0110"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "dc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-1248",
+    "B-IB-1701"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": [
+    "ib"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-1466",
+    "B-IB-1468"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "ib",
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0651",
+    "B-IB-1389"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "ib",
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-1546",
+    "B-OC-0368"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-0746",
+    "B-OC-0021"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [
+    "dc:21572"
+   ],
+   "distintas_en": [
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0585",
+    "B-OSMC-0002"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-1404",
+    "B-OC-0342"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-0896",
+    "B-ARC-0010"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-0937",
+    "B-IB-2002"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": [
+    "ib",
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0279",
+    "B-IB-0714"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "ib",
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0749",
+    "B-OC-0428"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [
+    "oc:fed1ac9b-3d93-4941-b5b0-4238735ad29c"
+   ],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-0652",
+    "B-IB-1484"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "ib"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0722",
+    "B-IB-0723"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "ib",
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0435",
+    "B-IB-1956"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": [
+    "ib",
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-DC-0113",
+    "B-DC-0114"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "dc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-1861",
+    "B-IB-1862"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "ib",
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0426",
+    "B-IB-0593"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "ib"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-1832",
+    "B-OC-0334"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-DC-0017",
+    "B-OC-0292"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0462",
+    "B-IB-0480"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "ib"
+   ]
+  },
+  {
+   "ids": [
+    "B-OC-0408",
+    "B-OC-0411"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0693",
+    "B-OC-0071"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-DC-0111",
+    "B-DC-0112"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "dc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0893",
+    "B-ARC-0002"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-1766",
+    "B-IB-1777"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": [
+    "ib",
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0439",
+    "B-OC-0046"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-0326",
+    "B-IB-1237"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [
+    "dc:2992"
+   ],
+   "distintas_en": [
+    "ib",
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-OC-0054",
+    "B-OC-0140"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": [
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0531",
+    "B-OC-0253"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [
+    "dc:24005"
+   ],
+   "distintas_en": [
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0943",
+    "B-IB-0944"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": [
+    "ib",
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-1491",
+    "B-OC-0108"
+   ],
+   "decision_v6": "a",
+   "decision_v7": "b",
+   "compartidas": [
+    "dc:22239"
+   ],
+   "distintas_en": [
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-DC-0108",
+    "B-DC-0109"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "dc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-1447",
+    "B-OC-0241"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": [
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-1755",
+    "B-OC-0010"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-FC-0031",
+    "B-FC-0034"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-0194",
+    "B-IB-0199"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "dc",
+    "ib"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-1534",
+    "B-OC-0370"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-0142",
+    "B-IB-0143"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "ib"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0999",
+    "B-OC-0266"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-OC-0214",
+    "B-OC-0230"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0029",
+    "B-DC-0017"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [
+    "oc:ba5450fd-4056-407b-9fa0-dc3c291fdc17"
+   ],
+   "distintas_en": [
+    "dc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0173",
+    "B-IB-1649"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "ib",
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-1407",
+    "B-OC-0335"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-0036",
+    "B-OC-0280"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0328",
+    "B-IB-0715"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "dc",
+    "ib",
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0889",
+    "B-OC-0009"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [
+    "dc:2807"
+   ],
+   "distintas_en": [
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0340",
+    "B-IB-1130"
+   ],
+   "decision_v6": "a",
+   "decision_v7": "b",
+   "compartidas": [
+    "dc:21645"
+   ],
+   "distintas_en": [
+    "ib",
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-1802",
+    "B-OC-0102"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": [
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-1424",
+    "B-IB-1425"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "ib",
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-OC-0043",
+    "B-OC-0044"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-1354",
+    "B-IB-1355"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": [
+    "ib",
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-1949",
+    "B-IB-1950"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "ib",
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-DES-0036",
+    "B-DES-0038"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-0352",
+    "B-IB-1142"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "ib"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0080",
+    "B-OC-0354"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-0369",
+    "B-IB-0370"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "ib",
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0880",
+    "B-OC-0019"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "b",
+   "compartidas": [
+    "dc:2812"
+   ],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-0745",
+    "B-OC-0049"
+   ],
+   "decision_v6": "c",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": []
+  }
+ ],
+ "resumen": {
+  "a_fusionar": 6,
+  "b_dudosos": 76,
+  "c_distintos": 82,
+  "grupos": 164,
+  "filas_eliminadas_si_a": 6
+ },
+ "cambian_respecto_v6": [
+  {
+   "ids": [
+    "B-IB-0878",
+    "B-OC-0030"
+   ],
+   "decision_v6": "a",
+   "decision_v7": "b",
+   "compartidas": [
+    "dc:21041"
+   ],
+   "distintas_en": [
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0064",
+    "B-IB-0792"
+   ],
+   "decision_v6": "—(grupo nuevo)",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "ib"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0275",
+    "B-IB-0277"
+   ],
+   "decision_v6": "b",
+   "decision_v7": "c",
+   "compartidas": [],
+   "distintas_en": [
+    "ib"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-1047",
+    "B-IB-1048"
+   ],
+   "decision_v6": "a",
+   "decision_v7": "c",
+   "compartidas": [
+    "ib:barrancos:alicante:besso"
+   ],
+   "distintas_en": []
+  },
+  {
+   "ids": [
+    "B-IB-1491",
+    "B-OC-0108"
+   ],
+   "decision_v6": "a",
+   "decision_v7": "b",
+   "compartidas": [
+    "dc:22239"
+   ],
+   "distintas_en": [
+    "oc"
+   ]
+  },
+  {
+   "ids": [
+    "B-IB-0340",
+    "B-IB-1130"
+   ],
+   "decision_v6": "a",
+   "decision_v7": "b",
+   "compartidas": [
+    "dc:21645"
+   ],
+   "distintas_en": [
+    "ib",
+    "oc"
+   ]
+  }
+ ]
+}

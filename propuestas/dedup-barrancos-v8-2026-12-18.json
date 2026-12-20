@@ -1,0 +1,49 @@
+{
+ "generado": "2026-12-18 (v8)",
+ "filas_cambiadas": [
+  "B-IB-1047",
+  "B-IB-1048"
+ ],
+ "principal": {
+  "B-IB-1047": {
+   "antes": "568a7e9f",
+   "despues": "c6fabbcb"
+  },
+  "B-IB-1048": {
+   "antes": null,
+   "despues": "568a7e9f"
+  }
+ },
+ "revisar_informativo": [
+  "B-IB-0008",
+  "B-IB-0031",
+  "B-IB-0033",
+  "B-IB-0045",
+  "B-IB-0055",
+  "B-IB-0067",
+  "B-IB-0262",
+  "B-IB-0397",
+  "B-IB-0462",
+  "B-IB-0482",
+  "B-IB-0559",
+  "B-IB-0676",
+  "B-IB-0690",
+  "B-IB-0705",
+  "B-IB-0739",
+  "B-IB-0779",
+  "B-IB-0826",
+  "B-IB-0865",
+  "B-IB-0965",
+  "B-IB-1021",
+  "B-IB-1091",
+  "B-IB-1101",
+  "B-IB-1207",
+  "B-IB-1484",
+  "B-IB-1494",
+  "B-IB-1644",
+  "B-IB-1670",
+  "B-IB-1767",
+  "B-IB-1774",
+  "B-IB-2030"
+ ]
+}

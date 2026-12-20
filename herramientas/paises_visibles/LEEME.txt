@@ -1,0 +1,5 @@
+J5 (2026-12-19): ocultar paises fuera de ES/PT/FR (rama ocultar-paises-v1, PRUEBAS).
+- paises.js (raiz): rejilla 0,05 + poligonos (Natural Earth 10m, dominio publico; ES con islas y Ceuta/Melilla, PT con Azores/Madeira, FR europea con Corcega, SIN ultramar) + listas mo/oc de dudosos de frontera (clave lat,lon a 4 decimales).
+- app.js: paisVisible(la,lo) filtra P, X, Y, EU (hueco h=1 para no romper el indice posicional), nombres, lugares. PAIS_FILTRO=false = mundo entero como antes. No se borra ni edita ninguna fila.
+- Regenerar: construye.py (necesita ne/paises10.geojson de Natural Earth), excep.py (indice geo/ contra poligono), mism.py (navegador, filas de datos-extra). dudosos-frontera.json = lista legible.
+- Pais visible = ['ES','PT','FR']: para cambiar la lista hay que rehacer construye.py (VIS) y las excepciones.

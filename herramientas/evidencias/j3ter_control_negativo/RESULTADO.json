@@ -1,0 +1,28 @@
+{
+ "control_negativo": true,
+ "codigo_salida_prueba": 1,
+ "modos": [
+  {
+   "modo": "CARGA NORMAL (trozos/) · móvil",
+   "ms_primera_capa23": 15519,
+   "ms_estable_capa23": null,
+   "plazo_cumplido": false,
+   "en_capa": 23,
+   "control_viejo_2500": "bien"
+  },
+  {
+   "modo": "MODO RESPALDO (trozos/ da 404 → datos.json entero) · móvil",
+   "ms_primera_capa23": 15520,
+   "ms_estable_capa23": null,
+   "plazo_cumplido": false,
+   "en_capa": 23,
+   "control_viejo_2500": "bien"
+  }
+ ],
+ "comprobaciones_fallidas": [
+  "CARGA NORMAL (trozos/) · móvil :: PLAZO: lectura estable (3 seguidas) con los 23 marcadores en la capa a NUNCA (nula) desde map.setView (plazo 15000 ms) [CONTROL NEGATIVO: se espera fallo]",
+  "MODO RESPALDO (trozos/ da 404 → datos.json entero) · móvil :: PLAZO: lectura estable (3 seguidas) con los 23 marcadores en la capa a NUNCA (nula) desde map.setView (plazo 15000 ms) [CONTROL NEGATIVO: se espera fallo]"
+ ],
+ "problemas": [],
+ "resultado": "OK (la prueba con plazo detecta el caso lento aunque acabe con 23 puntos)"
+}

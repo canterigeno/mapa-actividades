@@ -1,0 +1,55 @@
+# 2026-12-18 14:55 hora del PC; prueba_junta_j2b_ferratas.js sobre la rama tal cual (sin MUTA)
+
+== CARGA NORMAL (trozos/) ==
+  ✔ carga inicial completa: tabla P con ferratas (incluida F-PT-0008)
+  ✔ existe la casilla «Ferratas» en el panel y se marca desde la interfaz
+  ✔ ferratas con cierre en la tabla: 30 (se esperan ≥ 29)
+  ✔ las 30 ferratas con cierre pasan los filtros de la interfaz (VIS)
+  ✔ los 30 marcadores están en la capa del mapa
+  ✔ centrando el mapa en cada una (zoom 15), el PIN de la ferrata cerrada está pintado en pantalla: 30 de 30
+  ✔ control negativo: al DESMARCAR «Ferratas» desde la interfaz las ferratas con cierre salen de VIS y de la capa (la prueba distingue «visible» de «siempre presente»)
+  ✔ Teto: los datos traen parking (41.712,-7.8249) e inicio (41.7128,-7.8277) distintos
+  · botones de la ficha, en su orden: 1) «GPS al parking» → [41.712,-7.8249] · 2) «GPS al inicio de la ferrata» → [41.7128,-7.8277]
+  ✔ la ficha tiene UN botón de parking y UN botón de inicio (parking: 1, inicio: 1)
+  ✔ destino del botón de PARKING = (plat, plon) de la ficha: [41.712,-7.8249] esperado [41.712,-7.8249]
+  ✔ destino del botón de INICIO = (lat, lon) de la ficha: [41.7128,-7.8277] esperado [41.7128,-7.8277]
+  ✔ los dos destinos de la ficha NO son el mismo par latitud-longitud
+  ✔ autoprueba: el comparador marca IGUAL dos destinos idénticos (también con %2C) y DISTINTOS los de Teto
+  ✔ sin errores de JS
+
+== MODO RESPALDO (trozos/ da 404 → datos.json entero) ==
+  ✔ carga inicial completa: tabla P con ferratas (incluida F-PT-0008)
+  ✔ existe la casilla «Ferratas» en el panel y se marca desde la interfaz
+  ✔ ferratas con cierre en la tabla: 30 (se esperan ≥ 29)
+  ✔ las 30 ferratas con cierre pasan los filtros de la interfaz (VIS)
+  ✔ los 30 marcadores están en la capa del mapa
+  ✔ centrando el mapa en cada una (zoom 15), el PIN de la ferrata cerrada está pintado en pantalla: 30 de 30
+  ✔ control negativo: al DESMARCAR «Ferratas» desde la interfaz las ferratas con cierre salen de VIS y de la capa (la prueba distingue «visible» de «siempre presente»)
+  ✔ Teto: los datos traen parking (41.712,-7.8249) e inicio (41.7128,-7.8277) distintos
+  · botones de la ficha, en su orden: 1) «GPS al parking» → [41.712,-7.8249] · 2) «GPS al inicio de la ferrata» → [41.7128,-7.8277]
+  ✔ la ficha tiene UN botón de parking y UN botón de inicio (parking: 1, inicio: 1)
+  ✔ destino del botón de PARKING = (plat, plon) de la ficha: [41.712,-7.8249] esperado [41.712,-7.8249]
+  ✔ destino del botón de INICIO = (lat, lon) de la ficha: [41.7128,-7.8277] esperado [41.7128,-7.8277]
+  ✔ los dos destinos de la ficha NO son el mismo par latitud-longitud
+  ✔ autoprueba: el comparador marca IGUAL dos destinos idénticos (también con %2C) y DISTINTOS los de Teto
+  ✔ sin errores de JS
+
+== MODO RESPALDO (?datos=datos.json) ==
+  ✔ carga inicial completa: tabla P con ferratas (incluida F-PT-0008)
+  ✔ existe la casilla «Ferratas» en el panel y se marca desde la interfaz
+  ✔ ferratas con cierre en la tabla: 30 (se esperan ≥ 29)
+  ✔ las 30 ferratas con cierre pasan los filtros de la interfaz (VIS)
+  ✔ los 30 marcadores están en la capa del mapa
+  ✔ centrando el mapa en cada una (zoom 15), el PIN de la ferrata cerrada está pintado en pantalla: 30 de 30
+  ✔ control negativo: al DESMARCAR «Ferratas» desde la interfaz las ferratas con cierre salen de VIS y de la capa (la prueba distingue «visible» de «siempre presente»)
+  ✔ Teto: los datos traen parking (41.712,-7.8249) e inicio (41.7128,-7.8277) distintos
+  · botones de la ficha, en su orden: 1) «GPS al parking» → [41.712,-7.8249] · 2) «GPS al inicio de la ferrata» → [41.7128,-7.8277]
+  ✔ la ficha tiene UN botón de parking y UN botón de inicio (parking: 1, inicio: 1)
+  ✔ destino del botón de PARKING = (plat, plon) de la ficha: [41.712,-7.8249] esperado [41.712,-7.8249]
+  ✔ destino del botón de INICIO = (lat, lon) de la ficha: [41.7128,-7.8277] esperado [41.7128,-7.8277]
+  ✔ los dos destinos de la ficha NO son el mismo par latitud-longitud
+  ✔ autoprueba: el comparador marca IGUAL dos destinos idénticos (también con %2C) y DISTINTOS los de Teto
+  ✔ sin errores de JS
+
+RESULTADO: todo bien
+codigo_salida=0

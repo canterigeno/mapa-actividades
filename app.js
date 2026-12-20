@@ -1,3 +1,7 @@
+// CanterMaps v4.28 (2026-12-19, PRUEBAS rama ocultar-paises-v1, J5c): VALIDACIÓN COMPLETA de paises.js antes de clasificar: filas = ny, cada fila texto entero de tramos que suma exactamente nx, total ny*nx, polígonos y listas de frontera bien formados; si algo no cuadra, mismo cierre que J5b (0 puntos + aviso con «Reintentar» + error en consola).
+// CanterMaps v4.27 (2026-12-19, PRUEBAS rama ocultar-paises-v1, J5b): el filtro de países FALLA EN CERRADO: si paises.js no carga o llega roto no se pinta ningún punto, aviso visible con «Reintentar» (borra la copia de paises.js y recarga) y mensaje en la consola; los sitios nuevos aprobados (edicion.js) también pasan por paisVisible.
+// CanterMaps v4.26 (2026-12-19, PRUEBAS rama ocultar-paises-v1, J5): SOLO ESPAÑA, PORTUGAL Y FRANCIA (decisión de Rafael 12:12): paisVisible() con paises.js filtra P, X, Y, EU, búsqueda de lugares y nombres; no se borra ninguna fila.
+// CanterMaps v4.25 (2026-12-19, PRUEBAS rama junta-final-v4, J4-4 a): RESPALDO COMPLETO — sin trozos, el respaldo lee además respaldo-extra.json (70 filas visibles de datos-extra, regla oculta_web del generador). Antes v4.24 (2026-12-16, PRUEBAS rama dedup-barrancos-pirineo-v2 — corrige la auditoría de Dot de las 18:12): ALIAS anterior→canónico para fichas ocultadas por duplicadas (?id=, volver del GPS, Mis sitios), con trozos (indice.json «alias») y con datos.json entero; San Julián separado en datos (Gorgas ≠ lateral).
 // CanterMaps v4.22 (2026-12-14, tarea Dot «Muestreo de fuentes» — QA): «🥾 Ruta en Wikiloc» agrupa por el ID de la ruta (fichaWikiloc, wlId) y conserva todas las atribuciones, para no repetir botones del mismo track con slugs o fuentes distintos (p. ej. Cautiecho: 5 botones → 3). Solo PRUEBAS.
 // CanterMaps v4.02 (2026-12-13, tarea puntos oficiales barrancos — Rafael por voz 10:09–10:12): bloque «📍 Puntos de la fuente (OpenCanyon)» (fichaOfc, ofcDe; verPk con «o:<papel>»); el parking de la tabla a < 150 m de uno oficial no se repite. Solo PRUEBAS.
 // CanterMaps v3.95 (2026-12-13 02:20, tarea icono barrancos al inicio — Rafael por voz 01:59 «Sí» a mover el icono al inicio que da la fuente; 02:00 «ubicación aproximada en AMARILLO; en cuanto tenga parking se quita todo»): icono del barranco en el inicio de la fuente (datos, herramientas/inicio_barrancos.py); barrancos apx en amarillo (icoTipo/apxDe), línea «📍 Ubicación aproximada…» con botón GPS en la ficha; al marcar parking en el navegador, rehaz() quita el amarillo.
@@ -279,34 +283,81 @@ function rapOk() { const [d, h] = rapRango(), s = $('rSin').checked; return v =>
 // Los datos se sacan de los textos que ya publica cada fuente (catálogos con «Desarrollo 513 m. Profundidad 203 m.», «28 m de recorrido y 3 m
 // de desnivel», «hace falta: cuerdas», «Sifones: 1», «Topografía: …», campo de topografía, restricciones…). Lo que no dice el texto = sin dato.
 // La cuerda se ESTIMA si no lo dice: sima de ≥ 10 m de desnivel → sí; cueva (no sima) de ≤ 5 m de desnivel → no (y la ficha lo avisa).
-const CVN = '(\\d{1,3}(?:\\.\\d{3})+(?!\\d)|\\d+(?:,\\d+)?)';
-const CV_DE = [new RegExp('[Dd]esarrollo\\s*:?\\s*' + CVN + '\\s*m\\b'), new RegExp(CVN + '\\s*m de recorrido')];
-const CV_PR = [new RegExp('(?:[Pp]rofundidad|[Dd]esnivel)\\s*:?\\s*' + CVN + '\\s*m\\b'), new RegExp(CVN + '\\s*m de desnivel')];
-const CV_MIX = /Desnivel:\s*\+(\d+)\s*\/\s*[−-]\s*(\d+)\s*m/, CV_PZ = /\b(?:pozos?|puits|shaft|pitch|pozzo)\s(?:de\s|of\s|di\s)?(\d{1,3})\s?m\b/gi;
+// cuevas-reglas-v3b: extractor de MEDIDA UNIFICADO cliente↔generador (MISMO algoritmo que herramientas/cuevas_metricas.py):
+// cifra REAL anclada a término (desarrollo/profundidad/pozo), ES/FR/PT, EN AMBOS ÓRDENES (término→número y número→término),
+// con separador de miles (punto o espacio/nbsp) y decimal con coma. Exige unidad «m», así que NO cuentan años/fechas; tampoco
+// cifras negadas («sin desarrollo…»), «no consta», «desconocido» ni el cero. Es el RESPALDO de texto para fichas sin campo
+// numérico estructurado; el paquete servido usa _cde/_cpr/_cpz (agnóstico al idioma). Respaldo ES/FR/PT a extinguir (ver importador).
+// cuevas-reglas-v3c: la cifra ENTERA va anclada por los dos lados (no detrás de dígito/punto/coma ni seguida de dígito), así «10.5 m de
+// desarrollo» = 10,5 (antes cogía el sufijo «5»); decimal con coma O punto (punto seguido de 3 cifras = miles, convención ES/FR/PT).
+const CVN = '(?<![\\d.,])(\\d{1,3}(?:[.\\u00a0\\u202f ]\\d{3})+(?!\\d)|\\d+(?:[.,]\\d+)?)(?![\\d.,]\\d)';
+// Calificadores permitidos entre término y cifra («Longitud total ~5.150 m», «desarrollo aprox. 300 m»); signo opcional («Desnivel: -120 m»).
+const CVQ = '(?:(?:total|totale|aprox(?:imad[oa]s?)?\\.?|approx\\.?|environ|cerca\\s+de|unos|unas|ca\\.|~|≈)\\s*)*';
+const CVSG = {de: '', pr: '[+\\u2212-]?', pz: ''};   // signo solo en desnivel/profundidad («Desnivel -14 m»); en pozo/desarrollo no se amplía
+// Orden número→término: unidad SIN punto final, para que «Desarrollo 134 m. Desnivel …» no dé desnivel=134 (la cifra de otra frase).
+const CVUNIB = '(?:m|metros?|m[eè]tr[eo]s?|metri)';
+const CVUNI = '(?:m|metros?|m[eè]tr[eo]s?|metri)\\.?';
+const CVNEG = '(?:sin|sem|sans|senza|no|non|n[ãa]o)\\s+';
+const CVT = {de: '(?:desarrollo|desenvolvimento|d[eé]veloppement|recorrido|recorregut|percurso|longitud|longitude|longueur|comprimento|extens[ai][oó]n|extens[ãa]o|lunghezza)',
+             pr: '(?:profundidad|profundidade|profondeur|desnivel|desnivell|desn[íi]vel|d[eé]nivel[ée]?e?|dislivello|profondit[àa])',
+             pz: '(?:pozos?|puits|pozzo|sima|shaft|pitch)'};
+const CVTOPE = {de: 1e6, pr: 3000, pz: 1000}, CVRE = {};
+for (const k in CVT) CVRE[k] = [new RegExp('\\b(' + CVNEG + ')?(?:' + CVT[k] + ')\\s*:?\\s*(?:de\\s+|of\\s+|d[eo]\\s+)?' + CVQ + CVSG[k] + CVN + '\\s*' + CVUNI + '\\b', 'gi'),
+                                new RegExp(CVN + '\\s*' + CVUNIB + '\\s+(?:de\\s+|of\\s+|d[eo]\\s+)?(' + CVNEG + ')?(?:' + CVT[k] + ')\\b', 'gi')];
+// cuevas-reglas-v3c: desnivel MIXTO «Desnivel: +30/-50 m» = 80 (rango total) en cvMide, cvSaca Y el generador (antes 80 solo en cvSaca).
+const CV_MIX = /(?<!\w)(?:desnivel|desnivell|desn[íi]vel|d[eé]nivel[ée]?e?|dislivello)\s*:?\s*\+\s*(\d+(?:[.,]\d+)?)\s*\/\s*[\u2212-]\s*(\d+(?:[.,]\d+)?)\s*m\b/i;
+// cuevas-reglas-v3c: CAMPO estructurado validado con la MISMA regla en todos los caminos (bloques _cde/_cpr/_cpz o datos.json completo
+// m_de/m_pr/m_pz): número > 0 y ≤ tope; si no, null (desconocido ≠ 0). Prioridad _c* (normalizado por el generador) y, si falta, m_*.
+function cvCampo(v, k) { const n = typeof v === 'number' ? v : cvNum(v); return n != null && n > 0 && n <= CVTOPE[k] ? n : null; }
+function cvEst(o, k) { const a = cvCampo(o['_c' + k], k); return a != null ? a : cvCampo(o['m_' + k], k); }
+function cvMide(txt) { txt = ' ' + String(txt || '') + ' '; const o = {};
+  for (const k in CVRE) { let v = null;
+    if (k === 'pr') { const mx = CV_MIX.exec(txt); if (mx) { const n = cvNum(mx[1]) + cvNum(mx[2]); if (n > 0 && n <= CVTOPE.pr) { o.pr = n; continue; } } }
+    for (const [rgx, gneg, gnum] of [[CVRE[k][0], 1, 2], [CVRE[k][1], 2, 1]]) { rgx.lastIndex = 0; let m;
+      while ((m = rgx.exec(txt))) { if (m[gneg]) continue; const n = cvNum(m[gnum]); if (n == null || !(n > 0) || n > CVTOPE[k]) continue; v = n; break; }
+      if (v != null) break; }
+    o[k] = v; }
+  return o; }
 const CV_CU = /hace falta: [^.]*cuerda|técnica vertical|\bSRT\b|con cuerda|\bcuerdas?\b/i, CV_AG = /sif[oó]n|sifones|\blagos?\b|\bsump|siphon|inundable|se inunda|neopreno|río subterráneo/i;
-const CV_PE = /permiso|autorizaci|cerrad[ao]|\breja\b|cancela|prohibid|restringid|CUEVA CATALOGADA|espacio protegido/i, CV_TV = /traves[ií]a|travers[eé]e|through[- ]trip|travessa|traversata/i;
+const CV_PE = /permiso|autorizaci|\breja\b|cancela|prohibid|restringid|CUEVA CATALOGADA|espacio protegido/i, CV_TV = /traves[ií]a|travers[eé]e|through[- ]trip|travessa|traversata/i;
+// cuevas-reglas-v3 (auditoría 2026-12-15): el CIERRE ya NO se pesca del texto con un regex (CV_CC, retirado). Es un ESTADO DE ACCESO
+// EXPLÍCITO Y VERIFICADO por cueva (columna cvac → base cvac): "estado|fecha|fuente|url", estado ∈ cerrado/estacional/guiada/condiciones/abierto.
+// Así «Cerrada los lunes» (horario), «No está cerrada al público» (negación) y «Cerrada hasta 2022, actualmente abierta» (reapertura)
+// NO producen cierre. Solo «cerrado» (cierre confirmado permanente) suprime el GPS a la boca; «estacional» = cierre de temporada (no
+// permanente); «guiada»/«condiciones» NO son cierre (visita guiada ≠ espeleología libre). url = enlace a la fuente oficial del estado.
+const CV_ACC = new Set(['cerrado', 'estacional', 'guiada', 'condiciones', 'abierto']);
+function cvAcc(s) { s = String(s || '').trim(); if (!s) return null; const p = s.split('|'), e = p[0].trim().toLowerCase();
+  return CV_ACC.has(e) ? {estado: e, fecha: (p[1] || '').trim(), fuente: (p[2] || '').trim(), url: (p[3] || '').trim()} : null; }
 const CV_TO = /Topografía: (?:sí|[A-ZÁÉÍÓÚ])|con topografía/, CV_TON = /[Ss]in topografía/, CV_BOIL = /comprobar acceso y si está protegida(?: o cerrada)?/gi;
 const CV_SIMA = /^(?:Sima|Avenc|Torca|Gouffre|Aven|Abisso|Pozzo|Pozo|Jaskinia|Propast|Schacht)\b/i;
-function cvNum(s) { return s == null ? null : +String(s).replace(/\.(?=\d{3}(?!\d))/g, '').replace(',', '.'); }
-function cvSaca(txt, nom, topo, restr, de0, pr0) {
+function cvNum(s) { if (s == null || s === '') return null; const n = +String(s).trim().replace(/[.   ](?=\d{3}(?!\d))/g, '').replace(',', '.'); return isNaN(n) ? null : n; }
+// cuevas-reglas-v3: de0/pr0/pz0 = MEDIDA por CAMPO NUMÉRICO ESTRUCTURADO (preferente, agnóstico al idioma); el parseo de texto
+// (cvMide, ES/FR/PT, unificado con el generador) queda SOLO de respaldo para fichas sin campo (p. ej. carga de datos.json completa, sin trozos).
+// acc = estado de acceso explícito ("estado|fecha|fuente"); decide el cierre (nunca el texto). MEDIDA y CIERRE son independientes.
+// v3c: mtxt = texto de MEDIDA, el MISMO que usa el generador (desc + acceso + restr + nombre; cuevas_metricas._texto_ficha). El motivo nd
+// («no llega a 100 m de desarrollo ni a 50 m de desnivel») ya NO cuenta como medida; el nombre sí («Puits 6 m …»), como en Python.
+function cvSaca(txt, nom, topo, restr, de0, pr0, pz0, acc, mtxt) {
   txt = String(txt || '').replace(CV_BOIL, ''); const o = {}; let m;
-  for (const r of CV_DE) if ((m = r.exec(txt))) { o.de = cvNum(m[1]); break; }
-  if ((m = CV_MIX.exec(txt))) o.pr = +m[1] + +m[2]; else for (const r of CV_PR) if ((m = r.exec(txt))) { o.pr = cvNum(m[1]); break; }
-  if (o.de == null && de0 > 0) o.de = +de0; if (o.pr == null && pr0 > 0) o.pr = +pr0;
-  const pz = [...txt.matchAll(CV_PZ)].map(x => +x[1]).filter(x => x >= 3 && x <= 700); if (pz.length) o.pz = Math.max(...pz);
+  const mt = cvMide(mtxt != null ? mtxt : txt);   // respaldo de texto UNIFICADO con el generador (solo si falta el campo estructurado)
+  o.de = de0 > 0 ? +de0 : mt.de;
+  o.pr = pr0 > 0 ? +pr0 : mt.pr;   // v3c: el desnivel mixto (+a/−b) ya lo resuelve cvMide (misma regla que el generador)
+  o.pz = pz0 > 0 ? +pz0 : mt.pz;
   const sima = CV_SIMA.test(nom || '') || /^Sima\b/.test(txt);
   if (CV_CU.test(txt) || (o.pz || 0) >= 4) o.cu = 1;
   else if (sima && (o.pr || 0) >= 10) { o.cu = 1; o.ce = 1; }
   else if (o.pr != null && o.pr <= 5 && !sima) { o.cu = 0; o.ce = 1; }
   if (CV_AG.test(txt)) o.ag = 1;
   if (restr || CV_PE.test(txt)) o.pe = 1;
+  const a = cvAcc(acc);   // ESTADO DE ACCESO explícito y verificado (no regex sobre el texto)
+  if (a) { o.ac = a; if (a.estado === 'cerrado') { o.cc = 1; o.pe = 1; } }
   if (topo || CV_TO.test(txt)) o.to = 1; else if (CV_TON.test(txt)) o.to = 0;
   if (CV_TV.test(txt + ' ' + (nom || ''))) o.tv = 1;
   return o;
 }
-function cvP(p) { return p.cv || (p.cv = cvSaca([p.de, p.nd, ...p.acc.map(x => x.t)].join(' '), p.n, p.nt, p.restr)); }   // partir-datos: sin detalle aún, se recalcula al llegar (detalleAplica borra p.cv)
+function cvP(p) { return p.cv || (p.cv = cvSaca([p.de, p.nd, ...p.acc.map(x => x.t)].join(' '), p.n, p.nt, p.restr, p.mde, p.mpr, p.mpz, p.cae,
+  [p.de, p.acr != null ? p.acr : p.acc.map(x => x.fu + '|' + x.t + '|' + x.u).join(' ‖ '), p.restr, p.n].map(x => x || '').join(' '))); }   // partir-datos: sin detalle aún, se recalcula al llegar (detalleAplica borra p.cv)
 const CVW = new WeakMap();
-function cvF(f) { let c = CVW.get(f); if (!c) { c = cvSaca(f[13], f[3], 0, '', f[11], f[12]); CVW.set(f, c); } return c; }
+function cvF(f) { let c = CVW.get(f); if (!c) { c = cvSaca(f[13], f[3], 0, '', f[11], f[12], null, ''); CVW.set(f, c); } return c; }   // cuevas fuera de España: medida estructurada f[11]/f[12]; sin estado de acceso curado (nunca cierre falso)
 function cvRango(a, b) { let d = num($(a).value), h = num($(b).value); if (d != null && d < 0) d = null; if (h != null && h < 0) h = null; return d != null && h != null && d > h ? null : [d, h]; }
 function cvFiltro() {
   let mal = false;
@@ -323,7 +374,12 @@ function cvTexto(c, conMedidas) {
   if (conMedidas && c.de != null) t.push('desarrollo ' + m(c.de)); if (conMedidas && c.pr != null) t.push('desnivel ' + m(c.pr));
   if (c.pz != null) t.push('pozo más largo ' + m(c.pz));
   if (c.cu != null) t.push((c.cu ? 'necesita cuerda' : 'sin cuerda (horizontal)') + (c.ce ? ' (estimado por el desnivel)' : ''));
-  if (c.ag) t.push('agua o sifones'); if (c.pe) t.push('permiso o restricciones de acceso: mira la ficha de la fuente');
+  if (c.ag) t.push('agua o sifones');
+  if (c.cc) t.push('⚠️ cerrada al público (no practicable)' + (c.ac && (c.ac.fecha || c.ac.fuente) ? ': ' + [c.ac.fecha, c.ac.fuente].filter(Boolean).join(' · ') : ': mira la ficha y la fuente'));
+  else if (c.ac && c.ac.estado === 'estacional') t.push('⚠️ cierre estacional (temporada; no es cierre permanente)' + (c.ac.fecha ? ': ' + c.ac.fecha : '') + (c.ac.fuente ? ' · ' + c.ac.fuente : ''));
+  else if (c.ac && c.ac.estado === 'guiada') t.push('solo visita guiada (no acceso libre de espeleología)' + (c.ac.fuente ? ' · ' + c.ac.fuente : ''));
+  else if (c.ac && c.ac.estado === 'condiciones') t.push('acceso con condiciones' + (c.ac.fecha ? ': ' + c.ac.fecha : '') + (c.ac.fuente ? ' · ' + c.ac.fuente : ''));
+  else if (c.pe) t.push('permiso o restricciones de acceso: mira la ficha de la fuente');
   if (c.to === 1) t.push('con topografía'); else if (c.to === 0) t.push('sin topografía en la fuente'); if (c.tv) t.push('travesía');
   return t.length ? t.join(' · ') : '';
 }
@@ -400,10 +456,55 @@ const cl = L.markerClusterGroup({chunkedLoading: true, disableClusteringAtZoom: 
 map.addLayer(cl);
 
 let P = [];  // puntos normalizados
+// J5 (2026-12-19, decisión de Rafael 12:12; rama ocultar-paises-v1): SOLO se ven los países de paises.js (estable: España, Portugal y Francia europea con islas).
+// Lo demás NO se borra: ninguna fila se toca, simplemente no se pinta ni entra en búsqueda, listados, filtros, contadores ni respaldo.
+// El país sale de la POSICIÓN (rejilla 0,05° + polígonos de Natural Earth, paises.js) y de una lista de dudosos de frontera (mo = se muestra, oc = se oculta;
+// clave lat,lon a 4 decimales) sacada del índice geo/ para no decidir a ciegas. PAIS_FILTRO = false devuelve el mundo entero.
+const PAIS_FILTRO = true;
+// J5b (2026-12-19 14:31, Director): FALLA EN CERRADO. Si paises.js no se carga o llega roto, NO se pinta nada que no se haya podido clasificar (0 puntos), sale un aviso visible con botón de reintentar y queda en la consola.
+let PAISV_FALLO = null;
+const paisAvisoFallo = motivo => { PAISV_FALLO = motivo; try { console.error('[CanterMaps J5b] paises.js no disponible (' + motivo + '): no se muestra ningún punto hasta poder clasificar los países'); } catch (x) {}
+  const pon = () => { if (document.getElementById('paisFalloAv')) return; const d = document.createElement('div'); d.id = 'paisFalloAv'; d.setAttribute('role', 'alert');
+    d.style.cssText = 'position:fixed;left:8px;right:8px;top:8px;z-index:100000;background:#7a1f1f;color:#fff;padding:10px 12px;border-radius:8px;font:14px/1.3 system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.4);display:flex;gap:10px;align-items:center;flex-wrap:wrap';
+    const t = document.createElement('span'); t.style.flex = '1 1 200px'; t.textContent = 'No se ha podido cargar la lista de países (paises.js). Por seguridad no se muestra ningún punto hasta que cargue.'; d.appendChild(t);
+    const b = document.createElement('button'); b.type = 'button'; b.id = 'paisFalloBtn'; b.textContent = 'Reintentar'; b.style.cssText = 'padding:6px 12px;border:0;border-radius:6px;background:#fff;color:#7a1f1f;font-weight:700;cursor:pointer';
+    b.addEventListener('click', async () => { b.disabled = true; b.textContent = 'Reintentando…'; try { if (window.caches) for (const k of await caches.keys()) { const c = await caches.open(k); for (const q of await c.keys()) if (/\/paises\.js(\?|$)/.test(q.url)) await c.delete(q); } } catch (x) {} location.reload(); });
+    d.appendChild(b); document.body.appendChild(d); };
+  if (document.body) pon(); else document.addEventListener('DOMContentLoaded', pon); };
+const paisVisible = (() => { if (!PAIS_FILTRO) return () => true; const V = window.PAISV;
+  const valido = V && typeof V === 'object' && Array.isArray(V.rej) && V.rej.length === 5 && V.rej.every(Number.isFinite) && Array.isArray(V.g) && V.g.length === V.rej[3] && Array.isArray(V.p) && V.p.length > 0;
+  if (!valido) { paisAvisoFallo(V ? 'datos incompletos o rotos' : 'no cargado'); return () => false; }
+  try { return paisVisibleCrea(V); } catch (x) { paisAvisoFallo('error al preparar: ' + (x && x.message)); return () => false; } })();
+function paisVisibleCrea(V) {
+  const [la0, lo0, st, ny, nx] = V.rej, g = new Uint8Array(ny * nx); let k = 0;
+  // J5c (2026-12-19, Dot 15:45): VALIDACIÓN COMPLETA antes de clasificar. Cada fila debe ser texto entero de tramos «letra+número» (a/b/c) que sumen EXACTAMENTE nx (una fila vacía, corta, larga o con basura NO vale); filas = ny; y cada polígono con caja y anillos de pares numéricos. Si algo no cuadra se lanza error y se cierra en cerrado (0 puntos + aviso + consola), igual que J5b.
+  if (!(Number.isInteger(ny) && Number.isInteger(nx) && ny > 0 && nx > 0 && V.g.length === ny)) throw new Error('rejilla: dimensiones');
+  V.g.forEach((row, f) => { if (typeof row !== 'string' || !/^(?:[abc]\d+)+$/.test(row)) throw new Error('rejilla: fila ' + f + ' vacía o mal formada'); let sf = 0; for (const m of row.matchAll(/([abc])(\d+)/g)) { const n = +m[2]; g.fill(m[1].charCodeAt(0) - 97, k, k + n); k += n; sf += n; } if (sf !== nx) throw new Error('rejilla: fila ' + f + ' suma ' + sf + ' y debe sumar ' + nx); });
+  if (k !== ny * nx) throw new Error('rejilla: total ' + k + ' distinto de ' + ny * nx);
+  const par = a => Array.isArray(a) && a.length >= 6 && a.length % 2 === 0 && a.every(Number.isFinite);
+  V.p.forEach((p, i) => { if (!p || !Array.isArray(p.b) || p.b.length !== 4 || !p.b.every(Number.isFinite) || !par(p.e) || !Array.isArray(p.h) || !p.h.every(par)) throw new Error('polígono ' + i + ' mal formado'); });
+  if (!Array.isArray(V.mo) || !Array.isArray(V.oc) || ![...V.mo, ...V.oc].every(s => typeof s === 'string' && /^-?\d+(\.\d+)?,-?\d+(\.\d+)?$/.test(s))) throw new Error('listas de frontera mal formadas');
+  const num = (la, lo) => (Math.round(+la.toFixed(4) * 1e4) + 1e6) * 1e7 + Math.round(+lo.toFixed(4) * 1e4) + 2e6, sn = a => new Set((a || []).map(s => { const q = s.split(','); return num(+q[0], +q[1]); }));   // toFixed(4) = el mismo redondeo que el generador (Python %.4f)
+  const mo = sn(V.mo), oc = sn(V.oc), ocC = new Set((V.oc || []).map(s => { const q = s.split(','); return Math.floor((+q[0] - la0) / st) * nx + Math.floor((+q[1] - lo0) / st); }));   // celdas con algún «ocultar» (para no formatear todos los puntos)
+  const dentro = (r, la, lo) => { let d = false; for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2) { const yi = r[i], xi = r[i + 1], yj = r[j], xj = r[j + 1]; if ((xi > lo) !== (xj > lo) && la < (yj - yi) * (lo - xi) / (xj - xi) + yi) d = !d; } return d; };
+  return (la, lo) => { if (la == null || lo == null) return true;
+    const j = Math.floor((la - la0) / st), i = Math.floor((lo - lo0) / st), c = j < 0 || i < 0 || j >= ny || i >= nx ? 0 : g[j * nx + i];
+    if (c === 1) return !(ocC.has(j * nx + i) && oc.has(num(la, lo)));
+    const q = num(la, lo); if (mo.has(q)) return true; if (oc.has(q)) return false;
+    if (c === 0) return false;
+    for (const p of V.p) { const b = p.b; if (la >= b[0] && la <= b[2] && lo >= b[1] && lo <= b[3] && dentro(p.e, la, lo) && !p.h.some(h => dentro(h, la, lo))) return true; }
+    return false; }; }
+const paisFiltra = l => PAIS_FILTRO ? l.filter(y => paisVisible(y.la, y.lo)) : l;   // J5: lista de puntos {la, lo}
 // E-114a (v1.60, criterio de Rafael 2026-11-29): cueva «sin información» = sin topografía y sin desarrollo, profundidad, desnivel, recorrido
 // ni longitud en la ficha (solo «cueva del catálogo, cota X»). Siguen en la tabla, pero ocultas por defecto: casilla #sinInfo para verlas.
-const SI_RE = /desarrollo|profundidad|desnivel|recorrido|longitud/i; let NSI = 0, NND = 0;
-function sinInfo(o, t) { return t === 'c' && !String(o.topo || '').trim() && !SI_RE.test([o.desc, o.acceso, o.restr, o.nombre].map(x => x || '').join(' ')); }
+const SI_RE = /(?:(?:desarrollo|desenvolvimento|d[eé]veloppement|recorrido|recorregut|longitud|longueur|comprimento|extensi[oó]n|extens[aã]o|profundidad|profundidade|profondeur|desnivel|desnivell|desn[ií]vel|d[eé]nivel[ée]?)[^0-9]{0,14}\d|\d[^a-z0-9]{0,8}m?[^a-z0-9]{0,4}(?:de\s+)?(?:desarrollo|desenvolvimento|recorrido|recorregut|longitud|longueur|comprimento|profundidad|profundidade|profondeur|desnivel|desnivell|desn[ií]vel))/i; let NSI = 0, NND = 0;
+// C-DES (censo oficial francés Data ES, Ministère des Sports): instalación deportiva registrada → interés deportivo seguro; NUNCA «sin información» aunque falten desarrollo/profundidad en la fuente (criterio de Rafael 2026-12-15).
+// cuevas-reglas-v3: «con información» si hay MEDIDA en el campo numérico estructurado (_cde/_cpr/_cpz, agnóstico al idioma); SI_RE queda
+// SOLO de respaldo ES/FR/PT para la carga de datos.json completa (sin trozos), donde aún no viene el campo. C-DES = siempre con interés.
+// v3c: la medida estructurada se lee de AMBAS familias (_cde/_cpr/_cpz de los bloques y m_de/m_pr/m_pz de datos.json completo) con cvEst.
+function sinInfo(o, t) { if (t !== 'c' || (cvAcc(o.cvac) || {}).estado === 'cerrado' || /^C-DES-/.test(String(o.id || '')) || String(o.topo || '').trim() || cvEst(o, 'de') != null || cvEst(o, 'pr') != null || cvEst(o, 'pz') != null) return false;
+  const mt = cvMide([o.desc, o.acceso, o.restr, o.nombre].map(x => x || '').join(' '));   // mismo extractor que el generador: cifra real anclada (no SI_RE)
+  return mt.de == null && mt.pr == null && mt.pz == null; }
 function normal(o) {
   const t = ({barranco:'b',ferrata:'f',pernocta:'p',cueva:'c',refugio:'r'})[o.t] || o.t;
   const est = t === 'r' ? String(o.pt || '') : '', ek = !est ? '?' : /cerrad|privad/i.test(est) ? 'x' : /guardad/i.test(est) ? 'g' : /^libre/i.test(est) ? 'l' : '?';
@@ -414,20 +515,27 @@ function normal(o) {
   return {id:o.id, gi:o._gi, t, n:o.nombre || '', z:o.zona || '', la:num(o.lat), lo:num(o.lon), pla:num(o.plat), plo:num(o.plon), lv,
     V:num(o.V), A:num(o.A), C:o.C || '', K:String(o.K || '').toUpperCase(), ta:num(o.ta), td:num(o.td), tr:num(o.tr),
     comb:String(o.comb || '').toLowerCase(), restr:o.restr || '', ep:o.epoca || '', pt, pg, de:o.desc || '', url:o.url || '', cau:o.caudal || '', fu:o.fuente || '', pr:o.prov || '', cc:o.ccaa || '', pn:o.pnota || '', pf:o.pfu || '', est, ek,
-    ps: num(o.ps_lat) != null ? {la: num(o.ps_lat), lo: num(o.ps_lon), fu: o.ps_fu || '', d: !!(o.ps_d & 1) || pkDedRe.test(o.ps_fu || ''), a: !!(o.ps_d & 2) || pkSARe.test(o.ps_fu || '')} : null,   // v3.47: d = POSIBLE parking (deducido)
+    ps: num(o.ps_lat) != null ? {la: num(o.ps_lat), lo: num(o.ps_lon), fu: o.ps_fu || '', d: !!(o.ps_d & 1) || pkDedRe.test(o.ps_fu || ''), a: !!(o.ps_d & 2) || pkSARe.test(o.ps_fu || '')}
+      : t === 'f' && num(o.plat) != null && num(o.plon) != null ? {la: num(o.plat), lo: num(o.plon), fu: 'Coordenadas del parking según la fuente, sin verificar en el terreno' + ((String(o.pfu || '').match(/https?:\/\/[^\s|;‖]+/) || [''])[0] ? ' · ' + String(o.pfu).match(/https?:\/\/[^\s|;‖]+/)[0].replace(/[).,]+$/, '') : ''), d: false, a: false} : null,   // v3.47: d = POSIBLE parking (deducido); v4.27 (M12-ver): ferrata con plat/plon de la fuente → su parking, distinto del GPS de inicio (lat/lon)
     pi: num(o.pi_lat) != null ? {la: num(o.pi_lat), lo: num(o.pi_lon), fu: o.pi_fu || '', d: !!(o.pi_d & 1) || pkDedRe.test(o.pi_fu || ''), a: !!(o.pi_d & 2) || pkSARe.test(o.pi_fu || '')} : null,
-    topo: enl(o.topo), acc: enl(o.acceso), si: o._si != null ? !!o._si : sinInfo(o, t), nt: o._nt != null ? +o._nt : enl(o.topo).length, det: o._si == null, g: o._g, nd: t === 'c' ? String(o.nd || '') : '', rm: t === 'b' ? num(o.rm) : null, apx: t === 'b' && !!+o.apx, ofc: t === 'b' ? ofcDe(o.ofc) : null, wl: t === 'b' ? enl(o.wl).filter(x => wlOk(x.u)) : [],   // v3.77: wl = rutas de Wikiloc enlazadas por la fuente
+    topo: enl(o.topo), acc: enl(o.acceso), si: o._si != null ? !!o._si : sinInfo(o, t), nt: o._nt != null ? +o._nt : enl(o.topo).length, det: o._si == null, g: o._g, nd: t === 'c' ? String(o.nd || '') : '', cae: t === 'c' ? String(o.cvac || '') : '', acr: t === 'c' ? String(o.acceso || '') : '', mde: t === 'c' ? cvEst(o, 'de') : null, mpr: t === 'c' ? cvEst(o, 'pr') : null, mpz: t === 'c' ? cvEst(o, 'pz') : null,   /* v3c: bloques o respaldo */ rm: t === 'b' ? num(o.rm) : null, apx: t === 'b' && !!+o.apx, fa: t === 'f' ? (+o.apx || 0) : 0,   // v4.24: fa = estado del GPS de la ferrata (1 aprox., 2 lat/lon = parking, 3 cerrada)
+    ofc: t === 'b' ? ofcDe(o.ofc) : null, cie: t === 'f' ? cieDe(o.cie) : null,   // v4.26: fuente/fecha/periodo/tramo del cierre de una ferrata
+    wl: t === 'b' ? enl(o.wl).filter(x => wlOk(x.u)) : [],   // v3.77: wl = rutas de Wikiloc enlazadas por la fuente
     ...(t === 'f' ? {kf: o.kf || '', desn: num(o.desn), lonm: num(o.lonm), ori: o.ori || '', alt0: num(o.alt0), prc: o.precio || '', web: /^https?:\/\//.test(o.web || '') ? o.web : ''} : {})};   // v3.73: ficha de ferrata completa (kf grado de la fuente, desnivel, longitud, orientación, altitud de inicio, precio, web oficial)   // v2.26: rm = rápel máximo (m)   // v1.97: nd = motivo de «sin interés deportivo»
 }
 // E-063: enlaces «fuente|texto|url ‖ …» (topografías y accesos; solo enlaces a la web de origen, en el orden de la tabla: Espeleoclub Viana primero)
 function enl(v) { return String(v || '').split(' ‖ ').map(x => x.split('|')).filter(x => x.length >= 3 && /^https?:/.test(x[2])).map(x => ({fu: x[0], t: x[1], u: x.slice(2).join('|')})); }
-function fichaEnlaces(p) {
-  if (p.det === false) return '<div class="pks"><small>⏳ Cargando descripción, topografías y enlaces…</small></div>';   // partir-datos: el detalle de este punto aún no ha llegado
-  if (p.si) return '<div class="pks"><small>ℹ️ Sin topografía ni datos espeleológicos en las fuentes (solo catálogo). Sale porque está marcada «Cuevas sin información».</small></div>' + (p.acc.length ? fichaEnlaces({...p, si: false, topo: []}) : '');   // E-114a
+function fichaEnlaces(p, sinAcc) {
+  // cuevas-reglas-v3b: enlace PULSABLE a la fuente oficial del ESTADO DE ACCESO (cierre/guiada/estacional/restricción) en las cuevas;
+  // antes solo se renderizaba el campo «web» en ferratas, así que en cuevas el origen del cierre no era clicable (solo salía Wikipedia).
+  const ac = !sinAcc && p.t === 'c' ? cvP(p).ac : null;
+  const accFu = ac && ac.url ? `<div><b>${ac.estado === 'cerrado' ? '🚫' : ac.estado === 'estacional' ? '🗓️' : 'ℹ️'} Estado de acceso (fuente oficial)</b><br><a href="${esc(ac.url)}" target="_blank" rel="noopener">${esc(ac.fuente || ac.url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0])}</a>${ac.fecha ? ' <small>· ' + esc(ac.fecha) + '</small>' : ''}</div>` : '';
+  if (p.det === false) return `<div class="pks">${accFu}<small>⏳ Cargando descripción, topografías y enlaces…</small></div>`;   // partir-datos: el detalle de este punto aún no ha llegado
+  if (p.si) return `<div class="pks">${accFu}<small>ℹ️ Sin topografía ni datos espeleológicos en las fuentes (solo catálogo). Sale porque está marcada «Cuevas sin información».</small></div>` + (p.acc.length ? fichaEnlaces({...p, si: false, topo: []}, true) : '');   // E-114a
   const web = p.t === 'f' && p.web ? `<div><b>🌐 Web oficial</b><br><a href="${esc(p.web)}" target="_blank" rel="noopener">${esc(p.web.replace(/^https?:\/\/(www\.)?/, '').split('/')[0])}</a></div>` : '';   // v3.73
-  if (!p.topo.length && !p.acc.length) return p.t === 'c' ? '<div class="pks"><small>Topografía: sin enlace todavía.</small></div>' : web ? `<div class="pks">${web}</div>` : '';
+  if (!p.topo.length && !p.acc.length) return (accFu || p.t === 'c') ? `<div class="pks">${accFu}${p.t === 'c' ? '<small>Topografía: sin enlace todavía.</small>' : ''}</div>` : web ? `<div class="pks">${web}</div>` : '';
   const li = (l, cab) => l.length ? `<div><b>${cab}</b><br>${l.map(x => `<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a> <small>(${esc(x.fu)})</small>`).join('<br>')}</div>` : '';
-  return `<div class="pks">${web}${li(p.topo, p.topo.length > 1 ? `📐 Topografías (${p.topo.length}, por fuente; Viana primero)` : '📐 Topografía (fuente)')}${li(p.acc, '🥾 Acceso / ficha de la fuente')}</div>`;
+  return `<div class="pks">${accFu}${web}${li(p.topo, p.topo.length > 1 ? `📐 Topografías (${p.topo.length}, por fuente; Viana primero)` : '📐 Topografía (fuente)')}${li(p.acc, '🥾 Acceso / ficha de la fuente')}</div>`;
 }
 function parseCSV(txt) {
   const out = []; let row = [], cur = '', q = false;
@@ -448,10 +556,37 @@ async function cargar() {
   let filas, info = {};
   if (txt.trim().startsWith('{')) { const j = JSON.parse(txt); info = j; filas = j.rows.map((r, gi) => Object.assign(Object.fromEntries(j.cols.map((k, i) => [k, r[i]])), {_gi: gi})); }
   else filas = parseCSV(txt);
+  if (!DATOS_PARAM && info.rows) filas.push(...await respaldoExtra());   // v4.25 (J4-4 a): el respaldo también lee las filas VISIBLES de datos-extra (hoy 70 cerradas)
   arranca(filas, info, desdeCache);
 }
+// v4.25: respaldo-extra.json (raíz; lo genera partir_datos.py con la MISMA regla oculta_web que los trozos visibles): filas con _gi (= g0 + posición) y _g (municipio) como en la
+// carga normal. Solo corre sin trozos. Si falta o falla, el respaldo queda como antes, sin error a la vista.
+async function respaldoExtra() {
+  try {
+    let r = null; try { r = await fetch('respaldo-extra.json', {cache: 'no-cache'}); if (!r.ok) r = null; } catch (e) { r = null; }
+    if (r) { if ('caches' in window) caches.open('datos-v1').then(c => c.put('respaldo-extra.json', r.clone())).catch(() => {}); }
+    else r = await caches.match('respaldo-extra.json').catch(() => null);
+    if (!r) return [];
+    const j = await r.json(); if (!j || !Array.isArray(j.cols) || !Array.isArray(j.rows)) return [];
+    return j.rows.map(f => Object.fromEntries(j.cols.map((k, i) => [k, f[i]])));
+  } catch (e) { return []; }
+}
+// v4.24 (2026-12-16, dedup barrancos v2 — auditoría Dot 18:12): ALIAS anterior→canónico. Una ficha ocultada por DUPLICADA (columna
+// «oculto» con «… su enlace pasa a <ID>» o «Duplicado de «…» (<ID>)…») sigue abriéndose desde enlaces viejos (?id=, Mis sitios, volver del
+// GPS): se abre la ficha canónica. Con trozos el mapa llega en trozos/indice.json («alias», lo genera herramientas/partir_datos.py con la
+// MISMA regla); con datos.json entero (?datos= o sin trozos) se calcula aquí de las filas ocultas. Cadenas A→B→C se siguen (máx. 8 saltos).
+let ALIAS = {};
+const ALIAS_RE1 = /enlace pasa a ([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+)/, ALIAS_RE2 = /\(([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-\d+)\)/;
+function aliasDeFilas(filas) { const a = {};
+  for (const o of filas) { if (!o || !o.oculto || !o.id) continue; const s = String(o.oculto);
+    const m = ALIAS_RE1.exec(s) || (/^\s*Duplicad/i.test(s) ? ALIAS_RE2.exec(s) : null); if (m && m[1] !== o.id) a[o.id] = m[1]; }
+  return a; }
+function idCanonico(id) { let x = id; for (let i = 0; i < 8 && x && ALIAS[x] && ALIAS[x] !== x; i++) x = ALIAS[x]; return x; }
+function puntoPorId(id) { if (!id) return null; const p = P.find(x => x.id === id); if (p) return p; const c = idCanonico(id); return c !== id ? P.find(x => x.id === c) || null : null; }
 function arranca(filas, info, desdeCache) {
-  P = filas.filter(o => !o.oculto).map(normal).filter(p => p.la != null && p.lo != null);   // E-064: los ocultados por la actualización mensual (con motivo) no se pintan
+  ALIAS = Object.assign(aliasDeFilas(filas), (info && info.alias) || {});   // v4.24: alias de duplicados ocultos
+  P = filas.filter(o => !o.oculto).map(normal).filter(p => p.la != null && p.lo != null && paisVisible(p.la, p.lo));   // J5: solo países visibles
+     // E-064: los ocultados por la actualización mensual (con motivo) no se pintan
   const n = {b:0,f:0,c:0,p:0,r:0,n:0,u:0}; P.forEach(p => n[p.t] = (n[p.t] || 0) + 1); NSI = P.filter(p => p.si).length; NND = P.filter(p => p.nd && !p.si).length;   // E-114a; v1.97 NND
   const nx = (!EXTRA.hecho && info.nx) || {si: 0, nd: 0}; NSI += nx.si; NND += nx.nd; n.c += nx.si + nx.nd;   // v3.36: cuevas ocultas aún sin bajar (recuento de indice.json)
   $('fuente').innerHTML = `<small><b>España:</b> ${n.b} barrancos · ${n.f} ferratas · ${n.c - NSI - NND} cuevas${NND ? ` (+${NND} sin interés deportivo)` : ''}${NSI ? ` (+${NSI} sin información, ocultas)` : ''} · ${n.p} pernocta · ${n.r} refugios${n.n ? ' · ' + n.n + ' esquí nórdico' : ''}${n.u ? ' · ' + n.u + ' esquí alpino' : ''}${info.version ? ' · datos ' + esc(String(info.version).split(' (')[0]) : ''}${desdeCache ? ' · <b>copia sin conexión</b>' : ''}</small>`;
@@ -552,7 +687,7 @@ function extraCarga() {
     const js = await Promise.all(TROZOS.ix.extra.map(t => trozoLee(t.f)));
     if (js.some(j => !j)) { EXTRA.prom = null; estado('Sin conexión: las cuevas ocultas aún no están guardadas en este móvil.'); addEventListener('online', () => { if (extraFalta()) aplicar(); }, {once: true}); return false; }
     const filas = [].concat(...js.map((j, k) => filasColumnas(j, TROZOS.ix.extra[k].g0))); filas.forEach(o => TROZOS.base.set(o._gi, o));
-    const nuevos = filas.map(normal).filter(p => p.la != null && p.lo != null), T = GEO.idx.T;
+    const nuevos = filas.map(normal).filter(p => p.la != null && p.lo != null && paisVisible(p.la, p.lo)), T = GEO.idx.T;   // J5
     nuevos.forEach(p => { p.x = true; p.ps0 = p.ps; p.pi0 = p.pi; if (!geoPorFila() && T && p.gi != null) p.g = T[p.gi]; TROZOS.porGi.set(p.gi, p); });
     P.push(...nuevos); MK.push(...nuevos.map(marcador));   // MK[i] sigue siendo el marcador de P[i]
     EXTRA.hecho = true; TROZOS.total = trozosLista().length;
@@ -565,10 +700,10 @@ function detalleAplica(j, x) {
     const o = Object.assign({}, b); delete o._si; delete o._nt; for (let i = 1; i < cs.length; i++) if (r[i] != null) o[cs[i]] = r[i];
     const q = normal(o);
     p.de = q.de; p.url = q.url; p.cau = q.cau; p.fu = q.fu; p.pf = q.pf; p.ep = q.ep; p.topo = q.topo; p.acc = q.acc; p.nt = q.nt; p.wl = q.wl; if (p.t === 'b') p.ofc = q.ofc;   // v4.02: puntos oficiales de OpenCanyon
-    if (p.t === 'f') { p.kf = q.kf; p.desn = q.desn; p.lonm = q.lonm; p.ori = q.ori; p.alt0 = q.alt0; p.prc = q.prc; p.web = q.web; }   // v3.73
+    if (p.t === 'f') { p.cie = q.cie; p.kf = q.kf; p.desn = q.desn; p.lonm = q.lonm; p.ori = q.ori; p.alt0 = q.alt0; p.prc = q.prc; p.web = q.web; }   // v3.73
     if (p.si !== q.si) { p.si = q.si; siCambia = true; }
     if (p.ps0 && q.ps) { p.ps0.fu = q.ps.fu; p.ps0.d = q.ps.d; } if (p.pi0 && q.pi) { p.pi0.fu = q.pi.fu; p.pi0.d = q.pi.d; }
-    if (p.t === 'c') { delete p.cv; cuevas = true; } p.det = true; }
+    if (p.t === 'c') { p.acr = q.acr; delete p.cv; cuevas = true; } p.det = true; }   // v3c: acceso crudo para el texto de medida
   for (const p of TROZOS.porGi.values()) if (!p.det && !p.x === !x && j.rows.length && p.gi >= j.rows[0][0] && p.gi <= j.rows[j.rows.length - 1][0]) p.det = true;   // sin nada de detalle en el tramo
   if (siCambia || (cuevas && cvFiltro().activo)) aplicar();
   if (FICHA_PEND && FICHA_PEND.det && FICHA === FICHA_PEND) { const p = FICHA_PEND, ll = FICHA_LL; abreFicha(ficha(p), ll, p); setTimeout(() => { try { comPinta(); } catch (e) {} try { valFichaBotones(); } catch (e) {} try { estPinta(); } catch (e) {} }, 0); }   // v3.50: al llegar el detalle del trozo la ficha se repintaba sin «Estuve aquí», comentarios ni estado
@@ -613,7 +748,7 @@ function geoCeldas() {   // celdas de 1° de lo elegido (para bajar solo eso fue
   GEO.L.regiones.forEach((r, i) => { if (RS ? RS.has(i) : GS.p.has(r[0])) r[3].forEach(k => c.add(k)); });
   GEO.csig = s; GEO.celdas = c; return c; }
 const geoPorFila = () => !!(TROZOS.ix && TROZOS.ix.geo);   // v3.36: los trozos ya traen el municipio de cada fila (_g): sin geo/T.json
-function geoP() { if (geoPorFila()) return; const T = GEO.idx.T; if (T) P.forEach(p => { if (p.gi != null) p.g = T[p.gi]; }); }
+function geoP() { if (geoPorFila()) return; const T = GEO.idx.T; if (T) P.forEach(p => { if (p.gi != null && p.gi < 1000000) p.g = T[p.gi]; }); }   // v4.25: las filas de datos-extra (gi ≥ 1e6) traen su municipio (_g)
 const geoN = n => n.toLocaleString('es-ES');
 function geoRellena() {
   const L0 = GEO.L, ip = $('cc').value, ir = $('pr').value, im = $('mu').value, qm = fold($('muq').value.trim());
@@ -752,10 +887,10 @@ function ficha(p) {
     p.t === 'p' ? ['Calidad', ['0/5 negro', '1/5 morado', '2/5 rojo', '3/5 azul', '4/5 verde', '5/5 verde'][calidad(p)] + ' — servicios + gratis'] : null,
     p.t === 'p' && p.pn ? ['Parking', p.pn.replace(/\s*https?:\/\/\S+$/, '')] : null, p.ep ? ['Época', p.ep] : null, p.de ? ['Nota', p.de] : null, VQ[p.t] ? valFilaQ(p.id, p.t) : null].filter(Boolean);   // v2.39
   const urls = '<small>Enlaces de las fuentes: arriba</small>';
-  return `<div class="pop"><b>${esc(p.n || '(sin nombre)')}</b>${p.nd ? `<div class="ndav">⚠️ <b>Sin interés deportivo</b>: ${esc(p.nd)}. Sale porque has desmarcado «Solo interés deportivo» (para investigación o exploración).</div>` : ''}${fichaFuentes(p)}<table>${R.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>${fichaEnlaces(p)}${fichaWikiloc(p)}${p.t === 'n' || p.t === 'u' ? almFicha(p) : ''}${fichaMZ(p)}${PKT_P.has(p.t) ? fichaParkings(p) : ''}${urls}
+  return `<div class="pop"><b>${esc(p.n || '(sin nombre)')}</b>${p.nd && !(p.t === 'c' && cvP(p).cc) ? `<div class="ndav">⚠️ <b>Sin interés deportivo</b>: ${esc(p.nd)}. Sale porque has desmarcado «Solo interés deportivo» (para investigación o exploración).</div>` : ''}${fichaFuentes(p)}<table>${R.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>${fichaEnlaces(p)}${fichaWikiloc(p)}${p.t === 'n' || p.t === 'u' ? almFicha(p) : ''}${fichaMZ(p)}${PKT_P.has(p.t) ? fichaParkings(p) : ''}${urls}
   
   ${p.t === 'b' || p.t === 'f' ? ` · <a href="https://www.google.com/search?q=${encodeURIComponent('site:wikiloc.com ' + (p.n || '') + ' ' + (p.pr || ''))}" target="_blank" rel="noopener">${wikilocs(p).length || (p.wl || []).length ? 'Otras rutas en Wikiloc' : 'Buscar en Wikiloc'}</a>` : ''}
-  ${p.t === 'b' || p.t === 'f' || p.t === 'r' ? '' : ` · <a href="https://www.google.com/maps/dir/?api=1&destination=${p.la},${p.lo}" target="_blank" rel="noopener" class="gps" title="Cómo llegar (GPS)" aria-label="Cómo llegar (GPS)">${GPSI} GPS ${gpsQue(p.t)}</a>`}
+  ${(p.t === 'b' || p.t === 'f' || p.t === 'r') ? '' : ((p.t === 'c' && cvP(p).cc) ? ` · <span class="cerrada">🚫 Cueva cerrada al público: no practicable; respeta la restricción y la fuente.${(() => { const a = cvP(p).ac; return a && (a.fecha || a.fuente) ? ' <small>(' + esc([a.fecha, a.fuente].filter(Boolean).join(' · ')) + ')</small>' : ''; })()}</span>` : '') + ` · <a href="https://www.google.com/maps/dir/?api=1&destination=${p.la},${p.lo}" target="_blank" rel="noopener" class="gps" title="Cómo llegar (GPS)" aria-label="Cómo llegar (GPS)">${GPSI} GPS ${gpsQue(p.t)}</a>`}
   ${p.t === 'p' ? ` · <a href="#" data-on="corrigePernocta" data-a="${encA(p.id)}">✏ Proponer corrección de este sitio</a>` : ''}
   · <a href="#" data-on="alrededor" data-a="${encA(p.la, p.lo, String(p.n || 'este punto').replace(/'/g, ''))}">Buscar alrededor</a></div>`;
 }
@@ -855,8 +990,18 @@ function fichaParkings(p) {
       : `<div class="pkr"><span class="pkb" style="background:${PK[k].col}">${PK[k].ic}</span> <b>${nom}</b> <small>(${PK[k].sub})</small>: sin verificar — mira la reseña o Wikiloc · ${marca}</div>`;
     if (p.t === 'b' && pkCoincide(p, x)) return `<div class="pkr pkno"><small>${nom}${uno ? '' : ` (${PK[k].sub})`}: es el mismo punto que el de «Puntos de la fuente» (a menos de 150 m) · </small>${marca}</div>`;   // v4.02: no duplicar
     if (x.d) return `<div class="pkr pkdedr"><span class="pkb pkdedb" style="background:${PKDED_COL}">${uno ? 'P' : PK[k].ic}?</span> <b class="pkdedt">${pkDedTxt(x)}</b>${uno ? '' : ` <small>(${PK[k].sub})</small>`}<br><small>No es un parking marcado para este barranco por la fuente: compruébalo antes de ir.</small><br><a class="navb" href="${ir(x.la, x.lo)}" target="_blank" rel="noopener" title="Cómo llegar a este posible parking (GPS)" aria-label="Cómo llegar a este posible parking (GPS)">${GPSI} GPS al posible parking</a> <button type="button" class="pkmap" data-on="verPk" data-a="${encA(p.id, k)}">🗺 Mapa</button> · ${marca}${otro}<br><small>Origen: ${origen(x.fu)}</small></div>`;   // v3.47
-    return `<div class="pkr"><span class="pkb" style="background:${PK[k].col}">${uno ? 'P' : PK[k].ic}</span> <b>${nom}</b>${uno ? '' : ` <small>(${PK[k].sub})</small>`}<br><a class="navb" href="${ir(x.la, x.lo)}" target="_blank" rel="noopener" title="Cómo llegar a este parking (GPS)" aria-label="Cómo llegar a este parking (GPS)">${GPSI} GPS ${uno ? 'al parking' : k === 's' ? 'al parking de arriba' : 'al parking de abajo'}</a> <button type="button" class="pkmap" data-on="verPk" data-a="${encA(p.id, k)}">🗺 Mapa</button> · ${marca}${otro}<br><small>Origen: ${origen(x.fu)}</small></div>`; };
-  return `<div class="pks">${apxLinea(p)}${fichaOfc(p)}${kinds.map(fila).join('')}${gpsPuntos(p)}${marcaIF(p)}</div>`;
+    // v9 (Dot 2026-12-18 15:16): si la fuente dice que este parking es el de la ficha del AFLUENTE y SIN COMPROBAR para este tramo, el propio rótulo del botón lo dice (el destino no cambia)
+    const pkAf = /afluente/i.test(String(x.fu || '')) && /sin comprobar para este tramo/i.test(String(x.fu || '')), pkTx = pkAf ? 'al parking del afluente · sin comprobar para este tramo' : uno ? 'al parking' : k === 's' ? 'al parking de arriba' : 'al parking de abajo';
+    return `<div class="pkr"><span class="pkb" style="background:${PK[k].col}">${uno ? 'P' : PK[k].ic}</span> <b>${nom}</b>${uno ? '' : ` <small>(${PK[k].sub})</small>`}<br><a class="navb" href="${ir(x.la, x.lo)}" target="_blank" rel="noopener" title="Cómo llegar ${pkAf ? 'al parking del afluente (sin comprobar para este tramo)' : 'a este parking'} (GPS)" aria-label="Cómo llegar ${pkAf ? 'al parking del afluente (sin comprobar para este tramo)' : 'a este parking'} (GPS)">${GPSI} GPS ${pkTx}</a> <button type="button" class="pkmap" data-on="verPk" data-a="${encA(p.id, k)}">🗺 Mapa</button> · ${marca}${otro}<br><small>Origen: ${origen(x.fu)}</small></div>`; };
+  return `<div class="pks">${apxLinea(p)}${fichaOfc(p)}${pkNotaF(p)}${kinds.map(fila).join('')}${gpsPuntos(p)}${marcaIF(p)}</div>`;
+}
+// v4.27 (M12-ver, aviso de Dot 2026-12-18 03:17): la nota de parking de una ferrata (pnota, parafraseada de la fuente) con su fuente (pfu) y la marca «sin verificar en el terreno»
+function pkNotaF(p) {
+  if (p.t !== 'f' || !p.pn) return '';
+  const txt = String(p.pn).replace(/\s*https?:\/\/\S+$/, '').replace(/^\s*Aparcamiento \(según la fuente, sin verificar en el terreno\):\s*/i, '').trim();
+  if (!txt) return '';
+  const us = urlsDe(p.pf).slice(0, 2).map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\/(www\.)?/, '').split('/')[0])}</a>`);
+  return `<div class="pkr pknota"><span class="pkb" style="background:#546e7a">P</span> <b>Aparcamiento</b><br>${esc(txt)}<br><small>Según la fuente, sin verificar en el terreno${us.length ? ' · Fuente: ' + us.join(' · ') : ''}</small></div>`;
 }
 // v3.93 (Rafael 2026-12-13 01:57): NUNCA «GPS al punto del mapa» (no dice qué es). Solo botones con nombre: inicio / final del barranco
 // (coordenadas que da la fuente, p. ej. OpenCanyon «Inicio del Cañón» / «Final del Cañón»), boca de la cueva, refugio, etc.
@@ -893,15 +1038,63 @@ function fichaOfc(p) { const o = p && p.t === 'b' ? p.ofc : null; if (!o) return
       : k === 'p' ? '<br><small>La fuente no dice si es el de arriba o el de abajo.</small>' : '';
     return `<div class="pkr"><b>${n[0]}</b>${nota}<br>${bt(x, n[1])} <button type="button" class="pkmap" data-on="verPk" data-a="${encA(p.id, 'o:' + k)}">🗺 Mapa</button></div>`; });
   return fichaUsr(p) + `<div class="pkr pkofc"><b>📍 Puntos de la fuente (OpenCanyon)</b> <small>(CC BY-NC-SA 4.0${o.u ? ` · <a href="https://www.opencanyon.org/es/canyon/${esc(o.u)}" target="_blank" rel="noopener">ver ficha</a>` : ''})</small></div>${filas.join('')}`; }
+const FE_CIERRE = /^\s*(cerrada|clausurad[ao]|fuera de servicio|cierre definitiv)/i;
+// v4.25 (decisión de Rafael 2026-12-17 12:19): una ferrata CERRADA CONSERVA SU GPS y lleva un aviso de cierre visible. fa: 3 definitivo, 4 temporal, 5 estacional (con fechas), 6 parcial, 7 no verificado
+const FE_CIE = {3: ['⛔ CERRADA (cierre definitivo o desequipada)', 'Cierre definitivo según la fuente'], 4: ['⛔ CERRADA TEMPORALMENTE', 'Cierre temporal según la fuente'], 5: ['⚠ CIERRE ESTACIONAL', 'Cerrada en ciertas fechas'], 6: ['⚠ CIERRE PARCIAL', 'Un tramo cerrado'], 7: ['⚠ CIERRE SIN VERIFICAR', 'Una fuente la da por cerrada; no está confirmado']};
+function ferrataCierre(p) { const k = +p.fa >= 3 ? +p.fa : FE_CIERRE.test(p.restr || '') ? (/temporal/i.test(p.restr) ? 4 : 3) : 0; return k ? {k, t: FE_CIE[k]} : null; }
+// v4.26 (auditoría Dot 2026-12-17 18:17): el aviso de cierre enlaza a la FUENTE DEL CIERRE (p.cie.u, enlace propio sin cortar), no al primer enlace general; separa
+// fecha del AVISO, fecha de CONSULTA (nunca es reapertura), PERIODO que rige (estacional: se evalúa con la fecha de hoy) y TRAMO.
+function cieDe(v) { if (!v) return null; try { const o = typeof v === 'string' ? JSON.parse(v) : v; return o && typeof o === 'object' ? o : null; } catch (e) { return null; } }
+const CIE_MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const cieFecha = f => { const m = /^(\d{4})(?:-(\d\d)-(\d\d))?$/.exec(String(f || '')); return m ? (m[2] ? m[3] + '-' + m[2] + '-' + m[1] : m[1]) : ''; };
+const cieHoy = () => window.__HOY_CIE ? new Date(window.__HOY_CIE) : new Date();   // __HOY_CIE solo lo usan las pruebas
+function ciePeriodo(c) { const q = c && c.p; return Array.isArray(q) && q.length === 4 ? q.map(Number) : null; }
+function cieDentro(c, hoy) { const q = ciePeriodo(c); if (!q) return null; const h = (hoy || cieHoy()), a = (h.getMonth() + 1) * 100 + h.getDate(), i = q[0] * 100 + q[1], f = q[2] * 100 + q[3];
+  return i <= f ? a >= i && a <= f : a >= i || a <= f; }
+function cieAviso(p, ci) {
+  const c = p.cie || {}, q = ciePeriodo(c), dentro = cieDentro(c), k = ci.k;
+  let tit = ci.t[0];
+  if (k === 5 && q) tit = dentro ? '⛔ CERRADA AHORA (cierre estacional)' : '⚠ CIERRE ESTACIONAL (hoy fuera del periodo de cierre)';
+  const txt = String(p.restr || '').replace(/\s*(Fuente: )?https?:\/\/\S+(\s*\([^)]*\))?\s*$/i, '').slice(0, 700);
+  const f = []; const nom = c.s ? esc(c.s) : '';
+  if (c.u && /^https:\/\//.test(c.u)) f.push('Fuente del cierre: <a class="cieu" href="' + esc(c.u) + '" target="_blank" rel="noopener">' + (nom || esc(c.u.replace(/^https?:\/\/(www\.)?/, '').slice(0, 60))) + '</a>');
+  else f.push('Fuente del cierre: ' + (nom || 'no consta') + ' (sin enlace propio)');
+  if (c.f) f.push('Aviso del ' + cieFecha(c.f) + (k === 5 ? '' : ' (la fuente no dice si se ha reabierto)'));
+  else if (!q && !c.c) f.push('La fuente no da fecha del aviso');
+  if (c.c) f.push('Consultado el ' + cieFecha(c.c) + ' (fecha de consulta, no de reapertura)');
+  if (q) f.push('Cierre del ' + q[1] + ' ' + CIE_MES[q[0] - 1] + ' al ' + q[3] + ' ' + CIE_MES[q[2] - 1]);
+  if (c.tr) f.push('Tramo: ' + esc(c.tr));
+  if (c.n) f.push(esc(c.n));
+  return '<div class="pkr pkapx"><b>' + tit + '</b><br><small>' + esc(txt) + '<br>' + f.join(' · ') + ' · El GPS se conserva: comprueba el estado antes de ir.</small></div>'; }
+function ferrataGps(p) { return p.fa === 2 ? 2 : p.fa === 1 ? 1 : 0; }   // 0 = inicio fiable; el cierre va aparte (ferrataCierre) y ya NO quita el GPS
 function gpsPuntos(p) {
   const bt = (la, lo, txt) => `<a class="navb" href="${ir(la, lo)}" target="_blank" rel="noopener" title="Cómo llegar: ${txt} (GPS)" aria-label="Cómo llegar: ${txt} (GPS)">${GPSI} GPS ${txt}</a>`;
   if (p.t === 'b') { if (p.ofc && (p.ofc.i || p.ofc.f)) return '';   // v4.02: ya están en «Puntos de la fuente»
     const acc = p.acc || []; let ini = null, fin = null;
+    // v6 (Director 2026-12-18 08:40, Dot 08:15): el rótulo sale de la PROCEDENCIA del enlace (x.fu), no solo del texto: si la fuente avisa de que la
+    // coordenada es de otro tramo o «sin contrastar», el botón no se llama «inicio/final» de este barranco y lleva la nota al lado.
+    // v4 (Director 2026-12-18 15:50): TRES casos por procedencia (x.fu), siempre con pin y GPS: (ii) la fuente demuestra que la coordenada es de OTRO tramo o ficha
+    // («sin contrastar», «otro tramo», «tramo superior/inferior/medio»); (iii) «zona alternativa»; (i) coordenada propia sin confirmar («inicio/final sin comprobar»,
+    // también un punto compartido que no se ha probado que sea de la otra ficha): «GPS orientativo · inicio sin comprobar».
+    const dud = x => /sin contrastar|otro tramo|tramo (superior|inferior|medio)/i.test(String(x.fu || ''));
+    const alt = x => !dud(x) && /zona alternativa/i.test(String(x.fu || ''));
+    const sinc = x => !dud(x) && !alt(x) && /(inicio|final) sin comprobar/i.test(String(x.fu || ''));
+    const tr = x => { const m = /tramo (superior|inferior|medio)/i.exec(String(x.fu || '')); return m ? m[1].toLowerCase() : ''; };
     acc.forEach(x => { const t = String(x.t || ''); const c = gpsDeEnlace(x); if (!c) return;
-      if (!ini && /inicio|cabecera|entrada al (barranco|ca[ñn][oó]n)/i.test(t)) ini = c; else if (!fin && /\bfin(al)?\b|salida del (barranco|ca[ñn][oó]n)/i.test(t)) fin = c; });
-    const h = (ini ? bt(ini[0], ini[1], 'al inicio del barranco') + ' ' : '') + (fin ? bt(fin[0], fin[1], 'al final del barranco') : '');
+      if (!ini && /inicio|cabecera|entrada al (barranco|ca[ñn][oó]n)/i.test(t)) ini = {c, x}; else if (!fin && /\bfin(al)?\b|salida del (barranco|ca[ñn][oó]n)/i.test(t)) fin = {c, x}; });
+    const bz = (o, txt, txtD, cual) => !o ? '' : dud(o.x) ? bt(o.c[0], o.c[1], txtD + (tr(o.x) ? ' del tramo ' + tr(o.x) : ' de otra ficha')) + ' <small>(coordenada ' + (tr(o.x) ? 'del tramo ' + tr(o.x) : 'de otra ficha') + ', sin verificar para este tramo)</small> '
+      : alt(o.x) ? bt(o.c[0], o.c[1], 'alternativo ' + txtD) + ' <small>(zona alternativa, sin verificar)</small> '
+      : sinc(o.x) ? bt(o.c[0], o.c[1], 'orientativo · ' + cual + ' sin comprobar') + ' <small>(coordenada de esta ficha, sin comprobar sobre el terreno)</small> '
+      : bt(o.c[0], o.c[1], txt) + ' ';
+    const h = bz(ini, 'al inicio del barranco', 'al inicio', 'inicio') + bz(fin, 'al final del barranco', 'al final', 'final');
     return h ? `<div class="pkr">${h} <small>(según la fuente)</small></div>` : ''; }
-  const que = p.t === 'f' || p.t === 'r' ? gpsQue(p.t) : '';
+  if (p.t === 'f') {   // v4.24 (auditoría Dot 2026-12-16): el GPS al «inicio» solo si el inicio es fiable; cerrada = sin GPS; parking/encuentro = se dice; aproximado = se dice
+    const fe = ferrataGps(p), ci = ferrataCierre(p);
+    const aviso = ci ? cieAviso(p, ci) : '';
+    const da = p.cie && p.cie.da;
+    const txt = fe === 2 ? 'al parking / punto de encuentro (el pie del cable no consta)' : fe === 1 || da ? (da ? 'a un punto APROXIMADO del inicio (comparte coordenada con otro tramo de la misma vía; no consta el pie de este)' : 'a un punto APROXIMADO del inicio (las fuentes no coinciden)') : fe === 1 ? 'a un punto APROXIMADO del inicio (las fuentes no coinciden)' : gpsQue('f');
+    return aviso + `<div class="pkr">${bt(p.la, p.lo, txt)} <button type="button" class="pkmap" data-on="verPk" data-a="${encA(p.id, 'a')}">🗺 Mapa</button></div>`; }
+  const que = p.t === 'r' ? gpsQue(p.t) : '';
   return que ? `<div class="pkr">${bt(p.la, p.lo, que)} <button type="button" class="pkmap" data-on="verPk" data-a="${encA(p.id, 'a')}">🗺 Mapa</button></div>` : '';
 }
 // v3.77 (Rafael 2026-12-12 12:40): PARKING EN TODAS LAS ACTIVIDADES. Además de barrancos, ferratas, cuevas y refugios, ahora también esquí nórdico (n)
@@ -1069,7 +1262,9 @@ function calidad(p) { const d = (p.de + ' ' + p.pn).toLowerCase(); let q = 0;
 const VAN = c => `<svg viewBox="0 0 26 18" width="24" height="17"><path d="M2 4h13l5 4h3a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" fill="${c}" stroke="#fff" stroke-width="1.2"/><rect x="4" y="6" width="5" height="3" fill="#fff" opacity=".85"/><rect x="11" y="6" width="4" height="3" fill="#fff" opacity=".85"/><circle cx="7" cy="15" r="2.2" fill="#222" stroke="#fff"/><circle cx="19" cy="15" r="2.2" fill="#222" stroke="#fff"/></svg>`;
 const ICOVAN = {}; Object.keys(COL).forEach(k => ICOVAN[k] = L.divIcon({className: 'van', html: VAN(COL[k]), iconSize: [24, 17], iconAnchor: [12, 9]}));
 function construir() { MK = P.map(marcador); }
-function marcador(p) { const m = p.t === 'p' ? L.marker([p.la, p.lo], {icon: p.pt === 'cam' ? icoAct('T', COL[QCOL[calidad(p)]]) : ICOVAN[QCOL[calidad(p)]], title: p.n}) : p.t === 'f' ? L.marker([p.la, p.lo], {icon: icoAct('f', color(p)), title: p.n}) : L.marker([p.la, p.lo], {icon: icoTipo(p), title: p.n + (p.nd ? ' (sin interés deportivo)' : ''), opacity: p.nd ? 0.5 : 1});   // v1.97: atenuada si no tiene interés deportivo
+// M10 (2026-12-17): zona de acampada SOLO con tienda (la ficha dice «no apta para pernocta en furgoneta») = icono de TIENDA, no de furgoneta.
+const soloTienda = p => !!p && p.t === 'p' && (p.pt === 'cam' || (p.pt === 'nat' && /no apta para pernocta en furgoneta/i.test(p.restr || '')));
+function marcador(p) { const m = p.t === 'p' ? L.marker([p.la, p.lo], {icon: soloTienda(p) ? icoAct('T', COL[QCOL[calidad(p)]]) : ICOVAN[QCOL[calidad(p)]], title: p.n}) : p.t === 'f' ? L.marker([p.la, p.lo], {icon: icoAct('f', color(p)), title: p.n}) : L.marker([p.la, p.lo], {icon: icoTipo(p), title: p.n + (p.nd ? ' (sin interés deportivo)' : ''), opacity: p.nd ? 0.5 : 1});   // v1.97: atenuada si no tiene interés deportivo
     tq(m, () => fichaDe(p)); m._p = p; return m;   // E-087: panel propio, no popup de Leaflet
 }
 
@@ -1096,6 +1291,7 @@ function cargaCapas() {
       if (!c) { estado('No se han podido cargar el agua y los servicios (sin cobertura y sin copia guardada).'); XCARGA = null; return false; } txt = await c.text(); }
     const j = JSON.parse(txt), pv = j.prov.map(s => s.split('|'));
     X = j.rows.map((r, gi) => ({gi, la: r[0], lo: r[1], k: r[2], n: r[3] || '', osm: r[4], fl: r[5] || '', pg: r[6] || '', pr: pv[r[7]][0], cc: pv[r[7]][1], ex: r[8] || null}));
+    X = paisFiltra(X);   // J5
     XMK = X.map(x => { const s = XK[x.k], m = L.marker([x.la, x.lo], {icon: x.k === 'h' ? icoDu(x) : icoX(x.k), title: x.n || s.n, opacity: valMal(valIdX(x)) ? .45 : 1});
       tq(m, () => { abreFicha(fichaX(x), [x.la, x.lo], null); FICHA_X = x; }); m._x = x; return m; });
     const n = {}; X.forEach(x => n[x.k] = (n[x.k] || 0) + 1);
@@ -1293,6 +1489,7 @@ function cargaY(k) {
       pr: pv[r[9]][0], cc: pv[r[9]][1], av: r[10], fu: r[11] || '', x: r[12] || {}, gr: (r[12] || {}).gr || ''}));   // v3.50: gr para hielo/mixto   // E-114 v1.86   // v3.33: fu = fuente ('' OSM, 'd' Data ES, 'c' Camptocamp), x = datos extra
     else if (k === 'm') j.rows.forEach((r, gi) => nuevos.push({gi, y: 'm', la: r[0], lo: r[1], id: r[2], n: r[3], gg: r[4], gr: r[5], c: r[6], dn: r[7], am: r[8], or: r[9], du: r[10], rs: r[11], lg: r[12], pr: pv[r[13]][0], cc: pv[r[13]][1], av: r[14], ma: r[15], x: r[17] || {}}));   // v3.50: x = regulación
     else j.rows.forEach((r, gi) => nuevos.push({gi, y: 'r', la: r[0], lo: r[1], id: r[2], n: r[3], pl: r[4], al: r[5], fl: r[6] || '', pc: r[7], pr: pv[r[8]][0], cc: pv[r[8]][1], dup: r[9], u: r[10]}));
+    for (let i = nuevos.length; i--;) if (!paisVisible(nuevos[i].la, nuevos[i].lo)) nuevos.splice(i, 1);   // J5
     const base = Y.length; Y = Y.concat(nuevos); if (k !== 'h') geoAsigna(nuevos, k);   // E-114 v1.79   // v4.21: climbing-history no tiene índice geo/ (solo nombre + posición), no se asigna municipio
     nuevos.forEach((y, i) => { const m = y.y === 'z' ? L.marker([y.la, y.lo], {icon: zIco(y), title: (zRegK(zDat(y).reg) === 'r' ? '⛔ ' : zRegK(zDat(y).reg) === 'n' ? '⚠ ' : '') + y.n}) : y.y === 'b' ? L.marker([y.la, y.lo], {icon: icoAct('B', COL[LVC[y.lv]] || COL.gris), title: y.n})
       : L.marker([y.la, y.lo], {icon: y.y === 'm' || y.y === 'n' ? icoAct(m_k(y), YCOL[y.c]) : casaIco, title: y.n}); if (y.y === 'm' || y.y === 'n') m._k = m_k(y); tq(m, () => abreFicha(fichaY(y), [y.la, y.lo], null)); m._y = y; YMK[base + i] = m; });
@@ -1424,7 +1621,8 @@ function yeuIdx() { if (YEU.idx) return Promise.resolve(YEU.idx);
   if (!YEU.pidx) YEU.pidx = leeY(YEU_IDX).then(t => { YEU.pidx = null; if (!t) return null; YEU.idx = JSON.parse(t);
     YLIC.eu = YEU.idx.licencias || ''; return YEU.idx; }).catch(() => (YEU.pidx = null));
   return YEU.pidx; }
-function yeuMeter(nuevos) { const base = Y.length; Y = Y.concat(nuevos);
+function yeuMeter(nuevos) { for (let i = nuevos.length; i--;) if (!paisVisible(nuevos[i].la, nuevos[i].lo)) nuevos.splice(i, 1);   // J5
+  const base = Y.length; Y = Y.concat(nuevos);
   nuevos.forEach((y, i) => { const m = L.marker([y.la, y.lo], {icon: y.y === 'm' ? icoAct(m_k(y), YCOL[y.c]) : casaIco, title: y.n}); if (y.y === 'm') m._k = m_k(y); tq(m, () => abreFicha(fichaY(y), [y.la, y.lo], null)); m._y = y; YMK[base + i] = m; }); }
 function yeuZona(ix, i) { const p = (ix.prov[i] || '|').split('|'); return [p[0], p[1]]; }
 function yeuClaves(ix) { const b = map.getBounds().pad(0.25), ks = [];
@@ -1445,7 +1643,7 @@ async function yeuRefugios(ix) {   // E-115 F1b-2: baja los refugios de Europa (
 const YEU_NOM = 'cc-by-sa/eu-nombres.json'; let YEUN = null, YEUNC = null;
 function yeuNombres() { if (YEUNC) return YEUNC;
   YEUNC = (async () => { const t = await leeY(YEU_NOM); if (!t) { YEUNC = null; return false; }
-    YEUN = JSON.parse(t).rows.map(r => ({r, n: fold(r[0])})); YEUN.forEach(e => e.w = e.n.split(' ')); return true; })();
+    YEUN = JSON.parse(t).rows.filter(r => paisVisible(r[1], r[2])).map(r => ({r, n: fold(r[0])})); YEUN.forEach(e => e.w = e.n.split(' ')); return true; })();
   return YEUNC; }
 async function yeuAbre(r) {   // r = fila de eu-nombres.json: baja lo que haga falta y abre la ficha
   const ix = await yeuIdx(); if (!ix) { estado('No se ha podido cargar la capa (sin cobertura y sin copia guardada).'); return; }
@@ -1591,6 +1789,7 @@ async function zeuCelda(k) {
   if (!t) { delete ZEU.celdas[k]; return false; }
   const nv = JSON.parse(t).rows.map((r, gi) => ({gi, y: 'z', eu: 1, la: r[0], lo: r[1], osm: r[2], n: r[3], zn: r[4], nv: r[5], gmin: r[6], gmax: r[7], c: r[8], es: r[9], ro: r[10], ori: r[11],
     lm: r[12], web: r[13], wp: r[14], de: r[15], ac: r[16], pr: (ZEU.pv[r[17]] || ['', ''])[0], cc: (ZEU.pv[r[17]] || ['', ''])[1], oc: r[18], mo: r[19], vias: r[20] || []}));
+  for (let i = nv.length; i--;) if (!paisVisible(nv[i].la, nv[i].lo)) nv.splice(i, 1);   // J5
   const base = Y.length; Y = Y.concat(nv);
   nv.forEach((y, i) => { const m = L.marker([y.la, y.lo], {icon: y.oc ? icoAct('s', '#9e9e9e', 1) : icoAct('s', YCOL[y.c]), title: y.n}); tq(m, () => abreFicha(fichaY(y), [y.la, y.lo], null)); m._y = y; YMK[base + i] = m; });
   geoAsigna(nv, 'ze/' + k); c2Une(); ggUne(); return true; }
@@ -1692,10 +1891,10 @@ function euIndice() {
 function euSub() {
   if (EUSUBC) return EUSUBC;
   EUSUBC = (async () => { const t = await leeY(EU_SUB); if (!t) { EUSUBC = null; return false; }
-    EUSUB = JSON.parse(t).rows.map(r => { const n = r[3], c = r[2], t0 = c[0], a = t0 === 'w', s = t0 === 'v', h = t0 === 'h';
+    EUSUB = JSON.parse(t).rows.filter(r => paisVisible(r[0], r[1])).map(r => { const n = r[3], c = r[2], t0 = c[0], a = t0 === 'w', s = t0 === 'v', h = t0 === 'h';
       const m = L.marker([r[0], r[1]], {n, icon: icoGrupo(n, a ? 'clag' : s ? 'clsv' : h ? 'clsh' : clsN(n)), title: n + ' · ' + EUT[t0]});
       m.on('click', () => map.setView(m.getLatLng(), Math.max(EU_Z, map.getZoom() + 2))); m._c = c; return m; });
-    for (const r of JSON.parse(t).rows) if (r[2][0] === 'k') { const m = L.marker([r[0], r[1]], {n: r[3], icon: icoGrupo(r[3], 'clsh'), title: r[3] + ' · campings (ducha probable)'});   // v3.68
+    for (const r of JSON.parse(t).rows) if (r[2][0] === 'k' && paisVisible(r[0], r[1])) { const m = L.marker([r[0], r[1]], {n: r[3], icon: icoGrupo(r[3], 'clsh'), title: r[3] + ' · campings (ducha probable)'});   // v3.68
       m.on('click', () => map.setView(m.getLatLng(), Math.max(EU_Z, map.getZoom() + 2))); m._c = 'hK' + r[2].slice(1); EUSUB.push(m); }
     return true; })();
   return EUSUBC;
@@ -1729,7 +1928,8 @@ async function euCarga(k, a, geo = !!GS) {
     if (!euTiene(k, a)) { EUC[id] = []; EUGEO.add(id); return true; }
     if (!EUCP[id]) EUCP[id] = (async () => {
       const t = await leeY('eu/' + path + '.json'); if (!t) return false;
-      EUC[id] = JSON.parse(t).rows.map(f => { const e = {f, m: euMarca(f), g: null}, h = !a && duEU(f); if (h) e.d = {f: h, m: euMarca(h)}; return e; }); return true;   // v3.68: e.d = ducha probable del camping
+      EUC[id] = JSON.parse(t).rows.map(f => { if (!paisVisible(f[0], f[1])) return {f, m: null, g: null, h: 1};   // J5: país oculto (se deja el hueco: la posición vale para el índice geo y para euAbre)
+      const e = {f, m: euMarca(f), g: null}, h = !a && duEU(f); if (h) e.d = {f: h, m: euMarca(h)}; return e; }); return true;   // v3.68: e.d = ducha probable del camping
     })().catch(() => false).finally(() => { delete EUCP[id]; });
     if (!(await EUCP[id])) return false;
   }
@@ -1792,7 +1992,7 @@ async function aplicaEU(seq) {
     await Promise.all(ks.map(carga)); if (seq !== EUSEQ) return;
     const parcial = ks.some(k => !lista(k));
     const on = {'': [], a: [], s: [], h: []};
-    for (const k of ks) for (const {f, m, g, d} of (EUC[k] || [])) { if (geoOk(g) && pasaF(f)) on[grupoDe(f[2])].push(m); if (d && geoOk(g) && pasaF(d.f)) on.h.push(d.m); }   // v3.68
+    for (const k of ks) for (const {f, m, g, d, h} of (EUC[k] || [])) { if (h) continue; if (geoOk(g) && pasaF(f)) on[grupoDe(f[2])].push(m); if (d && geoOk(g) && pasaF(d.f)) on.h.push(d.m); }   // v3.68
     const sig = 'G' + geoSig() + '|' + ks.filter(lista).join(',') + '|' + F.sig + '|' + q + '|' + (CEN ? [CEN.lat, CEN.lng, R] : '');
     if (sig !== EUSIG) { EUSIG = sig; clEU.clearLayers(); clEU.addLayers(on['']); clEUa.clearLayers(); clEUa.addLayers(on.a); clEUs.clearLayers(); clEUs.addLayers(on.s); clEUh.clearLayers(); clEUh.addLayers(on.h); }
     if (EUBSIG) { bur.clearLayers(); burA.clearLayers(); burS.clearLayers(); burH.clearLayers(); EUBSIG = ''; }
@@ -1828,7 +2028,7 @@ async function aplicaEU(seq) {
   await Promise.all(ks.filter(k => vis.has(k)).map(carga));   // primero las visibles
   if (seq !== EUSEQ) return;
   const on = {'': [], a: [], s: [], h: []};
-  for (const k of ks) for (const {f, m, g, d} of (EUC[k] || [])) { if (geoOk(g) && pasaF(f)) on[grupoDe(f[2])].push(m); if (d && geoOk(g) && pasaF(d.f)) on.h.push(d.m); }   // v3.68
+  for (const k of ks) for (const {f, m, g, d, h} of (EUC[k] || [])) { if (h) continue; if (geoOk(g) && pasaF(f)) on[grupoDe(f[2])].push(m); if (d && geoOk(g) && pasaF(d.f)) on.h.push(d.m); }   // v3.68
   const sig = geoSig() + '|' + ks.filter(lista).join(',') + '|' + F.sig + '|' + q + '|' + (CEN ? [CEN.lat, CEN.lng, R] : '');
   if (sig !== EUSIG) { EUSIG = sig; clEU.clearLayers(); clEU.addLayers(on['']); clEUa.clearLayers(); clEUa.addLayers(on.a); clEUs.clearLayers(); clEUs.addLayers(on.s); clEUh.clearLayers(); clEUh.addLayers(on.h); }
   if (EUBSIG) { bur.clearLayers(); burA.clearLayers(); burS.clearLayers(); burH.clearLayers(); EUBSIG = ''; }   // las burbujas se quitan DESPUÉS de pintar los puntos
@@ -1895,7 +2095,7 @@ function fichaEU(f) {
 function euNombres() {
   if (EUNC) return EUNC;
   EUNC = (async () => { const t = await leeY(EU_NOM); if (!t) { EUNC = null; return false; }
-    EUN = JSON.parse(t).rows.map(r => ({r, n: fold(r[0])})); EUN.forEach(e => e.w = e.n.split(' ')); return true; })();
+    EUN = JSON.parse(t).rows.filter(r => paisVisible(r[1], r[2])).map(r => ({r, n: fold(r[0])})); EUN.forEach(e => e.w = e.n.split(' ')); return true; })();
   return EUNC;
 }
 async function euAbre(r) {   // r = [nombre, lat, lon, tipo, celda, fila]
@@ -1986,8 +2186,9 @@ function aplicar() {
     if (p.t === 'r' && !soloRL && !vals('re').has(p.ek)) return;
     if (p.t === 'c' && $('soloTopo').checked && !p.nt) return;   // partir-datos: p.nt = nº de topos (ya en la base)
     if (p.t === 'c' && CVF.activo && !CVF.ok(cvP(p))) return;   // v2.34: filtros de cuevas
-    if (p.si && !$('sinInfo').checked) return;
-    if (p.nd && $('soloDep').checked) return;   // v1.97: «Solo interés deportivo»   // E-114a: cuevas sin información, ocultas por defecto
+    const cer = p.t === 'c' && cvP(p).cc;   // v3e: un cierre confirmado nunca oculta el sitio
+    if (p.si && !cer && !$('sinInfo').checked) return;
+    if (p.nd && !cer && $('soloDep').checked) return;   // v1.97: «Solo interés deportivo»   // E-114a: cuevas sin información, ocultas por defecto
     if (q && !(p.n + ' ' + p.z + ' ' + p.pr + ' ' + p.cc).toLowerCase().includes(q)) return;
     const atS = ATF[p.t] ? atEstado(p, p.t) : 1; if (!atS) return;   // v2.99
     if (CEN) { const d = distKm(CEN.lat, CEN.lng, p.la, p.lo); if (R != null && d > R) return; cerca.push([d, i, atS === 2]); }
@@ -2066,8 +2267,8 @@ async function cercaEU(R) {   // puntos de fuera de España dentro del radio, co
   if (!ks.length) return [];
   await Promise.all(ks.map(id => euCarga(id.slice(2), id[0] === 'a', geo)));
   const F = euFiltro(), q = $('q').value.trim().toLowerCase(), r = [];
-  for (const k of ks) for (const {f, g} of (EUC[k] || [])) {
-    if (!geoOk(g) || !F.cls(euClase(f))) continue;
+  for (const k of ks) for (const {f, g, h} of (EUC[k] || [])) {
+    if (h || !geoOk(g) || !F.cls(euClase(f))) continue;
     if (f[2] === 'c' && F.cv.activo && !F.cv.ok(cvF(f))) continue;
     if (q && !((f[3] || '') + ' ' + EUT[f[2]]).toLowerCase().includes(q)) continue;
     const d = distKm(CEN.lat, CEN.lng, f[0], f[1]); if (d <= Rk) r.push([d, f]); }
@@ -2447,7 +2648,7 @@ function cargaLugares() {
       if ('caches' in window) caches.open('datos-v1').then(c => c.put(LUG_URL, r)).catch(() => {}); }
     catch (e) { const c = await caches.match(LUG_URL).catch(() => null) || await caches.match(new URL(LUG_URL, location.href).href).catch(() => null);
       if (!c) { LUGCARGA = null; return false; } txt = await c.text(); }
-    LUG = JSON.parse(txt).rows; if (BI.length) unirLugares(); return true; })();
+    LUG = JSON.parse(txt).rows.filter(r => paisVisible(r[0], r[1])); if (BI.length) unirLugares(); return true; })();   // J5: solo países visibles
   return LUGCARGA;
 }
 function unirLugares() {   // los de OSM mandan; de los sacados de «zona» se quitan los que ya están (mismo nombre a < 60 km)
@@ -2481,7 +2682,7 @@ function busca(qr, lim = 12) {
   const tip = ts.filter(t => BTIPO[t]), nom = ts.filter(t => !BTIPO[t]).length ? ts.filter(t => !BTIPO[t]) : ts;   // solo «sima»: busca por nombre
   const sinTipo = !tip.length || tip.length === ts.length;   // sin palabras de tipo, o solo de tipo («sima»): todo por nombre
   const out = [];
-  for (const e of BI) { if (P[e.i].si && !$('sinInfo').checked) continue; if (P[e.i].nd && $('soloDep').checked) continue;   // v1.97   // E-114a
+  for (const e of BI) { const cer = P[e.i].t === 'c' && cvP(P[e.i]).cc; if (P[e.i].si && !cer && !$('sinInfo').checked) continue; if (P[e.i].nd && !cer && $('soloDep').checked) continue;   // v1.97   // E-114a
     const pt = P[e.i].t; let s = 0, ok = true;
     if (!sinTipo) { if (tip.some(t => BTIPO[t] !== pt)) continue; s += 2 * tip.length; }
     for (const t of nom) { const v = puntoPal(t, e.w); if (!v) { ok = false; break; } s += v; }
@@ -3200,7 +3401,7 @@ $('btnShare').onclick = () => { try { window.GC && GC.compartir('mapa'); } catch
 function origenLL(la, lo) {
   if (X.some(x => x.la === la && x.lo === lo)) return 'x';
   const y = Y.find(y => y.la === la && y.lo === lo); if (y && y.y) return 'y' + y.y;
-  for (const k in EUC) if ((EUC[k] || []).some(e => e.f[0] === la && e.f[1] === lo)) return 'eu';
+  for (const k in EUC) if ((EUC[k] || []).some(e => !e.h && e.f[0] === la && e.f[1] === lo)) return 'eu';
   return '';
 }
 function datosFicha() {
@@ -3228,7 +3429,7 @@ document.addEventListener('click', e => { const a = e.target.closest && e.target
   try { localStorage.setItem(VUELTA_K, JSON.stringify({t: Date.now(), id: FICHA && FICHA.id || null, ll: FICHA_LL || null, la: c.lat, lo: c.lng, z: map.getZoom()})); } catch (er) {} }, true);
 function vuelveDeGps() { let v = null; try { v = JSON.parse(localStorage.getItem(VUELTA_K) || 'null'); localStorage.removeItem(VUELTA_K); } catch (e) {}
   if (!v || !(Date.now() - v.t < 3 * 3600e3)) return;
-  const p = v.id ? P.find(x => x.id === v.id) : null;
+  const p = v.id ? puntoPorId(v.id) : null;   // v4.24: también si la ficha se unió a otra (alias)
   if (p) { fichaDe(p); setTimeout(() => { map.invalidateSize(); map.setView([p.la, p.lo], Math.max(v.z || 0, 13)); }, 120); }
   else if (v.ll) { try { abreLL(v.ll, ''); } catch (e) {} map.setView(v.ll, Math.max(v.z || 0, 13)); }
   else if (isFinite(v.la)) map.setView([v.la, v.lo], v.z || 13); }
@@ -3244,9 +3445,11 @@ function abreDesdeEnlace() {
       try { const chk = document.querySelector('#side input.t[value="' + p.t + '"]') || document.querySelector('#side input.act[value="' + p.t + '"]');   // v4.18: el filtro de su tipo es input.t (input.t[value="r"]=Refugios, NO input.act[value="r"]=raquetas; input.t[value="c"]=Cuevas, NO crestas): con la lista unida querySelector cogía el primero del DOM y marcaba el tipo equivocado
         if (chk && !chk.checked) { chk.checked = true; chk.dispatchEvent(new Event('change', {bubbles: true})); } } catch (e) {}   // así el punto se dibuja, no solo la ficha
       fichaDe(p); setTimeout(() => { map.invalidateSize(); map.setView([p.la, p.lo], Math.max(map.getZoom(), 14)); }, 120); };
-    const p = P.find(x => x.id === id);
-    if (!p && extraHay()) { extraCarga().then(() => abre(P.find(x => x.id === id))); return; }   // v3.36: puede ser una cueva oculta aún sin bajar
-    abre(p); return;
+    const idc = idCanonico(id);   // v4.24: ficha ocultada por duplicada → se abre la canónica (alias anterior→canónico)
+    const ab = p => { abre(p); if (p && p.id !== id) estado('Ese enlace era de una ficha repetida que se unió a «' + p.n + '»: se abre la ficha actual.'); };
+    const p = puntoPorId(id);
+    if (!p && extraHay()) { extraCarga().then(() => ab(puntoPorId(id))); return; }   // v3.36: puede ser una cueva oculta aún sin bajar (o su canónica)
+    ab(p); return;
   }
   const m = /^(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)$/.exec(ll.trim());
   if (!m) return;
@@ -3270,7 +3473,7 @@ async function abreLL(c, k, o) {
   const ck = Math.floor(c[0]) + '_' + Math.floor(c[1]);
   // v3.21: se miran las DOS capas (actividades y agua) antes de elegir; con código de OSM (&o=) se abre exactamente ese punto.
   const filas = [];
-  for (const a of [false, true]) { if (!euTiene(ck, a)) continue; await euCarga(ck, a, false); filas.push(...(EUC[(a ? 'a:' : 'c:') + ck] || [])); }
+  for (const a of [false, true]) { if (!euTiene(ck, a)) continue; await euCarga(ck, a, false); filas.push(...(EUC[(a ? 'a:' : 'c:') + ck] || []).filter(e => !e.h)); }
   const exacta = o ? filas.find(e => e.f[4] === o) : null;
   const e = exacta || mejor(filas, e => [e.f[0], e.f[1]]);
   return e ? ir([e.f[0], e.f[1]], fichaEU(e.f)) : false;

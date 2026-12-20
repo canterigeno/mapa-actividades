@@ -1,0 +1,44 @@
+{
+ "pasada": 12,
+ "de": 20,
+ "inicio_madrid": "2026-12-18 14:41:27",
+ "fin_madrid": "2026-12-18 14:42:31",
+ "inicio_iso": "2026-12-18T13:41:27.901Z",
+ "duracion_s": 64,
+ "codigo_salida": 1,
+ "resultado": "FALLA",
+ "modos": {
+  "CARGA NORMAL (trozos/) · escritorio": {
+   "resultado": "OK",
+   "comprobaciones": 16,
+   "ok": 16,
+   "fallos": []
+  },
+  "CARGA NORMAL (trozos/) · móvil": {
+   "resultado": "FALLA",
+   "comprobaciones": 16,
+   "ok": 15,
+   "fallos": [
+    "los 23 marcadores están en la capa del mapa"
+   ]
+  },
+  "MODO RESPALDO (?datos=datos.json) · escritorio": {
+   "resultado": "OK",
+   "comprobaciones": 16,
+   "ok": 16,
+   "fallos": []
+  },
+  "MODO RESPALDO (trozos/ da 404 → datos.json entero) · móvil": {
+   "resultado": "OK",
+   "comprobaciones": 16,
+   "ok": 16,
+   "fallos": []
+  }
+ },
+ "evidencias": [
+  "fallo_1.json",
+  "fallo_1.png"
+ ],
+ "salida_final": "RESULTADO: 1 comprobación/es FALLAN",
+ "stderr": ""
+}

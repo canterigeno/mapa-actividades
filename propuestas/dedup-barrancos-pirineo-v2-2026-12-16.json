@@ -1,0 +1,3938 @@
+{
+ "generado": "2026-12-16 (v2)",
+ "zona": "pirineo",
+ "metodo": {
+  "umbral_coords_a_metricas_m": 120,
+  "umbral_coords_a_id_m": 150,
+  "tolerancias_metricas": {
+   "rm": [
+    6,
+    0.3
+   ],
+   "desn": [
+    20,
+    0.3
+   ],
+   "lonm": [
+    200,
+    0.4
+   ]
+  },
+  "provincias_pirineo": [
+   "Andorra",
+   "Ariège",
+   "Aude",
+   "Girona",
+   "Haute-Garonne",
+   "Hautes-Pyrénées",
+   "Huesca",
+   "Lleida",
+   "Navarra",
+   "Pyrénées-Atlantiques",
+   "Pyrénées-Orientales"
+  ],
+  "bbox_pirineo": [
+   42.0,
+   43.35,
+   -2.0,
+   3.25
+  ]
+ },
+ "total_barrancos_zona": 1112,
+ "resumen": {
+  "grupos": 47,
+  "a_fusionar": 0,
+  "b_dudosos": 32,
+  "c_distintos": 15,
+  "filas_eliminadas_si_a": 0
+ },
+ "a_mismo_casi_seguro": [],
+ "b_dudosos": [
+  {
+   "razones": [
+    "un_miembro_sin_tramo_otro_con_tramo"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0029",
+     "nombre": "Barranco de Formiga",
+     "prov": "Huesca",
+     "ccaa": "Aragón",
+     "lat": 42.235,
+     "lon": -0.2026,
+     "metricas": {
+      "rm": 8
+     },
+     "tramo": [],
+     "tipo": "barranco",
+     "ofc": {
+      "i": [
+       42.238,
+       -0.21124
+      ],
+      "f": [
+       42.2284,
+       -0.1884
+      ]
+     },
+     "ext_ids": [
+      "dc:2798",
+      "ib:barrancos:huesca:formiga",
+      "oc:ba5450fd-4056-407b-9fa0-dc3c291fdc17"
+     ]
+    },
+    {
+     "id": "B-DC-0017",
+     "nombre": "Formiga (superior)",
+     "prov": "Huesca",
+     "ccaa": "Aragón",
+     "lat": 42.238,
+     "lon": -0.21124,
+     "metricas": {
+      "rm": 8
+     },
+     "tramo": [
+      "superior"
+     ],
+     "tipo": null,
+     "ofc": {
+      "i": [
+       42.238,
+       -0.21124
+      ],
+      "f": [
+       42.2284,
+       -0.1884
+      ]
+     },
+     "ext_ids": [
+      "dc:2814",
+      "oc:ba5450fd-4056-407b-9fa0-dc3c291fdc17"
+     ]
+    }
+   ],
+   "d_min_m": 785.6,
+   "pares": [
+    {
+     "a": "B-IB-0029",
+     "b": "B-DC-0017",
+     "d_m": 785.6,
+     "metricas": "consistente",
+     "det": {
+      "rm": [
+       8,
+       8,
+       true
+      ]
+     },
+     "nombre_sim": 0.44,
+     "referencia_compartida": [
+      "oc:ba5450fd-4056-407b-9fa0-dc3c291fdc17"
+     ]
+    }
+   ]
+  },
+  {
+   "razones": [
+    "tipo_de_nombre_distinto_(p.ej._barranco_lateral_vs_gorgas)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0060",
+     "nombre": "Barranco Palomeras del Fornocal",
+     "prov": "Huesca",
+     "ccaa": "Aragón",
+     "lat": 42.1875,
+     "lon": 0.06505,
+     "metricas": {
+      "rm": 7
+     },
+     "tramo": [],
+     "tipo": "barranco",
+     "ofc": {
+      "i": [
+       42.1875,
+       0.06505
+      ],
+      "f": [
+       42.1865,
+       0.0609
+      ]
+     },
+     "ext_ids": [
+      "dc:2803",
+      "ib:barrancos:huesca:palomeras_fornocal",
+      "oc:72748743-bd1f-4207-a68e-bf27983763c6"
+     ]
+    },
+    {
+     "id": "B-IB-0905",
+     "nombre": "Gargantas del Fornocal",
+     "prov": "Huesca",
+     "ccaa": "Aragón",
+     "lat": 42.1897,
+     "lon": 0.06004,
+     "metricas": {},
+     "tramo": [],
+     "tipo": "gorga",
+     "ofc": {
+      "i": [
+       42.1897,
+       0.06004
+      ],
+      "f": [
+       42.1722,
+       0.056
+      ]
+     },
+     "ext_ids": [
+      "dc:22587",
+      "ib:barrancos:huesca:garganta_fornocal",
+      "oc:72f5985f-48c1-4943-afe2-99874faff8db"
+     ]
+    }
+   ],
+   "d_min_m": 479.8,
+   "pares": [
+    {
+     "a": "B-IB-0060",
+     "b": "B-IB-0905",
+     "d_m": 479.8,
+     "metricas": "desconocida",
+     "det": {},
+     "nombre_sim": 0.67,
+     "referencia_compartida": null
+    }
+   ]
+  },
+  {
+   "razones": [
+    "comparten_id_externo_pero_nombres_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0064",
+     "nombre": "Garganta de Mirabal",
+     "prov": "Huesca",
+     "ccaa": "Aragón",
+     "lat": 42.5476,
+     "lon": 0.1639,
+     "metricas": {
+      "rm": 26
+     },
+     "tramo": [],
+     "tipo": "gorga",
+     "ofc": {
+      "i": [
+       42.5476,
+       0.1639
+      ]
+     },
+     "ext_ids": [
+      "dc:2961",
+      "ib:barrancos:huesca:mirabal",
+      "oc:a96ee32e-4949-40d5-8db0-73e7a3b17bf4"
+     ]
+    },
+    {
+     "id": "B-DC-0031",
+     "nombre": "Miraval",
+     "prov": "Huesca",
+     "ccaa": "Aragón",
+     "lat": 42.5782,
+     "lon": 0.15556,
+     "metricas": {
+      "rm": 8
+     },
+     "tramo": [],
+     "tipo": null,
+     "ofc": {
+      "i": [
+       42.5782,
+       0.15556
+      ],
+      "f": [
+       42.5499,
+       0.1661
+      ]
+     },
+     "ext_ids": [
+      "dc:2961",
+      "oc:8a302c9d-b3f1-4ed6-aae7-0f568b6d903a"
+     ]
+    }
+   ],
+   "d_min_m": 3390.6,
+   "pares": [
+    {
+     "a": "B-IB-0064",
+     "b": "B-DC-0031",
+     "d_m": 3390.6,
+     "metricas": "contradiccion",
+     "det": {
+      "rm": [
+       26,
+       8,
+       false
+      ]
+     },
+     "nombre_sim": 0.52,
+     "referencia_compartida": [
+      "dc:2961"
+     ]
+    }
+   ]
+  },
+  {
+   "razones": [
+    "comparten_id_externo_pero_nombres_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0326",
+     "nombre": "Ravin de Lekime",
+     "prov": "Pyrénées-Atlantiques",
+     "ccaa": "Francia",
+     "lat": 43.0656,
+     "lon": -1.06447,
+     "metricas": {
+      "rm": 45,
+      "lonm": 1200
+     },
+     "tramo": [],
+     "tipo": "barranco",
+     "ofc": {
+      "i": [
+       43.0656,
+       -1.06447
+      ],
+      "f": [
+       43.0763,
+       -1.06131
+      ]
+     },
+     "ext_ids": [
+      "dc:2992",
+      "ib:barrancosfra:pyreneesatlantiques:lekime",
+      "oc:54fafd19-78e2-4817-b690-2e84b1b37276"
+     ]
+    },
+    {
+     "id": "B-IB-1237",
+     "nombre": "Barranco de Haraska",
+     "prov": "Pyrénées-Atlantiques",
+     "ccaa": "Francia",
+     "lat": 43.072,
+     "lon": -1.07141,
+     "metricas": {
+      "rm": 15,
+      "desn": 450,
+      "lonm": 1300
+     },
+     "tramo": [],
+     "tipo": "barranco",
+     "ofc": {
+      "i": [
+       43.072,
+       -1.07141
+      ],
+      "f": [
+       43.0796,
+       -1.06972
+      ]
+     },
+     "ext_ids": [
+      "dc:2895",
+      "dc:2992",
+      "ib:barrancosfra:pyreneesatlantiques:haraska",
+      "oc:214717d0-5609-4909-9527-7f0dc35205a4"
+     ]
+    }
+   ],
+   "d_min_m": 703.9,
+   "pares": [
+    {
+     "a": "B-IB-0326",
+     "b": "B-IB-1237",
+     "d_m": 703.9,
+     "metricas": "mixta",
+     "det": {
+      "rm": [
+       45,
+       15,
+       false
+      ],
+      "lonm": [
+       1200,
+       1300,
+       true
+      ]
+     },
+     "nombre_sim": 0.36,
+     "referencia_compartida": [
+      "dc:2992"
+     ]
+    }
+   ]
+  },
+  {
+   "razones": [
+    "comparten_id_externo_pero_nombres_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0357",
+     "nombre": "Barranco de Althagneta",
+     "prov": "Pyrénées-Atlantiques",
+     "ccaa": "Francia",
+     "lat": 42.9811,
+     "lon": -0.86131,
+     "metricas": {
+      "rm": 33,
+      "desn": 325
+     },
+     "tramo": [],
+     "tipo": "barranco",
+     "ofc": {
+      "i": [
+       42.9811,
+       -0.86131
+      ],
+      "f": [
+       42.9827,
+       -0.8547
+      ]
+     },
+     "ext_ids": [
+      "dc:2957",
+      "ib:barrancosfra:pyreneesatlantiques:althagneta",
+      "oc:c95c4a5c-8c53-446d-baa2-20106fa2c96c"
+     ]
+    },
+    {
+     "id": "B-IB-0706",
+     "nombre": "Canyon d Errekaltia",
+     "prov": "Pyrénées-Atlantiques",
+     "ccaa": "Francia",
+     "lat": 42.9886,
+     "lon": -0.85579,
+     "metricas": {
+      "rm": 24,
+      "desn": 250,
+      "lonm": 500
+     },
+     "tramo": [],
+     "tipo": null,
+     "ofc": {
+      "i": [
+       42.9886,
+       -0.85579
+      ],
+      "f": [
+       42.9869,
+       -0.8522
+      ]
+     },
+     "ext_ids": [
+      "dc:2957",
+      "dc:2993",
+      "ib:barrancosfra:pyreneesatlantiques:errekaltia",
+      "oc:d3e08d60-f87e-403e-8407-b82c875a4bcc"
+     ]
+    }
+   ],
+   "d_min_m": 847.6,
+   "pares": [
+    {
+     "a": "B-IB-0357",
+     "b": "B-IB-0706",
+     "d_m": 847.6,
+     "metricas": "consistente",
+     "det": {
+      "rm": [
+       33,
+       24,
+       true
+      ],
+      "desn": [
+       325,
+       250,
+       true
+      ]
+     },
+     "nombre_sim": 0.39,
+     "referencia_compartida": [
+      "dc:2957"
+     ]
+    }
+   ]
+  },
+  {
+   "razones": [
+    "referencia_compartida_no_acredita_mismo_descenso_(cotejar_inicio/final_y_tramo_en_las_fichas)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0392",
+     "nombre": "Canyon de La HIllete",
+     "prov": "Ariège",
+     "ccaa": "Francia",
+     "lat": 42.73854,
+     "lon": 1.30126,
+     "metricas": {
+      "rm": 115,
+      "desn": 230,
+      "lonm": 415
+     },
+     "tramo": [],
+     "tipo": null,
+     "ofc": {
+      "i": [
+       42.73854,
+       1.30126
+      ],
+      "f": [
+       42.74092,
+       1.29906
+      ]
+     },
+     "ext_ids": [
+      "dc:22208",
+      "ib:barrancosfra:ariege:la_hillette",
+      "oc:27ee4ee3-05d9-4c34-8c9e-cc4a3838f380"
+     ]
+    },
+    {
+     "id": "B-DC-0082",
+     "nombre": "Hillette",
+     "prov": "Ariège",
+     "ccaa": "Francia",
+     "lat": 42.744621,
+     "lon": 1.296562,
+     "metricas": {},
+     "tramo": [],
+     "tipo": null,
+     "ofc": null,
+     "ext_ids": [
+      "dc:22208"
+     ]
+    }
+   ],
+   "d_min_m": 753.2,
+   "pares": [
+    {
+     "a": "B-IB-0392",
+     "b": "B-DC-0082",
+     "d_m": 753.2,
+     "metricas": "desconocida",
+     "det": {},
+     "nombre_sim": 0.64,
+     "referencia_compartida": [
+      "dc:22208"
+     ]
+    }
+   ]
+  },
+  {
+   "razones": [
+    "nombres_no_claramente_compatibles"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0434",
+     "nombre": "Cascada de la Torre de Marboré",
+     "prov": "Hautes-Pyrénées",
+     "ccaa": "Francia",
+     "lat": 42.72716,
+     "lon": -0.00749,
+     "metricas": {
+      "rm": 70,
+      "lonm": 70
+     },
+     "tramo": [],
+     "tipo": null,
+     "ofc": {
+      "i": [
+       42.72716,
+       -0.00749
+      ],
+      "f": [
+       42.70543,
+       -0.00908
+      ]
+     },
+     "ext_ids": [
+      "ib:barrancosfra:hautespyrenees:torre_marbore",
+      "oc:8520e486-500b-4985-ad29-e108ee3824b1"
+     ]
+    },
+    {
+     "id": "B-IB-0437",
+     "nombre": "Cascada del Casco de Marboré",
+     "prov": "Hautes-Pyrénées",
+     "ccaa": "Francia",
+     "lat": 42.72716,
+     "lon": -0.00749,
+     "metricas": {
+      "rm": 90,
+      "lonm": 80
+     },
+     "tramo": [],
+     "tipo": null,
+     "ofc": {
+      "i": [
+       42.72716,
+       -0.00749
+      ],
+      "f": [
+       42.70543,
+       -0.00908
+      ]
+     },
+     "ext_ids": [
+      "ib:barrancosfra:hautespyrenees:casco_marbore",
+      "oc:167ec819-0411-412d-b721-1cb6aed85ada"
+     ]
+    }
+   ],
+   "d_min_m": 0.0,
+   "pares": [
+    {
+     "a": "B-IB-0434",
+     "b": "B-IB-0437",
+     "d_m": 0.0,
+     "metricas": "consistente",
+     "det": {
+      "rm": [
+       70,
+       90,
+       true
+      ],
+      "lonm": [
+       70,
+       80,
+       true
+      ]
+     },
+     "nombre_sim": 0.81,
+     "referencia_compartida": null
+    }
+   ]
+  },
+  {
+   "razones": [
+    "un_miembro_sin_tramo_otro_con_tramo"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0445",
+     "nombre": "Canyon du Tech",
+     "prov": "Hautes-Pyrénées",
+     "ccaa": "Francia",
+     "lat": 42.9367,
+     "lon": -0.23,
+     "metricas": {},
+     "tramo": [],
+     "tipo": null,
+     "ofc": null,
+     "ext_ids": [
+      "dc:21002",
+      "ib:barrancosfra:hautespyrenees:tech"
+     ]
+    },
+    {
+     "id": "B-OC-0079",
+     "nombre": "Tech (supérieur)",
+     "prov": "Hautes-Pyrénées",
+     "ccaa": "Francia",
+     "lat": 42.9367,
+     "lon": -0.23559,
+     "metricas": {
+      "rm": 9,
+      "desn": 20,
+      "lonm": 300
+     },
+     "tramo": [
+      "superieur"
+     ],
+     "tipo": null,
+     "ofc": {
+      "i": [
+       42.9367,
+       -0.23559
+      ]
+     },
+     "ext_ids": [
+      "dc:21002",
+      "oc:15375fda-d091-43c6-a085-d5730c686d80"
+     ]
+    }
+   ],
+   "d_min_m": 455.1,
+   "pares": [
+    {
+     "a": "B-IB-0445",
+     "b": "B-OC-0079",
+     "d_m": 455.1,
+     "metricas": "desconocida",
+     "det": {},
+     "nombre_sim": 0.32,
+     "referencia_compartida": [
+      "dc:21002"
+     ]
+    }
+   ]
+  },
+  {
+   "razones": [
+    "un_miembro_sin_tramo_otro_con_tramo"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0585",
+     "nombre": "Barranc de la Vinyassa o Cérvoles",
+     "prov": "Lleida",
+     "ccaa": "Cataluña",
+     "lat": 42.3031,
+     "lon": 0.9363,
+     "metricas": {
+      "rm": 16
+     },
+     "tramo": [
+      "o"
+     ],
+     "tipo": "barranco",
+     "ofc": {
+      "i": [
+       42.3031,
+       0.9363
+      ]
+     },
+     "ext_ids": [
+      "ib:barrancos:lleida:vinyassa",
+      "oc:601ea946-85f2-44de-bd89-728618bf6a89"
+     ]
+    },
+    {
+     "id": "B-OSMC-0002",
+     "nombre": "Barranc de la Vinyasa",
+     "prov": "Lleida",
+     "ccaa": "Cataluña",
+     "lat": 42.307724,
+     "lon": 0.924048,
+     "metricas": {},
+     "tramo": [],
+     "tipo": "barranco",
+     "ofc": null,
+     "ext_ids": []
+    }
+   ],
+   "d_min_m": 361.9,
+   "pares": [
+    {
+     "a": "B-IB-0585",
+     "b": "B-OSMC-0002",
+     "d_m": 361.9,
+     "metricas": "desconocida",
+     "det": {},
+     "nombre_sim": 0.71,
+     "referencia_compartida": null
+    }
+   ]
+  },
+  {
+   "razones": [
+    "proximidad_y_nombre_sin_corroboracion_de_metricas"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0609",
+     "nombre": "Pas de l Escalell",
+     "prov": "Barcelona",
+     "ccaa": "Cataluña",
+     "lat": 42.1782,
+     "lon": 1.92802,
+     "metricas": {
+      "rm": 27
+     },
+     "tramo": [],
+     "tipo": null,
+     "ofc": {
+      "i": [
+       42.1782,
+       1.92802
+      ],
+      "f": [
+       42.1735,
+       1.9307
+      ]
+     },
+     "ext_ids": [
+      "dc:2633",
+      "ib:barrancos:barcelona:pas_escalell",
+      "oc:10ea734b-f310-4a81-b9a6-22cd0e542466"
+     ]
+    },
+    {
+     "id": "B-IB-1703",
+     "nombre": "Barranc de l Escalelló",
+     "prov": "Barcelona",
+     "ccaa": "Cataluña",
+     "lat": 42.17853,
+     "lon": 1.92696,
+     "metricas": {
+      "rm": 25
+     },
+     "tramo": [],
+     "tipo": "barranco",
+     "ofc": {
+      "i": [
+       42.17853,
+       1.92696
+      ],
+      "f": [
+       42.17854,
+       1.92688
+      ]
+     },
+     "ext_ids": [
+      "ib:barrancos:barcelona:escalello",
+      "oc:35e5576d-7d85-4b9b-beba-28218970741c"
+     ]
+    }
+   ],
+   "d_min_m": 94.7,
+   "pares": [
+    {
+     "a": "B-IB-0609",
+     "b": "B-IB-1703",
+     "d_m": 94.7,
+     "metricas": "consistente",
+     "det": {
+      "rm": [
+       27,
+       25,
+       true
+      ]
+     },
+     "nombre_sim": 0.69,
+     "referencia_compartida": null
+    }
+   ]
+  },
+  {
+   "razones": [
+    "comparten_id_externo_pero_nombres_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0676",
+     "nombre": "Gorges de Galamus",
+     "prov": "Pyrénées-Orientales",
+     "ccaa": "Francia",
+     "lat": 42.8456,
+     "lon": 2.47799,
+     "metricas": {
+      "rm": 5,
+      "desn": 65,
+      "lonm": 1700
+     },
+     "tramo": [],
+     "tipo": "gorga",
+     "ofc": {
+      "i": [
+       42.8456,
+       2.47799
+      ],
+      "f": [
+       42.8372,
+       2.4806
+      ]
+     },
+     "ext_ids": [
+      "dc:21161",
+      "dc:231",
+      "ib:barrancosfra:pyreneesorientales:galamus",
+      "oc:4845f100-f882-45e5-bea7-e566f4b32f1b",
+      "oc:b2c27b09-e7ae-4e8f-bdb1-086e14316d64"
+     ]
+    },
+    {
+     "id": "B-OC-0427",
+     "nombre": "Coumo Daniel",
+     "prov": "Pyrénées-Orientales",
+     "ccaa": "Francia",
+     "lat": 42.8382,
+     "lon": 2.48065,
+     "metricas": {
+      "rm": 20,
+      "desn": 100,
+      "lonm": 400
+     },
+     "tramo": [],
+     "tipo": null,
+     "ofc": {
+      "i": [
+       42.8382,
+       2.48065
+      ],
+      "f": [
+       42.8379,
+       2.48011
+      ]
+     },
+     "ext_ids": [
+      "oc:b2c27b09-e7ae-4e8f-bdb1-086e14316d64"
+     ]
+    }
+   ],
+   "d_min_m": 168.0,
+   "pares": [
+    {
+     "a": "B-IB-0676",
+     "b": "B-OC-0427",
+     "d_m": 168.0,
+     "metricas": "contradiccion",
+     "det": {
+      "rm": [
+       5,
+       20,
+       false
+      ],
+      "desn": [
+       65,
+       100,
+       false
+      ],
+      "lonm": [
+       1700,
+       400,
+       false
+      ]
+     },
+     "nombre_sim": 0.23,
+     "referencia_compartida": [
+      "oc:b2c27b09-e7ae-4e8f-bdb1-086e14316d64"
+     ]
+    }
+   ]
+  },
+  {
+   "razones": [
+    "referencia_compartida_no_acredita_mismo_descenso_(cotejar_inicio/final_y_tramo_en_las_fichas)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0692",
+     "nombre": "Ruisseau du Cot",
+     "prov": "Hautes-Pyrénées",
+     "ccaa": "Francia",
+     "lat": 42.731,
+     "lon": 0.0919,
+     "metricas": {},
+     "tramo": [],
+     "tipo": "barranco",
+     "ofc": null,
+     "ext_ids": [
+      "dc:21195",
+      "ib:barrancosfra:hautespyrenees:cot"
+     ]
+    },
+    {
+     "id": "B-OC-0048",
+     "nombre": "Cot",
+     "prov": "Hautes-Pyrénées",
+     "ccaa": "Francia",
+     "lat": 42.7297,
+     "lon": 0.09699,
+     "metricas": {
+      "rm": 60,
+      "desn": 200,
+      "lonm": 500
+     },
+     "tramo": [],
+     "tipo": null,
+     "ofc": {
+      "i": [
+       42.7297,
+       0.09699
+      ]
+     },
+     "ext_ids": [
+      "dc:21195",
+      "oc:ec4b3a7f-7574-400c-ac06-48b427c76357"
+     ]
+    }
+   ],
+   "d_min_m": 440.1,
+   "pares": [
+    {
+     "a": "B-IB-0692",
+     "b": "B-OC-0048",
+     "d_m": 440.1,
+     "metricas": "desconocida",
+     "det": {},
+     "nombre_sim": 0.4,
+     "referencia_compartida": [
+      "dc:21195"
+     ]
+    }
+   ]
+  },
+  {
+   "razones": [
+    "proximidad_y_nombre_sin_corroboracion_de_metricas"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0730",
+     "nombre": "Ruisseau de Labach",
+     "prov": "Haute-Garonne",
+     "ccaa": "Francia",
+     "lat": 42.8795,
+     "lon": 0.70641,
+     "metricas": {
+      "rm": 6,
+      "desn": 50,
+      "lonm": 300
+     },
+     "tramo": [],
+     "tipo": "barranco",
+     "ofc": {
+      "i": [
+       42.8795,
+       0.70641
+      ],
+      "f": [
+       42.8822,
+       0.71011
+      ]
+     },
+     "ext_ids": [
+      "dc:21926",
+      "ib:barrancosfra:hautegaronne:labach",
+      "oc:2b35e8f6-a1d1-4063-b089-6915e3b1dc37"
+     ]
+    },
+    {
+     "id": "B-DES-0047",
+     "nombre": "Ruisseau de Labatch",
+     "prov": "Haute-Garonne",
+     "ccaa": "Francia",
+     "lat": 42.87899,
+     "lon": 0.70568,
+     "metricas": {},
+     "tramo": [],
+     "tipo": "barranco",
+     "ofc": null,
+     "ext_ids": []
+    }
+   ],
+   "d_min_m": 82.2,
+   "pares": [
+    {
+     "a": "B-IB-0730",
+     "b": "B-DES-0047",
+     "d_m": 82.2,
+     "metricas": "desconocida",
+     "det": {},
+     "nombre_sim": 0.97,
+     "referencia_compartida": null
+    }
+   ]
+  },
+  {
+   "razones": [
+    "comparten_id_externo_pero_nombres_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0745",
+     "nombre": "Ruisseau de Coume Sup e Inf",
+     "prov": "Haute-Garonne",
+     "ccaa": "Francia",
+     "lat": 42.7143,
+     "lon": 0.575,
+     "metricas": {},
+     "tramo": [
+      "inf",
+      "sup"
+     ],
+     "tipo": "barranco",
+     "ofc": null,
+     "ext_ids": [
+      "dc:21571",
+      "ib:barrancosfra:hautegaronne:coume"
+     ]
+    },
+    {
+     "id": "B-IB-0746",
+     "nombre": "Ruisseau de Calahoure Sup e Inf",
+     "prov": "Haute-Garonne",
+     "ccaa": "Francia",
+     "lat": 42.7151,
+     "lon": 0.56749,
+     "metricas": {
+      "rm": 50,
+      "desn": 270
+     },
+     "tramo": [
+      "inf",
+      "sup"
+     ],
+     "tipo": "barranco",
+     "ofc": {
+      "i": [
+       42.7151,
+       0.56749
+      ],
+      "f": [
+       42.7203,
+       0.5685
+      ]
+     },
+     "ext_ids": [
+      "dc:21572",
+      "ib:barrancosfra:hautegaronne:calahoure",
+      "oc:889ce01a-7279-437b-94fc-e894d8eb3aaa"
+     ]
+    },
+    {
+     "id": "B-OC-0021",
+     "nombre": "Calahoure (inferiore)",
+     "prov": "Haute-Garonne",
+     "ccaa": "Francia",
+     "lat": 42.7204,
+     "lon": 0.56856,
+     "metricas": {
+      "rm": 46
+     },
+     "tramo": [],
+     "tipo": null,
+     "ofc": {
+      "i": [
+       42.7204,
+       0.56856
+      ],
+      "f": [
+       42.7225,
+       0.5675
+      ]
+     },
+     "ext_ids": [
+      "dc:21571",
+      "dc:21572",
+      "oc:8c0dd696-f786-4bce-9eba-95578940a3cf"
+     ]
+    }
+   ],
+   "d_min_m": 389.8,
+   "pares": [
+    {
+     "a": "B-IB-0745",
+     "b": "B-IB-0746",
+     "d_m": 620.0,
+     "metricas": "desconocida",
+     "det": {},
+     "nombre_sim": 0.88,
+     "referencia_compartida": null
+    },
+    {
+     "a": "B-IB-0745",
+     "b": "B-OC-0021",
+     "d_m": 858.4,
+     "metricas": "desconocida",
+     "det": {},
+     "nombre_sim": 0.39,
+     "referencia_compartida": [
+      "dc:21571"
+     ]
+    },
+    {
+     "a": "B-IB-0746",
+     "b": "B-OC-0021",
+     "d_m": 389.8,
+     "metricas": "consistente",
+     "det": {
+      "rm": [
+       50,
+       46,
+       true
+      ]
+     },
+     "nombre_sim": 0.58,
+     "referencia_compartida": [
+      "dc:21572"
+     ]
+    }
+   ]
+  },
+  {
+   "razones": [
+    "comparten_id_externo_pero_nombres_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0749",
+     "nombre": "Cascades de la Montagnette 1",
+     "prov": "Haute-Garonne",
+     "ccaa": "Francia",
+     "lat": 42.7389,
+     "lon": 0.4993,
+     "metricas": {
+      "rm": 80,
+      "desn": 200,
+      "lonm": 200
+     },
+     "tramo": [
+      "1"
+     ],
+     "tipo": null,
+     "ofc": {
+      "i": [
+       42.7389,
+       0.4993
+      ],
+      "f": [
+       42.7388,
+       0.49669
+      ]
+     },
+     "ext_ids": [
+      "dc:21632",
+      "ib:barrancosfra:hautegaronne:montagnette_1",
+      "oc:b9a98523-06de-4c86-8160-4d8a1a00b762",
+      "oc:fed1ac9b-3d93-4941-b5b0-4238735ad29c"
+     ]
+    },
+    {
+     "id": "B-OC-0428",
+     "nombre": "Cascades d'Oô (supérieur)",
+     "prov": "Haute-Garonne",
+     "ccaa": "Francia",
+     "lat": 42.73227,
+     "lon": 0.49586,
+     "metricas": {
+      "rm": 90,
+      "desn": 320,
+      "lonm": 350
+     },
+     "tramo": [
+      "superieur"
+     ],
+     "tipo": null,
+     "ofc": {
+      "i": [
+       42.73227,
+       0.49586
+      ],
+      "f": [
+       42.73714,
+       0.49564
+      ]
+     },
+     "ext_ids": [
+      "oc:fed1ac9b-3d93-4941-b5b0-4238735ad29c"
+     ]
+    }
+   ],
+   "d_min_m": 765.9,
+   "pares": [
+    {
+     "a": "B-IB-0749",
+     "b": "B-OC-0428",
+     "d_m": 765.9,
+     "metricas": "mixta",
+     "det": {
+      "rm": [
+       80,
+       90,
+       true
+      ],
+      "desn": [
+       200,
+       320,
+       false
+      ],
+      "lonm": [
+       200,
+       350,
+       true
+      ]
+     },
+     "nombre_sim": 0.56,
+     "referencia_compartida": [
+      "oc:fed1ac9b-3d93-4941-b5b0-4238735ad29c"
+     ]
+    }
+   ]
+  },
+  {
+   "razones": [
+    "nombres_no_claramente_compatibles"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0757",
+     "nombre": "Cascades d Arizes",
+     "prov": "Hautes-Pyrénées",
+     "ccaa": "Francia",
+     "lat": 42.9253,
+     "lon": 0.19222,
+     "metricas": {
+      "rm": 25,
+      "desn": 110,
+      "lonm": 450
+     },
+     "tramo": [],
+     "tipo": null,
+     "ofc": {
+      "i": [
+       42.9253,
+       0.19222
+      ],
+      "f": [
+       42.9257,
+       0.19667
+      ]
+     },
+     "ext_ids": [
+      "dc:22075",
+      "ib:barrancosfra:hautespyrenees:arizes",
+      "oc:f47c2cce-e7f4-47fa-9371-b4f2b032466a"
+     ]
+    },
+    {
+     "id": "B-DES-0079",
+     "nombre": "Canyon de l'Arise",
+     "prov": "Hautes-Pyrénées",
+     "ccaa": "Francia",
+     "lat": 42.92527,
+     "lon": 0.19232,
+     "metricas": {},
+     "tramo": [],
+     "tipo": null,
+     "ofc": null,
+     "ext_ids": []
+    }
+   ],
+   "d_min_m": 8.8,
+   "pares": [
+    {
+     "a": "B-IB-0757",
+     "b": "B-DES-0079",
+     "d_m": 8.8,
+     "metricas": "desconocida",
+     "det": {},
+     "nombre_sim": 0.52,
+     "referencia_compartida": null
+    }
+   ]
+  },
+  {
+   "razones": [
+    "referencia_compartida_no_acredita_mismo_descenso_(cotejar_inicio/final_y_tramo_en_las_fichas)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0760",
+     "nombre": "Gorge D Arraouges",
+     "prov": "Pyrénées-Atlantiques",
+     "ccaa": "Francia",
+     "lat": 43.00377,
+     "lon": -0.43354,
+     "metricas": {
+      "rm": 41,
+      "lonm": 400
+     },
+     "tramo": [],
+     "tipo": "gorga",
+     "ofc": {
+      "i": [
+       43.00377,
+       -0.43354
+      ],
+      "f": [
+       43.00141,
+       -0.4254
+      ]
+     },
+     "ext_ids": [
+      "dc:21089",
+      "ib:barrancosfra:pyreneesatlantiques:arraouges",
+      "oc:339bf8b3-178b-4693-a1d8-9331d184b9c8"
+     ]
+    },
+    {
+     "id": "B-DC-0077",
+     "nombre": "Arrouges",
+     "prov": "Pyrénées-Atlantiques",
+     "ccaa": "Francia",
+     "lat": 43.004913,
+     "lon": -0.421638,
+     "metricas": {},
+     "tramo": [],
+     "tipo": null,
+     "ofc": null,
+     "ext_ids": [
+      "dc:21089"
+     ]
+    }
+   ],
+   "d_min_m": 790.5,
+   "pares": [
+    {
+     "a": "B-IB-0760",
+     "b": "B-DC-0077",
+     "d_m": 790.5,
+     "metricas": "desconocida",
+     "det": {},
+     "nombre_sim": 0.7,
+     "referencia_compartida": [
+      "dc:21089"
+     ]
+    }
+   ]
+  },
+  {
+   "razones": [
+    "un_miembro_sin_tramo_otro_con_tramo"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0779",
+     "nombre": "Barranco de Trigás",
+     "prov": "Huesca",
+     "ccaa": "Aragón",
+     "lat": 42.5258,
+     "lon": 0.38446,
+     "metricas": {
+      "rm": 27
+     },
+     "tramo": [],
+     "tipo": "barranco",
+     "ofc": {
+      "i": [
+       42.5258,
+       0.38446
+      ],
+      "f": [
+       42.51,
+       0.3988
+      ]
+     },
+     "ext_ids": [
+      "dc:22589",
+      "ib:barrancos:huesca:trigas",
+      "oc:32d134ce-8477-4aec-9691-22e24ce579ef",
+      "oc:9a578c7c-3d5d-4d5b-b2f1-096053980246"
+     ]
+    },
+    {
+     "id": "B-IB-1409",
+     "nombre": "Barranco de Trigás Superior",
+     "prov": "Huesca",
+     "ccaa": "Aragón",
+     "lat": 42.529,
+     "lon": 0.369,
+     "metricas": {},
+     "tramo": [
+      "superior"
+     ],
+     "tipo": "barranco",
+     "ofc": null,
+     "ext_ids": [
+      "ib:barrancos:huesca:trigas_sup"
+     ]
+    }
+   ],
+   "d_min_m": 1307.2,
+   "pares": [
+    {
+     "a": "B-IB-0779",
+     "b": "B-IB-1409",
+     "d_m": 1307.2,
+     "metricas": "desconocida",
+     "det": {},
+     "nombre_sim": 0.77,
+     "referencia_compartida": null
+    }
+   ]
+  },
+  {
+   "razones": [
+    "nombres_no_claramente_compatibles"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0830",
+     "nombre": "Barranco de Badiecho",
+     "prov": "Huesca",
+     "ccaa": "Aragón",
+     "lat": 42.69083,
+     "lon": -0.30611,
+     "metricas": {
+      "rm": 30
+     },
+     "tramo": [],
+     "tipo": "barranco",
+     "ofc": {
+      "i": [
+       42.69083,
+       -0.30611
+      ]
+     },
+     "ext_ids": [
+      "ib:barrancos:huesca:badiecho",
+      "oc:7a9b9b56-0ba3-4386-a3ee-58f9ea3d6382"
+     ]
+    },
+    {
+     "id": "B-IB-0831",
+     "nombre": "Barranco de Coronazo",
+     "prov": "Huesca",
+     "ccaa": "Aragón",
+     "lat": 42.69083,
+     "lon": -0.30611,
+     "metricas": {
+      "rm": 26
+     },
+     "tramo": [],
+     "tipo": "barranco",
+     "ofc": {
+      "i": [
+       42.69083,
+       -0.30611
+      ]
+     },
+     "ext_ids": [
+      "ib:barrancos:huesca:coronazo",
+      "oc:b4325ce0-251a-4eda-b3d3-f46959466f89"
+     ]
+    }
+   ],
+   "d_min_m": 0.0,
+   "pares": [
+    {
+     "a": "B-IB-0830",
+     "b": "B-IB-0831",
+     "d_m": 0.0,
+     "metricas": "consistente",
+     "det": {
+      "rm": [
+       30,
+       26,
+       true
+      ]
+     },
+     "nombre_sim": 0.65,
+     "referencia_compartida": null
+    }
+   ]
+  },
+  {
+   "razones": [
+    "nombres_no_claramente_compatibles"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0839",
+     "nombre": "Barranco de Peña Yerma",
+     "prov": "Huesca",
+     "ccaa": "Aragón",
+     "lat": 42.5132,
+     "lon": -0.7021,
+     "metricas": {
+      "rm": 51
+     },
+     "tramo": [],
+     "tipo": "barranco",
+     "ofc": {
+      "i": [
+       42.5132,
+       -0.7021
+      ]
+     },
+     "ext_ids": [
+      "ib:barrancos:huesca:penayerma",
+      "oc:3d0bcdf6-d205-4bc7-8a38-10d720901b01"
+     ]
+    },
+    {
+     "id": "B-IB-0840",
+     "nombre": "Barranco de Torretones",
+     "prov": "Huesca",
+     "ccaa": "Aragón",
+     "lat": 42.5139,
+     "lon": -0.7008,
+     "metricas": {
+      "rm": 51
+     },
+     "tramo": [],
+     "tipo": "barranco",
+     "ofc": {
+      "i": [
+       42.5139,
+       -0.7008
+      ]
+     },
+     "ext_ids": [
+      "ib:barrancos:huesca:torretones",
+      "oc:2986d0f7-afe9-4915-8533-f2159bdb7719"
+     ]
+    }
+   ],
+   "d_min_m": 111.2,
+   "pares": [
+    {
+     "a": "B-IB-0839",
+     "b": "B-IB-0840",
+     "d_m": 111.2,
+     "metricas": "consistente",
+     "det": {
+      "rm": [
+       51,
+       51,
+       true
+      ]
+     },
+     "nombre_sim": 0.63,
+     "referencia_compartida": null
+    }
+   ]
+  },
+  {
+   "razones": [
+    "metricas_contradictorias"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0867",
+     "nombre": "Barranco de Lazas",
+     "prov": "Huesca",
+     "ccaa": "Aragón",
+     "lat": 42.2479,
+     "lon": -0.29397,
+     "metricas": {
+      "rm": 215
+     },
+     "tramo": [],
+     "tipo": "barranco",
+     "ofc": {
+      "i": [
+       42.2479,
+       -0.29397
+      ],
+      "f": [
+       42.2414,
+       -0.29324
+      ]
+     },
+     "ext_ids": [
+      "dc:2783",
+      "ib:barrancos:huesca:lazas",
+      "oc:e82ad0a5-a088-4f7d-baee-ed3350d04ef6"
+     ]
+    },
+    {
+     "id": "B-IB-0870",
+     "nombre": "Barranco del Rincón de Lazas",
+     "prov": "Huesca",
+     "ccaa": "Aragón",
+     "lat": 42.2487,
+     "lon": -0.28711,
+     "metricas": {
+      "rm": 40
+     },
+     "tramo": [],
+     "tipo": "barranco",
+     "ofc": {
+      "i": [
+       42.2487,
+       -0.28711
+      ],
+      "f": [
+       42.2488,
+       -0.28161
+      ]
+     },
+     "ext_ids": [
+      "dc:2813",
+      "ib:barrancos:huesca:rincon_lazas",
+      "oc:f6549752-1491-4f76-bd3b-fec917ec0cd2"
+     ]
+    }
+   ],
+   "d_min_m": 571.6,
+   "pares": [
+    {
+     "a": "B-IB-0867",
+     "b": "B-IB-0870",
+     "d_m": 571.6,
+     "metricas": "contradiccion",
+     "det": {
+      "rm": [
+       215,
+       40,
+       false
+      ]
+     },
+     "nombre_sim": 0.8,
+     "referencia_compartida": null
+    }
+   ]
+  },
+  {
+   "razones": [
+    "nombres_no_claramente_compatibles"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0871",
+     "nombre": "Barranco de las Cuevas de la Reina",
+     "prov": "Huesca",
+     "ccaa": "Aragón",
+     "lat": 42.2482,
+     "lon": -0.27315,
+     "metricas": {
+      "rm": 40
+     },
+     "tramo": [],
+     "tipo": "barranco",
+     "ofc": {
+      "i": [
+       42.2482,
+       -0.27315
+      ],
+      "f": [
+       42.2478,
+       -0.2764
+      ]
+     },
+     "ext_ids": [
+      "dc:21541",
+      "ib:barrancos:huesca:cuevas_reina",
+      "oc:87f79fcd-e4d3-4a83-81e6-530e1c9aed97"
+     ]
+    },
+    {
+     "id": "B-IB-0872",
+     "nombre": "Barranco de la Canaleta",
+     "prov": "Huesca",
+     "ccaa": "Aragón",
+     "lat": 42.2485,
+     "lon": -0.2744,
+     "metricas": {},
+     "tramo": [],
+     "tipo": "barranco",
+     "ofc": null,
+     "ext_ids": [
+      "ib:barrancos:huesca:canaleta"
+     ]
+    }
+   ],
+   "d_min_m": 64.6,
+   "pares": [
+    {
+     "a": "B-IB-0871",
+     "b": "B-IB-0872",
+     "d_m": 64.6,
+     "metricas": "desconocida",
+     "det": {},
+     "nombre_sim": 0.68,
+     "referencia_compartida": null
+    }
+   ]
+  },
+  {
+   "razones": [
+    "nombres_no_claramente_compatibles"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0873",
+     "nombre": "Barranco de Nora y Naia",
+     "prov": "Huesca",
+     "ccaa": "Aragón",
+     "lat": 42.2505,
+     "lon": -0.2743,
+     "metricas": {},
+     "tramo": [],
+     "tipo": "barranco",
+     "ofc": null,
+     "ext_ids": [
+      "ib:barrancos:huesca:nora_noia"
+     ]
+    },
+    {
+     "id": "B-IB-0874",
+     "nombre": "Barranco de las Cabras",
+     "prov": "Huesca",
+     "ccaa": "Aragón",
+     "lat": 42.24985,
+     "lon": -0.27421,
+     "metricas": {
+      "rm": 50
+     },
+     "tramo": [],
+     "tipo": "barranco",
+     "ofc": {
+      "i": [
+       42.24985,
+       -0.27421
+      ]
+     },
+     "ext_ids": [
+      "ib:barrancos:huesca:cabras",
+      "oc:b7376715-ee08-48c5-887a-b0d83d4b617f"
+     ]
+    }
+   ],
+   "d_min_m": 71.1,
+   "pares": [
+    {
+     "a": "B-IB-0873",
+     "b": "B-IB-0874",
+     "d_m": 71.1,
+     "metricas": "desconocida",
+     "det": {},
+     "nombre_sim": 0.67,
+     "referencia_compartida": null
+    }
+   ]
+  },
+  {
+   "razones": [
+    "referencia_compartida_no_acredita_mismo_descenso_(cotejar_inicio/final_y_tramo_en_las_fichas)"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0878",
+     "nombre": "Barranco Loma de Güerga",
+     "prov": "Huesca",
+     "ccaa": "Aragón",
+     "lat": 42.2045,
+     "lon": -0.0773,
+     "metricas": {
+      "rm": 15
+     },
+     "tramo": [],
+     "tipo": "barranco",
+     "ofc": null,
+     "ext_ids": [
+      "dc:21041",
+      "ib:barrancos:huesca:loma_guega",
+      "oc:90d05a43-7f17-46d2-b6c0-94a1dc7a34a7"
+     ]
+    },
+    {
+     "id": "B-OC-0030",
+     "nombre": "Loma de Guega",
+     "prov": "Huesca",
+     "ccaa": "Aragón",
+     "lat": 42.2059,
+     "lon": -0.07317,
+     "metricas": {
+      "rm": 15
+     },
+     "tramo": [],
+     "tipo": null,
+     "ofc": {
+      "i": [
+       42.2059,
+       -0.07317
+      ],
+      "f": [
+       42.2031,
+       -0.08145
+      ]
+     },
+     "ext_ids": [
+      "dc:21041",
+      "oc:f5cc0b84-c9c7-403e-96b3-4d3ab14c9ddb"
+     ]
+    }
+   ],
+   "d_min_m": 374.0,
+   "pares": [
+    {
+     "a": "B-IB-0878",
+     "b": "B-OC-0030",
+     "d_m": 374.0,
+     "metricas": "consistente",
+     "det": {
+      "rm": [
+       15,
+       15,
+       true
+      ]
+     },
+     "nombre_sim": 0.67,
+     "referencia_compartida": [
+      "dc:21041"
+     ]
+    }
+   ]
+  },
+  {
+   "razones": [
+    "comparten_id_externo_pero_nombres_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0880",
+     "nombre": "Cañón del Pequeño Mascún",
+     "prov": "Huesca",
+     "ccaa": "Aragón",
+     "lat": 42.2775,
+     "lon": -0.0816,
+     "metricas": {},
+     "tramo": [],
+     "tipo": null,
+     "ofc": null,
+     "ext_ids": [
+      "dc:2812",
+      "ib:barrancos:huesca:pequeno_mascun"
+     ]
+    },
+    {
+     "id": "B-OC-0019",
+     "nombre": "Mascun Ultimos Estrechos",
+     "prov": "Huesca",
+     "ccaa": "Aragón",
+     "lat": 42.282,
+     "lon": -0.08403,
+     "metricas": {
+      "rm": 10
+     },
+     "tramo": [],
+     "tipo": "gorga",
+     "ofc": {
+      "i": [
+       42.282,
+       -0.08403
+      ],
+      "f": [
+       42.2735,
+       -0.0825
+      ]
+     },
+     "ext_ids": [
+      "dc:2812",
+      "oc:32ca1918-5fdc-442e-9c3f-25a4c7ea0c19"
+     ]
+    }
+   ],
+   "d_min_m": 538.8,
+   "pares": [
+    {
+     "a": "B-IB-0880",
+     "b": "B-OC-0019",
+     "d_m": 538.8,
+     "metricas": "desconocida",
+     "det": {},
+     "nombre_sim": 0.27,
+     "referencia_compartida": [
+      "dc:2812"
+     ]
+    }
+   ]
+  },
+  {
+   "razones": [
+    "tipo_de_nombre_distinto_(p.ej._barranco_lateral_vs_gorgas)",
+    "referencia_compartida_no_acredita_mismo_descenso"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0889",
+     "nombre": "Barranco Estrecho",
+     "prov": "Huesca",
+     "ccaa": "Aragón",
+     "lat": 42.2402,
+     "lon": -0.0624,
+     "metricas": {
+      "rm": 14
+     },
+     "tramo": [],
+     "tipo": "gorgabarranco",
+     "ofc": {
+      "i": [
+       42.2402,
+       -0.0624
+      ]
+     },
+     "ext_ids": [
+      "dc:2807",
+      "ib:barrancos:huesca:estrecho",
+      "oc:60e77fc4-7cf5-4a69-9ad9-5a7dac518f2a"
+     ]
+    },
+    {
+     "id": "B-OC-0009",
+     "nombre": "Estrechos de Balces",
+     "prov": "Huesca",
+     "ccaa": "Aragón",
+     "lat": 42.2349,
+     "lon": -0.05254,
+     "metricas": {},
+     "tramo": [],
+     "tipo": "gorga",
+     "ofc": {
+      "i": [
+       42.2349,
+       -0.05254
+      ],
+      "f": [
+       42.1693,
+       -0.0387
+      ]
+     },
+     "ext_ids": [
+      "dc:2807",
+      "oc:a59c35d4-e96b-4f0b-9a06-31054a59e546"
+     ]
+    }
+   ],
+   "d_min_m": 996.6,
+   "pares": [
+    {
+     "a": "B-IB-0889",
+     "b": "B-OC-0009",
+     "d_m": 996.6,
+     "metricas": "desconocida",
+     "det": {},
+     "nombre_sim": 0.48,
+     "referencia_compartida": [
+      "dc:2807"
+     ]
+    }
+   ]
+  },
+  {
+   "razones": [
+    "metricas_contradictorias"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-1475",
+     "nombre": "Barranco de Gabarri",
+     "prov": "Zaragoza",
+     "ccaa": "Aragón",
+     "lat": 42.70723,
+     "lon": -0.92098,
+     "metricas": {
+      "rm": 8
+     },
+     "tramo": [],
+     "tipo": "barranco",
+     "ofc": {
+      "i": [
+       42.70723,
+       -0.92098
+      ],
+      "f": [
+       42.72238,
+       -0.92128
+      ]
+     },
+     "ext_ids": [
+      "ib:barrancos:huesca:gabarri",
+      "oc:0807986a-bf44-4e36-bb8d-cbd6ba6fb604"
+     ]
+    },
+    {
+     "id": "B-IB-1477",
+     "nombre": "Barranco de Paco Chacobo",
+     "prov": "Zaragoza",
+     "ccaa": "Aragón",
+     "lat": 42.70723,
+     "lon": -0.92098,
+     "metricas": {
+      "rm": 25
+     },
+     "tramo": [],
+     "tipo": "barranco",
+     "ofc": {
+      "i": [
+       42.70723,
+       -0.92098
+      ],
+      "f": [
+       42.72238,
+       -0.92128
+      ]
+     },
+     "ext_ids": [
+      "ib:barrancos:zaragoza:paco_chacobo",
+      "oc:4e3c496c-5c3e-4dbe-8864-92e3b5c48dbc"
+     ]
+    }
+   ],
+   "d_min_m": 0.0,
+   "pares": [
+    {
+     "a": "B-IB-1475",
+     "b": "B-IB-1477",
+     "d_m": 0.0,
+     "metricas": "contradiccion",
+     "det": {
+      "rm": [
+       8,
+       25,
+       false
+      ]
+     },
+     "nombre_sim": 0.59,
+     "referencia_compartida": null
+    }
+   ]
+  },
+  {
+   "razones": [
+    "comparten_id_externo_pero_nombres_distintos"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-1598",
+     "nombre": "Barranco de la Múga Superior",
+     "prov": "Pyrénées-Orientales",
+     "ccaa": "Francia",
+     "lat": 42.3465,
+     "lon": 2.63226,
+     "metricas": {
+      "rm": 10
+     },
+     "tramo": [
+      "superior"
+     ],
+     "tipo": "barranco",
+     "ofc": {
+      "i": [
+       42.3465,
+       2.63226
+      ],
+      "f": [
+       42.344,
+       2.65125
+      ]
+     },
+     "ext_ids": [
+      "dc:22542",
+      "ib:barrancosfra:pyreneesorientales:barranco_de_la_muga_superior",
+      "oc:8cd9ee2f-3718-4c7c-9e0b-5859d4c72fa6"
+     ]
+    },
+    {
+     "id": "B-DC-0085",
+     "nombre": "Cingle de Migdia",
+     "prov": "Pyrénées-Orientales",
+     "ccaa": "Francia",
+     "lat": 42.345238,
+     "lon": 2.641757,
+     "metricas": {},
+     "tramo": [],
+     "tipo": null,
+     "ofc": null,
+     "ext_ids": [
+      "dc:22542"
+     ]
+    }
+   ],
+   "d_min_m": 793.0,
+   "pares": [
+    {
+     "a": "B-IB-1598",
+     "b": "B-DC-0085",
+     "d_m": 793.0,
+     "metricas": "desconocida",
+     "det": {},
+     "nombre_sim": 0.29,
+     "referencia_compartida": [
+      "dc:22542"
+     ]
+    }
+   ]
+  },
+  {
+   "razones": [
+    "metricas_contradictorias"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-1612",
+     "nombre": "Barranco de Arbanta",
+     "prov": "Navarra",
+     "ccaa": "Navarra",
+     "lat": 43.06751,
+     "lon": -1.30758,
+     "metricas": {
+      "rm": 30
+     },
+     "tramo": [],
+     "tipo": "barranco",
+     "ofc": {
+      "i": [
+       43.06751,
+       -1.30758
+      ],
+      "f": [
+       43.06731,
+       -1.30697
+      ]
+     },
+     "ext_ids": [
+      "ib:barrancos:navarra:arbanta",
+      "oc:f359b18c-336a-4954-b6b6-33282cb51492"
+     ]
+    },
+    {
+     "id": "B-IB-1613",
+     "nombre": "Barranco de Atxitarro",
+     "prov": "Navarra",
+     "ccaa": "Navarra",
+     "lat": 43.06751,
+     "lon": -1.30758,
+     "metricas": {
+      "rm": 20
+     },
+     "tramo": [],
+     "tipo": "barranco",
+     "ofc": {
+      "i": [
+       43.06751,
+       -1.30758
+      ],
+      "f": [
+       43.06731,
+       -1.30697
+      ]
+     },
+     "ext_ids": [
+      "ib:barrancos:navarra:atxitarro",
+      "oc:2136533e-3062-473c-9c0e-dbd9556bf0b9"
+     ]
+    }
+   ],
+   "d_min_m": 0.0,
+   "pares": [
+    {
+     "a": "B-IB-1612",
+     "b": "B-IB-1613",
+     "d_m": 0.0,
+     "metricas": "contradiccion",
+     "det": {
+      "rm": [
+       30,
+       20,
+       false
+      ]
+     },
+     "nombre_sim": 0.71,
+     "referencia_compartida": null
+    }
+   ]
+  },
+  {
+   "razones": [
+    "metricas_contradictorias"
+   ],
+   "miembros": [
+    {
+     "id": "B-OC-0054",
+     "nombre": "Escarran",
+     "prov": "Haute-Garonne",
+     "ccaa": "Francia",
+     "lat": 42.7533,
+     "lon": 0.5671,
+     "metricas": {
+      "rm": 30,
+      "desn": 300
+     },
+     "tramo": [],
+     "tipo": null,
+     "ofc": {
+      "i": [
+       42.7533,
+       0.5671
+      ],
+      "f": [
+       42.7494,
+       0.57223
+      ]
+     },
+     "ext_ids": [
+      "oc:20c71165-8311-4265-a6a4-f3eb1335692b"
+     ]
+    },
+    {
+     "id": "B-OC-0140",
+     "nombre": "Gorges d'Escarran",
+     "prov": "Haute-Garonne",
+     "ccaa": "Francia",
+     "lat": 42.7511,
+     "lon": 0.5702,
+     "metricas": {
+      "rm": 61
+     },
+     "tramo": [],
+     "tipo": "gorga",
+     "ofc": {
+      "i": [
+       42.7511,
+       0.5702
+      ]
+     },
+     "ext_ids": [
+      "dc:21990",
+      "oc:caac36d0-94a8-4fa5-9ebe-6c0f7dcb524c"
+     ]
+    }
+   ],
+   "d_min_m": 351.7,
+   "pares": [
+    {
+     "a": "B-OC-0054",
+     "b": "B-OC-0140",
+     "d_m": 351.7,
+     "metricas": "contradiccion",
+     "det": {
+      "rm": [
+       30,
+       61,
+       false
+      ]
+     },
+     "nombre_sim": 0.7,
+     "referencia_compartida": null
+    }
+   ]
+  },
+  {
+   "razones": [
+    "metricas_contradictorias"
+   ],
+   "miembros": [
+    {
+     "id": "B-OC-0217",
+     "nombre": "Sanaruelas",
+     "prov": "Huesca",
+     "ccaa": "Aragón",
+     "lat": 42.63333,
+     "lon": 0.21806,
+     "metricas": {
+      "rm": 28
+     },
+     "tramo": [],
+     "tipo": null,
+     "ofc": {
+      "i": [
+       42.63333,
+       0.21806
+      ]
+     },
+     "ext_ids": [
+      "oc:d2a5d3d2-d9c9-4f24-948d-013d061fda35"
+     ]
+    },
+    {
+     "id": "B-OC-0287",
+     "nombre": "Plana Lopa",
+     "prov": "Huesca",
+     "ccaa": "Aragón",
+     "lat": 42.63333,
+     "lon": 0.21806,
+     "metricas": {
+      "rm": 48
+     },
+     "tramo": [],
+     "tipo": null,
+     "ofc": {
+      "i": [
+       42.63333,
+       0.21806
+      ]
+     },
+     "ext_ids": [
+      "oc:243c7c09-368b-4f3c-9670-e76b4cd2b7a5"
+     ]
+    }
+   ],
+   "d_min_m": 0.0,
+   "pares": [
+    {
+     "a": "B-OC-0217",
+     "b": "B-OC-0287",
+     "d_m": 0.0,
+     "metricas": "contradiccion",
+     "det": {
+      "rm": [
+       28,
+       48,
+       false
+      ]
+     },
+     "nombre_sim": 0.5,
+     "referencia_compartida": null
+    }
+   ]
+  },
+  {
+   "razones": [
+    "nombres_no_claramente_compatibles"
+   ],
+   "miembros": [
+    {
+     "id": "B-ARC-0003",
+     "nombre": "Barranco Torla",
+     "prov": "Huesca",
+     "ccaa": "Aragón",
+     "lat": 42.21222,
+     "lon": -0.076945,
+     "metricas": {},
+     "tramo": [],
+     "tipo": "barranco",
+     "ofc": null,
+     "ext_ids": []
+    },
+    {
+     "id": "B-ARC-0004",
+     "nombre": "Barranco Estrecho Balced",
+     "prov": "Huesca",
+     "ccaa": "Aragón",
+     "lat": 42.21167,
+     "lon": -0.078333,
+     "metricas": {},
+     "tramo": [],
+     "tipo": "gorgabarranco",
+     "ofc": null,
+     "ext_ids": []
+    }
+   ],
+   "d_min_m": 129.6,
+   "pares": [
+    {
+     "a": "B-ARC-0003",
+     "b": "B-ARC-0004",
+     "d_m": 129.6,
+     "metricas": "desconocida",
+     "det": {},
+     "nombre_sim": 0.63,
+     "referencia_compartida": null
+    }
+   ]
+  }
+ ],
+ "c_distintos_no_tocar": [
+  {
+   "razones": [
+    "tramos_superior_inferior_del_mismo_sistema"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0063",
+     "nombre": "Barranco del Trasito Inf",
+     "prov": "Huesca",
+     "ccaa": "Aragón",
+     "lat": 42.5905,
+     "lon": 0.16402,
+     "metricas": {
+      "rm": 30
+     },
+     "tramo": [
+      "inf"
+     ],
+     "tipo": "barranco",
+     "ofc": {
+      "i": [
+       42.5905,
+       0.16402
+      ],
+      "f": [
+       42.5857,
+       0.15339
+      ]
+     },
+     "ext_ids": [
+      "dc:2964",
+      "ib:barrancos:huesca:trasito_inferior",
+      "oc:391d97e4-557c-4e6b-ad6c-0ccdce174463"
+     ]
+    },
+    {
+     "id": "B-IB-0804",
+     "nombre": "Barranco de Trásito Sup",
+     "prov": "Huesca",
+     "ccaa": "Aragón",
+     "lat": 42.59443,
+     "lon": 0.17593,
+     "metricas": {
+      "rm": 30
+     },
+     "tramo": [
+      "sup"
+     ],
+     "tipo": "barranco",
+     "ofc": {
+      "i": [
+       42.59443,
+       0.17593
+      ],
+      "f": [
+       42.5921,
+       0.1687
+      ]
+     },
+     "ext_ids": [
+      "dc:21905",
+      "ib:barrancos:huesca:trasito_sup",
+      "oc:06167836-9582-41e7-af2f-1750ff5a46cf"
+     ]
+    }
+   ],
+   "d_min_m": 985.4,
+   "pares": [
+    {
+     "a": "B-IB-0063",
+     "b": "B-IB-0804",
+     "d_m": 985.4,
+     "metricas": "consistente",
+     "det": {
+      "rm": [
+       30,
+       30,
+       true
+      ]
+     },
+     "nombre_sim": 0.85,
+     "referencia_compartida": null
+    }
+   ]
+  },
+  {
+   "razones": [
+    "tramos_superior_inferior_del_mismo_sistema"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0188",
+     "nombre": "Barranco Bitet Superior",
+     "prov": "Pyrénées-Atlantiques",
+     "ccaa": "Francia",
+     "lat": 42.9312,
+     "lon": -0.466,
+     "metricas": {
+      "rm": 32
+     },
+     "tramo": [
+      "superior"
+     ],
+     "tipo": "barranco",
+     "ofc": {
+      "i": [
+       42.9312,
+       -0.466
+      ],
+      "f": [
+       42.931,
+       -0.4484
+      ]
+     },
+     "ext_ids": [
+      "dc:2987",
+      "ib:barrancosfra:pyreneesatlantiques:bitet_superior",
+      "oc:26b797bd-5ad9-4080-bfcb-7f80cb224a94",
+      "oc:fc0c205a-b257-49ac-b7a2-d83a0640fa94"
+     ]
+    },
+    {
+     "id": "B-IB-0189",
+     "nombre": "Barranco del Bitet Inferior",
+     "prov": "Pyrénées-Atlantiques",
+     "ccaa": "Francia",
+     "lat": 42.93,
+     "lon": -0.4533,
+     "metricas": {},
+     "tramo": [
+      "inferior"
+     ],
+     "tipo": "barranco",
+     "ofc": null,
+     "ext_ids": [
+      "dc:2725",
+      "ib:barrancosfra:pyreneesatlantiques:bitet_inferior"
+     ]
+    }
+   ],
+   "d_min_m": 1042.5,
+   "pares": [
+    {
+     "a": "B-IB-0188",
+     "b": "B-IB-0189",
+     "d_m": 1042.5,
+     "metricas": "desconocida",
+     "det": {},
+     "nombre_sim": 0.87,
+     "referencia_compartida": null
+    }
+   ]
+  },
+  {
+   "razones": [
+    "tramos_superior_inferior_del_mismo_sistema"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0231",
+     "nombre": "Barranco de Saugué Superior",
+     "prov": "Hautes-Pyrénées",
+     "ccaa": "Francia",
+     "lat": 42.7735,
+     "lon": -0.00751,
+     "metricas": {
+      "rm": 25,
+      "desn": 240,
+      "lonm": 1000
+     },
+     "tramo": [
+      "superior"
+     ],
+     "tipo": "barranco",
+     "ofc": {
+      "i": [
+       42.7735,
+       -0.00751
+      ],
+      "f": [
+       42.7742,
+       0.0043
+      ]
+     },
+     "ext_ids": [
+      "dc:21191",
+      "ib:barrancosfra:hautespyrenees:saugue_sup",
+      "oc:171f6087-7b15-4264-94a6-81b1684dcf8f"
+     ]
+    },
+    {
+     "id": "B-IB-0233",
+     "nombre": "Barranco de Saugué Inferior",
+     "prov": "Hautes-Pyrénées",
+     "ccaa": "Francia",
+     "lat": 42.7742,
+     "lon": 0.00454,
+     "metricas": {
+      "rm": 52,
+      "desn": 165,
+      "lonm": 700
+     },
+     "tramo": [
+      "inferior"
+     ],
+     "tipo": "barranco",
+     "ofc": {
+      "i": [
+       42.7742,
+       0.00454
+      ],
+      "f": [
+       42.773,
+       0.0087
+      ]
+     },
+     "ext_ids": [
+      "dc:2719",
+      "ib:barrancosfra:hautespyrenees:saugue_inf",
+      "oc:1b2dbad9-ac3b-4e30-a94d-1c1abf03ff7b"
+     ]
+    }
+   ],
+   "d_min_m": 943.6,
+   "pares": [
+    {
+     "a": "B-IB-0231",
+     "b": "B-IB-0233",
+     "d_m": 943.6,
+     "metricas": "mixta",
+     "det": {
+      "rm": [
+       25,
+       52,
+       false
+      ],
+      "desn": [
+       240,
+       165,
+       false
+      ],
+      "lonm": [
+       1000,
+       700,
+       true
+      ]
+     },
+     "nombre_sim": 0.88,
+     "referencia_compartida": null
+    }
+   ]
+  },
+  {
+   "razones": [
+    "tramos_superior_inferior_del_mismo_sistema"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0369",
+     "nombre": "Barranco de Literola Inf",
+     "prov": "Huesca",
+     "ccaa": "Aragón",
+     "lat": 42.6671,
+     "lon": 0.57125,
+     "metricas": {
+      "rm": 20
+     },
+     "tramo": [
+      "inf"
+     ],
+     "tipo": "barranco",
+     "ofc": {
+      "i": [
+       42.6671,
+       0.57125
+      ],
+      "f": [
+       42.6667,
+       0.57848
+      ]
+     },
+     "ext_ids": [
+      "dc:22119",
+      "ib:barrancos:huesca:literola_inf",
+      "oc:e60dbddf-8430-43dc-9319-2894f596303e"
+     ]
+    },
+    {
+     "id": "B-IB-0370",
+     "nombre": "Barranco del Literola Superior",
+     "prov": "Huesca",
+     "ccaa": "Aragón",
+     "lat": 42.66863,
+     "lon": 0.57952,
+     "metricas": {
+      "rm": 25
+     },
+     "tramo": [
+      "superior"
+     ],
+     "tipo": "barranco",
+     "ofc": {
+      "i": [
+       42.66863,
+       0.57952
+      ],
+      "f": [
+       42.66867,
+       0.57959
+      ]
+     },
+     "ext_ids": [
+      "ib:barrancos:huesca:literola_sup",
+      "oc:11ed506a-428e-48d1-bfad-d177ed02f72e"
+     ]
+    }
+   ],
+   "d_min_m": 545.3,
+   "pares": [
+    {
+     "a": "B-IB-0369",
+     "b": "B-IB-0370",
+     "d_m": 545.3,
+     "metricas": "consistente",
+     "det": {
+      "rm": [
+       20,
+       25,
+       true
+      ]
+     },
+     "nombre_sim": 0.81,
+     "referencia_compartida": null
+    }
+   ]
+  },
+  {
+   "razones": [
+    "tramos_superior_inferior_del_mismo_sistema"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0400",
+     "nombre": "Canyon de Ossèse Inférieur",
+     "prov": "Ariège",
+     "ccaa": "Francia",
+     "lat": 42.76,
+     "lon": 1.258,
+     "metricas": {
+      "rm": 12,
+      "desn": 60,
+      "lonm": 300
+     },
+     "tramo": [
+      "inferieur"
+     ],
+     "tipo": null,
+     "ofc": null,
+     "ext_ids": [
+      "dc:21353",
+      "ib:barrancosfra:ariege:ossese_inf",
+      "oc:8ab5dc93-8eed-4894-8cf8-458c52a09b94"
+     ]
+    },
+    {
+     "id": "B-IB-0402",
+     "nombre": "Canyon de Ossèse Supérieur",
+     "prov": "Ariège",
+     "ccaa": "Francia",
+     "lat": 42.75,
+     "lon": 1.251,
+     "metricas": {},
+     "tramo": [
+      "superieur"
+     ],
+     "tipo": null,
+     "ofc": null,
+     "ext_ids": [
+      "dc:22445",
+      "ib:barrancosfra:ariege:ossese_sup"
+     ]
+    }
+   ],
+   "d_min_m": 1250.2,
+   "pares": [
+    {
+     "a": "B-IB-0400",
+     "b": "B-IB-0402",
+     "d_m": 1250.2,
+     "metricas": "desconocida",
+     "det": {},
+     "nombre_sim": 0.87,
+     "referencia_compartida": null
+    }
+   ]
+  },
+  {
+   "razones": [
+    "tramos_superior_inferior_del_mismo_sistema"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0426",
+     "nombre": "Barranco Rasa de Saltant Superior",
+     "prov": "Lleida",
+     "ccaa": "Cataluña",
+     "lat": 42.195,
+     "lon": 1.59,
+     "metricas": {},
+     "tramo": [
+      "superior"
+     ],
+     "tipo": "barranco",
+     "ofc": null,
+     "ext_ids": [
+      "ib:barrancos:lleida:rasa_de_saltant_sup"
+     ]
+    },
+    {
+     "id": "B-IB-0593",
+     "nombre": "Barranco Rasa de Saltant Inferior",
+     "prov": "Lleida",
+     "ccaa": "Cataluña",
+     "lat": 42.1906,
+     "lon": 1.58495,
+     "metricas": {
+      "rm": 28
+     },
+     "tramo": [
+      "inferior"
+     ],
+     "tipo": "barranco",
+     "ofc": {
+      "i": [
+       42.1906,
+       1.58495
+      ],
+      "f": [
+       42.1884,
+       1.58176
+      ]
+     },
+     "ext_ids": [
+      "dc:21246",
+      "ib:barrancos:lleida:rasa_de_saltant_inf",
+      "oc:9b7de0fa-725a-4997-9ae2-71051ed1b640",
+      "oc:a5cb7959-b617-418e-9751-cb97d2447a90",
+      "oc:c9a46517-be42-4aee-9819-5bca6a6d0769"
+     ]
+    }
+   ],
+   "d_min_m": 442.9,
+   "pares": [
+    {
+     "a": "B-IB-0426",
+     "b": "B-IB-0593",
+     "d_m": 442.9,
+     "metricas": "desconocida",
+     "det": {},
+     "nombre_sim": 0.9,
+     "referencia_compartida": null
+    }
+   ]
+  },
+  {
+   "razones": [
+    "tramos_superior_inferior_del_mismo_sistema"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0431",
+     "nombre": "Barrancou des Tourettes Sup",
+     "prov": "Hautes-Pyrénées",
+     "ccaa": "Francia",
+     "lat": 42.7136,
+     "lon": -0.023,
+     "metricas": {},
+     "tramo": [
+      "sup"
+     ],
+     "tipo": null,
+     "ofc": null,
+     "ext_ids": [
+      "dc:2733",
+      "ib:barrancosfra:hautespyrenees:tourettes_sup"
+     ]
+    },
+    {
+     "id": "B-IB-0690",
+     "nombre": "Barrancou des Tourettes Inf",
+     "prov": "Hautes-Pyrénées",
+     "ccaa": "Francia",
+     "lat": 42.7141,
+     "lon": -0.02555,
+     "metricas": {
+      "rm": 21,
+      "lonm": 1000
+     },
+     "tramo": [
+      "inf"
+     ],
+     "tipo": null,
+     "ofc": {
+      "i": [
+       42.7141,
+       -0.02555
+      ],
+      "f": [
+       42.7134,
+       -0.0206
+      ]
+     },
+     "ext_ids": [
+      "dc:2734",
+      "ib:barrancosfra:hautespyrenees:tourettes_inf",
+      "oc:88d49174-6627-4813-8b68-51ec142e4b18",
+      "oc:c7b8e2c9-b1d4-4e5b-837e-ce78bcd60dd8"
+     ]
+    }
+   ],
+   "d_min_m": 215.6,
+   "pares": [
+    {
+     "a": "B-IB-0431",
+     "b": "B-IB-0690",
+     "d_m": 215.6,
+     "metricas": "desconocida",
+     "det": {},
+     "nombre_sim": 0.87,
+     "referencia_compartida": null
+    }
+   ]
+  },
+  {
+   "razones": [
+    "tramos_superior_inferior_del_mismo_sistema"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0580",
+     "nombre": "Barranco de Fenollet Este",
+     "prov": "Lleida",
+     "ccaa": "Cataluña",
+     "lat": 42.2078,
+     "lon": 1.28001,
+     "metricas": {
+      "rm": 40
+     },
+     "tramo": [
+      "este"
+     ],
+     "tipo": "barranco",
+     "ofc": {
+      "i": [
+       42.2078,
+       1.28001
+      ],
+      "f": [
+       42.205,
+       1.28119
+      ]
+     },
+     "ext_ids": [
+      "dc:2722",
+      "ib:barrancos:lleida:fenollet_este",
+      "oc:470e7b2c-7025-4cf1-911a-3d9bf52e17b7"
+     ]
+    },
+    {
+     "id": "B-IB-0605",
+     "nombre": "Barranco de Fenollet Oeste",
+     "prov": "Lleida",
+     "ccaa": "Cataluña",
+     "lat": 42.2061,
+     "lon": 1.2758,
+     "metricas": {
+      "rm": 36
+     },
+     "tramo": [
+      "oeste"
+     ],
+     "tipo": "barranco",
+     "ofc": {
+      "i": [
+       42.2061,
+       1.2758
+      ]
+     },
+     "ext_ids": [
+      "ib:barrancos:lleida:fenollet_oeste",
+      "oc:968d3a92-d815-497e-b5d0-357867be43c8"
+     ]
+    }
+   ],
+   "d_min_m": 384.0,
+   "pares": [
+    {
+     "a": "B-IB-0580",
+     "b": "B-IB-0605",
+     "d_m": 384.0,
+     "metricas": "consistente",
+     "det": {
+      "rm": [
+       40,
+       36,
+       true
+      ]
+     },
+     "nombre_sim": 0.98,
+     "referencia_compartida": null
+    }
+   ]
+  },
+  {
+   "razones": [
+    "tramos_opuestos_metricas_distintas"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0592",
+     "nombre": "Barranc del Solà",
+     "prov": "Lleida",
+     "ccaa": "Cataluña",
+     "lat": 42.40363,
+     "lon": 0.96512,
+     "metricas": {
+      "rm": 17
+     },
+     "tramo": [],
+     "tipo": "barranco",
+     "ofc": {
+      "i": [
+       42.40363,
+       0.96512
+      ],
+      "f": [
+       42.40338,
+       0.96636
+      ]
+     },
+     "ext_ids": [
+      "ib:barrancos:lleida:sola",
+      "oc:a79451a1-419c-4ce1-9eea-9c72d9d05f26"
+     ]
+    },
+    {
+     "id": "B-IB-1265",
+     "nombre": "Barranc de Forques Inferior",
+     "prov": "Lleida",
+     "ccaa": "Cataluña",
+     "lat": 42.40371,
+     "lon": 0.96512,
+     "metricas": {
+      "rm": 30
+     },
+     "tramo": [
+      "inferior"
+     ],
+     "tipo": "barranco",
+     "ofc": {
+      "i": [
+       42.40371,
+       0.96512
+      ],
+      "f": [
+       42.40447,
+       0.96596
+      ]
+     },
+     "ext_ids": [
+      "ib:barrancos:lleida:forques_inf",
+      "oc:5c3a90b7-a9d5-4d82-be48-f2b4a521ab8f",
+      "oc:723379fc-98fd-4c9f-9506-7a6a856587c0"
+     ]
+    },
+    {
+     "id": "B-IB-1281",
+     "nombre": "Barranc de Forques Superior",
+     "prov": "Lleida",
+     "ccaa": "Cataluña",
+     "lat": 42.416,
+     "lon": 0.952,
+     "metricas": {},
+     "tramo": [
+      "superior"
+     ],
+     "tipo": "barranco",
+     "ofc": null,
+     "ext_ids": [
+      "ib:barrancos:lleida:forques_sup"
+     ]
+    }
+   ],
+   "d_min_m": 8.9,
+   "pares": [
+    {
+     "a": "B-IB-0592",
+     "b": "B-IB-1265",
+     "d_m": 8.9,
+     "metricas": "contradiccion",
+     "det": {
+      "rm": [
+       17,
+       30,
+       false
+      ]
+     },
+     "nombre_sim": 0.56,
+     "referencia_compartida": null
+    },
+    {
+     "a": "B-IB-0592",
+     "b": "B-IB-1281",
+     "d_m": 886.1,
+     "metricas": "desconocida",
+     "det": {},
+     "nombre_sim": 0.56,
+     "referencia_compartida": null
+    },
+    {
+     "a": "B-IB-1265",
+     "b": "B-IB-1281",
+     "d_m": 1404.3,
+     "metricas": "desconocida",
+     "det": {},
+     "nombre_sim": 0.88,
+     "referencia_compartida": null
+    }
+   ]
+  },
+  {
+   "razones": [
+    "tramos_superior_inferior_del_mismo_sistema"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0651",
+     "nombre": "Canyon Isard Supérieur",
+     "prov": "Ariège",
+     "ccaa": "Francia",
+     "lat": 42.8544,
+     "lon": 0.8678,
+     "metricas": {
+      "rm": 20,
+      "lonm": 1100
+     },
+     "tramo": [
+      "superieur"
+     ],
+     "tipo": null,
+     "ofc": null,
+     "ext_ids": [
+      "ib:barrancosfra:ariege:isard_sup",
+      "oc:ff1e839e-8945-4c1c-81d5-6f2d6673ae03"
+     ]
+    },
+    {
+     "id": "B-IB-1389",
+     "nombre": "Canyon Isard Inf",
+     "prov": "Ariège",
+     "ccaa": "Francia",
+     "lat": 42.856,
+     "lon": 0.884,
+     "metricas": {
+      "rm": 28,
+      "lonm": 600
+     },
+     "tramo": [
+      "inf"
+     ],
+     "tipo": null,
+     "ofc": null,
+     "ext_ids": [
+      "ib:barrancosfra:ariege:isard_inf",
+      "oc:72373f99-3af6-47a2-9451-caee648c6fc9"
+     ]
+    }
+   ],
+   "d_min_m": 1332.5,
+   "pares": [
+    {
+     "a": "B-IB-0651",
+     "b": "B-IB-1389",
+     "d_m": 1332.5,
+     "metricas": "mixta",
+     "det": {
+      "rm": [
+       20,
+       28,
+       true
+      ],
+      "lonm": [
+       1100,
+       600,
+       false
+      ]
+     },
+     "nombre_sim": 0.74,
+     "referencia_compartida": null
+    }
+   ]
+  },
+  {
+   "razones": [
+    "tramos_superior_inferior_del_mismo_sistema"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0793",
+     "nombre": "Barranco Omprio Sup",
+     "prov": "Huesca",
+     "ccaa": "Aragón",
+     "lat": 42.5433,
+     "lon": 0.224,
+     "metricas": {},
+     "tramo": [
+      "sup"
+     ],
+     "tipo": "barranco",
+     "ofc": null,
+     "ext_ids": [
+      "dc:22907",
+      "ib:barrancos:huesca:omprio_sup"
+     ]
+    },
+    {
+     "id": "B-IB-0794",
+     "nombre": "Barranco Sante u Omprio inf",
+     "prov": "Huesca",
+     "ccaa": "Aragón",
+     "lat": 42.547,
+     "lon": 0.21104,
+     "metricas": {
+      "rm": 30
+     },
+     "tramo": [
+      "inf"
+     ],
+     "tipo": "barranco",
+     "ofc": {
+      "i": [
+       42.547,
+       0.21104
+      ],
+      "f": [
+       42.5495,
+       0.20286
+      ]
+     },
+     "ext_ids": [
+      "dc:22930",
+      "ib:barrancos:huesca:sante",
+      "oc:015d25ff-c8f7-4a27-902d-a6922223dc0b",
+      "oc:28d785d9-33f4-46b0-9a61-cce445250612"
+     ]
+    }
+   ],
+   "d_min_m": 1138.6,
+   "pares": [
+    {
+     "a": "B-IB-0793",
+     "b": "B-IB-0794",
+     "d_m": 1138.6,
+     "metricas": "desconocida",
+     "det": {},
+     "nombre_sim": 0.7,
+     "referencia_compartida": null
+    }
+   ]
+  },
+  {
+   "razones": [
+    "tramos_superior_inferior_del_mismo_sistema"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0868",
+     "nombre": "Canal d O Ciego",
+     "prov": "Huesca",
+     "ccaa": "Aragón",
+     "lat": 42.2417,
+     "lon": -0.28786,
+     "metricas": {
+      "rm": 41
+     },
+     "tramo": [
+      "o"
+     ],
+     "tipo": null,
+     "ofc": {
+      "i": [
+       42.2417,
+       -0.28786
+      ],
+      "f": [
+       42.2406,
+       -0.28778
+      ]
+     },
+     "ext_ids": [
+      "ib:barrancos:huesca:o_ciego",
+      "oc:387a37a0-924f-4683-b0e9-e8d81ea470fd"
+     ]
+    },
+    {
+     "id": "B-IB-0869",
+     "nombre": "Canal d O Ciego Sur",
+     "prov": "Huesca",
+     "ccaa": "Aragón",
+     "lat": 42.2416,
+     "lon": -0.288,
+     "metricas": {},
+     "tramo": [
+      "o",
+      "sur"
+     ],
+     "tipo": null,
+     "ofc": null,
+     "ext_ids": [
+      "dc:22693",
+      "ib:barrancos:huesca:o_ciego_sur"
+     ]
+    }
+   ],
+   "d_min_m": 16.0,
+   "pares": [
+    {
+     "a": "B-IB-0868",
+     "b": "B-IB-0869",
+     "d_m": 16.0,
+     "metricas": "desconocida",
+     "det": {},
+     "nombre_sim": 0.87,
+     "referencia_compartida": null
+    }
+   ]
+  },
+  {
+   "razones": [
+    "tramos_opuestos_metricas_distintas"
+   ],
+   "miembros": [
+    {
+     "id": "B-IB-0896",
+     "nombre": "Barranco Argatín Inferior",
+     "prov": "Huesca",
+     "ccaa": "Aragón",
+     "lat": 42.2176,
+     "lon": 0.0454,
+     "metricas": {
+      "rm": 7
+     },
+     "tramo": [
+      "inferior"
+     ],
+     "tipo": "barranco",
+     "ofc": {
+      "i": [
+       42.2176,
+       0.0454
+      ],
+      "f": [
+       42.2185,
+       0.0427
+      ]
+     },
+     "ext_ids": [
+      "ib:barrancos:huesca:argatin_inf",
+      "oc:40994f05-9a2d-4083-8623-61ac36fcef18"
+     ]
+    },
+    {
+     "id": "B-IB-0898",
+     "nombre": "Barranco Argatín Sup",
+     "prov": "Huesca",
+     "ccaa": "Aragón",
+     "lat": 42.2167,
+     "lon": 0.053,
+     "metricas": {
+      "rm": 25
+     },
+     "tramo": [
+      "sup"
+     ],
+     "tipo": "barranco",
+     "ofc": null,
+     "ext_ids": [
+      "dc:22694",
+      "ib:barrancos:huesca:argatin_sup",
+      "oc:d891615c-7c0a-47a6-b790-4475e403a259"
+     ]
+    },
+    {
+     "id": "B-ARC-0010",
+     "nombre": "Barranco Argantín",
+     "prov": "Huesca",
+     "ccaa": "Aragón",
+     "lat": 42.22417,
+     "lon": 0.049722,
+     "metricas": {},
+     "tramo": [],
+     "tipo": "barranco",
+     "ofc": null,
+     "ext_ids": []
+    }
+   ],
+   "d_min_m": 632.2,
+   "pares": [
+    {
+     "a": "B-IB-0896",
+     "b": "B-IB-0898",
+     "d_m": 632.2,
+     "metricas": "contradiccion",
+     "det": {
+      "rm": [
+       7,
+       25,
+       false
+      ]
+     },
+     "nombre_sim": 0.76,
+     "referencia_compartida": null
+    },
+    {
+     "a": "B-IB-0896",
+     "b": "B-ARC-0010",
+     "d_m": 812.6,
+     "metricas": "desconocida",
+     "det": {},
+     "nombre_sim": 0.76,
+     "referencia_compartida": null
+    },
+    {
+     "a": "B-IB-0898",
+     "b": "B-ARC-0010",
+     "d_m": 873.4,
+     "metricas": "desconocida",
+     "det": {},
+     "nombre_sim": 0.86,
+     "referencia_compartida": null
+    }
+   ]
+  },
+  {
+   "razones": [
+    "tramos_superior_inferior_del_mismo_sistema"
+   ],
+   "miembros": [
+    {
+     "id": "B-OC-0043",
+     "nombre": "Belcaire (amont)",
+     "prov": "Ariège",
+     "ccaa": "Francia",
+     "lat": 42.7226,
+     "lon": 1.42346,
+     "metricas": {
+      "rm": 25,
+      "desn": 150,
+      "lonm": 400
+     },
+     "tramo": [
+      "amont"
+     ],
+     "tipo": null,
+     "ofc": {
+      "i": [
+       42.7226,
+       1.42346
+      ],
+      "f": [
+       42.7197,
+       1.42625
+      ]
+     },
+     "ext_ids": [
+      "oc:b0565de2-5b75-40a9-b8c4-9f6994560b56"
+     ]
+    },
+    {
+     "id": "B-OC-0044",
+     "nombre": "Belcaire (Aval)",
+     "prov": "Ariège",
+     "ccaa": "Francia",
+     "lat": 42.718,
+     "lon": 1.42741,
+     "metricas": {
+      "rm": 35,
+      "desn": 250,
+      "lonm": 600
+     },
+     "tramo": [
+      "aval"
+     ],
+     "tipo": null,
+     "ofc": {
+      "i": [
+       42.718,
+       1.42741
+      ],
+      "f": [
+       42.7156,
+       1.43281
+      ]
+     },
+     "ext_ids": [
+      "dc:2438",
+      "dc:2487",
+      "oc:47fe7987-bdc3-45d2-8545-e0fb8656ff56"
+     ]
+    }
+   ],
+   "d_min_m": 604.8,
+   "pares": [
+    {
+     "a": "B-OC-0043",
+     "b": "B-OC-0044",
+     "d_m": 604.8,
+     "metricas": "mixta",
+     "det": {
+      "rm": [
+       25,
+       35,
+       true
+      ],
+      "desn": [
+       150,
+       250,
+       false
+      ],
+      "lonm": [
+       400,
+       600,
+       true
+      ]
+     },
+     "nombre_sim": 0.74,
+     "referencia_compartida": null
+    }
+   ]
+  },
+  {
+   "razones": [
+    "tramos_opuestos"
+   ],
+   "miembros": [
+    {
+     "id": "B-OC-0409",
+     "nombre": "IP BARRANCO TRAMO MEDIO BESERA",
+     "prov": "Huesca",
+     "ccaa": "Aragón",
+     "lat": 42.71987,
+     "lon": -0.52468,
+     "metricas": {
+      "rm": 16
+     },
+     "tramo": [
+      "medio",
+      "tramo"
+     ],
+     "tipo": "barranco",
+     "ofc": {
+      "i": [
+       42.71987,
+       -0.52468
+      ]
+     },
+     "ext_ids": [
+      "oc:89e6fe65-75b7-4040-b057-177a8a7e55b2"
+     ]
+    },
+    {
+     "id": "B-OC-0410",
+     "nombre": "IP Barranco Medio Solana",
+     "prov": "Huesca",
+     "ccaa": "Aragón",
+     "lat": 42.73073,
+     "lon": -0.49773,
+     "metricas": {
+      "rm": 12
+     },
+     "tramo": [
+      "medio"
+     ],
+     "tipo": "barranco",
+     "ofc": {
+      "i": [
+       42.73073,
+       -0.49773
+      ]
+     },
+     "ext_ids": [
+      "oc:074588ff-3053-4a0f-9daa-1249f1f4932e"
+     ]
+    },
+    {
+     "id": "B-OC-0411",
+     "nombre": "IP Barranco Inferior",
+     "prov": "Huesca",
+     "ccaa": "Aragón",
+     "lat": 42.72792,
+     "lon": -0.51122,
+     "metricas": {
+      "rm": 13
+     },
+     "tramo": [
+      "inferior"
+     ],
+     "tipo": "barranco",
+     "ofc": {
+      "i": [
+       42.72792,
+       -0.51122
+      ]
+     },
+     "ext_ids": [
+      "oc:a697e356-655f-4834-807c-ff30c596c45f"
+     ]
+    }
+   ],
+   "d_min_m": 1145.0,
+   "pares": [
+    {
+     "a": "B-OC-0409",
+     "b": "B-OC-0410",
+     "d_m": 2510.8,
+     "metricas": "consistente",
+     "det": {
+      "rm": [
+       16,
+       12,
+       true
+      ]
+     },
+     "nombre_sim": 0.74,
+     "referencia_compartida": null
+    },
+    {
+     "a": "B-OC-0409",
+     "b": "B-OC-0411",
+     "d_m": 1417.8,
+     "metricas": "consistente",
+     "det": {
+      "rm": [
+       16,
+       13,
+       true
+      ]
+     },
+     "nombre_sim": 0.64,
+     "referencia_compartida": null
+    },
+    {
+     "a": "B-OC-0410",
+     "b": "B-OC-0411",
+     "d_m": 1145.0,
+     "metricas": "consistente",
+     "det": {
+      "rm": [
+       12,
+       13,
+       true
+      ]
+     },
+     "nombre_sim": 0.68,
+     "referencia_compartida": null
+    }
+   ]
+  }
+ ],
+ "referencias_compartidas": [
+  {
+   "a": "B-IB-0029",
+   "na": "Barranco de Formiga",
+   "b": "B-DC-0017",
+   "nb": "Formiga (superior)",
+   "d_m": 785.6,
+   "refs": [
+    "oc:ba5450fd-4056-407b-9fa0-dc3c291fdc17"
+   ],
+   "nucleo_igual": true,
+   "tipo": [
+    "barranco",
+    null
+   ]
+  },
+  {
+   "a": "B-IB-0064",
+   "na": "Garganta de Mirabal",
+   "b": "B-DC-0031",
+   "nb": "Miraval",
+   "d_m": 3390.6,
+   "refs": [
+    "dc:2961"
+   ],
+   "nucleo_igual": false,
+   "tipo": [
+    "gorga",
+    null
+   ]
+  },
+  {
+   "a": "B-IB-0326",
+   "na": "Ravin de Lekime",
+   "b": "B-IB-1237",
+   "nb": "Barranco de Haraska",
+   "d_m": 703.9,
+   "refs": [
+    "dc:2992"
+   ],
+   "nucleo_igual": false,
+   "tipo": [
+    "barranco",
+    "barranco"
+   ]
+  },
+  {
+   "a": "B-IB-0357",
+   "na": "Barranco de Althagneta",
+   "b": "B-IB-0706",
+   "nb": "Canyon d Errekaltia",
+   "d_m": 847.6,
+   "refs": [
+    "dc:2957"
+   ],
+   "nucleo_igual": false,
+   "tipo": [
+    "barranco",
+    null
+   ]
+  },
+  {
+   "a": "B-IB-0392",
+   "na": "Canyon de La HIllete",
+   "b": "B-DC-0082",
+   "nb": "Hillette",
+   "d_m": 753.2,
+   "refs": [
+    "dc:22208"
+   ],
+   "nucleo_igual": true,
+   "tipo": [
+    null,
+    null
+   ]
+  },
+  {
+   "a": "B-IB-0445",
+   "na": "Canyon du Tech",
+   "b": "B-OC-0079",
+   "nb": "Tech (supérieur)",
+   "d_m": 455.1,
+   "refs": [
+    "dc:21002"
+   ],
+   "nucleo_igual": true,
+   "tipo": [
+    null,
+    null
+   ]
+  },
+  {
+   "a": "B-IB-0676",
+   "na": "Gorges de Galamus",
+   "b": "B-OC-0427",
+   "nb": "Coumo Daniel",
+   "d_m": 168.0,
+   "refs": [
+    "oc:b2c27b09-e7ae-4e8f-bdb1-086e14316d64"
+   ],
+   "nucleo_igual": false,
+   "tipo": [
+    "gorga",
+    null
+   ]
+  },
+  {
+   "a": "B-IB-0692",
+   "na": "Ruisseau du Cot",
+   "b": "B-OC-0048",
+   "nb": "Cot",
+   "d_m": 440.1,
+   "refs": [
+    "dc:21195"
+   ],
+   "nucleo_igual": true,
+   "tipo": [
+    "barranco",
+    null
+   ]
+  },
+  {
+   "a": "B-IB-0745",
+   "na": "Ruisseau de Coume Sup e Inf",
+   "b": "B-OC-0021",
+   "nb": "Calahoure (inferiore)",
+   "d_m": 858.4,
+   "refs": [
+    "dc:21571"
+   ],
+   "nucleo_igual": false,
+   "tipo": [
+    "barranco",
+    null
+   ]
+  },
+  {
+   "a": "B-IB-0746",
+   "na": "Ruisseau de Calahoure Sup e Inf",
+   "b": "B-OC-0021",
+   "nb": "Calahoure (inferiore)",
+   "d_m": 389.8,
+   "refs": [
+    "dc:21572"
+   ],
+   "nucleo_igual": false,
+   "tipo": [
+    "barranco",
+    null
+   ]
+  },
+  {
+   "a": "B-IB-0749",
+   "na": "Cascades de la Montagnette 1",
+   "b": "B-OC-0428",
+   "nb": "Cascades d'Oô (supérieur)",
+   "d_m": 765.9,
+   "refs": [
+    "oc:fed1ac9b-3d93-4941-b5b0-4238735ad29c"
+   ],
+   "nucleo_igual": false,
+   "tipo": [
+    null,
+    null
+   ]
+  },
+  {
+   "a": "B-IB-0760",
+   "na": "Gorge D Arraouges",
+   "b": "B-DC-0077",
+   "nb": "Arrouges",
+   "d_m": 790.5,
+   "refs": [
+    "dc:21089"
+   ],
+   "nucleo_igual": true,
+   "tipo": [
+    "gorga",
+    null
+   ]
+  },
+  {
+   "a": "B-IB-0878",
+   "na": "Barranco Loma de Güerga",
+   "b": "B-OC-0030",
+   "nb": "Loma de Guega",
+   "d_m": 374.0,
+   "refs": [
+    "dc:21041"
+   ],
+   "nucleo_igual": true,
+   "tipo": [
+    "barranco",
+    null
+   ]
+  },
+  {
+   "a": "B-IB-0880",
+   "na": "Cañón del Pequeño Mascún",
+   "b": "B-OC-0019",
+   "nb": "Mascun Ultimos Estrechos",
+   "d_m": 538.8,
+   "refs": [
+    "dc:2812"
+   ],
+   "nucleo_igual": false,
+   "tipo": [
+    null,
+    "gorga"
+   ]
+  },
+  {
+   "a": "B-IB-0889",
+   "na": "Barranco Estrecho",
+   "b": "B-OC-0009",
+   "nb": "Estrechos de Balces",
+   "d_m": 996.6,
+   "refs": [
+    "dc:2807"
+   ],
+   "nucleo_igual": false,
+   "tipo": [
+    "gorgabarranco",
+    "gorga"
+   ]
+  },
+  {
+   "a": "B-IB-1598",
+   "na": "Barranco de la Múga Superior",
+   "b": "B-DC-0085",
+   "nb": "Cingle de Migdia",
+   "d_m": 793.0,
+   "refs": [
+    "dc:22542"
+   ],
+   "nucleo_igual": false,
+   "tipo": [
+    "barranco",
+    null
+   ]
+  }
+ ]
+}

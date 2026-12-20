@@ -1,0 +1,358 @@
+{
+ "_nota": "Vías ferratas de Portugal continental (E-056, fase ferratas). v2 2026-12-16: corrige la auditoría de Dot (19:21). Barrido de fuentes POR FICHA (via-ferrata.de + Deandar + alpinverse/ferrataguide + operadores/municipios/turismo regional; búsquedas individuales en portugués y con el nombre local). REGLAS: K = el grado más alto dado en escala K/KS por alguna fuente contrastada (prudencia); si las fuentes no coinciden, kf empieza por «⚠ DISCREPANCIA» y la Nota lo explica (no se sustituye en silencio). lonm = longitud EQUIPADA, desn = desnivel EQUIPADO, solo cuando alguna fuente lo da como tal y no lo contradice otra; recorrido total, aproximación o rápel NUNCA. lat/lon = inicio que da la fuente (cuál, en «inicio»). Parking solo si una fuente lo marca como parking de ESA ferrata y está a >100 m del inicio (excepción: Póvoa de Lanhoso, donde el «inicio» de la fuente ES el aparcamiento del operador y así se avisa); si no, vacío. Lo que la fuente no da, VACÍO. Sin verificación sobre el terreno.",
+ "omisiones": [
+  "Fenda da Arrábida (Creiro), Barranco do Demo, Via do Lagarto 1 y 2 (Vale do Lourêdo), Via Ferrata da Pombeira: aparecen en alpinverse como ferratas cercanas; NO añadidas en esta pasada (fuera de lo pedido por la auditoría; pendiente de barrido propio).",
+  "Madeira/Azores: sin vías ferratas clásicas encontradas."
+ ],
+ "ferratas": [
+  {
+   "id": "F-PT-0001",
+   "nombre": "Via Ferrata da Barragem de Santa Luzia",
+   "prov": "Coimbra",
+   "ccaa": "Portugal",
+   "zona": "Pampilhosa da Serra (Coimbra), Portugal",
+   "lat": 40.088917,
+   "lon": -7.857805,
+   "inicio": "via-ferrata.de «GPS Koordinaten Startpunkt» (alpinverse/ferrataguide da 40.0889,-7.8589, a ~95 m: concuerdan)",
+   "campos": {
+    "K": "K4",
+    "kf": "C/D · KS4+ · port. MD− (via-ferrata.de); D (alpinverse/ferrataguide, climbing.place)",
+    "lonm": 200,
+    "desn": 120
+   },
+   "fuentes": [
+    [
+     "via-ferrata.de",
+     "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-da-barragem-de-santa-luzia-1",
+     "KS4+ (C/D, port. MD−); 200 m de cable; ~120 m cubiertos por el cable; tour total 205 m / 3,4 km / 2,5 h; inicio 40.088917,-7.857805"
+    ],
+    [
+     "alpinverse (antes ferrataguide)",
+     "https://alpinverse.com/en/ferrata/Via_Ferrata_Barragem_de_Santa_Luzia",
+     "D; «length» 2.490 m y «elevation» 150 m = recorrido/desnivel totales (no tramo equipado); inicio 40.0889,-7.8589; parking 40.0889,-7.8592 (a ~30 m del inicio: no se usa)"
+    ],
+    [
+     "Book in Xisto (operador, vía magpie)",
+     "https://magpie.travel/things-to-do/escalar-i-via-ferrata-barragem-santa-luzia/e6c2e858-572e-4652-b67c-629bbf395f11",
+     "«200 metros divididos em 5 secções» (confirma longitud equipada)"
+    ]
+   ],
+   "discrepancias": [],
+   "medidas": "Longitud equipada 200 m: dos fuentes (via-ferrata.de y operador). Desnivel 120 m: solo via-ferrata.de (tramo cubierto por el cable); los 150 m / 2.490 m de alpinverse son totales del recorrido.",
+   "estado": "Estado actual no verificado.",
+   "no_consultado": [
+    "viaferrata.pt (fuente de contraste de la auditoría): no se pudo abrir desde este entorno (robots.txt inalcanzable)."
+   ]
+  },
+  {
+   "id": "F-PT-0002",
+   "nombre": "Via Ferrata das Talhadas (Serra das Talhadas)",
+   "prov": "Castelo Branco",
+   "ccaa": "Portugal",
+   "zona": "Proença-a-Nova (Castelo Branco), Portugal",
+   "lat": 39.772426,
+   "lon": -7.774491,
+   "inicio": "via-ferrata.de «GPS Koordinaten Startpunkt» (alpinverse/ferrataguide da 39.7732,-7.7750, a ~110 m: concuerdan)",
+   "campos": {
+    "K": "K3",
+    "kf": "B/C · KS3 · port. AD (via-ferrata.de); K3 (Deandar)",
+    "lonm": 800,
+    "desn": 25,
+    "restr": "Estado no verificado: Deandar la marca «Cerrado temporal» por un aviso de 05-08-2023 (incendio); comentarios posteriores hablan de reapertura y una reseña de 2024 dice que el puente de madera no era practicable. No se infiere el estado actual: consulta al Município de Proença-a-Nova antes de ir."
+   },
+   "fuentes": [
+    [
+     "via-ferrata.de",
+     "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-das-talhas",
+     "KS3 (B/C, port. AD); «800 m lange Klettersteig»; tour total 2,2 km / 150 m / 2,5 h; inicio 39.772426,-7.774491; reseña 2024: puente de madera no practicable tras el incendio"
+    ],
+    [
+     "Deandar",
+     "https://deandar.com/ferratas/via-ferrata-talhadas",
+     "K3; 800 m equipados; desnivel equipado 25 m, total 125 m; aproximación 20 min; 2.190 m de recorrido total; equipador Município de Proença-a-Nova (2021); estado «Cerrado temporal» (aviso 05-08-2023)"
+    ],
+    [
+     "Beira Baixa Tour (turismo regional)",
+     "https://beirabaixatour.pt/o-que-visitar/via-ferrata-da-serra-das-talhadas/",
+     "~2.190 m de recorrido total, 11 sectores; aproximación «20 minutos, cerca de 800 metros» desde la Torre de Vigia; sin grado"
+    ],
+    [
+     "alpinverse (antes ferrataguide)",
+     "https://alpinverse.com/en/ferrata/Via_Ferrata_Serra_das_Talhadas",
+     "B/C; 2.200 m y 150 m = recorrido total; inicio 39.7732,-7.7750; reseñas 2024–2026 sobre daños del incendio de 2023"
+    ]
+   ],
+   "discrepancias": [],
+   "medidas": "800 m = longitud EQUIPADA (via-ferrata.de y Deandar). 2.190–2.200 m = recorrido señalizado TOTAL; ~800 m = APROXIMACIÓN a pie desde la Torre de Vigia (Beira Baixa Tour): son medidas distintas y no se usan como longitud. Desnivel equipado 25 m: solo Deandar (total 125–150 m según fuente).",
+   "estado": "Ver Restricciones (estado no verificado).",
+   "no_consultado": [
+    "Sin parking: alpinverse da un «parking» a ~50 m del inicio, incoherente con la aproximación de 20 min / ~800 m: no se usa."
+   ]
+  },
+  {
+   "id": "F-PT-0003",
+   "nombre": "Via Ferrata Caminho Sobre o Oceano Ordovícico (Serra do Muradal / Moradal)",
+   "prov": "Castelo Branco",
+   "ccaa": "Portugal",
+   "zona": "Oleiros (Castelo Branco), Portugal",
+   "lat": 39.94642,
+   "lon": -7.764337,
+   "inicio": "via-ferrata.de «GPS Koordinaten Startpunkt» (la Junta de Freguesia no da coordenadas del inicio)",
+   "campos": {
+    "K": "K3",
+    "kf": "⚠ DISCREPANCIA: A/B · KS2 · port. F (via-ferrata.de) / K3 (Deandar) / B/C (alpinverse) — se muestra K3, la más alta, por prudencia",
+    "lonm": 211
+   },
+   "fuentes": [
+    [
+     "via-ferrata.de",
+     "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-caminho-sobre-o-oceano-ordovicico-v-f-da-serra-do-muradal",
+     "KS2 (A/B, port. F); «211 m lange Klettersteig»; inicio 39.94642,-7.764337"
+    ],
+    [
+     "Deandar",
+     "https://deandar.com/en/ferratas/via-ferrata-serra-do-muradal",
+     "K3; 211 m equipados; desnivel equipado 100 m / total 90 m (incoherente); equipador Município de Oleiros (2015)"
+    ],
+    [
+     "Junta de Freguesia Estreito-Vilar Barroco",
+     "https://jf-estreitovilarbarroco.pt/serra-do-muradal-2/via-ferrata-moradal/",
+     "«Distância» 211 m; desnivel positivo 87,9 m (cota 794–872 m); sin grado"
+    ],
+    [
+     "alpinverse",
+     "https://alpinverse.com/en/ferrata/V%C3%ADa_ferrata_Oc%C3%A9ano_Ordov%C3%ADdico",
+     "B/C (en el listado de ferratas cercanas)"
+    ]
+   ],
+   "discrepancias": [
+    "Grado: KS2 (via-ferrata.de) frente a K3 (Deandar) y B/C (alpinverse). No resuelto."
+   ],
+   "medidas": "211 m: tres fuentes coinciden. Desnivel: Deandar se contradice (equipado 100 m > total 90 m) y la Junta da 87,9 m de desnivel positivo del recorrido: se deja VACÍO.",
+   "estado": "Estado actual no verificado.",
+   "no_consultado": []
+  },
+  {
+   "id": "F-PT-0004",
+   "nombre": "Via Ferrata dos Pinheirinhos (Caminho do Mar)",
+   "prov": "Setúbal",
+   "ccaa": "Portugal",
+   "zona": "Sesimbra (Setúbal), Portugal",
+   "lat": 38.430033,
+   "lon": -9.135316,
+   "inicio": "via-ferrata.de «Startpunkt» 38.430033,-9.135316 · alpinverse da 38.4323,-9.1394 (a ~430 m) · Rock Climbing Portugal da 38.441049,-9.146542, que coincide con el parking de alpinverse (~40 m): es el punto de partida a pie, no el inicio del cable",
+   "campos": {
+    "K": "K4",
+    "kf": "⚠ DISCREPANCIA sin resolver: C/D · KS4 · port. D (via-ferrata.de) y C/D (alpinverse) frente a K3 (Rock Climbing Portugal; Wikiloc de RocJumper) — se muestra K4, la más alta, por prudencia (no se sustituye)",
+    "restr": "No es una ferrata oficial ni señalizada (via-ferrata.de; reseñas de alpinverse: instalación no profesional, anclajes de calidad variable; una reseña de dic-2026 habla de cable nuevo en oct-2026, no verificado). Aproximación junto a una cantera con voladuras; la pista puede cerrarse al tráfico de día.",
+    "ps_lat": 38.4411,
+    "ps_lon": -9.1467,
+    "ps_fu": "alpinverse (antes ferrataguide), «Parking»; coincide con el punto de partida de Rock Climbing Portugal · https://alpinverse.com/en/ferrata/Via_Ferrata_Pinheirinhos"
+   },
+   "fuentes": [
+    [
+     "via-ferrata.de",
+     "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-pinheirinhos",
+     "KS4 (C/D, port. D); sin longitud de cable ni desnivel equipado; 7,7 km / 110 m / 6 h = tour total; aviso: no señalizada, cantera"
+    ],
+    [
+     "Rock Climbing Portugal",
+     "https://rockclimbingportugal.com/crags/crag/via-ferrata-dos-pinheirinhos-o-caminho-do-mar",
+     "K3 (sin indicar escala); «Aberta»; aproximación 40 min, vía 60 min, regreso 45 min; punto 38.441049,-9.146542"
+    ],
+    [
+     "alpinverse (antes ferrataguide)",
+     "https://alpinverse.com/en/ferrata/Via_Ferrata_Pinheirinhos",
+     "C/D; «length» 800 m y 195 m (no dice si es tramo equipado: no se usa); inicio 38.4323,-9.1394; parking 38.4411,-9.1467"
+    ],
+    [
+     "Wikiloc (RocJumper)",
+     "https://it.wikiloc.com/percorsi-via-ferrata/via-ferrata-dos-pinheirinhos-k3-sesimbra-lisboa-portugal-by-rocjumper-234918900",
+     "título con K3; 4,76 km de recorrido"
+    ]
+   ],
+   "discrepancias": [
+    "Grado K4 (via-ferrata.de, C/D también en alpinverse) frente a K3 (Rock Climbing Portugal, RocJumper). Puede deberse a tramos o variantes distintas («Caminho do Mar» comercial de Vertente Natural vs. recorrido completo de via-ferrata.de): no acreditado.",
+    "Inicio: tres puntos distintos (ver Restricciones/Nota)."
+   ],
+   "medidas": "Longitud equipada y desnivel equipado: ninguna fuente los da de forma inequívoca → VACÍOS.",
+   "estado": "Estado actual no verificado (RCP la da «Aberta», sin fecha).",
+   "no_consultado": []
+  },
+  {
+   "id": "F-PT-0005",
+   "nombre": "Via Ferrata Senhora da Penha (Castelo de Vide)",
+   "prov": "Portalegre",
+   "ccaa": "Portugal",
+   "zona": "Castelo de Vide (Portalegre), Portugal",
+   "lat": 39.410505,
+   "lon": -7.464897,
+   "inicio": "via-ferrata.de «Startpunkt» (alpinverse da 39.4111,-7.4645, a ~75 m: concuerdan)",
+   "campos": {
+    "K": "K2",
+    "kf": "B · KS2 · port. AD (via-ferrata.de); K2 (Deandar); B (alpinverse)",
+    "lonm": 200,
+    "desn": 54
+   },
+   "fuentes": [
+    [
+     "via-ferrata.de",
+     "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-senhora-da-penha-castelo-de-vide",
+     "KS2 (B, port. AD); 200 m de cable; 54 Hm"
+    ],
+    [
+     "Deandar",
+     "https://deandar.com/ferratas/via-ferrata-penha-castelo-vide",
+     "K2; 200 m equipados; desnivel equipado 54 m (total 89 m); equipador Alentejo Feel Nature (2015); estado «Bien» (aviso 11-05-2021)"
+    ],
+    [
+     "alpinverse",
+     "https://alpinverse.com/en/ferrata/Via_Ferrata_Senhora_de_Penha",
+     "B; 125 m; 54 m; inicio 39.4111,-7.4645; parking 39.4099,-7.4657"
+    ]
+   ],
+   "discrepancias": [
+    "Longitud: 200 m (via-ferrata.de y Deandar) frente a 125 m (alpinverse); se muestra 200 m."
+   ],
+   "medidas": "200 m equipados y 54 m de desnivel equipado: coinciden via-ferrata.de y Deandar (alpinverse también 54 m).",
+   "estado": "Estado actual no verificado (último aviso de Deandar de 2021).",
+   "no_consultado": [
+    "Sin parking: el de alpinverse (39.4099,-7.4657) está a <100 m del inicio; Deandar lo sitúa junto a la ermita de N.ª S.ª da Penha."
+   ]
+  },
+  {
+   "id": "F-PT-0006",
+   "nombre": "Via Ferrata do Rabaçal (Ecovia do Rabaçal)",
+   "prov": "Vila Real",
+   "ccaa": "Portugal",
+   "zona": "Valpaços (Vila Real), Portugal",
+   "lat": 41.683306,
+   "lon": -7.218224,
+   "inicio": "via-ferrata.de «Startpunkt» 41.683306,-7.218224 · alpinverse/ferrataguide da 41.687,-7.2143 (a ~530 m): DISCREPANCIA de inicio sin resolver",
+   "campos": {
+    "K": "K3",
+    "kf": "⚠ DISCREPANCIA: B+ · KS2+ · port. AD (via-ferrata.de) / C (ferrataguide) / K3 (Mountain AdvenTours, operador) — se muestra K3, la más alta, por prudencia",
+    "lonm": 120,
+    "desn": 95,
+    "ps_lat": 41.6858,
+    "ps_lon": -7.2161,
+    "ps_fu": "ferrataguide/alpinverse, «Parking» (Barreiros, junto al cementerio; via-ferrata.de describe el mismo aparcamiento; Visit Alto Tâmega e Barroso da 41.685917,-7.215806) · https://ferrataguide.com/ferrata/Via_Ferrata_do_Raba%C3%A7al"
+   },
+   "fuentes": [
+    [
+     "via-ferrata.de",
+     "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-do-rabacal",
+     "KS2+ (B+, port. AD); 120 m de cable (2019); 95 Hm; parking en el cementerio de Barreiros"
+    ],
+    [
+     "ferrataguide (alpinverse)",
+     "https://ferrataguide.com/ferrata/Via_Ferrata_do_Raba%C3%A7al",
+     "C; 120 m; 95 m; inicio 41.687,-7.2143; parking 41.6858,-7.2161; abierta en 2019"
+    ],
+    [
+     "Mountain AdvenTours (operador, vía Adventure Collective)",
+     "https://app.advcollective.com/local-experts/via-ferrata-rabacal",
+     "K3; ascenso de casi 100 m"
+    ],
+    [
+     "Visit Alto Tâmega e Barroso",
+     "https://visitaltotamegaebarroso.pt/tour-item/via-ferrata/",
+     "Rua Principal, Barreiros (Valpaços); 41.685917,-7.215806; sin grado ni medidas"
+    ]
+   ],
+   "discrepancias": [
+    "Grado: KS2+ (via-ferrata.de) frente a C (ferrataguide) y K3 (operador). No resuelto.",
+    "Inicio: ~530 m entre via-ferrata.de y ferrataguide."
+   ],
+   "medidas": "120 m de cable y 95 m de desnivel: coinciden via-ferrata.de y ferrataguide (el operador habla de «casi 100 m» de ascenso).",
+   "estado": "Estado actual no verificado.",
+   "no_consultado": []
+  },
+  {
+   "id": "F-PT-0007",
+   "nombre": "Via Ferrata de Póvoa de Lanhoso (Monte do Pilar)",
+   "prov": "Braga",
+   "ccaa": "Portugal",
+   "zona": "Póvoa de Lanhoso (Braga), Portugal",
+   "lat": 41.586708,
+   "lon": -8.280547,
+   "inicio": "via-ferrata.de «Startpunkt» 41.586708,-8.280547; está a ~18 m del parking/punto de encuentro del operador (41.586689,-8.280336): es en la práctica el APARCAMIENTO, no el pie del cable (la vía empieza en una fisura de la roca y acaba en la cima del castillo). Inicio del cable sin coordenadas en ninguna fuente",
+   "campos": {
+    "K": "K1",
+    "kf": "A/B · KS1 · port. F (via-ferrata.de); K1 (Diver, operador)",
+    "lonm": 150,
+    "web": "https://www.diver.com.pt",
+    "restr": "Diver (operador, PDF 2025) la ofrece como actividad con monitores (mín. 8 años y 6 personas); via-ferrata.de dice que está abandonada y sin mantenimiento. No consta autorización de acceso libre: consulta al operador.",
+    "ps_lat": 41.586689,
+    "ps_lon": -8.280336,
+    "ps_fu": "Diver (operador), «Lugar de Porto de Bois - Oliveira», coordenadas del aparcamiento en su PDF 2025 · https://diver.com.pt/wp-content/uploads/2025/04/Via-ferrata-e-rapel-no-Monte-do-Pilar.pdf"
+   },
+   "fuentes": [
+    [
+     "via-ferrata.de",
+     "https://www.via-ferrata.de/klettersteige/topo/via-ferrata-de-povoa-de-lanhoso",
+     "KS1 (A/B, port. F); 150 m de cable (2012, Diver Lanhoso); «über die 60 Hm» y rápel de 55 Hm; «offengelassen und wird nicht mehr gepflegt»"
+    ],
+    [
+     "Diver (operador, PDF 2025)",
+     "https://diver.com.pt/wp-content/uploads/2025/04/Via-ferrata-e-rapel-no-Monte-do-Pilar.pdf",
+     "K1; «Mega Rappel» de 60 m o doble rápel de 2×30 m; aparcamiento 41.586689,-8.280336; con monitores"
+    ]
+   ],
+   "discrepancias": [
+    "Estado: abandonada sin mantenimiento (via-ferrata.de) frente a actividad guiada ofertada (Diver 2025). No resuelto."
+   ],
+   "medidas": "150 m de cable: solo via-ferrata.de. Desnivel: los 60 m que publica el operador son del RÁPEL, y los 60 Hm de via-ferrata.de no tienen confirmación independiente → desnivel VACÍO.",
+   "estado": "Ver Restricciones.",
+   "no_consultado": []
+  },
+  {
+   "id": "F-PT-0008",
+   "nombre": "Via Ferrata Teto do Mundo (Serra do Barroso)",
+   "prov": "Vila Real",
+   "ccaa": "Portugal",
+   "zona": "Serra do Barroso, Alto Rabagão (Vila Real), Portugal",
+   "lat": 41.7128,
+   "lon": -7.8277,
+   "inicio": "alpinverse/ferrataguide «Ferrata» (inicio)",
+   "campos": {
+    "K": "K3",
+    "kf": "C (alpinverse/ferrataguide: «mayormente B, con pasos C/K3»; climbing.place: C)",
+    "lonm": 153,
+    "ps_lat": 41.712,
+    "ps_lon": -7.8249,
+    "ps_fu": "alpinverse (antes ferrataguide), «Parking» (primera granja al SE de la presa por la M520; cartel «acesso à Ferrata Teto do Mundo») · https://alpinverse.com/en/ferrata/Ferrata_Teto_do_Mundo"
+   },
+   "fuentes": [
+    [
+     "alpinverse (antes ferrataguide)",
+     "https://alpinverse.com/en/ferrata/Ferrata_Teto_do_Mundo",
+     "C (mayormente B, pasos C/K3); 153 m; 100 m de desnivel; inicio 41.7128,-7.8277; parking 41.712,-7.8249; aproximación 10 min"
+    ],
+    [
+     "climbing.place",
+     "https://climbing.place/ferrata/detail/location/ferrata-teto-do-mundo-8769",
+     "C; 153 m; 100 m de desnivel total; 1 h"
+    ],
+    [
+     "CEITA (operador, vía Adventure Collective)",
+     "https://app.advcollective.com/local-experts/via-ferrata-ceita-portugal",
+     "cima a ~1.218 m; «la ferrata más alta de Portugal»; con puente colgante"
+    ],
+    [
+     "Câmara Municipal de Boticas (citada por la auditoría)",
+     "https://www.cm-boticas.pt/noticias/default.php?id=MU",
+     "no se pudo abrir desde este entorno"
+    ]
+   ],
+   "discrepancias": [
+    "Municipio: una reseña de alpinverse y el operador Mountain AdvenTours la sitúan en Boticas (Alturas do Barroso); el operador CEITA en Viade de Baixo/Fervidelas (Montalegre). No resuelto: la zona se deja como Serra do Barroso."
+   ],
+   "medidas": "153 m de longitud: alpinverse y climbing.place. Los 100 m son desnivel TOTAL según climbing.place (no consta que sea el tramo equipado) → desnivel VACÍO.",
+   "estado": "Estado actual no verificado (alpinverse «Good», sin fecha; reseñas: flechas de aproximación desvaídas).",
+   "no_consultado": [
+    "Fuente municipal de Boticas no accesible desde aquí; añadida con fuentes de terceros (alpinverse, climbing.place, operador)."
+   ]
+  }
+ ]
+}
