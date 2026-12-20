@@ -1,12 +1,13 @@
 {
  "v": 1,
- "generado": "2026-12-19T22:21:54Z",
+ "generado": "2026-12-20T01:13:31Z",
  "aludes": {
-  "generado": "2026-12-19T22:16:01Z",
+  "generado": "2026-12-20T01:09:35Z",
   "temporada": true,
   "vigilar": true,
-  "ultimo_boletin": "2026-12-19T22:09:00+01:00",
+  "ultimo_boletin": "2026-12-20T00:00:00+01:00",
   "activos": [
+   "aemet",
    "andorra",
    "aragon",
    "icgc",
