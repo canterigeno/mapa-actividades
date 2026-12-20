@@ -1,8 +1,8 @@
 {
  "v": 1,
- "generado": "2026-12-20T22:15:05Z",
+ "generado": "2026-12-20T22:41:04Z",
  "aludes": {
-  "generado": "2026-12-20T22:13:13Z",
+  "generado": "2026-12-20T22:31:56Z",
   "temporada": true,
   "vigilar": true,
   "ultimo_boletin": "2026-12-20T19:02:00+01:00",
@@ -16,12 +16,12 @@
   ],
   "errores": [],
   "max_horas": 24,
-  "vigente_hasta": "2026-12-21T23:00:00Z",
+  "vigente_hasta": "2026-12-21T22:59:59Z",
   "caducado": false
  },
  "datos_mapa": {
   "fecha": "2026-12-20T21:47:59Z",
-  "ultimo_cambio": "2026-12-20T11:59:35+00:00",
+  "ultimo_cambio": "2026-12-20T11:59:35Z",
   "max_horas": 72
  },
  "reglas": "Avisar si aludes.caducado es true con aludes.vigilar true (todos los boletines han caducado). Avisar también si se para: aludes.generado con más de 24 h cuando aludes.vigilar es true (diciembre–mayo o con boletines activos); datos_mapa.fecha con más de 3 días."
