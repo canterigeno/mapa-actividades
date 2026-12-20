@@ -1,3 +1,4 @@
+// CanterMaps v4.29 (2026-12-20, J5d, Rafael 11:38): casilla «Mostrar otros países» (apagada por defecto; fuera de España, Francia y Portugal sigue oculto, pero se puede ver todo). VERSION v4.28 → v4.29.
 // CanterMaps v4.28 (2026-12-19, PRUEBAS rama ocultar-paises-v1, J5c): VALIDACIÓN COMPLETA de paises.js antes de clasificar: filas = ny, cada fila texto entero de tramos que suma exactamente nx, total ny*nx, polígonos y listas de frontera bien formados; si algo no cuadra, mismo cierre que J5b (0 puntos + aviso con «Reintentar» + error en consola).
 // CanterMaps v4.27 (2026-12-19, PRUEBAS rama ocultar-paises-v1, J5b): el filtro de países FALLA EN CERRADO: si paises.js no carga o llega roto no se pinta ningún punto, aviso visible con «Reintentar» (borra la copia de paises.js y recarga) y mensaje en la consola; los sitios nuevos aprobados (edicion.js) también pasan por paisVisible.
 // CanterMaps v4.26 (2026-12-19, PRUEBAS rama ocultar-paises-v1, J5): SOLO ESPAÑA, PORTUGAL Y FRANCIA (decisión de Rafael 12:12): paisVisible() con paises.js filtra P, X, Y, EU, búsqueda de lugares y nombres; no se borra ninguna fila.
@@ -460,7 +461,10 @@ let P = [];  // puntos normalizados
 // Lo demás NO se borra: ninguna fila se toca, simplemente no se pinta ni entra en búsqueda, listados, filtros, contadores ni respaldo.
 // El país sale de la POSICIÓN (rejilla 0,05° + polígonos de Natural Earth, paises.js) y de una lista de dudosos de frontera (mo = se muestra, oc = se oculta;
 // clave lat,lon a 4 decimales) sacada del índice geo/ para no decidir a ciegas. PAIS_FILTRO = false devuelve el mundo entero.
-const PAIS_FILTRO = true;
+// J5d (2026-12-20, Rafael 11:38): «no quitar nada del mapa; si alguien lo quiere mirar, que lo mire». Por defecto sigue el filtro (cerrado, J5b); la casilla «Mostrar otros países» (#otrosPaises, apagada)
+// guarda 'cm-otros-paises' = 1 en localStorage y recarga la página: con ella encendida paisVisible devuelve el mundo entero (los datos se filtran al cargar, por eso se recarga).
+const OTROS_K = 'cm-otros-paises';
+const PAIS_FILTRO = (() => { try { return localStorage.getItem(OTROS_K) !== '1'; } catch (e) { return true; } })();
 // J5b (2026-12-19 14:31, Director): FALLA EN CERRADO. Si paises.js no se carga o llega roto, NO se pinta nada que no se haya podido clasificar (0 puntos), sale un aviso visible con botón de reintentar y queda en la consola.
 let PAISV_FALLO = null;
 const paisAvisoFallo = motivo => { PAISV_FALLO = motivo; try { console.error('[CanterMaps J5b] paises.js no disponible (' + motivo + '): no se muestra ningún punto hasta poder clasificar los países'); } catch (x) {}
@@ -495,6 +499,7 @@ function paisVisibleCrea(V) {
     for (const p of V.p) { const b = p.b; if (la >= b[0] && la <= b[2] && lo >= b[1] && lo <= b[3] && dentro(p.e, la, lo) && !p.h.some(h => dentro(h, la, lo))) return true; }
     return false; }; }
 const paisFiltra = l => PAIS_FILTRO ? l.filter(y => paisVisible(y.la, y.lo)) : l;   // J5: lista de puntos {la, lo}
+{ const c = document.getElementById('otrosPaises'); if (c) { c.checked = !PAIS_FILTRO; c.addEventListener('change', () => { try { if (c.checked) localStorage.setItem(OTROS_K, '1'); else localStorage.removeItem(OTROS_K); } catch (e) {} location.reload(); }); } }   // J5d
 // E-114a (v1.60, criterio de Rafael 2026-11-29): cueva «sin información» = sin topografía y sin desarrollo, profundidad, desnivel, recorrido
 // ni longitud en la ficha (solo «cueva del catálogo, cota X»). Siguen en la tabla, pero ocultas por defecto: casilla #sinInfo para verlas.
 const SI_RE = /(?:(?:desarrollo|desenvolvimento|d[eé]veloppement|recorrido|recorregut|longitud|longueur|comprimento|extensi[oó]n|extens[aã]o|profundidad|profundidade|profondeur|desnivel|desnivell|desn[ií]vel|d[eé]nivel[ée]?)[^0-9]{0,14}\d|\d[^a-z0-9]{0,8}m?[^a-z0-9]{0,4}(?:de\s+)?(?:desarrollo|desenvolvimento|recorrido|recorregut|longitud|longueur|comprimento|profundidad|profundidade|profondeur|desnivel|desnivell|desn[ií]vel))/i; let NSI = 0, NND = 0;
@@ -3508,7 +3513,7 @@ function selMigra(c) {   // selección guardada por la v1.88 (casillas internas)
 var SEL_LISTO = false, SEL_FUERA = false;
 const SEL_K = 'e114-seleccion-v1';
 function selClave(e) { return e.id ? '#' + e.id : (e.className.split(' ')[0] || '?') + ':' + e.value; }
-function selCampos() { return [...document.querySelectorAll('#side input[type=checkbox], #side select, #side input.rnum')].filter(e => !['cc', 'pr', 'mu', 'rad', 'radSin', 'radR'].includes(e.id) && !e.closest('#yInt') && !e.closest('#ccPick') && !e.classList.contains('almNoSel')); }   // v3.68: la capa de aludes guarda su estado aparte (aludes-meteo.js)
+function selCampos() { return [...document.querySelectorAll('#side input[type=checkbox], #side select, #side input.rnum')].filter(e => !['cc', 'pr', 'mu', 'rad', 'radSin', 'radR', 'otrosPaises'].includes(e.id) && !e.closest('#yInt') && !e.closest('#ccPick') && !e.classList.contains('almNoSel')); }   // v3.68: la capa de aludes guarda su estado aparte (aludes-meteo.js)
 function selLee() { try { return JSON.parse(localStorage.getItem(SEL_K) || 'null'); } catch (e) { return null; } }
 function selGeoNombres() {   // v2.63: {ps: [ISO], rs: [[ISO, región]], ms: [[ISO, región, municipio]]} o null
   const L0 = GEO.L; if (!L0) { const v = selLee(); return (v && v.g) || null; }
