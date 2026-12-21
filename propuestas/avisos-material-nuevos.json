@@ -97,10 +97,26 @@
    "titulo": "serie h500 — un nombre limité de harnais de la série h500 pourraient avoir été assemblés avec (2026-01-28)",
    "origen": "RappelConso",
    "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-21",
+   "marca": "ICAR (Comisión Internacional de Socorro Alpino)",
+   "url": "https://www.alpine-rescue.org/articles/1981--recall-arcterix-avalanche-airbag-backpacks-with-litric-system-2026",
+   "titulo": "",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
+  },
+  {
+   "detectado": "2026-12-21",
+   "marca": "ICAR (Comisión Internacional de Socorro Alpino)",
+   "url": "https://www.alpine-rescue.org/articles/1980--recall-ortovox-avalanche-airbag-backpacks-with-litric-system",
+   "titulo": "",
+   "origen": "índice de la marca",
+   "estado": "por revisar"
   }
  ],
  "descartados": [],
- "ultima_revision": "2026-12-15",
+ "ultima_revision": "2026-12-21",
  "problemas_ultima_revision": [
   "Petzl: https://www.petzl.com/US/en/Sport/safety-alerts → HTTP Error 403: Forbidden",
   "DAV (club alpino alemán): robots.txt no permite https://www.alpenverein.de/thema/rueckrufe-warnhinweise"
