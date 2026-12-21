@@ -1,11 +1,11 @@
 {
  "v": 1,
- "generado": "2026-12-20T22:41:04Z",
+ "generado": "2026-12-21T02:19:44Z",
  "aludes": {
-  "generado": "2026-12-20T22:31:56Z",
+  "generado": "2026-12-21T02:17:04Z",
   "temporada": true,
   "vigilar": true,
-  "ultimo_boletin": "2026-12-20T19:02:00+01:00",
+  "ultimo_boletin": "2026-12-21T00:00:00+01:00",
   "activos": [
    "aemet",
    "andorra",
@@ -16,7 +16,7 @@
   ],
   "errores": [],
   "max_horas": 24,
-  "vigente_hasta": "2026-12-21T22:59:59Z",
+  "vigente_hasta": "2026-12-22T14:59:59Z",
   "caducado": false
  },
  "datos_mapa": {
