@@ -1,13 +1,12 @@
 {
  "v": 1,
- "generado": "2026-12-21T19:16:31Z",
+ "generado": "2026-12-22T01:42:44Z",
  "aludes": {
-  "generado": "2026-12-21T19:13:30Z",
+  "generado": "2026-12-22T01:35:43Z",
   "temporada": true,
   "vigilar": true,
-  "ultimo_boletin": "2026-12-21T17:00:00+01:00",
+  "ultimo_boletin": "2026-12-22T00:00:00+01:00",
   "activos": [
-   "aemet",
    "andorra",
    "aragon",
    "icgc",
@@ -16,11 +15,11 @@
   ],
   "errores": [],
   "max_horas": 24,
-  "vigente_hasta": "2026-12-22T22:59:59Z",
+  "vigente_hasta": "2026-12-23T14:59:59Z",
   "caducado": false
  },
  "datos_mapa": {
-  "fecha": "2026-12-21T15:50:27Z",
+  "fecha": "2026-12-22T00:51:05Z",
   "ultimo_cambio": "2026-12-21T11:42:01Z",
   "max_horas": 72
  },
