@@ -1,8 +1,8 @@
 {
  "v": 1,
- "generado": "2026-12-22T17:03:33Z",
+ "generado": "2026-12-22T22:11:10Z",
  "aludes": {
-  "generado": "2026-12-22T16:56:05Z",
+  "generado": "2026-12-22T22:07:25Z",
   "temporada": true,
   "vigilar": true,
   "ultimo_boletin": "2026-12-22T16:00:00+01:00",
@@ -13,7 +13,9 @@
    "lauegi",
    "meteofrance"
   ],
-  "errores": [],
+  "errores": [
+   "eaws"
+  ],
   "max_horas": 24,
   "vigente_hasta": "2026-12-23T23:00:00Z",
   "caducado": false
