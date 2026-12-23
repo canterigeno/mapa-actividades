@@ -1194,6 +1194,123 @@
    "titulo": "Cintas exprés DuraDraw – aviso del 30/08/2018 según la lista de la UIAA",
    "url": "https://www.theuiaa.org/safety/safety-recalls/",
    "revisado": "2026-12-13 12:35 (Madrid)"
+  },
+  {
+   "marca": "ICAR (Comisión Internacional de Socorro Alpino)",
+   "titulo": "Filter",
+   "url": "https://www.alpine-rescue.org/menus/filters?path=%2Ftopics%2F33--warnings-and-recalls&target=.filterable-list--filter-menu-button%2C+.filterable-list--list",
+   "revisado": "2026-12-24 (piloto 1)",
+   "lista": "nuevos",
+   "clasificacion": "ruido",
+   "motivo": "El enlace es el menú de filtros de la ICAR (página 'Filter'), no un aviso. Ruido del rastreador."
+  },
+  {
+   "marca": "ICAR (Comisión Internacional de Socorro Alpino)",
+   "titulo": "",
+   "url": "https://www.alpine-rescue.org/articles/1910--recall-namah-ropes",
+   "revisado": "2026-12-24 (piloto 1)",
+   "lista": "nuevos",
+   "clasificacion": "ya_publicado",
+   "motivo": "Duplicado: ICAR reproduce el recall Namah Lynx/Genius 8.4 mm (12-11-2026, lotes NL-8.4-5413-…), ya publicado como namah-ropes-lynx-8-4-mm-y-genius-8-4-mm-cu-2026 (fuente UIAA, 15-09-2026). Podría añadirse esta URL como url_comprobar secundaria."
+  },
+  {
+   "marca": "ICAR (Comisión Internacional de Socorro Alpino)",
+   "titulo": "",
+   "url": "https://www.alpine-rescue.org/articles/1893--recall-technical-ice-axes-from-c-a-m-p",
+   "revisado": "2026-12-24 (piloto 1)",
+   "lista": "nuevos",
+   "clasificacion": "ya_publicado",
+   "motivo": "Duplicado: ICAR (29-09-2026) reproduce el aviso CAMP X-Dream / X-Dream Total Dry / X-All Mountain, ya publicado como camp-x-dream-3570-x-dream-total-dry-2026 (CPSC)."
+  },
+  {
+   "marca": "ICAR (Comisión Internacional de Socorro Alpino)",
+   "titulo": "",
+   "url": "https://www.alpine-rescue.org/articles/1873--recall-simond-recalls-alpinism-vertika-quickdraws",
+   "revisado": "2026-12-24 (piloto 1)",
+   "lista": "nuevos",
+   "clasificacion": "ya_publicado",
+   "motivo": "Duplicado: ICAR (09-08-2026) reproduce el recall Simond Alpinism/Vertika (gatillo de alambre), ya publicado como simond-decathl-cintas-expres-alpinism-11-cm-4-2026. Comprobar solo que Vertika (5499689, 5500194) esté cubierto en 'afectados'."
+  },
+  {
+   "marca": "ICAR (Comisión Internacional de Socorro Alpino)",
+   "titulo": "",
+   "url": "https://www.alpine-rescue.org/articles/1788--product-recall-for-safety-reasons-recall-of-nomic-u021aa00-and-ergonomic-u022aa00-ice-axes",
+   "revisado": "2026-12-24 (piloto 1)",
+   "lista": "nuevos",
+   "clasificacion": "ya_publicado",
+   "motivo": "Duplicado: ICAR (04-03-2026) enlaza el aviso de Petzl NOMIC/ERGONOMIC 23-02-2026, ya publicado como petzl-nomic-u021aa00-y-ergonomic-u02-2026."
+  },
+  {
+   "marca": "ICAR (Comisión Internacional de Socorro Alpino)",
+   "titulo": "",
+   "url": "https://www.alpine-rescue.org/articles/1787--product-recall-for-safety-reasons-astro-and-canyon-guide-harness-safety-alert-replacement-of-the-ventral-d-ring",
+   "revisado": "2026-12-24 (piloto 1)",
+   "lista": "nuevos",
+   "clasificacion": "ya_publicado",
+   "motivo": "Duplicado: ICAR (04-03-2026) enlaza el aviso Petzl ASTRO/CANYON GUIDE (D-ring ventral) 23-02-2026, ya publicado como petzl-astro-bod-fast-astro-sit-fast--2026."
+  },
+  {
+   "marca": "ICAR (Comisión Internacional de Socorro Alpino)",
+   "titulo": "",
+   "url": "https://www.alpine-rescue.org/articles/1750--product-recall-for-safety-reasons-simond-probe-ski-touring-240cm-and-probe-ski-touring-280cm",
+   "revisado": "2026-12-24 (piloto 1)",
+   "lista": "nuevos",
+   "clasificacion": "ya_publicado",
+   "motivo": "Duplicado: ICAR (04-02-2026) reproduce el recall Simond Probe Ski Touring 240/280 cm, ya publicado como simond-decathl-sonda-de-avalanchas-probe-ski--2026."
+  },
+  {
+   "marca": "ICAR (Comisión Internacional de Socorro Alpino)",
+   "titulo": "",
+   "url": "https://www.alpine-rescue.org/articles/1695--product-recall-for-safety-reasons-sunrise-9-2mm-50m-dynamic-rope",
+   "revisado": "2026-12-24 (piloto 1)",
+   "lista": "nuevos",
+   "clasificacion": "ya_publicado",
+   "motivo": "Duplicado: ICAR (29-10-2025) reproduce el recall Béal Sunrise 9.2 mm 50 m (lote A01235824, 7 cuerdas), ya publicado como beal-sunrise-9-2-mm-50-m-cuerda-din-2025."
+  },
+  {
+   "marca": "ICAR (Comisión Internacional de Socorro Alpino)",
+   "titulo": "",
+   "url": "https://www.alpine-rescue.org/articles/1689--recall-for-inspection-nimbus-lock-carabiner",
+   "revisado": "2026-12-24 (piloto 1)",
+   "lista": "nuevos",
+   "clasificacion": "ya_publicado",
+   "motivo": "Duplicado: ICAR (18-10-2025) reproduce el aviso CAMP Nimbus Lock (muelle de la puerta), ya publicado como camp-nimbus-lock-suelto-o-en-packs--2025."
+  },
+  {
+   "marca": "ICAR (Comisión Internacional de Socorro Alpino)",
+   "titulo": "",
+   "url": "https://www.alpine-rescue.org/articles/1688--safety-warning-rings-with-welded-joints-fa-lappas",
+   "revisado": "2026-12-24 (piloto 1)",
+   "lista": "nuevos",
+   "clasificacion": "ya_publicado",
+   "motivo": "Duplicado: ICAR (18-10-2025) reproduce el aviso Lappas anillas soldadas (zona afectada por calor, lotes ago-2021/dic-2022), ya publicado como lappas-anillas-soldadas-de-inox-316l-2025."
+  },
+  {
+   "marca": "Sidas",
+   "titulo": "ctrwalk16_02 : walk traction  s - 3661267085734¤ctrwalk16_03 : walk traction  m - 3661267085741¤ctrwalk16_04 : walk trac — casse / detachement des crampons (2026-01-12)",
+   "url": "https://rappel.conso.gouv.fr/fiche-rappel/20960/interne",
+   "revisado": "2026-12-24 (piloto 1)",
+   "lista": "nuevos",
+   "clasificacion": "fuera_de_alcance",
+   "motivo": "Fuera de alcance: ficha real de RappelConso (API oficial data.economie.gouv.fr: Sidas Walk Traction S-XL, 12-01-2026, rotura/desprendimiento de los crampones) pero es un antideslizante de calzado para caminar en nieve/hielo, no material de escalada o montaña técnica. La web rappel.conso.gouv.fr estaba 'en maintenance'; se verificó por la API."
+  },
+  {
+   "marca": "ICAR (Comisión Internacional de Socorro Alpino)",
+   "titulo": "",
+   "url": "https://www.alpine-rescue.org/articles/1981--recall-arcterix-avalanche-airbag-backpacks-with-litric-system-2026",
+   "revisado": "2026-12-24 (piloto 1)",
+   "lista": "nuevos",
+   "clasificacion": "ya_publicado",
+   "motivo": "Publicado el 2026-12-24 en avisos-material.json."
+  },
+  {
+   "marca": "ICAR (Comisión Internacional de Socorro Alpino)",
+   "titulo": "",
+   "url": "https://www.alpine-rescue.org/articles/1980--recall-ortovox-avalanche-airbag-backpacks-with-litric-system",
+   "revisado": "2026-12-24 (piloto 1)",
+   "lista": "nuevos",
+   "clasificacion": "ya_publicado",
+   "motivo": "Publicado el 2026-12-24 en avisos-material.json."
   }
  ]
 }
