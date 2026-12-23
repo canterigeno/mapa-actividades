@@ -1,21 +1,20 @@
 {
  "v": 1,
- "generado": "2026-12-23T18:06:10Z",
+ "generado": "2026-12-23T23:15:34Z",
  "aludes": {
-  "generado": "2026-12-23T17:56:56Z",
+  "generado": "2026-12-23T23:11:05Z",
   "temporada": true,
   "vigilar": true,
-  "ultimo_boletin": "2026-12-23T17:00:00+01:00",
+  "ultimo_boletin": "2026-12-24T00:00:00+01:00",
   "activos": [
    "andorra",
    "aragon",
    "icgc",
-   "lauegi",
    "meteofrance"
   ],
   "errores": [],
   "max_horas": 24,
-  "vigente_hasta": "2026-12-24T23:00:00Z",
+  "vigente_hasta": "2026-12-25T14:59:59Z",
   "caducado": false
  },
  "datos_mapa": {
