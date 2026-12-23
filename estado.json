@@ -1,11 +1,11 @@
 {
  "v": 1,
- "generado": "2026-12-22T22:11:10Z",
+ "generado": "2026-12-23T02:37:33Z",
  "aludes": {
-  "generado": "2026-12-22T22:07:25Z",
+  "generado": "2026-12-23T02:32:34Z",
   "temporada": true,
   "vigilar": true,
-  "ultimo_boletin": "2026-12-22T16:00:00+01:00",
+  "ultimo_boletin": "2026-12-23T00:00:00+01:00",
   "activos": [
    "andorra",
    "aragon",
@@ -13,15 +13,13 @@
    "lauegi",
    "meteofrance"
   ],
-  "errores": [
-   "eaws"
-  ],
+  "errores": [],
   "max_horas": 24,
-  "vigente_hasta": "2026-12-23T23:00:00Z",
+  "vigente_hasta": "2026-12-24T14:59:59Z",
   "caducado": false
  },
  "datos_mapa": {
-  "fecha": "2026-12-22T14:24:24Z",
+  "fecha": "2026-12-22T23:21:40Z",
   "ultimo_cambio": "2026-12-21T11:42:01Z",
   "max_horas": 72
  },
