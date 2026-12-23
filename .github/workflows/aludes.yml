@@ -12,6 +12,9 @@ on:
     - cron: '17 * * 12 *'
     - cron: '17 * * 1-5 *'
     - cron: '47 */6 * 6-11 *'
+    # Refuerzo en ensayo (2026-12-24, solo PRUEBAS): GitHub lanza pocas de las ejecuciones programadas y con horas de retraso;
+    # más intentos en las horas en que salen los boletines. Si no mejora, quitar esta línea.
+    - cron: '2,32,47 14-19 * 12,1-5 *'
   workflow_dispatch: {}
 permissions: {contents: write, actions: read}
 concurrency: {group: aludes-paquete, cancel-in-progress: false}
