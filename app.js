@@ -2821,7 +2821,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v4.23';
+const APP_V = 'v4.31';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
@@ -4331,6 +4331,21 @@ function vfCierra() {
   if (history.state && history.state.fil) history.back(); else ponModo('mapa', true);
 }
 $('btnFil').addEventListener('click', vfAbre);
+// v4.31 (encargo de Rafael 2026-12-22 11:01): AVISO DE LOS FILTROS la primera vez. Sale cuando no hay otra ventana delante, se quita al
+// tocarlo (o al abrir los filtros) o a los 60 s y no vuelve a salir en este navegador.
+(() => {
+  const K = 'cm-aviso-filtros', el = $('avisoFil'); if (!el) return;
+  try { if (localStorage.getItem(K)) return; } catch (e) {}
+  let reloj = 0, hecho = false;
+  const guarda = () => { try { localStorage.setItem(K, '1'); } catch (e) {} };
+  const fin = () => { hecho = true; el.hidden = true; clearTimeout(reloj); guarda(); };
+  el.addEventListener('click', fin); $('btnFil').addEventListener('click', fin);
+  const mira = () => { if (hecho) return;
+    const otro = [...document.querySelectorAll('[role=dialog]')].some(d => !d.hidden && getComputedStyle(d).display !== 'none');
+    if (otro) { setTimeout(mira, 1000); return; }
+    el.hidden = false; guarda(); reloj = setTimeout(fin, 60000); };
+  setTimeout(mira, 1500);
+})();
 ['filMapa', 'filMapa2'].forEach(id => $(id).addEventListener('click', vfCierra));
 window.addEventListener('popstate', () => { if ($('app').classList.contains('m-filtros')) ponModo('mapa', true); });
 $('btnLocM').addEventListener('click', () => yoPulsa(true));

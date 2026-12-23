@@ -258,6 +258,7 @@ CMI18N.carga("en", {
 "Los que has enviado desde este móvil con la mariquita. Código de este móvil: <1/> (va en cada aviso; así se sabe que son del mismo móvil).":"The ones you’ve sent from this phone with the ladybird. This phone’s code: <1/> (it goes in every report, so we know they come from the same phone).",
 "Guardar el mapa en el móvil":"Save the map on your phone",
 "Abrir los filtros":"Open the filters",
+"Filtra aquí por tipo y dificultad":"Filter here by type and difficulty",
 "Radio de búsqueda alrededor de la chincheta":"Search radius around the pin",
 "Avisar de un fallo (algo no funciona)":"Report a bug (something isn’t working)",
 "Quitar el filtro de lugar":"Remove the place filter",

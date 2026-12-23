@@ -257,6 +257,7 @@ CMI18N.carga("fr", {
 "Los que has enviado desde este móvil con la mariquita. Código de este móvil: <1/> (va en cada aviso; así se sabe que son del mismo móvil).":"Ceux que vous avez envoyés depuis ce téléphone avec la coccinelle. Code de ce téléphone : <1/> (il figure dans chaque signalement ; on sait ainsi qu’ils viennent du même téléphone).",
 "Guardar el mapa en el móvil":"Enregistrer la carte sur le téléphone",
 "Abrir los filtros":"Ouvrir les filtres",
+"Filtra aquí por tipo y dificultad":"Filtrez ici par type et difficulté",
 "Radio de búsqueda alrededor de la chincheta":"Rayon de recherche autour de la punaise",
 "Avisar de un fallo (algo no funciona)":"Signaler un bug (quelque chose ne fonctionne pas)",
 "Quitar el filtro de lugar":"Retirer le filtre de lieu",

@@ -233,6 +233,7 @@ CMI18N.carga("pt", {
 "Los que has enviado desde este móvil con la mariquita. Código de este móvil: <1/> (va en cada aviso; así se sabe que son del mismo móvil).":"Os que enviaste deste telemóvel com a joaninha. Código deste telemóvel: <1/> (vai em cada aviso; assim sabe-se que são do mesmo telemóvel).",
 "Guardar el mapa en el móvil":"Guardar o mapa no telemóvel",
 "Abrir los filtros":"Abrir os filtros",
+"Filtra aquí por tipo y dificultad":"Filtre aqui por tipo e dificuldade",
 "Radio de búsqueda alrededor de la chincheta":"Raio de pesquisa à volta do alfinete",
 "Avisar de un fallo (algo no funciona)":"Avisar de uma falha (algo não funciona)",
 "Quitar el filtro de lugar":"Remover o filtro de lugar",
