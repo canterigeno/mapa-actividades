@@ -117,6 +117,31 @@ for o in C:
     print('NOMBRE',r[4],r[2],'→',n,'|',o['com'])
     while len(r)<17: r.append(None)
     r[3]=n; r[8]=r[8] or web(o); X=r[16] if isinstance(r[16],dict) else {}; X.update({'dt':o['uri'],'df':o['fe']}); r[16]=X; st['nombre puesto']+=1
+# tanda 2: albergues de etapa y de peregrinos (tipo r)
+AL=rd(f'{D}/propuestas/datatourisme-albergues.json')['rows']
+for o in AL:
+    la,lo=o['la'],o['lo']; k=cel(la,lo); c,g=celda(k); idf='dta'+hashlib.sha1(o['uri'].encode()).hexdigest()[:10].upper()
+    if any(r[4]==idf for r in c['rows']): st['ya']+=1; continue
+    cerca=[(r[3],r[2],round(hav(la,lo,r[0],r[1]))) for r in c['rows'] if r[2] in 'rl' and hav(la,lo,r[0],r[1])<=1000]
+    if cerca: print('CERCA',o['n'],cerca)
+    c['rows'].append([la,lo,'r',o['n'],idf,None,o['cap'],None,o['web'],None,None,None,None,o['d'],None,'dta',{'dt':o['uri'],'df':o['fe']}])
+    ri=REG[o['com'][:2]][0]; muni=o['com'].split('#')[1]; key=(ri,muni)
+    if key not in MU: MU[key]=len(L['municipios']); L['municipios'].append([ri,muni,0]); st['municipio nuevo']+=1
+    g['i'].append(MU[key]); L['municipios'][MU[key]][2]+=1; L['regiones'][ri][2]+=1; L['paises'][FRA][2]+=1
+    if k not in L['regiones'][ri][3]: L['regiones'][ri][3]=sorted(L['regiones'][ri][3]+[k])
+    st['alta r']+=1
+# web oficial para filas de OSM que no la tienen (única a ≤300 m y con el mismo nombre)
+STOP=set("camping aire de des du la le les et en au aux stationnement service services pour car cars naturelle municipal municipale flower yelloh village domaine chateau ferme communale park parking accueil bivouac".split())
+def tok(x):
+    x=unicodedata.normalize('NFD',(x or '').lower()); x=''.join(q for q in x if not unicodedata.combining(q)); return {w for w in re.split(r'[^a-z0-9]+',x) if len(w)>2 and w not in STOP}
+for o in C:
+    k=cel(o['la'],o['lo'])
+    if o['uri'] in usados or not web(o) or not os.path.exists(f'{D}/eu/c/{k}.json') or re.search('booking|airbnb|elloha|google|secureholiday',web(o)): continue
+    c,g=celda(k); h=[r for r in c['rows'] if r[2]==o['t'] and re.match(r'[nwr]\d',r[4]) and hav(o['la'],o['lo'],r[0],r[1])<=300]
+    if len(h)!=1 or (len(h[0])>8 and h[0][8]) or not tok(o['nom'])&tok(h[0][3]): continue
+    r=h[0]
+    while len(r)<17: r.append(None)
+    r[8]=web(o); X=r[16] if isinstance(r[16],dict) else {}; X.update({'dt':o['uri'],'df':o['fe']}); r[16]=X; st['web puesta']+=1; print('WEB',r[3],'|',o['nom'],'|',r[8])
 # Portugal: abrigos sin guarda que figuraban como refugio guardado
 for k in ('41_-7','41_-8','41_-9'):
     c,g=celda(k)
