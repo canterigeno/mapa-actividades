@@ -11,6 +11,8 @@ Campos:
   aludes.vigilar           true si HOY hay que vigilar los aludes (temporada, o mes de diciembre a mayo)
   aludes.ultimo_boletin    hora de publicación del boletín más reciente
   aludes.errores           fuentes que fallaron en la última pasada (se conserva su último dato)
+  aludes.fuentes           por fuente: estado (vigente/parcial/caducado/fuera_temporada/fallo_descarga), vigentes, zonas, descarga_ok, hasta
+  aludes.sin_cobertura     fuentes en parcial, caducado o fallo_descarga (informativo: el aviso a Rafael sigue las reglas de abajo)
   datos_mapa.fecha         última pasada correcta del workflow «Trozos de datos» (corre cada 6 h: comprueba y regenera los datos del mapa)
   datos_mapa.ultimo_cambio último commit que cambió los datos del mapa (datos.json, trozos/, capas.json, invierno.json…) — informativo
   reglas                   las reglas de aviso, para no tener que recordarlas
@@ -38,6 +40,40 @@ for _h in _hastas(a, []):
     try: _hs.append(dt.datetime.fromisoformat(_h.replace('Z', '+00:00')).astimezone(dt.timezone.utc))
     except Exception: pass
 vigente_hasta = max(_hs).replace(microsecond=0) if _hs else None
+
+def _fecha(s):
+    try: return dt.datetime.fromisoformat(s.replace('Z', '+00:00')).astimezone(dt.timezone.utc)
+    except Exception: return None
+
+
+def cobertura(paq, momento):
+    """E-056 (2026-12-24, caso de Dot): vigencia POR FUENTE; descargar bien no significa tener boletín vigente.
+    vigente = todas las microzonas con boletín sin caducar; parcial = algunas; caducado = ninguna y caducó hace 72 h o menos;
+    fuera_temporada = sin boletines o caducados hace más de 72 h; fallo_descarga = la última descarga falló y no queda nada vigente."""
+    out = {}
+    for k, f in (paq.get('f') or {}).items():
+        if k == 'eaws':   # agregador de otras fuentes: sus zonas no son un servicio propio
+            continue
+        zonas = (paq.get('b') or {}).get(k) or {}
+        fines = []
+        for lista in zonas.values():
+            hs = [d for d in (_fecha(x.get('hasta') or '') for x in lista if isinstance(x, dict)) if d]
+            if hs: fines.append(max(hs))
+        vig = sum(1 for h in fines if h > momento)
+        if not fines:
+            if zonas: continue   # fuente sin fecha de fin: no se puede juzgar
+            est = 'fuera_temporada' if f.get('ok') else 'fallo_descarga'
+        elif vig == len(zonas): est = 'vigente'
+        elif vig: est = 'parcial'
+        elif not f.get('ok'): est = 'fallo_descarga'
+        elif momento - max(fines) <= dt.timedelta(hours=72): est = 'caducado'
+        else: est = 'fuera_temporada'
+        out[k] = {'estado': est, 'vigentes': vig, 'zonas': len(zonas), 'descarga_ok': bool(f.get('ok')),
+                  'hasta': iso(max(fines).replace(microsecond=0)) if fines else None}
+    return out
+
+
+_cob = cobertura(a, _fecha(os.environ.get('ALUDES_AHORA') or '') or ahora)
 trozos = None
 tok, rep = os.environ.get('GITHUB_TOKEN'), os.environ.get('GITHUB_REPOSITORY', 'canterigeno/mapa-actividades')
 if tok:
@@ -73,6 +109,8 @@ e = {
         'max_horas': 24,
         'vigente_hasta': iso(vigente_hasta),   # el boletín que más dura: si ya pasó, NO hay ningún boletín vigente
         'caducado': bool(vigente_hasta and vigente_hasta < ahora),
+        'fuentes': _cob,   # E-056: vigencia por fuente en el momento de escribir este archivo
+        'sin_cobertura': sorted(k for k, v in _cob.items() if v['estado'] in ('parcial', 'caducado', 'fallo_descarga')),
     },
     'datos_mapa': {'fecha': trozos, 'ultimo_cambio': cambio, 'max_horas': 72},
     'reglas': 'Avisar si aludes.caducado es true con aludes.vigilar true (todos los boletines han caducado). Avisar también si se para: aludes.generado con más de 24 h cuando aludes.vigilar es true (diciembre–mayo o con boletines activos); datos_mapa.fecha con más de 3 días.',
