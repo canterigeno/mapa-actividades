@@ -1,11 +1,11 @@
 {
  "v": 1,
- "generado": "2026-12-24T11:45:30Z",
+ "generado": "2026-12-24T19:02:51Z",
  "aludes": {
-  "generado": "2026-12-24T11:39:15Z",
+  "generado": "2026-12-24T18:53:49Z",
   "temporada": true,
   "vigilar": true,
-  "ultimo_boletin": "2026-12-24T00:00:00+01:00",
+  "ultimo_boletin": "2026-12-24T17:00:00+01:00",
   "activos": [
    "andorra",
    "aragon",
@@ -14,7 +14,7 @@
   ],
   "errores": [],
   "max_horas": 24,
-  "vigente_hasta": "2026-12-25T14:59:59Z",
+  "vigente_hasta": "2026-12-25T23:00:00Z",
   "caducado": false,
   "fuentes": {
    "lauegi": {
@@ -29,14 +29,14 @@
     "vigentes": 7,
     "zonas": 7,
     "descarga_ok": true,
-    "hasta": "2026-12-24T22:59:59Z"
+    "hasta": "2026-12-25T22:59:59Z"
    },
    "aragon": {
     "estado": "vigente",
     "vigentes": 20,
     "zonas": 20,
     "descarga_ok": true,
-    "hasta": "2026-12-24T16:00:00Z"
+    "hasta": "2026-12-25T16:00:00Z"
    },
    "aemet": {
     "estado": "fuera_temporada",
@@ -57,7 +57,7 @@
     "vigentes": 35,
     "zonas": 35,
     "descarga_ok": true,
-    "hasta": "2026-12-24T17:00:00Z"
+    "hasta": "2026-12-25T17:00:00Z"
    },
    "aemetCat": {
     "estado": "fuera_temporada",
@@ -93,7 +93,7 @@
   ]
  },
  "datos_mapa": {
-  "fecha": "2026-12-24T06:26:35Z",
+  "fecha": "2026-12-24T18:58:59Z",
   "ultimo_cambio": "2026-12-21T11:42:01Z",
   "max_horas": 72
  },
