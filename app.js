@@ -482,7 +482,7 @@ const paisVisible = (() => { if (!PAIS_FILTRO) return () => true; const V = wind
 function paisVisibleCrea(V) {
   const [la0, lo0, st, ny, nx] = V.rej, g = new Uint8Array(ny * nx); let k = 0;
   // J5c (2026-12-19, Dot 15:45): VALIDACIÓN COMPLETA antes de clasificar. Cada fila debe ser texto entero de tramos «letra+número» (a/b/c) que sumen EXACTAMENTE nx (una fila vacía, corta, larga o con basura NO vale); filas = ny; y cada polígono con caja y anillos de pares numéricos. Si algo no cuadra se lanza error y se cierra en cerrado (0 puntos + aviso + consola), igual que J5b.
-  if (!(Number.isInteger(ny) && Number.isInteger(nx) && ny > 0 && nx > 0 && V.g.length === ny)) throw new Error('rejilla: dimensiones');
+  if (!(Number.isInteger(ny) && Number.isInteger(nx) && ny > 0 && nx > 0 && V.g.length === ny && st > 0 && st <= 1)) throw new Error('rejilla: dimensiones o paso');   /* v4.32 (Dot 19-12 17:45): paso 0 dejaba el mapa vacío sin aviso */
   V.g.forEach((row, f) => { if (typeof row !== 'string' || !/^(?:[abc]\d+)+$/.test(row)) throw new Error('rejilla: fila ' + f + ' vacía o mal formada'); let sf = 0; for (const m of row.matchAll(/([abc])(\d+)/g)) { const n = +m[2]; g.fill(m[1].charCodeAt(0) - 97, k, k + n); k += n; sf += n; } if (sf !== nx) throw new Error('rejilla: fila ' + f + ' suma ' + sf + ' y debe sumar ' + nx); });
   if (k !== ny * nx) throw new Error('rejilla: total ' + k + ' distinto de ' + ny * nx);
   const par = a => Array.isArray(a) && a.length >= 6 && a.length % 2 === 0 && a.every(Number.isFinite);
@@ -2821,7 +2821,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v4.31';
+const APP_V = 'v4.32';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
