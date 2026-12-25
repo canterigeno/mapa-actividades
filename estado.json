@@ -1,11 +1,11 @@
 {
  "v": 1,
- "generado": "2026-12-25T14:19:17Z",
+ "generado": "2026-12-25T15:21:52Z",
  "aludes": {
-  "generado": "2026-12-25T14:17:44Z",
+  "generado": "2026-12-25T15:17:42Z",
   "temporada": true,
   "vigilar": true,
-  "ultimo_boletin": "2026-12-25T00:00:00+01:00",
+  "ultimo_boletin": "2026-12-25T16:00:00+01:00",
   "activos": [
    "andorra",
    "aragon",
@@ -14,7 +14,7 @@
   ],
   "errores": [],
   "max_horas": 24,
-  "vigente_hasta": "2026-12-26T14:59:59Z",
+  "vigente_hasta": "2026-12-26T23:00:00Z",
   "caducado": false,
   "fuentes": {
    "lauegi": {
@@ -57,7 +57,7 @@
     "vigentes": 35,
     "zonas": 35,
     "descarga_ok": true,
-    "hasta": "2026-12-25T17:00:00Z"
+    "hasta": "2026-12-26T17:00:00Z"
    },
    "aemetCat": {
     "estado": "fuera_temporada",
