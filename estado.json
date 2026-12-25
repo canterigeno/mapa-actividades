@@ -1,8 +1,8 @@
 {
  "v": 1,
- "generado": "2026-12-25T20:40:42Z",
+ "generado": "2026-12-25T21:25:58Z",
  "aludes": {
-  "generado": "2026-12-25T20:37:47Z",
+  "generado": "2026-12-25T21:17:51Z",
   "temporada": true,
   "vigilar": true,
   "ultimo_boletin": "2026-12-25T16:00:00+01:00",
@@ -14,7 +14,7 @@
   ],
   "errores": [],
   "max_horas": 24,
-  "vigente_hasta": "2026-12-26T17:00:00Z",
+  "vigente_hasta": "2026-12-26T23:00:00Z",
   "caducado": false,
   "fuentes": {
    "lauegi": {
