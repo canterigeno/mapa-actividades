@@ -1,8 +1,8 @@
 {
  "v": 1,
- "generado": "2026-12-25T15:21:52Z",
+ "generado": "2026-12-25T16:27:17Z",
  "aludes": {
-  "generado": "2026-12-25T15:17:42Z",
+  "generado": "2026-12-25T16:17:48Z",
   "temporada": true,
   "vigilar": true,
   "ultimo_boletin": "2026-12-25T16:00:00+01:00",
@@ -14,7 +14,7 @@
   ],
   "errores": [],
   "max_horas": 24,
-  "vigente_hasta": "2026-12-26T23:00:00Z",
+  "vigente_hasta": "2026-12-26T17:00:00Z",
   "caducado": false,
   "fuentes": {
    "lauegi": {
@@ -36,7 +36,7 @@
     "vigentes": 20,
     "zonas": 20,
     "descarga_ok": true,
-    "hasta": "2026-12-25T16:00:00Z"
+    "hasta": "2026-12-26T16:00:00Z"
    },
    "aemet": {
     "estado": "fuera_temporada",
