@@ -2098,6 +2098,7 @@ CMI18N.carga("fr", {
 "El nivel con más accidentes. Evita pendientes de más de 30° en las orientaciones y cotas marcadas; elige el terreno con mucha experiencia.":"Le niveau qui cause le plus d’accidents. Évitez les pentes de plus de 30° aux orientations et altitudes indiquées ; le choix du terrain exige beaucoup d’expérience.",
 "Condiciones muy críticas: aludes probables con poco peso y espontáneos. Quédate en terreno de menos de 30° y lejos de las zonas de llegada.":"Conditions très critiques : avalanches probables sous faible charge et départs spontanés. Restez sur des pentes de moins de 30° et loin des zones d’arrivée.",
 "Situación extraordinaria: grandes aludes espontáneos. No vayas a terreno de aludes.":"Situation exceptionnelle : grandes avalanches spontanées. N’allez pas en terrain avalancheux.",
+"peligrosa":"dangereuse",
 "Todas las orientaciones":"Toutes les orientations",
 "(todas las orientaciones)":"(toutes les orientations)",
 "Orientaciones peligrosas":"Orientations dangereuses",

@@ -233,10 +233,11 @@
     return {s, min: todasCotas ? null : min}; }
   function rosa(e, n) {   // rosa de 8 sectores: en color las orientaciones peligrosas
     const {s} = aspectos(e); if (!s.size) return ''; const c = n > 0 ? NIV[n][2] : '#9e9e9e', R = 30, C = 34;
+    const tr = x => window.CMI18N ? window.CMI18N.t(x) : x, pel = tr('peligrosa');
     const sec = ASP.map((a, i) => { const a0 = (i * 45 - 22.5 - 90) * Math.PI / 180, a1 = (i * 45 + 22.5 - 90) * Math.PI / 180;
-      return `<path d="M${C},${C} L${(C + R * Math.cos(a0)).toFixed(1)},${(C + R * Math.sin(a0)).toFixed(1)} A${R},${R} 0 0,1 ${(C + R * Math.cos(a1)).toFixed(1)},${(C + R * Math.sin(a1)).toFixed(1)} Z" fill="${s.has(a) ? c : '#eceff1'}" stroke="#607d8b" stroke-width=".8"><title>${A2E[a]}${s.has(a) ? ': peligrosa' : ''}</title></path>`; }).join('');
+      return `<path d="M${C},${C} L${(C + R * Math.cos(a0)).toFixed(1)},${(C + R * Math.sin(a0)).toFixed(1)} A${R},${R} 0 0,1 ${(C + R * Math.cos(a1)).toFixed(1)},${(C + R * Math.sin(a1)).toFixed(1)} Z" fill="${s.has(a) ? c : '#eceff1'}" stroke="#607d8b" stroke-width=".8"><title>${A2E[a]}${s.has(a) ? ': ' + pel : ''}</title></path>`; }).join('');
     const t = (x, y, l) => `<text x="${x}" y="${y}" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#263238" font-weight="bold">${l}</text>`;
-    return `<svg class="almrosa" width="68" height="68" viewBox="0 0 68 68" role="img" aria-label="Orientaciones peligrosas: ${[...s].map(a => A2E[a]).join(', ')}">${sec}${t(34, 9, 'N')}${t(59, 34, 'E')}${t(34, 59, 'S')}${t(9, 34, OE)}</svg>`; }
+    return `<svg class="almrosa" width="68" height="68" viewBox="0 0 68 68" role="img" aria-label="${tr('Orientaciones peligrosas')}: ${[...s].map(a => A2E[a]).join(', ')}">${sec}${t(34, 9, 'N')}${t(59, 34, 'E')}${t(34, 59, 'S')}${t(9, 34, OE)}</svg>`; }
   const caja = (n, sub) => n != null && (NIV[n] || n === 0) ? (n === 0 ? `<span class="almn almn0" title="Sin nieve o sin nivel">sin nieve / sin nivel</span>` : `<span class="almn" style="background:${NIV[n][2]};color:${NIV[n][3]}" title="Peligro ${NIV[n][0]} — ${NIV[n][1]} (escala europea 1–5)">${NIV[n][0]} · ${NIV[n][1]}</span>`) + (sub || '') : '';
   function detalleNivel(e) {   // «≥2.000 m: 3; por debajo: 2» y mañana / tarde
     let s = '';
