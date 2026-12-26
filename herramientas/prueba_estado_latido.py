@@ -35,5 +35,37 @@ for nombre, lista, hasta, caducado, estado in CASOS:
     ok = sale == (hasta, caducado, estado)
     fallos += not ok
     print('OK   ' if ok else 'FALLA', nombre, '' if ok else f'-> {sale}, se esperaba {(hasta, caducado, estado)}')
-print(f'{len(CASOS) - fallos}/{len(CASOS)}')
+
+# Avisos: qué fuentes salen en «interrumpidas». nombre, momento, boletines, ultimo_hasta anterior, descarga, fuente, se espera
+VIEJO = '2026-12-23T16:00:00Z'
+AVISOS = [
+    ('hueco normal entre boletines', AHORA, [AYER, MANANA], None, True, 'x', []),
+    ('hueco de 24 h sin ninguno (ICGC en Navidad)', '2026-12-27T16:00:00Z', [AYER], None, True, 'x', []),
+    ('más de 48 h sin boletín', '2026-12-28T17:00:00Z', [AYER], None, True, 'x', ['x']),
+    ('el paquete ya lo olvidó: se recuerda el anterior', AHORA, [], VIEJO, True, 'x', ['x']),
+    ('vuelve a publicar', AHORA, [HOY], VIEJO, True, 'x', []),
+    ('nunca ha dado boletín', AHORA, [], None, True, 'x', []),
+    ('AEMET no avisa', AHORA, [], VIEJO, True, 'aemet', []),
+    ('descarga fallando', AHORA, [], VIEJO, False, 'x', ['x']),
+    ('fin de campaña (mayo)', '2027-05-20T12:00:00Z', [], '2027-05-01T16:00:00Z', True, 'x', []),
+]
+for nombre, momento, lista, previo, ok_desc, k, espera in AVISOS:
+    with tempfile.TemporaryDirectory() as d:
+        paq = {'f': {k: {'ok': ok_desc}}, 'b': {k: {'z1': lista} if lista else {}}}
+        with open(os.path.join(d, 'aludes-hoy.json'), 'w', encoding='utf-8') as fh:
+            json.dump(paq, fh)
+        if previo:
+            with open(os.path.join(d, 'estado.json'), 'w', encoding='utf-8') as fh:
+                json.dump({'aludes': {'fuentes': {k: {'ultimo_hasta': previo}}}}, fh)
+        env = {x: y for x, y in os.environ.items() if x != 'GITHUB_TOKEN'}
+        env.update(ALUDES_AHORA=momento, PYTHONIOENCODING='utf-8')
+        for _ in range(2):   # dos pasadas: la memoria no se pierde
+            subprocess.run([sys.executable, GUION], cwd=d, env=env, check=True, capture_output=True)
+        with open(os.path.join(d, 'estado.json'), encoding='utf-8') as fh:
+            sale = json.load(fh)['aludes']['interrumpidas']
+    ok = sale == espera
+    fallos += not ok
+    print('OK   ' if ok else 'FALLA', 'aviso:', nombre, '' if ok else f'-> {sale}, se esperaba {espera}')
+total = len(CASOS) + len(AVISOS)
+print(f'{total - fallos}/{total}')
 sys.exit(1 if fallos else 0)

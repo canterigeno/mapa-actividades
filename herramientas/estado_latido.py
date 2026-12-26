@@ -12,11 +12,12 @@ Campos:
   aludes.ultimo_boletin    hora de publicación del boletín más reciente
   aludes.errores           fuentes que fallaron en la última pasada (se conserva su último dato)
   aludes.fuentes           por fuente: estado (vigente/parcial/proximo/caducado/sin_boletin/fuera_temporada/fallo_descarga), vigentes, zonas, descarga_ok, hasta
+  aludes.interrumpidas     fuentes (sin contar AEMET) que daban boletín y llevan más de 48 h sin ninguno en vigor (usa fuentes.*.ultimo_hasta)
   aludes.sin_cobertura     fuentes en parcial, proximo, caducado, sin_boletin o fallo_descarga (informativo: el aviso a Rafael sigue las reglas de abajo)
   datos_mapa.fecha         última pasada correcta del workflow «Trozos de datos» (corre cada 6 h: comprueba y regenera los datos del mapa)
   datos_mapa.ultimo_cambio último commit que cambió los datos del mapa (datos.json, trozos/, capas.json, invierno.json…) — informativo
   reglas                   las reglas de aviso, para no tener que recordarlas
-Avisar a Rafael SOLO si se para: aludes.generado > 24 h cuando aludes.vigilar es true; datos_mapa.fecha > 3 días.
+Avisar a Rafael SOLO si: aludes.interrumpidas no está vacía; aludes.generado > 24 h cuando aludes.vigilar es true; datos_mapa.fecha > 3 días.
 """
 import datetime as dt, json, os, subprocess, urllib.request
 
@@ -87,9 +88,36 @@ def cobertura(paq, momento):
     return out
 
 
+HUECO_MAX_H = 48   # el mayor hueco normal visto del 11 al 26-12 fue de 24 h (ICGC, Navidad)
+
+
+def interrupciones(cob, anterior, momento, vigilar):
+    """Fuentes que daban boletín y llevan más de HUECO_MAX_H sin ninguno en vigor. Guarda en cada fuente «ultimo_hasta»
+    (se arrastra del estado.json anterior: el paquete olvida los boletines viejos). AEMET queda fuera: PDF irregular."""
+    for k, v in anterior.items():   # una fuente que desaparece del paquete no se olvida
+        if k not in cob and v.get('ultimo_hasta'):
+            cob[k] = {'estado': 'sin_boletin', 'vigentes': 0, 'zonas': 0, 'descarga_ok': False, 'hasta': None}
+    mal = []
+    for k, v in cob.items():
+        ant_k = anterior.get(k) or {}
+        fines = [f for f in (_fecha(x or '') for x in (v.get('hasta'), ant_k.get('ultimo_hasta'), ant_k.get('hasta'))) if f]
+        ult = max(fines) if fines else None
+        v['ultimo_hasta'] = iso(ult)
+        if vigilar and ult and not v['vigentes'] and not k.startswith('aemet') and momento - ult > dt.timedelta(hours=HUECO_MAX_H):
+            mal.append(k)
+    return sorted(mal)
+
+
 momento = _fecha(os.environ.get('ALUDES_AHORA') or '') or ahora
+try:
+    ant = json.load(open('estado.json', encoding='utf-8'))
+except Exception:
+    ant = {}
 _cob = cobertura(a, momento)
 vigente_hasta, caducado = vigencia_global(a, momento)
+# de diciembre a abril, o mientras algún servicio publique: el fin de campaña en mayo no es una interrupción
+interrumpidas = interrupciones(_cob, (ant.get('aludes') or {}).get('fuentes') or {}, momento,
+                               bool(a.get('temporada')) or momento.month in (12, 1, 2, 3, 4))
 trozos = None
 tok, rep = os.environ.get('GITHUB_TOKEN'), os.environ.get('GITHUB_REPOSITORY', 'canterigeno/mapa-actividades')
 if tok:
@@ -106,10 +134,6 @@ try:
                             capture_output=True, text=True).stdout.strip() or None
 except Exception:
     cambio = None
-try:
-    ant = json.load(open('estado.json', encoding='utf-8'))
-except Exception:
-    ant = {}
 if not trozos:   # sin API: se conserva el último dato conocido (no se inventa una fecha nueva)
     trozos = ((ant.get('datos_mapa') or {}).get('fecha'))
 e = {
@@ -124,12 +148,13 @@ e = {
         'errores': a.get('errores') or [],
         'max_horas': 24,
         'vigente_hasta': iso(vigente_hasta),   # fin del boletín en vigor que más dura (o del último que lo estuvo)
-        'caducado': caducado,   # no hay NINGÚN boletín en vigor ahora (cuenta «desde»)
+        'caducado': caducado,   # no hay NINGÚN boletín en vigor ahora (cuenta «desde»); informativo, no avisa
+        'interrumpidas': interrumpidas,   # fuentes que han dejado de dar boletín de forma anormal: AVISAR
         'fuentes': _cob,   # E-056: vigencia por fuente en el momento de escribir este archivo
         'sin_cobertura': sorted(k for k, v in _cob.items() if v['estado'] in ('parcial', 'proximo', 'caducado', 'sin_boletin', 'fallo_descarga')),
     },
     'datos_mapa': {'fecha': trozos, 'ultimo_cambio': cambio, 'max_horas': 72},
-    'reglas': 'Avisar si aludes.caducado es true con aludes.vigilar true (no hay ningún boletín en vigor). Avisar también si se para: aludes.generado con más de 24 h cuando aludes.vigilar es true (diciembre–mayo o con boletines activos); datos_mapa.fecha con más de 3 días.',
+    'reglas': 'Avisar si aludes.interrumpidas no está vacía (una fuente que daba boletín lleva más de 48 h sin ninguno en vigor). Avisar también si se para: aludes.generado con más de 24 h cuando aludes.vigilar es true; datos_mapa.fecha con más de 3 días. aludes.caducado es informativo: el hueco normal entre boletines no avisa.',
 }
 json.dump(e, open('estado.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(json.dumps(e, ensure_ascii=False))

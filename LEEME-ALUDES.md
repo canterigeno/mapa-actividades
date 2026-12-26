@@ -46,9 +46,10 @@ URL (pruebas): **https://canterigeno.github.io/mapa-actividades/estado.json** (e
 
 Campos clave: `aludes.generado`, `aludes.vigilar` (true en temporada o de diciembre a mayo), `aludes.errores`, `datos_mapa.fecha` (última pasada correcta del workflow «Trozos de datos», que corre cada 6 h), `datos_mapa.ultimo_cambio` (informativo).
 
-Reglas (también en el propio archivo, campo `reglas`): avisar **solo si se para** — `aludes.generado` con más de **24 h** cuando `aludes.vigilar` es true; `datos_mapa.fecha` con más de **3 días**. Ejemplo de plantilla de HA:
+Reglas (también en el propio archivo, campo `reglas`): avisar en tres casos: `aludes.interrumpidas` no está vacía (una fuente que daba boletín lleva más de **48 h** sin ninguno en vigor; AEMET no cuenta, su PDF es irregular); `aludes.generado` con más de **24 h** cuando `aludes.vigilar` es true; `datos_mapa.fecha` con más de **3 días**. `aludes.caducado` es informativo: el hueco normal entre boletines no avisa. Al acabar la campaña de primavera puede salir un aviso si una fuente calla antes de mayo. Ejemplo de plantilla de HA:
 ```
-{{ (now() - as_datetime(state_attr('sensor.cantermaps_estado','aludes').generado)).total_seconds() > 86400 and state_attr('sensor.cantermaps_estado','aludes').vigilar }}
+{{ (now() - as_datetime(state_attr('sensor.cantermaps_estado','aludes').generado)).total_seconds() > 86400 and state_attr('sensor.cantermaps_estado','aludes').vigilar
+   or (state_attr('sensor.cantermaps_estado','aludes').interrumpidas | default([], true)) | count > 0 }}
 ```
 
 ## Mantener vivo

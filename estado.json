@@ -1,6 +1,6 @@
 {
  "v": 1,
- "generado": "2026-12-26T21:27:01Z",
+ "generado": "2026-12-26T21:31:41Z",
  "aludes": {
   "generado": "2026-12-26T21:17:34Z",
   "temporada": true,
@@ -15,76 +15,89 @@
   "max_horas": 24,
   "vigente_hasta": "2026-12-27T17:00:00Z",
   "caducado": false,
+  "interrumpidas": [
+   "lauegi"
+  ],
   "fuentes": {
    "lauegi": {
     "estado": "sin_boletin",
     "vigentes": 0,
     "zonas": 0,
     "descarga_ok": true,
-    "hasta": null
+    "hasta": null,
+    "ultimo_hasta": "2026-12-23T16:00:00Z"
    },
    "icgc": {
     "estado": "proximo",
     "vigentes": 0,
     "zonas": 7,
     "descarga_ok": true,
-    "hasta": "2026-12-28T22:59:59Z"
+    "hasta": "2026-12-28T22:59:59Z",
+    "ultimo_hasta": "2026-12-28T22:59:59Z"
    },
    "aragon": {
     "estado": "vigente",
     "vigentes": 20,
     "zonas": 20,
     "descarga_ok": true,
-    "hasta": "2026-12-27T16:00:00Z"
+    "hasta": "2026-12-27T16:00:00Z",
+    "ultimo_hasta": "2026-12-27T16:00:00Z"
    },
    "aemet": {
     "estado": "sin_boletin",
     "vigentes": 0,
     "zonas": 0,
     "descarga_ok": true,
-    "hasta": null
+    "hasta": null,
+    "ultimo_hasta": "2026-12-21T18:02:00Z"
    },
    "andorra": {
     "estado": "vigente",
     "vigentes": 3,
     "zonas": 3,
     "descarga_ok": true,
-    "hasta": "2026-12-27T14:59:59Z"
+    "hasta": "2026-12-27T14:59:59Z",
+    "ultimo_hasta": "2026-12-27T14:59:59Z"
    },
    "meteofrance": {
     "estado": "vigente",
     "vigentes": 35,
     "zonas": 35,
     "descarga_ok": true,
-    "hasta": "2026-12-27T17:00:00Z"
+    "hasta": "2026-12-27T17:00:00Z",
+    "ultimo_hasta": "2026-12-27T17:00:00Z"
    },
    "aemetCat": {
     "estado": "sin_boletin",
     "vigentes": 0,
     "zonas": 0,
     "descarga_ok": true,
-    "hasta": null
+    "hasta": null,
+    "ultimo_hasta": null
    },
    "aemetPicos": {
     "estado": "sin_boletin",
     "vigentes": 0,
     "zonas": 0,
     "descarga_ok": true,
-    "hasta": null
+    "hasta": null,
+    "ultimo_hasta": null
    },
    "aemetCordel": {
     "estado": "sin_boletin",
     "vigentes": 0,
     "zonas": 0,
     "descarga_ok": true,
-    "hasta": null
+    "hasta": null,
+    "ultimo_hasta": null
    },
    "aemetGuad": {
     "estado": "sin_boletin",
     "vigentes": 0,
     "zonas": 0,
     "descarga_ok": true,
-    "hasta": null
+    "hasta": null,
+    "ultimo_hasta": null
    }
   },
   "sin_cobertura": [
@@ -102,5 +115,5 @@
   "ultimo_cambio": "2026-12-21T11:42:01Z",
   "max_horas": 72
  },
- "reglas": "Avisar si aludes.caducado es true con aludes.vigilar true (no hay ningún boletín en vigor). Avisar también si se para: aludes.generado con más de 24 h cuando aludes.vigilar es true (diciembre–mayo o con boletines activos); datos_mapa.fecha con más de 3 días."
+ "reglas": "Avisar si aludes.interrumpidas no está vacía (una fuente que daba boletín lleva más de 48 h sin ninguno en vigor). Avisar también si se para: aludes.generado con más de 24 h cuando aludes.vigilar es true; datos_mapa.fecha con más de 3 días. aludes.caducado es informativo: el hueco normal entre boletines no avisa."
 }
