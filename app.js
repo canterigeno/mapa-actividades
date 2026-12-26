@@ -2282,7 +2282,7 @@ async function cercaEU(R) {   // puntos de fuera de España dentro del radio, co
 $('cerca').addEventListener('click', e => { const el = e.target.closest('.cer'); if (!el) return;
   if (el.dataset.i.startsWith('eu')) { const f = CERCA_EUL[+el.dataset.i.slice(2)]; if (!f) return;
     if ($('app').classList.contains('m-filtros')) ponModo('normal', false);
-    abreFicha(fichaEU(f), [f[0], f[1]], null); setTimeout(() => { map.invalidateSize(); map.setView([f[0], f[1]], Math.max(map.getZoom(), 13)); }, 80); return; }
+    abreFicha(fichaEU(f), [f[0], f[1]], null); setTimeout(() => { centraLibre([f[0], f[1]], Math.max(map.getZoom(), 13)); }, 80); return; }
   const i = +el.dataset.i;
   if ($('app').classList.contains('m-filtros')) ponModo('normal', false);   // E-088: desde «solo filtros» se vuelve a ver el mapa
   if (i <= -1e6) { const y = Y[-1e6 - i]; abreFicha(fichaY(y), [y.la, y.lo], null); } else if (i < 0) { const x = X[-1 - i]; abreFicha(fichaX(x), [x.la, x.lo], null); } else fichaDe(P[i]);
@@ -2793,11 +2793,11 @@ function eligeBusca(n) {
   if (r.k === 'al') { $('bq').value = r.a[3]; $('bx').hidden = false; cierraFicha(); setTimeout(() => { map.invalidateSize(); map.setView([r.a[1], r.a[2]], Math.max(map.getZoom(), 15)); marcaBusca([r.a[1], r.a[2]]); }, 60); return; }   // v3.16
   if (r.k === 'p') { const p = P[r.i]; $('bq').value = p.n; pkFicha(p); }
   else if (r.k === 'y') { const y = Y[r.j]; $('bq').value = y.n; abreFicha(fichaY(y), [y.la, y.lo], null); }
-  else if (r.k === 'ye') { $('bq').value = r.r[0]; $('bx').hidden = false; yeuAbre(r.r).then(() => setTimeout(() => { map.invalidateSize(); map.setView(FICHA_LL || [r.r[1], r.r[2]], Math.max(map.getZoom(), 14)); marcaBusca(FICHA_LL || [r.r[1], r.r[2]]); }, 60)); return; }   // E-115 F1b-2
-  else if (r.k === 'e') { $('bq').value = r.r[0]; $('bx').hidden = false; euAbre(r.r).then(() => setTimeout(() => { map.invalidateSize(); map.setView(FICHA_LL, Math.max(map.getZoom(), 14)); marcaBusca(FICHA_LL); }, 60)); return; }   // E-124
+  else if (r.k === 'ye') { $('bq').value = r.r[0]; $('bx').hidden = false; yeuAbre(r.r).then(() => setTimeout(() => { centraLibre(FICHA_LL || [r.r[1], r.r[2]], Math.max(map.getZoom(), 14)); marcaBusca(FICHA_LL || [r.r[1], r.r[2]]); }, 60)); return; }   // E-115 F1b-2
+  else if (r.k === 'e') { $('bq').value = r.r[0]; $('bx').hidden = false; euAbre(r.r).then(() => setTimeout(() => { centraLibre(FICHA_LL, Math.max(map.getZoom(), 14)); marcaBusca(FICHA_LL); }, 60)); return; }   // E-124
   else { const x = X[r.j]; $('bq').value = x.n; abreFicha(fichaX(x), [x.la, x.lo], null); }
   $('bx').hidden = false;
-  setTimeout(() => { map.invalidateSize(); map.setView(FICHA_LL, Math.max(map.getZoom(), 14)); marcaBusca(FICHA_LL); }, 60);
+  setTimeout(() => { centraLibre(FICHA_LL, Math.max(map.getZoom(), 14)); marcaBusca(FICHA_LL); }, 60);
 }
 // E-096 (v1.49): el buscador ya no es un control encima del mapa; está en la franja #top de index.html.
 { let tmo = null; $('bq').addEventListener('input', () => { clearTimeout(tmo); Bsel.act = -1; tmo = setTimeout(pintaBusca, 120);
@@ -3435,7 +3435,7 @@ document.addEventListener('click', e => { const a = e.target.closest && e.target
 function vuelveDeGps() { let v = null; try { v = JSON.parse(localStorage.getItem(VUELTA_K) || 'null'); localStorage.removeItem(VUELTA_K); } catch (e) {}
   if (!v || !(Date.now() - v.t < 3 * 3600e3)) return;
   const p = v.id ? puntoPorId(v.id) : null;   // v4.24: también si la ficha se unió a otra (alias)
-  if (p) { fichaDe(p); setTimeout(() => { map.invalidateSize(); map.setView([p.la, p.lo], Math.max(v.z || 0, 13)); }, 120); }
+  if (p) { fichaDe(p); setTimeout(() => centraLibre([p.la, p.lo], Math.max(v.z || 0, 13)), 120); }
   else if (v.ll) { try { abreLL(v.ll, ''); } catch (e) {} map.setView(v.ll, Math.max(v.z || 0, 13)); }
   else if (isFinite(v.la)) map.setView([v.la, v.lo], v.z || 13); }
 function abreDesdeEnlace() {
