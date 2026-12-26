@@ -1,11 +1,11 @@
 {
  "v": 1,
- "generado": "2026-12-26T13:22:45Z",
+ "generado": "2026-12-26T14:19:50Z",
  "aludes": {
-  "generado": "2026-12-26T13:17:44Z",
+  "generado": "2026-12-26T14:18:07Z",
   "temporada": true,
   "vigilar": true,
-  "ultimo_boletin": "2026-12-26T00:00:00+01:00",
+  "ultimo_boletin": "2026-12-26T15:00:00+01:00",
   "activos": [
    "andorra",
    "aragon",
@@ -56,7 +56,7 @@
     "vigentes": 35,
     "zonas": 35,
     "descarga_ok": true,
-    "hasta": "2026-12-26T17:00:00Z"
+    "hasta": "2026-12-27T17:00:00Z"
    },
    "aemetCat": {
     "estado": "fuera_temporada",
@@ -90,7 +90,7 @@
   "sin_cobertura": []
  },
  "datos_mapa": {
-  "fecha": "2026-12-26T06:18:09Z",
+  "fecha": "2026-12-26T13:29:06Z",
   "ultimo_cambio": "2026-12-21T11:42:01Z",
   "max_horas": 72
  },
