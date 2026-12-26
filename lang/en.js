@@ -1970,5 +1970,7 @@ CMI18N.carga("en", {
 "o elige una de la galería":"or choose one from the gallery",
 "Lo verás ya en tu móvil como «pendiente de revisión». Lo revisa una persona antes de que lo vean los demás. No se guarda ningún dato tuyo.":"You’ll see it on your phone right away as «pending review». A person reviews it before others can see it. None of your data is saved.",
 "Revisar y enviar":"Review and send",
-"Fichas en lista (buscadores): <1>barrancos con parking, tiempos y combinación de coches</1>":"Cards in a list (search engines): <1>canyons with parking, times and car shuttle</1>"
+"Fichas en lista (buscadores): <1>barrancos con parking, tiempos y combinación de coches</1>":"Cards in a list (search engines): <1>canyons with parking, times and car shuttle</1>",
+"Ahora publica el ICGC el boletín de la Val d'Aran.":"The ICGC now publishes the Val d'Aran bulletin.",
+"Boletín del ICGC":"ICGC bulletin"
 });

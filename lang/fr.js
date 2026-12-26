@@ -1970,5 +1970,7 @@ CMI18N.carga("fr", {
 "o elige una de la galería":"ou choisissez-en une dans la galerie",
 "Lo verás ya en tu móvil como «pendiente de revisión». Lo revisa una persona antes de que lo vean los demás. No se guarda ningún dato tuyo.":"Vous le verrez aussitôt sur votre téléphone comme « en attente de validation ». Une personne le vérifie avant que les autres le voient. Aucune de vos données n’est enregistrée.",
 "Revisar y enviar":"Vérifier et envoyer",
-"Fichas en lista (buscadores): <1>barrancos con parking, tiempos y combinación de coches</1>":"Fiches en liste (moteurs de recherche) : <1>canyons avec parking, horaires et navette de voitures</1>"
+"Fichas en lista (buscadores): <1>barrancos con parking, tiempos y combinación de coches</1>":"Fiches en liste (moteurs de recherche) : <1>canyons avec parking, horaires et navette de voitures</1>",
+"Ahora publica el ICGC el boletín de la Val d'Aran.":"C’est désormais l’ICGC qui publie le bulletin du Val d’Aran.",
+"Boletín del ICGC":"Bulletin de l’ICGC"
 });

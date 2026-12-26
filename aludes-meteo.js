@@ -288,6 +288,8 @@
     const h = (Date.now() - Date.parse(PAQ.generado)) / 36e5;
     return (h > 24 ? `<p class="almviejo">⚠️ Datos de aludes de hace más de 24 h (${fHora(PAQ.generado)}): pueden estar desfasados.</p>` : '')
       + (PAQ.temporada ? '' : '<p class="almnota">❄️ <b>Fuera de temporada</b>: ningún servicio publica hoy boletín de aludes. Con nieve, valora tú el peligro.</p>'); }
+  // Aviso de la zona (aludes-fuentes.json, «aviso»): sale mientras la fuente «sin» no tenga boletín vigente. No da nivel.
+  const avisoZona = id => { const a = regla(id).aviso; return a && !entrada(a.sin, id, ahora()) ? `<p class="almnota">ℹ️ ${esc(a.txt)}</p><p class="almnota"><a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">${esc(a.enl)}</a></p>` : ''; };
   // Bloque principal para un punto (ficha, panel ❄️ o al tocar la capa)
   function nivelHTML(la, lo, id, compacto) {
     if (!id) return '<p class="almsinv">⛔ <b>Sin boletín</b>: este punto no cae en ninguna microzona con boletín de aludes en datos abiertos. Mira los enlaces de abajo.</p>' + RECUERDA;
@@ -295,7 +297,7 @@
     const cab = `<p class="almz">${r.nom ? `<b>${esc(r.nom)}</b> · ` : ''}<small>microzona EAWS ${esc(NOMID(id))}</small></p>`;
     const hoy = v0 ? `<div class="almdh"><b>Vigente ahora</b> <small>(boletín para el ${fTxt(v0.e.d)} · ${esc(nomF(v0.src))})</small>${explica(v0, compacto)}</div>` : sinVigHTML(id, 'rec');
     const man = v1 ? `<div class="almdm"><b>Mañana, ${fTxt(v1.e.d)}:</b> ${caja(v1.n)} <small>(${esc(nomF(v1.src))})</small>${compacto ? '' : detalleNivel(v1.e)}</div>` : '';
-    return cab + paqAviso() + hoy + man + RECUERDA + (compacto ? '' : fuentesHTML(id)); }
+    return cab + avisoZona(id) + paqAviso() + hoy + man + RECUERDA + (compacto ? '' : fuentesHTML(id)); }
   const chip = t => `<span class="almt" style="background:${TIPO[t][1]}">${TIPO[t][0]}</span>`;
   const enl = (k, la, lo) => { const x = Array.isArray(k) ? (k[0] ? L.aemetM(k[0], k[1]) : ['AEMET — predicción de montaña', 'https://www.aemet.es/es/eltiempo/prediccion/montana', 'Predicción oficial por zonas de montaña de España', 'o']) : L[k]; return x ? `<li><a href="${esc(x[1])}" target="_blank" rel="noopener noreferrer">${esc(x[0])}</a> ${chip(x[3])}<br><small>${esc(x[2])}</small></li>` : ''; };
   const modelos = (la, lo) => la == null ? '' : [['Windy — mapas de modelos (ECMWF, GFS, ICON) en este punto', `https://www.windy.com/${la.toFixed(3)}/${lo.toFixed(3)}`, 'Viento, nieve, isoceros y nubes hora a hora; útil para comparar modelos'],
@@ -459,7 +461,7 @@ ol.almfu{padding-left:20px}ol.almfu li.almrecf{background:#fffde7;border-radius:
   function popZona(id, ll) {
     const M = mapa(); if (!M) return; const v = valor(id, modoSel(), capaDia), r = regla(id); POPA = {id, ll};
     const cuerpo = v ? `${capaDia ? `<b>Mañana, ${fTxt(v.e.d)}</b> ` : '<b>Vigente ahora</b> '}<small>${esc(nomF(v.src))}${modoSel() === 'rec' ? ' ⭐' : ''}</small>${explica(v, true)}` : capaDia ? '<small>Sin boletín para mañana con la fuente elegida.</small>' : sinVigHTML(id, modoSel());
-    const h = `<div class="almpop"><b>${esc(r.nom || 'Peligro de aludes')}</b> <small>(${esc(NOMID(id))})</small><br>${cuerpo}${RECUERDA}<button type="button" class="almpopB">Todas las fuentes y la explicación ›</button></div>`;
+    const h = `<div class="almpop"><b>${esc(r.nom || 'Peligro de aludes')}</b> <small>(${esc(NOMID(id))})</small><br>${avisoZona(id)}${cuerpo}${RECUERDA}<button type="button" class="almpopB">Todas las fuentes y la explicación ›</button></div>`;
     const pp = POPA.pp = window.L.popup({maxWidth: 300, autoPanPadding: [20, 60]}).setLatLng(ll).setContent(h).openOn(M);
     setTimeout(() => { const b = pp.getElement() && pp.getElement().querySelector('.almpopB'); if (b) b.onclick = () => { M.closePopup(pp); nbAbre(ll); }; }, 0);
   }
