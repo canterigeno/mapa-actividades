@@ -3449,7 +3449,7 @@ function abreDesdeEnlace() {
     const abre = p => { if (!p) { estado('El enlace apunta a un punto que ya no está en el mapa.'); return; }
       try { const chk = document.querySelector('#side input.t[value="' + p.t + '"]') || document.querySelector('#side input.act[value="' + p.t + '"]');   // v4.18: el filtro de su tipo es input.t (input.t[value="r"]=Refugios, NO input.act[value="r"]=raquetas; input.t[value="c"]=Cuevas, NO crestas): con la lista unida querySelector cogía el primero del DOM y marcaba el tipo equivocado
         if (chk && !chk.checked) { chk.checked = true; chk.dispatchEvent(new Event('change', {bubbles: true})); } } catch (e) {}   // así el punto se dibuja, no solo la ficha
-      fichaDe(p); setTimeout(() => { map.invalidateSize(); map.setView([p.la, p.lo], Math.max(map.getZoom(), 14)); }, 120); };
+      fichaDe(p); setTimeout(() => centraLibre([p.la, p.lo], Math.max(map.getZoom(), 14)), 120); };
     const idc = idCanonico(id);   // v4.24: ficha ocultada por duplicada → se abre la canónica (alias anterior→canónico)
     const ab = p => { abre(p); if (p && p.id !== id) estado('Ese enlace era de una ficha repetida que se unió a «' + p.n + '»: se abre la ficha actual.'); };
     const p = puntoPorId(id);
@@ -3461,17 +3461,20 @@ function abreDesdeEnlace() {
   const c = [+m[1], +m[2]];
   abreLL(c, String(q.get('k') || ''), String(q.get('o') || '')).then(ok => { if (ok) return;
     FICHA_LL = c; selMk.setLatLng(c); if (!map.hasLayer(selMk)) selMk.addTo(map);
-    setTimeout(() => { map.invalidateSize(); map.setView(c, 16); }, 120);
+    setTimeout(() => centraLibre(c, 16), 120);
     estado('Punto compartido: marcado con un círculo rojo.'); }).catch(() => {});
 }
+// Centra un punto en la parte del mapa que deja libre la ficha (abajo en el móvil, a un lado en pantalla ancha).
+function centraLibre(ll, z) { map.invalidateSize(); map.setView(ll, z, {animate: false});
+  const fi = $('ficha'); if (fi.hidden) return; const mov = innerWidth <= 700; map.panBy([mov ? 0 : (fi.offsetWidth + 12) / 2, mov ? fi.offsetHeight / 2 : 0], {animate: false}); }
 // v2.23: abre la ficha del punto de un enlace ?ll= (el más cercano a < 15 m): tabla de España, agua/servicios (k=x), capas (k=y<capa>) o fuera de España
 // (k=eu o sin k: se baja la celda de 1° del punto aunque esté lejos). Devuelve false si no lo encuentra (entonces, círculo rojo como antes).
 async function abreLL(c, k, o) {
   const cerca = (la, lo) => distKm(c[0], c[1], la, lo) < 0.015, mejor = (arr, f) => { let b = null, bd = 1e9; for (const e of arr) { const [la, lo] = f(e); const d = distKm(c[0], c[1], la, lo); if (d < bd) { bd = d; b = e; } } return bd < 0.015 ? b : null; };
-  const ir = (ll, html) => { abreFicha(html, ll, null); setTimeout(() => { map.invalidateSize(); map.setView(ll, Math.max(map.getZoom(), 15)); }, 120); return true; };
+  const ir = (ll, html) => { abreFicha(html, ll, null); setTimeout(() => centraLibre(ll, Math.max(map.getZoom(), 15)), 120); return true; };
   if (!k) { let p = mejor(P.filter(p => p.la != null && cerca(p.la, p.lo)), p => [p.la, p.lo]);
     if (!p && extraHay() && await extraCarga()) p = mejor(P.filter(p => p.x && cerca(p.la, p.lo)), p => [p.la, p.lo]);   // v3.36
-    if (p) { fichaDe(p); setTimeout(() => { map.invalidateSize(); map.setView([p.la, p.lo], Math.max(map.getZoom(), 14)); }, 120); return true; } }
+    if (p) { fichaDe(p); setTimeout(() => centraLibre([p.la, p.lo], Math.max(map.getZoom(), 14)), 120); return true; } }
   if (k === 'x') { if (await cargaCapas()) { const x = mejor(X, x => [x.la, x.lo]); if (x) return ir([x.la, x.lo], fichaX(x)); } return false; }
   if (k[0] === 'y' && k.length > 1) { if ((await Promise.all((k === 'yz' ? ['z', 'k'] : [k.slice(1)]).map(cargaY))).some(Boolean)) { const y = mejor(Y.filter(y => y.y === k.slice(1)), y => [y.la, y.lo]); if (y) return ir([y.la, y.lo], fichaY(y)); } return false; }
   if (!EUI && !(await euIndice())) return false;
@@ -4212,8 +4215,8 @@ function valVerMapa(id) {
   b.hidden = false;
   try { if ($('app').classList.contains('m-filtros')) ponModo('normal', false); } catch (e) {}
   const c = [+v.la, +v.lo], p = valPunto(id, v);
-  if (p) { fichaDe(p); setTimeout(() => { map.invalidateSize(); map.setView([p.la, p.lo], Math.max(map.getZoom(), 14)); }, 120); return; }
-  const marca = () => { FICHA_LL = c; selMk.setLatLng(c); if (!map.hasLayer(selMk)) selMk.addTo(map); setTimeout(() => { map.invalidateSize(); map.setView(c, 16); }, 120); };
+  if (p) { fichaDe(p); setTimeout(() => centraLibre([p.la, p.lo], Math.max(map.getZoom(), 14)), 120); return; }
+  const marca = () => { FICHA_LL = c; selMk.setLatLng(c); if (!map.hasLayer(selMk)) selMk.addTo(map); setTimeout(() => centraLibre(c, 16), 120); };
   const osm = /^[nwr]\d+$/.test(id) ? id : '';
   Promise.resolve(/^P/.test(v.k) ? false : abreLL(c, 'x', osm)).then(ok => ok || abreLL(c, '', osm)).then(ok => { if (!ok) marca(); }).catch(marca);
 }
