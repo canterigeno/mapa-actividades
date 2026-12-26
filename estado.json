@@ -1,8 +1,8 @@
 {
  "v": 1,
- "generado": "2026-12-26T12:26:48Z",
+ "generado": "2026-12-26T13:22:45Z",
  "aludes": {
-  "generado": "2026-12-26T12:17:44Z",
+  "generado": "2026-12-26T13:17:44Z",
   "temporada": true,
   "vigilar": true,
   "ultimo_boletin": "2026-12-26T00:00:00+01:00",
@@ -11,11 +11,9 @@
    "aragon",
    "meteofrance"
   ],
-  "errores": [
-   "eaws"
-  ],
+  "errores": [],
   "max_horas": 24,
-  "vigente_hasta": "2026-12-27T14:59:59Z",
+  "vigente_hasta": "2026-12-28T22:59:59Z",
   "caducado": false,
   "fuentes": {
    "lauegi": {
@@ -26,11 +24,11 @@
     "hasta": null
    },
    "icgc": {
-    "estado": "caducado",
-    "vigentes": 0,
+    "estado": "vigente",
+    "vigentes": 7,
     "zonas": 7,
     "descarga_ok": true,
-    "hasta": "2026-12-25T22:59:59Z"
+    "hasta": "2026-12-28T22:59:59Z"
    },
    "aragon": {
     "estado": "vigente",
@@ -89,9 +87,7 @@
     "hasta": null
    }
   },
-  "sin_cobertura": [
-   "icgc"
-  ]
+  "sin_cobertura": []
  },
  "datos_mapa": {
   "fecha": "2026-12-26T06:18:09Z",
