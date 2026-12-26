@@ -1,8 +1,8 @@
 {
  "v": 1,
- "generado": "2026-12-26T18:55:07Z",
+ "generado": "2026-12-26T19:20:37Z",
  "aludes": {
-  "generado": "2026-12-26T18:45:46Z",
+  "generado": "2026-12-26T19:17:38Z",
   "temporada": true,
   "vigilar": true,
   "ultimo_boletin": "2026-12-26T16:00:00+01:00",
@@ -17,15 +17,15 @@
   "caducado": false,
   "fuentes": {
    "lauegi": {
-    "estado": "fuera_temporada",
+    "estado": "sin_boletin",
     "vigentes": 0,
     "zonas": 0,
     "descarga_ok": true,
     "hasta": null
    },
    "icgc": {
-    "estado": "vigente",
-    "vigentes": 7,
+    "estado": "proximo",
+    "vigentes": 0,
     "zonas": 7,
     "descarga_ok": true,
     "hasta": "2026-12-28T22:59:59Z"
@@ -38,7 +38,7 @@
     "hasta": "2026-12-27T16:00:00Z"
    },
    "aemet": {
-    "estado": "fuera_temporada",
+    "estado": "sin_boletin",
     "vigentes": 0,
     "zonas": 0,
     "descarga_ok": true,
@@ -59,35 +59,43 @@
     "hasta": "2026-12-27T17:00:00Z"
    },
    "aemetCat": {
-    "estado": "fuera_temporada",
+    "estado": "sin_boletin",
     "vigentes": 0,
     "zonas": 0,
     "descarga_ok": true,
     "hasta": null
    },
    "aemetPicos": {
-    "estado": "fuera_temporada",
+    "estado": "sin_boletin",
     "vigentes": 0,
     "zonas": 0,
     "descarga_ok": true,
     "hasta": null
    },
    "aemetCordel": {
-    "estado": "fuera_temporada",
+    "estado": "sin_boletin",
     "vigentes": 0,
     "zonas": 0,
     "descarga_ok": true,
     "hasta": null
    },
    "aemetGuad": {
-    "estado": "fuera_temporada",
+    "estado": "sin_boletin",
     "vigentes": 0,
     "zonas": 0,
     "descarga_ok": true,
     "hasta": null
    }
   },
-  "sin_cobertura": []
+  "sin_cobertura": [
+   "aemet",
+   "aemetCat",
+   "aemetCordel",
+   "aemetGuad",
+   "aemetPicos",
+   "icgc",
+   "lauegi"
+  ]
  },
  "datos_mapa": {
   "fecha": "2026-12-26T13:29:06Z",
