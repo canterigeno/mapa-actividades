@@ -27,23 +27,30 @@ try:
 except Exception:
     a = {}
 mes = ahora.month
-def _hastas(o, out):   # v3.95 (Rafael 2026-12-13): fin de vigencia de los boletines del paquete
-    if isinstance(o, dict):
-        for k, v in o.items():
-            if k == 'hasta' and isinstance(v, str): out.append(v)
-            else: _hastas(v, out)
-    elif isinstance(o, list):
-        for v in o: _hastas(v, out)
-    return out
-_hs = []
-for _h in _hastas(a, []):
-    try: _hs.append(dt.datetime.fromisoformat(_h.replace('Z', '+00:00')).astimezone(dt.timezone.utc))
-    except Exception: pass
-vigente_hasta = max(_hs).replace(microsecond=0) if _hs else None
-
 def _fecha(s):
     try: return dt.datetime.fromisoformat(s.replace('Z', '+00:00')).astimezone(dt.timezone.utc)
     except Exception: return None
+
+
+def _tramos(o, out):   # (desde, hasta) de cada boletín del paquete
+    if isinstance(o, dict):
+        if isinstance(o.get('hasta'), str):
+            out.append((_fecha(o.get('desde') or ''), _fecha(o['hasta'])))
+        for v in o.values(): _tramos(v, out)
+    elif isinstance(o, list):
+        for v in o: _tramos(v, out)
+    return out
+
+
+def vigencia_global(paq, momento):
+    """(vigente_hasta, caducado) de todo el paquete. Un boletín solo cuenta si desde <= momento < hasta.
+    vigente_hasta = fin más lejano de los que están en vigor; si ninguno, fin del último que llegó a empezar (None si solo hay futuros).
+    caducado = hay boletines y ninguno está en vigor (también si el de ayer venció y el de mañana no ha empezado)."""
+    tramos = [(d, h) for d, h in _tramos(paq, []) if h]
+    empezados = [h for d, h in tramos if not d or d <= momento]
+    activos = [h for h in empezados if momento < h]
+    fin = max(activos or empezados) if empezados else None
+    return (fin.replace(microsecond=0) if fin else None), bool(tramos) and not activos
 
 
 def cobertura(paq, momento):
@@ -80,7 +87,9 @@ def cobertura(paq, momento):
     return out
 
 
-_cob = cobertura(a, _fecha(os.environ.get('ALUDES_AHORA') or '') or ahora)
+momento = _fecha(os.environ.get('ALUDES_AHORA') or '') or ahora
+_cob = cobertura(a, momento)
+vigente_hasta, caducado = vigencia_global(a, momento)
 trozos = None
 tok, rep = os.environ.get('GITHUB_TOKEN'), os.environ.get('GITHUB_REPOSITORY', 'canterigeno/mapa-actividades')
 if tok:
@@ -114,13 +123,13 @@ e = {
         'activos': a.get('activos') or [],
         'errores': a.get('errores') or [],
         'max_horas': 24,
-        'vigente_hasta': iso(vigente_hasta),   # el boletín que más dura: si ya pasó, NO hay ningún boletín vigente
-        'caducado': bool(vigente_hasta and vigente_hasta < ahora),
+        'vigente_hasta': iso(vigente_hasta),   # fin del boletín en vigor que más dura (o del último que lo estuvo)
+        'caducado': caducado,   # no hay NINGÚN boletín en vigor ahora (cuenta «desde»)
         'fuentes': _cob,   # E-056: vigencia por fuente en el momento de escribir este archivo
         'sin_cobertura': sorted(k for k, v in _cob.items() if v['estado'] in ('parcial', 'proximo', 'caducado', 'sin_boletin', 'fallo_descarga')),
     },
     'datos_mapa': {'fecha': trozos, 'ultimo_cambio': cambio, 'max_horas': 72},
-    'reglas': 'Avisar si aludes.caducado es true con aludes.vigilar true (todos los boletines han caducado). Avisar también si se para: aludes.generado con más de 24 h cuando aludes.vigilar es true (diciembre–mayo o con boletines activos); datos_mapa.fecha con más de 3 días.',
+    'reglas': 'Avisar si aludes.caducado es true con aludes.vigilar true (no hay ningún boletín en vigor). Avisar también si se para: aludes.generado con más de 24 h cuando aludes.vigilar es true (diciembre–mayo o con boletines activos); datos_mapa.fecha con más de 3 días.',
 }
 json.dump(e, open('estado.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(json.dumps(e, ensure_ascii=False))
