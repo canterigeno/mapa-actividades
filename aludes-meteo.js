@@ -289,7 +289,7 @@
     return (h > 24 ? `<p class="almviejo">⚠️ Datos de aludes de hace más de 24 h (${fHora(PAQ.generado)}): pueden estar desfasados.</p>` : '')
       + (PAQ.temporada ? '' : '<p class="almnota">❄️ <b>Fuera de temporada</b>: ningún servicio publica hoy boletín de aludes. Con nieve, valora tú el peligro.</p>'); }
   // Aviso de la zona (aludes-fuentes.json, «aviso»): sale mientras la fuente «sin» no tenga boletín vigente. No da nivel.
-  const avisoZona = id => { const a = regla(id).aviso; return a && !entrada(a.sin, id, ahora()) ? `<p class="almnota">ℹ️ ${esc(a.txt)}</p><p class="almnota"><a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">${esc(a.enl)}</a></p>` : ''; };
+  const avisoZona = id => { const a = regla(id).aviso; return a && !entrada(a.sin, id, ahora()) ? `<p class="almnota">📢 ${esc(a.txt)}</p><p class="almnota"><a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">${esc(a.enl)}</a></p>` : ''; };
   // Bloque principal para un punto (ficha, panel ❄️ o al tocar la capa)
   function nivelHTML(la, lo, id, compacto) {
     if (!id) return '<p class="almsinv">⛔ <b>Sin boletín</b>: este punto no cae en ninguna microzona con boletín de aludes en datos abiertos. Mira los enlaces de abajo.</p>' + RECUERDA;
