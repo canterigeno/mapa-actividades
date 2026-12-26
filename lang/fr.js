@@ -2135,5 +2135,8 @@ CMI18N.carga("fr", {
 "El Sistema Ibérico (Demanda, Urbión, Moncayo, Gúdar, Javalambre) NO tiene boletín oficial de aludes: valora tú la nieve y la meteo.":"Le Système ibérique (Demanda, Urbión, Moncayo, Gúdar, Javalambre) n’a PAS de bulletin d’avalanche officiel : évaluez vous-même la neige et la météo.",
 "Sin fuente comprobada para esta zona.":"Aucune source vérifiée pour cette zone.",
 "ℹ️ Válido":"ℹ️ Valable",
-"Meteo de montaña":"Météo de montagne"
+"Meteo de montaña":"Météo de montagne",
+"Aludes y meteo en esta zona":"Avalanches et météo dans cette zone",
+"Todas las zonas: aludes y meteo":"Toutes les zones : avalanches et météo",
+"Todas las zonas: aludes y meteo ›":"Toutes les zones : avalanches et météo ›"
 });
