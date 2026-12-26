@@ -13,13 +13,14 @@ Campos:
   aludes.errores           fuentes que fallaron en la última pasada (se conserva su último dato)
   aludes.fuentes           por fuente: estado (vigente/parcial/proximo/caducado/sin_boletin/fuera_temporada/fallo_descarga), vigentes, zonas, descarga_ok, hasta
   aludes.interrumpidas     fuentes (sin contar AEMET) que daban boletín y llevan más de 48 h sin ninguno en vigor (usa fuentes.*.ultimo_hasta)
+  aludes.relevos           boletines que publica temporalmente otro servicio (aludes-fuentes.json, «aviso»): por, texto, url, con_nivel_en_el_mapa
   aludes.sin_cobertura     fuentes en parcial, proximo, caducado, sin_boletin o fallo_descarga (informativo: el aviso a Rafael sigue las reglas de abajo)
   datos_mapa.fecha         última pasada correcta del workflow «Trozos de datos» (corre cada 6 h: comprueba y regenera los datos del mapa)
   datos_mapa.ultimo_cambio último commit que cambió los datos del mapa (datos.json, trozos/, capas.json, invierno.json…) — informativo
   reglas                   las reglas de aviso, para no tener que recordarlas
 Avisar a Rafael SOLO si: aludes.interrumpidas no está vacía; aludes.generado > 24 h cuando aludes.vigilar es true; datos_mapa.fecha > 3 días.
 """
-import datetime as dt, json, os, subprocess, urllib.request
+import datetime as dt, json, os, re, subprocess, urllib.request
 
 ahora = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
 iso = lambda d: d.isoformat().replace('+00:00', 'Z') if d else None
@@ -118,6 +119,36 @@ vigente_hasta, caducado = vigencia_global(a, momento)
 # de diciembre a abril, o mientras algún servicio publique: el fin de campaña en mayo no es una interrupción
 interrumpidas = interrupciones(_cob, (ant.get('aludes') or {}).get('fuentes') or {}, momento,
                                bool(a.get('temporada')) or momento.month in (12, 1, 2, 3, 4))
+
+
+def relevos_declarados(cob, momento):
+    """Relevos declarados en aludes-fuentes.json (zonas[].aviso con «sin» y «por»): la fuente «sin» no publica y lo hace «por».
+    Solo cuentan mientras «sin» no tenga boletín vigente. «por_publica» = «por» tiene boletín en vigor o su hueco es el normal."""
+    try:
+        zonas = json.load(open('aludes-fuentes.json', encoding='utf-8')).get('zonas') or []
+    except Exception:
+        return {}
+    out = {}
+    for z in zonas:
+        r = z.get('aviso') or {}
+        sin, por = r.get('sin'), r.get('por')
+        if not sin or not por or (cob.get(sin) or {}).get('vigentes'):
+            continue
+        p = cob.get(por) or {}
+        ult = _fecha(p.get('ultimo_hasta') or '')
+        lista = ((a.get('b') or {}).get(por) or {})
+        datos = any(re.search(z.get('re') or '$^', i) and any(
+            (not _fecha(x.get('desde') or '') or _fecha(x['desde']) <= momento) and _fecha(x.get('hasta') or '')
+            and momento < _fecha(x['hasta']) for x in v) for i, v in lista.items())
+        out[sin] = {'por': por, 'desde': r.get('desde'), 'texto': r.get('txt'), 'url': r.get('url'),
+                    'por_publica': bool(p.get('vigentes') or (ult and momento - ult <= dt.timedelta(hours=HUECO_MAX_H))),
+                    'con_nivel_en_el_mapa': datos}
+    return out
+
+
+relevos = relevos_declarados(_cob, momento)
+# un relevo declarado no avisa; sí avisa si quien releva tampoco publica
+interrumpidas = [k for k in interrumpidas if not (relevos.get(k) or {}).get('por_publica')]
 trozos = None
 tok, rep = os.environ.get('GITHUB_TOKEN'), os.environ.get('GITHUB_REPOSITORY', 'canterigeno/mapa-actividades')
 if tok:
@@ -149,12 +180,13 @@ e = {
         'max_horas': 24,
         'vigente_hasta': iso(vigente_hasta),   # fin del boletín en vigor que más dura (o del último que lo estuvo)
         'caducado': caducado,   # no hay NINGÚN boletín en vigor ahora (cuenta «desde»); informativo, no avisa
+        'relevos': relevos,   # boletines que publica temporalmente otro servicio (con enlace): no avisan
         'interrumpidas': interrumpidas,   # fuentes que han dejado de dar boletín de forma anormal: AVISAR
         'fuentes': _cob,   # E-056: vigencia por fuente en el momento de escribir este archivo
         'sin_cobertura': sorted(k for k, v in _cob.items() if v['estado'] in ('parcial', 'proximo', 'caducado', 'sin_boletin', 'fallo_descarga')),
     },
     'datos_mapa': {'fecha': trozos, 'ultimo_cambio': cambio, 'max_horas': 72},
-    'reglas': 'Avisar si aludes.interrumpidas no está vacía (una fuente que daba boletín lleva más de 48 h sin ninguno en vigor). Avisar también si se para: aludes.generado con más de 24 h cuando aludes.vigilar es true; datos_mapa.fecha con más de 3 días. aludes.caducado es informativo: el hueco normal entre boletines no avisa.',
+    'reglas': 'Avisar si aludes.interrumpidas no está vacía (una fuente que daba boletín lleva más de 48 h sin ninguno en vigor). Avisar también si se para: aludes.generado con más de 24 h cuando aludes.vigilar es true; datos_mapa.fecha con más de 3 días. aludes.caducado es informativo: el hueco normal entre boletines no avisa. Un relevo declarado (aludes.relevos) no avisa mientras quien releva publique.',
 }
 json.dump(e, open('estado.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(json.dumps(e, ensure_ascii=False))

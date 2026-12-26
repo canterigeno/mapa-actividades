@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Regresión de estado_latido.py: «desde» cuenta, en la vigencia global y por fuente. Uso: python herramientas/prueba_estado_latido.py"""
-import json, os, subprocess, sys, tempfile
+import json, os, shutil, subprocess, sys, tempfile
 
 GUION = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'estado_latido.py')
 AHORA = '2026-12-26T18:00:00Z'
@@ -66,6 +66,38 @@ for nombre, momento, lista, previo, ok_desc, k, espera in AVISOS:
     ok = sale == espera
     fallos += not ok
     print('OK   ' if ok else 'FALLA', 'aviso:', nombre, '' if ok else f'-> {sale}, se esperaba {espera}')
-total = len(CASOS) + len(AVISOS)
+# Relevo declarado (Arán: Lauegi no publica, lo hace el ICGC). nombre, momento, lauegi, icgc, con relevo, interrumpidas, relevo (por_publica, nivel)
+FUENTES = os.path.join(os.path.dirname(GUION), '..', 'aludes-fuentes.json')
+ICGC_VIEJO = {'desde': '2026-12-22T16:00:00Z', 'hasta': VIEJO}
+RELEVO = [
+    ('ICGC publica, sin zonas de Arán', AHORA, [], {'ES-CT-PA': [HOY]}, True, [], (True, False)),
+    ('ICGC publica también Arán', AHORA, [], {'ES-CT-L-01': [HOY]}, True, [], (True, True)),
+    ('hueco normal de 24 h del ICGC', '2026-12-27T16:00:00Z', [], {'ES-CT-PA': [AYER]}, True, [], (True, False)),
+    ('el ICGC tampoco publica', AHORA, [], {'ES-CT-PA': [ICGC_VIEJO]}, True, ['icgc', 'lauegi'], (False, False)),
+    ('Lauegi vuelve a publicar', AHORA, [HOY], {'ES-CT-PA': [HOY]}, True, [], None),
+    ('sin relevo declarado, avisa', AHORA, [], {'ES-CT-PA': [HOY]}, False, ['lauegi'], None),
+]
+for nombre, momento, lau, icgc, declarado, espera, rel in RELEVO:
+    with tempfile.TemporaryDirectory() as d:
+        paq = {'f': {'lauegi': {'ok': True}, 'icgc': {'ok': True}},
+               'b': {'lauegi': {'ES-CT-L-01': lau} if lau else {}, 'icgc': icgc}}
+        with open(os.path.join(d, 'aludes-hoy.json'), 'w', encoding='utf-8') as fh:
+            json.dump(paq, fh)
+        with open(os.path.join(d, 'estado.json'), 'w', encoding='utf-8') as fh:
+            json.dump({'aludes': {'fuentes': {'lauegi': {'ultimo_hasta': VIEJO}}}}, fh)
+        if declarado:
+            shutil.copy(FUENTES, os.path.join(d, 'aludes-fuentes.json'))
+        env = {x: y for x, y in os.environ.items() if x != 'GITHUB_TOKEN'}
+        env.update(ALUDES_AHORA=momento, PYTHONIOENCODING='utf-8')
+        for _ in range(2):
+            subprocess.run([sys.executable, GUION], cwd=d, env=env, check=True, capture_output=True)
+        with open(os.path.join(d, 'estado.json'), encoding='utf-8') as fh:
+            a = json.load(fh)['aludes']
+    r = a['relevos'].get('lauegi')
+    visto = (r['por_publica'], r['con_nivel_en_el_mapa']) if r else None
+    ok = a['interrumpidas'] == espera and visto == rel and (not r or r['url'] == 'https://bpa.icgc.cat/')
+    fallos += not ok
+    print('OK   ' if ok else 'FALLA', 'relevo:', nombre, '' if ok else f"-> {a['interrumpidas']} {visto}")
+total = len(CASOS) + len(AVISOS) + len(RELEVO)
 print(f'{total - fallos}/{total}')
 sys.exit(1 if fallos else 0)

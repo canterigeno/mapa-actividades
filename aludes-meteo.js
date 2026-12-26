@@ -122,7 +122,7 @@
     if (forzar || (paqP && PAQ && Date.now() - paqT > 30 * 60e3)) paqP = null;   // la página abierta mucho rato: se relee cada 30 min
     if (!paqP) { const p = paqP = Promise.all([
       fetch('aludes-hoy.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).catch(() => null),
-      FUE ? FUE : fetch('aludes-fuentes.json?v=3.68', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).catch(() => null)]).then(([a, f]) => {
+      FUE ? FUE : fetch('aludes-fuentes.json?v=4.32.1', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).catch(() => null)]).then(([a, f]) => {
         if (f && f.fuentes) FUE = f; const nuevo = a && a.b && (!PAQ || a.generado !== PAQ.generado); if (a && a.b) PAQ = a;
         if (!PAQ || !FUE) { if (paqP === p) paqP = null; } else { paqT = Date.now(); if (nuevo) { RGX.clear(); EPOCA++; CORTE = corte(); HAYV = null; PCACHE.clear(); try { dispatchEvent(new CustomEvent('cm-aludes')); } catch (e) {} } }
         return PAQ; }); }
@@ -271,6 +271,7 @@
       + (pr || ros ? `<div class="almpr">${ros ? `<div class="almrw">${ros}<small>${s.size === 8 ? 'Todas las orientaciones' : 'Orientaciones peligrosas'}${min ? `<br>por encima de ${cotaTxt(min)}` : ''}</small></div>` : ''}${pr ? `<ul class="almpl">${pr}</ul>` : ''}</div>` : '')
       + fechaBol(e, v.src, v.id) + viejoTxt(e) + '</div>'; }
   function estadoFuente(s, id) {   // texto corto de una fuente sin boletín vigente ahora
+    if ((regla(id).aviso || {}).sin === s) return 'sin boletín propio: lo publica temporalmente el ICGC';
     const f = PAQ.f && PAQ.f[s] || {}; if (f.pdf && f.pdf.campana === false) return `fuera de campaña${f.pdf.fecha ? ' (último PDF del ' + fHora(f.pdf.fecha) + ')' : ''}`;
     const u = ultimaDe(s, id, ahora()), ut = u ? ` — último: para el ${fTxt(u.d)}, ${finTxt(u)}` : '';
     if (f.ok === false) return 'sin boletín vigente; no se pudo leer en la última pasada' + (f.ultimo_ok ? ' (último dato bueno: ' + fHora(f.ultimo_ok) + ')' : '') + ut;
@@ -291,7 +292,7 @@
     return (h > 24 ? `<p class="almviejo">⚠️ Datos de aludes de hace más de 24 h (${fHora(PAQ.generado)}): pueden estar desfasados.</p>` : '')
       + (PAQ.temporada ? '' : '<p class="almnota">❄️ <b>Fuera de temporada</b>: ningún servicio publica hoy boletín de aludes. Con nieve, valora tú el peligro.</p>'); }
   // Aviso de la zona (aludes-fuentes.json, «aviso»): sale mientras la fuente «sin» no tenga boletín vigente. No da nivel.
-  const avisoZona = id => { const a = regla(id).aviso; return a && !entrada(a.sin, id, ahora()) ? `<p class="almnota">📢 ${esc(a.txt)}</p><p class="almnota"><a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">${esc(a.enl)}</a></p>` : ''; };
+  const avisoZona = id => { const a = regla(id).aviso; return a && !entrada(a.sin, id, ahora()) ? `<p class="almnota">📢 ${esc(a.txt)}</p>${a.nota && !entrada(a.por, id, ahora()) ? `<p class="almnota">${esc(a.nota)}</p>` : ''}<p class="almnota"><a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">${esc(a.enl)}</a></p>` : ''; };
   // Bloque principal para un punto (ficha, panel ❄️ o al tocar la capa)
   function nivelHTML(la, lo, id, compacto) {
     if (!id) return '<p class="almsinv">⛔ <b>Sin boletín</b>: este punto no cae en ninguna microzona con boletín de aludes en datos abiertos. Mira los enlaces de abajo.</p>' + RECUERDA;
@@ -412,7 +413,8 @@ ol.almfu{padding-left:20px}ol.almfu li.almrecf{background:#fffde7;border-radius:
     const caduca = zk => ZON && PAQ && ZON.some(z => zonaDeId(z[0]) === zk && ultimo(z[0], 'rec'));
     const txt = (r, et) => r ? `${et}: ${r[0] === r[1] ? caja(r[1]) : caja(r[0]) + ' a ' + caja(r[1])} <small>(${r[2]} microzona${r[2] > 1 ? 's' : ''})</small>` : '';
     const html = ORDEN.map(zk => { const z = Z[zk], r0 = rango(0, zk), r1 = rango(1, zk), cad = !r0 && caduca(zk);
-      const niv = `<div class="almdia">${r0 ? `<div>${txt(r0, 'Vigente ahora')}</div>` : cad ? '<div class="almsinv">⛔ <b>Sin boletín vigente</b> — el último ya ha caducado: no se muestra como actual.</div>' : ''}${r1 ? `<div>${txt(r1, 'Mañana, ' + fTxt(d1))}</div>` : ''}</div>`
+      const zav = ZON && PAQ && ZON.find(x => zonaDeId(x[0]) === zk && avisoZona(x[0]));
+      const niv = (zav ? avisoZona(zav[0]) : '') + `<div class="almdia">${r0 ? `<div>${txt(r0, 'Vigente ahora')}</div>` : cad ? '<div class="almsinv">⛔ <b>Sin boletín vigente</b> — el último ya ha caducado: no se muestra como actual.</div>' : ''}${r1 ? `<div>${txt(r1, 'Mañana, ' + fTxt(d1))}</div>` : ''}</div>`
         + (r0 || r1 || cad ? '' : `<small>${z.al.length ? 'Sin boletín vigente en el paquete: mira el boletín.' : 'Sin boletín oficial de aludes.'}</small>`);
       return `<details class="almzz"><summary>${esc(z.n)} ${r0 && r0[1] > 0 ? caja(r0[1]) : cad ? '<small class="almsinvS">sin boletín vigente</small>' : ''}</summary>${niv}${bloqueZona(zk, null, null, null)}</details>`; }).join('');
     dlg.querySelector('.almcapa').innerHTML = paqAviso() + capaBoton(); enlazaCapa(dlg.querySelector('.almcapa'));
