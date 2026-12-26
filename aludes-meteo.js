@@ -445,7 +445,7 @@ ol.almfu{padding-left:20px}ol.almfu li.almrecf{background:#fffde7;border-radius:
         const pol = capaPol.find(p => p._almId === id); if (!pol || (!pol._almV && !pol._almU)) return;
         const fc = document.getElementById('fichaC0'), f0 = fc && fc.firstChild, ll = e.latlng;   // si el toque abrió la ficha de un punto (lienzo), no se tapa con la capa
         setTimeout(() => { if (fc && fc.firstChild !== f0) return; popZona(id, ll); }, 150); }); }
-    capa.addTo(M); pinta(); leyenda();
+    capa.addTo(M); leyenda(); pinta();
   }
   function pinta() {
     if (!capa || !PAQ) return; const m = modoSel(); let k = 0, ku = 0;
