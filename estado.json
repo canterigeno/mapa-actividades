@@ -1,8 +1,8 @@
 {
  "v": 1,
- "generado": "2026-12-26T19:36:01Z",
+ "generado": "2026-12-26T20:23:31Z",
  "aludes": {
-  "generado": "2026-12-26T19:28:00Z",
+  "generado": "2026-12-26T20:17:37Z",
   "temporada": true,
   "vigilar": true,
   "ultimo_boletin": "2026-12-26T16:00:00+01:00",
@@ -11,9 +11,11 @@
    "aragon",
    "meteofrance"
   ],
-  "errores": [],
+  "errores": [
+   "eaws"
+  ],
   "max_horas": 24,
-  "vigente_hasta": "2026-12-28T22:59:59Z",
+  "vigente_hasta": "2026-12-27T17:00:00Z",
   "caducado": false,
   "fuentes": {
    "lauegi": {
@@ -102,5 +104,5 @@
   "ultimo_cambio": "2026-12-21T11:42:01Z",
   "max_horas": 72
  },
- "reglas": "Avisar si aludes.caducado es true con aludes.vigilar true (todos los boletines han caducado). Avisar también si se para: aludes.generado con más de 24 h cuando aludes.vigilar es true (diciembre–mayo o con boletines activos); datos_mapa.fecha con más de 3 días."
+ "reglas": "Avisar si aludes.caducado es true con aludes.vigilar true (no hay ningún boletín en vigor). Avisar también si se para: aludes.generado con más de 24 h cuando aludes.vigilar es true (diciembre–mayo o con boletines activos); datos_mapa.fecha con más de 3 días."
 }
