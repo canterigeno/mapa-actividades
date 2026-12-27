@@ -1,8 +1,8 @@
 {
  "v": 1,
- "generado": "2026-12-27T15:23:37Z",
+ "generado": "2026-12-27T16:26:42Z",
  "aludes": {
-  "generado": "2026-12-27T15:17:41Z",
+  "generado": "2026-12-27T16:17:37Z",
   "temporada": true,
   "vigilar": true,
   "ultimo_boletin": "2026-12-27T16:00:00+01:00",
@@ -41,8 +41,8 @@
     "vigentes": 20,
     "zonas": 20,
     "descarga_ok": true,
-    "hasta": "2026-12-27T16:00:00Z",
-    "ultimo_hasta": "2026-12-27T16:00:00Z"
+    "hasta": "2026-12-28T16:00:00Z",
+    "ultimo_hasta": "2026-12-28T16:00:00Z"
    },
    "aemet": {
     "estado": "sin_boletin",
