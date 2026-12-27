@@ -2140,5 +2140,7 @@ CMI18N.carga("en", {
 "Meteo de montaña":"Mountain weather",
 "Aludes y meteo en esta zona":"Avalanches and weather in this area",
 "Todas las zonas: aludes y meteo":"All areas: avalanches and weather",
-"Todas las zonas: aludes y meteo ›":"All areas: avalanches and weather ›"
+"Todas las zonas: aludes y meteo ›":"All areas: avalanches and weather ›",
+"¡Gracias por avisarnos! Ya hemos atendido tu aviso.":"Thank you for letting us know! We’ve now dealt with your report.",
+"¡Gracias por avisarnos! Ya hemos atendido tu aviso sobre {0}.":"Thank you for letting us know! We’ve now dealt with your report about {0}."
 });

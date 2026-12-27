@@ -2140,5 +2140,7 @@ CMI18N.carga("pt", {
 "Meteo de montaña":"Meteorologia de montanha",
 "Aludes y meteo en esta zona":"Avalanches e meteorologia nesta zona",
 "Todas las zonas: aludes y meteo":"Todas as zonas: avalanches e meteorologia",
-"Todas las zonas: aludes y meteo ›":"Todas as zonas: avalanches e meteorologia ›"
+"Todas las zonas: aludes y meteo ›":"Todas as zonas: avalanches e meteorologia ›",
+"¡Gracias por avisarnos! Ya hemos atendido tu aviso.":"Obrigado por nos avisares! Já tratámos do teu aviso.",
+"¡Gracias por avisarnos! Ya hemos atendido tu aviso sobre {0}.":"Obrigado por nos avisares! Já tratámos do teu aviso sobre {0}."
 });
