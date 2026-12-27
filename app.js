@@ -1785,12 +1785,15 @@ function ggHtml(y) {
   return `<div class="zc2"><b>🧗 Otras fuentes</b>${y.gg2.map(e => { const f = GGF[e[0]] || ['', '', ''], x = e[3] || {}, g = x.gmin && x.gmax ? x.gmin + ' a ' + x.gmax : (x.gmax || x.gmin || '');
     return `<p><a href="${esc(f[1])}" target="_blank" rel="noopener">${esc(f[0])}</a>: ${esc(e[1])}${x.nv ? ' · ' + x.nv + ' vías' : ''}${g ? ' · ' + esc(g) : ''}${(e[2] || []).length ? '<br>' + ggLn(e[2]) : ''}</p>`; }).join('')}<small>${ggCred(y.gg2.map(e => e[0]))}</small></div>`;
 }
-const ZEU = {idx: null, p: null, pv: [], celdas: {}};
+const ZEU = {idx: null, p: null, pv: [], celdas: {}, baja: {}};
 function zeuIdx() { if (ZEU.idx) return Promise.resolve(ZEU.idx);
   if (!ZEU.p) ZEU.p = leeY('escalada-eu/indice.json').then(t => { ZEU.p = null; if (!t) return null; ZEU.idx = JSON.parse(t); ZEU.pv = ZEU.idx.prov.map(s => s.split('|')); return ZEU.idx; }).catch(() => (ZEU.p = null));
   return ZEU.p; }
-async function zeuCelda(k) {
-  if (ZEU.celdas[k]) return false; ZEU.celdas[k] = 1; estado('Cargando escalada de Europa…'); const t = await leeY('escalada-eu/' + k + '.json');
+function zeuCelda(k) {   // si la celda ya se está bajando (mapa moviéndose), quien la pida espera a la misma descarga
+  if (ZEU.baja[k]) return ZEU.baja[k]; if (ZEU.celdas[k]) return Promise.resolve(false); ZEU.celdas[k] = 1;
+  return (ZEU.baja[k] = zeuBaja(k).finally(() => { delete ZEU.baja[k]; })); }
+async function zeuBaja(k) {
+  estado('Cargando escalada de Europa…'); const t = await leeY('escalada-eu/' + k + '.json');
   if (!t) { delete ZEU.celdas[k]; return false; }
   const nv = JSON.parse(t).rows.map((r, gi) => ({gi, y: 'z', eu: 1, la: r[0], lo: r[1], osm: r[2], n: r[3], zn: r[4], nv: r[5], gmin: r[6], gmax: r[7], c: r[8], es: r[9], ro: r[10], ori: r[11],
     lm: r[12], web: r[13], wp: r[14], de: r[15], ac: r[16], pr: (ZEU.pv[r[17]] || ['', ''])[0], cc: (ZEU.pv[r[17]] || ['', ''])[1], oc: r[18], mo: r[19], vias: r[20] || []}));
@@ -3476,7 +3479,11 @@ async function abreLL(c, k, o) {
     if (!p && extraHay() && await extraCarga()) p = mejor(P.filter(p => p.x && cerca(p.la, p.lo)), p => [p.la, p.lo]);   // v3.36
     if (p) { fichaDe(p); setTimeout(() => centraLibre([p.la, p.lo], Math.max(map.getZoom(), 14)), 120); return true; } }
   if (k === 'x') { if (await cargaCapas()) { const x = mejor(X, x => [x.la, x.lo]); if (x) return ir([x.la, x.lo], fichaX(x)); } return false; }
-  if (k[0] === 'y' && k.length > 1) { if ((await Promise.all((k === 'yz' ? ['z', 'k'] : [k.slice(1)]).map(cargaY))).some(Boolean)) { const y = mejor(Y.filter(y => y.y === k.slice(1)), y => [y.la, y.lo]); if (y) return ir([y.la, y.lo], fichaY(y)); } return false; }
+  if (k[0] === 'y' && k.length > 1) { const busca = () => mejor(Y.filter(y => y.y === k.slice(1)), y => [y.la, y.lo]);
+    const hay = (await Promise.all((k === 'yz' ? ['z', 'k', 'g', 'h'] : [k.slice(1)]).map(cargaY))).some(Boolean);   // escalada: una zona puede venir de cualquiera de las cuatro capas
+    let y = hay ? busca() : null;
+    if (!y && k === 'yz') { const ix = await zeuIdx(), cz = Math.floor(c[0] / 2) * 2 + '_' + Math.floor(c[1] / 2) * 2; if (ix && ix.celdas[cz]) { await zeuCelda(cz); y = busca(); } }   // o de la celda de escalada de Europa
+    return y ? ir([y.la, y.lo], fichaY(y)) : false; }
   if (!EUI && !(await euIndice())) return false;
   const ck = Math.floor(c[0]) + '_' + Math.floor(c[1]);
   // v3.21: se miran las DOS capas (actividades y agua) antes de elegir; con código de OSM (&o=) se abre exactamente ese punto.
