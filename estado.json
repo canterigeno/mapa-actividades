@@ -1,8 +1,8 @@
 {
  "v": 1,
- "generado": "2026-12-28T13:21:54Z",
+ "generado": "2026-12-28T14:20:57Z",
  "aludes": {
-  "generado": "2026-12-28T13:17:39Z",
+  "generado": "2026-12-28T14:17:38Z",
   "temporada": true,
   "vigilar": true,
   "ultimo_boletin": "2026-12-28T00:00:00+01:00",
@@ -12,7 +12,9 @@
    "icgc",
    "meteofrance"
   ],
-  "errores": [],
+  "errores": [
+   "eaws"
+  ],
   "max_horas": 24,
   "vigente_hasta": "2026-12-28T23:00:00Z",
   "caducado": false,
@@ -112,7 +114,7 @@
  },
  "datos_mapa": {
   "fecha": "2026-12-28T12:23:18Z",
-  "ultimo_cambio": "2026-12-28T12:23:14Z",
+  "ultimo_cambio": "2026-12-28T14:53:03+01:00",
   "max_horas": 72
  },
  "reglas": "Avisar si aludes.interrumpidas no está vacía (una fuente que daba boletín lleva más de 48 h sin ninguno en vigor). Avisar también si se para: aludes.generado con más de 24 h cuando aludes.vigilar es true; datos_mapa.fecha con más de 3 días. aludes.caducado es informativo: el hueco normal entre boletines no avisa."
