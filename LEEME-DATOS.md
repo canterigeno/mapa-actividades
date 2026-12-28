@@ -92,3 +92,7 @@ Orden de Rafael por voz (10:09–10:12): «siempre que venga en la ficha, SOLO l
 - Parkings de la tabla (`ps_*` arriba, `pi_*` abajo): el oficial solo rellena un hueco; nunca se borra lo que había. Si los dos parkings de la tabla no dicen cuál es cuál (de cualquier fuente; «asignado por cercanía» no cuenta como etiqueta): si uno coincide (< 150 m) con un oficial con etiqueta → se orientan con él; si no, por altitud: > 100 m → el más alto arriba (`[por altitud: …]` en `ps_fu`/`pi_fu`), ≤ 100 m → `[sin asignar]` (Parking opción 1/2). `ps_z`/`pi_z` = altitud (m).
 - La ficha (`app.js`, `fichaOfc`) pinta «📍 Puntos de la fuente (OpenCanyon)» con Inicio del barranco, Final del barranco, Parking arriba, Parking abajo o «Parking (arriba y abajo)», cada uno con «GPS …» y «🗺 Mapa». El parking de la tabla a < 150 m de uno oficial no se repite (queda una línea con «Corregir»).
 - Volver atrás: quitar el paso del workflow, vaciar `ofc`/`ps_z`/`pi_z` y restaurar `ps_fu`/`pi_fu` (y el intercambio) desde el commit anterior; o revertir el commit de v4.02.
+
+## Índice de lugar de otras fuentes de escalada (`geo/g.json`)
+
+Va por número de fila de `otras-fuentes-escalada.json`. Si se añaden, quitan o reordenan filas, hay que rehacerlo con `herramientas/indice_g.py`; si no, el filtro por país y provincia asigna lugares equivocados.
