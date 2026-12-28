@@ -1,11 +1,11 @@
 {
  "v": 1,
- "generado": "2026-12-28T16:26:33Z",
+ "generado": "2026-12-28T17:25:45Z",
  "aludes": {
-  "generado": "2026-12-28T16:17:38Z",
+  "generado": "2026-12-28T17:17:41Z",
   "temporada": true,
   "vigilar": true,
-  "ultimo_boletin": "2026-12-28T16:00:00+01:00",
+  "ultimo_boletin": "2026-12-28T17:03:30+00:00",
   "activos": [
    "andorra",
    "aragon",
@@ -69,8 +69,8 @@
     "ultimo_hasta": "2026-12-29T14:59:59Z"
    },
    "meteofrance": {
-    "estado": "vigente",
-    "vigentes": 35,
+    "estado": "parcial",
+    "vigentes": 30,
     "zonas": 35,
     "descarga_ok": true,
     "hasta": "2026-12-29T17:00:00Z",
@@ -115,12 +115,13 @@
    "aemetCordel",
    "aemetGuad",
    "aemetPicos",
-   "lauegi"
+   "lauegi",
+   "meteofrance"
   ]
  },
  "datos_mapa": {
-  "fecha": "2026-12-28T15:15:34Z",
-  "ultimo_cambio": "2026-12-28T16:14:47+01:00",
+  "fecha": "2026-12-28T16:30:08Z",
+  "ultimo_cambio": "2026-12-28T16:30:03Z",
   "max_horas": 72
  },
  "reglas": "Avisar si aludes.interrumpidas no está vacía (una fuente que daba boletín lleva más de 48 h sin ninguno en vigor). Avisar también si se para: aludes.generado con más de 24 h cuando aludes.vigilar es true; datos_mapa.fecha con más de 3 días. aludes.caducado es informativo: el hueco normal entre boletines no avisa. Un relevo declarado (aludes.relevos) no avisa mientras quien releva publique."
