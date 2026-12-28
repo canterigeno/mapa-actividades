@@ -191,7 +191,7 @@ def main():
     print('aplicados', len(informe['aplicados']), '· choques', len(informe['choques']), '· sin fuente', len(informe['sin_fuente']),
           '· ids no encontrados', len(informe['ids_no_encontrados']), '· en la tabla sin propuesta', informe['en_tabla_sin_propuesta'])
     if comprobar: return
-    open(TB.DATOS, 'w', encoding='utf-8').write(TB.js(d))
+    open(TB.DATOS, 'w', encoding='utf-8').write(TB.texto_datos(d))
     json.dump(informe, open(os.path.join(DIR, 'fusion-2026-12-12.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 

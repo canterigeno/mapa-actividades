@@ -22,5 +22,5 @@ def main():
     r = por['F-DES-0037']
     r[I['restr']] = r[I['restr']].replace(' No se ofrece GPS de inicio.', ' El GPS se conserva (decision de Rafael 2026-12-17): comprueba el estado antes de ir.')
     print(n, 'ferratas con aviso de cierre (GPS conservado)')
-    if '--comprobar' not in sys.argv: open(TB.DATOS, 'w', encoding='utf-8').write(TB.js(d)); print('Escrito datos.json')
+    if '--comprobar' not in sys.argv: open(TB.DATOS, 'w', encoding='utf-8').write(TB.texto_datos(d)); print('Escrito datos.json')
 main()

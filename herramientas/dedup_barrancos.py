@@ -589,11 +589,11 @@ def main():
             T['i'] = [v for k, v in enumerate(T['i']) if k not in quitar]
             assert len(d['rows']) == len(T['i']), 'desalineación datos/T'
             open(TB.T_JSON, 'w', encoding='utf-8').write(TB.js(T))
-            open(TB.DATOS, 'w', encoding='utf-8').write(TB.js(d))
+            open(TB.DATOS, 'w', encoding='utf-8').write(TB.texto_datos(d))
             print('fusiona (--borrar): %d filas eliminadas; datos.json %d → %d; geo/T.json alineado'
                   % (len(quitar), len(rows), len(d['rows'])))
         else:
-            open(TB.DATOS, 'w', encoding='utf-8').write(TB.js(d))
+            open(TB.DATOS, 'w', encoding='utf-8').write(TB.texto_datos(d))
             print('fusiona: %d barranco(s) duplicado(s) marcados «oculto» y combinados en su superviviente '
                   '(filas conservadas, reversible): %s' % (len(donante_ids), ', '.join(donante_ids)))
         print('  AHORA: python3 herramientas/recoloca.py && python3 herramientas/partir_datos.py')

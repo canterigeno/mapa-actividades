@@ -23,5 +23,5 @@ def main():
     u = r[I['url']] or ''
     if 'coeurdemaurienne' not in u: r[I['url']] = (u + ' ; ' if u else '') + 'https://www.coeurdemaurienne-arvan.com/fiche-apidae/via-ferrata-la-passerelle/'
     print(len(APX), 'ferratas marcadas')
-    if '--comprobar' not in sys.argv: open(TB.DATOS, 'w', encoding='utf-8').write(TB.js(d)); print('Escrito datos.json')
+    if '--comprobar' not in sys.argv: open(TB.DATOS, 'w', encoding='utf-8').write(TB.texto_datos(d)); print('Escrito datos.json')
 main()

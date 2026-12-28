@@ -33,6 +33,16 @@ def js(o):
     return json.dumps(o, ensure_ascii=False, separators=(',', ':'))
 
 
+def texto_datos(d):
+    """Texto de datos.json: UNA FILA POR LÍNEA (2026-12-24). Así un cambio a mano ocupa pocas líneas en git y la barrera de salida
+    puede revisarlo entero. Sirve el mismo JSON de siempre. TODO lo que escriba datos.json debe usar esta función."""
+    partes = []
+    for k, v in d.items():
+        if k == 'rows' and v: partes.append('"rows":[\n' + ',\n'.join(js(r) for r in v) + '\n]')
+        else: partes.append(js(k) + ':' + js(v))
+    return '{' + ',\n'.join(partes) + '}\n'
+
+
 def si_re():
     """La MISMA expresión que app.js (const SI_RE = /…/i) para «sin información»: se lee de app.js para no desincronizarse."""
     m = re.search(r'const SI_RE = /(.+?)/([a-z]*);', open(APP, encoding='utf-8').read())

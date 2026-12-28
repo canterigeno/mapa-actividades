@@ -6,7 +6,7 @@ Rafael aprobó el 2026-12-10 a las 12:44 partir la fuente porque `datos.json` ha
 
 | Fichero | Qué lleva | Quién lo escribe |
 |---|---|---|
-| `datos.json` | La tabla principal: lo que se ve por defecto (barrancos, ferratas, cuevas con interés, pernocta y refugios) y las filas `oculto`. El formato es el de siempre. | Los agentes, a mano o con sus scripts |
+| `datos.json` | La tabla principal: lo que se ve por defecto (barrancos, ferratas, cuevas con interés, pernocta y refugios) y las filas `oculto`. Mismo JSON de siempre, con **una fila por línea** (2026-12-24): para escribirlo usa `tabla.texto_datos(d)`, nunca `json.dumps`. | Los agentes, a mano o con sus scripts |
 | `geo/T.json` | El municipio de cada fila de `datos.json` **por posición**, igual que antes | Los agentes, alargándolo con sus filas nuevas |
 | `datos-extra/<PREF>.json` | Las **cuevas ocultas por defecto**: las «sin interés deportivo» (`nd` no vacío) y las «sin información» (`sinInfo` de app.js). Hay un fichero por prefijo de id (`C-GCF`, `C-GC`, `C-BRGM`…), con una fila por línea y la columna `geo` (el lugar por nombre) | `herramientas/recoloca.py`, que lo lanza el workflow |
 | `datos-extra/indice.json` | La lista de esos ficheros | `recoloca.py` |

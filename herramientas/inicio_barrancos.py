@@ -134,7 +134,7 @@ def main():
         apx = 1 if (not en_ini and not tiene_pk) else None
         r[I['apx']] = apx
         if apx: st['apx'] += 1
-    nuevo = TB.js(d)
+    nuevo = TB.texto_datos(d)
     dtxt = json.dumps({'que': 'Barrancos cuyo «Inicio del barranco» de la fuente NO se ha usado para el icono (más de 5 km del punto o de '
                        'otra provincia, estimado con las 7 filas más cercanas). Lo genera herramientas/inicio_barrancos.py en cada pasada. '
                        'Para aceptar uno: corrige el punto o el enlace de la fuente en datos.json, o pon el punto a mano y algo en «fija».',

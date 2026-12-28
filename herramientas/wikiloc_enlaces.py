@@ -117,7 +117,7 @@ def main(comprobar=False):
     if d.get('version') and 'tabla v172' not in d['version']:
         d['version'] = (f"tabla v172 ({FECHA} 17:45 chat Wikiloc desde Infobarrancos): ampliación parcial con enlaces de las fichas de Infobarrancos; "
                         f"{len(enl)} barrancos con enlace; rastreo detenido por HTTP 503; lista y origen en propuestas/wikiloc-enlaces.json · antes: " + d['version'])
-    open(TB.DATOS, 'w', encoding='utf-8').write(TB.js(d))
+    open(TB.DATOS, 'w', encoding='utf-8').write(TB.texto_datos(d))
 
 
 if __name__ == '__main__':

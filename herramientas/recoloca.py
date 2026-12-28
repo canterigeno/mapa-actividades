@@ -62,7 +62,7 @@ def main():
     for n in sorted(cambiados):
         open(os.path.join(TB.EXTRA_DIR, n + '.json'), 'w', encoding='utf-8').write(TB.texto_extra(X[n]))
     d['rows'] = quedan
-    open(TB.DATOS, 'w', encoding='utf-8').write(TB.js(d))
+    open(TB.DATOS, 'w', encoding='utf-8').write(TB.texto_datos(d))
     if T is not None:
         T['i'] = [v for k, v in enumerate(Ti) if k not in quitar_T]
         open(TB.T_JSON, 'w', encoding='utf-8').write(TB.js(T))

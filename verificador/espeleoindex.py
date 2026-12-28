@@ -206,7 +206,7 @@ def main():
     if ocultadas: partes.append(f'{len(ocultadas)} duplicados de OSM/Wikidata ocultados')
     if aprox_n: partes.append(f'{aprox_n} con «Coordenadas aproximadas (según Espeleoíndex)»')
     d['version'] = f"tabla v{nv} ({hora}, verificador/espeleoindex.py: sincronización con Espeleoíndex — {', '.join(partes)}) · antes: " + d['version']
-    with open(a.datos, 'w', encoding='utf-8') as f: f.write(json.dumps(d, ensure_ascii=False, separators=(',', ':')))
+    with open(a.datos, 'w', encoding='utf-8') as f: f.write(TB.texto_datos(d))
     print('datos.json escrito:', d['version'][:200])
 
 if __name__ == '__main__':

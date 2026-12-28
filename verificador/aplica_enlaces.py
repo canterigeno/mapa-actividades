@@ -37,12 +37,15 @@ for f in FICH:
     sep = (',', ':') if '":' in txt[:2000] or '],[' in txt[:2000] else (', ', ': ')
     nuevo = anda(j)
     if nuevo == j: continue
-    if f.startswith('datos-extra/'):   # v3.36: una fila por línea (herramientas/tabla.py)
+    if f == 'datos.json':   # una fila por línea (herramientas/tabla.py)
+        sys.path.insert(0, os.path.join(RAIZ, 'herramientas')); import tabla
+        out = tabla.texto_datos(nuevo).rstrip('\n')
+    elif f.startswith('datos-extra/'):   # v3.36: una fila por línea (herramientas/tabla.py)
         import importlib.util as _iu; _sp = _iu.spec_from_file_location('tabla', os.path.join(RAIZ, 'herramientas', 'tabla.py')); _tb = _iu.module_from_spec(_sp); _sp.loader.exec_module(_tb)
         out = _tb.texto_extra(nuevo).rstrip('\n')
     else:
         out = json.dumps(nuevo, ensure_ascii=False, separators=sep)
-    if json.dumps(j, ensure_ascii=False, separators=sep) != txt.rstrip('\n'):
+    if f != 'datos.json' and json.dumps(j, ensure_ascii=False, separators=sep) != txt.rstrip('\n'):
         print('AVISO formato distinto, se reescribe compacto:', f)
     cambiados.append(f)
     if not prueba: open(f, 'w', encoding='utf-8').write(out + ('\n' if txt.endswith('\n') else ''))

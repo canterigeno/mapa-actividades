@@ -135,7 +135,7 @@ def main():
            f'(ifcn.madeira.gov.pt, consultadas el {FECHA}), con descripción propia y enlace a cada ficha; camping de Ribeira da Janela y '
            'Casa de Abrigo do Pico Ruivo: posición © colaboradores de OpenStreetMap (ODbL).')
     if 'Zonas de acampada de Madeira' not in D['licencias']: D['licencias'] += lic
-    sal = TB.js(D); salT = TB.js(T)
+    sal = TB.texto_datos(D); salT = TB.js(T)
     if comprobar:
         ok = sal == crudo
         print('al día' if ok else 'datos.json NO está al día'); sys.exit(0 if ok else 1)

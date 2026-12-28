@@ -146,6 +146,6 @@ D['version'] = (f'tabla v166 ({FECHA} 18:50, tarea en la nube esquí alpino: tip
 if 'Esquí alpino' not in D['licencias']:
     D['licencias'] += (' · Esquí alpino: estaciones, pistas y remontes © colaboradores de OpenStreetMap (ODbL), contados por OpenSkiMap '
                        f'(openskimap.org, {FECHA}); municipio de Nominatim (OSM).')
-open(P('datos.json'), 'w', encoding='utf-8').write(TB.js(D) if False else json.dumps(D, ensure_ascii=False, separators=(',', ':')))
+open(P('datos.json'), 'w', encoding='utf-8').write(TB.texto_datos(D))
 json.dump(GT, open(P('geo/T.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print('escrito')

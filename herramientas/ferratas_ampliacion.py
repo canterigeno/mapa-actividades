@@ -107,7 +107,7 @@ def main():
     print(f'Pirineo francés: {len(tocadas)} ferratas con enlace de fuente surfaced a acceso: {tocadas}')
     if comprobar:
         return
-    open(TB.DATOS, 'w', encoding='utf-8').write(TB.js(d))
+    open(TB.DATOS, 'w', encoding='utf-8').write(TB.texto_datos(d))
     open(TB.T_JSON, 'w', encoding='utf-8').write(TB.js(T))
     print(f'Escrito. datos.json: {len(rows)} filas; geo/T.json: {len(T["i"])} entradas.')
 

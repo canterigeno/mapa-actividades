@@ -74,7 +74,7 @@ def main():
     print(f'Francia sin K tras el cambio: {len(sinK)}')
     if comprobar:
         return
-    open(TB.DATOS, 'w', encoding='utf-8').write(TB.js(d))
+    open(TB.DATOS, 'w', encoding='utf-8').write(TB.texto_datos(d))
     print('Escrito datos.json.')
 
 

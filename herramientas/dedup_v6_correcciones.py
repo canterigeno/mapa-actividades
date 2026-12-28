@@ -64,7 +64,7 @@ def main():
 
     print('\n'.join(cambios) or 'sin cambios (ya aplicado)')
     if cambios and not comprobar:
-        open(TB.DATOS, 'w', encoding='utf-8').write(TB.js(d))
+        open(TB.DATOS, 'w', encoding='utf-8').write(TB.texto_datos(d))
         print('datos.json escrito (%d cambios). AHORA: recoloca.py y partir_datos.py' % len(cambios))
     elif cambios and comprobar:
         sys.exit(1)

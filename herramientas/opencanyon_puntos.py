@@ -270,8 +270,8 @@ def aplicar(comprobar=False):
         if r != antes: cambios += 1
     print('filas cambiadas:', cambios); print(json.dumps(est, ensure_ascii=False))
     if not comprobar and cambios:
-        txt = json.dumps(datos, ensure_ascii=False, separators=(',', ':'))
-        open(ruta, 'w').write(txt)
+        import tabla
+        open(ruta, 'w', encoding='utf-8').write(tabla.texto_datos(datos))
     return est
 
 

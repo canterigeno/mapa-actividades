@@ -60,5 +60,5 @@ def main():
     r = por['F-DES-0037']
     r[I['restr']] = r[I['restr']].replace(' Fuente: https://www.coeurdemaurienne-arvan.com/fiche-apidae/via-ferrata-la-passerelle/ (leída 2026-12-17).', '').replace(' El GPS se conserva (decision de Rafael 2026-12-17): comprueba el estado antes de ir.', '')
     print(n, 'fichas con «cie»')
-    if '--comprobar' not in sys.argv: open(TB.DATOS, 'w', encoding='utf-8').write(TB.js(d)); print('Escrito datos.json')
+    if '--comprobar' not in sys.argv: open(TB.DATOS, 'w', encoding='utf-8').write(TB.texto_datos(d)); print('Escrito datos.json')
 main()
