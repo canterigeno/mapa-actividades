@@ -99,7 +99,7 @@
     eu: {n: 'Europa', al: [], me: [], ex: [], t: T112, p: null}};
   const ORDEN = ['arag', 'nav', 'cat', 'aran', 'and', 'fpyr', 'picos', 'cant', 'guad', 'gred', 'snev', 'iber', 'falp', 'fcor', 'ch', 'eur', 'at', 'de', 'it'];
   // microrregión EAWS → zona
-  const zonaDeId = id => /^ES-AR/.test(id) ? 'arag' : /^ES-CT-L/.test(id) ? 'aran' : /^ES-CT/.test(id) ? 'cat' : /^AD/.test(id) ? 'and' : id === 'ES-NA' ? 'nav' : id === 'ES-PE' ? 'picos' : id === 'ES-CL' ? 'cant' : id === 'ES-GU' ? 'guad'
+  const zonaDeId = id => /^ES-AR/.test(id) ? 'arag' : /^ES-CT-L-0[1-3]$/.test(id) ? 'aran' : /^ES-CT/.test(id) ? 'cat' : /^AD/.test(id) ? 'and' : id === 'ES-NA' ? 'nav' : id === 'ES-PE' ? 'picos' : id === 'ES-CL' ? 'cant' : id === 'ES-GU' ? 'guad'
     : /^FR-(6[4-9]|7\d)/.test(id) ? 'fpyr' : /^FR-4[01]$/.test(id) ? 'fcor' : /^FR/.test(id) ? 'falp' : /^CH/.test(id) ? 'ch' : /^(AT-07|IT-32)/.test(id) ? 'eur' : /^AT/.test(id) ? 'at' : /^DE/.test(id) ? 'de' : /^IT/.test(id) ? 'it' : 'eu';
   // Sin microrregión EAWS: por cajas (lat, lon)
   const CAJAS = [['picos', 43.05, 43.35, -5.2, -4.5], ['nav', 42.7, 43.25, -1.9, -0.72], ['arag', 42.3, 42.95, -0.72, 0.75], ['aran', 42.6, 42.9, 0.6, 1.0], ['and', 42.42, 42.66, 1.4, 1.79], ['cat', 41.9, 42.9, 0.6, 3.3],
