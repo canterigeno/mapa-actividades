@@ -1731,13 +1731,13 @@ const zOri = ls => { ls = ls.filter(l => l && /^https?:\/\//i.test(l[0]));   // 
 // v3.43 (Rafael 13:31): FILTROS DE ESCALADA — tipo, grado, nº de vías, roca, orientación, vía más larga / varios largos, regulación y croquis.
 // Valen para escalada.json (OSM), otras-fuentes-escalada.json y las escuelas de Camptocamp. Sin el dato: la zona sale salvo que se desmarque «Incluir…».
 const ZGR = ['3', '4', '5', '5+', '6a', '6a+', '6b', '6b+', '6c', '6c+', '7a', '7a+', '7b', '7b+', '7c', '7c+', '8a', '8a+', '8b', '8b+', '8c', '8c+', '9a', '9a+', '9b', '9b+', '9c'];
-const ZROM = {I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7};
+const ZROM = {I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9};
 function zGn(g, alto) {   // grado → número comparable (6a = 60, 6a+ = 61, 6b = 63…); romanos UIAA aproximados; null si no se entiende
   g = String(g || '').trim(); if (!g) return null;
   const ps = g.split(/[\/\s–-]+/).filter(Boolean), p = alto ? ps[ps.length - 1] : ps[0];
-  let m = /^([3-9])([abc])?(\+)?/i.exec(p);
+  let m = /^([1-9])(?!\d)([abc])?(\+)?/i.exec(p);
   if (m) return +m[1] * 10 + (m[2] ? 'abc'.indexOf(m[2].toLowerCase()) * 3 : 0) + (m[3] ? 1 : 0);
-  m = /^(VII|VI|V|IV|III|II|I)(\+)?/.exec(p); if (m) { const n = ZROM[m[1]]; return n >= 6 ? 60 + (n - 6) * 6 : n * 10 + (m[2] ? 1 : 0); }
+  m = /^(VIII|VII|VI|IV|IX|V|III|II|I)(\+)?/.exec(p); if (m) { const n = ZROM[m[1]]; return n >= 6 ? 60 + (n - 6) * 6 : n * 10 + (m[2] ? 1 : 0); }
   return null; }
 const ZORI = {N: 'N', NE: 'NE', E: 'E', SE: 'SE', S: 'S', SO: 'SO', SW: 'SO', O: 'O', W: 'O', NO: 'NO', NW: 'NO', NORTE: 'N', SUR: 'S', ESTE: 'E', OESTE: 'O'};
 function zOris(t) { t = String(t || '').toUpperCase(); if (!t) return null; if (/TODAS|ALL|VARIAS/.test(t)) return new Set(Object.values(ZORI));
@@ -2824,7 +2824,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v4.33';
+const APP_V = 'v4.34';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
