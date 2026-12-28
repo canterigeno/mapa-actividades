@@ -1,26 +1,32 @@
 {
  "v": 1,
- "generado": "2026-12-28T14:20:57Z",
+ "generado": "2026-12-28T15:19:55Z",
  "aludes": {
-  "generado": "2026-12-28T14:17:38Z",
+  "generado": "2026-12-28T15:18:14Z",
   "temporada": true,
   "vigilar": true,
-  "ultimo_boletin": "2026-12-28T00:00:00+01:00",
+  "ultimo_boletin": "2026-12-28T16:00:00+01:00",
   "activos": [
    "andorra",
    "aragon",
    "icgc",
    "meteofrance"
   ],
-  "errores": [
-   "eaws"
-  ],
+  "errores": [],
   "max_horas": 24,
-  "vigente_hasta": "2026-12-28T23:00:00Z",
+  "vigente_hasta": "2026-12-29T17:00:00Z",
   "caducado": false,
-  "interrumpidas": [
-   "lauegi"
-  ],
+  "relevos": {
+   "lauegi": {
+    "por": "icgc",
+    "desde": "2026-12-27",
+    "texto": "El boletín de la Val d'Aran lo publica temporalmente el ICGC.",
+    "url": "https://bpa.icgc.cat/",
+    "por_publica": true,
+    "con_nivel_en_el_mapa": false
+   }
+  },
+  "interrumpidas": [],
   "fuentes": {
    "lauegi": {
     "estado": "sin_boletin",
@@ -67,8 +73,8 @@
     "vigentes": 35,
     "zonas": 35,
     "descarga_ok": true,
-    "hasta": "2026-12-28T17:00:00Z",
-    "ultimo_hasta": "2026-12-28T17:00:00Z"
+    "hasta": "2026-12-29T17:00:00Z",
+    "ultimo_hasta": "2026-12-29T17:00:00Z"
    },
    "aemetCat": {
     "estado": "sin_boletin",
@@ -113,9 +119,9 @@
   ]
  },
  "datos_mapa": {
-  "fecha": "2026-12-28T12:23:18Z",
-  "ultimo_cambio": "2026-12-28T14:53:03+01:00",
+  "fecha": "2026-12-28T15:15:34Z",
+  "ultimo_cambio": "2026-12-28T16:14:47+01:00",
   "max_horas": 72
  },
- "reglas": "Avisar si aludes.interrumpidas no está vacía (una fuente que daba boletín lleva más de 48 h sin ninguno en vigor). Avisar también si se para: aludes.generado con más de 24 h cuando aludes.vigilar es true; datos_mapa.fecha con más de 3 días. aludes.caducado es informativo: el hueco normal entre boletines no avisa."
+ "reglas": "Avisar si aludes.interrumpidas no está vacía (una fuente que daba boletín lleva más de 48 h sin ninguno en vigor). Avisar también si se para: aludes.generado con más de 24 h cuando aludes.vigilar es true; datos_mapa.fecha con más de 3 días. aludes.caducado es informativo: el hueco normal entre boletines no avisa. Un relevo declarado (aludes.relevos) no avisa mientras quien releva publique."
 }
