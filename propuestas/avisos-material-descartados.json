@@ -1311,6 +1311,36 @@
    "lista": "nuevos",
    "clasificacion": "ya_publicado",
    "motivo": "Publicado el 2026-12-24 en avisos-material.json."
+  },
+  {
+   "marca": "ICAR (Comisión Internacional de Socorro Alpino)",
+   "titulo": "",
+   "url": "https://www.alpine-rescue.org/articles/1981--recall-arc-teryx-avalanche-airbag-backpacks-with-litric-system-2026",
+   "revisado": "2026-12-28 (piloto 1)",
+   "lista": "nuevos",
+   "clasificacion": "ya_publicado",
+   "aviso_id": "arc-teryx-mochilas-airbag-litric-2026",
+   "motivo": "Misma retirada LiTRIC de diciembre de 2026, ya publicada (Arc'teryx y Ortovox)."
+  },
+  {
+   "marca": "UIAA",
+   "titulo": "",
+   "url": "https://www.theuiaa.org/recall-litric-dec26/",
+   "revisado": "2026-12-28 (piloto 1)",
+   "lista": "nuevos",
+   "clasificacion": "ya_publicado",
+   "aviso_id": "arc-teryx-mochilas-airbag-litric-2026",
+   "motivo": "Misma retirada LiTRIC de diciembre de 2026, ya publicada (Arc'teryx y Ortovox)."
+  },
+  {
+   "marca": "Arc'teryx",
+   "titulo": "Recall Info",
+   "url": "https://arcteryx.com/us/en/help/recalls/micon-litric",
+   "revisado": "2026-12-28 (piloto 1)",
+   "lista": "nuevos",
+   "clasificacion": "ya_publicado",
+   "aviso_id": "arc-teryx-mochilas-airbag-litric-2026",
+   "motivo": "Misma retirada LiTRIC de diciembre de 2026, ya publicada (Arc'teryx y Ortovox)."
   }
  ]
 }
