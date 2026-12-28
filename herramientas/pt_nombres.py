@@ -68,7 +68,24 @@ _PALABRAS = {
 }
 
 
+# Expresiones enteras (la palabra suelta no basta).
+_FRASES = [
+    ('Avora Monte', 'Évora Monte'),
+    ('Avora de Alcobaça', 'Évora de Alcobaça'),
+    ('Porto de M5S', 'Porto de Mós'),
+    ('Suo Pedro', 'São Pedro'),
+    ('Suo Gon Alo', 'São Gonçalo'),
+    ('Suo Martinho', 'São Martinho'),
+    ('São Sebastibo', 'São Sebastião'),
+    ('Mes3O Frio', 'Mesão Frio'),
+    ('Ribapinh4O', 'Ribapinhão'),
+    ('Várzea e Torr O', 'Várzea e Torrão'),
+]
+
+
 def arregla(nombre):
     for a, b in _CAMBIOS:
         nombre = re.sub(a, b, nombre)
+    for a, b in _FRASES:
+        nombre = nombre.replace(a, b)
     return re.sub(r"\w+", lambda m: _PALABRAS.get(m.group(0), m.group(0)), nombre)
