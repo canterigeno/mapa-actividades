@@ -1,8 +1,8 @@
 {
  "v": 1,
- "generado": "2026-12-28T12:19:06Z",
+ "generado": "2026-12-28T13:21:54Z",
  "aludes": {
-  "generado": "2026-12-28T12:17:42Z",
+  "generado": "2026-12-28T13:17:39Z",
   "temporada": true,
   "vigilar": true,
   "ultimo_boletin": "2026-12-28T00:00:00+01:00",
@@ -33,8 +33,8 @@
     "vigentes": 7,
     "zonas": 7,
     "descarga_ok": true,
-    "hasta": "2026-12-28T22:59:59Z",
-    "ultimo_hasta": "2026-12-28T22:59:59Z"
+    "hasta": "2026-12-29T22:59:59Z",
+    "ultimo_hasta": "2026-12-29T22:59:59Z"
    },
    "aragon": {
     "estado": "vigente",
@@ -111,8 +111,8 @@
   ]
  },
  "datos_mapa": {
-  "fecha": "2026-12-28T07:00:58Z",
-  "ultimo_cambio": "2026-12-27T09:27:06Z",
+  "fecha": "2026-12-28T12:23:18Z",
+  "ultimo_cambio": "2026-12-28T12:23:14Z",
   "max_horas": 72
  },
  "reglas": "Avisar si aludes.interrumpidas no está vacía (una fuente que daba boletín lleva más de 48 h sin ninguno en vigor). Avisar también si se para: aludes.generado con más de 24 h cuando aludes.vigilar es true; datos_mapa.fecha con más de 3 días. aludes.caducado es informativo: el hueco normal entre boletines no avisa."
