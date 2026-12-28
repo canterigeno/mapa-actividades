@@ -1,8 +1,20 @@
 {
  "_nota": "Informe de herramientas/comprueba_fotos_avisos.py. Si una foto incrustada del fabricante deja de responder, la web muestra el botón «Ver foto oficial»; hay que buscar la nueva URL en el comunicado oficial.",
- "comprobado": "2026-12-21 15:04 UTC",
- "rotas": 0,
+ "comprobado": "2026-12-28 16:35 UTC",
+ "rotas": 5,
  "filas": [
+  {
+   "id": "ortovox-avabag-litric-temporada-2026-27",
+   "modo": "boton",
+   "ok": true,
+   "detalle": ""
+  },
+  {
+   "id": "arc-teryx-mochilas-airbag-litric-2026",
+   "modo": "boton",
+   "ok": true,
+   "detalle": ""
+  },
   {
    "id": "hunt-arsenal-maxx-step-double-modelo-1352-y-2026",
    "modo": "guardada",
@@ -519,8 +531,8 @@
    "id": "climbing-techn-arneses-integrales-gryphon-7h1-2023",
    "modo": "incrustada",
    "src": "https://www.climbingtechnology.com/wp-content/uploads/2023/05/Request_for_inspection-GRYPHON_cover.jpg",
-   "ok": true,
-   "detalle": "200 image/jpeg"
+   "ok": false,
+   "detalle": "0 "
   },
   {
    "id": "black-diamond-recon-lt-arva-fallo-de-firmwar-2023",
@@ -689,15 +701,15 @@
    "id": "climbing-techn-rollnlock-polea-bloqueador-ref-2021",
    "modo": "incrustada",
    "src": "https://www.climbingtechnology.com/wp-content/uploads/2021/11/Request_for_inspection-ROLLNLOCK.jpg",
-   "ok": true,
-   "detalle": "200 image/jpeg"
+   "ok": false,
+   "detalle": "0 "
   },
   {
    "id": "climbing-techn-rollnlock-polea-bloqueador-ref-2021",
    "modo": "incrustada",
    "src": "https://www.climbingtechnology.com/wp-content/uploads/2021/11/ROLLNLOCK-request_for_inspection-02.jpg",
-   "ok": true,
-   "detalle": "200 image/jpeg"
+   "ok": false,
+   "detalle": "0 "
   },
   {
    "id": "edelrid-treerex-arnes-de-poda-hebillas-2021",
@@ -779,8 +791,8 @@
    "id": "climbing-techn-q-link-08-maillon-de-8-mm-de-a-2021",
    "modo": "incrustada",
    "src": "https://www.climbingtechnology.com/wp-content/uploads/2021/04/Q-LINK-08-Alert.jpg",
-   "ok": true,
-   "detalle": "200 image/jpeg"
+   "ok": false,
+   "detalle": "0 "
   },
   {
    "id": "salewa-stubai-pitones-de-anilla-art-418-ring-2021",
@@ -1282,8 +1294,8 @@
    "id": "arva-arva-neo-bt-pro-dva-comprobaci-sf",
    "modo": "incrustada",
    "src": "https://us.arva-equipment.com/modules/arvaextra/views/img/NEO-BT-PRO-SERIAL-NUMBER.jpg",
-   "ok": null,
-   "detalle": "robots.txt no deja comprobarla (no se pide)"
+   "ok": false,
+   "detalle": "0 "
   },
   {
    "id": "salewa-civetta-ii-arnes-integral-y-ve-sf",
@@ -1305,6 +1317,12 @@
   },
   {
    "id": "salewa-hot-g2-bent-mosqueton-art-1557-sf",
+   "modo": "boton",
+   "ok": true,
+   "detalle": ""
+  },
+  {
+   "id": "honeywell-miller-arnes-serie-h500-2026",
    "modo": "boton",
    "ok": true,
    "detalle": ""
