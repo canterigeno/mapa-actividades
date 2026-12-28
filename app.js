@@ -2292,7 +2292,8 @@ $('cerca').addEventListener('click', e => { const el = e.target.closest('.cer');
   setTimeout(() => { map.invalidateSize(); map.setView(FICHA_LL, Math.max(map.getZoom(), 13)); }, 80); });
 function ponCentro(ll, txt) {
   CEN = L.latLng(ll); if (cenMk) cenMk.remove();
-  cenMk = L.circleMarker(CEN, {radius: 11, color: '#e53935', weight: 3, fillColor: '#fff', fillOpacity: .9, interactive: true, bubblingMouseEvents: false}).addTo(map);
+  if (!map.getPane('cenPane')) { map.createPane('cenPane').style.zIndex = 655; map._cenSvg = L.svg({pane: 'cenPane'}); }   // v4.34.2: la chincheta, por encima de capas y grupos
+  cenMk = L.circleMarker(CEN, {pane: 'cenPane', renderer: map._cenSvg, radius: 11, color: '#e53935', weight: 3, fillColor: '#fff', fillOpacity: .9, interactive: true, bubblingMouseEvents: false}).addTo(map);
   cenMk.on('click', () => { try { pickBurbuja(); } catch (e) {} });   // v2.73 (Rafael 2026-12-08 11:37): tocar la chincheta vuelve a sacar «Ver la lista y cambiar el radio»
   $('cenTxt').textContent = '(' + txt + ')'; $('btnCenX').hidden = false;
   if ($('rad').value === '') $('rad').value = '25';
