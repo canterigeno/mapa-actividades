@@ -359,6 +359,10 @@ function cvP(p) { return p.cv || (p.cv = cvSaca([p.de, p.nd, ...p.acc.map(x => x
   [p.de, p.acr != null ? p.acr : p.acc.map(x => x.fu + '|' + x.t + '|' + x.u).join(' ‖ '), p.restr, p.n].map(x => x || '').join(' '))); }   // partir-datos: sin detalle aún, se recalcula al llegar (detalleAplica borra p.cv)
 const CVW = new WeakMap();
 function cvF(f) { let c = CVW.get(f); if (!c) { c = cvSaca(f[13], f[3], 0, '', f[11], f[12], null, ''); CVW.set(f, c); } return c; }   // cuevas fuera de España: medida estructurada f[11]/f[12]; sin estado de acceso curado (nunca cierre falso)
+// v4.34.4 (E-141, Rafael 2026-12-29 21:37): «Solo interés deportivo» enseña SOLO las cuevas de las que CONSTA: 100 m o más de
+// desarrollo, 50 m o más de desnivel, o instalación del censo deportivo francés (C-DES). Sin dato = no sale con la casilla marcada.
+const cvInteres = c => (c.de || 0) >= 100 || (c.pr || 0) >= 50;
+const sinInteres = p => !!p.nd || (!/^C-DES-/.test(String(p.id || '')) && !cvInteres(cvP(p)));
 function cvRango(a, b) { let d = num($(a).value), h = num($(b).value); if (d != null && d < 0) d = null; if (h != null && h < 0) h = null; return d != null && h != null && d > h ? null : [d, h]; }
 function cvFiltro() {
   let mal = false;
@@ -1977,7 +1981,7 @@ function euFiltro() {
   const sig = [...T, '|', ...PT, ...PG, ...RE, ...CAP, ...XKs, ...XG, ...CY, ...YG, ...Ks, ...LVs, inc, bSin, $('soloTopo').checked, $('sinComb').checked, $('conComb').checked, $('soloDep').checked, $('rSin').checked, cv.sig, DPR].join(',');   // v2.26 / v2.34; v3.68
   return {cls, sig, cv};
 }
-const euClase = f => { const t = f[2]; if (t === 'c' && euND(f)) return 'cn'; if (f.duK) return 'hK' + euPago(f);   // v3.68   // v2.22: cueva sin interés deportivo conocido
+const euClase = f => { const t = f[2]; if (t === 'c' && (euND(f) || !(cvInteres(cvF(f)) || cvInteres(cvMide(f[13]))))) return 'cn'; if (f.duK) return 'hK' + euPago(f);   // v3.68   // v2.22: cueva sin interés deportivo conocido
   return t === 'f' ? 'f' + (euK(f[14]).slice(1) || '?') : 'kavh'.includes(t) ? t + euPago(f) : t; };
 const grupoDe = t => t === 'w' ? 'a' : t === 'v' ? 's' : t === 'h' ? 'h' : '';
 async function aplicaEU(seq) {
@@ -2196,7 +2200,7 @@ function aplicar() {
     if (p.t === 'c' && CVF.activo && !CVF.ok(cvP(p))) return;   // v2.34: filtros de cuevas
     const cer = p.t === 'c' && cvP(p).cc;   // v3e: un cierre confirmado nunca oculta el sitio
     if (p.si && !cer && !$('sinInfo').checked) return;
-    if (p.nd && !cer && $('soloDep').checked) return;   // v1.97: «Solo interés deportivo»   // E-114a: cuevas sin información, ocultas por defecto
+    if (p.t === 'c' && !cer && $('soloDep').checked && sinInteres(p)) return;   // v1.97 / v4.34.4: «Solo interés deportivo»   // E-114a: cuevas sin información, ocultas por defecto
     if (q && !(p.n + ' ' + p.z + ' ' + p.pr + ' ' + p.cc).toLowerCase().includes(q)) return;
     const atS = ATF[p.t] ? atEstado(p, p.t) : 1; if (!atS) return;   // v2.99
     if (CEN) { const d = distKm(CEN.lat, CEN.lng, p.la, p.lo); if (R != null && d > R) return; cerca.push([d, i, atS === 2]); }
@@ -2691,7 +2695,7 @@ function busca(qr, lim = 12) {
   const tip = ts.filter(t => BTIPO[t]), nom = ts.filter(t => !BTIPO[t]).length ? ts.filter(t => !BTIPO[t]) : ts;   // solo «sima»: busca por nombre
   const sinTipo = !tip.length || tip.length === ts.length;   // sin palabras de tipo, o solo de tipo («sima»): todo por nombre
   const out = [];
-  for (const e of BI) { const cer = P[e.i].t === 'c' && cvP(P[e.i]).cc; if (P[e.i].si && !cer && !$('sinInfo').checked) continue; if (P[e.i].nd && !cer && $('soloDep').checked) continue;   // v1.97   // E-114a
+  for (const e of BI) { const cer = P[e.i].t === 'c' && cvP(P[e.i]).cc; if (P[e.i].si && !cer && !$('sinInfo').checked) continue; if (P[e.i].t === 'c' && !cer && $('soloDep').checked && sinInteres(P[e.i])) continue;   // v1.97   // E-114a
     const pt = P[e.i].t; let s = 0, ok = true;
     if (!sinTipo) { if (tip.some(t => BTIPO[t] !== pt)) continue; s += 2 * tip.length; }
     for (const t of nom) { const v = puntoPal(t, e.w); if (!v) { ok = false; break; } s += v; }
