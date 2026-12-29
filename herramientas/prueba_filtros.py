@@ -181,6 +181,50 @@ with sync_playwright() as pw:
     igual("texto «torca» con cuevas", "c", "p => (p.n + ' ' + p.z + ' ' + p.pr + ' ' + p.cc).toLowerCase().includes('torca') && %s(p)" % BASE_C)
     pon("#q", "", 800)
 
+    # ---------- 3. Fuera de España (de cerca) y radio ----------
+    PINTADAS = """(() => { const o = []; for (const k of euCeldas(map.getBounds())) for (const pre of ['c:', 'a:']) for (const {f, m} of (EUC[pre + k] || []))
+      if (clEU.hasLayer(m)) o.push(f); return o; })()"""
+
+    def eu(nombre, regla, hay_algo=True):
+        r = pg.evaluate("""([p, regla]) => { const f = eval(regla), pint = new Set(eval(p)); const b = map.getBounds(); let sobra = 0, falta = 0, tot = 0;
+          for (const x of pint) if (!f(x)) sobra++;
+          for (const k of euCeldas(b)) for (const {f: x, g} of (EUC['c:' + k] || [])) if (x[2] !== 'h' && geoOk(g) && f(x)) { tot++; if (!pint.has(x)) falta++; }
+          return [pint.size, sobra, falta]; }""", [PINTADAS, regla])
+        mira(nombre, r[1] == 0 and r[2] == 0 and (r[0] > 0 or not hay_algo), "salen %d; sobran %d, faltan %d" % tuple(r))
+
+    def vista(lat, lon, z):
+        pg.evaluate("([a, o, z]) => map.setView([a, o], z)", [lat, lon, z])
+        pg.wait_for_timeout(6000)
+
+    for tipo, lat, lon, z in (("c", 39.6, -8.8, 9), ("b", 32.75, -16.95, 10), ("f", 40.3, -7.6, 8), ("p", 39.6, -8.8, 9), ("r", 40.3, -7.6, 9)):
+        solo(tipo)
+        vista(lat, lon, z)
+        letras = {"c": "c", "b": "b", "f": "f", "p": "ka", "r": "rl"}[tipo]
+        base = "x => %r.includes(x[2])" % letras
+        if tipo == "c":
+            base = "x => x[2] === 'c' && !euND(x) && (cvInteres(cvF(x)) || cvInteres(cvMide(x[13])))"
+        eu("fuera de España, solo «%s»" % tipo, base, hay_algo=tipo != "c")
+        if tipo == "c":
+            pon("#soloDep", False, 6000)
+            eu("fuera de España, cuevas sin la casilla", "x => x[2] === 'c'")
+            pg.evaluate(PON, ["#cdeD", "50"]); pon("#cdeS", True, 2000)
+            eu("fuera de España, cuevas desarrollo ≥ 50 y sin dato fuera", "x => x[2] === 'c' && cvF(x).de >= 50", hay_algo=False)
+            pg.evaluate(PON, ["#cdeD", ""]); pon("#cdeS", False, 2000)
+            pon("#soloTopo", True, 2000)
+            mira("fuera de España, «solo con topografía» no enseña cuevas sin topo", pg.evaluate("(%s).filter(x => x[2] === 'c').length" % PINTADAS) == 0)
+            pon("#soloTopo", False, 2000)
+            pon("#soloDep", True, 3000)
+
+    # Radio alrededor de un punto: nada fuera del radio, y todo lo de dentro
+    solo("b")
+    vista(42.6, 0.1, 8)
+    pg.evaluate("() => { CEN = L.latLng(42.6, 0.1); document.getElementById('radSin').checked = false; const r = document.getElementById('rad'); r.value = 30; aplicar(); }")
+    pg.wait_for_timeout(2000)
+    r = pg.evaluate("""(() => { const R = num($('rad').value), d = p => distKm(CEN.lat, CEN.lng, p.la, p.lo), hay = VIS.filter(p => p.t === 'b');
+      return [R, hay.length, hay.filter(p => d(p) > R).length, P.filter(p => p.t === 'b' && d(p) <= R && !p.si).length]; })()""")
+    mira("radio: barrancos dentro de %s km y ninguno de fuera" % r[0], r[2] == 0 and r[1] == r[3] and r[1] > 0, "salen %d, fuera %d, esperados %d" % (r[1], r[2], r[3]))
+    pg.evaluate("() => { CEN = null; document.getElementById('radSin').checked = true; aplicar(); }")
+
     mira("sin errores de JavaScript", not errores, "; ".join(errores[:5]))
     nav.close()
 
