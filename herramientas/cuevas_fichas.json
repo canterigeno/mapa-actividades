@@ -1,0 +1,15 @@
+{
+ "licencia": "Datos de Wikipedia en portugués, CC BY-SA 4.0. Solo cifras que dice el artículo; lo que no dice queda sin dato.",
+ "consultado": "2026-12-29",
+ "cuevas": [
+  {"osm": "n10657352674", "nombre": "Gruta de Ibne Ammar", "desarrollo": 2000, "articulo": "Gruta_de_Ibne_Ammar", "revision": 69593393, "nota": "Cueva cárstica."},
+  {"art": "Gruta do Cruzeiro", "desarrollo": 30, "articulo": "Gruta_do_Cruzeiro", "nota": "Tubo de lava."},
+  {"art": "Gruta do Parque do Capelo", "desarrollo": 55.3, "articulo": "Gruta_do_Parque_do_Capelo", "nota": "Tubo de lava."},
+  {"art": "Furna Ruim", "desnivel": 55, "articulo": "Furna_Ruim", "nota": "Cavidad volcánica."},
+  {"art": "Gruta do Cabeço do Canto", "desarrollo": 18.7, "articulo": "Gruta_do_Cabeço_do_Canto", "nota": "Tubo de lava."},
+  {"art": "Furna da Maria Encantada", "desarrollo": 56.5, "articulo": "Furna_da_Maria_Encantada", "nota": ""},
+  {"art": "Gruta da Nascente do Almonda", "desarrollo": 15000, "articulo": "Gruta_da_Nascente_do_Almonda", "nota": "El desarrollo es un mínimo: la fuente dice «más de»."},
+  {"art": "Grutas da Moeda", "desnivel": 45, "articulo": "Grutas_da_Moeda", "nota": "Cueva turística; la fuente solo da la medida de la parte visitable."},
+  {"art": "Algar do Pico Queimado", "desnivel": 37, "articulo": "Algar_do_Pico_Queimado", "nota": "Sima de origen volcánico."}
+ ]
+}
