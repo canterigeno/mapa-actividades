@@ -53,7 +53,7 @@ with sync_playwright() as pw:
         pg.evaluate("""t => { document.querySelectorAll('.t').forEach(e => e.checked = e.value === t); aplicar(); }""", tipo)
         pg.wait_for_timeout(500)
 
-    INTERES = """(p => { const c = cvP(p); return /^C-DES-/.test(p.id) || (c.de || 0) >= 100 || (c.pr || 0) >= 50; })"""
+    INTERES = """(p => { const c = cvP(p); return !p.nd && (/^C-DES-/.test(p.id) || (c.de || 0) >= 100 || (c.pr || 0) >= 50); })"""
     CERRADA = "(p => cvP(p).cc)"
 
     # ---------- 1. Solo interés deportivo ----------
@@ -90,6 +90,96 @@ with sync_playwright() as pw:
     pon("#soloDep", True, 1000)
     pg.evaluate("map.setView([40, -3.5], 6)")
     pg.wait_for_timeout(1500)
+
+    # ---------- 2. Filtros de la tabla: lo que sale es EXACTAMENTE lo que dice la regla ----------
+    def igual(nombre, tipo, regla):
+        r = pg.evaluate("""([t, regla]) => { const f = eval(regla), esp = new Set(P.filter(p => p.t === t && !(p.si && !cvP(p).cc) && f(p)));
+          const hay = new Set(VIS.filter(p => p.t === t)); let sobra = 0, falta = 0; for (const p of hay) if (!esp.has(p)) sobra++; for (const p of esp) if (!hay.has(p)) falta++;
+          return [hay.size, sobra, falta]; }""", [tipo, regla])
+        mira(nombre, r[1] == 0 and r[2] == 0, "salen %d; sobran %d, faltan %d" % tuple(r))
+        return r[0]
+
+    BASE_C = "(p => cvP(p).cc || %s(p))" % INTERES
+    solo("c")
+    igual("cuevas por defecto", "c", BASE_C)
+    pon("#soloTopo", True)
+    igual("solo con topografía", "c", "p => p.nt > 0 && %s(p)" % BASE_C)
+    pon("#soloTopo", False)
+    for ident, k in (("cpr", "pr"), ("cde", "de"), ("cpz", "pz")):
+        for desde, hasta, sd in ((60, "", False), ("", 80, False), (10, 200, True), ("", "", True)):
+            pg.evaluate(PON, ["#%sD" % ident, str(desde)]); pg.evaluate(PON, ["#%sH" % ident, str(hasta)]); pon("#%sS" % ident, sd)
+            regla = """p => { const v = cvP(p).%s, d = %s, h = %s, s = %s; return %s(p) && (v == null ? !s : (d == null || v >= d) && (h == null || v <= h)); }""" % (
+                k, desde if desde != "" else "null", hasta if hasta != "" else "null", "true" if sd else "false", BASE_C)
+            igual("cueva %s desde=%s hasta=%s excluir sin dato=%s" % (k, desde or "-", hasta or "-", sd), "c", regla)
+        pg.evaluate(PON, ["#%sD" % ident, ""]); pg.evaluate(PON, ["#%sH" % ident, ""]); pon("#%sS" % ident, False)
+    for ident, k in (("ccu", "cu"), ("cag", "ag"), ("cpe", "pe"), ("cto", "to"), ("ctv", "tv")):
+        for v in pg.evaluate("[...document.getElementById('%s').options].map(o => o.value)" % ident):
+            for sd in (False, True):
+                pg.evaluate(PON, ["#" + ident, v]); pon("#%sS" % ident, sd)
+                regla = "p => { const x = cvP(p).%s, v = '%s'; return %s(p) && (x == null ? !%s : !v || (v === 's') === (x === 1)); }" % (k, v, BASE_C, "true" if sd else "false")
+                igual("cueva %s=%s excluir sin dato=%s" % (k, v or "cualquiera", sd), "c", regla)
+        pg.evaluate(PON, ["#" + ident, ""]); pon("#%sS" % ident, False)
+
+    def casillas(clase, tipo, campo, extra="p => true"):
+        vals = pg.evaluate("[...document.querySelectorAll('.%s')].map(e => e.value)" % clase)
+        for v in vals:
+            pg.evaluate("([c, v]) => { document.querySelectorAll('.' + c).forEach(e => e.checked = e.value === v); aplicar(); }", [clase, v])
+            pg.wait_for_timeout(200)
+            igual("%s solo «%s»" % (clase, v or "vacío"), tipo, "p => %s === %r && (%s)(p)" % (campo, v, extra))
+        pg.evaluate("c => { document.querySelectorAll('.' + c).forEach(e => e.checked = false); aplicar(); }", clase)
+        pg.wait_for_timeout(200)
+        mira("%s: sin ninguna marcada no sale nada" % clase, vis("p => p.t === '%s'" % tipo) == 0)
+
+    def marca_todas(clase, antes):
+        pg.evaluate("([c, a]) => { document.querySelectorAll('.' + c).forEach(e => e.checked = a.includes(e.value)); aplicar(); }", [clase, antes])
+        pg.wait_for_timeout(200)
+
+    def marcadas(clase):
+        return pg.evaluate("[...document.querySelectorAll('.%s:checked')].map(e => e.value)" % clase)
+
+    for clase, tipo, campo in (("lv", "b", "(p.lv || '?')"), ("k", "f", "p.K"), ("re", "r", "p.ek")):
+        solo(tipo)
+        antes = marcadas(clase)
+        casillas(clase, tipo, campo)
+        marca_todas(clase, antes)
+
+    solo("p")
+    for clase, campo in (("pt", "p.pt"), ("pg", "p.pg")):
+        antes = marcadas(clase)
+        otra = "pg" if clase == "pt" else "pt"
+        casillas(clase, "p", campo, "p => %r.includes(p.%s)" % (marcadas(otra), otra))
+        marca_todas(clase, antes)
+
+    # Barrancos: tiempos, combinación y rápel, con y sin «incluir sin dato»
+    solo("b")
+    for inc in (True, False):
+        pon("#incSin", inc)
+        j = "true" if inc else "false"
+        igual("barrancos sin más filtros, incluir sin dato=%s" % inc, "b", "p => true")
+        for ident, campo in (("vmax", "V"), ("amax", "A"), ("ret", "tr"), ("apx", "ta"), ("dsc", "td")):
+            for v in [o for o in pg.evaluate("[...document.getElementById('%s').options].map(o => o.value)" % ident) if o != ""][:6]:
+                pon("#" + ident, v, 200)
+                cmp_ = ("p.tr === 0" if float(v) == 0 else "p.tr < %s" % v) if ident == "ret" else "p.%s <= %s" % (campo, v)
+                igual("barranco %s=%s incluir sin dato=%s" % (ident, v, inc), "b", "p => p.%s == null ? %s : %s" % (campo, j, cmp_))
+            pon("#" + ident, "", 200)
+        for ident, quiero in (("sinComb", "!"), ("conComb", "")):
+            pon("#" + ident, True, 200)
+            igual("barranco %s incluir sin dato=%s" % (ident, inc), "b",
+                  "p => p.comb ? %s(!p.comb.startsWith('s')) : %s" % ("!" if ident == "conComb" else "", j))
+            pon("#" + ident, False, 200)
+    pon("#incSin", True)
+    for d, h, sd in ((20, "", False), ("", 30, False), (10, 40, True)):
+        pg.evaluate(PON, ["#rdesde", str(d)]); pg.evaluate(PON, ["#rhasta", str(h)]); pon("#rSin", sd)
+        igual("rápel desde=%s hasta=%s excluir sin dato=%s" % (d or "-", h or "-", sd), "b",
+              "p => p.rm == null ? !%s : (%s == null || p.rm >= %s) && (%s == null || p.rm <= %s)" % (
+                  "true" if sd else "false", d or "null", d or "null", h or "null", h or "null"))
+    pg.evaluate(PON, ["#rdesde", ""]); pg.evaluate(PON, ["#rhasta", ""]); pon("#rSin", False)
+
+    # Buscador de texto, combinado con cuevas
+    solo("c")
+    pon("#q", "torca", 800)
+    igual("texto «torca» con cuevas", "c", "p => (p.n + ' ' + p.z + ' ' + p.pr + ' ' + p.cc).toLowerCase().includes('torca') && %s(p)" % BASE_C)
+    pon("#q", "", 800)
 
     mira("sin errores de JavaScript", not errores, "; ".join(errores[:5]))
     nav.close()
