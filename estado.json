@@ -1,12 +1,14 @@
 {
  "v": 1,
- "generado": "2026-12-29T20:26:38Z",
+ "generado": "2026-12-29T20:36:36Z",
  "aludes": {
-  "generado": "2026-12-29T20:17:35Z",
+  "generado": "2026-12-29T20:27:16Z",
   "temporada": true,
   "vigilar": true,
   "ultimo_boletin": "2026-12-29T16:00:00+01:00",
   "activos": [
+   "aemet",
+   "aemetPicos",
    "andorra",
    "aragon",
    "icgc",
@@ -14,7 +16,7 @@
   ],
   "errores": [],
   "max_horas": 24,
-  "vigente_hasta": "2026-12-30T17:00:00Z",
+  "vigente_hasta": "2026-12-30T23:00:00Z",
   "caducado": false,
   "relevos": {
    "lauegi": {
@@ -27,7 +29,7 @@
    }
   },
   "caducadas": [
-   "aemet",
+   "aemetPicos",
    "lauegi"
   ],
   "interrumpidas": [],
@@ -60,13 +62,13 @@
     "caducado": false
    },
    "aemet": {
-    "estado": "sin_boletin",
-    "vigentes": 0,
-    "zonas": 0,
+    "estado": "vigente",
+    "vigentes": 1,
+    "zonas": 1,
     "descarga_ok": true,
-    "hasta": null,
-    "ultimo_hasta": "2026-12-21T18:02:00Z",
-    "caducado": true
+    "hasta": "2026-12-30T23:00:00Z",
+    "ultimo_hasta": "2026-12-30T23:00:00Z",
+    "caducado": false
    },
    "andorra": {
     "estado": "vigente",
@@ -96,13 +98,13 @@
     "caducado": false
    },
    "aemetPicos": {
-    "estado": "sin_boletin",
+    "estado": "fuera_temporada",
     "vigentes": 0,
-    "zonas": 0,
+    "zonas": 1,
     "descarga_ok": true,
-    "hasta": null,
-    "ultimo_hasta": null,
-    "caducado": false
+    "hasta": "2026-12-25T23:00:00Z",
+    "ultimo_hasta": "2026-12-25T23:00:00Z",
+    "caducado": true
    },
    "aemetCordel": {
     "estado": "sin_boletin",
@@ -124,11 +126,9 @@
    }
   },
   "sin_cobertura": [
-   "aemet",
    "aemetCat",
    "aemetCordel",
    "aemetGuad",
-   "aemetPicos",
    "lauegi"
   ]
  },
