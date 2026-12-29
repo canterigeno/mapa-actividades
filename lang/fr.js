@@ -1,5 +1,8 @@
 // CanterMaps — traducción propia (fr). Clave = texto en español tal como lo ve i18n.js (lee su cabecera). Una línea por texto.
 CMI18N.carga("fr", {
+"Hay boletín oficial vigente en PDF":"Un bulletin officiel en PDF est en vigueur",
+"(el mapa no lee su nivel)":"(la carte ne lit pas son niveau)",
+"boletín vigente en PDF: ábrelo":"bulletin en vigueur en PDF : ouvrez-le",
 "CanterMaps — mapa de actividades":"CanterMaps — carte d’activités",
 "Vista":"Vue",
 "Mapa y filtros":"Carte et filtres",

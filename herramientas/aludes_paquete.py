@@ -295,6 +295,9 @@ def lee_pdf(nombre):
             raise Fallo(f'pdftotext: {e}')
     r = {'campana': True, 'n': None}
     m = re.search(r'[Ee]laborad[oa] el d[ií]a\s+(\d{1,2})\s+de\s+([a-záéíóú]+)\s+de\s+(\d{4})', t)
+    if not m:  # campaña 2026-27: la cabecera solo dice «martes, 29 de diciembre de 2026» bajo el título y la zona
+        m = re.search(r'peligro de aludes[\s\S]{0,300}?\b(?:lunes|martes|mi[ée]rcoles|jueves|viernes|s[áa]bado|domingo),\s+'
+                      r'(\d{1,2})\s+de\s+([a-záéíóú]+)\s+de\s+(\d{4})', t, re.I)
     if m and m.group(2).lower() in MESES:
         r['fecha'] = dt.date(int(m.group(3)), MESES[m.group(2).lower()], int(m.group(1))).isoformat()
     # v3.71: vigencia que DICE el PDF («válido para el día 12 de diciembre de 2026», «válido hasta el día …»). Si no se encuentra,
@@ -303,6 +306,13 @@ def lee_pdf(nombre):
     if m and m.group(2).lower() in MESES:
         fd = dt.date(int(m.group(3)), MESES[m.group(2).lower()], int(m.group(1)))
         r['hasta'] = dt.datetime.combine(fd + dt.timedelta(days=1), dt.time(0, 0), MAD).isoformat()
+    p = re.search(r'Pron[óo]stico para el \w+,\s+d[íi]a\s+(\d{1,2})\b', t, re.I)
+    if 'hasta' not in r and r.get('fecha') and p:  # «Pronóstico para el miércoles, día 30»: vale hasta que acaba ese día
+        f = dt.date.fromisoformat(r['fecha'])
+        for k in range(1, 4):
+            if (f + dt.timedelta(days=k)).day == int(p.group(1)):
+                r['hasta'] = dt.datetime.combine(f + dt.timedelta(days=k + 1), dt.time(0, 0), MAD).isoformat()
+                break
     if re.search(r'finalizad[ao] la campa[ñn]a', t, re.I):
         r['campana'] = False
         return r
@@ -386,7 +396,13 @@ def principal():
                 e['hasta'] = r['hasta']
             if r.get('n_auto'):
                 e['auto'] = 1
-            paq['b'][k] = {i: [e] for i in regs}
+            if k == 'aemet':  # no se borra lo que trajo el CAAML (histórico con nivel)
+                b = dict(paq['b'].get(k) or {})
+                for i in regs:
+                    b[i] = list(b.get(i) or []) + [e]
+                paq['b'][k] = b
+            else:
+                paq['b'][k] = {i: [e] for i in regs}
         elif k != 'aemet':
             paq['b'][k] = {}
         log.append(f'{k}: PDF {r} → {"vigente" if vigente else "sin boletín vigente"} ({len(regs)} microzonas)')

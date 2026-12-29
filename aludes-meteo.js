@@ -205,7 +205,11 @@
   const finTxt = e => e.hasta ? `<b>caducado</b> (válido hasta ${fHora(e.hasta)})` : '<b>sin vigencia acreditada</b>';
   const sinVigTxt = u => u ? `⛔ <b>Sin boletín vigente</b> — último: ${u.e.pdf ? 'PDF' : 'boletín'} para el ${fTxt(u.e.d)}, ${finTxt(u.e)}` : '⛔ <b>Sin boletín vigente</b>';
   const cajaHist = n => n == null ? '' : `<span class="almn almnH" title="Histórico: ya no vale">${n === 0 ? 'sin nieve / sin nivel' : n + ' · ' + NIV[n][1]} — histórico</span>`;
+  const pdfSinNivel = (s, id, t) => { const e = entrada(s, id, t); return e && e.pdf && e.n == null ? e : null; };   // PDF oficial vigente cuyo nivel no se lee
   function sinVigHTML(id, modo) {
+    const t = ahora();
+    for (const s of srcsDe(id, modo)) { const e = pdfSinNivel(s, id, t); if (!e) continue;
+      return `<div class="almsinv">📄 <b>Hay boletín oficial vigente en PDF</b> <small>(el mapa no lee su nivel)</small></div>` + fechaBol(e, s, id); }
     const u = ultimo(id, modo);
     return `<div class="almsinv">${sinVigTxt(u)}</div>` + (u ? `<details class="almx almhist"><summary>Ver el último como histórico (no vale para ahora)</summary><div class="almhis"><b>HISTÓRICO</b> ${cajaHist(u.n)} <small>(${esc(nomF(u.src))})</small>${fechaBol(u.e, u.src, id)}</div></details>` : ''); }
   const PROB = {new_snow: ['❄️', 'Nieve reciente', 'La nieve nueva aún no se ha asentado: aludes durante la nevada y los días siguientes.'],
@@ -272,6 +276,7 @@
       + fechaBol(e, v.src, v.id) + viejoTxt(e) + '</div>'; }
   function estadoFuente(s, id) {   // texto corto de una fuente sin boletín vigente ahora
     if ((regla(id).aviso || {}).sin === s) return 'sin boletín propio: lo publica temporalmente el ICGC';
+    if (pdfSinNivel(s, id, ahora())) return 'boletín vigente en PDF: ábrelo';
     const f = PAQ.f && PAQ.f[s] || {}; if (f.pdf && f.pdf.campana === false) return `fuera de campaña${f.pdf.fecha ? ' (último PDF del ' + fHora(f.pdf.fecha) + ')' : ''}`;
     const u = ultimaDe(s, id, ahora()), ut = u ? ` — último: para el ${fTxt(u.d)}, ${finTxt(u)}` : '';
     if (f.ok === false) return 'sin boletín vigente; no se pudo leer en la última pasada' + (f.ultimo_ok ? ' (último dato bueno: ' + fHora(f.ultimo_ok) + ')' : '') + ut;
