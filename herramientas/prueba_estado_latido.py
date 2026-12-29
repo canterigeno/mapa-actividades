@@ -36,6 +36,22 @@ for nombre, lista, hasta, caducado, estado in CASOS:
     fallos += not ok
     print('OK   ' if ok else 'FALLA', nombre, '' if ok else f'-> {sale}, se esperaba {(hasta, caducado, estado)}')
 
+# Caducado por fuente: una fuente entera vencida se marca aunque otra siga en vigor (global False).
+with tempfile.TemporaryDirectory() as d:
+    paq = {'f': {k: {'ok': True} for k in 'xyzw'},
+           'b': {'x': {'z1': [HOY]}, 'y': {'z1': [AYER]}, 'z': {'z1': [AYER, MANANA]}, 'w': {'z1': [MANANA]}}}
+    with open(os.path.join(d, 'aludes-hoy.json'), 'w', encoding='utf-8') as fh:
+        json.dump(paq, fh)
+    env = {k: v for k, v in os.environ.items() if k != 'GITHUB_TOKEN'}
+    env.update(ALUDES_AHORA=AHORA, PYTHONIOENCODING='utf-8')
+    subprocess.run([sys.executable, GUION], cwd=d, env=env, check=True, capture_output=True)
+    with open(os.path.join(d, 'estado.json'), encoding='utf-8') as fh:
+        a = json.load(fh)['aludes']
+sale = (a['caducado'], a['caducadas'], [k for k in 'xyzw' if a['fuentes'][k]['caducado']])
+ok = sale == (False, ['y', 'z'], ['y', 'z'])
+fallos += not ok
+print('OK   ' if ok else 'FALLA', 'caducado por fuente', '' if ok else f'-> {sale}')
+
 # Avisos: qué fuentes salen en «interrumpidas». nombre, momento, boletines, ultimo_hasta anterior, descarga, fuente, se espera
 VIEJO = '2026-12-23T16:00:00Z'
 AVISOS = [
@@ -98,6 +114,6 @@ for nombre, momento, lau, icgc, declarado, espera, rel in RELEVO:
     ok = a['interrumpidas'] == espera and visto == rel and (not r or r['url'] == 'https://bpa.icgc.cat/')
     fallos += not ok
     print('OK   ' if ok else 'FALLA', 'relevo:', nombre, '' if ok else f"-> {a['interrumpidas']} {visto}")
-total = len(CASOS) + len(AVISOS) + len(RELEVO)
+total = len(CASOS) + len(AVISOS) + len(RELEVO) + 1
 print(f'{total - fallos}/{total}')
 sys.exit(1 if fallos else 0)

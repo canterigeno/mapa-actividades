@@ -11,7 +11,8 @@ Campos:
   aludes.vigilar           true si HOY hay que vigilar los aludes (temporada, o mes de diciembre a mayo)
   aludes.ultimo_boletin    hora de publicación del boletín más reciente
   aludes.errores           fuentes que fallaron en la última pasada (se conserva su último dato)
-  aludes.fuentes           por fuente: estado (vigente/parcial/proximo/caducado/sin_boletin/fuera_temporada/fallo_descarga), vigentes, zonas, descarga_ok, hasta
+  aludes.fuentes           por fuente: estado (vigente/parcial/proximo/caducado/sin_boletin/fuera_temporada/fallo_descarga), vigentes, zonas, descarga_ok, hasta, caducado
+  aludes.caducadas         fuentes con fuentes.*.caducado: nada en vigor y lo último ya venció (a la hora de «generado»)
   aludes.interrumpidas     fuentes (sin contar AEMET) que daban boletín y llevan más de 48 h sin ninguno en vigor (usa fuentes.*.ultimo_hasta)
   aludes.relevos           boletines que publica temporalmente otro servicio (aludes-fuentes.json, «aviso»): por, texto, url, con_nivel_en_el_mapa
   aludes.sin_cobertura     fuentes en parcial, proximo, caducado, sin_boletin o fallo_descarga (informativo: el aviso a Rafael sigue las reglas de abajo)
@@ -84,7 +85,9 @@ def cobertura(paq, momento):
         elif proximo: est = 'proximo'
         elif momento - max(fines) <= dt.timedelta(hours=72): est = 'caducado'
         else: est = 'fuera_temporada'
-        out[k] = {'estado': est, 'vigentes': vig, 'zonas': len(zonas), 'descarga_ok': bool(f.get('ok')),
+        vencido = any((_fecha(x.get('hasta') or '') or momento + dt.timedelta(days=1)) <= momento
+                      for l in zonas.values() for x in l if isinstance(x, dict))
+        out[k] = {'vencido': vencido, 'estado': est, 'vigentes': vig, 'zonas': len(zonas), 'descarga_ok': bool(f.get('ok')),
                   'hasta': iso(max(fines).replace(microsecond=0)) if fines else None}
     return out
 
@@ -149,6 +152,12 @@ def relevos_declarados(cob, momento):
 relevos = relevos_declarados(_cob, momento)
 # un relevo declarado no avisa; sí avisa si quien releva tampoco publica
 interrumpidas = [k for k in interrumpidas if not (relevos.get(k) or {}).get('por_publica')]
+# caducado POR FUENTE: ningún boletín en vigor ahora y el último conocido ya venció (misma idea que el global)
+for v in _cob.values():
+    ult = _fecha(v.get('ultimo_hasta') or '')   # si el paquete ya olvidó el boletín, queda su fin recordado
+    v['caducado'] = not v['vigentes'] and (v.pop('vencido', False) or bool(ult and ult <= momento))
+    v.pop('vencido', None)
+caducadas = sorted(k for k, v in _cob.items() if v['caducado'])
 trozos = None
 tok, rep = os.environ.get('GITHUB_TOKEN'), os.environ.get('GITHUB_REPOSITORY', 'canterigeno/mapa-actividades')
 if tok:
@@ -181,6 +190,7 @@ e = {
         'vigente_hasta': iso(vigente_hasta),   # fin del boletín en vigor que más dura (o del último que lo estuvo)
         'caducado': caducado,   # no hay NINGÚN boletín en vigor ahora (cuenta «desde»); informativo, no avisa
         'relevos': relevos,   # boletines que publica temporalmente otro servicio (con enlace): no avisan
+        'caducadas': caducadas,   # fuentes sin ningún boletín en vigor porque el suyo venció (informativo)
         'interrumpidas': interrumpidas,   # fuentes que han dejado de dar boletín de forma anormal: AVISAR
         'fuentes': _cob,   # E-056: vigencia por fuente en el momento de escribir este archivo
         'sin_cobertura': sorted(k for k, v in _cob.items() if v['estado'] in ('parcial', 'proximo', 'caducado', 'sin_boletin', 'fallo_descarga')),
