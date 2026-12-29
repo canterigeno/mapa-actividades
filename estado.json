@@ -1,8 +1,8 @@
 {
  "v": 1,
- "generado": "2026-12-29T13:19:05Z",
+ "generado": "2026-12-29T14:23:31Z",
  "aludes": {
-  "generado": "2026-12-29T13:17:37Z",
+  "generado": "2026-12-29T14:17:41Z",
   "temporada": true,
   "vigilar": true,
   "ultimo_boletin": "2026-12-29T00:00:00+01:00",
@@ -41,8 +41,8 @@
     "vigentes": 7,
     "zonas": 7,
     "descarga_ok": true,
-    "hasta": "2026-12-29T22:59:59Z",
-    "ultimo_hasta": "2026-12-29T22:59:59Z"
+    "hasta": "2026-12-30T22:59:59Z",
+    "ultimo_hasta": "2026-12-30T22:59:59Z"
    },
    "aragon": {
     "estado": "vigente",
