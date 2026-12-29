@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Aplica a eu/c las medidas con fuente de herramientas/cuevas_fichas.json (E-140). Desde la raíz del repo; se puede repetir.
 Solo rellena huecos (desarrollo f[11], profundidad f[12], enlace f[9], texto f[13]); nunca pisa un dato distinto: lo avisa.
-Cada entrada se localiza por «osm» o, con «art», por el nombre exacto de una cueva de Portugal (única en el recuadro)."""
+Cada entrada se localiza por «osm» o, con «art», por el nombre exacto de una cueva de Portugal (única en el recuadro).
+Con «wikidata» (Qid) la fuente es Wikidata (CC0); con «articulo», Wikipedia en portugués."""
 import glob, json, sys, urllib.parse
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -13,13 +14,14 @@ for ruta in sorted(glob.glob("eu/c/*.json")):
     crudo = open(ruta, "rb").read().decode("utf-8")
     d = json.loads(crudo)
     for r in d["rows"]:
-        if r[2] == "c" and any(a <= r[0] <= b and c <= r[1] <= e for a, b, c, e in RECUADROS):
+        if r[2] == "c":
             filas.append((ruta, r))
     celdas[ruta] = (crudo, d)
 
 tocadas, mal = set(), 0
 for c in F:
-    hay = [(p, r) for p, r in filas if (r[4] == c["osm"] if "osm" in c else r[3].replace(" (entrada)", "") == c["art"])]
+    hay = [(p, r) for p, r in filas if (r[4] == c["osm"] if "osm" in c else r[3].replace(" (entrada)", "") == c["art"]
+           and any(a <= r[0] <= b and x <= r[1] <= e for a, b, x, e in RECUADROS))]
     if len(hay) != 1:
         print("NO APLICADA (%d coincidencias):" % len(hay), c.get("osm") or c["art"]); mal += 1; continue
     ruta, r = hay[0]
@@ -31,11 +33,15 @@ for c in F:
                 r[i] = c[k]
             elif r[i] != c[k]:
                 print("DISTINTO, no se toca:", r[3], k, r[i], "≠", c[k])
-    url = "https://pt.wikipedia.org/wiki/" + urllib.parse.quote(c["articulo"])
+    if "wikidata" in c:
+        url, marca = "https://www.wikidata.org/wiki/" + c["wikidata"], "Medidas: Wikidata (CC0)."
+    else:
+        url = "https://pt.wikipedia.org/wiki/" + urllib.parse.quote(c["articulo"])
+        marca = "Medidas: Wikipedia en portugués (CC BY-SA)."
     if not r[9] or "wikidata.org" in r[9]:
         r[9] = url
-    frase = (c["nota"] + " " if c["nota"] else "") + "Medidas: Wikipedia en portugués (CC BY-SA)."
-    if "Medidas: Wikipedia en portugués" not in (r[13] or ""):
+    frase = (c["nota"] + " " if c["nota"] else "") + marca
+    if marca[:30] not in (r[13] or ""):
         r[13] = ((r[13].rstrip() + " ") if r[13] else "") + frase
     if json.dumps(r, ensure_ascii=False) != antes:
         tocadas.add(ruta); print("aplicada:", r[3], r[11], r[12])
