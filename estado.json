@@ -1,8 +1,8 @@
 {
  "v": 1,
- "generado": "2026-12-30T17:19:48Z",
+ "generado": "2026-12-30T18:20:10Z",
  "aludes": {
-  "generado": "2026-12-30T17:17:30Z",
+  "generado": "2026-12-30T18:17:54Z",
   "temporada": true,
   "vigilar": true,
   "ultimo_boletin": "2026-12-30T17:00:00+01:00",
@@ -14,9 +14,7 @@
    "icgc",
    "meteofrance"
   ],
-  "errores": [
-   "eaws"
-  ],
+  "errores": [],
   "max_horas": 24,
   "vigente_hasta": "2026-12-31T23:00:00Z",
   "caducado": false,
