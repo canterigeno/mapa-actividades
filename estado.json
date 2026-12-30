@@ -1,11 +1,11 @@
 {
  "v": 1,
- "generado": "2026-12-30T15:19:13Z",
+ "generado": "2026-12-30T16:22:44Z",
  "aludes": {
-  "generado": "2026-12-30T15:17:37Z",
+  "generado": "2026-12-30T16:17:34Z",
   "temporada": true,
   "vigilar": true,
-  "ultimo_boletin": "2026-12-30T16:00:00+01:00",
+  "ultimo_boletin": "2026-12-30T17:00:00+01:00",
   "activos": [
    "aemet",
    "aemetPicos",
@@ -48,8 +48,8 @@
     "vigentes": 7,
     "zonas": 7,
     "descarga_ok": true,
-    "hasta": "2026-12-30T22:59:59Z",
-    "ultimo_hasta": "2026-12-30T22:59:59Z",
+    "hasta": "2026-12-31T22:59:59Z",
+    "ultimo_hasta": "2026-12-31T22:59:59Z",
     "caducado": false
    },
    "aragon": {
@@ -57,8 +57,8 @@
     "vigentes": 20,
     "zonas": 20,
     "descarga_ok": true,
-    "hasta": "2026-12-30T16:00:00Z",
-    "ultimo_hasta": "2026-12-30T16:00:00Z",
+    "hasta": "2026-12-31T16:00:00Z",
+    "ultimo_hasta": "2026-12-31T16:00:00Z",
     "caducado": false
    },
    "aemet": {
