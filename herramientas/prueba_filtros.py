@@ -393,6 +393,92 @@ with sync_playwright() as pw:
     pg.wait_for_timeout(3000)
     mira("lugar: al quitarlo vuelve todo", vis() == juntos, "%d / %d" % (vis(), juntos))
 
+    # ---------- 5. Lo que quedaba: esquí de pista y nórdico, resto de escalada y nieve, y «servicios y condiciones» ----------
+    def tabla(nombre, t, regla):
+        r = pg.evaluate("""([t, regla]) => { const f = eval(regla), esp = new Set(P.filter(p => p.t === t && !(p.si && !cvP(p).cc) && f(p))), hay = new Set(VIS.filter(p => p.t === t));
+          let sobra = 0, falta = 0; for (const p of hay) if (!esp.has(p)) sobra++; for (const p of esp) if (!hay.has(p)) falta++; return [hay.size, sobra, falta]; }""", [t, regla])
+        mira(nombre, r[1] == 0 and r[2] == 0, "salen %d; sobran %d, faltan %d" % tuple(r))
+
+    apaga()
+    for t, pref in (("n", "nvn"), ("u", "nvu")):
+        casilla(".t[value='%s']" % t)
+        for inc in (True, False):
+            casilla("#%s_inc" % pref, inc)
+            j = "true" if inc else "false"
+            for suf, campo, v in (("km", "V", 10), ("al", "A", 1500)):
+                pon("#%s_%s" % (pref, suf), str(v), 600)
+                tabla("esquí %s %s ≥ %d, incluir sin dato=%s" % (t, suf, v, inc), t, "p => p.%s != null && p.%s !== '' ? +p.%s >= %d : %s" % (campo, campo, campo, v, j))
+                pon("#%s_%s" % (pref, suf), "", 600)
+            if t == "u":
+                casilla("#nvu_neg")
+                tabla("esquí alpino con pistas negras, incluir sin dato=%s" % inc, t, "p => p.C ? /\\bnegras [1-9]/.test(p.C) : %s" % j)
+                casilla("#nvu_neg", False)
+            else:
+                for s in pg.evaluate("[...document.querySelectorAll('.nvNsv')].map(e => e.value)"):
+                    casilla(".nvNsv[value='%s']" % s)
+                    tabla("esquí nórdico servicio %s, incluir sin dato=%s" % (s, inc), t, "p => { const v = nnSv(p, '%s'); return v != null ? v : %s; }" % (s, j))
+                    casilla(".nvNsv[value='%s']" % s, False)
+        casilla("#%s_inc" % pref, True)
+        casilla(".t[value='%s']" % t, False)
+
+    casilla(".act[value='s']", True, 3000)
+    for inc in (True, False):
+        casilla("#zInc", inc)
+        j = "true" if inc else "false"
+        casilla("#zVl")
+        zonas("escalada de vías largas, incluir sin dato=%s" % inc, "y => y.es || y.lm ? String(y.es || '').includes('l') || parseFloat(y.lm) >= 60 : %s" % j)
+        casilla("#zVl", False)
+    casilla("#zInc", True)
+    casilla("#zCq")
+    zonas("escalada solo con croquis", "y => !!zDat(y).cq")
+    casilla("#zCq", False)
+    pon("#zReg", "sin", 600)
+    zonas("escalada sin prohibidas ni restringidas", "y => !['r', 'n'].includes(zRegK(zDat(y).reg))")
+    pon("#zReg", "con", 600)
+    zonas("escalada solo con regulación", "y => !!zRegK(zDat(y).reg)")
+    pon("#zReg", "", 600)
+    casilla(".act[value='s']", False)
+
+    for act in ("e", "r", "a", "c", "h"):
+        casilla(".act[value='%s']" % act, True, 2000)
+        BASE = pg.evaluate("clM.getLayers().map(m => YMK.indexOf(m))")
+        COB = pg.evaluate("a => (nvCob() || {})[a] || {}", act)
+        def sincob(k, regla):
+            return "(o, inc) => true" if COB.get(k) is False else regla
+        opciones = pg.evaluate("s => { const e = document.querySelector(s); return e ? [...e.options].map(o => o.value).filter(v => v !== '') : []; }", "#nv%s_rg" % act)
+        for v in opciones:
+            nieve(act, "#nv%s_rg" % act, v, "(o, inc) => %s" % ("!o.reg" if v == "sin" else "!!o.reg"))
+        if pg.evaluate("s => !!document.querySelector(s)", "#nv%s_1d" % act):
+            nieve(act, "#nv%s_1d" % act, True, sincob("d1", ov("o.d1", "!!o.d1")))
+        if act == "r":
+            nieve(act, "#nvr_km", "8", sincob("km", ov("o.km", "o.km <= 8")))
+            nieve(act, "#nvr_du", "4", sincob("du", ov("o.du", "o.du <= 4")))
+            nieve(act, "#nvr_ci", True, sincob("ci", ov("o.ci", "!!o.ci")))
+            nieve(act, "#nvr_fam", True, "(o, inc) => nvNivR(o) != null && (nvNivR(o) > 0 || o.dn != null) ? nvNivR(o) === 0 && o.dn <= 400 : inc")
+        if act == "h":
+            op = pg.evaluate("[...document.querySelectorAll('#nvh_m option')].map(o => o.value).filter(v => v !== '')")
+            if op:
+                v = op[len(op) // 2]
+                nieve(act, "#nvh_m", v, ov("o.m", "o.m <= %s" % float(v)))
+            for v in pg.evaluate("[...document.querySelectorAll('.nvHtp')].map(e => e.value)"):
+                nieve(act, ".nvHtp[value='%s']" % v, True, ov("o.htp", "o.htp === '%s'" % v))
+        casilla(".act[value='%s']" % act, False)
+
+    # «Servicios y condiciones»: sin dato se ve (apagado); con «ocultar» solo quedan los que lo cumplen
+    for t in ("p", "b", "c", "f"):
+        casilla(".t[value='%s']" % t)
+        base = pg.evaluate("t => VIS.filter(p => p.t === t).map(p => P.indexOf(p))", t)
+        for k in pg.evaluate("t => [...document.querySelectorAll(`.atc[data-t='${t}']`)].map(e => e.dataset.k)", t):
+            for oc in (False, True):
+                casilla(".atoc[data-t='%s']" % t, oc, 200)
+                casilla(".atc[data-t='%s'][data-k='%s']" % (t, k))
+                r = pg.evaluate("""([t, k, oc, base]) => { const esp = base.filter(i => { const v = P[i].at && P[i].at[k]; return v !== 0 && !(oc && v == null); });
+                  const hay = new Set(VIS.filter(p => p.t === t)); return [hay.size, esp.filter(i => hay.has(P[i])).length, esp.length]; }""", [t, k, oc, base])
+                mira("servicios %s «%s», ocultar sin dato=%s" % (t, k, oc), r[0] == r[1] == r[2], "salen %d, esperados %d de %d" % (r[0], r[2], len(base)))
+                casilla(".atc[data-t='%s'][data-k='%s']" % (t, k), False, 200)
+        casilla(".atoc[data-t='%s']" % t, False, 200)
+        casilla(".t[value='%s']" % t, False)
+
     mira("sin errores de JavaScript", not errores, "; ".join(errores[:5]))
     nav.close()
 
