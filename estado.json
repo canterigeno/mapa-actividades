@@ -1,8 +1,8 @@
 {
  "v": 1,
- "generado": "2026-12-30T01:19:10Z",
+ "generado": "2026-12-30T02:26:10Z",
  "aludes": {
-  "generado": "2026-12-30T01:17:51Z",
+  "generado": "2026-12-30T02:17:42Z",
   "temporada": true,
   "vigilar": true,
   "ultimo_boletin": "2026-12-30T00:00:00+01:00",
@@ -133,8 +133,8 @@
   ]
  },
  "datos_mapa": {
-  "fecha": "2026-12-29T20:12:22Z",
-  "ultimo_cambio": "2026-12-28T16:30:03Z",
+  "fecha": "2026-12-30T01:51:02Z",
+  "ultimo_cambio": "2026-12-30T01:50:54Z",
   "max_horas": 72
  },
  "reglas": "Avisar si aludes.interrumpidas no está vacía (una fuente que daba boletín lleva más de 48 h sin ninguno en vigor). Avisar también si se para: aludes.generado con más de 24 h cuando aludes.vigilar es true; datos_mapa.fecha con más de 3 días. aludes.caducado es informativo: el hueco normal entre boletines no avisa. Un relevo declarado (aludes.relevos) no avisa mientras quien releva publique."
