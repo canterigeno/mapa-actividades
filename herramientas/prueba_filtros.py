@@ -289,7 +289,7 @@ with sync_playwright() as pw:
                 casilla(ident, True)
             else:
                 pon(ident, valor, 600)
-            r = pg.evaluate("""([regla, inc, base]) => { const f = eval(regla), hay = new Set(clM.getLayers()), esp = base.map(i => YMK[i]).filter(m => f(nvDat(m._y), inc));
+            r = pg.evaluate("""([regla, inc, base]) => { const f = eval(regla), hay = new Set(clM.getLayers()), esp = base.map(i => YMK[i]).filter(m => f(nvDat(m._y), inc, m._y));
               let falta = 0, sobra = hay.size; for (const m of esp) if (hay.has(m)) sobra--; else falta++; return [hay.size, sobra, falta, base.length]; }""", [regla, inc, BASE])
             mira("nieve %s %s=%s, incluir sin dato=%s" % (act, ident, valor, inc), r[1] == 0 and r[2] == 0, "salen %d de %d; sobran %d, faltan %d" % (r[0], r[3], r[1], r[2]))
             if valor is True:
@@ -300,6 +300,18 @@ with sync_playwright() as pw:
 
     def ov(expr, cond):   # «tiene el dato y cumple» o «no lo tiene y se incluyen»
         return "(o, inc) => (%s) != null ? (%s) : inc" % (expr, cond)
+
+    # «Evitar las orientaciones peligrosas del boletín de hoy»: la regla lee aludes-hoy.json por su cuenta
+    pg.wait_for_function("window.cmAludes && cmAludes.hayBoletin() !== undefined", timeout=120000)
+    pg.evaluate("async () => { window.__paq = await (await fetch('aludes-hoy.json', {cache: 'no-store'})).json(); }")
+    EVITAR = """(o, inc, y) => { const s = cmAludes.estado(+y.la, +y.lo); if (!s.vigente) return true;
+      const e = __paq.b[s.vigente.src][s.id].find(x => x.d === s.vigente.d); if (e.n < 2) return true;
+      const oe = document.documentElement.lang === 'en' ? 'W' : 'O', asp = new Set(), cotas = []; (e.asr || []).forEach(a => asp.add(a));
+      for (const p of e.pr || []) { if (/favourable|no_distinct/.test(p[0])) continue; (p[1] || []).forEach(a => asp.add(a)); cotas.push(/^[0-9]+$/.test(String(p[2] || '')) ? +p[2] : null); }
+      if (!asp.size) return true;
+      if (cotas.length && !cotas.includes(null) && o.am != null && o.am < Math.min(...cotas)) return true;
+      if (!o.or || !o.or.size) return inc;
+      return ![...asp].some(a => o.or.has(a.replace('W', oe))); }"""
 
     apaga()
     for act in ("e", "r", "a", "c", "h"):
@@ -462,6 +474,12 @@ with sync_playwright() as pw:
                 nieve(act, "#nvh_m", v, ov("o.m", "o.m <= %s" % float(v)))
             for v in pg.evaluate("[...document.querySelectorAll('.nvHtp')].map(e => e.value)"):
                 nieve(act, ".nvHtp[value='%s']" % v, True, ov("o.htp", "o.htp === '%s'" % v))
+        if pg.evaluate("s => { const c = document.querySelector(s); return !!c && !c.disabled; }", "#nv%s_ev" % act):
+            ocultas = pg.evaluate("([r, b]) => { const f = eval(r); return [false, true].map(inc => b.filter(i => !f(nvDat(YMK[i]._y), inc, YMK[i]._y)).length); }", [EVITAR, BASE])
+            print("     evitar orientaciones (%s): la regla oculta %d sin dato incluido=no y %d con sí, de %d" % (act, ocultas[0], ocultas[1], len(BASE)))
+            nieve(act, "#nv%s_ev" % act, True, EVITAR)
+        else:
+            print("     evitar orientaciones (%s): sin casilla activa, no se prueba" % act)
         casilla(".act[value='%s']" % act, False)
 
     # «Servicios y condiciones»: sin dato se ve (apagado); con «ocultar» solo quedan los que lo cumplen
