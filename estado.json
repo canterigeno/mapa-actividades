@@ -1,11 +1,11 @@
 {
  "v": 1,
- "generado": "2026-12-30T14:25:39Z",
+ "generado": "2026-12-30T15:19:13Z",
  "aludes": {
-  "generado": "2026-12-30T14:17:43Z",
+  "generado": "2026-12-30T15:17:37Z",
   "temporada": true,
   "vigilar": true,
-  "ultimo_boletin": "2026-12-30T00:00:00+01:00",
+  "ultimo_boletin": "2026-12-30T16:00:00+01:00",
   "activos": [
    "aemet",
    "aemetPicos",
@@ -16,7 +16,7 @@
   ],
   "errores": [],
   "max_horas": 24,
-  "vigente_hasta": "2026-12-30T23:00:00Z",
+  "vigente_hasta": "2026-12-31T23:00:00Z",
   "caducado": false,
   "relevos": {
    "lauegi": {
@@ -66,8 +66,8 @@
     "vigentes": 1,
     "zonas": 1,
     "descarga_ok": true,
-    "hasta": "2026-12-30T23:00:00Z",
-    "ultimo_hasta": "2026-12-30T23:00:00Z",
+    "hasta": "2026-12-31T23:00:00Z",
+    "ultimo_hasta": "2026-12-31T23:00:00Z",
     "caducado": false
    },
    "andorra": {
@@ -84,8 +84,8 @@
     "vigentes": 35,
     "zonas": 35,
     "descarga_ok": true,
-    "hasta": "2026-12-30T17:00:00Z",
-    "ultimo_hasta": "2026-12-30T17:00:00Z",
+    "hasta": "2026-12-31T17:00:00Z",
+    "ultimo_hasta": "2026-12-31T17:00:00Z",
     "caducado": false
    },
    "aemetCat": {
