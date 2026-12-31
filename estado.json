@@ -1,11 +1,11 @@
 {
  "v": 1,
- "generado": "2026-12-31T15:22:11Z",
+ "generado": "2026-12-31T16:26:35Z",
  "aludes": {
-  "generado": "2026-12-31T15:17:29Z",
+  "generado": "2026-12-31T16:17:30Z",
   "temporada": true,
   "vigilar": true,
-  "ultimo_boletin": "2026-12-31T16:00:00+01:00",
+  "ultimo_boletin": "2026-12-31T17:00:00+01:00",
   "activos": [
    "aemet",
    "aemetPicos",
@@ -56,8 +56,8 @@
     "vigentes": 20,
     "zonas": 20,
     "descarga_ok": true,
-    "hasta": "2026-12-31T16:00:00Z",
-    "ultimo_hasta": "2026-12-31T16:00:00Z",
+    "hasta": "2027-01-01T16:00:00Z",
+    "ultimo_hasta": "2027-01-01T16:00:00Z",
     "caducado": false
    },
    "aemet": {
