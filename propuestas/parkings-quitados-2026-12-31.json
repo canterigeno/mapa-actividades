@@ -1,0 +1,81 @@
+{
+ "fecha": "2026-12-31",
+ "motivo": "Rafael 18:18: quitar parkings que no estén en una carretera o camino, tras comprobarlo en varios mapas",
+ "comprobado_en": [
+  "OpenStreetMap (extractos Geofabrik)",
+  "ortofoto PNOA (IGN)",
+  "mapa MTN ráster (IGN)"
+ ],
+ "quitados": [
+  {
+   "id": "C-OSM-0734",
+   "nombre": "Sima Tonio",
+   "antes": {
+    "ps_lat": 43.274857,
+    "ps_lon": -3.621684,
+    "ps_fu": "Inicio del track de acceso del Espeleoclub Viana · https://drive.google.com/file/d/0B7ncQZmhhzlvNGRmYWY4YzctMDM3My00NDlhLWFkODktZTUwZjYzYzFiYjI2/view",
+    "ps_z": null
+   }
+  },
+  {
+   "id": "C-OSM-0925",
+   "nombre": "Sima Garma Ciega 19",
+   "antes": {
+    "ps_lat": 43.23337,
+    "ps_lon": -3.566475,
+    "ps_fu": "Inicio del track de acceso del Espeleoclub Viana · https://drive.google.com/file/d/1TE_kImAYZXaQzpFoDme5IPusLlq5Hrxv/view",
+    "ps_z": null
+   }
+  },
+  {
+   "id": "C-OSM-1023",
+   "nombre": "Torca del Mortero de Astrana",
+   "antes": {
+    "ps_lat": 43.219471,
+    "ps_lon": -3.587217,
+    "ps_fu": "Inicio del track de acceso del Espeleoclub Viana · https://drive.google.com/file/d/0B7ncQZmhhzlvWW1DTE1HM0VtbDg/view",
+    "ps_z": null
+   }
+  },
+  {
+   "id": "C-OSM-1160",
+   "nombre": "Torca de la Grajera",
+   "antes": {
+    "ps_lat": 43.144103,
+    "ps_lon": -3.674653,
+    "ps_fu": "Inicio del track de acceso del Espeleoclub Viana · https://drive.google.com/file/d/11LpUwLgQyNzKW7BPRsyVRTFgeKELEV2C/view",
+    "ps_z": null
+   }
+  },
+  {
+   "id": "C-OSM-1707",
+   "nombre": "Bujerin de Alba",
+   "antes": {
+    "ps_lat": 42.670527,
+    "ps_lon": 0.595085,
+    "ps_fu": "Inicio del track de acceso del Espeleoclub Viana · https://drive.google.com/file/d/0B7ncQZmhhzlvYUxKTDlqXzQ2TVE/view",
+    "ps_z": null
+   }
+  },
+  {
+   "id": "C-VI-0028",
+   "nombre": "Avenc del Mig (Sima del Medio)",
+   "antes": {
+    "ps_lat": 38.815445,
+    "ps_lon": -0.14045,
+    "ps_fu": "Inicio del track de acceso del Espeleoclub Viana · https://drive.google.com/file/d/1W_U5WqkQVXfkjK1M5XuhD8-TTufDoLwL/view",
+    "ps_z": null
+   }
+  },
+  {
+   "id": "C-VI-0031",
+   "nombre": "Avenc del Pas dels Teixos",
+   "antes": {
+    "ps_lat": 38.85832,
+    "ps_lon": -0.24894,
+    "ps_fu": "Inicio del track de acceso del Espeleoclub Viana · https://drive.google.com/file/d/1XRIf96H_ThIpxnNwHxUeZUPuc1ZSJZgl/view",
+    "ps_z": null
+   }
+  }
+ ]
+}
