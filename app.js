@@ -2870,7 +2870,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v4.35';
+const APP_V = 'v4.36';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
@@ -5004,7 +5004,8 @@ window.editaFicha = () => { const b = document.getElementById('fichaEd') || docu
     if (fila && (fila.classList.contains('pkdedr') || fila.classList.contains('pkapx') || fila.querySelector('.sinver'))) return true;
     if (/posible|aproximad|orientativo|alternativo/i.test(t + ' ' + a.textContent)) return true;
     if (/parking|aparcamiento/i.test(t) || !p) return false;
-    const fiable = x => x && !x.d;
+    // Dot 2026-12-31 19:49 (La Trona): «no deducido» no es «verificado»; si el origen lo dice sin verificar, no cuenta.
+    const fiable = x => x && !x.d && !/sin (verificar|comprobar|contrastar)|sin confirmar/i.test(x.fu || '');
     return !(fiable(p.ps) || fiable(p.pi) || (p.ofc && (p.ofc.pa || p.ofc.pb || p.ofc.p || p.ofc.o1)));
   }
   ficha.addEventListener('click', e => {
