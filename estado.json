@@ -1,8 +1,8 @@
 {
  "v": 1,
- "generado": "2026-12-31T20:23:50Z",
+ "generado": "2026-12-31T21:26:42Z",
  "aludes": {
-  "generado": "2026-12-31T20:18:03Z",
+  "generado": "2026-12-31T21:17:39Z",
   "temporada": true,
   "vigilar": true,
   "ultimo_boletin": "2026-12-31T17:00:00+01:00",
@@ -132,7 +132,7 @@
   ]
  },
  "datos_mapa": {
-  "fecha": "2026-12-31T20:00:12Z",
+  "fecha": "2026-12-31T20:29:46Z",
   "ultimo_cambio": "2026-12-31T19:30:11Z",
   "max_horas": 72
  },
