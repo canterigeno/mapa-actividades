@@ -1,5 +1,5 @@
 {
- "licencia": "Datos de Wikipedia en portugués, CC BY-SA 4.0. Solo cifras que dice el artículo; lo que no dice queda sin dato. Las entradas con «wikidata» vienen de Wikidata (CC0).",
+ "licencia": "Datos de Wikipedia en portugués, CC BY-SA 4.0. Solo cifras que dice el artículo; lo que no dice queda sin dato. Las entradas con «wikidata» vienen de Wikidata (CC0). Las entradas con «fuente» son cifras sueltas publicadas por el club o grupo que se cita, con enlace.",
  "consultado": "2026-12-29",
  "cuevas": [
   {
@@ -101,6 +101,31 @@
    "wikidata": "Q116886091",
    "nota": "",
    "desarrollo": 580
+  },
+  {
+   "osm": "n5555008452",
+   "nombre": "Gruta dos Morcegos",
+   "fuente": "NECA, Núcleo de Espeleologia da Costa Azul",
+   "url": "https://www.necasesimbra.com/speleology.html",
+   "nota": "",
+   "desarrollo": 130
+  },
+  {
+   "osm": "n5599930564",
+   "nombre": "Lapa da Ovelha",
+   "fuente": "GEM, Grupo de Espeleologia e Montanhismo",
+   "url": "https://gem.pt/index.php/publicacoes/carso-e-endocarso/alguns-apontamentos-de-geologia-sobre-a-lapa-da-ovelha/",
+   "nota": "",
+   "desarrollo": 153,
+   "desnivel": 31
+  },
+  {
+   "osm": "n11558093835",
+   "nombre": "Algar Abismo de Sicó",
+   "fuente": "GPS, Grupo Protecção Sicó",
+   "url": "https://gpspombal.wordpress.com/historial/o-abismo-de-sico/",
+   "nota": "",
+   "desnivel": 107
   }
  ]
 }

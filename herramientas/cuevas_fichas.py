@@ -33,7 +33,9 @@ for c in F:
                 r[i] = c[k]
             elif r[i] != c[k]:
                 print("DISTINTO, no se toca:", r[3], k, r[i], "≠", c[k])
-    if "wikidata" in c:
+    if "fuente" in c:
+        url, marca = c["url"], "Medidas: " + c["fuente"] + "."
+    elif "wikidata" in c:
         url, marca = "https://www.wikidata.org/wiki/" + c["wikidata"], "Medidas: Wikidata (CC0)."
     else:
         url = "https://pt.wikipedia.org/wiki/" + urllib.parse.quote(c["articulo"])
