@@ -1,8 +1,8 @@
 {
  "v": 1,
- "generado": "2026-12-31T17:22:37Z",
+ "generado": "2026-12-31T18:26:38Z",
  "aludes": {
-  "generado": "2026-12-31T17:17:39Z",
+  "generado": "2026-12-31T18:17:28Z",
   "temporada": true,
   "vigilar": true,
   "ultimo_boletin": "2026-12-31T17:00:00+01:00",
@@ -65,8 +65,8 @@
     "vigentes": 1,
     "zonas": 1,
     "descarga_ok": true,
-    "hasta": "2026-12-31T23:00:00Z",
-    "ultimo_hasta": "2026-12-31T23:00:00Z",
+    "hasta": "2027-01-01T23:00:00Z",
+    "ultimo_hasta": "2027-01-01T23:00:00Z",
     "caducado": false
    },
    "andorra": {
