@@ -1,140 +1,19 @@
 {
  "v": 1,
- "generado": "2026-12-31T21:26:42Z",
+ "generado": "2026-12-31T21:39:39Z",
  "aludes": {
-  "generado": "2026-12-31T21:17:39Z",
-  "temporada": true,
-  "vigilar": true,
-  "ultimo_boletin": "2026-12-31T17:00:00+01:00",
-  "activos": [
-   "aemet",
-   "aemetPicos",
-   "andorra",
-   "aragon",
-   "icgc",
-   "meteofrance"
-  ],
-  "errores": [],
-  "max_horas": 24,
-  "vigente_hasta": "2027-01-01T23:00:00Z",
+  "generado": "2026-12-31T21:39:39Z",
+  "temporada": false,
+  "vigilar": false,
   "caducado": false,
-  "relevos": {
-   "lauegi": {
-    "por": "icgc",
-    "desde": "2026-12-27",
-    "texto": "El boletín de la Val d'Aran lo publica temporalmente el ICGC.",
-    "url": "https://bpa.icgc.cat/",
-    "por_publica": true,
-    "con_nivel_en_el_mapa": false
-   }
-  },
-  "caducadas": [
-   "lauegi"
-  ],
-  "interrumpidas": [],
-  "fuentes": {
-   "lauegi": {
-    "estado": "sin_boletin",
-    "vigentes": 0,
-    "zonas": 0,
-    "descarga_ok": true,
-    "hasta": null,
-    "ultimo_hasta": "2026-12-23T16:00:00Z",
-    "caducado": true
-   },
-   "icgc": {
-    "estado": "vigente",
-    "vigentes": 7,
-    "zonas": 7,
-    "descarga_ok": true,
-    "hasta": "2027-01-02T22:59:59Z",
-    "ultimo_hasta": "2027-01-02T22:59:59Z",
-    "caducado": false
-   },
-   "aragon": {
-    "estado": "vigente",
-    "vigentes": 20,
-    "zonas": 20,
-    "descarga_ok": true,
-    "hasta": "2027-01-01T16:00:00Z",
-    "ultimo_hasta": "2027-01-01T16:00:00Z",
-    "caducado": false
-   },
-   "aemet": {
-    "estado": "vigente",
-    "vigentes": 1,
-    "zonas": 1,
-    "descarga_ok": true,
-    "hasta": "2027-01-01T23:00:00Z",
-    "ultimo_hasta": "2027-01-01T23:00:00Z",
-    "caducado": false
-   },
-   "andorra": {
-    "estado": "vigente",
-    "vigentes": 3,
-    "zonas": 3,
-    "descarga_ok": true,
-    "hasta": "2027-01-01T14:59:59Z",
-    "ultimo_hasta": "2027-01-01T14:59:59Z",
-    "caducado": false
-   },
-   "meteofrance": {
-    "estado": "vigente",
-    "vigentes": 35,
-    "zonas": 35,
-    "descarga_ok": true,
-    "hasta": "2027-01-01T17:00:00Z",
-    "ultimo_hasta": "2027-01-01T17:00:00Z",
-    "caducado": false
-   },
-   "aemetCat": {
-    "estado": "sin_boletin",
-    "vigentes": 0,
-    "zonas": 0,
-    "descarga_ok": true,
-    "hasta": null,
-    "ultimo_hasta": null,
-    "caducado": false
-   },
-   "aemetPicos": {
-    "estado": "vigente",
-    "vigentes": 1,
-    "zonas": 1,
-    "descarga_ok": true,
-    "hasta": "2027-01-01T23:00:00Z",
-    "ultimo_hasta": "2027-01-01T23:00:00Z",
-    "caducado": false
-   },
-   "aemetCordel": {
-    "estado": "sin_boletin",
-    "vigentes": 0,
-    "zonas": 0,
-    "descarga_ok": true,
-    "hasta": null,
-    "ultimo_hasta": null,
-    "caducado": false
-   },
-   "aemetGuad": {
-    "estado": "sin_boletin",
-    "vigentes": 0,
-    "zonas": 0,
-    "descarga_ok": true,
-    "hasta": null,
-    "ultimo_hasta": null,
-    "caducado": false
-   }
-  },
-  "sin_cobertura": [
-   "aemetCat",
-   "aemetCordel",
-   "aemetGuad",
-   "lauegi"
-  ]
+  "activos": [],
+  "errores": [],
+  "retirado": true
  },
  "datos_mapa": {
   "fecha": "2026-12-31T20:29:46Z",
   "ultimo_cambio": "2026-12-31T19:30:11Z",
   "max_horas": 72
  },
- "reglas": "Avisar si aludes.interrumpidas no está vacía (una fuente que daba boletín lleva más de 48 h sin ninguno en vigor). Avisar también si se para: aludes.generado con más de 24 h cuando aludes.vigilar es true; datos_mapa.fecha con más de 3 días. aludes.caducado es informativo: el hueco normal entre boletines no avisa. Un relevo declarado (aludes.relevos) no avisa mientras quien releva publique."
+ "reglas": "Avisar solo si datos_mapa.fecha tiene más de 3 días."
 }
