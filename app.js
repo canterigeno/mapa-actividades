@@ -980,10 +980,9 @@ const GPSI = '<span class="gpsi" aria-hidden="true"><svg viewBox="0 0 24 24" wid
 const ir = (la, lo) => `https://www.google.com/maps/dir/?api=1&destination=${la},${lo}`;
 function origen(fu) { fu = String(fu).replace(pkDedRe, '').replace(pkSARe, '').trim(); const u = (String(fu).match(/https?:\/\/\S+/) || [''])[0]; const t = String(fu).replace(/\s*·?\s*https?:\/\/\S+/, '');   // v3.47: sin la marca «[deducido]»
   return esc(t || 'sin dato') + (u ? ` · <a href="${esc(u)}" target="_blank" rel="noopener">ver ficha</a>` : ''); }
-// v4.38 (Dot 2026-12-31 21:52): accesos de la fuente sin confirmar como aparcamiento, marcados en datos (accesos-dudosos.json: id → coordenada).
-// No depende de palabras ni del idioma. Un parking guardado por el usuario cuenta como comprobado.
-let ACD = {};
-fetch('accesos-dudosos.json').then(r => r.ok ? r.json() : null).then(j => { if (j && j.p) ACD = j.p; }).catch(() => {});
+// v4.39 (Dot 2026-12-31 23:19): accesos de la fuente sin confirmar como aparcamiento (id → [lat, lon] del punto). La lista va DENTRO de app.js:
+// está siempre antes de pintar cualquier ficha; no depende de otra descarga, de palabras ni del idioma. Un parking guardado por el usuario cuenta como comprobado.
+const ACD = {"F-OSM-0024":[42.621913,0.538058],"F-OSM-0092":[42.830034,-5.172998],"F-OSM-0123":[42.731941,-0.311134],"F-OSM-0126":[42.300575,2.16635],"F-C2C-1938627":[42.47309,2.66986],"F-C2C-1451556":[42.955916,-0.213445],"F-C2C-1431911":[42.798053,2.498603],"F-C2C-916028":[42.768643,1.498087],"F-C2C-907395":[42.649151,-0.061206],"F-C2C-871508":[42.5322,1.69664]};
 function acDud(p, x) { const c = p && x && ACD[p.id]; return !!c && !(MIOS[p.id] && MIOS[p.id].s) && Math.abs(x.la - c[0]) < 1e-5 && Math.abs(x.lo - c[1]) < 1e-5; }
 function fichaParkings(p) {
   const comb = String(p.comb || '').startsWith('s'), kinds = p.t === 'b' || p.t === 'f' ? ['s', 'i'] : ['s'];   // E-079 (v1.48): ferratas con parking de inicio y de fin
@@ -2857,7 +2856,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v4.38';
+const APP_V = 'v4.39';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
