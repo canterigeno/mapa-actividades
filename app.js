@@ -520,6 +520,10 @@ const CORR_CAMPOS = {ps: ['ps_lat', 'ps_lon', 'ps_fu', 'ps_d', 'ps_z'], pi: ['pi
 function corrige(o) { const c = CORR.get(o.id); if (!c) return o; const r = Object.assign({}, o);
   for (const q of c.quita || []) for (const k of CORR_CAMPOS[q] || []) delete r[k];
   if ((c.quita || []).length) delete r.pnota;   // el texto repite las coordenadas quitadas
+  // v4.44: los parkings oficiales (campo ofc: pa, pb, pu, p, o1, o2) que repiten un punto quitado (< 30 m) tampoco salen
+  const fuera = (c.quita || []).map(q => q === 'p' ? [o.plat, o.plon] : [o[q + '_lat'], o[q + '_lon']]).filter(x => x[0] != null && x[0] !== '').map(x => x.map(Number));
+  if (r.ofc && fuera.length) r.ofc = String(r.ofc).split(';').filter(t => { const m = /^(pa|pb|pu|p|o1|o2)=([-\d.]+),([-\d.]+)/.exec(t);
+    return !m || !fuera.some(([a, b]) => Math.hypot((m[2] - a) * 111320, (m[3] - b) * 111320 * Math.cos(a * Math.PI / 180)) < 30); }).join(';');
   return Object.assign(r, c.pon || {}); }
 function normal(o) {
   o = corrige(o);
@@ -2866,7 +2870,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v4.43';
+const APP_V = 'v4.44';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
