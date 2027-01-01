@@ -532,7 +532,7 @@ function normal(o) {
   const est = t === 'r' ? String(o.pt || '') : '', ek = !est ? '?' : /cerrad|privad/i.test(est) ? 'x' : /guardad/i.test(est) ? 'g' : /^libre/i.test(est) ? 'l' : '?';
   let pt = String(o.pt || '').toLowerCase(), pg = String(o.pg || '').toLowerCase();
   pt = pt.startsWith('camp') ? 'cam' : pt.startsWith('área') || pt.startsWith('area') || pt === 'ac' ? 'ac' : pt ? 'nat' : '';
-  pg = pg.startsWith('no') || pg === 'g' ? 'g' : pg.startsWith('sí') || pg.startsWith('si') || pg === 'p' ? 'p' : '?';
+  pg = pg.startsWith('no') || pg === 'g' ? 'g' : /^s[ií](?![a-záéíóúñ])/.test(pg) || pg === 'p' ? 'p' : '?';   // v4.58: «sin dato» no es «sí»
   let lv = String(o.lv || o.dificultad_fuente || '').trim().toUpperCase();
   return {id:o.id, gi:o._gi, t, n:o.nombre || '', z:o.zona || '', la:num(o.lat), lo:num(o.lon), pla:num(o.plat), plo:num(o.plon), lv,
     V:num(o.V), A:num(o.A), C:o.C || '', K:String(o.K || '').toUpperCase(), ta:num(o.ta), td:num(o.td), tr:num(o.tr),
@@ -1357,6 +1357,9 @@ function cargaCapas() {
       if (!c) { estado('No se han podido cargar el agua y los servicios (sin cobertura y sin copia guardada).'); XCARGA = null; return false; } txt = await c.text(); }
     const j = JSON.parse(txt), pv = j.prov.map(s => s.split('|'));
     X = j.rows.map((r, gi) => ({gi, la: r[0], lo: r[1], k: r[2], n: r[3] || '', osm: r[4], fl: r[5] || '', pg: r[6] || '', pr: pv[r[7]][0], cc: pv[r[7]][1], ex: r[8] || null}));
+    // v4.58: duchas «probables» de fichas ocultas por correcciones.js (campo sinDucha: [lat, lon])
+    const sd = new Set([...CORR.values()].filter(c => c.sinDucha).map(c => String(c.sinDucha)));
+    X = X.filter(x => !(x.k === 'h' && sd.has(x.la + ',' + x.lo)));
     X = paisFiltra(X);   // J5
     XMK = X.map(x => { const s = XK[x.k], m = L.marker([x.la, x.lo], {icon: x.k === 'h' ? icoDu(x) : icoX(x.k), title: x.n || s.n, opacity: valMal(valIdX(x)) ? .45 : 1});
       tq(m, () => { abreFicha(fichaX(x), [x.la, x.lo], null); FICHA_X = x; }); m._x = x; return m; });
@@ -2876,7 +2879,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v4.57';
+const APP_V = 'v4.58';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);

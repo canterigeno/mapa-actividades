@@ -73,9 +73,10 @@ D = json.load(open(P('datos.json'), encoding='utf-8')); I = {c: i for i, c in en
 T = json.load(open(P('geo/T.json'), encoding='utf-8')); Ti = T['i'] if isinstance(T, dict) else T
 PV = {s: i for i, s in enumerate(C['prov'])}
 NOCAMP = re.compile(r'bivouac|vivac|bivac|acampada libre|zona de acampada|campamento juvenil', re.I)
+OCULTAS = set(re.findall(r'"id": "(P-[A-Z]+-\d+)", "pon": \{"oculto"', open(P('correcciones.js'), encoding='utf-8').read()))
 ncamp = 0; nc_dup = 0
 for pos, r in enumerate(D['rows']):
-    if r[I['t']] != 'p' or r[I['pt']] != 'camping' or r[I['oculto']]: continue
+    if r[I['t']] != 'p' or r[I['pt']] != 'camping' or r[I['oculto']] or r[I['id']] in OCULTAS: continue
     n = r[I['nombre']] or 'Camping'; de = str(r[I['desc']] or '')
     if NOCAMP.search(n) or re.search(r'ducha(s)?:? no\b|sin ducha', de, re.I): continue
     la, lo = r[I['lat']], r[I['lon']]
