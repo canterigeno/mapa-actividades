@@ -2307,7 +2307,7 @@ function pintaCerca(cerca, R) {
   CERCA_EUL = []; pinta([]);
   // v3.20 (fallo Muradal, informe Dot 2026-12-08): los puntos de FUERA DE ESPAÑA también cuentan en la lista y en «Ver mapa (N)»
   const seq = ++CERCA_SEQ, nEs = cerca.length;
-  CERCA_P = cercaEU(R).then(eu => { if (seq !== CERCA_SEQ) return; CERCA_EUL = eu.map(x => x[1]); CERCA_N = nEs + eu.length; if (eu.length) pinta(eu);
+  CERCA_P = cercaEU(R).then(eu => { if (seq !== CERCA_SEQ) return; CERCA_EUL = eu.map(x => x[1]); CERCA_N = nEs + eu.length; if (eu.length) pinta(eu); pieCuenta();
     const b = $('alrVer'); if (b && !b.hidden) { const R2 = num($('rad').value); b.textContent = '🗺 Ver mapa (' + CERCA_N.toLocaleString('es-ES') + (R2 != null ? ' a ≤ ' + R2 + ' km' : ' sin límite de distancia') + ')'; } })
     .catch(e => console.warn('cercaEU', e));
 }
@@ -2872,7 +2872,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v4.50';
+const APP_V = 'v4.51';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
@@ -4447,7 +4447,8 @@ filFlechas(); setTimeout(filFlechas, 1500);
 // ---------- E-114 v2.47 (cola de Rafael 2026-12-07 15:05–17:11): DEPURACIÓN ----------
 // (1) «Ver mapa (N puntos)»: España + capas aparte + fuera de España (resumen eu/sub.json con los mismos filtros; de cerca o con lugar, exacto).
 var ES_N = 0, Y_N = 0, EU_N = 0, EU_PTS = [], GEO_PEND = false;
-function pieCuenta() { const e = $('filCuenta'); if (!e) return; const t = ES_N + Y_N + EU_N; e.textContent = '(' + t.toLocaleString('es-ES') + ' puntos)'; }
+function pieCuenta() { const e = $('filCuenta'); if (!e) return; const t = CEN && num($('rad').value) != null ? CERCA_N : ES_N + Y_N + EU_N;   // v4.51 (Dot 2027-01-01 11:20): con radio, el mismo recuento que la lista
+  e.textContent = '(' + t.toLocaleString('es-ES') + ' puntos)'; }
 function euResumen() {
   if (!EUSUB) { if (euOn()) euSub().then(ok => { if (ok && EUSUB) { euResumen(); } }); EU_N = 0; EU_PTS = []; pieCuenta(); return; }
   const F = euFiltro(), q = $('q').value.trim().toLowerCase(), R = num($('rad').value), GC = GS && GEO.L ? geoCeldas() : null;
