@@ -134,6 +134,38 @@
    "url": "https://nec-espeleo.org/grutas/soprador_carvalho.htm",
    "nota": "",
    "desarrollo": 3000
+  },
+  {
+   "osm": "n11558047833",
+   "nombre": "Olho do Dueça",
+   "fuente": "Terras de Sicó",
+   "url": "http://www.terrasdesico.pt/turismo-espeleologia",
+   "nota": "Acceso por un pozo artificial y con buceo.",
+   "desarrollo": 980
+  },
+  {
+   "osm": "n11558094046",
+   "nombre": "Gruta do Algarinho",
+   "fuente": "Terras de Sicó",
+   "url": "http://www.terrasdesico.pt/turismo-espeleologia",
+   "nota": "",
+   "desarrollo": 2500
+  },
+  {
+   "osm": "n11558094047",
+   "nombre": "Sumidouro da Várzea",
+   "fuente": "Terras de Sicó",
+   "url": "http://www.terrasdesico.pt/turismo-espeleologia",
+   "nota": "Publicada como Algar da Várzea, 650 m explorados.",
+   "desarrollo": 650
+  },
+  {
+   "osm": "n11435676919",
+   "nombre": "Olhos de Água do Anços",
+   "fuente": "Terras de Sicó",
+   "url": "http://www.terrasdesico.pt/turismo-espeleologia",
+   "nota": "Cavidad sumergida (solo buceo): conocida hasta 63 m de profundidad.",
+   "desnivel": 63
   }
  ]
 }
