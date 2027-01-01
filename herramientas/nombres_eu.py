@@ -16,7 +16,9 @@ n = 0
 for celda, ids in J('herramientas/nombres_eu.json').items():
     filas = J('eu/c/%s.json' % celda)['rows']
     # Filas retiradas del final de la celda: fuera también del buscador (apuntan a una posición que ya no existe).
-    sobran = [r for r in d['rows'] if r[4] == celda and r[5] >= len(filas)]
+    quitar = J('herramientas/nombres_eu_quitar.json').get(celda, [])
+    sobran = [r for r in d['rows'] if r[4] == celda and (r[5] >= len(filas) or (r[0] in quitar and filas[r[5]][3] != r[0]))]
+    hay -= {(r[4], r[5]) for r in sobran}
     for r in sobran:
         d['rows'].remove(r)
     n += len(sobran)
