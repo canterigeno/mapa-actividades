@@ -297,14 +297,21 @@ addEventListener('online', manda);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && MIAS.some(r => r.estado === 'cola')) manda(); });
 
 // ---------- al abrir: aprobadas para todos + estado de lo mío ----------
-// Solo filas legibles (Dot 2026-12-31 23:19): una lista con todas las filas rotas no pisa la copia guardada
-const filas = l => l.filter(c => c && typeof c === 'object' && c.campos && typeof c.campos === 'object');
+// Solo filas legibles (Dot 2026-12-31 23:19): una lista con todas las filas rotas no pisa la copia guardada.
+// Dot 2027-01-01 08:46: además tienen que decir a qué sitio van (punto_id) o ser un sitio nuevo con posición.
+const filas = l => l.filter(c => c && typeof c === 'object' && c.campos && typeof c.campos === 'object' && !Array.isArray(c.campos)
+  && ((c.punto_id != null && c.punto_id !== '') || (c.tipo === 'nuevo' && c.la != null && c.lo != null)));
+const claveFila = c => JSON.stringify([c.id, c.tipo, c.punto_id, c.capa, c.f, c.la, c.lo]);
+const guardadas = () => { try { const g = JSON.parse(localStorage.getItem('cm_aprobadas')); return Array.isArray(g) ? filas(g) : null; } catch (e) { return null; } };
 async function sincroniza() {
   try { await esquema(); } catch (e) {}   // v4.15 (Rafael 2026-12-13 22:11): sin el esquema cargado, la ficha de lo aprobado salía vacía
   // v4.40: lo aprobado se guarda para verlo sin conexión (como la estable) y solo se acepta si 'cambios' es una lista (Dot 2026-12-31 21:16)
   try { const j = await (await fetch(SRV_URL + '?a=aprobadas', {cache: 'no-cache'})).json(); if (!j || !j.ok || !Array.isArray(j.cambios) || (j.cambios.length && !filas(j.cambios).length)) throw 0;
-    APROB = filas(j.cambios); try { localStorage.setItem('cm_aprobadas', JSON.stringify(APROB)); } catch (e) {} }
-  catch (e) { try { const g = JSON.parse(localStorage.getItem('cm_aprobadas')); if (Array.isArray(g)) APROB = filas(g); } catch (e2) {} }
+    let l = filas(j.cambios);
+    // Respuesta parcial (alguna fila rota): no se pierden las guardadas. La siguiente respuesta entera manda, también para lo retirado.
+    if (l.length < j.cambios.length) { const nuevas = new Set(l.map(claveFila)); l = (guardadas() || []).filter(c => !nuevas.has(claveFila(c))).concat(l); }
+    APROB = l; try { localStorage.setItem('cm_aprobadas', JSON.stringify(APROB)); } catch (e) {} }
+  catch (e) { const g = guardadas(); if (g) APROB = g; }
   const ids = MIAS.filter(r => r.estado === 'enviada').map(r => r.id);
   if (ids.length && navigator.onLine !== false) try {
     const j = await post({a: 'estado', disp: dispositivo(), ids}), quitadas = [];
