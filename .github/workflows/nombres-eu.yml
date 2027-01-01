@@ -1,0 +1,30 @@
+# Buscador de fuera de España: añade a eu/nombres.json lo listado en herramientas/nombres_eu.json (solo datos del repo).
+name: Nombres del buscador (fuera de España)
+on:
+  push:
+    branches: [main]
+    paths: ['herramientas/nombres_eu.json', 'herramientas/nombres_eu.py', '.github/workflows/nombres-eu.yml']
+  workflow_dispatch: {}
+permissions: {contents: write}
+concurrency:
+  group: nombres-eu
+  cancel-in-progress: false
+jobs:
+  nombres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Añade los nombres y guarda (con reintentos)
+        run: |
+          git config user.name "nombres-cantermaps"; git config user.email "verificador@cantermaps.com"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 herramientas/nombres_eu.py
+            git add eu/nombres.json
+            if git diff --cached --quiet; then echo "ya estaba al día"; exit 0; fi
+            git commit -qm "Buscador: nombres de fuera de España añadidos (workflow)"
+            if git push -q origin HEAD:main; then echo "subido"; exit 0; fi
+            sleep $((10 * i))
+          done
+          exit 1
