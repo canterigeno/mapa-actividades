@@ -319,8 +319,9 @@ function cvMide(txt) { txt = ' ' + String(txt || '') + ' '; const o = {};
       if (v != null) break; }
     o[k] = v; }
   return o; }
-const CV_CU = /hace falta: [^.]*cuerda|técnica vertical|\bSRT\b|con cuerda|\bcuerdas?\b/i, CV_AG = /sif[oó]n|sifones|\blagos?\b|\bsump|siphon|inundable|se inunda|neopreno|río subterráneo|\bbuceo\b|sumergid[ao]/i;
-const CV_PE = /permiso|autorizaci|\breja\b|cancela|prohibid|restringid|CUEVA CATALOGADA|espacio protegido/i, CV_TV = /traves[ií]a|travers[eé]e|through[- ]trip|travessa|traversata/i;
+const CV_CU = /hace falta: [^.]*cuerda|técnica vertical|\bSRT\b|con cuerda|\bcuerdas?\b/i, CV_AG = /sif[oó]n|sifones|(?<![a-záéíóúüñ])lagos?\b|\bsump|siphon|inundable|se inunda|neopreno|río subterráneo|\bbuceo\b|sumergid[ao]/i;
+const CV_NOCU = /(?:\bsin|\bno (?:hace falta|necesita|requiere|precisa)(?: de)?(?: una)?) cuerdas?\b(?! (?:fija|instalad|en ))/gi;
+const CV_PE = /permiso|autorizaci|(?:con|tras) (?:una |la )?reja\b|\breja\b[^.]{0,40}(?:acceso|entrada|boca|llave|candado|cierra|cerrad)|(?:acceso|entrada|boca|cierre|cerrad[ao]|protegid[ao])[^.]{0,40}\breja\b|cancela|prohibid|restringid|CUEVA CATALOGADA|espacio protegido/i, CV_TV = /traves[ií]a|travers[eé]e|through[- ]trip|travessa|traversata/i;
 // cuevas-reglas-v3 (auditoría 2026-12-15): el CIERRE ya NO se pesca del texto con un regex (CV_CC, retirado). Es un ESTADO DE ACCESO
 // EXPLÍCITO Y VERIFICADO por cueva (columna cvac → base cvac): "estado|fecha|fuente|url", estado ∈ cerrado/estacional/guiada/condiciones/abierto.
 // Así «Cerrada los lunes» (horario), «No está cerrada al público» (negación) y «Cerrada hasta 2022, actualmente abierta» (reapertura)
@@ -344,7 +345,9 @@ function cvSaca(txt, nom, topo, restr, de0, pr0, pz0, acc, mtxt) {
   o.pr = pr0 > 0 ? +pr0 : mt.pr;   // v3c: el desnivel mixto (+a/−b) ya lo resuelve cvMide (misma regla que el generador)
   o.pz = pz0 > 0 ? +pz0 : mt.pz;
   const sima = CV_SIMA.test(nom || '') || /^Sima\b/.test(txt);
-  if (CV_CU.test(txt) || (o.pz || 0) >= 4) o.cu = 1;
+  const tc = txt.replace(CV_NOCU, ' ');   // v4.59 (Dot 2027-01-01 15:23)
+  if (CV_CU.test(tc) || (o.pz || 0) >= 4) o.cu = 1;
+  else if (tc !== txt) o.cu = 0;
   else if (sima && (o.pr || 0) >= 10) { o.cu = 1; o.ce = 1; }
   // v4.57: un desnivel pequeño NO prueba que no haga falta cuerda (Gruta dos Sapinhos, P4): sin evidencia = desconocido.
   if (CV_AG.test(txt)) o.ag = 1;
@@ -2048,7 +2051,7 @@ async function aplicaEU(seq) {
     await Promise.all(ks.map(carga)); if (seq !== EUSEQ) return;
     const parcial = ks.some(k => !lista(k));
     const on = {'': [], a: [], s: [], h: []}; let sitios = 0;
-    for (const k of ks) for (const {f, m, g, d, h} of (EUC[k] || [])) { if (h) continue; const a = geoOk(g) && pasaF(f), b2 = d && geoOk(g) && pasaF(d.f); if (a) on[grupoDe(f[2])].push(m); if (b2) on.h.push(d.m); if (a) sitios++; }   // v3.68
+    for (const k of ks) for (const {f, m, g, d, h} of (EUC[k] || [])) { if (h) continue; const a = geoOk(g) && pasaF(f), b2 = d && geoOk(g) && pasaF(d.f); if (a) on[grupoDe(f[2])].push(m); if (b2) on.h.push(d.m); if (a || b2) sitios++; }   // v3.68
     const sig = 'G' + geoSig() + '|' + ks.filter(lista).join(',') + '|' + F.sig + '|' + q + '|' + (CEN ? [CEN.lat, CEN.lng, R] : '');
     if (sig !== EUSIG) { EUSIG = sig; clEU.clearLayers(); clEU.addLayers(on['']); clEUa.clearLayers(); clEUa.addLayers(on.a); clEUs.clearLayers(); clEUs.addLayers(on.s); clEUh.clearLayers(); clEUh.addLayers(on.h); }
     if (EUBSIG) { bur.clearLayers(); burA.clearLayers(); burS.clearLayers(); burH.clearLayers(); EUBSIG = ''; }
@@ -2084,12 +2087,13 @@ async function aplicaEU(seq) {
   await Promise.all(ks.filter(k => vis.has(k)).map(carga));   // primero las visibles
   if (seq !== EUSEQ) return;
   const on = {'': [], a: [], s: [], h: []}; let sitios = 0;
-  for (const k of ks) for (const {f, m, g, d, h} of (EUC[k] || [])) { if (h) continue; const a = geoOk(g) && pasaF(f), b2 = d && geoOk(g) && pasaF(d.f); if (a) on[grupoDe(f[2])].push(m); if (b2) on.h.push(d.m); if (a) sitios++; }   // v3.68
+  for (const k of ks) for (const {f, m, g, d, h} of (EUC[k] || [])) { if (h) continue; const a = geoOk(g) && pasaF(f), b2 = d && geoOk(g) && pasaF(d.f); if (a) on[grupoDe(f[2])].push(m); if (b2) on.h.push(d.m); if (a || b2) sitios++; }   // v3.68
   const sig = geoSig() + '|' + ks.filter(lista).join(',') + '|' + F.sig + '|' + q + '|' + (CEN ? [CEN.lat, CEN.lng, R] : '');
   if (sig !== EUSIG) { EUSIG = sig; clEU.clearLayers(); clEU.addLayers(on['']); clEUa.clearLayers(); clEUa.addLayers(on.a); clEUs.clearLayers(); clEUs.addLayers(on.s); clEUh.clearLayers(); clEUh.addLayers(on.h); }
   if (EUBSIG) { bur.clearLayers(); burA.clearLayers(); burS.clearLayers(); burH.clearLayers(); EUBSIG = ''; }   // las burbujas se quitan DESPUÉS de pintar los puntos
   redibuja();
   const n = on[''].length + on.a.length + on.s.length + on.h.length;
+  if (q) { EU_N = n; EU_PTS = []; for (const g of [on[''], on.a, on.s, on.h]) for (const m of g) { const ll = m.getLatLng(); EU_PTS.push([ll.lat, ll.lng, 1]); } pieCuenta(); }   // v4.59
   const parcial = ks.some(k => vis.has(k) && !lista(k));
   if (n0) n0.textContent = parcial ? (n ? `🇪🇺 ${n.toLocaleString('es-ES')} puntos${avisoParcial}` : '🇪🇺 Los datos o límites de esta zona no están disponibles. Vuelve a intentarlo con cobertura.') :
     n > sitios ? `🇪🇺 Fuera de España (aquí y alrededor): sitios: ${sitios.toLocaleString('es-ES')} · iconos en el mapa: ${n.toLocaleString('es-ES')}` : ks.length ? `🇪🇺 Fuera de España (aquí y alrededor): ${n.toLocaleString('es-ES')} puntos` : '';
@@ -2744,10 +2748,10 @@ function busca(qr, lim = 12) {
   const sinTipo = !tip.length || tip.length === ts.length;   // sin palabras de tipo, o solo de tipo («sima»): todo por nombre
   const out = [];
   // v4.56: «Olhos de Água do Anços», «Cueva Vía…»: si TODO lo escrito está en el nombre, la palabra de tipo no descarta.
-  const porNombre = ws => ts.every(t => puntoPal(t, ws));
+  const porNombre = (ws, tt) => ts.every(t => BTIPO[t] === tt || puntoPal(t, ws));   // v4.59
   for (const e of BI) { const cer = P[e.i].t === 'c' && cvP(P[e.i]).cc; if (P[e.i].si && !cer && !$('sinInfo').checked) continue; if (P[e.i].t === 'c' && !cer && $('soloDep').checked && sinInteres(P[e.i])) continue;   // v1.97   // E-114a
     const pt = P[e.i].t; let s = 0, ok = true;
-    if (!sinTipo) { if (tip.some(t => BTIPO[t] !== pt)) { if (!porNombre(e.w)) continue; } else s += 2 * tip.length; }
+    if (!sinTipo) { if (tip.some(t => BTIPO[t] !== pt)) { if (!porNombre(e.w, pt)) continue; } else s += 2 * tip.length; }
     for (const t of nom) { const v = puntoPal(t, e.w); if (!v) { ok = false; break; } s += v; }
     if (!ok) continue; if (e.n === q) s += 20; else if (e.n.startsWith(q)) s += 10; else if (e.n.includes(q)) s += 6;
     if (nom.every(t => e.n.split(' ').some(w => w.startsWith(t)))) s += 4;
@@ -2772,7 +2776,7 @@ function busca(qr, lim = 12) {
     if (e.n === q) s += 20; else if (e.n.startsWith(q)) s += 10; else if (e.n.includes(q)) s += 6;
     out.push({s: s - 1.2, k: 'ye', r}); }
   if (EUN && !GS) { const F = euFiltro();   // E-124: fuera de España, con los mismos filtros y palabras de tipo
-    for (const e of EUN) { const r = e.r, bt = EUB[r[3]]; if (!sinTipo && tip.some(t => BTIPO[t] !== bt) && !porNombre(e.w)) continue;
+    for (const e of EUN) { const r = e.r, bt = EUB[r[3]]; if (!sinTipo && tip.some(t => BTIPO[t] !== bt) && !porNombre(e.w, bt)) continue;
       let s = 0, ok = true; for (const t of nom) { const v = puntoPal(t, e.w); if (!v) { ok = false; break; } s += v; } if (!ok) continue;
       if (e.n === q) s += 20; else if (e.n.startsWith(q)) s += 10; else if (e.n.includes(q)) s += 6;
       const okF = 'fkav'.includes(r[3]) ? true : F.cls(r[3]);   // K y pago no van en nombres.json: se miran al abrir
@@ -2879,7 +2883,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v4.58';
+const APP_V = 'v4.59';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
