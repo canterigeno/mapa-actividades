@@ -297,12 +297,14 @@ addEventListener('online', manda);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && MIAS.some(r => r.estado === 'cola')) manda(); });
 
 // ---------- al abrir: aprobadas para todos + estado de lo mío ----------
+// Solo filas legibles (Dot 2026-12-31 23:19): una lista con todas las filas rotas no pisa la copia guardada
+const filas = l => l.filter(c => c && typeof c === 'object' && c.campos && typeof c.campos === 'object');
 async function sincroniza() {
   try { await esquema(); } catch (e) {}   // v4.15 (Rafael 2026-12-13 22:11): sin el esquema cargado, la ficha de lo aprobado salía vacía
   // v4.40: lo aprobado se guarda para verlo sin conexión (como la estable) y solo se acepta si 'cambios' es una lista (Dot 2026-12-31 21:16)
-  try { const j = await (await fetch(SRV_URL + '?a=aprobadas', {cache: 'no-cache'})).json(); if (!j || !j.ok || !Array.isArray(j.cambios)) throw 0;
-    APROB = j.cambios; try { localStorage.setItem('cm_aprobadas', JSON.stringify(APROB)); } catch (e) {} }
-  catch (e) { try { const g = JSON.parse(localStorage.getItem('cm_aprobadas')); if (Array.isArray(g)) APROB = g; } catch (e2) {} }
+  try { const j = await (await fetch(SRV_URL + '?a=aprobadas', {cache: 'no-cache'})).json(); if (!j || !j.ok || !Array.isArray(j.cambios) || (j.cambios.length && !filas(j.cambios).length)) throw 0;
+    APROB = filas(j.cambios); try { localStorage.setItem('cm_aprobadas', JSON.stringify(APROB)); } catch (e) {} }
+  catch (e) { try { const g = JSON.parse(localStorage.getItem('cm_aprobadas')); if (Array.isArray(g)) APROB = filas(g); } catch (e2) {} }
   const ids = MIAS.filter(r => r.estado === 'enviada').map(r => r.id);
   if (ids.length && navigator.onLine !== false) try {
     const j = await post({a: 'estado', disp: dispositivo(), ids}), quitadas = [];

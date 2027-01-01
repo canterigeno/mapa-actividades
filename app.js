@@ -2789,7 +2789,7 @@ function filaBusca(r, idx) {
   else if (r.k === 'y' && Y[r.j].y === 'n') { const y = Y[r.j]; ico = BICO.m; col = YCOL[y.c]; tit = y.n; sub = y.tp[0].toUpperCase() + y.tp.slice(1) + ' (OpenStreetMap) · ' + y.pr; }   // v1.86
   else if (r.k === 'y') { const y = Y[r.j]; ico = BICO[y.y === 'm' ? 'm' : 'y']; col = y.y === 'm' ? YCOL[y.c] : '#ad1457'; tit = y.n; sub = (y.y === 'm' ? [...y.gg].map(g => YGN[g]).join(' / ') : 'Refugio libre') + ' · ' + y.pr; }
   else if (r.k === 'e') { const t = r.r[3]; ico = BICO[EUB[t] === 'm' ? 'm' : EUB[t]]; col = t === 'c' ? CUEVA : t === 'r' || t === 'l' ? REFU : t === 'v' ? XK.v.c : t === 'k' ? PCOL.cam : t === 'a' ? PCOL.ac : COL.gris;
-    tit = r.r[0]; sub = EUT[t] + ' · ' + 'fuera de España' + ' (OpenStreetMap)'; }
+    tit = r.r[0]; sub = EUT[t] + ' · ' + 'fuera de España'; }
   else if (r.k === 'ye') { const m = r.r[3] === 'm'; ico = BICO[m ? 'm' : 'y']; col = m ? YCOL[r.r[7]] : '#ad1457'; tit = r.r[0];
     sub = (m ? [...r.r[6]].map(g => YGN[g]).join(' / ') + ' (Camptocamp)' : (RTP[r.r[6]] || 'Refugio') + ' (Refuges.info)') + ' · fuera de España'; }   // E-115 F1b-2
   else if (r.k === 'al') { ico = '🔎'; col = '#607d8b'; tit = r.a[0]; sub = 'En el mapa como «' + r.a[3] + '»'; }
@@ -2858,7 +2858,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v4.40';
+const APP_V = 'v4.41';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
