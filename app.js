@@ -374,7 +374,8 @@ function cvFiltro() {
   const B = [['cu', 'ccu'], ['ag', 'cag'], ['pe', 'cpe'], ['to', 'cto'], ['tv', 'ctv']].map(([k, id]) => ({k, v: $(id).value, s: $(id + 'S').checked})).filter(x => x.v || x.s);
   if ($('cvAviso')) $('cvAviso').hidden = !mal;
   const ok = c => { for (const x of R) { const v = c[x.k]; if (v == null) { if (x.s) return false; continue; } if ((x.d != null && v < x.d) || (x.h != null && v > x.h)) return false; }
-    for (const x of B) { const v = c[x.k]; if (v == null) { if (x.s) return false; continue; } if (x.v && (x.v === 's') !== (v === 1)) return false; } return true; };
+    for (const x of B) { const v = c[x.k]; if (x.v === 'x') { if (v != null) return false; continue; }   // v4.60: «Sin dato»
+      if (v == null) { if (x.s || (x.k === 'cu' && x.v === 'n')) return false; continue; } if (x.v && (x.v === 's') !== (v === 1)) return false; } return true; };   // v4.60: sin dato de cuerda NO es «horizontal»
   return {activo: R.length + B.length > 0, ok, sig: R.map(x => [x.k, x.d, x.h, x.s]).concat(B.map(x => [x.k, x.v, x.s])).join(';')};
 }
 function cvTexto(c, conMedidas) {
@@ -2883,7 +2884,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v4.59';
+const APP_V = 'v4.60';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);

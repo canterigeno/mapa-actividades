@@ -82,6 +82,7 @@ CMI18N.carga("pt", {
 "Necesita cuerda":"Precisa de corda",
 "Sí (simas, pozos)":"Sim (algares, poços)",
 "No (cueva horizontal)":"Não (gruta horizontal)",
+"No (lo dice la fuente)":"Não (indicado pela fonte)",
 "Agua o sifones":"Água ou sifões",
 "Permiso o restricciones de acceso":"Autorização ou restrições de acesso",
 "Topografía disponible":"Topografia disponível",

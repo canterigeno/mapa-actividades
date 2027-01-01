@@ -92,6 +92,7 @@ CMI18N.carga("en", {
 "Necesita cuerda":"Rope needed",
 "Sí (simas, pozos)":"Yes (potholes, pitches)",
 "No (cueva horizontal)":"No (horizontal cave)",
+"No (lo dice la fuente)":"No (the source says so)",
 "Agua o sifones":"Water or sumps",
 "Permiso o restricciones de acceso":"Permit or access restrictions",
 "Topografía disponible":"Survey available",
