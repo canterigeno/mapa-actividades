@@ -424,7 +424,7 @@ CMI18N.carga("en", {
 "Gratis":"Free",
 "De pago":"Paid",
 "Calidad":"Quality",
-"{0} — servicios + gratis":"{0} — services + free",
+"{0} — nota por servicios y gratuidad":"{0} — rating for services and being free",
 "0/5 negro":"0/5 black",
 "1/5 morado":"1/5 purple",
 "2/5 rojo":"2/5 red",

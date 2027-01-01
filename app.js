@@ -921,7 +921,7 @@ function ficha(p) {
     p.t === 'u' ? ['Pistas y remontes', p.C || 'sin dato'] : null,
     p.t === 'p' ? ['Tipo', {ac:'Área de autocaravanas', cam:'Camping', nat:'Zona natural / acampada'}[p.pt]] : null,
     p.t === 'p' ? ['Pago', {g:'Gratis', p:'De pago', '?':'Sin dato'}[p.pg]] : null,
-    p.t === 'p' ? ['Calidad', ['0/5 negro', '1/5 morado', '2/5 rojo', '3/5 azul', '4/5 verde', '5/5 verde'][calidad(p)] + ' — servicios + gratis'] : null,
+    p.t === 'p' ? ['Calidad', ['0/5 negro', '1/5 morado', '2/5 rojo', '3/5 azul', '4/5 verde', '5/5 verde'][calidad(p)] + ' — nota por servicios y gratuidad'] : null,
     p.t === 'p' && p.pn ? ['Parking', p.pn.replace(/\s*https?:\/\/\S+$/, '')] : null, p.ep ? ['Época', p.ep] : null, p.de ? ['Nota', p.de] : null, VQ[p.t] ? valFilaQ(p.id, p.t) : null].filter(Boolean);   // v2.39
   const urls = '<small>Enlaces de las fuentes: arriba</small>';
   return `<div class="pop"><b>${esc(p.n || '(sin nombre)')}</b>${p.nd && !(p.t === 'c' && cvP(p).cc) ? `<div class="ndav">⚠️ <b>Sin interés deportivo</b>: ${esc(p.nd)}. Sale porque has desmarcado «Solo interés deportivo» (para investigación o exploración).</div>` : ''}${fichaFuentes(p)}<table>${R.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>${fichaEnlaces(p)}${fichaWikiloc(p)}${p.t === 'n' || p.t === 'u' ? almFicha(p) : ''}${fichaMZ(p)}${PKT_P.has(p.t) ? fichaParkings(p) : ''}${urls}
@@ -2896,7 +2896,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v4.65';
+const APP_V = 'v4.66';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);

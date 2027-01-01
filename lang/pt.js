@@ -385,7 +385,7 @@ CMI18N.carga("pt", {
 "Gratis":"Grátis",
 "De pago":"Pago",
 "Calidad":"Qualidade",
-"{0} — servicios + gratis":"{0} — serviços + grátis",
+"{0} — nota por servicios y gratuidad":"{0} — nota pelos serviços e gratuitidade",
 "0/5 negro":"0/5 preto",
 "1/5 morado":"1/5 roxo",
 "2/5 rojo":"2/5 vermelho",
