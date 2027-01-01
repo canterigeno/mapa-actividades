@@ -260,7 +260,7 @@ function nfPinta() {
     if (!f.mx && P.length) { let m = 0; for (const p of P) if (p.t === f.t) { const v = f.v(p); if (v != null && v > m) m = v; }
       f.mx = Math.max(10, Math.min(f.cap, Math.ceil(m))); sD.max = sH.max = f.mx; }
     let d = num($(f.D).value), h = num($(f.H).value); if (d != null && d < 0) d = null; if (h != null && h < 0) h = null;
-    const mx = +sH.max; sD.value = d == null ? 0 : Math.min(d, mx); sH.value = h == null ? mx : Math.min(h, mx);
+    const mx = Math.max(f.mx || f.cap, Math.ceil(d || 0), Math.ceil(h || 0)); sD.max = sH.max = mx; sD.value = d == null ? 0 : Math.min(d, mx); sH.value = h == null ? mx : Math.min(h, mx);
     if ((d == null && h == null) || (d != null && h != null && d > h)) { if (!L.hidden) { L.hidden = true; L.innerHTML = ''; } NF_SIG[f.id] = ''; NF_IT[f.id] = []; continue; }
     const it = [], ok = v => v != null && (d == null || v >= d) && (h == null || v <= h);
     for (const p of VIS) if (p.t === f.t) { const v = f.v(p); if (ok(v)) it.push({v, n: p.n || '', z: p.pr || p.z || '', p}); }
@@ -335,6 +335,8 @@ const cvSinCuerda = (m, i, s) => { const a = s.slice(0, i), z = s.slice(i + m.le
   if (!/^sin cuerda/i.test(m)) return parte ? ' ¿? ' : ' ';
   if (CV_SINPROH.test(a) || CV_SINPOST.test(z)) return m;
   return CV_SINAF.test(a) && !parte ? ' ' : ' ¿? '; };
+// v4.70: cierre al público CON fuente y fecha entre paréntesis = restricción (no cierre permanente: no toca el GPS). Horarios, negaciones y reaperturas no cuentan.
+const CV_CERR = /(?<!(?<!\p{L})no (?:(?:est[aá]|se encuentra) )?)(?<!\p{L})cerrad[ao] al p[uú]blico \([^()]{0,60}?\d{1,2}-\d{1,2}-\d{4}\)(?![\s\S]*(?:reabiert[ao]|actualmente abiert[ao]))/iu;
 const CV_PE = /permiso|autorizaci|(?:con|tras) (?:una |la )?reja\b|\breja\b[^.]{0,40}(?:acceso|entrada|boca|llave|candado|cierra|cerrad)|(?:acceso|entrada|boca|cierre|cerrad[ao]|protegid[ao])[^.]{0,40}\breja\b|cancela|prohibid|restringid|CUEVA CATALOGADA|espacio protegido/i, CV_TV = /traves[ií]a|travers[eé]e|through[- ]trip|travessa|traversata/i;
 // cuevas-reglas-v3 (auditoría 2026-12-15): el CIERRE ya NO se pesca del texto con un regex (CV_CC, retirado). Es un ESTADO DE ACCESO
 // EXPLÍCITO Y VERIFICADO por cueva (columna cvac → base cvac): "estado|fecha|fuente|url", estado ∈ cerrado/estacional/guiada/condiciones/abierto.
@@ -365,7 +367,7 @@ function cvSaca(txt, nom, topo, restr, de0, pr0, pz0, acc, mtxt) {
   else if (sima && (o.pr || 0) >= 10) { o.cu = 1; o.ce = 1; }
   // v4.57: un desnivel pequeño NO prueba que no haga falta cuerda (Gruta dos Sapinhos, P4): sin evidencia = desconocido.
   if (CV_AG.test(txt)) o.ag = 1;
-  if (restr || CV_PE.test(txt)) o.pe = 1;
+  if (restr || CV_PE.test(txt) || CV_CERR.test(txt)) o.pe = 1;
   const a = cvAcc(acc);   // ESTADO DE ACCESO explícito y verificado (no regex sobre el texto)
   if (a) { o.ac = a; if (a.estado === 'cerrado') { o.cc = 1; o.pe = 1; } }
   if (topo || CV_TO.test(txt)) o.to = 1; else if (CV_TON.test(txt)) o.to = 0;
@@ -2907,7 +2909,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v4.69';
+const APP_V = 'v4.70';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
@@ -3562,7 +3564,7 @@ function abreDesdeEnlace() {
         if (chk && !chk.checked) { chk.checked = true; chk.dispatchEvent(new Event('change', {bubbles: true})); } } catch (e) {}   // así el punto se dibuja, no solo la ficha
       fichaDe(p); setTimeout(() => centraLibre([p.la, p.lo], Math.max(map.getZoom(), 14)), 120); };
     const idc = idCanonico(id);   // v4.24: ficha ocultada por duplicada → se abre la canónica (alias anterior→canónico)
-    const ab = p => { abre(p); if (p && p.id !== id) estado('Ese enlace era de una ficha repetida que se unió a «' + p.n + '»: se abre la ficha actual.'); };
+    const ab = p => { abre(p); if (p && p.id !== id) aviso('Ese enlace era de una ficha repetida que se unió a «' + p.n + '»: se abre la ficha actual.', 8000); };
     const p = puntoPorId(id);
     if (!p && extraHay()) { extraCarga().then(() => ab(puntoPorId(id))); return; }   // v3.36: puede ser una cueva oculta aún sin bajar (o su canónica)
     ab(p); return;
