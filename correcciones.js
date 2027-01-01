@@ -43,4 +43,7 @@ window.CM_CORRECCIONES = [
   {"id": "P-MMA-0423", "pon": {"oculto": "Pernocta sin acceso: sin vía en OSM, ortofoto PNOA ni MTN: cabecera de barranco, solo senda y linde"}, "motivo": "sin vía en OSM, ortofoto PNOA ni MTN: cabecera de barranco, solo senda y linde", "fecha": "2027-01-01"},
   {"id": "P-MMA-0596", "pon": {"oculto": "Pernocta sin acceso: sin vía en OSM, ortofoto PNOA ni MTN: hayedo sin camino"}, "motivo": "sin vía en OSM, ortofoto PNOA ni MTN: hayedo sin camino", "fecha": "2027-01-01"},
   {"id": "B-IB-1394", "quita": ["p", "pi"], "motivo": "El punto (puesto por usuarios en Descente-Canyon) cae en ladera boscosa, a unos 84 m de la carretera: ortofoto PNOA y mapa MTN", "fecha": "2027-01-01"},
+  {"id": "P-MMA-0496", "pon": {"lat": 42.195, "lon": 0.3975}, "motivo": "El GPS llevaba al arbolado a 1,08 km; el aparcamiento está junto al puente (areasac.es, areascamper.com y ortofoto PNOA)", "fecha": "2027-01-01"},
+  {"id": "P-MMA-0399", "pon": {"oculto": "Repetida de P-OSM-2225 y con GPS en una linde de viña a 554 m"}, "motivo": "Duplicado mal situado", "fecha": "2027-01-01"},
+  {"id": "P-MMA-0477", "pon": {"oculto": "Pernocta sin acceso comprobado: claro junto al río a 133 m de una vía"}, "motivo": "Sin acceso comprobado; turismo sitúa el área a 2,3 km, sin identificar que sea la misma", "fecha": "2027-01-01"},
 ];
