@@ -2044,14 +2044,14 @@ async function aplicaEU(seq) {
     if (n0 && ks.some(k => !lista(k))) n0.textContent = '🇪🇺 Cargando los puntos y límites de la zona elegida…';
     await Promise.all(ks.map(carga)); if (seq !== EUSEQ) return;
     const parcial = ks.some(k => !lista(k));
-    const on = {'': [], a: [], s: [], h: []};
-    for (const k of ks) for (const {f, m, g, d, h} of (EUC[k] || [])) { if (h) continue; if (geoOk(g) && pasaF(f)) on[grupoDe(f[2])].push(m); if (d && geoOk(g) && pasaF(d.f)) on.h.push(d.m); }   // v3.68
+    const on = {'': [], a: [], s: [], h: []}; let sitios = 0;
+    for (const k of ks) for (const {f, m, g, d, h} of (EUC[k] || [])) { if (h) continue; const a = geoOk(g) && pasaF(f), b2 = d && geoOk(g) && pasaF(d.f); if (a) on[grupoDe(f[2])].push(m); if (b2) on.h.push(d.m); if (a) sitios++; }   // v3.68
     const sig = 'G' + geoSig() + '|' + ks.filter(lista).join(',') + '|' + F.sig + '|' + q + '|' + (CEN ? [CEN.lat, CEN.lng, R] : '');
     if (sig !== EUSIG) { EUSIG = sig; clEU.clearLayers(); clEU.addLayers(on['']); clEUa.clearLayers(); clEUa.addLayers(on.a); clEUs.clearLayers(); clEUs.addLayers(on.s); clEUh.clearLayers(); clEUh.addLayers(on.h); }
     if (EUBSIG) { bur.clearLayers(); burA.clearLayers(); burS.clearLayers(); burH.clearLayers(); EUBSIG = ''; }
     redibuja(); const n = on[''].length + on.a.length + on.s.length + on.h.length;
     if (n0) n0.textContent = parcial ? (n ? `🇪🇺 ${n.toLocaleString('es-ES')} puntos${avisoParcial}` : '🇪🇺 Los datos o límites de la zona no están disponibles. Vuelve a intentarlo con cobertura.') :
-      n ? `🇪🇺 Fuera de España en lo elegido: ${n.toLocaleString('es-ES')} puntos` : '';
+      n > sitios ? `🇪🇺 Fuera de España en lo elegido: sitios: ${sitios.toLocaleString('es-ES')} · iconos en el mapa: ${n.toLocaleString('es-ES')}` : n ? `🇪🇺 Fuera de España en lo elegido: ${n.toLocaleString('es-ES')} puntos` : '';
     EU_N = n; EU_PTS = []; for (const g of [on[''], on.a, on.s, on.h]) for (const m of g) { const ll = m.getLatLng(); EU_PTS.push([ll.lat, ll.lng, 1]); } pieCuenta();   // v2.47
     if (GEO.fit) geoEncuadraFin(); return;
   }
@@ -2080,8 +2080,8 @@ async function aplicaEU(seq) {
   if (n0 && ks.some(k => vis.has(k) && !lista(k))) n0.textContent = '🇪🇺 Cargando puntos de fuera de España…';
   await Promise.all(ks.filter(k => vis.has(k)).map(carga));   // primero las visibles
   if (seq !== EUSEQ) return;
-  const on = {'': [], a: [], s: [], h: []};
-  for (const k of ks) for (const {f, m, g, d, h} of (EUC[k] || [])) { if (h) continue; if (geoOk(g) && pasaF(f)) on[grupoDe(f[2])].push(m); if (d && geoOk(g) && pasaF(d.f)) on.h.push(d.m); }   // v3.68
+  const on = {'': [], a: [], s: [], h: []}; let sitios = 0;
+  for (const k of ks) for (const {f, m, g, d, h} of (EUC[k] || [])) { if (h) continue; const a = geoOk(g) && pasaF(f), b2 = d && geoOk(g) && pasaF(d.f); if (a) on[grupoDe(f[2])].push(m); if (b2) on.h.push(d.m); if (a) sitios++; }   // v3.68
   const sig = geoSig() + '|' + ks.filter(lista).join(',') + '|' + F.sig + '|' + q + '|' + (CEN ? [CEN.lat, CEN.lng, R] : '');
   if (sig !== EUSIG) { EUSIG = sig; clEU.clearLayers(); clEU.addLayers(on['']); clEUa.clearLayers(); clEUa.addLayers(on.a); clEUs.clearLayers(); clEUs.addLayers(on.s); clEUh.clearLayers(); clEUh.addLayers(on.h); }
   if (EUBSIG) { bur.clearLayers(); burA.clearLayers(); burS.clearLayers(); burH.clearLayers(); EUBSIG = ''; }   // las burbujas se quitan DESPUÉS de pintar los puntos
@@ -2089,7 +2089,7 @@ async function aplicaEU(seq) {
   const n = on[''].length + on.a.length + on.s.length + on.h.length;
   const parcial = ks.some(k => vis.has(k) && !lista(k));
   if (n0) n0.textContent = parcial ? (n ? `🇪🇺 ${n.toLocaleString('es-ES')} puntos${avisoParcial}` : '🇪🇺 Los datos o límites de esta zona no están disponibles. Vuelve a intentarlo con cobertura.') :
-    ks.length ? `🇪🇺 Fuera de España (aquí y alrededor): ${n.toLocaleString('es-ES')} puntos` : '';
+    n > sitios ? `🇪🇺 Fuera de España (aquí y alrededor): sitios: ${sitios.toLocaleString('es-ES')} · iconos en el mapa: ${n.toLocaleString('es-ES')}` : ks.length ? `🇪🇺 Fuera de España (aquí y alrededor): ${n.toLocaleString('es-ES')} puntos` : '';
   const faltan = ks.filter(k => !lista(k) && !vis.has(k));   // si todas fallan, no se rearma un bucle de reintentos
   if (faltan.length) Promise.all(faltan.map(carga)).then(ok => { if (seq === EUSEQ && ok.some(Boolean)) euPronto(); });
 }
@@ -2293,7 +2293,7 @@ const TIPO = {b: 'Barranco', f: 'Ferrata', c: 'Cueva', p: 'Pernocta', r: 'Refugi
 function pintaCerca(cerca, R) {
   if (circ) { circ.remove(); circ = null; }
   CERCA_N = cerca.length;
-  if (!CEN) { $('cerca').innerHTML = ''; return; }
+  if (!CEN) { $('cerca').innerHTML = ''; pkPinta(); return; }
   if (R != null) circ = L.circle(CEN, {radius: R * 1000, color: '#1e88e5', weight: 1, fillOpacity: .04, interactive: false}).addTo(map);
   cerca.sort((a, b) => (a[2] ? 1 : 0) - (b[2] ? 1 : 0) || a[0] - b[0]);   // v2.99: primero los verificados; los «sin verificar» debajo
   const fila = ([d, i]) => { if (i <= -1e6) { const y = Y[-1e6 - i];   // E-101: capas CC BY-SA
@@ -2307,7 +2307,7 @@ function pintaCerca(cerca, R) {
   CERCA_EUL = []; pinta([]);
   // v3.20 (fallo Muradal, informe Dot 2026-12-08): los puntos de FUERA DE ESPAÑA también cuentan en la lista y en «Ver mapa (N)»
   const seq = ++CERCA_SEQ, nEs = cerca.length;
-  CERCA_P = cercaEU(R).then(eu => { if (seq !== CERCA_SEQ) return; CERCA_EUL = eu.map(x => x[1]); CERCA_N = nEs + eu.length; if (eu.length) pinta(eu); pieCuenta();
+  CERCA_P = cercaEU(R).then(eu => { if (seq !== CERCA_SEQ) return; CERCA_EUL = eu.map(x => x[1]); CERCA_N = nEs + eu.length; if (eu.length) pinta(eu); pieCuenta(); pkPinta();
     const b = $('alrVer'); if (b && !b.hidden) { const R2 = num($('rad').value); b.textContent = '🗺 Ver mapa (' + CERCA_N.toLocaleString('es-ES') + (R2 != null ? ' a ≤ ' + R2 + ' km' : ' sin límite de distancia') + ')'; } })
     .catch(e => console.warn('cercaEU', e));
 }
@@ -2385,9 +2385,11 @@ $('pickRes').addEventListener('click', ev => { const f = ev.target.closest('.bre
 $('pickMapa').onclick = () => { $('pickBox').hidden = true; pickModoMapa(true); ponModo('mapa', true); };
 $('pickNo').onclick = ev => { ev.stopPropagation(); pickModoMapa(false); };
 // v2.48d (Rafael 2026-12-07 22:12): tras poner la chincheta, burbuja con lo que hay alrededor y botón a Filtros › Buscar alrededor (lista y radio).
-function pickBurbuja() { if (!CEN) return; const R = num($('rad').value), n = CERCA_N || 0;
+function pkTexto() { const R = num($('rad').value), n = CERCA_N || 0; return `📌 ${n.toLocaleString('es-ES')} ${n === 1 ? 'sitio' : 'sitios'} ${R != null ? 'a ≤ ' + R + ' km' : 'sin límite de distancia'}`; }
+function pkPinta() { const b = document.querySelector('.pkbur b'); if (!b) return; if (!CEN) map.closePopup(); else b.textContent = pkTexto(); }   // v4.53: el globo abierto sigue al radio
+function pickBurbuja() { if (!CEN) return;
   const d = document.createElement('div'); d.className = 'pkbur';
-  d.innerHTML = `<b>📌 ${n.toLocaleString('es-ES')} ${n === 1 ? 'sitio' : 'sitios'} ${R != null ? 'a ≤ ' + R + ' km' : 'sin límite de distancia'}</b>`;
+  d.innerHTML = `<b>${pkTexto()}</b>`;
   const b = document.createElement('button'); b.type = 'button'; b.className = 'pkburb'; b.textContent = '☰ Ver la lista y cambiar el radio';
   b.addEventListener('click', ev => { ev.stopPropagation(); map.closePopup(); ponModo('filtros', true); setTimeout(() => { try { alrLista(); } catch (e) {} }, 120); });
   d.appendChild(b); L.popup({closeButton: true, autoPan: true, className: 'pkpop'}).setLatLng(CEN).setContent(d).openOn(map); }
@@ -2872,7 +2874,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v4.51';
+const APP_V = 'v4.53';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
