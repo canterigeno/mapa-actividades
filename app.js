@@ -233,9 +233,11 @@ function nfMonta() {
       `<div id="${f.id}Lis" class="nfl" hidden></div>`;
     fila.after(w);
     const sD = $(f.id + 'SlD'), sH = $(f.id + 'SlH');
+    // v4.71: al arrastrar (f.arr) el tope no se mueve; el tope ampliado (f.top) se olvida al teclear en la casilla.
+    for (const c of [f.D, f.H]) $(c).addEventListener('input', () => { f.top = 0; });
     // La barra escribe en su casilla ANTES de que el «input» llegue a #side (que llama a aplicar()).
-    sD.addEventListener('input', () => { $(f.D).value = +sD.value > 0 ? sD.value : ''; });
-    sH.addEventListener('input', () => { $(f.H).value = +sH.value < +sH.max ? sH.value : ''; });
+    sD.addEventListener('input', () => { f.arr = 1; $(f.D).value = +sD.value > 0 ? sD.value : ''; });
+    sH.addEventListener('input', () => { f.arr = 1; $(f.H).value = +sH.value < +sH.max ? sH.value : ''; });
   }
   $('side').addEventListener('click', e => {
     const b = e.target.closest('.nfamp');
@@ -260,7 +262,8 @@ function nfPinta() {
     if (!f.mx && P.length) { let m = 0; for (const p of P) if (p.t === f.t) { const v = f.v(p); if (v != null && v > m) m = v; }
       f.mx = Math.max(10, Math.min(f.cap, Math.ceil(m))); sD.max = sH.max = f.mx; }
     let d = num($(f.D).value), h = num($(f.H).value); if (d != null && d < 0) d = null; if (h != null && h < 0) h = null;
-    const mx = Math.max(f.mx || f.cap, Math.ceil(d || 0), Math.ceil(h || 0)); sD.max = sH.max = mx; sD.value = d == null ? 0 : Math.min(d, mx); sH.value = h == null ? mx : Math.min(h, mx);
+    if (!f.arr && d == null && h == null) f.top = 0;
+    const mx = f.arr ? +sH.max : Math.max(f.mx || f.cap, Math.ceil(d || 0), Math.ceil(h || 0), f.top || 0); f.top = mx; f.arr = 0; sD.max = sH.max = mx; sD.value = d == null ? 0 : Math.min(d, mx); sH.value = h == null ? mx : Math.min(h, mx);
     if ((d == null && h == null) || (d != null && h != null && d > h)) { if (!L.hidden) { L.hidden = true; L.innerHTML = ''; } NF_SIG[f.id] = ''; NF_IT[f.id] = []; continue; }
     const it = [], ok = v => v != null && (d == null || v >= d) && (h == null || v <= h);
     for (const p of VIS) if (p.t === f.t) { const v = f.v(p); if (ok(v)) it.push({v, n: p.n || '', z: p.pr || p.z || '', p}); }
@@ -2909,7 +2912,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v4.70';
+const APP_V = 'v4.71';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
