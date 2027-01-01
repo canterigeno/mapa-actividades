@@ -265,7 +265,7 @@
         try { cj.scrollTop = 0; } catch (e) {}
         enganchaEntrada(box); const g = $$('entG'); if (g && !g.firstChild && c0.google_id) botonGoogle(g, 'bien', 'continue_with');
         new MutationObserver((m, o) => { if (bd.hidden) { o.disconnect(); if (!elegida() && !sesion()) eligeEntrada('invitado'); const x = $$('bienCu'); if (x) x.remove(); try { google.accounts.id.cancel(); } catch (e) {} } }).observe(bd, {attributes: true, attributeFilter: ['hidden']});
-        config().then(c => { if (!c.activas || !(c.google || c.correo)) { const x = $$('bienCu'); if (x) x.remove(); } else { unToque(); } });
+        config().then(c => { if (!c.activas || !(c.google || c.correo)) { const x = $$('bienCu'); if (x) x.remove(); } else if (!bd.classList.contains('simple')) { unToque(); } });
         return;
       }
     }
@@ -275,15 +275,14 @@
       const box = document.createElement('div'); box.id = 'bienCu'; box.className = 'entBien'; box.innerHTML = ENT_HTML(c);
       const cj = bd.querySelector('.bcj'), ref = bd.querySelector('.bcj > .actu'); if (ref) ref.after(box); else cj.prepend(box);
       try { cj.scrollTop = 0; } catch (e) {}
-      enganchaEntrada(box); pintaEntrada(); unToque();
+      enganchaEntrada(box); pintaEntrada(); if (!bd.classList.contains('simple')) unToque();
       // si cierra la bienvenida con «Entendido» sin elegir, cuenta como invitado (no se le enseña otra ventana después)
       new MutationObserver((m, o) => { if (bd.hidden) { o.disconnect(); if (!elegida() && !sesion()) eligeEntrada('invitado'); const x = $$('bienCu'); if (x) x.remove(); try { google.accounts.id.cancel(); } catch (e) {} } }).observe(bd, {attributes: true, attributeFilter: ['hidden']});
       return;
     }
     if (bienAlEmpezar) return;   // la bienvenida general se cerró mientras cargaba: no enseñar otra ventana justo detrás (saldrá la próxima vez)
-    let n = 0; while (otroDialogo() && n++ < 60) await new Promise(r => setTimeout(r, 2000));
-    if (otroDialogo() || elegida() || sesion()) return;
-    const d = montaEntrada(c); d.hidden = false; pintaEntrada(); unToque();
+    CM_TURNO.pide('cuentas', 5, () => { if (otroDialogo() || elegida() || sesion()) return false;
+      const d = montaEntrada(c); d.hidden = false; pintaEntrada(); unToque(); return true; });
   }
   async function unToque() {   // aviso automático «Continuar como …» de Google (si el navegador lo permite); auto_select desactivado
     if (!await iniciaGsi()) return; GSI_DESDE = 'bien';

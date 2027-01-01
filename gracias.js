@@ -10,11 +10,9 @@
     const j = await (await fetch('gracias.json', {cache: 'no-store'})).json();
     const h = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(d))), b => b.toString(16).padStart(2, '0')).join('');
     const vistos = lee(), nuevos = (j.avisos || []).filter(a => a.h === h && !vistos.includes(a.id));
-    if (nuevos.length) pinta(nuevos);
+    if (nuevos.length) CM_TURNO.pide('gracias', 3, () => { pinta(nuevos); return true; });
   }
   function pinta(nuevos) {
-    const bien = document.getElementById('bienD');
-    if (bien && !bien.hidden) return void setTimeout(() => pinta(nuevos), 1000);   // primero la bienvenida
     const caja = document.createElement('div'), txt = document.createElement('p'), ok = document.createElement('button');
     caja.id = 'graciasAviso'; caja.setAttribute('role', 'status');
     Object.assign(caja.style, {position: 'fixed', left: '12px', right: '12px', bottom: '24px', maxWidth: '420px', margin: '0 auto', zIndex: '3000',
@@ -27,5 +25,5 @@
     caja.append(txt, ok); document.body.appendChild(caja);
     try { localStorage.setItem(VISTOS, JSON.stringify(lee().concat(nuevos.map(a => a.id)).slice(-200))); } catch (e) {}
   }
-  setTimeout(() => mira().catch(() => {}), 1500);
+  CM_TURNO.aguarda(mira().catch(() => {}));
 })();

@@ -2871,7 +2871,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v4.46';
+const APP_V = 'v4.47';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
@@ -2908,7 +2908,28 @@ try { const inst = (matchMedia && matchMedia('(display-mode: standalone)').match
     } catch (e) { estado('No se ha podido buscar una actualización. Conservamos la versión guardada.'); }
     finally { b.disabled = false; b.textContent = icono; }
   }; } } catch (e) {}
-function avisoVersion(v) { if (v && v !== APP_V) { $('actuV').textContent = v; $('actuB').hidden = false; } }
+// Ventanas emergentes (Rafael 2026-12-31 19:54): la primera vez SOLO la bienvenida; después, como mucho UN aviso por apertura
+// y el resto en las siguientes. Quien quiera salir solo pide turno: pide(nombre, prioridad (menor = antes), muestra() → true si salió).
+window.CM_TURNO = (() => {
+  let visto = false; try { visto = localStorage.getItem('e110-bienvenida-v2') === '1'; } catch (e) {}
+  const primera = !visto, T0 = Date.now(), nombres = new Set();
+  let dado = primera, abierto = false, cola = [], esperas = 0; const lentos = [];
+  const hayVentana = () => [...document.querySelectorAll('[role=dialog]')].some(d => !d.hidden && getComputedStyle(d).display !== 'none');
+  function reparte() {
+    if (dado) return;
+    if (hayVentana()) { if (++esperas < 60) setTimeout(reparte, 2000); return; }   // algo que abrió la persona: esperar
+    if (!abierto && lentos.length) { const p = lentos.splice(0); return void Promise.race([Promise.allSettled(p), new Promise(r => setTimeout(r, 6000))]).then(reparte); }
+    abierto = true; cola.sort((a, b) => a.p - b.p);
+    while (cola.length && !dado) { const c = cola.shift(); try { dado = !!c.f(); } catch (e) {} }
+  }
+  setTimeout(reparte, 2500);
+  return {primera, pide(n, p, f) { if (dado || nombres.has(n)) return; nombres.add(n); cola.push({p, f}); if (abierto) reparte(); },
+    aguarda: p => { lentos.push(p); },   // quien tiene que descargar algo antes de saber si pide turno
+    // la franja de versión nueva, si se descubre con la web abierta hace rato, sale aunque ya hubiera salido otro aviso al abrir
+    tarde: () => Date.now() - T0 > 600000};
+})();
+function avisoVersion(v) { if (!v || v === APP_V) return; const pon = () => { $('actuV').textContent = v; $('actuB').hidden = false; return true; };
+  if (CM_TURNO.tarde()) pon(); else CM_TURNO.pide('version', 1, pon); }
 $('actuBb').onclick = () => { $('actuB').hidden = true; location.reload(); };
 $('actuBx').onclick = () => { $('actuB').hidden = true; };
 if ('serviceWorker' in navigator && !/\.translate\.goog$/.test(location.hostname)) {
@@ -3221,12 +3242,16 @@ function pintaVisitas() {   // E-114 v1.82: número de visitas (GoatCounter); si
     GC.total().then(n => { if (n) pon({n}, false); }).catch(() => {}); } catch (e) {}
 }
 function abreBienvenida() { $('bienD').hidden = false; pintaVisitas(); setTimeout(() => { try { $('bienOk').focus({preventScroll: true}); } catch (e) {} const cj = $('bienD').querySelector('.bcj'); if (cj) cj.scrollTop = 0; }, 30); }   // v3.87: abre por ARRIBA (logo, avisos, novedades), no por el final (Rafael 2026-12-13 01:22)
-function cierraBienvenida() { $('bienD').hidden = true; try { localStorage.setItem(BIEN_KEY, '1'); } catch (e) {} }
+function cierraBienvenida() { $('bienD').hidden = true; $('bienD').classList.remove('simple'); try { localStorage.setItem(BIEN_KEY, '1'); } catch (e) {} }
 $('bienOk').onclick = cierraBienvenida;
 $('bienD').addEventListener('click', e => { if (e.target === $('bienD')) cierraBienvenida(); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('bienD').hidden) cierraBienvenida(); });
 $('btnInfo').onclick = () => abreBienvenida();   // E-102: contador público
-(() => { let visto = false; try { visto = localStorage.getItem(BIEN_KEY) === '1'; } catch (e) {} if (!visto) abreBienvenida(); })();
+(() => { let visto = false; try { visto = localStorage.getItem(BIEN_KEY) === '1'; } catch (e) {} if (!visto) { const s = document.createElement('style');
+  s.textContent = '#bienD.simple .bcj>:not(.logob):not(#bienT):not(.bque):not(.bque+p):not(#bienCu):not(#bienOk){display:none!important}'
+    + '#bienD.simple #bienCu .entTx,#bienD.simple #bienCu #entCo,#bienD.simple #bienCu .mpeq{display:none}#bienD.simple .bcj:has(#bienCu) #bienOk{display:none}'
+    + '#bienD.simple .bcj{display:flex;flex-direction:column}#bienD.simple .bcj>*{flex-shrink:0}#bienD.simple .bcj>#bienCu,#bienD.simple .bcj>#bienOk{order:1}';
+  document.head.appendChild(s); $('bienD').classList.add('simple'); abreBienvenida(); } })();
 
 // ---------- E-110 (v1.54): IDIOMA — traducción automática con el Traductor de Google ----------
 // Solo si el usuario lo elige (botón 🌐 o aviso en la bienvenida): la página se abre por el proxy de Google
@@ -3373,8 +3398,9 @@ function pintaGuardar() {
   const inst = gInstalada();
   $('bienGuardar').hidden = $('bienGuardarT').hidden = inst; $('bienOk').classList.toggle('sec', !inst);
   $('btnInst').hidden = inst;
-  $('guardB').hidden = inst || gCerradaVisita || !$('bienD').hidden;
+  $('guardB').hidden = inst || gCerradaVisita || !gTurno || !$('bienD').hidden;
 }
+var gTurno; CM_TURNO.pide('guardar', 10, () => { gTurno = true; pintaGuardar(); return !$('guardB').hidden; });
 $('bienGuardar').onclick = () => { cierraBienvenida(); pintaGuardar(); abreGuardar(); };
 $('btnInst').onclick = abreGuardar; $('guardBb').onclick = abreGuardar;
 $('guardBx').onclick = () => { gCerradaVisita = true; gEvento('franja-ahora-no'); pintaGuardar(); };
@@ -3609,7 +3635,7 @@ function selRestaura() {   // una vez, con los datos ya cargados y antes del pri
   SEL_LISTO = true; try { estadoGratis(); } catch (e) {}
   try { SEL_ULT = localStorage.getItem(SEL_K); } catch (e) {}
   if (FIL_TOCA || SEL_TOCADAS.size) selGuarda(true);
-  if (FIL_TOCA === 2) setTimeout(filAbre, 600);
+  /* el aviso de filtros pide turno al cargar el script */
 }
 // v3.29: guardar al cambiar (y apuntar lo tocado antes de cargar), al salir, y seguir lo que guarden otras pestañas
 $('side').addEventListener('change', ev => { const e = ev.target; if (!e || !e.matches || !e.matches('input,select')) return;
@@ -3696,6 +3722,8 @@ function filAbre() {
   $('filVolver').hidden = !ant; $('filN').textContent = String(FIL_DIAS);
   d.hidden = false; setTimeout(() => { try { $('filOk').focus(); } catch (e) {} }, 30);
 }
+try { if (FIL_TOCA === 2) localStorage.setItem('cm-fil-pend', '1');
+  if (localStorage.getItem('cm-fil-pend') === '1') CM_TURNO.pide('filtros', 2, () => { if (!$('filD')) return false; localStorage.removeItem('cm-fil-pend'); filAbre(); return true; }); } catch (e) {}
 function filCierra() { if ($('filD')) $('filD').hidden = true; }
 if ($('filD')) {
   $('filOk').onclick = filCierra; $('filX').onclick = filCierra;
@@ -3771,7 +3799,7 @@ function mudImportar() {
   location.reload();
 }
 (() => { try { const h = sessionStorage.getItem('e056-mudanza-hecha'); if (h !== null) { sessionStorage.removeItem('e056-mudanza-hecha'); setTimeout(() => aviso('Datos del mapa antiguo traídos', 4000), 800); } } catch (e) {} })();
-if (MUD_VIEJO) setTimeout(mudAviso, 400); else { mudImportar(); window.addEventListener('hashchange', mudImportar); }
+if (MUD_VIEJO) CM_TURNO.pide('mudanza', 6, () => { const n = document.body.children.length; mudAviso(); return document.body.children.length > n; }); else { mudImportar(); window.addEventListener('hashchange', mudImportar); }
 
 // ---------- E-056 v2.06: CONTADOR DE NOVEDADES (novedades.json, calculado en cada publicación) ----------
 // Si la última publicación trajo puntos nuevos y es de hace 7 días o menos: «🔥 +N puntos nuevos en la última semana»;
@@ -4315,17 +4343,15 @@ if ($('validD')) {
   $('validD').addEventListener('click', e => { if (e.target === $('validD')) valCierra(); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !$('validD').hidden) valCierra(); });
   setTimeout(valManda, 5000); encPendBorra();   // v3.64: sin croquis; se borra la cola vieja de croquis del móvil
-  let intentos = 0;
   const valMira0 = () => {
     if (filHoy()) return;   // v2.16: el día del reinicio de filtros no se pregunta
     let dia = ''; try { dia = localStorage.getItem(VAL_DIA) || ''; } catch (e) {}
     if (dia === valDia(Date.now())) return;
     const L = valPendientes(); if (!L.length) return;
-    const otro = [...document.querySelectorAll('[role=dialog]')].some(el => !el.hidden && getComputedStyle(el).display !== 'none');
-    if (otro || /importar=/.test(location.hash)) { if (++intentos < 60) setTimeout(valMira0, 2000); return; }   // espera a que se cierre el café o la bienvenida
-    valAbre(L);
+    if (/importar=/.test(location.hash)) return;
+    valAbre(L); return true;
   };
-  setTimeout(valMira0, 2500);
+  CM_TURNO.pide('fuiste', 4, valMira0);
 }
 // v2.10 (ORDEN 2026-12-04 23:52): AVISO DEL CAFÉ al abrir la web, una vez por visita (sessionStorage). No sale si se abre la bienvenida
 // (que ya lleva el botón), encima de otra ventana, al traer datos de la dirección vieja ni a navegadores automáticos (pruebas, robots).
@@ -4350,9 +4376,9 @@ if ($('cafeD')) {
   // El botón del café de la cabecera sigue siempre.
   let VISN = 0; try { if (!sessionStorage.getItem('e114-visita')) { sessionStorage.setItem('e114-visita', '1'); localStorage.setItem('e114-visitas', String((+localStorage.getItem('e114-visitas') || 0) + 1)); }
     VISN = +localStorage.getItem('e114-visitas') || 0; } catch (e) {}
-  setTimeout(() => { let visto = false; try { visto = sessionStorage.getItem(CAFE_KEY) === '1' || VISN !== 3 || localStorage.getItem('e114-cafe3') === '1'; if (!visto) { localStorage.setItem('e114-cafe3', '1'); localStorage.setItem('e114-cafe-ult', String(Date.now())); } } catch (e) {}
-    const otro = [...document.querySelectorAll('[role=dialog]')].some(el => el.id !== 'cafeD' && !el.hidden && getComputedStyle(el).display !== 'none');
-    if (!visto && !otro && !navigator.webdriver && !/importar=/.test(location.hash) && !filHoy() && !valToca()) abreCafe(); }, 1200);   // v2.16: un aviso por visita
+  try { if (VISN === 3 && localStorage.getItem('e114-cafe3') !== '1') localStorage.setItem('e114-cafe-pend', '1'); } catch (e) {}
+  CM_TURNO.pide('cafe', 7, () => { if (localStorage.getItem('e114-cafe-pend') !== '1' || filHoy() || navigator.webdriver || /importar=/.test(location.hash)) return false;
+    localStorage.removeItem('e114-cafe-pend'); localStorage.setItem('e114-cafe3', '1'); localStorage.setItem('e114-cafe-ult', String(Date.now())); abreCafe(); return true; });
 }
 
 // CanterMaps v2.20 (E-114 seguridad): manejador delegado para los enlaces/botones con data-on (antes onclick en línea, que la CSP bloquea).
@@ -4396,11 +4422,7 @@ $('btnFil').addEventListener('click', vfAbre);
   const guarda = () => { try { localStorage.setItem(K, '1'); } catch (e) {} };
   const fin = () => { hecho = true; el.hidden = true; clearTimeout(reloj); guarda(); };
   el.addEventListener('click', fin); $('btnFil').addEventListener('click', fin);
-  const mira = () => { if (hecho) return;
-    const otro = [...document.querySelectorAll('[role=dialog]')].some(d => !d.hidden && getComputedStyle(d).display !== 'none');
-    if (otro) { setTimeout(mira, 1000); return; }
-    el.hidden = false; guarda(); reloj = setTimeout(fin, 60000); };
-  setTimeout(mira, 1500);
+  CM_TURNO.pide('globo-filtros', 8, () => { if (hecho) return false; el.hidden = false; guarda(); reloj = setTimeout(fin, 60000); return true; });
 })();
 ['filMapa', 'filMapa2'].forEach(id => $(id).addEventListener('click', vfCierra));
 window.addEventListener('popstate', () => { if ($('app').classList.contains('m-filtros')) ponModo('mapa', true); });
