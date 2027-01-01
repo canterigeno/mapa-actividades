@@ -3,6 +3,7 @@
 // pi = parking de abajo, p = parking general de la tabla) o qué pone (pon: campos de la tabla), motivo y fecha.
 'use strict';
 window.CM_CORRECCIONES = [
+  {"id": "P-OSM-3136", "pon": {"oculto": "Repetida de P-OSM-0606 (área de Colomarde)"}, "motivo": "Mismo punto (a 1 m): nodo y vía de OSM del mismo área; se deja P-OSM-0606, que tiene precio y plazas. Comprobado en ortofoto PNOA", "fecha": "2027-01-01"},
   {"id": "P-MMA-0240", "pon": {"lat": 39.835919, "lon": -0.464197}, "motivo": "Estaba a unos 40 km, en monte; el área está junto a la piscina de Geldo (campingcarpark.com, campercontact y ortofoto PNOA)", "fecha": "2027-01-01"},
   {"id": "P-MMA-0213", "pon": {"lat": 39.07459, "lon": -3.91212, "desc": "⚠ Una reseña de diciembre de 2026 en park4night dice que estaba cerrada: compruébalo antes de ir. Área de autocaravanas. Según el My Maps «mapa areas gratis y de pago» (2026-12-07): de pago (unos 5 € al día o la noche); unas 13 plazas."}, "motivo": "Estaba a unos 13 km, en un campo labrado; el área está en el poblado de Peralvillo (park4night 382796, promobil y ortofoto PNOA)", "fecha": "2027-01-01"},
   {"id": "P-MMA-0435", "pon": {"lat": 41.7602, "lon": -4.7011}, "motivo": "Estaba a unos 2 km, en un campo; calle Majada 30 (park4night 301028 y ortofoto PNOA)", "fecha": "2027-01-01"},
