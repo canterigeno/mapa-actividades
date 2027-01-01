@@ -126,6 +126,14 @@
    "url": "https://gpspombal.wordpress.com/historial/o-abismo-de-sico/",
    "nota": "",
    "desnivel": 107
+  },
+  {
+   "osm": "n11558047822",
+   "nombre": "Gruta do Soprador do Carvalho",
+   "fuente": "NEC, Núcleo de Espeleologia de Condeixa",
+   "url": "https://nec-espeleo.org/grutas/soprador_carvalho.htm",
+   "nota": "",
+   "desarrollo": 3000
   }
  ]
 }
