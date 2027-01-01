@@ -42,4 +42,5 @@ window.CM_CORRECCIONES = [
   {"id": "P-MMA-0422", "pon": {"oculto": "Pernocta sin acceso: sin vía en OSM, ortofoto PNOA ni MTN: pinar sin camino"}, "motivo": "sin vía en OSM, ortofoto PNOA ni MTN: pinar sin camino", "fecha": "2027-01-01"},
   {"id": "P-MMA-0423", "pon": {"oculto": "Pernocta sin acceso: sin vía en OSM, ortofoto PNOA ni MTN: cabecera de barranco, solo senda y linde"}, "motivo": "sin vía en OSM, ortofoto PNOA ni MTN: cabecera de barranco, solo senda y linde", "fecha": "2027-01-01"},
   {"id": "P-MMA-0596", "pon": {"oculto": "Pernocta sin acceso: sin vía en OSM, ortofoto PNOA ni MTN: hayedo sin camino"}, "motivo": "sin vía en OSM, ortofoto PNOA ni MTN: hayedo sin camino", "fecha": "2027-01-01"},
+  {"id": "B-IB-1394", "quita": ["p", "pi"], "motivo": "El punto (puesto por usuarios en Descente-Canyon) cae en ladera boscosa, a unos 84 m de la carretera: ortofoto PNOA y mapa MTN", "fecha": "2027-01-01"},
 ];
