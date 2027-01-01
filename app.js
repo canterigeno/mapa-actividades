@@ -514,7 +514,15 @@ const SI_RE = /(?:(?:desarrollo|desenvolvimento|d[eé]veloppement|recorrido|reco
 function sinInfo(o, t) { if (t !== 'c' || (cvAcc(o.cvac) || {}).estado === 'cerrado' || /^C-DES-/.test(String(o.id || '')) || String(o.topo || '').trim() || cvEst(o, 'de') != null || cvEst(o, 'pr') != null || cvEst(o, 'pz') != null) return false;
   const mt = cvMide([o.desc, o.acceso, o.restr, o.nombre].map(x => x || '').join(' '));   // mismo extractor que el generador: cifra real anclada (no SI_RE)
   return mt.de == null && mt.pr == null && mt.pz == null; }
+// v4.43: correcciones.js (ver allí). Nunca toca la fila original.
+const CORR = new Map((window.CM_CORRECCIONES || []).map(c => [c.id, c]));
+const CORR_CAMPOS = {ps: ['ps_lat', 'ps_lon', 'ps_fu', 'ps_d', 'ps_z'], pi: ['pi_lat', 'pi_lon', 'pi_fu', 'pi_d', 'pi_z'], p: ['plat', 'plon', 'pfu']};
+function corrige(o) { const c = CORR.get(o.id); if (!c) return o; const r = Object.assign({}, o);
+  for (const q of c.quita || []) for (const k of CORR_CAMPOS[q] || []) delete r[k];
+  if ((c.quita || []).length) delete r.pnota;   // el texto repite las coordenadas quitadas
+  return Object.assign(r, c.pon || {}); }
 function normal(o) {
+  o = corrige(o);
   const t = ({barranco:'b',ferrata:'f',pernocta:'p',cueva:'c',refugio:'r'})[o.t] || o.t;
   const est = t === 'r' ? String(o.pt || '') : '', ek = !est ? '?' : /cerrad|privad/i.test(est) ? 'x' : /guardad/i.test(est) ? 'g' : /^libre/i.test(est) ? 'l' : '?';
   let pt = String(o.pt || '').toLowerCase(), pg = String(o.pg || '').toLowerCase();
@@ -2858,7 +2866,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v4.42';
+const APP_V = 'v4.43';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
