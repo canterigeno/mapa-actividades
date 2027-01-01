@@ -321,6 +321,10 @@ function cvMide(txt) { txt = ' ' + String(txt || '') + ' '; const o = {};
   return o; }
 const CV_CU = /hace falta: [^.]*cuerda|técnica vertical|\bSRT\b|con cuerda|\bcuerdas?\b/i, CV_AG = /sif[oó]n|sifones|(?<![a-záéíóúüñ])lagos?\b|\bsump|siphon|inundable|se inunda|neopreno|río subterráneo|\bbuceo\b|sumergid[ao]/i;
 const CV_NOCU = /(?:\bsin|\bno (?:hace falta|necesita|requiere|precisa)(?: de)?(?: una)?) cuerdas?\b(?! (?:fija|instalad|en ))/gi;
+// v4.62 (Dot 2027-01-01 17:23): «No entrar sin cuerda» o «Sin cuerda no se puede bajar» son prohibiciones, no «no hace falta cuerda».
+const CV_SINPROH = /(?<![a-záéíóúüñ])(?:no|imposible|nunca|jam[aá]s|ni|prohibid[oa]|peligros[oa])(?![a-záéíóúüñ])[^.;:,()!?]*$/i;
+const CV_SINPOST = /^\s*,?\s*(?:no se (?:puede|debe)|no (?:es posible|bajar|entrar)|es (?:imposible|peligroso)|imposible|prohibido)/i;
+const cvSinCuerda = (m, i, s) => /^sin/i.test(m) && (CV_SINPROH.test(s.slice(0, i)) || CV_SINPOST.test(s.slice(i + m.length))) ? m : ' ';
 const CV_PE = /permiso|autorizaci|(?:con|tras) (?:una |la )?reja\b|\breja\b[^.]{0,40}(?:acceso|entrada|boca|llave|candado|cierra|cerrad)|(?:acceso|entrada|boca|cierre|cerrad[ao]|protegid[ao])[^.]{0,40}\breja\b|cancela|prohibid|restringid|CUEVA CATALOGADA|espacio protegido/i, CV_TV = /traves[ií]a|travers[eé]e|through[- ]trip|travessa|traversata/i;
 // cuevas-reglas-v3 (auditoría 2026-12-15): el CIERRE ya NO se pesca del texto con un regex (CV_CC, retirado). Es un ESTADO DE ACCESO
 // EXPLÍCITO Y VERIFICADO por cueva (columna cvac → base cvac): "estado|fecha|fuente|url", estado ∈ cerrado/estacional/guiada/condiciones/abierto.
@@ -345,7 +349,7 @@ function cvSaca(txt, nom, topo, restr, de0, pr0, pz0, acc, mtxt) {
   o.pr = pr0 > 0 ? +pr0 : mt.pr;   // v3c: el desnivel mixto (+a/−b) ya lo resuelve cvMide (misma regla que el generador)
   o.pz = pz0 > 0 ? +pz0 : mt.pz;
   const sima = CV_SIMA.test(nom || '') || /^Sima\b/.test(txt);
-  const tc = txt.replace(CV_NOCU, ' ');   // v4.59 (Dot 2027-01-01 15:23)
+  const tc = txt.replace(CV_NOCU, cvSinCuerda);   // v4.59 (Dot 2027-01-01 15:23)
   if (CV_CU.test(tc) || (o.pz || 0) >= 4) o.cu = 1;
   else if (tc !== txt) o.cu = 0;
   else if (sima && (o.pr || 0) >= 10) { o.cu = 1; o.ce = 1; }
@@ -2330,13 +2334,14 @@ async function cercaEU(R) {   // puntos de fuera de España dentro del radio, co
   if (!ks.length) return [];
   await Promise.all(ks.map(id => euCarga(id.slice(2), id[0] === 'a', geo)));
   const F = euFiltro(), q = $('q').value.trim().toLowerCase(), r = [];
-  for (const k of ks) for (const {f, g, h} of (EUC[k] || [])) {
-    if (h || !geoOk(g) || !F.cls(euClase(f))) continue;
-    if (f[2] === 'c' && F.cv.activo && !F.cv.ok(cvF(f))) continue;
-    if (q && !((f[3] || '') + ' ' + EUT[f[2]]).toLowerCase().includes(q)) continue;
+  const pasa = x => F.cls(euClase(x)) && !(x[2] === 'c' && F.cv.activo && !F.cv.ok(cvF(x))) && !(q && !((x[3] || '') + ' ' + EUT[x[2]]).toLowerCase().includes(q));
+  for (const k of ks) for (const e of (EUC[k] || [])) {
+    if (e.h || !geoOk(e.g)) continue;
+    const f = pasa(e.f) ? e.f : e.d && pasa(e.d.f) ? e.d.f : null; if (!f) continue;   // v4.62: la ducha probable del camping también cuenta, una sola vez
     const d = distKm(CEN.lat, CEN.lng, f[0], f[1]); if (d <= Rk) r.push([d, f]); }
   return r.sort((a, b) => a[0] - b[0]);
 }
+$('ccu').addEventListener('change', () => { const x = $('ccu').value === 'x'; if (x) $('ccuS').checked = false; $('ccuS').disabled = x; });   // v4.62: «Sin dato» y «Ocultar…» se contradicen
 $('cerca').addEventListener('click', e => { const el = e.target.closest('.cer'); if (!el) return;
   if (el.dataset.i.startsWith('eu')) { const f = CERCA_EUL[+el.dataset.i.slice(2)]; if (!f) return;
     if ($('app').classList.contains('m-filtros')) ponModo('normal', false);
@@ -2884,7 +2889,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v4.61';
+const APP_V = 'v4.62';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
