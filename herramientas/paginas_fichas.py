@@ -146,6 +146,15 @@ class Ficha:
         return 'B'
 
 
+def correcciones():
+    """La misma lista que usa la app (correcciones.js): las páginas estáticas no pasan por normal()."""
+    C = {}
+    for l in open(os.path.join(RAIZ, 'correcciones.js'), encoding='utf-8'):
+        l = l.strip().rstrip(',')
+        if l.startswith('{"id"'): c = json.loads(l); C[c['id']] = c
+    return C
+
+
 def carga():
     d = json.load(open(tabla.DATOS, encoding='utf-8'))
     cols = d['cols']
@@ -153,9 +162,12 @@ def carga():
     geo = tabla.Geo()
     try: estado = json.load(open(os.path.join(RAIZ, 'estado-barrancos.json'), encoding='utf-8'))
     except OSError: estado = {}
+    C = correcciones()
     fichas = []
     for pos, r in enumerate(d['rows']):
         g = dict(zip(cols, r))
+        for q in C.get(g['id'], {}).get('quita', []):
+            for k in ('lat', 'lon', 'fu', 'd', 'z'): g.pop(f'{q}_{k}', None)
         n = geo.nombre(T[pos]) if pos < len(T) else None
         mun = n[2] if n and len(n) >= 3 else ''
         fichas.append(Ficha(g, mun, '', estado))
