@@ -1,8 +1,8 @@
 {
  "v": 1,
- "generado": "2027-01-01T07:17:20Z",
+ "generado": "2027-01-01T08:17:17Z",
  "aludes": {
-  "generado": "2027-01-01T07:17:20Z",
+  "generado": "2027-01-01T08:17:17Z",
   "temporada": false,
   "vigilar": false,
   "caducado": false,
@@ -11,7 +11,7 @@
   "retirado": true
  },
  "datos_mapa": {
-  "fecha": "2026-12-31T20:29:46Z",
+  "fecha": "2027-01-01T07:18:42Z",
   "ultimo_cambio": "2026-12-31T19:30:11Z",
   "max_horas": 72
  },
