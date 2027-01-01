@@ -15,6 +15,11 @@ hay = {(r[4], r[5]) for r in d['rows']}
 n = 0
 for celda, ids in J('herramientas/nombres_eu.json').items():
     filas = J('eu/c/%s.json' % celda)['rows']
+    # Filas retiradas del final de la celda: fuera también del buscador (apuntan a una posición que ya no existe).
+    sobran = [r for r in d['rows'] if r[4] == celda and r[5] >= len(filas)]
+    for r in sobran:
+        d['rows'].remove(r)
+    n += len(sobran)
     for ident in ids:
         pos = [i for i, f in enumerate(filas) if f[4] == ident and f[3]]
         assert len(pos) == 1, 'id no encontrado o repetido: ' + ident
@@ -26,4 +31,4 @@ for celda, ids in J('herramientas/nombres_eu.json').items():
         n += 1
 if n:
     open('eu/nombres.json', 'w', encoding='utf-8', newline='').write(json.dumps(d, ensure_ascii=False, separators=(',', ':')) + fin)
-print('añadidos', n)
+print('cambios', n)
