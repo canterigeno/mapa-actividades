@@ -621,10 +621,14 @@ function aliasDeFilas(filas) { const a = {};
   for (const o of filas) { if (!o || !o.oculto || !o.id) continue; const s = String(o.oculto);
     const m = ALIAS_RE1.exec(s) || (/^\s*Duplicad/i.test(s) ? ALIAS_RE2.exec(s) : null); if (m && m[1] !== o.id) a[o.id] = m[1]; }
   return a; }
+// v4.68: las repetidas que oculta correcciones.js («Repetida de <ID> …») abren la ficha que queda.
+function aliasDeCorr() { const a = {};
+  for (const [id, c] of CORR) { const m = /^Repetida de ([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-\d+)/.exec(String((c.pon && c.pon.oculto) || '')); if (m && m[1] !== id) a[id] = m[1]; }
+  return a; }
 function idCanonico(id) { let x = id; for (let i = 0; i < 8 && x && ALIAS[x] && ALIAS[x] !== x; i++) x = ALIAS[x]; return x; }
 function puntoPorId(id) { if (!id) return null; const p = P.find(x => x.id === id); if (p) return p; const c = idCanonico(id); return c !== id ? P.find(x => x.id === c) || null : null; }
 function arranca(filas, info, desdeCache) {
-  ALIAS = Object.assign(aliasDeFilas(filas), (info && info.alias) || {});   // v4.24: alias de duplicados ocultos
+  ALIAS = Object.assign(aliasDeFilas(filas), (info && info.alias) || {}, aliasDeCorr());   // v4.24: alias de duplicados ocultos; v4.68: también los de correcciones.js
   P = filas.filter(o => !o.oculto && !CORR.get(o.id)?.pon?.oculto).map(normal).filter(p => p.la != null && p.lo != null && paisVisible(p.la, p.lo));   // J5: solo países visibles
      // E-064: los ocultados por la actualización mensual (con motivo) no se pintan
   const n = {b:0,f:0,c:0,p:0,r:0,n:0,u:0}; P.forEach(p => n[p.t] = (n[p.t] || 0) + 1); NSI = P.filter(p => p.si).length; NND = P.filter(p => p.nd && !p.si).length;   // E-114a; v1.97 NND
@@ -2362,6 +2366,7 @@ $('cerca').addEventListener('click', e => { const el = e.target.closest('.cer');
   if (i <= -1e6) { const y = Y[-1e6 - i]; abreFicha(fichaY(y), [y.la, y.lo], null); } else if (i < 0) { const x = X[-1 - i]; abreFicha(fichaX(x), [x.la, x.lo], null); } else fichaDe(P[i]);
   setTimeout(() => { map.invalidateSize(); map.setView(FICHA_LL, Math.max(map.getZoom(), 13)); }, 80); });
 function ponCentro(ll, txt) {
+  quitaAmpliado();
   CEN = L.latLng(ll); if (cenMk) cenMk.remove();
   if (!map.getPane('cenPane')) { map.createPane('cenPane').style.zIndex = 655; map._cenSvg = L.svg({pane: 'cenPane'}); }   // v4.34.2: la chincheta, por encima de capas y grupos
   cenMk = L.circleMarker(CEN, {pane: 'cenPane', renderer: map._cenSvg, radius: 11, color: '#e53935', weight: 3, fillColor: '#fff', fillOpacity: .9, interactive: true, bubblingMouseEvents: false}).addTo(map);
@@ -2374,7 +2379,7 @@ function ponCentro(ll, txt) {
   // v3.20: antes se miraba solo España (Muradal, Portugal: ampliaba a 50 km y la propia ferrata no salía); ahora espera a los de fuera.
   (async () => { await CERCA_P; if (CEN !== cen) return;
     if (R0 != null && !CERCA_N) { for (const r of ['50', '100', '']) { if (r && +r <= R0) continue; $('rad').value = r; aplicar(); await CERCA_P; if (CEN !== cen) return; if (CERCA_N) break; }
-      const R1 = num($('rad').value); estado(`No había nada a menos de ${R0} km: radio ampliado a ${R1 != null ? R1 + ' km' : '«Sin límite»'}.`); }
+      const R1 = num($('rad').value); estado(`No había nada a menos de ${R0} km: radio ampliado a ${R1 != null ? R1 + ' km' : '«Sin límite»'}.`); $('estado').dataset.ampl = '1'; }
     sigue(); })().catch(e => { console.warn('ponCentro', e); sigue(); });
 }
 // E-114 v2.45 (cola 09:44): el encaje del radio se hace con el mapa A LA VISTA (con el mapa oculto Leaflet mide 0 px y aleja hasta zoom mínimo).
@@ -2540,7 +2545,9 @@ map.on('locationerror', () => estado('No se ha podido obtener la ubicación (per
 // Respeta la política de uso de las teselas de OpenStreetMap: máximo 400 teselas por zona y zoom ≤ 15.
 // Para un mapa base completo sin cobertura está prevista una fase con teselas propias (PMTiles) (documentación interna en Drive).
 const MAXT = 400;
-function estado(t) { $('estado').textContent = t; }
+function estado(t) { $('estado').textContent = t; delete $('estado').dataset.ampl; }
+// v4.68: «radio ampliado a N km» deja de ser cierto en cuanto se cambia el radio o la chincheta.
+function quitaAmpliado() { if ($('estado').dataset.ampl) estado(''); }
 function teselas(b, z) { const n = 2 ** z, X = lo => Math.floor((lo + 180) / 360 * n),
   Y = la => { const r = la * Math.PI / 180; return Math.floor((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n); };
   const out = []; for (let x = X(b.getWest()); x <= X(b.getEast()); x++) for (let y = Y(b.getNorth()); y <= Y(b.getSouth()); y++) out.push(TILE.replace('{z}', z).replace('{x}', x).replace('{y}', y)); return out; }
@@ -2900,7 +2907,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v4.67';
+const APP_V = 'v4.68';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
@@ -4525,13 +4532,13 @@ function radMapaSync() { const d = $('radMapa'); if (!d) return; d.hidden = !CEN
   if (document.activeElement !== $('radMapaR')) $('radMapaR').value = String(R == null ? 200 : Math.max(1, Math.min(200, R)));
   $('radMapaV').textContent = R == null ? 'Sin límite' : R + ' km'; }
 try { L.DomEvent.disableClickPropagation($('radMapa')); L.DomEvent.disableScrollPropagation($('radMapa')); } catch (e) {}
-$('radMapaR').addEventListener('input', e => { e.stopPropagation(); const v = $('radMapaR').value; $('rad').value = v; $('radSin').checked = false;
+$('radMapaR').addEventListener('input', e => { e.stopPropagation(); quitaAmpliado(); const v = $('radMapaR').value; $('rad').value = v; $('radSin').checked = false;
   $('radMapaV').textContent = v + ' km'; const R = +v; if (CEN) { if (circ) circ.setRadius(R * 1000); map.fitBounds(CEN.toBounds(R * 2000), {padding: [6, 6], animate: false}); }
   clearTimeout(RAD_T); RAD_T = setTimeout(() => { radSync(); aplicar(); }, 250); });
 function radSync() { const v = $('rad').value, r = $('radR'), s = $('radSin'); if (!r) return; radMapaSync();
   if (v !== '' && num(v) != null) r.value = String(Math.max(1, Math.min(200, Math.round(num(v))))); s.checked = v === ''; r.disabled = v === ''; }
 let RAD_T = null;
-function radAplica() { clearTimeout(RAD_T); RAD_T = setTimeout(() => { aplicar();
+function radAplica() { quitaAmpliado(); clearTimeout(RAD_T); RAD_T = setTimeout(() => { aplicar();
   if (CEN) { if ($('app').classList.contains('m-filtros') && !alrMapaVisible()) { if (!$('alrVer').hidden) { const R = num($('rad').value);
       $('alrVer').textContent = '🗺 Ver mapa (' + CERCA_N.toLocaleString('es-ES') + (R != null ? ' a ≤ ' + R + ' km' : ' sin límite de distancia') + ')'; } ALR_PEND = true; }
     else alrEncaja(); } }, 250); }
