@@ -1,0 +1,27 @@
+﻿id;nombre;m_a_via;lat;lon;decision;motivo
+P-MMA-0056;Parking del Embarcadero;212.8;36.82756;-5.71945;quitar;sin vía en OSM, ortofoto PNOA ni MTN: orilla arbolada sin camino
+P-MMA-0062;Área de Álora;188.3;36.87312;-4.67604;quitar;sin vía en OSM, ortofoto PNOA ni MTN: prado sin camino
+P-MMA-0072;Parking de la Antigua Estación;231.2;37.01092;-5.4673;quitar;sin vía en OSM, ortofoto PNOA ni MTN: campo en un cerro sin camino
+P-MMA-0145;Área de El Balcón de Andalucía;601.9;38.0236;-4.10022;quitar;sin vía en OSM, ortofoto PNOA ni MTN: olivar sin camino
+P-MMA-0157;Finca Las CAÑADAS;376.0;38.10546;-3.2269;quitar;sin vía en OSM, ortofoto PNOA ni MTN: campo labrado sin camino
+P-MMA-0176;Area de Morón de la Frontera;288.9;38.29256;-4.80072;quitar;sin vía en OSM, ortofoto PNOA ni MTN: dehesa sin camino
+P-MMA-0178;Camperplaats Het kartonnen huis;159.5;38.32261;-0.79666;mantener;acceso visible en ortofoto o MTN
+P-MMA-0198;Área de autocaravanas;954.1;38.66898;-4.70796;quitar;sin vía en OSM, ortofoto PNOA ni MTN: monte sin camino
+P-MMA-0199;Area de Autocaravanas Logrosan;404.6;38.67246;-4.99454;quitar;sin vía en OSM, ortofoto PNOA ni MTN: ladera sin camino
+P-MMA-0205;Área de San Pedro;217.7;38.77965;-2.16467;quitar;sin vía en OSM, ortofoto PNOA ni MTN: olivar sin camino
+P-MMA-0227;Área autocaravanas;342.9;39.31548;-2.77771;mantener;acceso visible en ortofoto o MTN
+P-MMA-0257;Area de Autocaravanas;100.9;39.79105;-2.69052;mantener;acceso visible en ortofoto o MTN
+P-MMA-0292;Parking del Auditorio;158.4;40.11614;-2.09594;quitar;sin vía en OSM, ortofoto PNOA ni MTN: bosque sin camino
+P-MMA-0297;Finca Las Canadas;102.0;40.13985;-6.60908;mantener;acceso visible en ortofoto o MTN
+P-MMA-0349;Área de Peñarroya de Tastavins;917.2;40.73612;0.05599;quitar;sin vía en OSM, ortofoto PNOA ni MTN: ladera de monte sin camino
+P-MMA-0399;Área de El Pla del Penedès;110.6;41.41343;1.71982;revisar;linde de viña y maleza, acceso dudoso
+P-MMA-0422;Área de El Molino Harinero;163.3;41.62993;-2.67851;quitar;sin vía en OSM, ortofoto PNOA ni MTN: pinar sin camino
+P-MMA-0423;Aparcamiento público;304.3;41.64376;-4.8078;quitar;sin vía en OSM, ortofoto PNOA ni MTN: cabecera de barranco, solo senda y linde
+P-MMA-0477;San Julián de Ramis;133.1;42.04779;2.85272;revisar;claro de tierra junto al río sin acceso visible
+P-MMA-0496;Parking del Área recreativa de Capella;135.7;42.18619;0.40309;mantener;acceso visible en ortofoto o MTN
+P-MMA-0596;Área de Cistierna;237.2;42.81903;-5.09111;quitar;sin vía en OSM, ortofoto PNOA ni MTN: hayedo sin camino
+P-MMA-0663;Área de descanso;136.4;43.42012;-4.03009;mantener;acceso visible en ortofoto o MTN
+P-OSM-0206;Área de autocaravanas (sin nombre en OSM);121.1;40.86306;0.71714;mantener;acceso visible en ortofoto o MTN
+P-OSM-0273;Thuis - Caravan;170.2;38.51934;-0.22142;mantener;acceso visible en ortofoto o MTN
+P-OSM-1014;El Caballo Loco;180.7;38.40469;-0.41952;mantener;acceso visible en ortofoto o MTN
+P-OSM-3226;Camper Cambados;116.3;42.528;-8.81269;mantener;acceso visible en ortofoto o MTN
