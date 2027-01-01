@@ -319,7 +319,7 @@ function cvMide(txt) { txt = ' ' + String(txt || '') + ' '; const o = {};
       if (v != null) break; }
     o[k] = v; }
   return o; }
-const CV_CU = /hace falta: [^.]*cuerda|técnica vertical|\bSRT\b|con cuerda|\bcuerdas?\b/i, CV_AG = /sif[oó]n|sifones|\blagos?\b|\bsump|siphon|inundable|se inunda|neopreno|río subterráneo/i;
+const CV_CU = /hace falta: [^.]*cuerda|técnica vertical|\bSRT\b|con cuerda|\bcuerdas?\b/i, CV_AG = /sif[oó]n|sifones|\blagos?\b|\bsump|siphon|inundable|se inunda|neopreno|río subterráneo|\bbuceo\b|sumergid[ao]/i;
 const CV_PE = /permiso|autorizaci|\breja\b|cancela|prohibid|restringid|CUEVA CATALOGADA|espacio protegido/i, CV_TV = /traves[ií]a|travers[eé]e|through[- ]trip|travessa|traversata/i;
 // cuevas-reglas-v3 (auditoría 2026-12-15): el CIERRE ya NO se pesca del texto con un regex (CV_CC, retirado). Es un ESTADO DE ACCESO
 // EXPLÍCITO Y VERIFICADO por cueva (columna cvac → base cvac): "estado|fecha|fuente|url", estado ∈ cerrado/estacional/guiada/condiciones/abierto.
@@ -346,7 +346,7 @@ function cvSaca(txt, nom, topo, restr, de0, pr0, pz0, acc, mtxt) {
   const sima = CV_SIMA.test(nom || '') || /^Sima\b/.test(txt);
   if (CV_CU.test(txt) || (o.pz || 0) >= 4) o.cu = 1;
   else if (sima && (o.pr || 0) >= 10) { o.cu = 1; o.ce = 1; }
-  else if (o.pr != null && o.pr <= 5 && !sima) { o.cu = 0; o.ce = 1; }
+  // v4.57: un desnivel pequeño NO prueba que no haga falta cuerda (Gruta dos Sapinhos, P4): sin evidencia = desconocido.
   if (CV_AG.test(txt)) o.ag = 1;
   if (restr || CV_PE.test(txt)) o.pe = 1;
   const a = cvAcc(acc);   // ESTADO DE ACCESO explícito y verificado (no regex sobre el texto)
@@ -2876,7 +2876,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v4.56';
+const APP_V = 'v4.57';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
