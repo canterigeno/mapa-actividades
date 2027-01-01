@@ -2075,7 +2075,7 @@ async function aplicaEU(seq) {
   const n = on[''].length + on.a.length + on.s.length + on.h.length;
   const parcial = ks.some(k => vis.has(k) && !lista(k));
   if (n0) n0.textContent = parcial ? (n ? `🇪🇺 ${n.toLocaleString('es-ES')} puntos${avisoParcial}` : '🇪🇺 Los datos o límites de esta zona no están disponibles. Vuelve a intentarlo con cobertura.') :
-    ks.length ? `🇪🇺 Fuera de España (aquí y alrededor): ${n.toLocaleString('es-ES')} puntos de OpenStreetMap` : '';
+    ks.length ? `🇪🇺 Fuera de España (aquí y alrededor): ${n.toLocaleString('es-ES')} puntos` : '';
   const faltan = ks.filter(k => !lista(k) && !vis.has(k));   // si todas fallan, no se rearma un bucle de reintentos
   if (faltan.length) Promise.all(faltan.map(carga)).then(ok => { if (seq === EUSEQ && ok.some(Boolean)) euPronto(); });
 }
@@ -2858,7 +2858,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v4.41';
+const APP_V = 'v4.42';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
