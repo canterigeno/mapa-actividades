@@ -325,9 +325,9 @@ const CV_CU = /hace falta: [^.]*cuerda|técnica vertical|\bSRT\b|con cuerda|\bcu
 const CV_NOCU = /(?:\b(?:no (?:se )?(?:hacen? falta|necesitan?|requieren?|precisan?|es (?:necesari[ao]|precis[ao]))(?: de)?(?: usar| llevar)?(?: una)?|sin (?:necesidad de|precisar|necesitar)(?: usar| llevar)?(?: una)?) cuerdas?\b(?! (?:fija|instalad|en |para ))(?![^.;!?]*\b(?:pero|salvo|excepto)\b)|\bsin cuerdas?\b(?! (?:fija|instalad|en |para )))/gi;
 // v4.62 (Dot 2027-01-01 17:23): «No entrar sin cuerda» o «Sin cuerda no se puede bajar» son prohibiciones, no «no hace falta cuerda».
 const CV_SINPROH = /(?<![a-záéíóúüñ])(?:no|imposible|nunca|jam[aá]s|ni|prohibid[oa]|peligros[oa]|evit\p{L}*|riesgo)(?![a-záéíóúüñ])[^.;:,()!?]*$/iu;
-const CV_SINPOST = /^\s*,?\s*(?:prohibid[oa]|peligros[oa]|no se (?:puede|debe)|no (?:es posible|bajar|entrar)|es (?:imposible|peligroso)|imposible|prohibido|(?:hay|existe|corres?) (?:riesgo|peligro))/i;
+const CV_SINPOST = /^\s*,?\s*(?:prohibid[oa]|peligros[oa](?!\s+(?:en caso|en [eé]poca|cuando|si|tras|despu[eé]s|con (?:crecida|lluvia|agua))(?!\p{L}))|no se (?:puede|debe)|no (?:es posible|bajar|entrar)|es (?:imposible|peligroso)|imposible|prohibido|(?:hay|existe|corres?) (?:riesgo|peligro))/i;
 // v4.67 (Dot 2027-01-01 19:50): si la afirmación solo vale para una parte («solo hasta el primer pozo»), no prueba nada: sin dato.
-const CV_PARTEPOST = /^[^.;!?]{0,40}?(?<!\p{L})(?:s[oó]lo|solamente|[uú]nicamente|hasta (?:el|la) (?:primer[oa]?|segund[oa]))(?!\p{L})/iu;
+const CV_PARTEPOST = /^[^.;!?]{0,40}?(?<!\p{L})(?:(?:s[oó]lo|solamente|[uú]nicamente)(?!\s+(?:(?:el|un|con)\s+)?(?:casco|frontal|luz|linterna|botas|calzado))|hasta (?:el|la) (?:primer[oa]?|segund[oa]|tercer[oa]?|cuart[oa]|quint[oa]|[uú]ltim[oa]|pozo|resalte))(?!\p{L})/iu;
 const CV_PARTEANT = /(?<!\p{L})(?:s[oó]lo|solamente|[uú]nicamente)(?!\p{L})[^.;!?]*$/iu;
 const CV_SINAF = /(?:(?:recorr|visit|accesib|accede|f[aá]cil|horizontal|practicable|pase[ao]|se (?:puede )?(?:entra|baja|anda|camina))[^.;:!?]{0,40}|sin pozos\s*(?:,|y|ni)\s*)$/i;
 // ' ' = afirma que no hace falta · m = la frase pide cuerda · ' ¿? ' = ambiguo (no prueba nada)
@@ -2907,7 +2907,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v4.68';
+const APP_V = 'v4.69';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
