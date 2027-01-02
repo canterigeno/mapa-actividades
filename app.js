@@ -1256,6 +1256,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   valManda().then(ok => aviso(ok ? `⭐ Gracias: tu nota (${nota} de 5) se ha enviado.` : navigator.onLine ? '⚠️ No se ha podido enviar tu nota ahora. Queda guardada y se enviará sola más tarde.' : '📴 Sin conexión: tu nota se enviará sola al volver la cobertura.', 3500)); }, true);
 function abreFicha(html, ll, p) {   // E-056 v1.93: botón del buzón al final de cada ficha
   FICHA_PEND = null;
+  const estabaCerrada = $('ficha').hidden;
   const gk = p ? p.id : GUIA_K; GUIA_K = null;   // v3.53
   const fuente = document.createElement('template'); fuente.innerHTML = html;
   fuente.content.querySelectorAll('a[href]').forEach(a => {
@@ -1270,6 +1271,7 @@ function abreFicha(html, ll, p) {   // E-056 v1.93: botón del buzón al final d
   cuerpo.innerHTML = avisoFuente(html, p);
   cuerpo.append(fuente.content);
   cuerpo.insertAdjacentHTML('beforeend', (p && ATF[p.t] ? atFicha(p, p.t) : '') + (p && p.t === 'b' ? '<div id="estbF"></div>' : '') + '<div id="guiasF"></div>' + (window.CM_LISTAS ? window.CM_LISTAS.fichaHtml(ll, p) : '') + notaHtml(ll, p, html) + '<p class="fbuz"><button type="button" id="fichaBuz">✏️ Sugerir / informar de un error</button></p>'); $('ficha').hidden = false; $('ficha').scrollTop = 0;
+  if (estabaCerrada) fichaHistAbre();
   guiasFicha(gk); try { if (p && p.t === 'b' && window.CM_ESTB) window.CM_ESTB(p); } catch (e) {} /* v3.56: estado de las fuentes y caudal orientativo (estado-barrancos.js) */ FICHA_LL = ll; if (p !== FICHA) pkSel.remove(); FICHA = p; FICHA_X = null;   // p: la actividad (también al abrir uno de sus parkings) o null (agua/servicios)
   selMk.setLatLng(ll); if (!map.hasLayer(selMk)) selMk.addTo(map);
   // v3.99 (Rafael 2026-12-13 10:32): si lo abierto (p. ej. desde el buscador) NO entra en los filtros, su icono no está en el mapa y
@@ -1303,7 +1305,18 @@ const fueraFil = L.layerGroup();   // v3.99: icono temporal de lo abierto que no
 window.fueraFilVer = function () { const p = fueraFil._p; if (!p) return; const e = document.querySelector('#side input.t[value="' + p.t + '"]') || document.querySelector('#side input.act[value="' + p.t + '"]');   // v4.18: input.t primero (Refugios ≠ raquetas, Cuevas ≠ crestas)
   if (e && !e.checked) { e.checked = true; e.dispatchEvent(new Event('change', {bubbles: true})); }
   setTimeout(() => { if (!VIS.includes(p)) aviso('Ya está marcado su tipo, pero otro filtro (dificultad, zona…) lo deja fuera: revisa los filtros.', 5000); else { const x = document.querySelector('#fichaC0 .fueraFil'); if (x) x.remove(); fueraFil.clearLayers(); } }, 900); };
-function cierraFicha() { fueraFil.clearLayers(); pkSel.remove(); $('ficha').hidden = true; $('fichaC0').innerHTML = ''; FICHA = null; FICHA_LL = null; selMk.remove(); pintaParkings(VIS); }
+function cierraFicha() { fueraFil.clearLayers(); pkSel.remove(); $('ficha').hidden = true; $('fichaC0').innerHTML = ''; FICHA = null; FICHA_LL = null; selMk.remove(); pintaParkings(VIS); fichaHistCierra(); }
+// v4.77: «atrás» del móvil cierra la ficha abierta sin salir de la web. FICHA_HIST = hay una entrada nuestra en el historial.
+let FICHA_HIST = false, FICHA_SALTO = false;
+if (history.state && history.state.cmFicha) try { history.replaceState(null, ''); } catch (e) {}   // recarga con la ficha abierta
+function fichaHistAbre() { try { if (!(history.state && history.state.cmFicha)) history.pushState({cmFicha: 1}, ''); FICHA_HIST = true; } catch (e) {} }
+function fichaHistCierra() { if (!FICHA_HIST) return;
+  setTimeout(() => { if (FICHA_HIST && $('ficha').hidden && history.state && history.state.cmFicha) { FICHA_HIST = false; FICHA_SALTO = true; history.back(); } }, 0); }
+addEventListener('popstate', () => {
+  if (FICHA_SALTO) { FICHA_SALTO = false; if (!$('ficha').hidden) fichaHistAbre(); return; }
+  if (!FICHA_HIST || $('ficha').hidden || (history.state && history.state.cmFicha)) return;   // se cerró el menú o los filtros de encima
+  if (/^#(guias-papel|avisos-material)$/.test(location.hash)) return;   // sección abierta desde la ficha
+  FICHA_HIST = false; cierraFicha(); });
 $('fichaX').onclick = cierraFicha;
 $('fichaCen').onclick = () => { if (FICHA_LL) map.setView(FICHA_LL, Math.max(map.getZoom(), 13)); };
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('ficha').hidden) cierraFicha(); });
@@ -2927,7 +2940,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v4.76';
+const APP_V = 'v4.77';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
