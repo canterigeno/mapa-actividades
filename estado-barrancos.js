@@ -62,7 +62,7 @@
     const hoy = Date.now();
     return `<div class="estbs"><b>📋 Estado según las fuentes</b><small>Observaciones con fecha publicadas en otras webs (solo el dato y el enlace). Lo de hace más de 2 años sale como antiguo.</small>`
       + L.map(x => { const viejo = hoy - Date.parse(x.d) > DOSA;
-        return `<div class="estb1${viejo ? ' estbold' : ''}">Según <a href="${E(x.u)}" target="_blank" rel="noopener">${E(x.f)}</a> (${F(x.d)})${viejo ? ' <span class="estbant">antiguo</span>' : ''}: ${E(x.tx)}</div>`; }).join('') + '</div>';
+        return `<div class="estb1${viejo ? ' estbold' : ''}">Según <a href="${E(x.u)}" target="_blank" rel="noopener">${E(x.f)}</a> (${F(x.d)})${viejo ? ' <span class="estbant">antiguo</span>' : ''}: <span>${E(x.tx)}</span>${x.sv ? ' <span>(observado sin hacer el descenso)</span>' : ''}</div>`; }).join('') + '</div>';
   }
   function avisosHtml(p) {
     const fr = /Francia/.test(p.cc || ''), pt = /Portugal/.test(p.cc || '');
@@ -78,7 +78,7 @@
       if (!el.isConnected) return;
       const r = ej && ej.b && Object.prototype.hasOwnProperty.call(ej.b, id) ? ej.b[id] : null;
       const L = r && Array.isArray(r.o) && /^\d+$/.test(r.dc || '') ? r.o.filter(o => Array.isArray(o) && DCT[o[1]]).map(o => ({f: 'Descente-Canyon', d: String(o[0]),
-        tx: DCT[o[1]] + (o[2] === 0 ? ' (observado sin hacer el descenso)' : ''), u: 'https://www.descente-canyon.com/canyoning/canyon-debit/' + r.dc + '/observations.html'})) : [];
+        tx: DCT[o[1]], sv: o[2] === 0, u: 'https://www.descente-canyon.com/canyoning/canyon-debit/' + r.dc + '/observations.html'})) : [];
       const c = cj && cj.b && Object.prototype.hasOwnProperty.call(cj.b, id) ? cj.b[id] : null, info = c && cj.e ? cj.e[c.e] : null;
       const pinta = e => { if (!el.isConnected) return;
         el.innerHTML = (L.length ? estadoHtml(L) : '') + (info ? caudalHtml(c.rel, info, e) : '') + avisosHtml(p);
