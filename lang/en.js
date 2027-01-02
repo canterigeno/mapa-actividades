@@ -2223,5 +2223,8 @@ CMI18N.carga("en", {
 "Caudal medio de cada mes en m³/s":"Average flow by month in m³/s",
 "Caudal medio anual en m³/s":"Average annual flow in m³/s",
 "{0}: {1} m³/s (media)":"{0}: {1} m³/s (average)",
-"Media: {0} m³/s":"Average: {0} m³/s"
+"Media: {0} m³/s":"Average: {0} m³/s",
+"Alrededor":"Around",
+"Texto":"Text",
+"sin {0}":"without {0}"
 });

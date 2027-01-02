@@ -2970,7 +2970,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v4.83';
+const APP_V = 'v4.84';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
@@ -4718,7 +4718,7 @@ function faLista() {   // [{g, items: [texto], quita()}]
   FA_FAB.forEach((v0, e) => {
     if (!e.isConnected) return; const v = e.type === 'checkbox' ? e.checked : e.value; if (v === v0) return;
     if (e.type === 'checkbox' && !faRestringe(e, v0, v)) return;   // v3.29: solo lo que RESTRINGE (no actividades ni capas desmarcadas)
-    let t; if (e.type === 'checkbox') t = (v ? '' : 'sin ') + faTxt(e);
+    let t; if (e.type === 'checkbox') t = v ? faTxt(e) : (window.CMI18N ? CMI18N.t('sin {0}', faTxt(e)) : 'sin ' + faTxt(e));
     else if (e.options) { const o = e.options[e.selectedIndex]; t = faTxt(e) + ': ' + (o ? o.textContent.trim() : v); }
     else t = faTxt(e) + ' ' + (v === '' ? '(vacío)' : v + ' m');
     add(faGrupo(e), t, () => { if (e.type === 'checkbox') e.checked = v0; else e.value = v0; e.dispatchEvent(new Event('change', {bubbles: true})); });
@@ -4728,7 +4728,8 @@ function faLista() {   // [{g, items: [texto], quita()}]
 function faPinta() {
   const c = $('filChip'); if (!c) return; const L0 = faLista();
   if (!L0.length) { c.hidden = true; FA_ABIERTA = false; return; }
-  const res = L0.map(o => o.g.replace(/^[^\p{L}]+/u, '') + ': ' + o.items.join(', ')).join(' · ');
+  const T = s => window.CMI18N ? CMI18N.t(s) : s;   // v4.84: «grupo: valor» junto no lo reconoce el traductor
+  const res = L0.map(o => T(o.g.replace(/^[^\p{L}]+/u, '')) + ': ' + o.items.map(T).join(', ')).join(' · ');
   c.innerHTML = '<button type="button" id="faCab" aria-expanded="' + FA_ABIERTA + '">🔎 <b>Mostrando solo</b> <span id="faRes"></span> <i>' + (FA_ABIERTA ? '▴' : '▾') + '</i></button>' +
     (FA_ABIERTA ? '<div id="faCuerpo">' + L0.map((o, i) => '<div class="fag"><span><b></b> <span></span></span><button type="button" data-fax="' + i + '" aria-label="Quitar este filtro">✕</button></div>').join('') +
       '<button type="button" id="faReset">↺ Restablecer filtros</button></div>' : '');

@@ -2223,5 +2223,8 @@ CMI18N.carga("fr", {
 "Caudal medio de cada mes en m³/s":"Débit moyen de chaque mois en m³/s",
 "Caudal medio anual en m³/s":"Débit moyen annuel en m³/s",
 "{0}: {1} m³/s (media)":"{0} : {1} m³/s (moyenne)",
-"Media: {0} m³/s":"Moyenne : {0} m³/s"
+"Media: {0} m³/s":"Moyenne : {0} m³/s",
+"Alrededor":"Autour",
+"Texto":"Texte",
+"sin {0}":"sans {0}"
 });
