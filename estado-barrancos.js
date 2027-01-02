@@ -15,7 +15,7 @@
   const SAIH = {'Ebro': 'https://www.saihebro.com/', 'Júcar': 'https://saih.chj.es/', 'Segura': 'https://www.chsegura.es/es/cuenca/redes-de-control/saih/',
     'Guadalquivir': 'https://www.chguadalquivir.es/saih/', 'Tajo': 'https://saihtajo.chtajo.es/', 'Duero': 'https://www.saihduero.es/',
     'Miño-Sil': 'https://saih.chminosil.es/', 'Guadiana': 'https://www.chguadiana.es/', 'Cantábrico': 'https://www.chcantabrico.es/'};
-  const MES = ['E', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
+  const MES = Array.from({length: 12}, (_, i) => new Intl.DateTimeFormat(document.documentElement.lang || 'es', {month: 'narrow'}).format(new Date(2026, i, 15)).toUpperCase());
   const n2 = v => v == null ? '—' : (v >= 10 ? v.toFixed(1) : v.toFixed(2)).replace('.', ',');
   // Gráfica de barras: caudal medio de cada mes (ene–dic) + puntos del último año completo
   function gMes(e) {

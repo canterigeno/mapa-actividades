@@ -2207,5 +2207,15 @@ CMI18N.carga("en", {
 "Antes de ir, mira los avisos oficiales":"Before going, check the official warnings",
 "Avisos de AEMET (lluvia y tormentas)":"AEMET warnings (rain and storms)",
 "Estado de los ríos (ACA)":"River conditions (ACA)",
-"Editar ficha":"Edit card"
+"Editar ficha":"Edit card",
+"Editar: proponer cambios en esta ficha":"Edit: suggest changes to this entry",
+"Caudal orientativo (estación de aforo {0}, río {1}, puede no reflejar el barranco)":"Indicative flow (gauging station {0}, river {1}, may not reflect the canyon)",
+"Caudal orientativo (estación de aforo {0}, puede no reflejar el barranco)":"Indicative flow (gauging station {0}, may not reflect the canyon)",
+"mismo río, a {0} km · <1>ficha de la estación (CEDEX)</1> · <2>dato en tiempo real (SAIH {3})</2>":"same river, {0} km away · <1>station page (CEDEX)</1> · <2>real-time data (SAIH {3})</2>",
+"mismo río, a {0} km · <1>ficha de la estación (CEDEX)</1>":"same river, {0} km away · <1>station page (CEDEX)</1>",
+"El caudal cambia en horas; consulta y observa antes de entrar.":"The flow changes within hours; check and look before going in.",
+"Caudal medio de cada mes (m³/s) <1><2/>media <3/>{0}</1>":"Average flow by month (m³/s) <1><2/>average <3/>{0}</1>",
+"Caudal medio de cada mes (m³/s)":"Average flow by month (m³/s)",
+"Caudal medio anual (m³/s, años completos) <1><2/>media</1>":"Average annual flow (m³/s, full years) <1><2/>average</1>",
+"Estación {0} {1} (río {2}) · datos {3} · fuente: <1>CEDEX — Anuario de Aforos (ROEA)</1>":"Station {0} {1} (river {2}) · data {3} · source: <1>CEDEX — Anuario de Aforos (ROEA)</1>"
 });

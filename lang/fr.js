@@ -2207,5 +2207,15 @@ CMI18N.carga("fr", {
 "Antes de ir, mira los avisos oficiales":"Avant d’y aller, consultez les alertes officielles",
 "Avisos de AEMET (lluvia y tormentas)":"Alertes AEMET (pluie et orages)",
 "Estado de los ríos (ACA)":"État des rivières (ACA)",
-"Editar ficha":"Modifier la fiche"
+"Editar ficha":"Modifier la fiche",
+"Editar: proponer cambios en esta ficha":"Modifier : proposer des changements à cette fiche",
+"Caudal orientativo (estación de aforo {0}, río {1}, puede no reflejar el barranco)":"Débit indicatif (station de jaugeage {0}, rivière {1}, peut ne pas refléter le canyon)",
+"Caudal orientativo (estación de aforo {0}, puede no reflejar el barranco)":"Débit indicatif (station de jaugeage {0}, peut ne pas refléter le canyon)",
+"mismo río, a {0} km · <1>ficha de la estación (CEDEX)</1> · <2>dato en tiempo real (SAIH {3})</2>":"même rivière, à {0} km · <1>fiche de la station (CEDEX)</1> · <2>donnée en temps réel (SAIH {3})</2>",
+"mismo río, a {0} km · <1>ficha de la estación (CEDEX)</1>":"même rivière, à {0} km · <1>fiche de la station (CEDEX)</1>",
+"El caudal cambia en horas; consulta y observa antes de entrar.":"Le débit change en quelques heures ; renseignez-vous et observez avant d’entrer.",
+"Caudal medio de cada mes (m³/s) <1><2/>media <3/>{0}</1>":"Débit moyen de chaque mois (m³/s) <1><2/>moyenne <3/>{0}</1>",
+"Caudal medio de cada mes (m³/s)":"Débit moyen de chaque mois (m³/s)",
+"Caudal medio anual (m³/s, años completos) <1><2/>media</1>":"Débit moyen annuel (m³/s, années complètes) <1><2/>moyenne</1>",
+"Estación {0} {1} (río {2}) · datos {3} · fuente: <1>CEDEX — Anuario de Aforos (ROEA)</1>":"Station {0} {1} (rivière {2}) · données {3} · source : <1>CEDEX — Anuario de Aforos (ROEA)</1>"
 });
