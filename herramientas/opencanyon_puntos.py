@@ -117,10 +117,17 @@ def etiquetado(fu):
     return bool(RE_ETQ.search(s))
 
 
+# Puntos de OpenCanyon comprobados como erróneos: no se aplican aunque una nueva descarga (--todo) los reponga en la caché.
+EXCLUIDOS = {
+    '42.72894,0.27942',   # Forronías (B-IB-0407): longitud con el signo cambiado, a 45 km (2027-01-02)
+}
+
+
 def oficiales(pts):
     """Lista OpenCanyon [[etiqueta, lat, lon], …] -> {papel: (lat, lon)}; 'p?' = lista de parkings sin decir cuál."""
     o, sin = {}, []
     for et, la, lo in pts:
+        if kz(la, lo) in EXCLUIDOS: continue
         pp = papel(et)
         if pp == 'p?': sin.append((la, lo))
         elif pp and pp not in o: o[pp] = (la, lo)
