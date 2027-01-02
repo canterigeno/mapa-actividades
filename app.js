@@ -2970,7 +2970,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v4.79';
+const APP_V = 'v4.80';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
@@ -3027,7 +3027,23 @@ window.CM_TURNO = (() => {
     // la franja de versión nueva, si se descubre con la web abierta hace rato, sale aunque ya hubiera salido otro aviso al abrir
     tarde: () => Date.now() - T0 > 600000};
 })();
-function avisoVersion(v) { if (!v || v === APP_V) return; const pon = () => { $('actuV').textContent = v; $('actuB').hidden = false; return true; };
+// v4.80 (Rafael, voz 2027-01-02 09:29): la versión nueva ENTRA SOLA. Se recarga sin preguntar si todavía no se ha tocado nada (recién
+// abierta) o al volver tras 30 min fuera sin ficha, ventana ni texto a medias. Usándola o editando NUNCA: queda la franja «Actualizar».
+let TOCADA = false, VER_NUEVA = null, OCULTA = 0;
+['pointerdown', 'keydown', 'wheel', 'touchstart', 'input'].forEach(t => addEventListener(t, () => { TOCADA = true; }, {capture: true, passive: true}));
+const aMedias = () => !$('ficha').hidden || [...document.querySelectorAll('[role=dialog]')].some(d => !d.hidden && getComputedStyle(d).display !== 'none')
+  || [...document.querySelectorAll('textarea, input[type=text], input[type=search], input:not([type])')].some(i => i.value.trim() && i.getClientRects().length);
+function entraSola() {
+  if (!VER_NUEVA || navigator.onLine === false) return false;
+  try { if (sessionStorage.getItem('cm-auto-v') === VER_NUEVA) return false; sessionStorage.setItem('cm-auto-v', VER_NUEVA); } catch (e) { return false; }   // una vez por versión: sin bucles
+  location.reload(); return true;
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') { OCULTA = Date.now(); return; }
+  if (OCULTA && Date.now() - OCULTA >= 30 * 60000 && !aMedias()) entraSola();
+});
+function avisoVersion(v) { if (!v || v === APP_V) return; VER_NUEVA = v; if (!TOCADA && entraSola()) return;
+  const pon = () => { $('actuV').textContent = v; $('actuB').hidden = false; return true; };
   if (CM_TURNO.tarde()) pon(); else CM_TURNO.pide('version', 1, pon); }
 $('actuBb').onclick = () => { $('actuB').hidden = true; location.reload(); };
 $('actuBx').onclick = () => { $('actuB').hidden = true; };
