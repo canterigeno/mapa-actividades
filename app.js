@@ -2850,6 +2850,20 @@ function filaBusca(r, idx) {
   else { const x = X[r.j]; ico = BICO[x.k === 'v' ? 'v' : x.k === 'h' ? 'h' : 'a']; col = XK[x.k].c; tit = x.n; sub = XK[x.k].n + ' · ' + x.pr; }
   return `<div class="bres${idx === Bsel.act ? ' act' : ''}" role="option" data-n="${idx}"><span class="bico" style="background:${col}">${ico}</span><span class="btx"><b>${esc(tit)}</b><small>${esc(sub)}</small></span></div>`;
 }
+// v4.73 (GZ 314): búsqueda sin resultados por «Solo interés deportivo»: se avisa, sin cambiar el filtro.
+let DEPN = null, DEP_T = null;   // nombres de las cuevas «sin interés» que aún no están cargadas
+async function ocultasPorDep(q) {
+  const cb = $('soloDep'); if (!cb.checked) return false;
+  cb.checked = false; let n = 0; try { n = busca(q).length; } finally { cb.checked = true; }
+  if (n) return true;
+  const t0 = fold(q).split(' ').filter(t => t && !BVAC.has(t)), ts = t0.filter(t => !BTIPO[t]);
+  if (!extraHay() || !ts.length || t0.some(t => BTIPO[t] && BTIPO[t] !== 'c')) return false;
+  if (!DEPN) { const js = await Promise.all(TROZOS.ix.extra.map(t => trozoLee(t.f))); if (js.some(j => !j)) return false;
+    const l = []; js.forEach(j => { const C = j.c; for (let i = 0; i < j.n; i++) if (C.nd && C.nd[i] && !(C._si && C._si[i])) l.push(fold([C.nombre && C.nombre[i], C.zona && C.zona[i], C.prov && C.prov[i], C.ccaa && C.ccaa[i]].join(' ')).split(' ')); }); DEPN = l; }
+  return DEPN.some(w => ts.every(t => puntoPal(t, w)));
+}
+function avisaOcultas(q) { clearTimeout(DEP_T); if (Bsel.res.length || fold(q).length < 3) return;
+  DEP_T = setTimeout(() => ocultasPorDep(q).then(si => { if (si && $('bq').value === q && !Bsel.res.length) $('bres').innerHTML = '<div class="bnada"><small>Hay resultados ocultos por el filtro «Solo interés deportivo».</small></div>'; }), 500); }
 function pintaBusca() {
   const q = $('bq').value, box = $('bres');
   if (q.trim() && extraFalta()) extraCarga().then(ok => { if (ok && $('bq').value) pintaBusca(); });   // v3.36: con las ocultas a la vista, el buscador las espera
@@ -2858,6 +2872,7 @@ function pintaBusca() {
   if (!q.trim() || fold(q).length < 2) { box.hidden = true; box.innerHTML = ''; return; }
   box.innerHTML = Bsel.res.length ? Bsel.res.map(filaBusca).join('') : '<div class="bnada"><small>Nada con ese nombre. Prueba con el pueblo, el río o la sierra.</small></div>';
   clearTimeout(BUSCA_SIN_T); if (!Bsel.res.length && fold(q).length >= 3) BUSCA_SIN_T = setTimeout(() => { if (!Bsel.res.length) gcEv('buscar/sin-resultados', 'Búsqueda sin resultados', true); }, 2500);   // v3.30: solo que no hubo resultados, nunca el texto
+  avisaOcultas(q);
   box.hidden = false; map.getContainer().classList.add('busca-on');
 }
 new MutationObserver(() => { if ($('bres').hidden) map.getContainer().classList.remove('busca-on'); }).observe(document.body, {subtree: true, attributes: true, attributeFilter: ['hidden']});
@@ -2912,7 +2927,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v4.72';
+const APP_V = 'v4.73';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);

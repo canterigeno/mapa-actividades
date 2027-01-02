@@ -1930,7 +1930,6 @@ CMI18N.carga("pt", {
 "No hemos encontrado avisos para «{0}» en nuestra lista. Eso no garantiza que sea seguro: la lista puede no estar completa ni al día. Consulta la web del fabricante.":"Não encontrámos avisos para «{0}» na nossa lista. Isso não garante que seja seguro: a lista pode não estar completa nem atualizada. Consulta o site do fabricante.",
 "Web de {0}":"Site de {0}",
 "Avisos de seguridad y retiradas de material deportivo (montaña, escalada, barrancos, esquí, ferratas…) y de trabajos en altura, publicados por los fabricantes y los organismos oficiales (CPSC, Safety Gate, RappelConso…).":"Avisos de segurança e recolhas de material desportivo (montanha, escalada, canyoning, esqui, vias ferratas…) e de trabalhos em altura, publicados pelos fabricantes e pelos organismos oficiais (CPSC, Safety Gate, RappelConso…).",
-"{0}{1} de material (deporte y montaña) en los últimos 6 meses: compruébalos":"{0}{1} de material (desporto e montanha) nos últimos 6 meses: verifica-os",
 "Puntos en el mapa (opcionales)":"Pontos no mapa (opcionais)",
 "Toca un botón y después el mapa pequeño (o sobre tu track GPX). Puedes arrastrar cada punto.":"Toca num botão e depois no mapa pequeno (ou na tua track GPX). Podes arrastar cada ponto.",
 "Quitar este punto":"Remover este ponto",
@@ -2176,5 +2175,10 @@ CMI18N.carga("pt", {
 "GPS al posible parking":"GPS até ao possível estacionamento",
 "Punto GPS sin verificar.":"Ponto GPS por verificar.",
 "Conviene comprobarlo antes de ir.":"Convém confirmá-lo antes de ir.",
-"Ir igualmente":"Ir mesmo assim"
+"Ir igualmente":"Ir mesmo assim",
+"{0} avisos de material (deporte y montaña) en los últimos 6 meses: compruébalos":"{0} avisos de material (desporto e montanha) nos últimos 6 meses: verifica-os",
+"{0} aviso de material (deporte y montaña) en los últimos 6 meses: compruébalos":"{0} aviso de material (desporto e montanha) nos últimos 6 meses: verifica-o",
+"GPS al parking (arriba y abajo)":"GPS até ao estacionamento (cima e baixo)",
+"GPS al parking (opción {0})":"GPS até ao estacionamento (opção {0})",
+"Hay resultados ocultos por el filtro «Solo interés deportivo».":"Há resultados ocultos pelo filtro «Só interesse desportivo»."
 });

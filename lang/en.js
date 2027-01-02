@@ -1930,7 +1930,6 @@ CMI18N.carga("en", {
 "No hemos encontrado avisos para «{0}» en nuestra lista. Eso no garantiza que sea seguro: la lista puede no estar completa ni al día. Consulta la web del fabricante.":"We found no notices for «{0}» in our list. That doesn’t guarantee it’s safe: the list may be incomplete or out of date. Check the manufacturer’s website.",
 "Web de {0}":"{0} website",
 "Avisos de seguridad y retiradas de material deportivo (montaña, escalada, barrancos, esquí, ferratas…) y de trabajos en altura, publicados por los fabricantes y los organismos oficiales (CPSC, Safety Gate, RappelConso…).":"Safety notices and recalls of sports gear (mountaineering, climbing, canyoning, skiing, via ferratas…) and work-at-height equipment, published by manufacturers and official bodies (CPSC, Safety Gate, RappelConso…).",
-"{0}{1} de material (deporte y montaña) en los últimos 6 meses: compruébalos":"{0}{1} of gear (sport and mountain) in the last 6 months: check them",
 "Puntos en el mapa (opcionales)":"Points on the map (optional)",
 "Toca un botón y después el mapa pequeño (o sobre tu track GPX). Puedes arrastrar cada punto.":"Tap a button and then the small map (or your GPX track). You can drag each point.",
 "Quitar este punto":"Remove this point",
@@ -2176,5 +2175,10 @@ CMI18N.carga("en", {
 "GPS al posible parking":"GPS to the possible parking",
 "Punto GPS sin verificar.":"Unverified GPS point.",
 "Conviene comprobarlo antes de ir.":"Check it before you go.",
-"Ir igualmente":"Go anyway"
+"Ir igualmente":"Go anyway",
+"{0} avisos de material (deporte y montaña) en los últimos 6 meses: compruébalos":"{0} gear notices (sport and mountain) in the last 6 months: check them",
+"{0} aviso de material (deporte y montaña) en los últimos 6 meses: compruébalos":"{0} gear notice (sport and mountain) in the last 6 months: check it",
+"GPS al parking (arriba y abajo)":"GPS to the parking (upper and lower)",
+"GPS al parking (opción {0})":"GPS to the parking (option {0})",
+"Hay resultados ocultos por el filtro «Solo interés deportivo».":"Some results are hidden by the “Sporting interest only” filter."
 });
