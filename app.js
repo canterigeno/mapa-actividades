@@ -1308,7 +1308,15 @@ window.fueraFilVer = function () { const p = fueraFil._p; if (!p) return; const 
 function cierraFicha() { fueraFil.clearLayers(); pkSel.remove(); $('ficha').hidden = true; $('fichaC0').innerHTML = ''; FICHA = null; FICHA_LL = null; selMk.remove(); pintaParkings(VIS); fichaHistCierra(); }
 // v4.77: «atrás» del móvil cierra la ficha abierta sin salir de la web. FICHA_HIST = hay una entrada nuestra en el historial.
 let FICHA_HIST = false, FICHA_SALTO = false;
-if (history.state && history.state.cmFicha) try { history.replaceState(null, ''); } catch (e) {}   // recarga con la ficha abierta
+if (history.state && history.state.cmFicha) try { history.back(); } catch (e) {}   // recarga con la ficha abierta: retira su entrada (v4.78)
+// v4.78: ventanas encima de la ficha (Guías en papel, Avisos de material): tienen su entrada en el historial y «atrás» las cierra primero.
+window.cmVent = {
+  abre(hash, porHash) { try { const u = location.pathname + location.search + hash;
+    if (location.hash !== hash) history.pushState({cmVent: 1}, '', u);
+    else if (porHash === true && !history.state) history.replaceState({cmVent: 1}, '', u); } catch (e) {} },
+  cierra(hash) { if (location.hash !== hash) return;
+    try { if (history.state && history.state.cmVent) history.back(); else history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+};
 function fichaHistAbre() { try { if (!(history.state && history.state.cmFicha)) history.pushState({cmFicha: 1}, ''); FICHA_HIST = true; } catch (e) {} }
 function fichaHistCierra() { if (!FICHA_HIST) return;
   setTimeout(() => { if (FICHA_HIST && $('ficha').hidden && history.state && history.state.cmFicha) { FICHA_HIST = false; FICHA_SALTO = true; history.back(); } }, 0); }
@@ -1319,7 +1327,7 @@ addEventListener('popstate', () => {
   FICHA_HIST = false; cierraFicha(); });
 $('fichaX').onclick = cierraFicha;
 $('fichaCen').onclick = () => { if (FICHA_LL) map.setView(FICHA_LL, Math.max(map.getZoom(), 13)); };
-addEventListener('keydown', e => { if (e.key === 'Escape' && !$('ficha').hidden) cierraFicha(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('ficha').hidden && !document.querySelector('#gpD:not([hidden]),#amD:not([hidden])')) cierraFicha(); });
 map.on('zoomend moveend', () => pintaParkings(VIS));
 // ---------- E-062: pernocta con icono de FURGONETA coloreada por CALIDAD (criterio APROBADO por Rafael el 2026-11-25 10:10) ----------
 // 1 punto por cada servicio que dé la fuente (agua, vaciado, electricidad, aseos/duchas) + 1 si es gratis.
@@ -2940,7 +2948,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v4.77';
+const APP_V = 'v4.78';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);

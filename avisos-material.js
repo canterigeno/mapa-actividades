@@ -217,18 +217,19 @@
     let t; inp.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { q = inp.value; if (D) pinta(); }, 150); });
     return d;
   }
-  function abre() {
+  function abre(porHash) {
     const d = dialogo(); d.hidden = false; setTimeout(() => { const i = document.getElementById('amQ'); if (i) i.focus(); }, 30);
     carga().then(() => {
       pinta();
       document.getElementById('amF').textContent = 'Lista revisada el ' + fechaTxt(D.actualizado) + ' · ' + D.avisos.length + ' avisos · ' + (D.alcance || '') + '. Fuentes: páginas de avisos de los fabricantes, Safety Gate (UE), CPSC (EE. UU.), organismos oficiales y UIAA.';
     }).catch(() => { document.getElementById('amL').textContent = 'No se han podido cargar los avisos (¿sin conexión?). Prueba más tarde.'; });
-    if (location.hash !== '#avisos-material') try { history.replaceState(null, '', '#avisos-material'); } catch (e) {}
+    window.cmVent.abre('#avisos-material', porHash);
   }
   function cierra() {
-    const d = document.getElementById('amD'); if (d) d.hidden = true;
-    if (location.hash === '#avisos-material') try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    const d = document.getElementById('amD'); if (!d || d.hidden) return; d.hidden = true;
+    window.cmVent.cierra('#avisos-material');
   }
+  addEventListener('popstate', () => { const d = document.getElementById('amD'); if (d && !d.hidden && location.hash !== '#avisos-material') d.hidden = true; });
   window.cmAvisosMaterial = abre;
 
   function inicia() {
@@ -247,7 +248,7 @@
         if (lb) { lb.firstChild.textContent = '⚠️ ' + n + (n === 1 ? ' aviso' : ' avisos') + ' de material (deporte y montaña) en los últimos 6 meses: compruébalos'; lb.hidden = false; } }
     }).catch(() => {});
     if (location.hash === '#avisos-material') abre();
-    addEventListener('hashchange', () => { if (location.hash === '#avisos-material') abre(); });
+    addEventListener('hashchange', () => { if (location.hash === '#avisos-material') abre(true); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', inicia); else inicia();
 })();

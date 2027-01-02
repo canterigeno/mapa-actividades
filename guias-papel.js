@@ -80,14 +80,15 @@
       v.querySelector('button').onclick = quitaCapa; document.body.append(v);
     }).catch(() => alert('No se han podido cargar los puntos de la guía (¿sin conexión?).'));
   }
-  function abre() {
+  function abre(porHash) {
     dialogo(); D.hidden = false; setTimeout(() => { const i = document.getElementById('gpQ'); if (i) i.focus({preventScroll: true}); }, 30);
     carga().then(pinta).catch(() => { D.querySelector('#gpL').textContent = 'No se han podido cargar las guías (¿sin conexión?).'; });
-    if (location.hash !== '#guias-papel') try { history.replaceState(null, '', location.pathname + location.search + '#guias-papel'); } catch (er) {}
+    window.cmVent.abre('#guias-papel', porHash);
   }
-  function cierra() { if (D) D.hidden = true; if (location.hash === '#guias-papel') try { history.replaceState(null, '', location.pathname + location.search); } catch (er) {} }
+  function cierra() { if (!D || D.hidden) return; D.hidden = true; window.cmVent.cierra('#guias-papel'); }
+  addEventListener('popstate', () => { if (D && !D.hidden && location.hash !== '#guias-papel') D.hidden = true; });
   window.cmGuiasPapel = abre;
-  const mira = () => { if (location.hash === '#guias-papel') abre(); };
-  addEventListener('hashchange', mira);
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mira); else mira();
+  const mira = porHash => { if (location.hash === '#guias-papel') abre(porHash); };
+  addEventListener('hashchange', () => mira(true));
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => mira()); else mira();
 })();
