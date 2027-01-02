@@ -106,4 +106,5 @@ window.CM_CORRECCIONES = [
   {"id": "P-MMA-0642", "pon": {"oculto": "Repetida de P-OSM-2896 (la coordenada del My Maps estaba a 0.9 km)"}, "motivo": "Coordenada del My Maps a 0.9 km: corregida con OpenStreetMap (way/1279922530) y ortofoto PNOA", "fecha": "2027-01-02"},
   {"id": "P-MMA-0655", "pon": {"oculto": "Repetida de P-OSM-1639 (la coordenada del My Maps estaba a 1.2 km)"}, "motivo": "Coordenada del My Maps a 1.2 km: corregida con OpenStreetMap (way/347382430) y ortofoto PNOA", "fecha": "2027-01-02"},
   {"id": "P-MMA-0002", "pon": {"oculto": "El punto cae sobre el viaducto de una autovía (ortofoto PNOA): no se puede aparcar"}, "motivo": "Sobre viaducto de autovía", "fecha": "2027-01-02"},
+  {"id": "P-MMA-0392", "pon": {"oculto": "Repetida de P-OSM-0872 (la coordenada del My Maps estaba a 12 km)"}, "motivo": "Wheels Rest solo tiene un sitio, Passeig de Valldaura 15 (web del negocio y OpenStreetMap)", "fecha": "2027-01-02"},
 ];
