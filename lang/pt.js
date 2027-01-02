@@ -2217,5 +2217,9 @@ CMI18N.carga("pt", {
 "Caudal medio de cada mes (m³/s) <1><2/>media <3/>{0}</1>":"Caudal médio de cada mês (m³/s) <1><2/>média <3/>{0}</1>",
 "Caudal medio de cada mes (m³/s)":"Caudal médio de cada mês (m³/s)",
 "Caudal medio anual (m³/s, años completos) <1><2/>media</1>":"Caudal médio anual (m³/s, anos completos) <1><2/>média</1>",
-"Estación {0} {1} (río {2}) · datos {3} · fuente: <1>CEDEX — Anuario de Aforos (ROEA)</1>":"Estação {0} {1} (rio {2}) · dados {3} · fonte: <1>CEDEX — Anuario de Aforos (ROEA)</1>"
+"Estación {0} {1} (río {2}) · datos {3} · fuente: <1>CEDEX — Anuario de Aforos (ROEA)</1>":"Estação {0} {1} (rio {2}) · dados {3} · fonte: <1>CEDEX — Anuario de Aforos (ROEA)</1>",
+"Caudal medio de cada mes en m³/s":"Caudal médio de cada mês em m³/s",
+"Caudal medio anual en m³/s":"Caudal médio anual em m³/s",
+"{0}: {1} m³/s (media)":"{0}: {1} m³/s (média)",
+"Media: {0} m³/s":"Média: {0} m³/s"
 });

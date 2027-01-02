@@ -18,12 +18,14 @@
   const MES = Array.from({length: 12}, (_, i) => new Intl.DateTimeFormat(document.documentElement.lang || 'es', {month: 'narrow'}).format(new Date(2026, i, 15)).toUpperCase());
   const n2 = v => v == null ? '—' : (v >= 10 ? v.toFixed(1) : v.toFixed(2)).replace('.', ',');
   // Gráfica de barras: caudal medio de cada mes (ene–dic) + puntos del último año completo
+  // v4.76: el traductor de la página no entra en los SVG: sus textos se traducen aquí
+  const T_ = (...a) => window.CMI18N ? CMI18N.t(...a) : a[0].replace(/\{(\d)\}/g, (m, i) => a[+i + 1]);
   function gMes(e) {
     const W = 320, H = 130, L = 30, B = 18, T = 8, ult = e.ult && Array.isArray(e.ult.mes) ? e.ult.mes : null;
     const mx = Math.max(...e.mes.filter(v => v != null), ...(ult || []).filter(v => v != null), 0.01), y = v => T + (H - T - B) * (1 - v / mx), bw = (W - L - 4) / 12;
-    let s = `<svg class="cgraf" viewBox="0 0 ${W} ${H}" role="img" aria-label="Caudal medio de cada mes en m³/s">`;
+    let s = `<svg class="cgraf" viewBox="0 0 ${W} ${H}" role="img" aria-label="${E(T_('Caudal medio de cada mes en m³/s'))}">`;
     s += `<line x1="${L}" y1="${H - B}" x2="${W}" y2="${H - B}" class="cgeje"/><text x="${L - 3}" y="${T + 4}" class="cgt" text-anchor="end">${n2(mx)}</text><text x="${L - 3}" y="${H - B}" class="cgt" text-anchor="end">0</text>`;
-    e.mes.forEach((v, i) => { const x = L + 2 + i * bw; if (v != null) s += `<rect x="${(x + 1).toFixed(1)}" y="${y(v).toFixed(1)}" width="${(bw - 2).toFixed(1)}" height="${(H - B - y(v)).toFixed(1)}" class="cgbar"><title>${MES[i]}: ${n2(v)} m³/s (media)</title></rect>`;
+    e.mes.forEach((v, i) => { const x = L + 2 + i * bw; if (v != null) s += `<rect x="${(x + 1).toFixed(1)}" y="${y(v).toFixed(1)}" width="${(bw - 2).toFixed(1)}" height="${(H - B - y(v)).toFixed(1)}" class="cgbar"><title>${E(T_('{0}: {1} m³/s (media)', MES[i], n2(v)))}</title></rect>`;
       s += `<text x="${(x + bw / 2).toFixed(1)}" y="${H - 5}" class="cgt" text-anchor="middle">${MES[i]}</text>`; });
     if (ult) { const pts = ult.map((v, i) => v == null ? null : [(L + 2 + i * bw + bw / 2).toFixed(1), y(v).toFixed(1)]);
       let d = '', pen = false; pts.forEach(p => { if (!p) { pen = false; return; } d += (pen ? 'L' : 'M') + p[0] + ' ' + p[1]; pen = true; });
@@ -35,9 +37,9 @@
     const A = e.anual || []; if (A.length < 2) return '';
     const W = 320, H = 110, L = 30, B = 18, T = 8, a0 = A[0][0], a1 = A[A.length - 1][0], mx = Math.max(...A.map(a => a[1]), 0.01);
     const x = a => L + 2 + (W - L - 8) * (a - a0) / Math.max(1, a1 - a0), y = v => T + (H - T - B) * (1 - v / mx), med = A.reduce((s, a) => s + a[1], 0) / A.length;
-    let s = `<svg class="cgraf" viewBox="0 0 ${W} ${H}" role="img" aria-label="Caudal medio anual en m³/s">`;
+    let s = `<svg class="cgraf" viewBox="0 0 ${W} ${H}" role="img" aria-label="${E(T_('Caudal medio anual en m³/s'))}">`;
     s += `<line x1="${L}" y1="${H - B}" x2="${W}" y2="${H - B}" class="cgeje"/><text x="${L - 3}" y="${T + 4}" class="cgt" text-anchor="end">${n2(mx)}</text><text x="${L - 3}" y="${H - B}" class="cgt" text-anchor="end">0</text>`;
-    s += `<line x1="${L}" y1="${y(med).toFixed(1)}" x2="${W}" y2="${y(med).toFixed(1)}" class="cgmed"><title>Media: ${n2(med)} m³/s</title></line>`;
+    s += `<line x1="${L}" y1="${y(med).toFixed(1)}" x2="${W}" y2="${y(med).toFixed(1)}" class="cgmed"><title>${E(T_('Media: {0} m³/s', n2(med)))}</title></line>`;
     let d = '', prev = null; for (const [a, v] of A) { d += (prev != null && a - prev === 1 ? 'L' : 'M') + x(a).toFixed(1) + ' ' + y(v).toFixed(1); prev = a; }   // huecos sin línea
     s += `<path d="${d}" class="cgan"/>` + A.map(([a, v]) => `<circle cx="${x(a).toFixed(1)}" cy="${y(v).toFixed(1)}" r="1.8" class="cganp"><title>${a}: ${n2(v)} m³/s</title></circle>`).join('');
     s += `<text x="${L + 2}" y="${H - 5}" class="cgt">${a0}</text><text x="${W - 2}" y="${H - 5}" class="cgt" text-anchor="end">${a1}</text>`;

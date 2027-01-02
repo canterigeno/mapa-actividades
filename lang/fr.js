@@ -2217,5 +2217,9 @@ CMI18N.carga("fr", {
 "Caudal medio de cada mes (m³/s) <1><2/>media <3/>{0}</1>":"Débit moyen de chaque mois (m³/s) <1><2/>moyenne <3/>{0}</1>",
 "Caudal medio de cada mes (m³/s)":"Débit moyen de chaque mois (m³/s)",
 "Caudal medio anual (m³/s, años completos) <1><2/>media</1>":"Débit moyen annuel (m³/s, années complètes) <1><2/>moyenne</1>",
-"Estación {0} {1} (río {2}) · datos {3} · fuente: <1>CEDEX — Anuario de Aforos (ROEA)</1>":"Station {0} {1} (rivière {2}) · données {3} · source : <1>CEDEX — Anuario de Aforos (ROEA)</1>"
+"Estación {0} {1} (río {2}) · datos {3} · fuente: <1>CEDEX — Anuario de Aforos (ROEA)</1>":"Station {0} {1} (rivière {2}) · données {3} · source : <1>CEDEX — Anuario de Aforos (ROEA)</1>",
+"Caudal medio de cada mes en m³/s":"Débit moyen de chaque mois en m³/s",
+"Caudal medio anual en m³/s":"Débit moyen annuel en m³/s",
+"{0}: {1} m³/s (media)":"{0} : {1} m³/s (moyenne)",
+"Media: {0} m³/s":"Moyenne : {0} m³/s"
 });

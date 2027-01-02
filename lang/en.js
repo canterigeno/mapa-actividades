@@ -2217,5 +2217,9 @@ CMI18N.carga("en", {
 "Caudal medio de cada mes (m³/s) <1><2/>media <3/>{0}</1>":"Average flow by month (m³/s) <1><2/>average <3/>{0}</1>",
 "Caudal medio de cada mes (m³/s)":"Average flow by month (m³/s)",
 "Caudal medio anual (m³/s, años completos) <1><2/>media</1>":"Average annual flow (m³/s, full years) <1><2/>average</1>",
-"Estación {0} {1} (río {2}) · datos {3} · fuente: <1>CEDEX — Anuario de Aforos (ROEA)</1>":"Station {0} {1} (river {2}) · data {3} · source: <1>CEDEX — Anuario de Aforos (ROEA)</1>"
+"Estación {0} {1} (río {2}) · datos {3} · fuente: <1>CEDEX — Anuario de Aforos (ROEA)</1>":"Station {0} {1} (river {2}) · data {3} · source: <1>CEDEX — Anuario de Aforos (ROEA)</1>",
+"Caudal medio de cada mes en m³/s":"Average flow by month in m³/s",
+"Caudal medio anual en m³/s":"Average annual flow in m³/s",
+"{0}: {1} m³/s (media)":"{0}: {1} m³/s (average)",
+"Media: {0} m³/s":"Average: {0} m³/s"
 });
