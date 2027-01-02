@@ -1254,6 +1254,28 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   try { localStorage.setItem(VAL_COLA, JSON.stringify(c.slice(-20))); } catch (er) {}
   cafeTrasAporte(); gcEv('nota/' + nota, 'Nota ' + nota);   // v3.24: «enviada» solo si salió
   valManda().then(ok => aviso(ok ? `⭐ Gracias: tu nota (${nota} de 5) se ha enviado.` : navigator.onLine ? '⚠️ No se ha podido enviar tu nota ahora. Queda guardada y se enviará sola más tarde.' : '📴 Sin conexión: tu nota se enviará sola al volver la cobertura.', 3500)); }, true);
+// v4.79 (Rafael, voz 2027-01-02 09:28): todo aviso de CERRADO o PROHIBIDO va ARRIBA, justo bajo el nombre, en cualquier ficha.
+const CIERRE_RE = /cerrad|clausur|prohib|cierre|\bvedad|no se permite|fuera de servicio/i;
+function cierresArriba(cuerpo, p) {
+  const pop = cuerpo.querySelector('.pop'); if (!pop) return;
+  const tit = pop.querySelector(':scope > b'); if (!tit) return;
+  const caja = document.createElement('div'); caja.className = 'cierreT';
+  const avisa = (titulo, texto) => { const d = document.createElement('div'); d.className = 'cierreAv'; const b = document.createElement('b'); b.textContent = titulo; d.append(b);
+    if (texto) { const s = document.createElement('span'); s.className = 'cm-ext'; s.lang = 'es'; s.textContent = texto; d.append(document.createElement('br'), s); } caja.append(d); };
+  const ferrata = [...pop.querySelectorAll('.pkapx')].filter(e => { const b = e.querySelector('b'); return b && /CERRAD|CIERRE/.test(b.textContent); });
+  ferrata.forEach(e => { if (e.textContent.includes('⛔')) e.classList.add('cierreAv'); caja.append(e); });
+  pop.querySelectorAll('span.cerrada').forEach(e => { const t = e.previousSibling; if (t && t.nodeType === 3) t.textContent = t.textContent.replace(/\s*·\s*$/, ' '); const d = document.createElement('div'); d.className = 'cierreAv'; d.append(e); caja.append(d); });
+  pop.querySelectorAll('.zreg.r, .zreg.n').forEach(e => caja.append(e));
+  pop.querySelectorAll('.alud').forEach(e => { const b = e.querySelector('b'); if (b && /Regulaci/.test(b.textContent) && CIERRE_RE.test(e.textContent)) caja.append(e); });
+  const vedadoP = !!p && vedado(p);
+  if (!ferrata.length && !pop.querySelector('.cerrada') && !caja.querySelector('.cerrada')) pop.querySelectorAll('table tr').forEach(tr => { const c = tr.cells; if (c.length !== 2 || !/^(Restricciones|Acceso)$/.test(c[0].textContent) || !CIERRE_RE.test(c[1].textContent)) return;
+    avisa(vedadoP ? '⛔ Cerrado o prohibido' : '⚠️ Restricciones o cierres', c[1].textContent); tr.remove(); });
+  const ac = p && p.t === 'c' ? cvP(p).ac : null;
+  if (ac && ac.estado === 'estacional') avisa('⚠️ Cierre estacional', [ac.fecha, ac.fuente].filter(Boolean).join(' · '));
+  if (vedadoP && !caja.childElementCount && !cuerpo.querySelector('.avf')) avisa('⛔ Cerrado o prohibido', '');
+  if (caja.childElementCount) tit.after(caja);
+}
+(function () { const st = document.createElement('style'); st.textContent = '.cierreT{margin:6px 0}.cierreT>*{margin:0 0 6px;overflow-wrap:anywhere}.cierreT .cierreAv{border:2px solid #d50000;border-radius:8px;background:#ffebee;color:#5f0000;padding:6px 8px;font-size:14px}.cierreAv .cerrada{color:inherit}@media (prefers-color-scheme:dark){.cierreT .cierreAv{background:#3a1214;color:#ffcdd2}}'; document.head.appendChild(st); })();
 function abreFicha(html, ll, p) {   // E-056 v1.93: botón del buzón al final de cada ficha
   FICHA_PEND = null;
   const estabaCerrada = $('ficha').hidden;
@@ -1270,7 +1292,7 @@ function abreFicha(html, ll, p) {   // E-056 v1.93: botón del buzón al final d
   const cuerpo = $('fichaC0');
   cuerpo.innerHTML = avisoFuente(html, p);
   cuerpo.append(fuente.content);
-  cuerpo.insertAdjacentHTML('beforeend', (p && ATF[p.t] ? atFicha(p, p.t) : '') + (p && p.t === 'b' ? '<div id="estbF"></div>' : '') + '<div id="guiasF"></div>' + (window.CM_LISTAS ? window.CM_LISTAS.fichaHtml(ll, p) : '') + notaHtml(ll, p, html) + '<p class="fbuz"><button type="button" id="fichaBuz">✏️ Sugerir / informar de un error</button></p>'); $('ficha').hidden = false; $('ficha').scrollTop = 0;
+  cuerpo.insertAdjacentHTML('beforeend', (p && ATF[p.t] ? atFicha(p, p.t) : '') + (p && p.t === 'b' ? '<div id="estbF"></div>' : '') + '<div id="guiasF"></div>' + (window.CM_LISTAS ? window.CM_LISTAS.fichaHtml(ll, p) : '') + notaHtml(ll, p, html) + '<p class="fbuz"><button type="button" id="fichaBuz">✏️ Sugerir / informar de un error</button></p>'); try { cierresArriba(cuerpo, p); } catch (e) { console.error(e); } $('ficha').hidden = false; $('ficha').scrollTop = 0;
   if (estabaCerrada) fichaHistAbre();
   guiasFicha(gk); try { if (p && p.t === 'b' && window.CM_ESTB) window.CM_ESTB(p); } catch (e) {} /* v3.56: estado de las fuentes y caudal orientativo (estado-barrancos.js) */ FICHA_LL = ll; if (p !== FICHA) pkSel.remove(); FICHA = p; FICHA_X = null;   // p: la actividad (también al abrir uno de sus parkings) o null (agua/servicios)
   selMk.setLatLng(ll); if (!map.hasLayer(selMk)) selMk.addTo(map);
@@ -2948,7 +2970,7 @@ let promptInst;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; try { if (!$('guardD').hidden) abreGuardar(); } catch (x) {} });   // E-113: si la hoja está abierta, se rehace con «Instalar»   // E-112: el botón y la hoja «Guardar el mapa» lo usan
 // E-114 v1.92 (orden 21:47): ACTUALIZACIÓN de la app instalada. Se busca versión nueva al abrir, al volver a la app y cada 30 min; cuando el
 // service worker nuevo toma el mando avisa con su versión y, si no es la de esta página, sale la franja «Hay una versión nueva — Actualizar».
-const APP_V = 'v4.78';
+const APP_V = 'v4.79';
 // Actualiza solo después de que el nuevo worker controle esta página. La copia offline nunca se borra aquí.
 function esperaControl(sw, candidato) {
   if (sw.controller === candidato) return Promise.resolve(true);
